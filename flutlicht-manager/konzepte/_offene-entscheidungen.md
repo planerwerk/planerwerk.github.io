@@ -928,6 +928,10 @@ Nach deiner Vorgabe vom 26.11. Im Einzelnen in `konzepte/K43-schwierigkeit.md`, 
 - Grundlage ist Normal. Spielstärke, Würfel und Spielerwerte bleiben unberührt.
 - Die Stärke der Hebel wird erst nach Messung im Langlauf und einer Runde mit Menschen eingestellt.
 
+## Abwanderung nach Geld (K32 §12 Nr. 28, 28.11.)
+
+- **Rekordangebote einschalten?** Der Nutzer wünscht, dass mehr sehr gute Spieler nach England oder Spanien gehen. Gebaut ist ein Rekordangebot (`RW.ausland.abwanderung.kaeufer.rekord`): Spieler, die kein Auslandsverein bezahlen kann, gehen trotzdem, für das ganze Budget eines der reichsten Vereine. Eingeschaltet verletzt es über zehn Saisons K31 §10 (Langzeit-Spannung Ø Platz 8,4, Grenze 8; Stars bei großen Vereinen 1 von 2). Darum ab Werk aus. Entscheiden: K31 §10 lockern und einschalten, oder aus lassen. Ohne Rekordangebot gehen etwa so viele Spieler ab Stärke 85 wie vorher, nur öfter nach England und Spanien.
+
 ## Zielplattform (PLAN §2, 27.11.)
 
 Entschieden hast du: nur Windows-App in einem eigenen Container, kein Browserspiel mehr. Die Folgen habe ich vorläufig so festgelegt (PLAN §2, „Zielplattform: Folgen für die Konzepte“):

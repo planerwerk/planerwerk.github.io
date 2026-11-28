@@ -161,7 +161,7 @@ Teil von `tests/welt.js` (K31).
 | Karriereende | Schnitt 33–35 Jahre, Torhüter 35–37 |
 | Gleichgewicht | wie K03 §10 |
 | Pool stabil | Größe über 10 Saisons ±15 % |
-| Abwanderung | Bundesliga verliert je Sommer 3–10 Spieler an reiche Auslandsgruppen (prüfen) |
+| Abwanderung | Bundesliga verliert je Sommer Spieler an reiche Auslandsgruppen. Seit 28.11.2026 nach Geld: die meisten nach England, einige nach Spanien; Rekordangebote gebaut, ab Werk aus (§12 Nr. 28, `tests/ausland.js` Nr. 15 bis 17) |
 | Rückkehrer | jede Saison einige deutsche Spieler aus dem Pool zurück |
 
 ## 11. Stellschrauben
@@ -217,7 +217,19 @@ welt:{
 26. **Ereignisse aus §8 als Ereigniskarten** mit den Schwellen und Werten aus §8 (U18b), alle geschätzt. Das Karriereende nach §5.1 wartet auf einen Testlauf, weil es das Gleichgewicht der Welt verschiebt.
 27. **Karriereende nach §5.1 gebaut ohne Testlauf** (22.11., popolupo, der Nutzer wollte heute nicht auf Tests warten): Stützstellen linear verbunden, Ligaschnitt = Mittel der Kaderstärken, Vereinslose gegen die 3. Liga, „zu schwach“ vor „Stammspieler“, eigener Strom je Spieler. Der Auslandspool nutzt dieselbe Chance ohne Niveau (§5.1).
 
-**Noch zu recherchieren:** Abgänge der Bundesliga ins Ausland je Sommer, durchschnittliches Karriereende von Torhütern.
+28. **Abwanderung nach Geld** (Wunsch des Nutzers 28.11.2026: „Versuch es an der Bundesliga anzulehnen. Mehr sehr gute gehen weg nach Spanien oder England, weil dort noch mehr Geld liegt. Unfair, aber wahr.“ Umgesetzt von Claude, vorläufig, `RW.ausland.abwanderung`):
+    - Sportlich passen die Auslandsvereine, deren Grundstärke höchstens 3 Punkte weiter vom Spieler entfernt ist als die nächste. Unter ihnen entscheidet das Geld: gewichtet nach Finanzkraft hoch 16 (`kaeufer.fenster`, `kaeufer.exponent`). Vorher nahm immer der Verein mit der nächsten Grundstärke.
+    - Jeder Auslandsverein kauft höchstens zwei Spieler je Sommer (`kaeufer.jeKaeufer`, vorher einen), jeder deutsche Verein gibt höchstens drei ab (`jeVerein`, vorher zwei). Vorbild: Leverkusen verlor im Sommer 2025 Wirtz und Frimpong an Liverpool, Hincapié an Arsenal und Xhaka an Sunderland.
+    - Kauft ein Verein zwei Spieler derselben Gruppe, zählt der zweite Kauf nur, wenn danach beide einen Kernplatz haben (`avPlatzFuer` mit den geplanten Käufen). Sonst strich die Kürzung des Kerns den ersten Neuzugang gleich wieder, samt seiner Tore der laufenden Saison. Gefunden im Testlauf mit `tests/statistik.js` (2. Liga 2027: 890 Tore in der Tabelle, 888 bei den Spielern).
+    - Gemessen in der 1. Liga über vier Sommer mit Seed 5 und 6 (Stand popolupo-gq-korrekturen cba66b7, vorher und nachher, je 77 Abgänge): England 66 % (vorher 45 %), Spanien 17 % (25 %), Italien 8 % (23 %), Frankreich 8 % (4 %). Spieler ab Stärke 85 gingen gleich viele (41), davon 88 statt 76 % nach England oder Spanien (England 63 %, Spanien 24 %).
+    - **Rekordangebot, gebaut, ab Werk aus** (`kaeufer.rekord` 0, `kaeufer.rekordAb` 90): Kann kein passender Verein den vollen Preis zahlen, kauft einer mit Finanzkraft ab 90 für sein ganzes Budget, der Verkäufer bekommt weniger, als der Spieler wert ist (Vorbild: Haaland ging 2022 für seine Ausstiegsklausel von etwa 60 Mio. € zu Manchester City). Ohne Rekordangebot bleiben Spieler über etwa 235 Mio. Wert im Land, weil kein Budget reicht.
+      - Aus, weil die großen deutschen Vereine damit auf Dauer ihre Stars verlieren: `welt 10` mit Rekordangebot und drei Abgängen je Verein ergab Langzeit-Spannung Ø Platz 8,4 statt 4,2 (Grenze 8) und von den Spielern ab 85 nur 1 von 2 bei Vereinen mit Ansehen über 75 (K31 §10). Ohne Rekordangebot Platz 5,7 und 7 von 7.
+      - Mehr sehr gute Spieler gehen also nur, wenn K31 §10 nachgibt. Das ist eine offene Entscheidung (`_offene-entscheidungen.md`).
+    - Verworfen: nur Käufer mit mehr Finanzkraft, als der Verkäufer Ansehen hat (Bayern-Spieler blieben, Spieler ab 85 gingen 34 statt 41, Spanien fiel auf 3 bis 7 %); mehr Abgänge je Sommer (8 bis 14 statt 6 bis 12: kaum mehr Spieler ab 85, aber deutlich mehr Geld in den Ligen).
+    - Prüfungen: `tests/ausland.js` Nr. 15 (England und Spanien mindestens die Hälfte aus der 1. Liga, Grenzen, Budget), Nr. 16 (zwei Käufe eines Vereins), Nr. 17 (Rekordangebot eingeschaltet und ab Werk aus).
+    - Vorbild (eine Auswahl aus Presseberichten, keine vollständige Statistik): Im Sommer 2025 kamen vier der fünf teuersten Zugänge der Premier League aus der Bundesliga (Wirtz, Ekitiké, Woltemade, Šeško). 2023 Bellingham zu Real Madrid, 2024 Olmo zum FC Barcelona, 2022 Lewandowski für 45 Mio. € plus 5 Mio. € Zusatzzahlungen zum FC Barcelona.
+
+**Noch zu recherchieren:** Abgänge der Bundesliga ins Ausland je Sommer (eine vollständige Zählung fehlt, Auswahl in Nr. 28), durchschnittliches Karriereende von Torhütern.
 
 ## Quellen
 
@@ -227,3 +239,4 @@ welt:{
 - Nationalität der echten Spieler: Kadertabellen der Vereinsartikel in der deutschen Wikipedia und der Saisonartikel 2026/27 in der englischen Wikipedia, abgerufen am 11.11.2026
 - Karriereende im Schnitt mit 33: K03, Quellen (SoccHealth-Studie laut Ärzte Zeitung)
 - Datenbanken der Community: `konzepte/_recherche-genre.md`, Abschnitte 4c und 4d
+- Abwanderung nach Geld (§12 Nr. 28, Websuche vom 28.11.2026): [Flashscore: Bundesliga fällt hinter die Finanzkraft der Premier League zurück](https://www.flashscore.com/news/soccer-premier-league-bundesliga-continues-to-fall-behind-premier-league-financial-power-as-window-slams-shut/6yUVzrec) (vier der fünf teuersten Zugänge der Premier League 2025 aus der Bundesliga), [Sky Sports: Liverpool verpflichtet Frimpong](https://www.skysports.com/football/news/11661/13370827/jeremie-frimpong-transfer-liverpool-confirm-deal-to-sign-defender-from-bayer-leverkusen), [Goal: teuerste Abgänge der Bundesliga im Sommer 2023](https://www.goal.com/de/listen/teuerste-abg%C3%A4nge-bundesliga-sommer-2023-gravenberch-szoboszlai-bellingham-klopp/blt49f240aaadad890e) (Bellingham 103 Mio. €), [Bulinews: teuerste Abgänge der Bundesliga](https://bulinews.com/news/3159/the-most-expensive-bundesliga-departures-summer) (Olmo 55 Mio. €), [CIES: Transfersystem und Premier League](https://www.cies.ch/cies/news/news-detail/article/transfer-system-and-the-premier-league) (Premier League als größter Nettokäufer), [Bulinews: alle Zu- und Abgänge Sommer 2025](https://bulinews.com/bundesliga-summer-2025-transfer-window-complete-list-arrivals-and-departures-for-every-club) (Leverkusen), [Bundesliga.com: Hincapié zu Arsenal](https://www.bundesliga.com/en/bundesliga/news/piero-hincapie-joins-arsenal-bayer-leverkusen-ecuador-defender-33711), [Sky Sports: Haaland, Ausstiegsklausel](https://www.skysports.com/football/news/11679/12609973/haaland-q-a-how-much-is-the-deal-costing-man-city), [FC Barcelona: Lewandowski](https://www.fcbarcelona.com/en/news/2683853/agreement-with-bayern-munich-for-the-transfer-of-robert-lewandowski)

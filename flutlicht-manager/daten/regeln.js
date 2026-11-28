@@ -113,7 +113,19 @@ const REGELN={
       angebote:{anteil:0.3,niveau:5},  // Anteil der Angebote für deine Spieler, die aus dem Ausland kommen; der Spieler darf höchstens 5 unter der Grundstärke des Käufers liegen
       // Abwanderung (K32 §8 „Bundesliga verliert je Sommer Spieler an reiche Auslandsgruppen“, T1.3, vorläufig): im Sommerfenster je Liga so viele Käufe aus dem Ausland,
       // ab dieser Stärke, bis zu diesem Alter, höchstens jeVerein je Verein, Ablöse = Vereinswert fürs Ausland × preis. Sommer 2025: allein die vier teuersten Zugänge der Premier League kamen aus der Bundesliga.
-      abwanderung:{liga:{1:[6,12],2:[3,6],3:[2,5]},ab:{1:78,2:72,3:67},alterMax:29,jeVerein:2,preis:1.2,sperreTage:180}, // sperreTage: wer vor weniger Tagen aus dem Ausland kam, wandert nicht gleich wieder ab (Prüfung GP3)
+      abwanderung:{liga:{1:[6,12],2:[3,6],3:[2,5]},ab:{1:78,2:72,3:67},alterMax:29,jeVerein:3,preis:1.2,sperreTage:180, // sperreTage: wer vor weniger Tagen aus dem Ausland kam, wandert nicht gleich wieder ab (Prüfung GP3)
+        // jeVerein 3 statt 2 und kaeufer (Wunsch des Nutzers 28.11.2026: „an der Bundesliga anlehnen, mehr sehr Gute gehen nach Spanien oder England, weil dort noch mehr Geld liegt.
+        // Unfair, aber wahr“, vorläufig). Sportlich passen die Auslandsvereine, deren Grundstärke höchstens fenster Punkte weiter vom Spieler entfernt ist als die nächste; unter ihnen
+        // entscheidet das Geld (gewichtet nach (Finanzkraft/100) hoch exponent). Jeder Auslandsverein kauft höchstens jeKaeufer je Sommer. Vorher nahm genau ein Käufer je Verein und
+        // Sommer den mit der nächsten Grundstärke. Gemessen 1. Liga, vier Sommer, Seed 5 und 6 (Stand popolupo-gq-korrekturen cba66b7): alle Abgänge England 62 % (vorher 45), Spanien 19 %
+        // (25), Italien 9 % (23); Spieler ab Stärke 85 etwa so viele wie vorher, davon gut 80 statt 76 % nach England oder Spanien. Mehr Abgänge je deutschem Verein: Leverkusen verlor im
+        // Sommer 2025 Wirtz und Frimpong an Liverpool, Hincapié an Arsenal, Xhaka an Sunderland. Vorbild sonst: 2025 kamen vier der fünf teuersten Zugänge der Premier League aus der
+        // Bundesliga; 2023 Bellingham zu Real Madrid, 2024 Olmo zum FC Barcelona (Presseberichte, Websuche vom 28.11.2026, eine Auswahl, keine vollständige Statistik).
+        // rekord (Rekordangebot, aus = 0): Kann kein passender Verein den vollen Preis zahlen, kauft einer mit Finanzkraft ab rekordAb für sein ganzes Budget × rekord (Vorbild Haaland
+        // 2022 für seine Ausstiegsklausel von etwa 60 Mio. €). Aus, weil die großen deutschen Vereine damit auf Dauer ihre Stars verlieren: welt 10 mit rekord 1 und jeVerein 3
+        // Langzeit-Spannung Ø Platz 8,4 statt 4,2 (Grenze 8), Spieler ab 85 bei Vereinen mit Ansehen über 75 nur 1 von 2 (K31 §10); mit rekord 0 Platz 5,7 und 7 von 7.
+        // Ohne Rekordangebot bleiben Spieler über etwa 235 Mio. Wert im Land (kein Budget reicht).
+        kaeufer:{fenster:3,exponent:16,jeKaeufer:2,rekord:0,rekordAb:90}},
       interesse:{fremd:-5,heimkehr:10},// Wechselbereitschaft zu dir: Spieler aus dem Ausland etwas geringer, Deutsche im Ausland höher (Rückkehr, K32 §8)
       namenVersuche:6,                 // so oft wird ein Name neu gewürfelt, wenn es ihn im Pool schon gibt
       // Vorlauf beim Aufbau der Welt: Der Pool durchläuft so viele Saisons in groben Schritten (Entwicklung, Karriereende, neue Talente), damit er im Gleichgewicht startet.
