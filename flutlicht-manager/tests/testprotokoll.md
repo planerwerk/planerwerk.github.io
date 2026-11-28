@@ -39,6 +39,153 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 31, 28.11.2026 abends: popolupo-t30-feinschliff 5fd554f (Konkurrent −2 je Spiel bis zum Gesprächswunsch, Nachfolger für Ersatzspieler, Vorbereitung Woche 4, L4 Investor, L5 Fan-Stimmen, Dauerkarten, mit der Abwanderung nach Geld)
+
+Alle Tests auf eurem Stand 5fd554f, in einer Kopie, am Zweig nichts geändert. Dazu wie gewünscht `kabine` mit Seed 6 und 7, `node tests/finanzmodell.js 3` und `tests/desktop.js` (11 ✓). **54 grün, 5 rot**, die Zusatzläufe nicht mitgezählt (Lauf 30: 55 grün, 4 rot). Die Claude-Zweige enthalten jetzt euren Stand 5fd554f (vorgespult, ohne Konflikt).
+
+Derselbe Satz lief vorher schon auf f259e2c, bevor 5fd554f kam: **57 grün, 2 rot** (`kabine`, `spielermodell`). Zwischen beiden Ständen liegen nur meine Abwanderung nach Geld (40e9f05) und euer `p.ww < 2`. Was davon welche Wirkung hat, habe ich in Kopien getrennt (T31.2, T29.2).
+
+Erledigt:
+- **T30.1, `sommer`:** Kondition zum ersten Ligaspiel 83,2 (f259e2c 82,0, Lauf 30 80,0).
+- **T30.3, `akzeptanz`:** Tempo 3,67 ms (f259e2c 3,98 ms), alles grün.
+- **T29.1, Konten:** alle zehn Saisons grün, Faktor 0,67 bis 0,86.
+- **L4, L5, Dauerkarten:** `fans` 15 ✓ (L5 mit Derby), `finanzen` 28 ✓ (L4 Investor), `vorbereitung` 7 ✓ (neun Punkte), `karten` 74 ✓ (Katalog 94 Karten, Lauf 30: 93, also mit der Investor-Karte).
+- **Tribüne** in allen drei Seeds grün (−2 und −4, kein Abzug auf der Bank).
+
+Rot oder offen:
+- **T31.1 (neu, Test oder Spiel), `kabine` Nr. 17 „Bedeutungslose Spiele“:** Bei Seed 5 und 7 verliert der Reservist ohne Einsatz −4 statt −2. Das war auch auf f259e2c so, und in Kopien mit Seed 8 bis 11 ebenfalls, nur Seed 6 ist grün.
+  - Mit einer Ausgabe im Test (Kopie): Der Reservist `res2` sitzt aus den vorigen Fällen schon sechs Spiele hinter einem Konkurrenten (`rz` 6, nach dem Spiel 7, Grund „rivale“). Dann kommt euer neuer Abzug je Spiel (−2) zu den −2 für das bedeutungslose Spiel dazu. Bei Seed 6 ist `rz` 0, Grund „bank“, dann −2.
+  - Ob beides zusammen gelten soll, entscheidet ihr. Bei Tribüne und Konkurrent habt ihr das Doppeln ausgeschlossen (GS3). Soll es doppelt gelten, müsste der Test `rz` des Reservisten auf 0 setzen.
+- **T31.2 (neu), Dauerkrise `kabine` Nr. 1, Seed 5: 1,24** (Grenze 1). Seed 6 0,89, Seed 7 0,89. In Kopien von 5fd554f getrennt:
+
+| Stand | Seed 5 | Seed 6 | Seed 7 |
+|---|---|---|---|
+| f259e2c (ohne Abwanderung nach Geld, ohne `ww < 2`) | 0,71 | 0,98 | 0,98 |
+| mit `ww < 2`, ohne Abwanderung nach Geld | 0,71 | 0,75 | 0,91 |
+| mit Abwanderung nach Geld, ohne `ww < 2` | 1,25 | 0,95 | 0,91 |
+| 5fd554f (beides) | 1,24 | 0,89 | 0,89 |
+
+  - Euer `ww < 2` senkt die Dauerkrise ohne die Abwanderung bei Seed 6 und 7 (0,98 → 0,75 und 0,91). Mit der Abwanderung springt Seed 5 auf 1,24.
+  - Mit vier weiteren Seeds (8 bis 11), beide mit `ww < 2`: mit Abwanderung 0,64 / 0,89 / 0,85 / 0,95, ohne 0,80 / 0,65 / 0,91 / 1,02. Über alle sieben Seeds im Mittel 0,91 mit und 0,82 ohne Abwanderung, je Seed mal höher, mal tiefer.
+  - Einen festen Effekt der Abwanderung sehe ich darin nicht, sondern eine Streuung von 0,64 bis 1,25 je Seed. Die Grenze 1 liegt mitten darin: Ohne Abwanderung ist Seed 11 mit 1,02 rot.
+  - Vorschlag: wie bei der Langzeit-Spannung über mehrere Seeds oder Saisons mitteln, oder die Grenze an der Streuung messen. Die Entscheidung liegt bei euch.
+- **T30.2, Konkurrent (offen, Ursache gefunden):** Seed 5 76 %, Seed 6 50 % von 18 (genau wie in Lauf 29 und 30), Seed 7 71 % (Lauf 30: 59 %). Mit Seed 8 bis 11: 61, 65, 71, 53 %. Grün sind also 3 von 7 Seeds.
+  - Nachbau von Nr. 14 mit dem Verlauf je Woche (wie in Lauf 30): Die Stimmung fällt nach der Schonfrist jetzt um etwa 3 je Woche statt 1 bis 2. Die Fälle ohne Gesprächswunsch enden bei 39 bis 49 statt 44 bis 55, die meisten mit Stufe 1.
+  - Der Grund ist die Treppe in `wechselwunschWoche`: Stufe 1 kommt nach zwei Wochen unter 45, Stufe 2 nach zwei weiteren Wochen unter 40 (`RKA.wechsel.grummeln` [45,2], `gespraech` [40,2]). Wer bei 61 bis 62 startet und drei Spiele Schonfrist hat, ist mit −3 je Woche erst im zehnten Spiel unter 40. Für Stufe 2 fehlt dann eine Woche.
+  - Gegenprobe im Nachbau, der mit 0 und −2 genau die Testwerte trifft (76/50/59 und 76/50/71): Mit `proSpiel` −3 ergeben Seed 5 bis 11 82, 89, 82, 94, 76, 88, 82 %, alle grün. −4 bringt gegenüber −3 nichts mehr (82/89/82).
+  - Dieselbe Kopie mit −3, volle `kabine`, Seed 5 bis 11: Konkurrent überall grün (76 bis 94 %), aber die Dauerkrise steigt auf 1,13 / 1,11 / 1,02 / 0,82 / 0,87 / 0,98 / 0,98 (mit −2: 1,24 / 0,89 / 0,89 / 0,64 / 0,89 / 0,85 / 0,95). Im Mittel 0,99 statt 0,91, rot bei Seed 5, 6 und 7.
+  - −3 löst also Nr. 14 und verschärft Nr. 1. Andere Wege wären ein späterer Start der Stimmung (nicht das Ziel als Stammspieler) oder kürzere Wartezeiten in der Treppe nur für den Konkurrenten. Das habe ich nicht gemessen.
+- **T29.2, Wechsel mit Ablöse:** Auf f259e2c alle zehn Saisons grün (15 bis 37). Auf 5fd554f ist 2032 mit nur 13 rot, die übrigen Saisons haben 17 bis 40.
+  - Gegenprobe `welt 10` in der Kopie ohne Abwanderung nach Geld: Dort sind 2031 mit 12 und 2034 mit 13 rot. An der Abwanderung liegt es also nicht, die Zahl schwankt um die Grenze.
+  - Gelistet zum Sommerbeginn ab 2030: 78 bis 97 (Lauf 30: 62 bis 83). Das sind, wie von euch erwartet, etwas mehr.
+- **T31.3 (neu, Test), Ausgewogene Kader 7,3 %** (4 von 55, Grenze 5 %): Die Prüfung nimmt nur die letzte Saison, der Wert schwankt aber je Saison stark.
+  - 5fd554f: 9, 7, 7, 7, 4, 5, 2, 2, 5, 7 %.
+  - f259e2c: 15, 11, 13, 4, 0, 2, 4, 4, 4, 0 %.
+  - 5fd554f ohne Abwanderung nach Geld: 15, 11, 7, 5, 0, 2, 2, 4, 2, 2 %.
+  - Im Mittel der letzten fünf Saisons ergibt das 4,2 / 2,8 / 2,4 %, alle unter 5 %. Vorschlag wie bei T25.1 (Langzeit-Spannung): das Mittel der letzten fünf Saisons prüfen.
+- **T28.1, `spielermodell`:** Spanne der 2. Liga 2,4 (69,7 → 72,1, Grenze 2). Auf f259e2c lag sie bei 2,0 (gerundet, rot), dort war zusätzlich die 1. Liga mit 1,5 rot (77,3 → 78,8, gerundet). Auf 5fd554f ist die 1. Liga grün (Spanne 1,2).
+- **T31.4 (neu, Randwert), `disziplin` Nr. 2:** Hitzköpfe 1,70, also knapp über der Grenze 1,7 und auf 1,70 gerundet. In den Läufen 25 bis 30 und auf f259e2c lag der Wert bei 1,39 bis 1,66. Vermutlich Streuung.
+- **T31.5 (neu, einmalig), `ui-zwei-saisons`:** „TESTFEHLER page.selectOption: Timeout 30000ms exceeded“ am Sa 18.12.2027 (W24, Verträge verlängern, Feld `#ext`). Zweimal wiederholt, einmal in einer Kopie mit einer Ausgabe für den Fall, dass `#ext` fehlt, und einmal ohne jede Änderung: beide Male grün und ohne Probleme. Der Verlauf war jedes Mal ein anderer, zum Beispiel die Entlassung in W46, W47 und W9. Der Test läuft also trotz Seed 4711 nicht gleich. Nicht nachvollziehbar, ich beobachte das.
+- **T26.4, `finanzmodell 3`:** 4 ✓, 5 ✗ (f259e2c: 5 ✓, 4 ✗; Lauf 30: 7 ✓, 2 ✗).
+  - Die 1. Liga liegt in allen drei Saisons unter dem Ziel (9,4 / 8,9 / 8,2 Mio., Ziel 11 ± 1,5).
+  - Die übrigen Werte springen zwischen den Läufen stark, zum Beispiel die 2. Liga 2028: −1,7 (Lauf 30), −3,5 (f259e2c), +0,5 (5fd554f).
+- **Zur Einordnung, nicht neu:** Mit den zusätzlichen Seeds in `kabine` waren auch Prüfungen rot, die von all dem unabhängig sind. Bei Seed 8 der Bankplatz (57 % von 400, verlangt 60 bis 80 %), bei Seed 10 die Formkrise (10 % gegen 30 %). Beides gilt mit −2 und mit −3 gleich.
+
+**welt 10**, wörtlich (Konten, Wechsel mit Ablöse, Ausgewogene Kader):
+
+```
+✓ Saison 2026: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.1 Mrd. (Ø 38.1 Mio. je Verein, reichster FC Bayern München 555.6 Mio., 9 im Minus), Jahreseinnahmen 3.1 Mrd., Faktor 0.67 · Veränderung aller Konten +1295.8 Mio.: Ausland +868.0, Europapokal +286.2, Liga +192.3, Transfers -150.9, Pokal +94.5, Eröffnung +5.6, Strafen +0.0, TV-Raten +0.0, Insolvenz +0.0, Leihen +0.0, Rest +0.0
+✓ Saison 2027: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.7 Mrd. (Ø 49.3 Mio. je Verein, reichster Borussia Dortmund 432.8 Mio., 11 im Minus), Jahreseinnahmen 3.2 Mrd., Faktor 0.86 · Veränderung aller Konten +594.9 Mio.: Überschuss -987.6, Ausland +979.9, Europapokal +327.8, Liga +231.7, Pokal +109.5, Transfers -45.9, Bauen -37.0, Insolvenz +6.4, Eröffnung +5.2, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest +0.0
+✓ Saison 2028: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.8 Mrd. (Ø 51.3 Mio. je Verein, reichster Borussia Dortmund 433.3 Mio., 11 im Minus), Jahreseinnahmen 3.3 Mrd., Faktor 0.86 · Veränderung aller Konten +91.5 Mio.: Überschuss -1402.8, Ausland +1064.0, Europapokal +321.2, Liga +169.0, Bauen -145.1, Pokal +108.7, Transfers -107.7, Insolvenz +8.2, Eröffnung +5.7, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest +65.1
+✓ Saison 2029: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.6 Mrd. (Ø 46.5 Mio. je Verein, reichster FC Bayern München 340.5 Mio., 13 im Minus), Jahreseinnahmen 3.3 Mrd., Faktor 0.78 · Veränderung aller Konten -255.1 Mio.: Überschuss -1514.9, Ausland +1002.1, Europapokal +308.5, Transfers -125.1, Pokal +116.6, Bauen -86.3, Liga +30.3, Eröffnung +5.5, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Insolvenz +0.0, Leihen +0.0, Rest +3.3
+✓ Saison 2030: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.8 Mrd. (Ø 50.3 Mio. je Verein, reichster FC Bayern München 414.2 Mio., 13 im Minus), Jahreseinnahmen 3.3 Mrd., Faktor 0.83 · Veränderung aller Konten +215.3 Mio.: Überschuss -1298.8, Ausland +1040.7, Europapokal +363.8, Pokal +112.7, Bauen -95.1, Liga +45.2, Insolvenz +32.6, Eröffnung +5.5, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Transfers +0.0, Leihen +0.0, Rest +3.7
+✓ Saison 2031: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.4 Mrd. (Ø 44.3 Mio. je Verein, reichster FC Bayern München 452.9 Mio., 14 im Minus), Jahreseinnahmen 3.3 Mrd., Faktor 0.73 · Veränderung aller Konten -337.9 Mio.: Überschuss -1500.9, Ausland +808.8, Europapokal +400.9, Transfers -161.6, Pokal +115.4, Bauen -94.0, Liga +64.9, Insolvenz +16.0, Eröffnung +5.4, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest +2.4
+✓ Saison 2032: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.5 Mrd. (Ø 46.2 Mio. je Verein, reichster FC Bayern München 387.8 Mio., 15 im Minus), Jahreseinnahmen 3.4 Mrd., Faktor 0.75 · Veränderung aller Konten +100.6 Mio.: Überschuss -1225.5, Ausland +774.2, Europapokal +304.3, Liga +191.6, Pokal +127.9, Bauen -74.4, Transfers -24.2, Insolvenz +12.4, Eröffnung +5.4, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest +3.9
+✓ Saison 2033: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.5 Mrd. (Ø 44.7 Mio. je Verein, reichster Bayer 04 Leverkusen 371.5 Mio., 19 im Minus), Jahreseinnahmen 3.4 Mrd., Faktor 0.73 · Veränderung aller Konten -85.2 Mio.: Überschuss -1299.1, Ausland +748.8, Europapokal +337.6, Liga +173.0, Pokal +119.0, Bauen -94.6, Transfers -92.0, Insolvenz +11.9, Eröffnung +5.8, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest -0.6
+✓ Saison 2034: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.6 Mrd. (Ø 47.7 Mio. je Verein, reichster FC Bayern München 582.8 Mio., 16 im Minus), Jahreseinnahmen 3.4 Mrd., Faktor 0.77 · Veränderung aller Konten +163.3 Mio.: Überschuss -1308.2, Ausland +777.5, Europapokal +384.9, Liga +231.6, Pokal +116.6, Bauen -53.1, Insolvenz +50.2, Transfers -46.9, Eröffnung +5.7, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Leihen +0.0, Rest +0.0
+✓ Saison 2035: Konten der Computer-Vereine zusammen höchstens so hoch wie ihre erwarteten Jahreseinnahmen (vorläufig, K23: Start etwa ein Fünftel): Konten 2.3 Mrd. (Ø 42.2 Mio. je Verein, reichster Bayer 04 Leverkusen 335.4 Mio., 17 im Minus), Jahreseinnahmen 3.4 Mrd., Faktor 0.68 · Veränderung aller Konten -304.8 Mio.: Überschuss -1396.1, Europapokal +447.0, Ausland +417.3, Liga +265.4, Transfers -140.3, Pokal +121.2, Bauen -71.3, Insolvenz +43.0, Eröffnung +5.5, Supercup +5.0, Strafen +0.0, TV-Raten +0.0, Rest -1.7
+```
+
+```
+✓ Saison 2026: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 40 mit Ablöse (Sommer 33, Winter 7; Käufer aus Liga 1/2/3: 8/14/18), 9 aus dem Ausland, 16 Vereinslose, 9 Vereine im Minus zum Saisonende · Sommerbeginn: 55 von 55 Vereinen mit Budget, zusammen 461.3 Mio., 178 Spieler gelistet · Winterbeginn: 53 von 55 Vereinen mit Budget, zusammen 585.0 Mio., 155 Spieler gelistet
+✓ Saison 2027: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 24 mit Ablöse (Sommer 21, Winter 3; Käufer aus Liga 1/2/3: 10/12/2), 5 aus dem Ausland, 29 Vereinslose, 11 Vereine im Minus zum Saisonende · Sommerbeginn: 49 von 55 Vereinen mit Budget, zusammen 652.0 Mio., 155 Spieler gelistet · Winterbeginn: 48 von 55 Vereinen mit Budget, zusammen 732.5 Mio., 153 Spieler gelistet
+✓ Saison 2028: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 27 mit Ablöse (Sommer 23, Winter 4; Käufer aus Liga 1/2/3: 15/8/4), 6 aus dem Ausland, 26 Vereinslose, 11 Vereine im Minus zum Saisonende · Sommerbeginn: 48 von 55 Vereinen mit Budget, zusammen 717.2 Mio., 141 Spieler gelistet · Winterbeginn: 50 von 55 Vereinen mit Budget, zusammen 786.4 Mio., 144 Spieler gelistet
+✓ Saison 2029: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 24 mit Ablöse (Sommer 20, Winter 4; Käufer aus Liga 1/2/3: 12/6/6), 4 aus dem Ausland, 28 Vereinslose, 13 Vereine im Minus zum Saisonende · Sommerbeginn: 46 von 55 Vereinen mit Budget, zusammen 721.2 Mio., 111 Spieler gelistet · Winterbeginn: 46 von 55 Vereinen mit Budget, zusammen 737.5 Mio., 113 Spieler gelistet
+✓ Saison 2030: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 29 mit Ablöse (Sommer 25, Winter 4; Käufer aus Liga 1/2/3: 10/6/13), 0 aus dem Ausland, 25 Vereinslose, 13 Vereine im Minus zum Saisonende · Sommerbeginn: 43 von 55 Vereinen mit Budget, zusammen 695.3 Mio., 78 Spieler gelistet · Winterbeginn: 48 von 55 Vereinen mit Budget, zusammen 761.0 Mio., 90 Spieler gelistet
+✓ Saison 2031: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 21 mit Ablöse (Sommer 19, Winter 2; Käufer aus Liga 1/2/3: 5/12/4), 6 aus dem Ausland, 20 Vereinslose, 14 Vereine im Minus zum Saisonende · Sommerbeginn: 45 von 55 Vereinen mit Budget, zusammen 703.6 Mio., 85 Spieler gelistet · Winterbeginn: 45 von 55 Vereinen mit Budget, zusammen 668.7 Mio., 87 Spieler gelistet
+✗ Saison 2032: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 13 mit Ablöse (Sommer 10, Winter 3; Käufer aus Liga 1/2/3: 7/2/4), 2 aus dem Ausland, 26 Vereinslose, 15 Vereine im Minus zum Saisonende · Sommerbeginn: 41 von 55 Vereinen mit Budget, zusammen 685.7 Mio., 84 Spieler gelistet · Winterbeginn: 42 von 55 Vereinen mit Budget, zusammen 686.5 Mio., 89 Spieler gelistet
+✓ Saison 2033: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 17 mit Ablöse (Sommer 15, Winter 2; Käufer aus Liga 1/2/3: 6/5/6), 8 aus dem Ausland, 25 Vereinslose, 19 Vereine im Minus zum Saisonende · Sommerbeginn: 40 von 55 Vereinen mit Budget, zusammen 698.1 Mio., 97 Spieler gelistet · Winterbeginn: 39 von 55 Vereinen mit Budget, zusammen 687.0 Mio., 88 Spieler gelistet
+✓ Saison 2034: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 17 mit Ablöse (Sommer 13, Winter 4; Käufer aus Liga 1/2/3: 6/8/3), 4 aus dem Ausland, 22 Vereinslose, 16 Vereine im Minus zum Saisonende · Sommerbeginn: 37 von 55 Vereinen mit Budget, zusammen 679.8 Mio., 86 Spieler gelistet · Winterbeginn: 39 von 55 Vereinen mit Budget, zusammen 710.5 Mio., 100 Spieler gelistet
+✓ Saison 2035: mindestens 15 Wechsel mit Ablöse unter Computer-Vereinen (wie tests/transfers.js): 22 mit Ablöse (Sommer 17, Winter 5; Käufer aus Liga 1/2/3: 4/13/5), 5 aus dem Ausland, 25 Vereinslose, 17 Vereine im Minus zum Saisonende · Sommerbeginn: 41 von 55 Vereinen mit Budget, zusammen 715.4 Mio., 84 Spieler gelistet · Winterbeginn: 42 von 56 Vereinen mit Budget, zusammen 620.9 Mio., 98 Spieler gelistet
+```
+
+```
+✗ Ausgewogene Kader: keine Gruppe unbesetzt, höchstens 5 % der Vereine mit mehr als 2 Spielern Überhang je Gruppe (K31 §10): 4 von 55 Vereinen, 7.3 %, unbesetzte Gruppen 0
+```
+
+**kabine**, Seed 5, 6 und 7 (Dauerkrise, Konkurrent nach zehn Spielen, Tribüne, Bedeutungslose Spiele):
+
+```
+Seed 5:
+✗ Keine Dauerkrise: im Schnitt höchstens ein offizieller Wechselwunsch je Kader und Saison (Computer-Vereine): 1.24 (höchstens 9 in einem Verein)
+✓ Konkurrent: Wer zehn Spiele hinter seinem Rivalen sitzt, erreicht den Gesprächswunsch (mindestens 70 % der Fälle): 76 % von 17, Zähler 10
+✓ Tribüne: Wer zum Kader zählt (ab Rotation) und nicht im Spieltagskader steht, verliert −2 je Spiel, eine Diva −4. Auf der Bank nichts: -2.0 und -4.0
+✓ Tribüne: Ein Spieler, den du auf die Tribüne setzt, kommt nicht auf die Bank
+✗ Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne): 2.0 und -4.0
+Seed 6:
+✓ Keine Dauerkrise: im Schnitt höchstens ein offizieller Wechselwunsch je Kader und Saison (Computer-Vereine): 0.89 (höchstens 4 in einem Verein)
+✗ Konkurrent: Wer zehn Spiele hinter seinem Rivalen sitzt, erreicht den Gesprächswunsch (mindestens 70 % der Fälle): 50 % von 18, Zähler 10
+✓ Tribüne: Wer zum Kader zählt (ab Rotation) und nicht im Spieltagskader steht, verliert −2 je Spiel, eine Diva −4. Auf der Bank nichts: -2.0 und -4.0
+✓ Tribüne: Ein Spieler, den du auf die Tribüne setzt, kommt nicht auf die Bank
+✓ Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne): 2.0 und -2.0
+Seed 7:
+✓ Keine Dauerkrise: im Schnitt höchstens ein offizieller Wechselwunsch je Kader und Saison (Computer-Vereine): 0.89 (höchstens 8 in einem Verein)
+✓ Konkurrent: Wer zehn Spiele hinter seinem Rivalen sitzt, erreicht den Gesprächswunsch (mindestens 70 % der Fälle): 71 % von 17, Zähler 10
+✓ Tribüne: Wer zum Kader zählt (ab Rotation) und nicht im Spieltagskader steht, verliert −2 je Spiel, eine Diva −4. Auf der Bank nichts: -2.0 und -4.0
+✓ Tribüne: Ein Spieler, den du auf die Tribüne setzt, kommt nicht auf die Bank
+✗ Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne): 2.0 und -4.0
+```
+
+**sommer**, **spielermodell** (Gleichgewicht), **disziplin** Nr. 2:
+
+```
+✓ Kondition beim Auftakt nach 3 Wochen Urlaub und Laufplan: 65–75: 69.7
+✓ Kondition zum ersten Ligaspiel nach der Vorbereitung: 80–88: 83.2
+✓ Urlaubswahl: nach 2 Wochen Urlaub tragen belastete Stammspieler deutlich mehr Saisonbelastung in die neue Saison: 26.2 gegen 0.0
+✓ Urlaubswahl: nach 10 Ligaspielen erholen sie sich nach 2 Wochen Urlaub langsamer als nach 4: Erholung ×0.968 gegen ×1.000
+✓ Urlaubswahl: kurzer Urlaub bringt mehr Kondition zum Auftakt: 72.3 gegen 63.3
+✓ Gleichgewicht 1. Liga: Schnitt der besten 14 schwankt höchstens 1.5: 77.3 → 78.2 → 78.4 → 78.2 → 78.0 → 78.5
+✗ Gleichgewicht 2. Liga: Schnitt der besten 14 schwankt höchstens 2: 69.7 → 70.2 → 71.5 → 71.6 → 72.1 → 71.1
+✓ Gleichgewicht 3. Liga: Schnitt der besten 14 schwankt höchstens 2.5: 65.5 → 66.2 → 67.2 → 67.4 → 66.7 → 66.7
+✗ Hitzköpfe sehen 1,3- bis 1,7-mal so viele Karten: 1.70 (370 Karten in 1136 Spielen)
+```
+
+**finanzmodell 3** (Saldo gegen das Ziel):
+
+```
+✗ Saldo 1. Liga Saison 2026: 9.4 Mio je Verein (Ziel 11.0 Mio ± 1.5) · TV 49.8 Mio, Werbung/Sonstiges 63.5 Mio, Spieltag 24.4 Mio, Gehalt+Stab 76.2 Mio (Kader 28.5 Spieler, Ø Gehalt 2.57 Mio, Ø Stärke 73.6), Betrieb 1.5 Mio, Verwaltung 49.3 Mio
+✓ Saldo 2. Liga Saison 2026: 0.8 Mio je Verein (Ziel 0.0 Mio ± 1.5) · TV 12.4 Mio, Werbung/Sonstiges 10.9 Mio, Spieltag 9.7 Mio, Gehalt+Stab 18.8 Mio (Kader 29.0 Spieler, Ø Gehalt 0.64 Mio, Ø Stärke 65.7), Betrieb 1.0 Mio, Verwaltung 11.0 Mio
+✓ Saldo 3. Liga Saison 2026: -1.7 Mio je Verein (Ziel -1.0 Mio ± 1.5) · TV 1.3 Mio, Werbung/Sonstiges 4.8 Mio, Spieltag 4.5 Mio, Gehalt+Stab 8.3 Mio (Kader 28.6 Spieler, Ø Gehalt 0.29 Mio, Ø Stärke 61.0), Betrieb 0.7 Mio, Verwaltung 1.8 Mio
+✗ Saldo 1. Liga Saison 2027: 8.9 Mio je Verein (Ziel 11.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +0.8, Spieltag +1.0, Gehalt+Stab +2.0 (Kader 28.5 → 28.3 Spieler, Ø Gehalt 2.57 → 2.71 Mio, Ø Stärke 73.6 → 74.4), Betrieb +0.1, Verwaltung +0.4, Jugend +0.0 · abgestiegen 0, aufgestiegen 3 (Saldo 19.9 Mio, Ø Gehalt 1.09 Mio), geblieben 15 (Saldo 6.6 Mio, Ø Gehalt 3.05 Mio)
+✗ Saldo 2. Liga Saison 2027: 1.7 Mio je Verein (Ziel 0.0 Mio ± 1.5) · gegenüber Vorsaison: TV −0.0, Werbung/Sonstiges −0.1, Spieltag +0.4, Gehalt+Stab −0.5 (Kader 29.0 → 28.6 Spieler, Ø Gehalt 0.64 → 0.63 Mio, Ø Stärke 65.7 → 66.5), Betrieb −0.0, Verwaltung −0.0, Jugend +0.0 · abgestiegen 3 (Saldo 3.9 Mio, Ø Gehalt 0.68 Mio), aufgestiegen 3 (Saldo 4.8 Mio, Ø Gehalt 0.47 Mio), geblieben 12 (Saldo 0.4 Mio, Ø Gehalt 0.67 Mio)
+✓ Saldo 3. Liga Saison 2027: -2.1 Mio je Verein (Ziel -1.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges −0.3, Spieltag −0.4, Gehalt+Stab −0.2 (Kader 28.6 → 28.1 Spieler, Ø Gehalt 0.29 → 0.28 Mio, Ø Stärke 61.0 → 61.4), Betrieb −0.1, Verwaltung −0.1, Jugend +0.0 · abgestiegen 3 (Saldo -2.0 Mio, Ø Gehalt 0.32 Mio), aufgestiegen 4 (Saldo -3.0 Mio, Ø Gehalt 0.25 Mio), geblieben 13 (Saldo -1.9 Mio, Ø Gehalt 0.29 Mio)
+✗ Saldo 1. Liga Saison 2028: 8.2 Mio je Verein (Ziel 11.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +4.0, Spieltag −0.0, Gehalt+Stab +3.0 (Kader 28.3 → 27.8 Spieler, Ø Gehalt 2.71 → 2.89 Mio, Ø Stärke 74.4 → 74.3), Betrieb −0.1, Verwaltung +1.7, Jugend +0.0 · abgestiegen 0, aufgestiegen 2 (Saldo 17.0 Mio, Ø Gehalt 0.92 Mio), geblieben 16 (Saldo 7.1 Mio, Ø Gehalt 3.15 Mio)
+✓ Saldo 2. Liga Saison 2028: 0.5 Mio je Verein (Ziel 0.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +0.2, Spieltag +0.6, Gehalt+Stab +1.9 (Kader 28.6 → 28.4 Spieler, Ø Gehalt 0.63 → 0.71 Mio, Ø Stärke 66.5 → 66.9), Betrieb +0.0, Verwaltung +0.1, Jugend +0.0 · abgestiegen 2 (Saldo -1.4 Mio, Ø Gehalt 1.13 Mio), aufgestiegen 3 (Saldo -0.8 Mio, Ø Gehalt 0.47 Mio), geblieben 13 (Saldo 1.0 Mio, Ø Gehalt 0.70 Mio)
+✗ Saldo 3. Liga Saison 2028: -2.6 Mio je Verein (Ziel -1.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +0.2, Spieltag +0.7, Gehalt+Stab +1.2 (Kader 28.1 → 27.9 Spieler, Ø Gehalt 0.28 → 0.33 Mio, Ø Stärke 61.4 → 62.7), Betrieb +0.1, Verwaltung +0.1, Jugend +0.0 · abgestiegen 3 (Saldo -2.6 Mio, Ø Gehalt 0.52 Mio), aufgestiegen 4 (Saldo -3.5 Mio, Ø Gehalt 0.23 Mio), geblieben 13 (Saldo -2.2 Mio, Ø Gehalt 0.32 Mio)
+```
+
+**fans** (L5, Dauerkarten), **finanzen** (L4), **vorbereitung** (neun Punkte), **karten** (Katalog):
+
+```
+✓ Dauerkarten: Anteil, Verkauf beim ersten Ligaheimspiel, Einnahmen auch bei kleiner Nachfrage, Rabatt danach fest, Fanstimmung: Anteil 0.600 / 0.650 / 0.900, Preise 0.00 → 2.00, verkauft 22555, Dauerkarten 521020, Einzelkarten 0
+✓ Fan-Stimmen: drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, Spielstand unberührt, Liebling genannt, Protest zuerst, abschaltbar: 3 Beiträge, gleich true, Liebling true, Namen true, Protest true, Karte true, aus true
+✓ Fan-Stimmen: Derby in zwei Tagen gibt einen Beitrag mit dem Gegner, in neun Tagen noch nicht: FC Bayern München gegen 1. FC Nürnberg: erkannt, Beitrag Derby gegen 1. FC Nürnberg! Die ganze Stadt wartet darauf., in neun Tagen noch keiner
+✓ Investor: nur mit Schalter, ab dem 5. Ligaspiel, Preis aus der Bewertung, 49 % mit Geld, Fans −10 und Mitsprache, höchstens 49 %, nicht im Nebenziel, 20 % ohne Mitsprache: Schalter true/true, früh true, Bewertung true, Text true, Geld true (92100000), Fans -10, Mitsprache true, einmal true, 50+1 true, Nebenziel true, 20 % true
+✓ Liste: am Spielstart aktiv, neun Punkte (seit K25a mit Trikotvorstellung, seit 28.11. mit Dauerkarten, ohne Wahl Standard), Werbeverträge offen, nach der Wahl der Brust noch offen (Ausrüster, Ärmel), nach allen erledigt: sommer:offen, sponsor:offen, trikot:offen, dauerkarten:auto, testspiele:offen, kader:ja, kapitaen:auto, ziel:auto, eroeffnung:auto
+✓ Katalog: nur erlaubte Wirkungen und Platzhalter, jeder Auslöser vorhanden, Entscheidungen mit 2–3 Optionen und gültiger Voreinstellung, Folgekarten vorhanden: 94 Karten
+```
+
+
 ## Lauf 30, 28.11.2026 nachmittags: popolupo-gq-korrekturen cba66b7 (Jahresabschluss 0,3/0,8, 2. Liga 20 %, Gespräch 65 %, Konkurrent 1,5, Zufall je Spieler, GQ1)
 
 Alle Tests auf eurem neuesten Stand, in einer Kopie, am Zweig nichts geändert. Dazu wie gewünscht `kabine` mit Seed 6 und 7, `node tests/finanzmodell.js 3` und `tests/desktop.js` (11 ✓). **55 grün, 4 rot**, die Zusatzläufe nicht mitgezählt (Lauf 29: 52 grün, 7 rot). Die Claude-Zweige enthalten jetzt euren Stand cba66b7 (zusammengeführt ohne Konflikt).
