@@ -427,4 +427,5 @@ Nach K15 §12 Nr. 20 („Gespräche mit dem Vorstand“), mit der Glaubwürdigke
 - **Zusage:** 40 % + 1 % je Punkt Vertrauen über 50 + 0,5 % je Punkt Ruf über 30 − 2 % je Punkt Sparsamkeit des Präsidenten über 10. Bei Glaubwürdigkeit unter 40 halb so viel. Zwischen 5 und 90 %, eigener Strom.
 - **Zugesagt:** Das Transferbudget steigt bis Saisonende um 20 % (zusammen mit dem Faktor aus dem Zielgespräch).
 - **Abgelehnt:** Vertrauen −3.
-- **Noch nicht:** Gehaltsrahmen verhandeln, Gespräch über einen Stadionausbau.
+- **Gehaltsrahmen seit 29.11.2026 (popolupo, vorläufig, GESCHÄTZT):** Statt mehr Transferbudget kannst du einen größeren Gehaltsrahmen beantragen, im selben einen Gespräch je Saison. Zusage 10 Punkte seltener (Gehälter binden länger), zugesagt +10 % bis Saisonende, nur für deinen Verein (`bgGehaltFaktor` in `gehaltsRahmen`). Das hilft bei der Freigabe von Verträgen und beim Nebenziel „Kader“. Werte `budgetgespraech.gehaltPlus` und `gehaltSchwerer`, Test `tests/vorstand.js` Nr. 19b.
+- **Noch nicht:** Gespräch über einen Stadionausbau.

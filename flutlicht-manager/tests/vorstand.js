@@ -214,6 +214,15 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const b=welt();b.S.trust=50;b.W.ev('bgChance=function(){return 0;}');b.F.budgetGespraech();const nein=b.S.bg&&b.S.bg.ok===0&&b.S.trust===50+B.abgelehnt&&b.ev('zgBudgetFaktor')()===1;
   pruef(Math.abs(c0-B.basis)<1e-9&&Math.abs(c1-B.basis*B.glaubFaktor)<1e-9&&ja&&einmal&&nein,'Budgetgespräch: Chance, Zusage mit mehr Budget, einmal je Saison, Ablehnung kostet Vertrauen',
     `Chance ${c0.toFixed(2)} / bei wenig Glaubwürdigkeit ${c1.toFixed(2)}, zugesagt ${ja}, einmal ${einmal}, abgelehnt ${nein}`);}
+// 19b. Budgetgespräch über den Gehaltsrahmen (K28 §5.14, 29.11., noch nie gelaufen): Zusage um gehaltSchwerer seltener; zugesagt Gehaltsrahmen × 1,1 nur für deinen Verein,
+//      das Transferbudget bleibt; danach kein zweites Gespräch in der Saison
+{const w=welt(),B=w.B.budgetgespraech,{S,F,ev}=w,t=ev('myT()'),o=S.teams.find(x=>x.id!==S.my&&x.lg===t.lg),GR=ev('gehaltsRahmen'); /* const, also über ev, nicht F */w.W.ev('praesident=function(){return{geduld:10,ehrgeiz:10,sparsam:10};}');S.trust=50;S.ruf=w.B.ruf.start;t.glaub=60;
+  const ct=F.bgChance('transfer'),cg=F.bgChance('gehalt'),r0=GR(t),o0=GR(o),f0=ev('zgBudgetFaktor')();
+  w.W.ev('bgChance=function(){return 1;}');F.budgetGespraech('gehalt');
+  const ja=S.bg&&S.bg.ok===1&&S.bg.art==='gehalt'&&Math.abs(GR(t)-Math.round(r0*(1+B.gehaltPlus)))<=1&&GR(o)===o0&&ev('zgBudgetFaktor')()===f0;
+  F.budgetGespraech('transfer');const einmal=S.bg.art==='gehalt'&&ev('zgBudgetFaktor')()===f0;
+  pruef(Math.abs(ct-cg-B.gehaltSchwerer)<1e-9&&ja&&einmal,'Budgetgespräch über den Gehaltsrahmen: seltener zugesagt, Rahmen +10 % nur für dich, Transferbudget unverändert, einmal je Saison',
+    `Chance ${ct.toFixed(2)} / ${cg.toFixed(2)}, Rahmen ${r0} → ${GR(t)}, anderer Verein ${o0} → ${GR(o)}, zugesagt ${ja}, einmal ${einmal}`);}
 
 // U12m. Mitglieder als Stimmen (K28 §5.12): Die Fanstimmung zählt bei der Präsidentenwahl ohne Mitglieder halb, bei einem Mitglied je Platz einfach,
 //       ab zwei je Platz anderthalbfach (höchstens). Wirkung: Unterschied der Chance zwischen Fanstimmung 70 und 50.

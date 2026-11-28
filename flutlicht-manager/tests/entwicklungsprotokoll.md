@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Budgetgespräch über den Gehaltsrahmen (Zweig `mitarbeit/popolupo-k28-gehaltsrahmen`, auf t31-feinschliff b792add)
+
+- Im Budgetgespräch (Büro, einmal je Saison) kannst du jetzt statt mehr Transferbudget einen größeren Gehaltsrahmen beantragen: +10 % bis Saisonende, nur für deinen Verein. Die Zusage kommt 10 Punkte seltener.
+- Derselbe eigene Zufallsstrom und ein Wurf wie bisher. Ohne Gespräch ändert sich nichts, Computer-Vereine sind nicht betroffen.
+- **Bitte:** `vorstand` (neu Nr. 19b). Lauf 32 kann gern gleich auf diesem Zweig laufen, er enthält t31-feinschliff.
+
 ### 29.11.2026: Lauf 31 übernommen (Zweig `mitarbeit/popolupo-t31-feinschliff`, auf k02-scouting-stufe 2da26e9 und `claude/compassionate-galileo-bsbua4` f1916ae)
 
 Danke für Lauf 31 und besonders für die Trennung in Kopien. Erledigt sind Kondition (83,2), Tempo, Konten, Tribüne und die neuen Teile L4, L5 und Dauerkarten. Geändert (alles vorläufig):

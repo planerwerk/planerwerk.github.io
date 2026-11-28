@@ -146,7 +146,7 @@ const kiTransferSperre=t=>!!t&&t.id!==S.my&&t.lzSperre!=null&&t.lzSperre>=S.seas
 // ---------- K23d (§5.3, §5.5f): Budgets vom Vorstand ----------
 // Erwartete Einnahmen einer Saison ohne Transfers und Prämien: Liga-Modell wie bei den Computer-Vereinen (TV, Sponsor, Sonstiges, Heimspiele zum Erwartungswert)
 function erwarteteEinnahmen(t){const n=(S.fx[t.lg]||[]).length||34;return Math.round(n*(tvGeld(t)+sponsorBasis(t)+sonstigeEinnahmen(t))+n/2*kiHeimEinnahmen(t,null,false,true));} // neutrale Form (1,4 Punkte je Spiel), damit der Rahmen nicht von Woche zu Woche schwankt
-const gehaltsRahmen=t=>Math.round(erwarteteEinnahmen(t)*RFP.budget.gehaltAnteil);
+const gehaltsRahmen=t=>Math.round(erwarteteEinnahmen(t)*RFP.budget.gehaltAnteil*bgGehaltFaktor(t)); // bgGehaltFaktor: zugesagtes Budgetgespräch über den Gehaltsrahmen, nur dein Verein (K28 §5.14)
 const gehaltsSumme=t=>squad(t.id).reduce((s,p)=>s+p.sal,0)+stabGehaelter(t.id);
 // Anteil am Rahmen (1 = genau ausgeschöpft). Über RFP.budget.sperreAb: keine Käufe (offer, kiMarkt), über 1: Vertrauen sinkt (vorstandWoche)
 const rahmenAnteil=t=>gehaltsSumme(t)/Math.max(1,gehaltsRahmen(t));

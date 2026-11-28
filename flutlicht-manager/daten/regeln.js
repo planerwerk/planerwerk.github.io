@@ -1247,7 +1247,7 @@ const REGELN={
     // Budgetgespräch (K28, K15 §12 Nr. 20, U12l, 22.11., GESCHÄTZT): einmal je Saison mehr Transferbudget beantragen. Zusage mit basis + jeVertrauen × (Vertrauen − 50)
     // + jeRuf × (Ruf − Startruf) − jeSparsam × (Sparsamkeit des Präsidenten − 10), bei Glaubwürdigkeit unter glaubUnter × glaubFaktor, in grenzen (eigener Strom).
     // Zugesagt: Transferbudget × (1 + plus) bis Saisonende. Abgelehnt: Vertrauen abgelehnt.
-    budgetgespraech:{basis:0.4,jeVertrauen:0.01,jeRuf:0.005,jeSparsam:0.02,vertrauenMitte:50,sparsamMitte:10,glaubUnter:40,glaubFaktor:0.5,grenzen:[0.05,0.9],plus:0.2,abgelehnt:-3}, // Mitten seit Prüfung DW9
+    budgetgespraech:{basis:0.4,jeVertrauen:0.01,jeRuf:0.005,jeSparsam:0.02,vertrauenMitte:50,sparsamMitte:10,glaubUnter:40,glaubFaktor:0.5,grenzen:[0.05,0.9],plus:0.2,abgelehnt:-3,gehaltPlus:0.1,gehaltSchwerer:0.1}, // Mitten seit Prüfung DW9; gehaltPlus und gehaltSchwerer (29.11., popolupo, vorläufig, GESCHÄTZT): Gehaltsrahmen +10 %, Zusage 10 Punkte seltener
     // Trainervertrag (K28 §5.5, U12g, 22.11., GESCHÄTZT, nur Statistik, es fließt kein Geld): Gehalt je Saison = basis × liga × e^(steigung × (Ansehen − mitte)) × (1 + jeRuf × (Ruf − Startruf)), auf runden.
     // Laufzeit nach der Geduld des Präsidenten (Grenzen wie ruf.ungeduldig und ruf.geduldig); ab Tag winterAb zählt die laufende Saison nicht mit. Läuft er aus: Vertrauen über verlaengernAb
     // verlängert um verlaengern Saisons mit neuem Gehalt, sonst um bewaehrung zum alten. Abfindung bei Entlassung: Restgehalt × abfindung. saisonTage: Tage je Saison für den Anteil.

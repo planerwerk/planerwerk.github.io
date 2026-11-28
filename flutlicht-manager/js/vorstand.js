@@ -263,15 +263,17 @@ function praesidentenWahlen(sm){const W=RV.praesident.wahl;let n=0;
 function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}`;}
 
 // ---------- Budgetgespräch (K28, K15 §12 Nr. 20, U12l) ----------
-// S.bg = {s, tid, ok (1 zugesagt, 0 abgelehnt)}: einmal je Saison und Verein, nur während der Saison, Bereich zielgespraech. Zugesagt: Transferbudget × (1 + plus) bis Saisonende.
+// S.bg = {s, tid, ok (1 zugesagt, 0 abgelehnt), art}: einmal je Saison und Verein, nur während der Saison, Bereich zielgespraech. Zugesagt: Transferbudget × (1 + plus) bis Saisonende.
+// Seit 29.11. (K28 §5.14, popolupo, vorläufig) art 'gehalt': statt dessen Gehaltsrahmen × (1 + gehaltPlus) bis Saisonende, Zusage um gehaltSchwerer seltener (Gehälter binden länger). Ohne art: Transferbudget (alte Spielstände).
 const bgMein=()=>S.bg&&S.bg.s===S.season&&S.bg.tid===S.my?S.bg:null;
-const bgFaktor=()=>{const b=bgMein();return b&&b.ok?1+RV.budgetgespraech.plus:1;};
+const bgFaktor=()=>{const b=bgMein();return b&&b.ok&&b.art!=='gehalt'?1+RV.budgetgespraech.plus:1;};
+const bgGehaltFaktor=t=>{const b=bgMein();return t&&t.id===S.my&&b&&b.ok&&b.art==='gehalt'?1+RV.budgetgespraech.gehaltPlus:1;}; // nur dein Verein, in gehaltsRahmen (js/finanzen.js)
 const bgOffen=()=>!bgMein()&&S.phase==='play'&&!S.fired;
-function bgChance(){const B=RV.budgetgespraech,P=praesident(myT());let c=B.basis+B.jeVertrauen*(S.trust-B.vertrauenMitte)+B.jeRuf*(ruf()-RV.ruf.start)-B.jeSparsam*(P.sparsam-B.sparsamMitte);
+function bgChance(art){const B=RV.budgetgespraech,P=praesident(myT());let c=B.basis+B.jeVertrauen*(S.trust-B.vertrauenMitte)+B.jeRuf*(ruf()-RV.ruf.start)-B.jeSparsam*(P.sparsam-B.sparsamMitte)-(art==='gehalt'?B.gehaltSchwerer:0);
   if(glaub()<B.glaubUnter)c*=B.glaubFaktor;return clamp(c,B.grenzen[0],B.grenzen[1]);}
-function budgetGespraech(){if(!darf('zielgespraech')||!bgOffen())return;const B=RV.budgetgespraech,ok=mitStrom(strom('budgetgespraech',S.season,S.my),()=>R())<bgChance();
-  S.bg={s:S.season,tid:S.my,ok:ok?1:0};
-  if(ok)news(`Budgetgespräch: Der Vorstand gibt dir mehr Spielraum, das Transferbudget steigt bis Saisonende um ${Math.round(B.plus*100)} %.`,'good');
+function budgetGespraech(art){if(!darf('zielgespraech')||!bgOffen())return;art=art==='gehalt'?'gehalt':'transfer';const B=RV.budgetgespraech,ok=mitStrom(strom('budgetgespraech',S.season,S.my),()=>R())<bgChance(art);
+  S.bg={s:S.season,tid:S.my,ok:ok?1:0,art};
+  if(ok)news(art==='gehalt'?`Budgetgespräch: Der Vorstand erweitert den Gehaltsrahmen bis Saisonende um ${Math.round(B.gehaltPlus*100)} %.`:`Budgetgespräch: Der Vorstand gibt dir mehr Spielraum, das Transferbudget steigt bis Saisonende um ${Math.round(B.plus*100)} %.`,'good');
   else{S.trust=clamp(S.trust+B.abgelehnt,0,100);news('Budgetgespräch: Der Vorstand lehnt ab. Mehr Geld gibt es nicht, die Bitte hat ihn verstimmt.','bad');}save();render();}
-function budgetGespraechText(){const b=bgMein();if(b)return`<p class="dim">Budgetgespräch dieser Saison: ${b.ok?'zugesagt, Transferbudget +'+Math.round(RV.budgetgespraech.plus*100)+' %':'abgelehnt'}.</p>`;if(!bgOffen())return'';
-  return`<div class="row"><button onclick="budgetGespraech()"${lzAus('zielgespraech')}>Mehr Transferbudget beantragen (Zusage etwa ${Math.round(bgChance()*100)} %)</button></div>`;}
+function budgetGespraechText(){const b=bgMein(),B=RV.budgetgespraech;if(b)return`<p class="dim">Budgetgespräch dieser Saison: ${b.ok?(b.art==='gehalt'?'zugesagt, Gehaltsrahmen +'+Math.round(B.gehaltPlus*100)+' %':'zugesagt, Transferbudget +'+Math.round(B.plus*100)+' %'):'abgelehnt'}.</p>`;if(!bgOffen())return'';
+  return`<div class="row"><button onclick="budgetGespraech('transfer')"${lzAus('zielgespraech')}>Mehr Transferbudget beantragen (+${Math.round(B.plus*100)} %, Zusage etwa ${Math.round(bgChance('transfer')*100)} %)</button><button onclick="budgetGespraech('gehalt')"${lzAus('zielgespraech')}>Größeren Gehaltsrahmen beantragen (+${Math.round(B.gehaltPlus*100)} %, Zusage etwa ${Math.round(bgChance('gehalt')*100)} %)</button></div><p class="dim">Ein Gespräch je Saison, für eines von beiden.</p>`;}
