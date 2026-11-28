@@ -94,6 +94,12 @@ Ein Computer-Verein verkauft nur, wenn **A und B** gelten.
 
 **B – die Position bleibt besetzt:** Nach dem Verkauf sind die Planstellen der Gruppe noch voll. Sonst **erst kaufen, dann verkaufen.** Bei drei Torhütern gibt es keinen ab, bevor ein neuer unterschrieben hat.
 
+- **Wechselwunsch eines Ersatzspielers** (seit Lauf 30, T29.2, 28.11.2026, popolupo, vorläufig):
+  - Wer ab Stufe 3 weg will, bekommt jetzt auch dann einen Nachfolger, wenn er kein Stammspieler ist. Der Bedarf hat Priorität 1 und gilt für seinen Rang (Herausforderer oder Ergänzung). Danach ist die Gruppe übervoll, und er steht nach Regel B zum Verkauf.
+  - Vorher bekamen nur Stammspieler einen Nachfolger. Ein Ersatzspieler mit Wechselwunsch saß in einer genau vollen Gruppe fest: Es gab keinen Bedarf und keine Liste.
+  - Folge davon: Seit die Kader ausgewogen sind, schrumpfte die Transferliste über zehn Saisons von 178 auf 62 bis 85 Spieler. Die Wechsel mit Ablöse fielen in einzelnen Saisons auf 11 bis 14.
+  - Test: `welt` nach Nr. 57.
+
 - **Kleine Vereine und ihre Stars:** Schmerzgrenze mit Stellenwert ×1,5 (K19 §5.1). Gegen „kleine Vereine verkaufen Stars zu billig“.
 
 ### 5.3 Kaufregeln

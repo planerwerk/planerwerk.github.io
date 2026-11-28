@@ -781,7 +781,7 @@ const REGELN={
       vorbereitung:{name:'Vorbereitung',m1:['vorbereitung','leicht'],wochen:[[['kondition','normal'],['technik','normal'],['frei','normal'],['kondition','normal'],['technik','leicht'],['taktik','leicht'],['frei','normal']],
         [['kondition','hoch'],['technik','normal'],['kondition','hoch'],['spiel','normal'],['taktik','normal'],['kondition','normal'],['frei','normal']],
         [['kondition','hoch'],['technik','normal'],['taktik','normal'],['spiel','normal'],['kondition','normal'],['technik','normal'],['frei','normal']],
-        [['taktik','normal'],['technik','normal'],['spiel','normal'],['standards','normal'],['taktik','normal'],['kondition','normal'],['frei','normal']]]}},
+        [['taktik','normal'],['kondition','normal'],['spiel','normal'],['standards','normal'],['taktik','normal'],['kondition','normal'],['frei','normal']]]}}, // Woche 4 (gilt bis zum ersten Pflichtspiel): Tag 2 Kondition statt Technik seit Lauf 30 (T30.1, vorläufig), Kondition zum ersten Ligaspiel lag seit Lauf 11 bei 77,6 bis 82,6 (Ziel 80 bis 88), erwartet etwa +2
     eigeneMax:3, // eigene Vorlagen deines Vereins (K07 §6, K07f, 22.11., popolupo, vorläufig): höchstens so viele, Slots wie die festen Vorlagen (p1, p1rest, p2, drei mittlere, m2, m1)
     startVorlage:'auto',blick:14,englischBis:4,pauseAb:9,vorbereitungTage:42,startspielerAb:60,
     kondition:{basis:58,jeReiz:4,max:95},
@@ -1017,7 +1017,10 @@ const REGELN={
       // Konkurrent in der Startelf: nach drei Spielen −1,5, −3 … bis −10. Diven und Nervenschwache sofort, Kämpfer lernen ×1,1.
       // je 1,5 statt 1 (Lauf 29, 28.11., vorläufig): Nach zehn Spielen hinter dem Rivalen erreichten in sechs Vereinen und drei Seeds nur etwa 62 % den Gesprächswunsch (50, 59, 76 %),
       // K14 §12 Nr. 25 verlangt ihn. Mit 1,5 ist der Abzug zum zehnten Spiel −10 statt −7. Kämpfer bleiben in den ersten drei Spielen bei 0, Diven ohne Schonfrist verlieren etwas schneller.
-      rivale:{staerke:3,schonfrist:3,je:1.5,max:10,sofort:-1,sv:-0.2,lernen:1.1,haltenAb:30},
+      // proSpiel (Lauf 30, T30.2, 28.11., vorläufig): Nach der Schonfrist kostet jedes Spiel hinter dem Rivalen sofort Stimmung (Diva doppelt), wie die Tribüne.
+      // Der Tester hat gemessen: Das Ziel fällt auf 19 bis 24, die Stimmung folgt mit 0,2 je Woche aber zu träge. je 1, 3 und 6 ergaben dieselben 50 % (Seed 6).
+      // Grob gerechnet: −2 je Spiel senken die Stimmung bis zum zehnten Spiel um etwa 8 Punkte mehr. Fälle ohne Wunsch endeten bei 44 bis 55, die Schwelle ist 40.
+      rivale:{staerke:3,schonfrist:3,je:1.5,max:10,sofort:-1,proSpiel:-2,sv:-0.2,lernen:1.1,haltenAb:30},
       unerfahren:{spiele:10,kader:1,einsatz:3,einsatzMin:10,debuet:5}, // unter 10 Profi-Pflichtspielen: keine Erwartung, Kader +1, Einsatz ab 10 Minuten +3, Debüt +5
       torwart:{duell:2,woche:-1,klarNach:5},                 // Nummer 2 höchstens 2 Punkte dahinter: beide −1 pro Woche, bis fünf Spiele in Folge derselbe im Tor steht
       aufbau:{abTagen:14,tage:21},                           // nach einer Verletzung ab 14 Tagen: drei Wochen ohne Erwartung

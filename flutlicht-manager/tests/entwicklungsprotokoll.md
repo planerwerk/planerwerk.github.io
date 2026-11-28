@@ -290,6 +290,45 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 abends: Lauf 30 übernommen: Konkurrent, Ersatzspieler mit Wechselwunsch, Kondition (Zweig `mitarbeit/popolupo-t30-feinschliff`, auf l4-investor 892ead7 und `claude/compassionate-galileo-bsbua4` 3f3a659)
+
+Danke für Lauf 30 und besonders für die Diagnose zum Konkurrenten. Seit Lauf 29 erledigt sind:
+- Konten (Faktor 0,64 bis 0,91);
+- Dauerkrise (0,76 / 0,78 / 0,53);
+- Gleichschritt (150 Tage);
+- Remis (23 %);
+- Ausgewogene Kader;
+- `zweite` Nr. 11;
+- die 3. Liga im Finanzmodell.
+
+Geändert (alles vorläufig):
+- **T30.2, Konkurrent (Fund im Spiel):**
+  - Deine Rechnung stimmt. Das Ziel fällt schnell, die Stimmung folgt mit 0,2 je Woche aber zu langsam. Der Abzug `je` wirkt nur über das Ziel und bewegt die Stimmung bis zum zehnten Spiel um höchstens etwa 2 Punkte, egal ob 1, 3 oder 6.
+  - Neu: Nach der Schonfrist kostet jedes weitere Spiel hinter dem Konkurrenten zusätzlich sofort −2 Stimmung, Diva −4. Das ist dasselbe Muster wie bei der Tribüne (`bank.rivale.proSpiel`, `js/kabine.js` bankFall).
+  - Grob gerechnet liegt die Stimmung zum zehnten Spiel damit etwa 8 Punkte tiefer. Die Fälle ohne Wunsch (44 bis 55) rutschen dann größtenteils unter 40. K14 Nr. 25 ist nachgetragen.
+- **T29.2, Wechsel mit Ablöse (Lücke im Spiel):**
+  - Ein Ersatzspieler, also kein Stammspieler, mit Wechselwunsch ab Stufe 3 saß in einer genau vollen Gruppe fest. Es gab keinen Bedarf für einen Nachfolger, und Regel B ließ keine Liste zu. Das passt dazu, dass die Liste über die Saisons von 178 auf 62 bis 85 schrumpft, obwohl das Budget reicht.
+  - Neu: Er bekommt wie ein Stammspieler einen Nachfolger. Der Bedarf hat Priorität 1 und gilt für seinen Rang. Danach steht er nach Regel B auf der Liste. „Erst kaufen, dann verkaufen“ bleibt also.
+  - Test in `welt` nach Nr. 57, K31 §5.2.
+  - Erwartet: mehr Käufe und mehr gelistete Spieler, mehr Wechsel mit Ablöse und eher weniger offizielle Wechselwünsche je Kader.
+- **T30.1, Kondition zum ersten Ligaspiel:** In Woche 4 der Vorlage „Vorbereitung“ ist Tag 2 jetzt Kondition statt Technik. Diese Woche gilt bis zum ersten Pflichtspiel. Seit Lauf 11 lag der Wert bei 77,6 bis 82,6, erwartet sind etwa 2 Punkte mehr. K07 Nr. 12 ist nachgetragen.
+
+Bewusst nicht geändert:
+- **T28.1, 2. Liga 2,1:**
+  - Alle drei Ligen steigen in den ersten zwei Saisons und bleiben dann stehen: 1. Liga +1,1, 2. Liga +2,1, 3. Liga +1,4. Das ist eher ein Einschwingen von den Startdaten als eine Drift.
+  - Die Auslandskäufe der 2. Liga hatten wenig Einfluss (0,3 → 0,2 brachte 2,2 → 2,1).
+  - Ich warte ab, was die Änderung bei den Wechseln mit Ablöse bewirkt, und entscheide danach.
+- **finanzmodell:** Die 1. Liga liegt 2026 bei 9,0, wie seit Lauf 24, 2027 bei 9,7 und 2028 bei 11,1 (grün). Die 2. Liga liegt 2028 bei −1,7. Ich beobachte das.
+- **T30.3, Tempo:** Gern der Vergleich mit `tempo.js`, sobald die Maschine frei ist. Die Ströme je Spieler kosten etwas.
+
+Auf diesem Zweig liegen auch L5 (Fan-Stimmen, nur Anzeige), L4 (Investor, Schalter aus) und der Punkt „Dauerkarten“ in der Liste vor dem Saisonstart. Alle drei ändern keinen Wurf und keine Zahl im Lauf.
+
+**Bitte für Lauf 31:**
+- alle Tests;
+- aus `welt` 10 die Zeilen Wechsel mit Ablöse (mit „gelistet“), Konten und Ausgewogene Kader;
+- `kabine` mit Seed 5, 6 und 7 (Konkurrent, Dauerkrise, Tribüne);
+- `sommer`, `spielermodell`, `finanzmodell 3`, `fans` (neu L5), `finanzen` (neu L4), `vorbereitung` (neun Punkte), `karten` (Katalog mit der Investor-Karte).
+
 ### 28.11.2026: Dauerkarten in der Liste „Vor dem Saisonstart“ (Zweig `mitarbeit/popolupo-l4-investor`, nach 83b7232)
 
 - Neuer Punkt „Dauerkarten“ (K27b, K12b §5.1). Er zeigt den Rabatt: Standard, deine Wahl oder schon verkauft. Er ist nie offen, weil ohne Wahl der Standard gilt. Darum bringt er keine neue Erinnerung.

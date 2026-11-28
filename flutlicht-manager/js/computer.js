@@ -54,7 +54,10 @@ function planBedarf(P){const Q=P.Q,B=RCV.bedarf,niveau=P.niveau,out=[];
       if(p.str<niveau-Q.stamm-B.stammUnterZiel)out.push({g,grund:'schwach',prio:3,rang:'stamm',min:niveau-Q.stamm,statt:p,luecke:niveau-Q.stamm-p.str});
       else if(n<=G.soll){const ersatz=G.l[G.stamm]; // mit Überhang in der Gruppe ist der Ersatz schon da („eine Lücke, ein Kauf“)
         if(p.inj>B.verletztTage&&(!ersatz||ersatz.str<niveau-Q.herausforderer))out.push({g,grund:'verletzt',prio:2,rang:'herausforderer',min:niveau-Q.herausforderer,luecke:1});
-        else if((p.ww||0)>=3)out.push({g,grund:'wechselwunsch',prio:2,rang:'stamm',min:niveau-Q.stamm,luecke:1});}}});
+        else if((p.ww||0)>=3)out.push({g,grund:'wechselwunsch',prio:2,rang:'stamm',min:niveau-Q.stamm,luecke:1});}}
+    // Seit Lauf 30 (T29.2, vorläufig): Auch ein Ersatzspieler mit Wechselwunsch ab Stufe 3 bekommt einen Nachfolger, danach steht er über Regel B auf der Liste (erst kaufen, dann verkaufen).
+    // Vorher saß er in einer genau vollen Gruppe fest (kein Bedarf, keine Liste), und die Liste schrumpfte über zehn Saisons von 178 auf 62 bis 85 Spieler.
+    if(n<=G.soll)for(let i=G.stamm;i<n;i++){const p=G.l[i];if((p.ww||0)>=3){const r=planRang(G,i);out.push({g,grund:'wechselwunsch',prio:1,rang:r,min:niveau-Q[r],luecke:1});}}});
   if(P.talente<P.talentSoll[0])out.push({g:null,grund:'talent',prio:1,rang:'talent',min:niveau-Q.stamm,luecke:P.talentSoll[0]-P.talente});
   return out.sort((a,b)=>b.prio-a.prio||b.luecke-a.luecke);}
 

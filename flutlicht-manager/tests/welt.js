@@ -55,6 +55,10 @@ const mitLeihProtokoll=(F,getS,C)=>{const log=[],orig=F.kiLeihe;
   pruef(P.abgabe.size===0&&b3.some(n=>n.grund==='wechselwunsch'&&n.g==='IV'),'Regel B: Ein Stammspieler mit Wechselwunsch wird nicht abgegeben, solange die Gruppe nicht überbesetzt ist. Erst kaufen, dann verkaufen',gruende(k));
   k.push(sp('IV',70));P=plan(k);
   pruef(P.abgabe.get(k[3].id)==='wechselwunsch'&&!F.planBedarf(P).some(n=>n.grund==='wechselwunsch'),'Nach dem Ersatzkauf darf er gehen, und der Bedarf ist weg (eine Lücke, ein Kauf)',[...P.abgabe.values()].join(', '));
+  // Seit Lauf 30 (T29.2, noch nie gelaufen): Auch ein Ersatzspieler mit Wechselwunsch bekommt erst einen Nachfolger für seinen Rang, dann steht er zum Verkauf (vorher saß er in der vollen Gruppe fest)
+  k=basis();k[5].ww=3;P=plan(k);const wn=bedarf(k).find(n=>n.grund==='wechselwunsch'&&n.g==='IV');k.push(sp('IV',66));const P4=plan(k);
+  pruef(P.abgabe.size===0&&!!wn&&wn.rang==='herausforderer'&&wn.prio===1&&P4.abgabe.get(k[5].id)==='wechselwunsch'&&!F.planBedarf(P4).some(n=>n.grund==='wechselwunsch'),
+    'Wechselwunsch eines Ersatzspielers: erst ein Nachfolger für seinen Rang, dann steht er zum Verkauf',`Bedarf ${wn?wn.rang+' (Priorität '+wn.prio+')':'keiner'}, danach abgegeben: ${[...P4.abgabe.values()].join(', ')}`);
   k=basis();k.splice(13,1);const b5=bedarf(k);
   pruef(b5[0].grund==='offen'&&b5[0].g==='ZM'&&b5[0].prio===3&&b5[0].rang==='ergaenzung'&&Math.abs(b5[0].min-(plan(k).niveau-C.qualitaet.ergaenzung))<1e-9,'Offene Planstelle: hoher Bedarf in der Gruppe, gesucht wird der Rang des freien Platzes',gruende(k));
   k=basis();k[21].str=50;k[22].str=49;k[23].str=48;P=plan(k);const b6=F.planBedarf(P).find(n=>n.grund==='schwach'); // der zweite Stammplatz im Sturm fällt an den Besten der drei Schwachen
