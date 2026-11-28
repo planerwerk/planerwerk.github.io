@@ -3351,3 +3351,13 @@ Korrekturen auf `mitarbeit/popolupo-t31-feinschliff` (05e583a).
 | GW3 | **Niedrig, alt:** In `teuerNeu` wurde eine Grenze 0 zu „unendlich“: Kosteten weniger Spieler eine Ablöse als das obere Viertel, galt niemand als teuer. GV1 machte das häufiger. Jetzt zählt dann jeder mit Ablöse. | ✅ behoben |
 | GW4 | **Hinweis:** Diven und Nervenschwache bekommen in den ersten drei Spielen hinter dem Konkurrenten den Soforteffekt und in bedeutungslosen Spielen trotzdem den Abzug für Reservisten. Das bleibt so: Der Soforteffekt ist ihre Empfindlichkeit, kein Abzug je Spiel. | ✅ so gewollt |
 | GW5 | **Hinweis:** Die Forumsfälle geteilte Pokalrunde, Europapokal danach und Finale vor Derby sowie GV1 hatten keinen eigenen Test. Jetzt in `fans` L5b und `transfers` Nr. 5b (mit GW3). | ✅ behoben |
+
+## GX. Prüfung des Budgetgesprächs über den Gehaltsrahmen und der Tests zu GW5 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat f6d808c und b792add gelesen. Keine Fehler.
+- **Gehaltsrahmen:** Alte Spielstände ohne `art` bekommen wie bisher mehr Transferbudget. Der Aufschlag gilt nur für deinen Verein, in Vertragsfreigabe, Finanzansicht, Wochenprüfung des Vorstands und Nebenziel „Kader“. Test 19 und 19b laufen.
+- **Tests:** `transfers` 5b und die neuen Schritte in `fans` L5b laufen in der Testwelt und würden ohne die jeweilige Korrektur scheitern.
+
+| # | Befund | Status |
+|---|---|---|
+| GX1 | **Hinweis:** Mit zugesagtem Rahmen lassen sich Verträge bis etwa 121 % des normalen Rahmens schließen. Zum Saisonwechsel fällt der Rahmen zurück, die Verträge bleiben: dann keine neuen Freigaben und Abzug beim Vertrauen. Das ist gewollt (der Vorstand gibt nur für diese Saison mehr), steht jetzt aber schon auf dem Knopf. | ✅ so gewollt, Text ergänzt |
