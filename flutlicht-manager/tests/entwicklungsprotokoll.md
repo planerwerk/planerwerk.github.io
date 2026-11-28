@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Testspiel live ansehen (Zweig `mitarbeit/popolupo-k11-testspiel-live`, auf k28-ruf-presse caf6a08)
+
+- In der Karte Testspiele gibt es die Einstellung „Eigene Testspiele live ansehen“, von Haus aus aus. Ist sie an, hält der Tag an deinem Testspiel, und ein Dialog bietet „Live anpfeifen“ oder „Sofort berechnen“.
+- Live gelten die Regeln des Testspiels (viele Wechsel, weniger Risiko). Einen Protest gibt es im Testspiel nicht.
+- Ohne die Einstellung ändert sich nichts, auch kein Halt. Die Sims nutzen sie nicht.
+- **Bitte:** `testspiele` (neuer Fall am Ende). Sehr gern auch einmal im Browser oder in der App: Einstellung an, bis zum Testspiel, live anpfeifen, bis zum Abpfiff, dann weiter. Das kann ich hier nicht ausprobieren.
+
 ### 29.11.2026: Ruf und Presse (Zweig `mitarbeit/popolupo-k28-ruf-presse`, auf k28-gehaltsrahmen 2521d46)
 
 - Ein bekannter Trainer (Ruf ab 70) bekommt in Pressekonferenzen eine Frage mehr.

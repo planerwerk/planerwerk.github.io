@@ -116,7 +116,7 @@ function liveCoAnsprache(){const L=LIVE;if(!L||L.ansprache||L.G.m!==45)return;co
 // im selben Spiel ist Gelb-Rot: Tribüne für den Rest des Spiels und gelbRotSpiele Spiele Sperre (zählt nicht zu den Gelben der Saison).
 // Seit K09i: mit protestRot × Strenge gleich Rot (vor der Gelben geprüft, derselbe Hash): Tribüne und rotSpiele Spiele Sperre.
 const protestAnlass=(e,s)=>(e.art==='elfmeter'&&(e.t==='G'||e.t==='C')&&e.s!==s)||(e.t==='R'&&e.s===s);
-const protestOffen=L=>!!L&&!L.ende&&L.anlass!=null&&L.G.m-L.anlass<=RD.trainer.protestMinuten&&!L.protestiert&&!liveTribuene();
+const protestOffen=L=>!!L&&!L.ende&&L.anlass!=null&&L.G.m-L.anlass<=RD.trainer.protestMinuten&&!L.protestiert&&!liveTribuene()&&!(L.G.o&&L.G.o.test); // im Testspiel kein Protest (K11)
 // Ab sofort auf der Tribüne (Gelb-Rot, Rot): in der Halbzeitpause spricht gleich der Co-Trainer (Prüfung FG2)
 function liveAufTribuene(L,text){S.live.trib=1;L.meldung=text;if(L.G.m===45&&!L.ansprache){liveCoAnsprache();L.meldung=text+' '+L.meldung;}}
 function liveProtest(){if(!darf('zurufe','zuruf'))return;const L=LIVE;if(!protestOffen(L)||!S.live)return;const T=RD.trainer,G=L.G,SL=S.live;L.protestiert=true;

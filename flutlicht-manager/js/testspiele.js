@@ -37,6 +37,14 @@ function testspieleTag(d){if(wochentag(d)===RK.wochenTag)kiTestspielAnfrage(d); 
   news(ok?`Testspiel am ${datumKurz(x.tag)}: ${tn(x.gegner)} sagt zu${x.heim?' und kommt zu dir':', du spielst dort'}.`:`${tn(x.gegner)} sagt das Testspiel am ${datumKurz(x.tag)} ab.`,ok?'good':'');});
   lagerTag(d);}
 const testspielHeute=d=>(S.testspiele||[]).filter(x=>x.stand==='zugesagt'&&x.tag===d);
+// Testspiel live ansehen (K11 Nr. 11, 29.11., popolupo, vorläufig): Einstellung je Spielstand, von Haus aus aus. Dann hält der Tag an deinem Testspiel, und es gibt den Anpfiff-Dialog.
+const testLiveAn=()=>!!(S&&S.einst&&S.einst.testLive);
+function testLiveSetzen(an){S.einst=S.einst||{aus:{}};if(an)S.einst.testLive=1;else delete S.einst.testLive;save();render();}
+const heuteTestLive=()=>S.phase==='play'&&testLiveAn()&&S.gespielt!==S.tag&&!meinSpiel(S.tag)&&testspielHeute(S.tag).length>0;
+function showPreTest(){const x=testspielHeute(S.tag)[0];if(!x)return;const t=myT(),hg=x.heim?[S.my,x.gegner]:[x.gegner,S.my];
+  ov(`<h2>Testspiel · ${datumKurz(S.tag)}</h2><div class="board"><div class="t">${esc(tn(hg[0]))}</div><div class="score">–:–</div><div class="t">${esc(tn(hg[1]))}</div></div>
+    <p>Deine Elf: ${t.form}, ${STIL_NAME[t.stil]||STIL_NAME.ausgewogen}. Im Testspiel sind viele Wechsel erlaubt.</p>
+    <div class="row"><button onclick="closeOv();tab('aufst')">Aufstellung ändern</button><button id="sofort" onclick="closeOv();kickoff()">Sofort berechnen</button><button class="go" id="kick" onclick="closeOv();kickoffLive()">Live anpfeifen</button></div>`);}
 
 // Nach dem Testspiel (K11 §3.2): weniger Frische und Belastung, Spielpraxis 60 %, Form zu 30 %, Vertrautheit +2, Lernen zur Hälfte, keine Karten, kein Einsatz in der Statistik.
 // Ein Einsatz auf der Umschulungsposition zählt wie im Pflichtspiel (K07 §3.3, K07g, Prüfung FB4).

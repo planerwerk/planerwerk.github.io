@@ -122,5 +122,13 @@ if(lager){const f=ev('lagerMoeglich')('schwarzwald',S.tag+1,7);if(f)return{fehle
   const gage=String(ev('testspielNach')).includes('r.h>=1000&&r.h<AV0');
   pruef(frueh&&einmal&&gage,'Lager vorzeitig beendet: Meldung und Marketing trotzdem, einmal; keine Gage beim Auslandsverein',`früh ${frueh}, einmal ${einmal}, Gage ${gage}`);}
 
+// Testspiel live ansehen (K11 Nr. 11, 29.11., noch nie gelaufen): ohne Einstellung kein Halt und kein Live-Spiel (wie bisher), mit Einstellung hält der Tag
+// am Testspiel, und der Spieltag legt ein Live-Spiel mit den Regeln des Testspiels an
+{const {F,S,ev}=welt();S.phase='play';let d=S.tag+3;while(ev('meinSpiel')(d)||ev('termineAm')(d).length)d++;const g=S.teams.find(t=>t.id!==S.my&&t.lg===ev('myT()').lg);
+  S.testspiele=[{id:1,tag:d,gegner:g.id,heim:true,stand:'zugesagt',antwortAm:d}];
+  const hAus=ev('haltGrund')(d),vAus=F.tagesSpieleVorbereiten(d,true),aus=hAus!=='Testspiel'&&!vAus.G;S.gespielt=-1;
+  F.testLiveSetzen(true);const hAn=ev('haltGrund')(d),vAn=F.tagesSpieleVorbereiten(d,true),an=hAn==='Testspiel'&&!!vAn.G&&!!(vAn.G.o&&vAn.G.o.test);F.testLiveSetzen(false);
+  pruef(aus&&an,'Testspiel live: ohne Einstellung wie bisher, mit Einstellung Halt am Testspiel und ein Live-Spiel nach den Testspiel-Regeln',`aus: Halt „${hAus}“, live ${!!vAus.G}; an: Halt „${hAn}“, live ${!!vAn.G}`);}
+
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
