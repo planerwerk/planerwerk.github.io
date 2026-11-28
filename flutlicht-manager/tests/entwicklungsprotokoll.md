@@ -330,6 +330,14 @@ Nach Prüfung GR von L5 und L4 (nur niedrige Befunde, Konsistenzprüfung §GR):
 - Die Forumstexte zu Entscheidungen und Umfeld sind allgemein, vor dem ersten Pflichtspiel kommen Sommertexte.
 - Neu ist der Test `fans` Nr. L5 Derby. Ohne Investor ändert sich keine Zahl.
 
+Nach Prüfung GS dieser Korrekturen (ein mittlerer Befund, Konsistenzprüfung §GS):
+- **GS1:** Ein junger Ersatzspieler mit Wechselwunsch wurde nach dem Kauf seines Nachfolgers zum Talent und stand dann nie zum Verkauf. Jetzt darf er gehen. Neuer Fall in `welt` nach Nr. 57.
+- Der Nachfolger muss stärker sein als der Spieler, der weg will.
+- Leihspieler und abgestellte Profis bekommen keinen Nachfolger.
+- Auf der Tribüne hinter dem Konkurrenten gilt nur der Abzug der Tribüne.
+- Die Monatszeile kennt die Einlage des Investors. `finanzen` Nr. 5 rechnet sie mit.
+- **Bitte bei Lauf 31 beachten:** Die Dauerkrise in `kabine` Nr. 1 kann durch den Abzug je Spiel steigen (Hinweis GS7).
+
 **Bitte für Lauf 31:**
 - alle Tests;
 - aus `welt` 10 die Zeilen Wechsel mit Ablöse (mit „gelistet“), Konten und Ausgewogene Kader;

@@ -57,7 +57,10 @@ const mitLeihProtokoll=(F,getS,C)=>{const log=[],orig=F.kiLeihe;
   pruef(P.abgabe.get(k[3].id)==='wechselwunsch'&&!F.planBedarf(P).some(n=>n.grund==='wechselwunsch'),'Nach dem Ersatzkauf darf er gehen, und der Bedarf ist weg (eine Lücke, ein Kauf)',[...P.abgabe.values()].join(', '));
   // Seit Lauf 30 (T29.2, noch nie gelaufen): Auch ein Ersatzspieler mit Wechselwunsch bekommt erst einen Nachfolger für seinen Rang, dann steht er zum Verkauf (vorher saß er in der vollen Gruppe fest)
   k=basis();k[5].ww=3;P=plan(k);const wn=bedarf(k).find(n=>n.grund==='wechselwunsch'&&n.g==='IV');k.push(sp('IV',66));const P4=plan(k);
-  pruef(P.abgabe.size===0&&!!wn&&wn.rang==='herausforderer'&&wn.prio===1&&P4.abgabe.get(k[5].id)==='wechselwunsch'&&!F.planBedarf(P4).some(n=>n.grund==='wechselwunsch'),
+  // Prüfung GS1: Ein junger Ersatzspieler mit Wechselwunsch wird nach dem Kauf zum Talent und darf trotzdem gehen. GS2: Der Nachfolger muss stärker sein als er (statt).
+  {const kj=basis();Object.assign(kj[6],{age:20,pot:75,ww:3});kj.push(sp('IV',66));const PJ=plan(kj);
+    pruef(PJ.rang.get(kj[6].id)==='talent'&&PJ.abgabe.get(kj[6].id)==='wechselwunsch','Wechselwunsch eines jungen Ersatzspielers: Nach dem Kauf des Nachfolgers ist er Talent und steht trotzdem zum Verkauf',`Rang ${PJ.rang.get(kj[6].id)}, ${PJ.abgabe.get(kj[6].id)||'nicht abgegeben'}`);}
+  pruef(P.abgabe.size===0&&!!wn&&wn.rang==='herausforderer'&&wn.prio===1&&wn.statt===k[5]&&P4.abgabe.get(k[5].id)==='wechselwunsch'&&!F.planBedarf(P4).some(n=>n.grund==='wechselwunsch'),
     'Wechselwunsch eines Ersatzspielers: erst ein Nachfolger für seinen Rang, dann steht er zum Verkauf',`Bedarf ${wn?wn.rang+' (Priorität '+wn.prio+')':'keiner'}, danach abgegeben: ${[...P4.abgabe.values()].join(', ')}`);
   k=basis();k.splice(13,1);const b5=bedarf(k);
   pruef(b5[0].grund==='offen'&&b5[0].g==='ZM'&&b5[0].prio===3&&b5[0].rang==='ergaenzung'&&Math.abs(b5[0].min-(plan(k).niveau-C.qualitaet.ergaenzung))<1e-9,'Offene Planstelle: hoher Bedarf in der Gruppe, gesucht wird der Rang des freien Platzes',gruende(k));

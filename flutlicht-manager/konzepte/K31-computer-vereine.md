@@ -99,6 +99,10 @@ Ein Computer-Verein verkauft nur, wenn **A und B** gelten.
   - Vorher bekamen nur Stammspieler einen Nachfolger. Ein Ersatzspieler mit Wechselwunsch saß in einer genau vollen Gruppe fest: Es gab keinen Bedarf und keine Liste.
   - Folge davon: Seit die Kader ausgewogen sind, schrumpfte die Transferliste über zehn Saisons von 178 auf 62 bis 85 Spieler. Die Wechsel mit Ablöse fielen in einzelnen Saisons auf 11 bis 14.
   - Test: `welt` nach Nr. 57.
+  - Nach Prüfung GS:
+    - Der Nachfolger muss stärker sein als der Spieler, der weg will (`statt`).
+    - Ein junger Spieler, der nach dem Kauf zum Talent wird, steht trotzdem zum Verkauf. Regel B überspringt Talente nur ohne Wechselwunsch.
+    - Leihspieler und abgestellte Profis bekommen keinen Nachfolger, weil sie nie auf der Liste stehen.
 
 - **Kleine Vereine und ihre Stars:** Schmerzgrenze mit Stellenwert ×1,5 (K19 §5.1). Gegen „kleine Vereine verkaufen Stars zu billig“.
 

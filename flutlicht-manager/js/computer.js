@@ -40,7 +40,7 @@ function kaderplan(t,kader){const sq=kader||squad(t.id),Q=planQualitaet(t),talen
   jung.sort((a,b)=>b.pot-a.pot||a.id-b.id).slice(0,talentSoll[1]).forEach(p=>rang.set(p.id,'talent'));
   // Abgabe (§5.2): Regel B zuerst (die Gruppe hat mehr Spieler als Planstellen), dann ein Grund A: Wechselwunsch ab Stufe 3, Überhang, oder deutlich zu schwach für seinen Rang (nie der Stammspieler)
   RCV.gruppen.forEach(g=>{const G=gr[g];if(G.l.length<=G.soll)return;
-    G.l.forEach(p=>{const r=rang.get(p.id);if(r==='talent')return;
+    G.l.forEach(p=>{const r=rang.get(p.id);if(r==='talent'&&!((p.ww||0)>=3))return; /* ein Talent mit Wechselwunsch darf gehen, sonst kaufte der Verein umsonst einen Nachfolger (Prüfung GS1) */
       const grund=(p.ww||0)>=3?'wechselwunsch':r==='ueber'?'ueberhang':r!=='stamm'&&p.str<niveau-Q[r]-RCV.verkauf.unterPlanstelle?'schwach':null;if(grund)abgabe.set(p.id,grund);});});
   return{t,alle:sq,niveau,Q,talentSoll,gr,rang,abgabe,talente:sq.filter(p=>p.age<=RCV.talentBis&&rang.get(p.id)!=='stamm').length};}
 
@@ -54,10 +54,11 @@ function planBedarf(P){const Q=P.Q,B=RCV.bedarf,niveau=P.niveau,out=[];
       if(p.str<niveau-Q.stamm-B.stammUnterZiel)out.push({g,grund:'schwach',prio:3,rang:'stamm',min:niveau-Q.stamm,statt:p,luecke:niveau-Q.stamm-p.str});
       else if(n<=G.soll){const ersatz=G.l[G.stamm]; // mit Überhang in der Gruppe ist der Ersatz schon da („eine Lücke, ein Kauf“)
         if(p.inj>B.verletztTage&&(!ersatz||ersatz.str<niveau-Q.herausforderer))out.push({g,grund:'verletzt',prio:2,rang:'herausforderer',min:niveau-Q.herausforderer,luecke:1});
-        else if((p.ww||0)>=3)out.push({g,grund:'wechselwunsch',prio:2,rang:'stamm',min:niveau-Q.stamm,luecke:1});}}
+        else if((p.ww||0)>=3&&!p.leihe&&!p.zwP)out.push({g,grund:'wechselwunsch',prio:2,rang:'stamm',min:niveau-Q.stamm,luecke:1});}} /* Leihspieler und abgestellte Profis stehen nie auf der Liste, also kein Nachfolger (GS5) */
     // Seit Lauf 30 (T29.2, vorläufig): Auch ein Ersatzspieler mit Wechselwunsch ab Stufe 3 bekommt einen Nachfolger, danach steht er über Regel B auf der Liste (erst kaufen, dann verkaufen).
     // Vorher saß er in einer genau vollen Gruppe fest (kein Bedarf, keine Liste), und die Liste schrumpfte über zehn Saisons von 178 auf 62 bis 85 Spieler.
-    if(n<=G.soll)for(let i=G.stamm;i<n;i++){const p=G.l[i];if((p.ww||0)>=3){const r=planRang(G,i);out.push({g,grund:'wechselwunsch',prio:1,rang:r,min:niveau-Q[r],luecke:1});}}});
+    // statt (Prüfung GS2): Der Nachfolger muss stärker sein als er, sonst stünde der Neue gleich als schwächster wieder zum Verkauf
+    if(n<=G.soll)for(let i=G.stamm;i<n;i++){const p=G.l[i];if((p.ww||0)>=3&&!p.leihe&&!p.zwP){const r=planRang(G,i);out.push({g,grund:'wechselwunsch',prio:1,rang:r,min:niveau-Q[r],statt:p,luecke:1});}}});
   if(P.talente<P.talentSoll[0])out.push({g:null,grund:'talent',prio:1,rang:'talent',min:niveau-Q.stamm,luecke:P.talentSoll[0]-P.talente});
   return out.sort((a,b)=>b.prio-a.prio||b.luecke-a.luecke);}
 

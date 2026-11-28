@@ -3260,3 +3260,26 @@ Bericht: `flutlicht-tools/pruefung-gr.md`. Korrekturen auf `mitarbeit/popolupo-t
 | GR7 | **Hinweis:** Die Texte nennen fest 49 und 20 %. Im Katalog und in K23 §5.7 steht jetzt, dass `max` nicht unter 0,49 sinken darf. | ✅ vermerkt |
 | GR8 | **Hinweis:** War das Wochenbudget der Entscheidungen voll, lehnte der Co-Trainer das seltene Angebot still ab. Jetzt hält die Karte immer (`halt:'immer'`). | ✅ behoben |
 | GR9 | **Test:** L5 prüft jetzt ohne Vorlauf und hat einen eigenen Fall für das Derby. Jobwechsel und Laden bei offener Investor-Karte hat der Agent im Code geprüft, Tests dafür gibt es nicht. | ✅ ergänzt |
+
+## GS. Prüfung der Korrekturen zu Lauf 30 und GR (28. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 892ead7..505b5ae gelesen und von Hand nachgerechnet.
+- **Konkurrent:** Der Abzug je Spiel kommt genau einmal je Spiel und nie in einem entschuldigten Fall. Für deinen Verein gilt derselbe Weg wie für Computer-Vereine, der Gleichschritt bleibt.
+- **Nachfolger für Ersatzspieler:** Es gibt keine Endlosschleife. `min` ist immer bestimmt, die Fälle in `welt` Nr. 48 bis 57 und der neue Fall stimmen.
+- **Vorlage, Einlage, Investor-Karte, Forum:** Die Vorlage ist gültig. Keine weitere Summe zählt die Einlage mit. Sperre je Verein, Jobwechsel und `halt:'immer'` sind in Ordnung. `ersterPflichttermin` wirft nicht und schreibt nichts, der Derby-Test ist richtig.
+
+Bericht: `flutlicht-tools/pruefung-gs.md`. Korrekturen auf `mitarbeit/popolupo-t30-feinschliff`.
+
+| # | Befund | Status |
+|---|---|---|
+| GS1 | **Mittel:** Ein junger Ersatzspieler mit Wechselwunsch bekam einen Nachfolger. Nach dem Kauf wurde er zum Talent, und Regel B überspringt Talente. So stand er nie zum Verkauf, und das Geld war umsonst ausgegeben. Jetzt überspringt Regel B Talente nur ohne Wechselwunsch. Test in `welt`. | ✅ behoben |
+| GS2 | **Niedrig:** Der Nachfolger musste nur den Rang erreichen und konnte schwächer sein als der Spieler, der weg will. Dann stand er gleich wieder als Überhang zum Verkauf. Jetzt muss er stärker sein (`statt`). | ✅ behoben |
+| GS3 | **Niedrig:** Auf der Tribüne hinter dem Konkurrenten kamen beide Abzüge zusammen, eine Diva verlor −8 je Spiel. Jetzt gilt dort nur der Abzug der Tribüne. | ✅ behoben |
+| GS4 | **Niedrig:** Die Monatszeile kannte die Einlage nicht, der Kontostand sprang ohne Erklärung. Auch `finanzen` Nr. 5 wäre mit eingeschaltetem Investor gescheitert. Jetzt trägt die Zeile `inv`, die Tabelle zeigt es, und der Test rechnet es mit. | ✅ behoben |
+| GS5 | **Niedrig:** Leihspieler und abgestellte Profis mit Wechselwunsch lösten einen Kauf aus, stehen aber nie auf der Liste. Jetzt bekommen sie keinen Nachfolger, auch nicht als Stammspieler. | ✅ behoben |
+| GS6 | **Hinweis:** Eine kurze Einwechslung zählt den Zähler weiter, kostet aber nichts sofort. So gewollt: Er hat gespielt. | ✅ so gewollt |
+| GS7 | **Hinweis:** Der Abzug je Spiel gilt für alle Vereine, die Dauerkrise in `kabine` Nr. 1 kann steigen. Das misst Lauf 31. | offen, Lauf 31 |
+| GS8 | **Hinweis:** `ersterPflichttermin` kennt die Qualifikation zur Conference League nicht. Das Forum zeigt dann zwei Tage nach einem Europapokalspiel noch Sommertexte. Das bleibt so, es betrifft nur die Anzeige. | offen, klein |
+| GS9 | **Hinweis:** Der Test L5 ohne Vorlauf setzt voraus, dass `S.plan.eu` schon besteht. Die Testwelt setzt es beim Aufbau. | ✅ vermerkt |
+| GS10 | **Hinweis:** Der Schuldenschnitt zählt in Kachel und Archiv, im Nebenziel nicht. Das war schon vorher so und ist gewollt: Er ist Teil der Saison, das Nebenziel misst nur das eigene Wirtschaften. | ✅ so gewollt |
+| GS11 | **Hinweis:** Das Fan-Gespräch hängt am Trainer, nicht am Verein. Nach einem Wechsel kann das Forum des neuen Vereins ein Gespräch erwähnen. Das bleibt so, es betrifft nur die Anzeige. | offen, klein |

@@ -131,7 +131,7 @@ function bankFall(p,c){const B=RKA.bank,t=c.t,gespielt=c.min.has(p.id),m=c.min.g
       if(riv){grund='rivale';p.rz=(p.rz||0)+1;
         // Schonfrist: Kämpfer, Vorbildprofis und Mentoren beißen sich rein oder nehmen es hin, Diven und Nervenschwache trifft es sofort
         if(p.rz<=B.rivale.schonfrist){if(hatEig(p,'kaempfer')||hatEig(p,'vorbildprofi')||hatEig(p,'mentor'))zaehlt=false;else if(empfindlich(p)){stimmungAendern(p,B.rivale.sofort*diva);if(hatEig(p,'nervenschwach'))svAendern(p,B.rivale.sv);}}
-        else stimmungAendern(p,(B.rivale.proSpiel||0)*diva);} /* Lauf 30 (T30.2): danach kostet jedes Spiel sofort, die Stimmung folgte dem Ziel allein zu träge */
+        else if(imKader||!etabliert)stimmungAendern(p,(B.rivale.proSpiel||0)*diva);} /* Lauf 30 (T30.2): danach kostet jedes Spiel sofort, die Stimmung folgte dem Ziel allein zu träge. Auf der Tribüne gilt nur deren Abzug, nicht beide (Prüfung GS3) */
       else{p.rz=0;if(formkrise(p)){grund='form';if(diva===1)tempo*=B.formkrise.faktor;if(hatEig(p,'nervenschwach'))svAendern(p,B.formkrise.sv);}else grund='bank';}
       if(!imKader&&etabliert){stimmungAendern(p,B.tribuene*diva);if(grund==='bank')grund='tribuene';}
       // Kapitän, Führungsspieler oder Altstar (ab 31 mit vielen Einsätzen) fit auf der Bank: seine Freunde murren
