@@ -338,6 +338,12 @@ Nach Prüfung GS dieser Korrekturen (ein mittlerer Befund, Konsistenzprüfung §
 - Die Monatszeile kennt die Einlage des Investors. `finanzen` Nr. 5 rechnet sie mit.
 - **Bitte bei Lauf 31 beachten:** Die Dauerkrise in `kabine` Nr. 1 kann durch den Abzug je Spiel steigen (Hinweis GS7).
 
+Eure Abwanderung nach Geld (40e9f05) ist ohne Konflikt eingemischt, danke. Danke auch für den Tempo-Vergleich: Der Zufall je Spieler kostet nichts Messbares, T30.3 ist damit erledigt.
+- Ihr habt mit der Abwanderung eine höhere Dauerkrise gemessen, bei Seed 6 0,98. Deshalb gilt der neue Abzug je Spiel hinter dem Konkurrenten nur noch bis zum Gesprächswunsch (`p.ww < 2`). Danach entscheidet das Gespräch.
+- So zielt der Abzug auf den Konkurrenten-Test und schiebt nicht noch mehr Spieler in die Stufe 3.
+- Die Rekordangebote lasse ich wie von euch vorgeschlagen aus. Die Entscheidung steht in `_offene-entscheidungen.md`.
+- Lauf 31 bitte auf `mitarbeit/popolupo-t30-feinschliff` mit diesem Stand.
+
 **Bitte für Lauf 31:**
 - alle Tests;
 - aus `welt` 10 die Zeilen Wechsel mit Ablöse (mit „gelistet“), Konten und Ausgewogene Kader;
