@@ -3361,3 +3361,14 @@ Ein Agent hat f6d808c und b792add gelesen. Keine Fehler.
 | # | Befund | Status |
 |---|---|---|
 | GX1 | **Hinweis:** Mit zugesagtem Rahmen lassen sich Verträge bis etwa 121 % des normalen Rahmens schließen. Zum Saisonwechsel fällt der Rahmen zurück, die Verträge bleiben: dann keine neuen Freigaben und Abzug beim Vertrauen. Das ist gewollt (der Vorstand gibt nur für diese Saison mehr), steht jetzt aber schon auf dem Knopf. | ✅ so gewollt, Text ergänzt |
+
+## GY. Prüfung von Ruf und Presse (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 5ef3b41 gelesen. Keine hohen oder mittleren Befunde.
+- **Medienklima:** Alle drei Medienpolitiken bewegen das Klima nur in ihre Richtung, das höhere Ziel lässt nichts hin- und herspringen. Mit dem Co-Trainer gilt die Standardpolitik mit Aufschlag.
+- **Fragen:** Nie mehr als vorhanden, die zusätzlichen Würfe bleiben im Strom der Pressekonferenz. Budget, Abstand und Sperre zählen Pressekonferenzen, nicht Fragen.
+
+| # | Befund | Status |
+|---|---|---|
+| GY1 | **Niedrig:** Bei einem Aufschlag von 1 hieß es „um 1 Punkte höher“. | ✅ behoben |
+| GY2 | **Niedrig, Test:** Ruf 80 ergibt genau die Obergrenze 5, eine kaputte Deckelung wäre nicht aufgefallen. Jetzt auch Ruf 100 (ungedeckelt 7), und alle drei Anlässe müssen eine Frage mehr zeigen. | ✅ behoben |

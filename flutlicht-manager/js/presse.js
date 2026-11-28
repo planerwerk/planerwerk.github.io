@@ -139,7 +139,7 @@ function medienpolitikSetzen(k){if(!darf('presse')||!REGELN.medienpolitik.arten[
 // Faktor des Medienklimas auf Gerüchte über dich (geruechte.js): unter 50 mehr, darüber weniger
 const klimaFaktor=()=>1+REGELN.medienpolitik.klimaWirkung*(50-presseS().klima)/50;
 // Respekt der Medien vor einem bekannten Trainer (K28, 29.11.): das Ziel der Medienpolitik liegt höher, ohne Zufall
-const rufKlima=()=>{const R=RPK.ruf;return R?clamp((ruf()-RV.ruf.start)*R.klimaJe,0,R.klimaMax):0;};
+const rufKlima=()=>{const G=RPK.ruf;return G?clamp((ruf()-RV.ruf.start)*G.klimaJe,0,G.klimaMax):0;};
 function medienpolitikWoche(){const P=presseS(),m=medienpolitik(),k=P.klima,s=m.klima,ziel=m.ziel+rufKlima();if(!s)return;
   if(k<ziel&&m.richtung>=0)P.klima=fanZahl(Math.min(ziel,k+s));else if(k>ziel&&m.richtung<=0)P.klima=fanZahl(Math.max(ziel,k-s));}
 // ---------- Exklusivinterview (K29 §6, K29c) ----------
@@ -203,7 +203,7 @@ function maulkorbSetzen(an){if(!darf('presse'))return;S.maulkorb=an?1:0;news(an?
 // ---------- Anzeige ----------
 // Medienpolitik im Medien-Kasten (K29b): aktuelle Art, Knöpfe zum Wechseln (Bereich presse)
 function medienpolitikText(){const M=REGELN.medienpolitik,m=medienpolitik(),aus=lzAus('presse');
-  return`<p class="dim">Medienpolitik: <b>${esc(m.name)}</b> (${esc(m.text)}). Ein schlechtes Medienklima bringt mehr Gerüchte über deinen Verein, öfter erfundene.${rufKlima()>=1?` Dein Ruf als Trainer verschafft dir Respekt: Das Klima zieht um ${Math.round(rufKlima())} Punkte höher.`:''}${ruf()>=RPK.ruf.mehrFragenAb?' Als bekannter Trainer bekommst du in Pressekonferenzen eine Frage mehr.':''}</p>
+  return`<p class="dim">Medienpolitik: <b>${esc(m.name)}</b> (${esc(m.text)}). Ein schlechtes Medienklima bringt mehr Gerüchte über deinen Verein, öfter erfundene.${rufKlima()>=1?` Dein Ruf als Trainer verschafft dir Respekt: Das Klima zieht um ${Math.round(rufKlima())} ${Math.round(rufKlima())===1?'Punkt':'Punkte'} höher.`:''}${ruf()>=RPK.ruf.mehrFragenAb?' Als bekannter Trainer bekommst du in Pressekonferenzen eine Frage mehr.':''}</p>
     <div class="row">${Object.keys(M.arten).map(k=>`<button class="${k===m.k?'go':''}" onclick="medienpolitikSetzen('${k}')"${aus}>${esc(M.arten[k].name)}</button>`).join('')}</div>
     <p class="dim">${autoB('presse')?'Der Co-Trainer gibt die Linie vor: Deine Spieler geben keine Interviews.':S.maulkorb?'Maulkorb: Deine Spieler geben keine Interviews, Diven, Partylöwen und Hitzköpfe sind darüber nicht glücklich.':'Deine Spieler geben ab und zu Interviews, mitteilsame öfter und mit mehr Fettnäpfchen.'} <button onclick="maulkorbSetzen(${S.maulkorb?0:1})"${aus}>${S.maulkorb?'Maulkorb aufheben':'Maulkorb verhängen'}</button></p>
     <p class="dim">Bei schlechtem Klima sitzen in der Pressekonferenz öfter Boulevard und Portal, unter ${RPK.klimaFragen.bohrenUnter} gibt es eine Frage mehr.${S.einst&&S.einst.ifrAus?' <button onclick="spielfeldrandAus(true)">Interviews am Spielfeldrand einschalten</button>':''}</p>${exklusivText()}`;}
