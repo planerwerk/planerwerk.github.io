@@ -149,7 +149,7 @@ Gebaut:
 - **Pokal:** Rundenprämie für beide Teilnehmer, Zuschauer für den Gastgeber, Siegprämie im Finale. Vorher bekam jeder Verein eine Pauschale je Runde, auch ohne Spiel.
 - **Sonstige Einnahmen** (Mitglieder, Vermarktung, §3.1) je Ligaspiel für alle Vereine, auch für dich: 1. Liga 0, 2. Liga 25.000 €, 3. Liga 60.000 €. Damit liegt die 2. Liga im Schnitt knapp im Plus und die 3. Liga knapp im Minus, wie in echt. **Vorläufig bis K23c**, dort kommen sie aus echten Anteilen.
 - **Insolvenz für Computer-Vereine** nach deiner Regel: zwei Monatserste unter dem negativen Kreditrahmen, 9 Punkte Abzug, Schuldenschnitt. Bei einem Kreditrahmen von 12 Mio. für einen Drittligisten kommt das selten und erst nach Jahren.
-- **Noch nicht:** Lizenzprüfung für Computer-Vereine (mit den Budgets in K23d), Säulenmodell der TV-Gelder (§5.1, mit den echten Beträgen in K23c), Zuschauer der Computer-Vereine im Europapokal.
+- **Noch nicht:** Zuschauer der Computer-Vereine im Europapokal (bisher bucht nur dein Verein seine Heimspiele, `js/europa.js`; ginge nur hinter einem Schalter, weil es die Konten aller Vereine verschiebt). Die Lizenzprüfung für Computer-Vereine gibt es seit K23g (§5.5g), das Säulenmodell der TV-Gelder seit K23c (Stand 29.11.2026).
 
 ### 5.5f Umsetzung K23d (22.11.2026, popolupo): Budgets vom Vorstand
 
@@ -161,7 +161,7 @@ Gebaut:
 - **Über 110 %** gibt der Vorstand keine neuen Gehälter frei. Das gilt für dich (Angebot) und für Computer-Vereine (kein Kauf im Fenster), damit beide Läufe im Gleichschritt-Test gleich entscheiden.
 - **Transferbudget** = Kontostand über einer Reserve von 10 % der erwarteten Einnahmen. Vorerst nur Anzeige, das Budget der Computer-Vereine bleibt wie bisher ein Anteil des Kontos (K31).
 - **Seit U12e (22.11.):** Das Zielgespräch (K28 §5.8) verschiebt dein Transferbudget (+10 % je Platz hochgepokert, −15 % je Platz tiefgestapelt), Kauf darüber kostet Vertrauen.
-- **Noch nicht:** sparsame Profile mit mehr Reserve, Lizenzprüfung für Computer-Vereine.
+- **Gebaut (Stand 29.11.2026):** Sparsame Profile halten mehr Reserve (Profil `sparsam`, Budgetfaktor 0,7, `profilWert` in `js/computer.js`), die Lizenzprüfung für Computer-Vereine gibt es seit K23g.
 
 ### 5.5g Umsetzung K23g (22.11.2026, popolupo, ohne Testlauf): Lizenzprüfung der Computer-Vereine
 
