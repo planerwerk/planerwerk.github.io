@@ -78,7 +78,7 @@ function nebenzielStand(z,ende){
     return dabei(z.min)?'erfuellt':(ende||!c.alive.includes(S.my))?'verfehlt':'offen';}
   if(z.k==='jugend')return jugendEinsaetze()>=z.min?'erfuellt':ende?'verfehlt':'offen';
   if(z.k==='europa')return euZielStand(z,ende);
-  if(z.k==='finanzen'){const s=Object.entries(S.fin||{}).filter(([k])=>k!=='Schuldenschnitt').reduce((a,[,v])=>a+v,0);return ende?(s>=0?'erfuellt':'verfehlt'):(s<0?'gefaehrdet':'offen');}
+  if(z.k==='finanzen'){const s=Object.entries(S.fin||{}).filter(([k])=>k!=='Schuldenschnitt'&&k!=='Investor').reduce((a,[,v])=>a+v,0); /* Geld vom Investor (L4) ist kein Ergebnis der Saison */return ende?(s>=0?'erfuellt':'verfehlt'):(s<0?'gefaehrdet':'offen');}
   if(z.k==='kader'){const im=gehaltsSumme(myT())<=gehaltsRahmen(myT());return ende?(im?'erfuellt':'verfehlt'):(im?'offen':'gefaehrdet');} /* U12o */
   if(z.k==='zuschauer'){const ok=zuschauerSchnitt()>=z.min;return ende?(ok?'erfuellt':'verfehlt'):(!ok&&S.att&&S.att[1]>=RV.nebenziele.zuschauerAb?'gefaehrdet':'offen');} /* U12o */
   return'offen';}

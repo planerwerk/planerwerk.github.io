@@ -290,6 +290,18 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026: L4 Investor und 50+1 (Zweig `mitarbeit/popolupo-l4-investor`, auf l5-fanstimmen 84cbd3e)
+
+Eine Lücke aus `konzepte/_luecken.md` (L4), entschieden ohne Rückfrage und vorläufig. **Der Schalter ist aus**, Lauf 30 rechnet deshalb genau gleich.
+- **Neu:** Karte „Ein Investor will einsteigen“ für deinen Verein. Für 49 oder 20 % der Anteile gibt es Anteil × 1,5 × erwartete Einnahmen einer Saison. Die Stimmenmehrheit bleibt nach 50+1 beim Verein, je Verein gibt es nur einen Investor.
+  - Die Fans reagieren im Baustein Entscheidungen mit −10 bei 49 % und etwa −4 bei 20 %.
+  - Ab 25 % redet der Investor mit wie ein ehrgeiziger Präsident.
+  - Die Voreinstellung ist „Ablehnen“, der Co-Trainer verkauft nie.
+  - Das Geld steht als „Investor“ in der Bilanz, zählt aber nicht für das Nebenziel Finanzen.
+- **Schalter:** `finanzen.investor.an`, im Menü unter „Neue Regeln ausprobieren“. Die Karte hat `nurMit:'investor'` und würfelt nur mit eingeschaltetem Schalter mit (wie die Länderspiel-Karten, Prüfung FQ5).
+- **Test:** neu `tests/finanzen.js` Nr. L4. `flutlicht-tools/kartenpruefung.pl` kennt den neuen Platzhalter `{anteil:Prozent}`.
+- **Bitte für Lauf 30:** zusätzlich `node tests/finanzen.js` und `node tests/karten.js`. Das sind Katalog-Prüfung und Schalter-Test: Die neue Karte darf ohne Schalter nicht im Mischen sein.
+
 ### 28.11.2026: L5 Fan-Stimmen im Netz (Zweig `mitarbeit/popolupo-l5-fanstimmen`, auf gq-korrekturen cba66b7)
 
 Eine Lücke aus `konzepte/_luecken.md` (L5), entschieden ohne Rückfrage und vorläufig. Gebaut, während ich auf Lauf 30 warte.

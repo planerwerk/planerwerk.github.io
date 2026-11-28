@@ -58,6 +58,20 @@ const tagMit=(ev,mmtt)=>{for(let d=0;d<400;d++)if(ev('mmtt')(d)===mmtt)return d;
 {const {F,S,ev,t}=welt(),A=ev('AUSLOESER');t.cash=1e6;const ohne=A.maezen();t.cash=-1e5;const mit=A.maezen();const g0=S.fin['Ereignisse']||0;F.kartenEntscheiden({id:'maezen',tag:S.tag,s:S.season,b:{},text:''},0,false);
   pruef(ohne===null&&!!mit&&(S.fin['Ereignisse']||0)-g0===ev('kartenGeld')(1500000)&&S.maezen===S.season,'Mäzen: nur in der Not, 1,5 Mio. €, danach mischt sich der Präsident ein',`Geld ${(S.fin['Ereignisse']||0)-g0}, Merker ${S.maezen}`);}
 
+// L4. Investor (K23 §5.7, 28.11., noch nie gelaufen): ohne Schalter nicht im Mischen der Karten; Auslöser erst ab dem 5. Ligaspiel und nur ohne Investor; Preis aus der Bewertung im Text;
+//     49 % bringen das Geld unter „Investor“, Entscheidungen −10, Mitsprache; mehr als 49 % gibt es nicht (50+1); das Nebenziel Finanzen zählt das Geld nicht; 20 % ohne Mitsprache
+{const {F,S,ev,t}=welt(),A=ev('AUSLOESER'),I=ev('RF').investor,RVv=ev('RV'),c=ev('karteVon')('investor'),an=ev('kartenSchalterAn'),preis=ev('investorPreis'),redet=ev('investorRedetMit');
+  const aus=!an(c);I.an=true;const ein=an(c),frueh=A.investor()===null,pa=RVv.platzAbSpieltag;RVv.platzAbSpieltag=0;
+  const b=A.investor(),bew=!!b&&b.wert===Math.round(I.bewertung*F.erwarteteEinnahmen(t)),p49=preis(b,0.49),txt=ev('kartenText')(c.texte[0],b).includes(ev('fmt')(p49));
+  t.fanD=0;S.fin={};const c0=t.cash;F.kartenEntscheiden({id:'investor',tag:S.tag,s:S.season,b,text:''},0,false);
+  const geld=t.cash-c0===p49&&S.fin['Investor']===p49&&p49>0,fans=Math.abs(t.fanD-I.fans)<0.051,mit=redet(t)&&t.invA===0.49&&t.invS===S.season,nochmal=A.investor()===null;
+  F.kartenWirkung({art:'investor',wert:0.2},b,c);const max=t.invA===0.49&&S.fin['Investor']===p49;
+  S.fin['Gehälter']=(S.fin['Gehälter']||0)-1e6;const ziel=p49>1e6&&F.nebenzielStand({k:'finanzen'},true)==='verfehlt'; // mit dem Investor wäre der Saldo positiv
+  const w2=welt(),t2=w2.t;w2.ev('RF').investor.an=true;t2.fanD=0;w2.F.kartenWirkung({art:'investor',wert:0.2},b,c);const klein=t2.invA===0.2&&!w2.ev('investorRedetMit')(t2)&&Math.abs(t2.fanD-I.fans*0.2/0.49)<0.051;
+  RVv.platzAbSpieltag=pa;I.an=false;
+  pruef(aus&&ein&&frueh&&bew&&txt&&geld&&fans&&mit&&nochmal&&max&&ziel&&klein,'Investor: nur mit Schalter, ab dem 5. Ligaspiel, Preis aus der Bewertung, 49 % mit Geld, Fans −10 und Mitsprache, höchstens 49 %, nicht im Nebenziel, 20 % ohne Mitsprache',
+    `Schalter ${aus}/${ein}, früh ${frueh}, Bewertung ${bew}, Text ${txt}, Geld ${geld} (${p49}), Fans ${t.fanD}, Mitsprache ${mit}, einmal ${nochmal}, 50+1 ${max}, Nebenziel ${ziel}, 20 % ${klein}`);}
+
 // 10. Vereinswechsel (takeJob): Kredite, Raten, Lizenzprüfung und Marketing des alten Vereins gehen nicht mit, der neue Verein zahlt nichts davon
 {const {F,S,ev,t}=welt(),alt=t;F.kreditAufnehmen(2e6,3);(S.raten=S.raten||[]).push({n:'Test',rest:600000,rate:50000});S.lzp={s:S.season,fehlt:1,sperre:S.season};ev('mkS')().ww=99;
   const neu=S.teams.find(x=>x.lg===1&&x.id!==S.my).id;F.takeJob(neu);const c0=ev('myT()').cash;F.monatsRaten();const c1=ev('myT()').cash;

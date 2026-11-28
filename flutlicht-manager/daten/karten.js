@@ -74,6 +74,14 @@ const KARTEN=[
     texte:['Ein Unternehmer aus der Region will helfen: {geld:1500000}, sofort. Er möchte dafür „ein bisschen mitreden“.','Der Präsident hat einen Gönner aufgetrieben. Das Geld wäre da, der Gönner will dafür bei der Aufstellung gehört werden.'],
     optionen:[{text:'Geld annehmen',wirkung:[{art:'geld',wert:1500000},{art:'maezen',wert:1}],folge:'Das Konto atmet auf. Der Präsident wird sich jetzt öfter melden.'},
       {text:'Ablehnen',wirkung:[{art:'glaub',wert:2}],folge:'Du bleibst unabhängig. In der Kabine hat man das gehört.'}],auto:1},
+  // Investor (L4, K23 §5.7, 28.11., vorläufig): nur mit Schalter finanzen.investor.an (nurMit). Neue Wirkung investor (wert = Anteil), Platzhalter {anteil:Prozent} = Preis aus b.wert.
+  // Etwa einmal in acht Saisons, solange der Verein keinen Investor hat. Der Co-Trainer verkauft nie (auto: Ablehnen).
+  {id:'investor',titel:'Ein Investor will einsteigen',bereich:'K23',art:'entscheidung',gross:true,stufe:'selten',chance:0.003,ausloeser:'investor',sperrTage:730,nurMit:'investor',
+    texte:['Ein Finanzinvestor will einsteigen. Für 49 % der Anteile bietet er {anteil:49}, für 20 % {anteil:20}. Mehr lässt die 50+1-Regel nicht zu: Die Stimmenmehrheit bleibt beim Verein.',
+      'Ein Unternehmer möchte Anteile am Verein kaufen: {anteil:49} für 49 % oder {anteil:20} für 20 %. Nach der 50+1-Regel bleibt die Mehrheit beim Verein. Die Fans sind skeptisch.'],
+    optionen:[{text:'49 % verkaufen',wirkung:[{art:'investor',wert:0.49}],folge:'Das Geld ist auf dem Konto. Der Investor sitzt jetzt mit am Tisch und will Erfolge sehen, die Kurve protestiert.'},
+      {text:'Nur 20 % verkaufen',wirkung:[{art:'investor',wert:0.2}],folge:'Ein Kompromiss: weniger Geld, keine Mitsprache, etwas Unruhe in der Kurve.'},
+      {text:'Ablehnen',wirkung:[{art:'fans',wert:2}],folge:'Der Verein bleibt in Fanhand. Die Kurve feiert das mit einem Spruchband.'}],auto:2},
   // Marketing (K25 §8, K25b). Neue Wirkung merch: Fanartikel-Erlös × (1 + wert) für vier Wochen. Auslöser teenieStar: Spieler bis 20 mit mindestens 3 Ligatoren.
   {id:'trikotAusverkauft',titel:'Trikot ausverkauft',bereich:'K25',art:'entscheidung',gross:false,stufe:'gelegentlich',ausloeser:'teenieStar',sperrTage:365,
     texte:['Das Trikot von {spieler} ist ausverkauft. Der Ausrüster könnte nachproduzieren, das kostet {geld:100000}.','Nach den Toren von {spieler} gibt es im Fanshop kein Trikot mit seiner Nummer mehr. Nachproduzieren würde {geld:100000} kosten.'],

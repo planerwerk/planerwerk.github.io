@@ -139,7 +139,7 @@ So ist es auch in der echten Liga: Bayern holt man praktisch nie ein. Man kann i
 - **Fehler der Computer-Vereine:** Profile mit Risiko machen Schulden, kaufen teuer und falsch, wechseln oft den Trainer (K31, K23 bis zur Insolvenz). So kann auch ein großer Verein abstürzen, wie der HSV.
 - **Generationen:** Stars altern, Talent-Jahrgänge sind unterschiedlich stark (K08, K32). Ein Verein mit gutem Nachwuchszentrum und Scouting kann eine Generation lang oben mitspielen.
 - **Stab und Kontakte** wandern mit den Leuten (K16, K22).
-- **Später denkbar:** Investoren und Aufsteiger mit neuem Geld als Ereigniskarte (K30), im Rahmen der 50+1-Regel. Erst prüfen.
+- **Später denkbar:** Investoren und Aufsteiger mit neuem Geld als Ereigniskarte (K30), im Rahmen der 50+1-Regel. Erst prüfen. **Seit 28.11. für deinen Verein** als Karte hinter einem Schalter (L4, K23 §5.7). Für Computer-Vereine fehlt es noch, dort würde es die Kräfte über Jahrzehnte verschieben.
 
 **Europapokal fehlt noch** und ist in Wirklichkeit einer der größten Treiber des Vorsprungs: In der Champions League bekommt jeder Teilnehmer 2025/26 18,62 Mio. € Startgeld, dazu 2,1 Mio. € je Sieg in der Ligaphase, ein Sieger kann auf weit über 100 Mio. € kommen. **Champions League, Europa League und Conference League gehören deshalb langfristig fest ins Spiel** (deine Entscheidung vom 10.11., Konzept K37, PLAN §3). Bis dahin bekommen die Plätze 1–4, 5–6 und 7 der Bundesliga in der folgenden Saison eine Pauschale für internationale Einnahmen (K23, vorläufig, Höhe bei der Umstellung auf echte Geldwerte in U13).
 

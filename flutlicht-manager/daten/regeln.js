@@ -43,7 +43,8 @@ const REGELN={
     {k:'laenderspiele',pfad:'wettbewerbe.laenderspiele',name:'Länderspiele',text:'Nationalspieler aller Vereine fehlen in den Länderspielpausen und kommen müde zurück (K13f).'},
     {k:'pokalRotation',pfad:'wettbewerbe.pokal.rotationKI',name:'Pokal-Rotation der Favoriten',text:'In den ersten zwei Pokalrunden schonen Favoriten gegen Amateure und deutlich schwächere Gegner Spieler unter 85 % Frische (K13j).'},
     {k:'kiUnsicherheit',pfad:'computer.unsicherheit',name:'Unsicherheit der Computer-Vereine',text:'Computer-Vereine schätzen fremde Spieler nach der Qualität ihrer Scouts unscharf ein: Fehlkäufe und Schnäppchen (K18i).'},
-    {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Stab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'}],
+    {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Stab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'},
+    {k:'investor',pfad:'finanzen.investor',name:'Investoren (50+1)',text:'Ab und zu will ein Investor bei deinem Verein einsteigen: viel Geld für 20 oder 49 % der Anteile, die Mehrheit bleibt beim Verein. Die Fans mögen das nicht, ab 25 % redet der Investor mit (L4).'}],
 
   kalender:{
     maxSprung:7,                     // „Tag beenden“ springt höchstens so viele Tage weit
@@ -228,6 +229,11 @@ const REGELN={
     // 3. Liga: Topf zu gleichen Teilen. Ausgezahlt je Ligaspiel. Seit K23h (24.11., popolupo, K23 §4): mit raten.an in vier gleichen Raten an den Tagen raten.tage
     // (August, November, Februar, Mai) an alle Vereine der Profiligen statt je Spiel. Vorerst aus: verschiebt den Zeitpunkt des Geldes aller Vereine, erst messen.
     tv:{topf:{1:897e6,2:224e6,3:26.2e6},gleich:0.54,leistung:0.43,interesse:0.03,versatz:3,gewichte:[5,4,3,2,1],raten:{an:false,tage:['08-01','11-01','02-01','05-01']}},
+    // Investor (L4, K23 §5.7, 28.11., popolupo, vorläufig, GESCHÄTZT): Karte „Ein Investor will einsteigen“ nur für deinen Verein und nur mit an (Menü „Neue Regeln ausprobieren“).
+    // Preis = Anteil × bewertung × erwartete Einnahmen einer Saison. Höchstens max der Anteile (50+1: die Stimmenmehrheit bleibt beim Verein), ein Investor je Verein.
+    // fans: Baustein Entscheidungen der Fanstimmung bei max, kleinere Anteile anteilig. Ab mitspracheAb redet der Investor mit wie ein ehrgeiziger Präsident (Karte praesidentMischtSich).
+    // Das Geld steht als „Investor“ in den Finanzen, zählt aber nicht für das Nebenziel Finanzen und nicht für die Prognose (einmalig).
+    investor:{an:false,bewertung:1.5,max:0.49,fans:-10,mitspracheAb:0.25},
     betrieb:{jePlatz:1,jeLoge:300},  // Stadion und Betrieb je Ligaspieltag
     jugendKosten:[0,20000,40000,70000,110000,160000], // je Ligaspieltag, Index = Stufe
     kreditZins:0.08,                 // pro Saison

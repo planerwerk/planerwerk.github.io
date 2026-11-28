@@ -288,6 +288,28 @@ Gebaut:
 - Stab (K16) und Jugendarbeit: unverändert.
 - Fanartikel für Computer-Vereine (sie haben keinen Fanshop): echt 4 bis 7 % des Umsatzes, fehlt im Spiel.
 
+### 5.7 Investor und 50+1 (L4, 28.11.2026, popolupo, vorläufig, Schalter aus)
+
+Aus der Lückenliste (`_luecken.md` L4) und K02 §5.3a („Investoren als Ereigniskarte, im Rahmen der 50+1-Regel“).
+- **Schalter:** `REGELN.finanzen.investor.an`, im Menü unter „Neue Regeln ausprobieren“ als „Investoren (50+1)“. Er ist aus, weil eine neue Karte sonst im wöchentlichen Mischen mitwürfeln und den Kartenstrom verschieben würde (wie bei den Länderspiel-Karten, Prüfung FQ5).
+- **Karte „Ein Investor will einsteigen“:**
+  - Gilt nur für deinen Verein in der 1. bis 3. Liga, ab dem 5. Ligaspiel und solange der Verein keinen Investor hat.
+  - Die Chance liegt bei 0,3 % je Woche, also etwa einmal in acht Saisons. Nach einer Absage kommt frühestens zwei Jahre später ein neues Angebot.
+- **Preis:** Anteil × 1,5 × erwartete Einnahmen einer Saison. Die Bewertung steht beim Auslösen fest, deshalb stimmt der Betrag im Text mit dem auf dem Konto überein.
+  - Ein Verein der 1. Liga mit 100 Mio. € Einnahmen bekommt für 49 % rund 73,5 Mio. €.
+- **Wahl:**
+  - **49 % verkaufen:** Das ist das meiste Geld. Die Fans reagieren mit −10 im Baustein Entscheidungen, bei großer Fankultur bis −15. Der Investor redet ab 25 % mit wie ein ehrgeiziger Präsident: Die Karte „Der Präsident mischt sich ein“ kommt auch ohne Ehrgeiz.
+  - **20 % verkaufen:** weniger Geld, keine Mitsprache, Fans etwa −4.
+  - **Ablehnen** (Voreinstellung, der Co-Trainer verkauft nie): Fans +2 im Umfeld.
+- **50+1:** Mehr als 49 % gibt es nicht, und je Verein gibt es nur einen Investor. Der Anteil gehört dem Verein (`t.invA`, `t.invS`), nicht dir. Wechselst du den Verein, bleibt der Investor beim alten.
+- **Buchung:** Das Geld steht als „Investor“ in der Saisonbilanz. Es zählt nicht für das Nebenziel Finanzen, weil es kein Ergebnis der Saison ist, und nicht für die Prognose, weil es einmalig ist. Die Finanzansicht zeigt „Investor: 49 % seit 2027/28, redet mit“.
+- **Test:** `tests/finanzen.js` Nr. L4.
+- **Noch nicht:**
+  - Investoren bei Computer-Vereinen. Das wäre der Weg, auf dem sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), und verschiebt die Kalibrierung aller Vereine. Erst messen.
+  - Ausnahmen von 50+1 (Werksklubs, langjährige Förderer).
+  - Ein Investor, der aussteigen will oder Druck macht, wenn der Erfolg ausbleibt.
+  - Proteste der Fans über die erste Saison hinaus.
+
 ## 6. Hebel des Spielers
 
 | Hebel | Nutzen | Preis |
