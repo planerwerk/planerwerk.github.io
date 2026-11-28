@@ -55,7 +55,7 @@ const AUSLOESER={
   maezen(){return inNot()?{}:null;},
   // Investor (L4, K23 §5.7, nur mit Schalter): dein Verein in der 1. bis 3. Liga, noch ohne Investor, ab dem 5. Ligaspiel. b.wert = Bewertung des ganzen Vereins,
   // fest beim Auslösen, damit Text und Geld gleich bleiben, auch wenn du erst Tage später entscheidest
-  investor(){const t=myT();if(!t||t.lg>3||t.invA||meineSpieltage()<RV.platzAbSpieltag)return null;return{wert:Math.round(RF.investor.bewertung*erwarteteEinnahmen(t))};},
+  investor(){const t=myT();if(!t||t.lg>3||t.invA||meineSpieltage()<RV.platzAbSpieltag)return null;return{wert:Math.round(RF.investor.bewertung*erwarteteEinnahmen(t)),verein:t.id};}, // verein: Sperre je Verein, nicht je Trainer (Prüfung GR3)
   steuer(){return{};},
   // Marketing (K25 §8, K25b): ein Spieler deines Vereins bis 20 mit mindestens 3 Ligatoren in dieser Saison
   teenieStar(){const l=squad(S.my).filter(p=>p.age<=20&&(p.g||0)>=3);return l.length?{spieler:pick(l).id}:null;},
@@ -250,7 +250,7 @@ function kartenDichteSetzen(k){if(!RKT.dichte.stufen[k])return;S.einst=S.einst||
 // Eigene Spiele in den nächsten sieben Tagen (zählen als Halte)
 const wochenSpiele=d=>{let n=0;for(let x=d;x<d+7;x++)if(meinSpiel(x))n++;return n;};
 // Passt eine Entscheidung noch ins Budget? Sonst entscheidet die Automatik. Mit der Automatik des Bereichs ereignisse entscheidet immer der Co-Trainer.
-function entscheidungImBudget(c,W,d){const E=RKT.entscheidung,D=kartenDichte();if(autoB('ereignisse'))return false;
+function entscheidungImBudget(c,W,d){const E=RKT.entscheidung,D=kartenDichte();if(autoB('ereignisse'))return false;if(c.halt==='immer')return true; /* seltene Entscheidung von Gewicht (Investor, Prüfung GR8): hält auch über dem Budget */
   if(c.gross?W.gross>=D.gross:W.ent+(D.wochen>1?(W.entVor||0):0)>=D.klein)return false;if((W.ber[c.bereich]||0)>=E.jeBereichProWoche)return false;
   return wochenSpiele(d)+W.ent+1<=RKT.halteProWoche;}
 
@@ -369,7 +369,7 @@ function kartenWirkung(w,b,c){let wert=w.wert,txt='',erfolg=true;if(w.chance!=nu
   else if(w.art==='verpflichten'){const ok=p&&rahmenErlaubt(myT(),Math.round(salaryFor(p.str)*wert));if(p&&p.team===-1&&frei('transfers')&&!transferSperre()&&ok)karteVerpflichten(p,wert);else if(p)news(`${p.n} unterschreibt nicht: ${ok?'Die Transfers führt noch der Verein.':'Der Vorstand gibt das Gehalt nicht frei (Gehaltsrahmen).'}`,'');}
   else if(w.art==='interesse'){if(p)p.rkI={s:S.season,v:wert};}
   else if(w.art==='maezen')S.maezen=S.season; // K23e: Präsident mischt sich bis Saisonende ein
-  else if(w.art==='investor'){const t=myT(),I=RF.investor,a=Math.min(wert,I.max-(t.invA||0));if(a>0&&b.wert){money('Investor',investorPreis(b,a));t.invA=Math.round(((t.invA||0)+a)*100)/100;t.invS=S.season;fanAnlass(t,'fanD',I.fans*a/I.max);}} /* L4: 50+1, Anteil am Verein t */
+  else if(w.art==='investor'){const t=myT(),I=RF.investor,a=Math.min(wert,I.max-(t.invA||0));if(a>0&&b.wert&&(b.verein==null||b.verein===S.my)){money('Investor',investorPreis(b,a));t.invA=Math.round(((t.invA||0)+a)*100)/100;t.invS=S.season;fanAnlass(t,'fanD',I.fans*a/I.max);}} /* L4: 50+1, Anteil am Verein t */
   else if(w.art==='merch')mkS().extra={bis:absTag(S.tag)+RMK.karte.merchTage,f:wert}; // K25b: Fanartikel-Erlös für einige Wochen höher
   else if(w.art==='angebot'){if(p&&p.team===S.my&&b.verein!=null&&!S.offers.some(o=>o.pid===p.id&&o.tid===b.verein)){const v=value(p);S.offers.push({pid:p.id,tid:b.verein,amt:rundeAb(v*wert),max:rundeAb(v*(wert+0.2)),r:0,bis:w.heute?S.tag:S.tag+RK.angebotTage});}} /* heute: gilt nur heute (K20f) */
   else if(w.art==='jobwechsel'){if(b.verein!=null)karteJobwechsel(b.verein);} /* U12j: nur über deine Wahl, die Voreinstellung bleibt */

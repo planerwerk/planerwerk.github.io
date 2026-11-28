@@ -304,6 +304,12 @@ Aus der Lückenliste (`_luecken.md` L4) und K02 §5.3a („Investoren als Ereign
 - **50+1:** Mehr als 49 % gibt es nicht, und je Verein gibt es nur einen Investor. Der Anteil gehört dem Verein (`t.invA`, `t.invS`), nicht dir. Wechselst du den Verein, bleibt der Investor beim alten.
 - **Buchung:** Das Geld steht als „Investor“ in der Saisonbilanz. Es zählt nicht für das Nebenziel Finanzen, weil es kein Ergebnis der Saison ist, und nicht für die Prognose, weil es einmalig ist. Die Finanzansicht zeigt „Investor: 49 % seit 2027/28, redet mit“.
 - **Test:** `tests/finanzen.js` Nr. L4.
+- **Nach Prüfung GR (28.11.):**
+  - Das Geld ist eine Einlage, kein Ergebnis (`FIN_EINLAGE`, `finErgebnis` in `js/finanzen.js`). Es steht unter dem Saldo der Saisonbilanz und nicht in der Saldo-Kachel. Der Monatsbericht nennt es getrennt („Einlage des Investors“). Saisonarchiv, Umsatz und Nebenziel zählen es nicht.
+  - Die Sperre von zwei Jahren gilt je Verein, nicht je Trainer. Nach einem Wechsel kann dein neuer Verein ein Angebot bekommen.
+  - Die Karte hält immer, auch über dem Wochenbudget der Entscheidungen (`halt:'immer'`). Sonst lehnte der Co-Trainer das seltene Angebot still ab.
+  - Wer den Schalter nach einem Verkauf ausschaltet, verhindert nur neue Angebote. Der Investor behält seinen Anteil und redet weiter mit, das gehört zum Verein.
+  - Die Optionen nennen fest 49 und 20 %. `max` darf deshalb nicht unter 0,49 sinken, ohne den Katalog anzupassen.
 - **Noch nicht:**
   - Investoren bei Computer-Vereinen. Das wäre der Weg, auf dem sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), und verschiebt die Kalibrierung aller Vereine. Erst messen.
   - Ausnahmen von 50+1 (Werksklubs, langjährige Förderer).

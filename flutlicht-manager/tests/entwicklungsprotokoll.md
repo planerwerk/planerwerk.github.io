@@ -323,6 +323,13 @@ Bewusst nicht geändert:
 
 Auf diesem Zweig liegen auch L5 (Fan-Stimmen, nur Anzeige), L4 (Investor, Schalter aus) und der Punkt „Dauerkarten“ in der Liste vor dem Saisonstart. Alle drei ändern keinen Wurf und keine Zahl im Lauf.
 
+Nach Prüfung GR von L5 und L4 (nur niedrige Befunde, Konsistenzprüfung §GR):
+- Das Geld vom Investor ist eine Einlage. Es steht unter dem Saldo und zählt nicht als Ergebnis (`finErgebnis`).
+- Die Sperre gilt je Verein.
+- Die Investor-Karte hält immer.
+- Die Forumstexte zu Entscheidungen und Umfeld sind allgemein, vor dem ersten Pflichtspiel kommen Sommertexte.
+- Neu ist der Test `fans` Nr. L5 Derby. Ohne Investor ändert sich keine Zahl.
+
 **Bitte für Lauf 31:**
 - alle Tests;
 - aus `welt` 10 die Zeilen Wechsel mit Ablöse (mit „gelistet“), Konten und Ausgewogene Kader;

@@ -84,11 +84,19 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
 //     ein Publikumsliebling wird genannt, unter 30 kommt der Protest zuerst, die Fan-Karte zeigt das Forum, mit stimmen.an=false nichts davon
 {const {F,S,ev,t}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,KZ=ev('KZ'),p=ev('squad')(VEREIN)[0],z=[];z[KZ.s]=S.season-1;z[KZ.tid]=VEREIN;z[KZ.lg]=t.lg;z[KZ.sp]=60;z[KZ.min]=5000;for(let i=0;i<=KZ.mw;i++)if(z[i]==null)z[i]=0;p.kar=[z];
   t.fanE=0;t.fanD=0;t.fanU=0;t.fanst=60;t.price=ev('richtPreis')(t);const L=F.fanBausteine(t).lieb.map(x=>x.n);
-  const zu=JSON.stringify(S.zufall);F.fanStimmen(t);const vorher=JSON.stringify(S),a=F.fanStimmen(t),b=F.fanStimmen(t),gleich=JSON.stringify(a)===JSON.stringify(b)&&JSON.stringify(S)===vorher&&JSON.stringify(S.zufall)===zu;
+  const zu=JSON.stringify(S.zufall),vorher=JSON.stringify(S),a=F.fanStimmen(t),b=F.fanStimmen(t), /* ohne Vorlauf (Prüfung GR9): auch der erste Aufruf darf S nicht ändern */gleich=JSON.stringify(a)===JSON.stringify(b)&&JSON.stringify(S)===vorher&&JSON.stringify(S.zufall)===zu;
   const lieb=L.includes(p.n)&&a.some(x=>L.some(n=>x.text.includes(n))),namen=new Set(a.map(x=>x.name)).size===a.length&&a.every(x=>T.namen.includes(x.name));
   t.fanst=20;const pr=F.fanStimmen(t),protest=pr.length>0&&T.protest.includes(pr[0].text);t.fanst=60;
   const karte=F.fansKarte().includes('Aus dem Fanforum');St.an=false;const aus=F.fanStimmen(t).length===0&&!F.fansKarte().includes('Aus dem Fanforum');St.an=true;
   pruef(a.length===St.anzahl&&gleich&&lieb&&namen&&protest&&karte&&aus,'Fan-Stimmen: drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, Spielstand unberührt, Liebling genannt, Protest zuerst, abschaltbar',
     `${a.length} Beiträge, gleich ${gleich}, Liebling ${lieb}, Namen ${namen}, Protest ${protest}, Karte ${karte}, aus ${aus}`);}
+
+// L5 Derby (Prüfung GR9, noch nie gelaufen): Ist dein nächstes Ligaspiel in den nächsten sieben Tagen ein Derby, kommt ein Beitrag mit dem Namen des Gegners. Spielplan im Test gesetzt.
+{const {W,F,S,ev}=welt(false),dz=ev('istDerby'),T=ev('FANSTIMMEN'),a=S.teams.find(x=>x.lg<=3&&S.teams.some(y=>y.id!==x.id&&dz(x.id,y.id))),g=a&&S.teams.find(y=>y.id!==a.id&&dz(a.id,y.id));
+  let ok=false,wert='kein Derby gefunden';
+  if(a&&g){S.my=a.id;S.phase='play';S.gespielt=-1;W.ev(`meinSpiel=d=>d===S.tag+2?{art:'liga'}:null`);W.ev(`paarung=e=>[${a.id},${g.id}]`);
+    const nr=F.derbyNaechstes(a,7),d=F.fanStimmen(a).find(x=>T.derby.some(z=>z.replace('{g}',g.name)===x.text));W.ev(`meinSpiel=d=>d===S.tag+9?{art:'liga'}:null`);const weit=F.derbyNaechstes(a,7);
+    ok=nr===g.id&&!!d&&weit===null;wert=`${a.name} gegen ${g.name}: ${nr===g.id?'erkannt':'nicht erkannt'}, Beitrag ${d?d.text:'fehlt'}, in neun Tagen ${weit===null?'noch keiner':'schon einer'}`;}
+  pruef(ok,'Fan-Stimmen: Derby in zwei Tagen gibt einen Beitrag mit dem Gegner, in neun Tagen noch nicht',wert);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

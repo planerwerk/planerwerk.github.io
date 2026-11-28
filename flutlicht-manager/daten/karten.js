@@ -76,7 +76,8 @@ const KARTEN=[
       {text:'Ablehnen',wirkung:[{art:'glaub',wert:2}],folge:'Du bleibst unabhängig. In der Kabine hat man das gehört.'}],auto:1},
   // Investor (L4, K23 §5.7, 28.11., vorläufig): nur mit Schalter finanzen.investor.an (nurMit). Neue Wirkung investor (wert = Anteil), Platzhalter {anteil:Prozent} = Preis aus b.wert.
   // Etwa einmal in acht Saisons, solange der Verein keinen Investor hat. Der Co-Trainer verkauft nie (auto: Ablehnen).
-  {id:'investor',titel:'Ein Investor will einsteigen',bereich:'K23',art:'entscheidung',gross:true,stufe:'selten',chance:0.003,ausloeser:'investor',sperrTage:730,nurMit:'investor',
+  // halt:'immer' (Prüfung GR8): hält auch über dem Budget der Woche, sonst lehnte der Co-Trainer das seltene Angebot still ab. Optionen nennen fest 49 und 20 %, RF.investor.max nicht unter 0,49 (GR7).
+  {id:'investor',titel:'Ein Investor will einsteigen',bereich:'K23',art:'entscheidung',gross:true,halt:'immer',stufe:'selten',chance:0.003,ausloeser:'investor',sperrTage:730,nurMit:'investor',
     texte:['Ein Finanzinvestor will einsteigen. Für 49 % der Anteile bietet er {anteil:49}, für 20 % {anteil:20}. Mehr lässt die 50+1-Regel nicht zu: Die Stimmenmehrheit bleibt beim Verein.',
       'Ein Unternehmer möchte Anteile am Verein kaufen: {anteil:49} für 49 % oder {anteil:20} für 20 %. Nach der 50+1-Regel bleibt die Mehrheit beim Verein. Die Fans sind skeptisch.'],
     optionen:[{text:'49 % verkaufen',wirkung:[{art:'investor',wert:0.49}],folge:'Das Geld ist auf dem Konto. Der Investor sitzt jetzt mit am Tisch und will Erfolge sehen, die Kurve protestiert.'},

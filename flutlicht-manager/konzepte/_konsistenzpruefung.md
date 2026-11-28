@@ -3231,3 +3231,32 @@ Bericht: `flutlicht-tools/pruefung-gq.md`. Korrektur auf `mitarbeit/popolupo-gq-
 | # | Befund | Status |
 |---|---|---|
 | GQ1 | **Niedrig:** Mit `bank.rivale.je` 1,5 sinkt die Stimmung in halben Schritten. Die Spielerkarte rundete auf ganze Zahlen und zeigte im 4. Spiel „−2“ statt „−1,5“. Jetzt zeigt sie eine Nachkommastelle, wenn der Wert eine hat. | ✅ behoben |
+
+## GR. Prüfung von Fan-Stimmen (L5) und Investor (L4) (28. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat cba66b7..c10923d gelesen und von Hand nachgerechnet.
+- **Fan-Stimmen:**
+  - Sie schreiben nichts in den Spielstand und ziehen keine Zufallszahl. Gefüllt werden nur Zwischenspeicher außerhalb des Spielstands.
+  - Ohne Spielplan, im Sommer, nach einer Entlassung und bei Pokal, Relegation, Amateuren oder Auslandsvereinen stürzt nichts ab.
+  - Texte und Namen sind geschützt.
+- **Investor:**
+  - Mit Schalter aus bleibt die Karte aus dem Mischen, der Kartenstrom ändert sich nicht.
+  - Das Menü funktioniert mit dem Pfad `finanzen.investor`.
+  - Die Bewertung bleibt bei offener Karte erhalten, auch nach dem Laden.
+  - Beim Jobwechsel wird die offene Karte vorher abgelehnt.
+  - Keine Wirkung kommt doppelt, mehr als 49 % gibt es nicht.
+- Beide Tests sind logisch richtig.
+
+Bericht: `flutlicht-tools/pruefung-gr.md`. Korrekturen auf `mitarbeit/popolupo-t30-feinschliff`.
+
+| # | Befund | Status |
+|---|---|---|
+| GR1 | **Niedrig:** Die Forumstexte zu „Entscheidungen“ sprachen nur vom Verkauf von Lieblingen, die zum „Umfeld“ nur vom Fan-Gespräch. Beide Bausteine haben aber viele Anlässe. Jetzt sind die Texte allgemein, vom Gespräch ist nur in den 30 Tagen danach die Rede. | ✅ behoben |
+| GR2 | **Niedrig:** Saldo-Kachel, Saisonbilanz, Monatsbericht und Saisonarchiv zählten das Geld vom Investor als Ergebnis, das Nebenziel nicht. Jetzt gilt überall dieselbe Regel (`finErgebnis`): Die Einlage steht unter dem Saldo und im Monatsbericht getrennt. | ✅ behoben |
+| GR3 | **Niedrig:** Die Sperre von zwei Jahren galt je Trainer statt je Verein. Jetzt trägt die Karte den Verein, und die Wirkung greift nur bei diesem Verein. | ✅ behoben |
+| GR4 | **Hinweis:** Vom 1. Juli bis zum ersten Pflichtspiel kamen Texte wie „Samstag zählt nur eins“. Jetzt kommen dort die Sommertexte. | ✅ behoben |
+| GR5 | **Hinweis:** Die Namen wählte das Spiel mit dem Abstand 7, das hing an der Zahl der Namen. Jetzt kommen sie der Reihe nach. | ✅ behoben |
+| GR6 | **Hinweis:** Wird der Schalter nach einem Verkauf ausgeschaltet, bleibt der Investor beteiligt. Entschieden (vorläufig): So bleibt es, der Schalter verhindert nur neue Angebote (K23 §5.7). | ✅ entschieden |
+| GR7 | **Hinweis:** Die Texte nennen fest 49 und 20 %. Im Katalog und in K23 §5.7 steht jetzt, dass `max` nicht unter 0,49 sinken darf. | ✅ vermerkt |
+| GR8 | **Hinweis:** War das Wochenbudget der Entscheidungen voll, lehnte der Co-Trainer das seltene Angebot still ab. Jetzt hält die Karte immer (`halt:'immer'`). | ✅ behoben |
+| GR9 | **Test:** L5 prüft jetzt ohne Vorlauf und hat einen eigenen Fall für das Derby. Jobwechsel und Laden bei offener Investor-Karte hat der Agent im Code geprüft, Tests dafür gibt es nicht. | ✅ ergänzt |

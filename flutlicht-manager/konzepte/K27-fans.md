@@ -149,7 +149,11 @@ Aus der Lückenliste (`_luecken.md` L5): Presse und Gerüchte gab es schon (K29)
 - **Auffüllen:** Fehlen Themen, füllt die Stimmung auf: gut ab 75, mies unter 45, sonst ruhig. In der Sommerpause geht es um Transfers und die neue Saison.
 - **Wechsel:** Die Beiträge wechseln jede Woche. Ausgewählt wird über `hash32` je Seed, Saison, Woche und Verein. Kein Zufallsstrom wird benutzt, so verschiebt sich kein anderer Wurf, und Testläufe bleiben vergleichbar.
 - **Daten:** Es gibt nichts im Spielstand. Die Texte stehen in `daten/texte.js` (`FANSTIMMEN`, Ergänzungen erwünscht), die Werte in `REGELN.fanstimmung.stimmen` (`an`, `anzahl` 3, `ab` 2, `derbyTage` 7).
-- **Test:** `tests/fans.js` Nr. L5.
+- **Test:** `tests/fans.js` Nr. L5 und L5 Derby.
+- **Nach Prüfung GR (28.11.):**
+  - Die Texte zu Entscheidungen und Umfeld sind allgemein gehalten, weil beide Bausteine viele Anlässe haben: Verkäufe, Geldgeber, Investor, Karten. Vom Fan-Gespräch ist nur in den 30 Tagen danach die Rede.
+  - Vom 1. Juli bis zum ersten Pflichtspiel kommen die Sommertexte.
+  - Die Namen kommen der Reihe nach aus der Liste.
 - **Noch nicht:**
   - Stimmen zu einzelnen Spielen mit Ergebnis.
   - Stimmen zu Transfers mit Namen.

@@ -4,6 +4,9 @@
 // S.finSchnitt = laufender Saldo je Ligaspiel der letzten Saison, S.lzp = {s, fehlt, geprueft, sperre (Saison der Transfersperre), unter (bis Prüfung EU2: Monatserste unter dem Rahmen, jetzt t.fu am Verein), ins (Saison des Abzugs der letzten Insolvenz, nach dem letzten Spieltag die nächste, Prüfung ET4)},
 // S.abzug = {Saison: {Verein: Punkte}} (saison.js table). Am Verein t.fu: Monatserste in Folge unter dem Rahmen (alle Vereine, seit EU2 auch deiner), t.fins: Saison des Abzugs der letzten Insolvenz (dein Verein und Computer-Vereine, sperrt eine zweite, ET1). Ohne Zufall.
 const finLaufend=()=>Object.entries(S.fin||{}).filter(([k])=>RFP.laufend.includes(k)).reduce((a,[,v])=>a+v,0);
+// Einlagen (L4, Prüfung GR2): Das Geld vom Investor ist kein Ergebnis der Saison. Es steht getrennt in Bilanz, Kachel, Monatsbericht, Saisonarchiv und Nebenziel.
+const FIN_EINLAGE=['Investor'];
+const finErgebnis=()=>Object.entries(S.fin||{}).filter(([k])=>!FIN_EINLAGE.includes(k)).reduce((a,[,v])=>a+v,0);
 // Laufender Saldo je eigenem Ligaspiel: Schnitt dieser Saison, vor minSpiele der der letzten Saison, sonst 0
 function saldoJeSpiel(){const n=finSpiele();if(n>=RFP.minSpiele)return finLaufend()/n;return S.finSchnitt!=null?S.finSchnitt:0;}
 // Eigene Ligaspiele seit Beginn der Buchungen: nach einem Vereinswechsel mitten in der Saison erst ab dem Wechsel (S.finSp0 = {s, n}, finanzenStart)
@@ -30,11 +33,11 @@ function finanzenTag(d){const k=mmtt(d);if(k.slice(3)==='01'){finanzenMonat(d);k
 function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,mo:mmtt(d-1).slice(0,2),fin:{},cash:t.cash,k:0};const mo=mmtt(d).slice(0,2);
   if(M&&M.s!==S.season){M={s:S.season,mo:M.mo,fin:{},cash:M.cash,k:0};S.finV=[];} // neue Saison: S.fin und die Kreditflüsse beginnen bei null
   insolvenzPruefen();const fin=S.fin||{};
-  if(M){let ein=0,aus=0;for(const k of new Set([...Object.keys(fin),...Object.keys(M.fin)])){const v=(fin[k]||0)-(M.fin[k]||0);if(v>0)ein+=v;else aus+=v;}
+  if(M){let ein=0,aus=0,inv=0;for(const k of new Set([...Object.keys(fin),...Object.keys(M.fin)])){const v=(fin[k]||0)-(M.fin[k]||0);if(FIN_EINLAGE.includes(k))inv+=v;else if(v>0)ein+=v;else aus+=v;} /* Einlage getrennt (GR2) */
     const k=kreditNetto()-(M.k||0),prog=finPrognose(false),R0=-kreditRahmen(t),bald=t.cash+saldoJeSpiel()*restSpiele(S.tag+RFP.warnMonate*RFP.monatTage)+tvOffen(t,S.tag+RFP.warnMonate*RFP.monatTage)-festeZahlungen(RFP.warnMonate);
     (S.finV=S.finV||[]).push({mo:M.mo,ein,aus,saldo:ein+aus,k,cash:t.cash,prog});
     const warn=bald<R0?` Achtung: Nach der Prognose fällt der Kontostand in den nächsten drei Monaten unter den Kreditrahmen (${fmt(R0)}). Dann droht die Insolvenz.`:'';
-    news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Saldo ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
+    news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Saldo ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
   S.finM={s:S.season,mo,fin:Object.assign({},fin),cash:t.cash,k:kreditNetto()};if(!ohneZahlungen){monatsRaten();instandhaltung();}} // Instandhaltung der Bauten (K26 §5.1)
 // Saisonwechsel (saison.js newSeasonLauf, nach S.fin={}): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
 function finanzenSaisonstart(){S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash,k:0};monatsRaten();instandhaltung();}

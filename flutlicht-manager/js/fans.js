@@ -55,11 +55,13 @@ function fanStimmen(t){const St=RFS.stimmen;if(!St||!St.an||!t)return[];const T=
   const g=derbyNaechstes(t,St.derbyTage);if(g!=null)th.push({k:'derby',w:500,ph:{g:S.teams[g].name}});
   auf(b.erfolg>0?'erfolgPlus':'erfolgMinus',Math.abs(b.erfolg));auf(b.preise>0?'preisePlus':'preiseMinus',Math.abs(b.preise));
   if(b.lieb.length)auf('liebling',b.ident,{n:b.lieb[h('lieb')%b.lieb.length].n});
-  if(b.entscheid<0)auf('entscheidMinus',-b.entscheid);auf(b.umfeld>0?'umfeldPlus':'umfeldMinus',Math.abs(b.umfeld));
+  const gespr=t.id===S.my&&S.fanG!=null&&absTag(S.tag)-S.fanG<RFS.gespraechTage; // Texte zum Fan-Gespräch nur in den Wochen danach (Prüfung GR1)
+  if(b.entscheid<0)auf('entscheidMinus',-b.entscheid);auf((gespr?'gespraech':'umfeld')+(b.umfeld>0?'Plus':'Minus'),Math.abs(b.umfeld));
+  const vorSaison=S.phase!=='play'||(t.id===S.my&&!!S.plan&&S.tag<ersterPflichttermin()); // vom 1. Juli bis zum ersten Pflichtspiel auch Sommertexte (Prüfung GR4)
   const l=th.sort((x,y)=>y.w-x.w).slice(0,St.anzahl).map(x=>fanText(T[x.k],h(x.k),x.ph)),
-    fk=S.phase!=='play'?'sommer':v>=Z[1]?'gut':v<Z[0]?'mies':'ruhig',f0=h(fk);
+    fk=vorSaison?'sommer':v>=Z[1]?'gut':v<Z[0]?'mies':'ruhig',f0=h(fk);
   for(let i=0;l.length<St.anzahl&&i<T[fk].length;i++)l.push(fanText(T[fk],f0+i,{}));
-  const n0=h('name'),N=T.namen;return l.map((text,i)=>({name:N[(n0+i*7)%N.length],text}));}
+  const n0=h('name'),N=T.namen;return l.map((text,i)=>({name:N[(n0+i)%N.length],text}));} // Namen der Reihe nach, verschieden, solange anzahl ≤ Zahl der Namen (GR5)
 const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g\}/g,ph.g||'');
 // Dein nächstes Ligaspiel in höchstens tage Tagen (ab heute, nach dem heutigen Spiel ab morgen): Nummer des Gegners, wenn es ein Derby ist, sonst null
 function derbyNaechstes(t,tage){if(!t||t.id!==S.my||S.phase!=='play'||!S.plan)return null;const ab=S.gespielt===S.tag?S.tag+1:S.tag;
