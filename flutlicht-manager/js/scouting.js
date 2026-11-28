@@ -28,9 +28,9 @@ const scoutVon=id=>(S.stab||[]).find(x=>x.id===id);
 
 // Sicht auf die Stärke (K18 §3.2, §5.2): Mitte und Spanne. Eigene Spieler genau.
 function staerkeSicht(p){if(p.team===S.my)return{genau:true,mitte:p.str,lo:Math.round(p.str),hi:Math.round(p.str),k:100};
-  const k=kenntnis(p),sk=sichtBreite(k)/RSC.z,e=kenntnisEintrag(p),sc=(e&&e.s||[]).map(scoutVon).filter(Boolean);
+  const f=stufe().scouting||1,k=kenntnis(p),sk=sichtBreite(k)/RSC.z*f,e=kenntnisEintrag(p),sc=(e&&e.s||[]).map(scoutVon).filter(Boolean); // f: Schwierigkeit (K02 §5.4: ×0,7 / ×1 / ×1,3)
   let mitte=p.str+hashNormal('k',p.id)*sk,v=sk*sk,bias=0;
-  if(sc.length){let sum=0,vs=0;sc.forEach(x=>{const sd=scoutFehler(x.q),lt=lieblingstyp(x);sum+=hashNormal('s',x.id,p.id)*sd;vs+=sd*sd;if(lt&&passtTyp(p,lt.typ))bias+=lt.plus;});
+  if(sc.length){let sum=0,vs=0;sc.forEach(x=>{const sd=scoutFehler(x.q)*f,lt=lieblingstyp(x);sum+=hashNormal('s',x.id,p.id)*sd;vs+=sd*sd;if(lt&&passtTyp(p,lt.typ))bias+=lt.plus;});
     mitte+=sum/sc.length;v+=vs/(sc.length*sc.length);bias/=sc.length;mitte+=bias;}
   const h=Math.max(1,RSC.z*Math.sqrt(v)+Math.abs(bias)); // ehrlich: die Spanne deckt Fehler und Vorliebe ab
   return{genau:false,mitte,lo:clamp(Math.round(mitte-h),1,99),hi:clamp(Math.round(mitte+h),1,99),k};}

@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 spät: Scouting-Spannen nach Schwierigkeit (Zweig `mitarbeit/popolupo-k02-scouting-stufe`, auf k28-praesidentennamen f2419fb)
+
+- Aus der Tabelle in K02 §5.4: Die Unschärfe deiner Sicht auf fremde Spieler zählt auf Leicht ×0,7, auf Schwer ×1,3. Normal bleibt gleich, also ändert sich in den Läufen nichts.
+- Nur deine Sicht (Spanne, Mitte, Scoutbericht). Computer-Vereine schätzen weiter nach K18i. Keine Zufallszahl.
+- Die Texte der Stufen nennen es.
+- **Bitte:** `schwierigkeit` (neuer Fall am Ende).
+
 ### 28.11.2026 spät: Namen der Präsidenten (Zweig `mitarbeit/popolupo-k28-praesidentennamen`, auf l5b-fanforum eb68db3)
 
 - Jeder Präsident hat einen Namen, fest aus Seed, Verein und Zahl der Wechsel. Nach einer Abwahl heißt der neue anders. Die Wahlmeldung nennt beide, das Büro den aktuellen (K28 §5.12).

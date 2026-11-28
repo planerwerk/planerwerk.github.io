@@ -127,4 +127,13 @@ for(const k of ['leicht','normal']){const {W,S}=welt(k),ev=W.ev,t=ev('myT()'),I=
   F.experimentSetzen('tvRaten',true);const dieseSaison=an()===false&&!!S.tvModus&&S.tvModus.s===S.season;S.season++;const naechste=an()===true;S.season--;F.experimentSetzen('tvRaten',false);
   F.experimentSetzen('laenderspiele',true);const p=S.pl.find(x=>x.team>=0);p.lsp={von:0,bis:1e9,n:2,st:1};F.experimentSetzen('laenderspiele',false);const zurueck=!p.lsp;
   pruef(dieseSaison&&naechste&&zurueck,'Neue Regeln im Menü: TV-Raten erst ab der nächsten Saison, Länderspiele aus holt Abgestellte zurück',`diese Saison ${dieseSaison}, nächste ${naechste}, zurück ${zurueck}`);}
+// K02 §5.4 Scouting-Spannen (28.11., noch nie gelaufen): Für einen fremden Spieler ist die Spanne auf Leicht schmaler und auf Schwer breiter als auf Normal,
+// die Abweichung der Mitte genau ×0,7 und ×1,3 (ohne Scout keine Vorliebe), eigene Spieler bleiben genau, keine Zufallszahl
+{const {W:Wz,F:Fz}=neueWelt();Fz.buildWorld(SEED);const S=Wz.S,ev=Wz.ev;S.my=VEREIN;S.stufe='normal';const sicht=ev('staerkeSicht'),zu=JSON.stringify(S.zufall);
+  const breit=x=>{const s=sicht(x);return s.hi-s.lo;},p=S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==VEREIN).reduce((a,x)=>breit(x)>breit(a)?x:a),eig=S.pl.find(x=>x.team===VEREIN);
+  const b=st=>{S.stufe=st;const s=sicht(p);return{w:s.hi-s.lo,ab:Math.abs(s.mitte-p.str),genau:sicht(eig).genau};},l=b('leicht'),n=b('normal'),s=b('schwer');S.stufe='normal';
+  const ok=l.w<=n.w&&n.w<=s.w&&l.w<s.w&&Math.abs(l.ab-0.7*n.ab)<1e-9&&Math.abs(s.ab-1.3*n.ab)<1e-9&&l.genau&&n.genau&&s.genau&&JSON.stringify(S.zufall)===zu;
+  pruef(ok,'Scouting-Spannen nach Schwierigkeit: Leicht schmaler, Schwer breiter, eigene Spieler genau, ohne Zufall',
+    `Spanne ${l.w} / ${n.w} / ${s.w}, Abweichung ${l.ab.toFixed(2)} / ${n.ab.toFixed(2)} / ${s.ab.toFixed(2)}, eigene genau ${l.genau&&n.genau&&s.genau}`);}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

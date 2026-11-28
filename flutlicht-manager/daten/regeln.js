@@ -1185,12 +1185,13 @@ const REGELN={
     // Seit K43 (26.11.2026, popolupo, vorläufig), je Stufe: sponsor als Faktor auf deine Sponsorangebote, kartenGlueck als Zuschlag auf die Chance des guten Ausgangs
     // in Ereigniskarten, kartenNegativ als Faktor auf die Chance von Infokarten, die für dich nur schlecht ausgehen (0 heißt, sie fallen nach dem Wurf weg), ohneCL heißt, dein
     // Verein spielt statt Champions League Europa League, goenner heißt, bei einer Insolvenz zahlt ein Gönner die Schulden ohne Punktabzug (Vertrauen goennerVertrauen).
-    stufen:{leicht:{name:'Leicht',text:'mehr Geld und bessere Sponsoren, geduldiger Vorstand, keine bösen Überraschungen, ein Gönner rettet vor der Pleite; Champions League erst ab Normal',konto:1.5,kredit:1.5,entlassenUnter:5,schonfrist:10,ziel:1,sterneGenau:true,sterneWochen:1,erinnerungen:true,
-        sponsor:1.2,kartenGlueck:0.15,kartenNegativ:0,ohneCL:true,goenner:true,goennerVertrauen:-10},
+    // scouting (K02 §5.4 Tabelle, 28.11., popolupo, vorläufig): Faktor auf die Unschärfe deiner Sicht auf fremde Spieler (Grundkenntnis und Scoutfehler, js/scouting.js staerkeSicht). Computer-Vereine schätzen getrennt (K18i).
+    stufen:{leicht:{name:'Leicht',text:'mehr Geld und bessere Sponsoren, geduldiger Vorstand, keine bösen Überraschungen, ein Gönner rettet vor der Pleite, genauere Scoutberichte; Champions League erst ab Normal',konto:1.5,kredit:1.5,entlassenUnter:5,schonfrist:10,ziel:1,sterneGenau:true,sterneWochen:1,erinnerungen:true,
+        sponsor:1.2,kartenGlueck:0.15,kartenNegativ:0,ohneCL:true,goenner:true,goennerVertrauen:-10,scouting:0.7},
       normal:{name:'Normal',text:'so, wie das Spiel gedacht ist',konto:1,kredit:1,entlassenUnter:12,schonfrist:6,ziel:0,sterneGenau:false,sterneWochen:1,erinnerungen:true,
-        sponsor:1,kartenGlueck:0,kartenNegativ:1,ohneCL:false,goenner:false},
-      schwer:{name:'Schwer',text:'weniger Geld und Sponsoren, ungeduldiger Vorstand, strengeres Ziel, öfter Pech, keine Erinnerungen',konto:0.7,kredit:0.6,entlassenUnter:18,schonfrist:4,ziel:-1,sterneGenau:false,sterneWochen:1.5,erinnerungen:false,
-        sponsor:0.85,kartenGlueck:-0.1,kartenNegativ:1.5,ohneCL:false,goenner:false}}},
+        sponsor:1,kartenGlueck:0,kartenNegativ:1,ohneCL:false,goenner:false,scouting:1},
+      schwer:{name:'Schwer',text:'weniger Geld und Sponsoren, ungeduldiger Vorstand, strengeres Ziel, öfter Pech, unschärfere Scoutberichte, keine Erinnerungen',konto:0.7,kredit:0.6,entlassenUnter:18,schonfrist:4,ziel:-1,sterneGenau:false,sterneWochen:1.5,erinnerungen:false,
+        sponsor:0.85,kartenGlueck:-0.1,kartenNegativ:1.5,ohneCL:false,goenner:false,scouting:1.3}}},
   vorstand:{
     staerkerAb:5,                    // Gegner gilt als stärker/schwächer ab diesem Unterschied im Ansehen
     sieg:{staerker:4,sonst:2.5},
