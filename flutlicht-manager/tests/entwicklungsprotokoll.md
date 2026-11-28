@@ -317,6 +317,7 @@ Auf diesem Zweig liegen auch K13l (Pokal an zwei Tagen, Schalter aus), L4b (Inve
 Nach Prüfung GW (Präsidentennamen, Scouting-Spannen und dieser Stand), Einzelheiten in der Konsistenzprüfung:
 - **Wichtig: Bitte erst ab 05e583a testen.** In f2419fb bis bfd1bbc warf `praesidentText` (Tippfehler `returng`). Das hätte das Büro und jeden Saisonwechsel mit einer Präsidentenwahl deines Vereins abgebrochen, also jeden Langlauf. Ein neues Prüfskript (`flutlicht-tools/schluesselwort.pl`) findet solche verschmolzenen Schlüsselwörter jetzt vor dem Commit.
 - Das Mittel der Wechsel mit Ablöse zählt erst ab fünf Saisons, vorher steht es nur als Info da.
+- Neue Testfälle: `transfers` Nr. 5b (Ablöse 0 bei ablösefreien Wechseln, teurer Neuzugang) und in `fans` L5b die geteilte Pokalrunde, das Europapokalspiel danach und das Finale gegen den Derby-Rivalen.
 - **Teurer Neuzugang (alte Lücke, wirkt auch auf Normal):** Hatten weniger Spieler eine Ablöse gekostet, als das obere Viertel des Kaders zählt, galt niemand nach der Ablöse als teuer, auch nicht der eine große Einkauf. Jetzt zählt dann jeder mit Ablöse. Das kann die Bankzeit von Neuzugängen etwas verschärfen.
 
 **Bitte für Lauf 32 auf `mitarbeit/popolupo-t31-feinschliff` (ab 05e583a):**

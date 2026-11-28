@@ -3350,4 +3350,4 @@ Korrekturen auf `mitarbeit/popolupo-t31-feinschliff` (05e583a).
 | GW2 | **Mittel, Test:** Das Mittel der Wechsel mit Ablöse galt auch bei zwei Saisons, also fast wie die alte Grenze je Saison. Jetzt erst ab fünf Saisons. | ✅ behoben |
 | GW3 | **Niedrig, alt:** In `teuerNeu` wurde eine Grenze 0 zu „unendlich“: Kosteten weniger Spieler eine Ablöse als das obere Viertel, galt niemand als teuer. GV1 machte das häufiger. Jetzt zählt dann jeder mit Ablöse. | ✅ behoben |
 | GW4 | **Hinweis:** Diven und Nervenschwache bekommen in den ersten drei Spielen hinter dem Konkurrenten den Soforteffekt und in bedeutungslosen Spielen trotzdem den Abzug für Reservisten. Das bleibt so: Der Soforteffekt ist ihre Empfindlichkeit, kein Abzug je Spiel. | ✅ so gewollt |
-| GW5 | **Hinweis:** Die Forumsfälle geteilte Pokalrunde, Europapokal danach und Finale vor Derby sowie GV1 haben keinen eigenen Test. | offen, klein |
+| GW5 | **Hinweis:** Die Forumsfälle geteilte Pokalrunde, Europapokal danach und Finale vor Derby sowie GV1 hatten keinen eigenen Test. Jetzt in `fans` L5b und `transfers` Nr. 5b (mit GW3). | ✅ behoben |

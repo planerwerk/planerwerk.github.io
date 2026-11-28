@@ -58,6 +58,14 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   pruef(p&&p.wech&&p.wech.ab===365,'Kauf im Frühjahr: Wechsel mit dem Sommerfenster');
   ev('wechselVollziehen')(true);pruef(p.team===S.my&&p.ct===3,'Sommer: Der Wechsel geschieht vor dem Saisonwechsel der Verträge (2 Jahre plus das laufende Jahr, nach dem Saisonwechsel 2)',`Vertrag ${p.ct}`);}
 
+// 5b. Ablösefrei (Prüfung GV1 und GW3, 29.11., noch nie gelaufen): Ein vorgemerkter Wechsel ohne Ablöse und die Verpflichtung per Karte setzen die Ablöse auf 0,
+//     die alte Ablöse gilt nicht weiter. Teurer Neuzugang: Kosteten weniger Spieler eine Ablöse als das obere Viertel des Kaders, zählt jeder davon.
+{const w=welt(),{S,F,ev}=w,q=S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my);const a=q[0],b=q[1];a.abl=5e6;b.abl=3e6;
+  F.wechselVormerken(a,S.my,{preis:0});ev('wechselVollziehen')(true);const frei=a.team===S.my&&a.abl===0;
+  F.karteVerpflichten(b,1);const karte=b.team===S.my&&b.abl===0;
+  const sq=ev('squad')(S.my),neu=sq.find(x=>x!==a&&x!==b);sq.forEach(x=>{x.abl=0;});neu.abl=1e6;neu.sal=1;neu.seit=ev('absTag')(S.tag);const teuer=F.teuerNeu(neu);
+  pruef(frei&&karte&&teuer,'Ablösefrei: Ablöse 0 nach vorgemerktem Wechsel und nach der Karte, ein einzelner Einkauf mit Ablöse zählt als teuer',`Vormerkung ${frei} (${a.abl}), Karte ${karte} (${b.abl}), teuer ${teuer}`);}
+
 // 6. Angebote für deine Spieler (K19 §5.4, §10): nur Bieter mit Bedarf, faire Beträge nahe am Marktwert
 {const w=welt(),{S,F,ev,im,T}=w,sq=ev('squad')(S.my),quoten=[],quotenRL=[],PIX=ev('PIX');let ohneBedarf=0;
   im('angebote',()=>{for(let k=0;k<400;k++){const p=sq[k%sq.length];p.list=1;p.ask=ev('value')(p);S.offers=[];S.tag=10;ev('market')();

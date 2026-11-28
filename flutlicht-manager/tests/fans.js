@@ -101,7 +101,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
 
 // L5b. Mehr im Fanforum (K27 §5.4f, 28.11., noch nie gelaufen): das letzte Spiel mit Gegner und Ergebnis (4:0 als Kantersieg), nach fünf Tagen nicht mehr;
 //      verlorenes Derby: Häme eines Fans des Rivalen mit dem Ergebnis aus seiner Sicht; teurer und billiger Neuzugang mit Namen, nach drei Wochen nicht mehr; ohne Zufallszahl
-{const {F,S,ev}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,dz=ev('istDerby'),tn=ev('tn'),abs=ev('absTag');
+{const {W,F,S,ev}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,dz=ev('istDerby'),tn=ev('tn'),abs=ev('absTag');
   const a=S.teams.find(x=>x.lg<=3&&S.teams.some(y=>y.id!==x.id&&y.lg===x.lg&&dz(x.id,y.id))),g=a&&S.teams.find(y=>y.id!==a.id&&y.lg===a.lg&&dz(a.id,y.id));
   let ok=false,wert='kein Derby in einer Liga gefunden';
   if(a&&g){S.my=a.id;S.phase='play';const lg=a.lg,FX=S.fx[lg],Z=S.plan.zeit[lg];a.fanE=0;a.fanD=0;a.fanU=0;a.fanst=60;
@@ -119,9 +119,16 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
     // 3. Neuzugang vor zwei Tagen: teuer, dann ohne Ablöse, dann vor drei Wochen
     const p=ev('squad')(a.id)[3];p.seit=abs(S.tag)-2;p.abl=Math.round(ev('erwarteteEinnahmen')(a)*St.teuerAnteil)+1;const teuer=hat(T.zugangTeuer,{n:p.n});
     p.abl=0;const billig=hat(T.zugang,{n:p.n});p.seit=abs(S.tag)-St.transferTage-1;const vorbei=!hat(T.zugang,{n:p.n})&&!hat(T.zugangTeuer,{n:p.n});
+    // 4. (Prüfung GW5) Erster Tag einer geteilten Pokalrunde gestern 0:2 gegen einen Amateur: Beitrag zum Aus, obwohl die Runde noch nicht in der Geschichte steht
+    const P=S.plan.pokal,p1=P[1][0],p5=P[5][0];P[1][0]=S.tag-1;S.cup.teil={r:1,z:[[a.id,1000,0,2,null]],s:[1000]};const teil=hat(T.pokalAus,{g:tn(1000),e:'0:2'});delete S.cup.teil;P[1][0]=p1;
+    // 5. Kantersieg vor drei Tagen, gestern ein Europapokalspiel: kein Beitrag zum Ligaspiel mehr
+    Z[x.md][x.i][0]=S.tag-3;S.res[lg]=[[x.f[0],x.f[1],heim?4:0,heim?0:4,x.md]];W.ev(`euTageVon=()=>[${S.tag-1}]`);const nachEu=!hat(T.spielKantersieg,{g:og,e:'4:0'});
+    W.ev(`euTageVon=()=>[]`);const ohneEu=hat(T.spielKantersieg,{g:og,e:'4:0'});S.res[lg]=[];
+    // 6. Pokalfinale gestern 2:1 gegen den Derby-Rivalen: der Pokalsieg, nicht der Derbysieg
+    const hist0=S.cup.hist;S.cup.hist=[[],[],[],[],[],[[a.id,g.id,2,1,null]]];P[5][0]=S.tag-1;const finale=hat(T.pokalSieg,{g:g.name,e:'2:1'})&&!hat(T.derbySieg,{g:g.name,e:'2:1'});S.cup.hist=hist0;P[5][0]=p5;
     p.seit=abs(S.tag)-2;p.seitLeihe=p.seit;const nachLeihe=!hat(T.zugang,{n:p.n})&&!hat(T.zugangTeuer,{n:p.n});delete p.seitLeihe;p.seit=undefined; /* Kaufoption gezogen: kein Neuzugang (GV) */
-    ok=kanter&&ohneZ&&alt&&haeme&&unberuehrt&&teuer&&billig&&vorbei&&nachLeihe;
-    wert=`${a.name}: Kantersieg ${kanter}, ohne Zufall ${ohneZ}, Spielstand unberührt ${unberuehrt}, nach Leihe ${nachLeihe}, nach fünf Tagen weg ${alt}, Häme ${haeme} (${hl.map(z=>z.name+': '+z.text).join(' | ')}), teurer Neuzugang ${teuer}, Neuzugang ${billig}, nach drei Wochen weg ${vorbei}`;}
+    ok=kanter&&ohneZ&&alt&&haeme&&unberuehrt&&teuer&&billig&&vorbei&&nachLeihe&&teil&&nachEu&&ohneEu&&finale;
+    wert=`${a.name}: Kantersieg ${kanter}, geteilte Pokalrunde ${teil}, nach Europapokal weg ${nachEu} (ohne da ${ohneEu}), Finale vor Derby ${finale}, ohne Zufall ${ohneZ}, Spielstand unberührt ${unberuehrt}, nach Leihe ${nachLeihe}, nach fünf Tagen weg ${alt}, Häme ${haeme} (${hl.map(z=>z.name+': '+z.text).join(' | ')}), teurer Neuzugang ${teuer}, Neuzugang ${billig}, nach drei Wochen weg ${vorbei}`;}
   pruef(ok,'Fanforum: letztes Spiel mit Ergebnis, Häme nach verlorenem Derby, Neuzugang mit Namen, alles nur kurz und ohne Zufall',wert);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;
