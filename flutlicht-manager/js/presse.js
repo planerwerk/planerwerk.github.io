@@ -47,7 +47,7 @@ function stichelOffen(pk){if(!pk.profil||pk.i>0||S.fired||pk.s!==S.season||autoB
 function presseAnlass(art,o={}){if(S.phase!=='play'||S.pk||S.fired)return false;const P=presseS(),Q=RPK,heute=absTag(S.tag),A=PRESSE.anlaesse[art];if(!A)return false;
   if((P.n[S.season]||0)>=Q.budget||heute-P.letzte<Q.abstand||(P.sperre[art]!=null&&heute-P.sperre[art]<Q.sperre))return false;
   return mitStrom(strom('presse',S.season,S.tag,art),()=>{let l=A.fragen.filter(f=>(o.pid!=null||!f.sp)&&(o.gegner!=null||!f.t.includes('{gegner}'))&&(o.serie!=null||!f.t.includes('{serie}'))&&(o.medium!=null||!f.t.includes('{medium}'))&&(!f.trainer||o.trainer));if(!l.length)return false;
-    const n=Math.min(l.length,Q.fragen[0]+Math.floor(R()*(Q.fragen[1]-Q.fragen[0]+1))+(P.klima<Q.klimaFragen.bohrenUnter?Q.klimaFragen.bohrenPlus:0)),fr=[]; /* schlechtes Klima: eine Frage mehr (K29d) */
+    const n=Math.min(l.length,Q.fragen[0]+Math.floor(R()*(Q.fragen[1]-Q.fragen[0]+1))+(P.klima<Q.klimaFragen.bohrenUnter?Q.klimaFragen.bohrenPlus:0)+(ruf()>=Q.ruf.mehrFragenAb?1:0)),fr=[]; /* schlechtes Klima: eine Frage mehr (K29d); bekannter Trainer: eine mehr (K28) */
     while(fr.length<n&&l.length)fr.push(l.splice(Math.floor(R()*l.length),1)[0]);
     const tg=S.tag+(o.morgen&&S.tag+1<S.plan.ende?1:0); /* morgen: nach dem Spiel am Tag danach, mit Halt (Prüfung DR1), nicht über das Saisonende (DS2) */
     P.id=(P.id||0)+1;S.pk={id:P.id,art,tag:tg,s:S.season,medium:o.medium||null,gegner:o.gegner!=null?o.gegner:null,pid:o.pid!=null?o.pid:null,serie:o.serie!=null?o.serie:null,i:0,
@@ -138,8 +138,10 @@ const medienpolitik=()=>{const M=REGELN.medienpolitik,k=autoB('presse')||!S.mp||
 function medienpolitikSetzen(k){if(!darf('presse')||!REGELN.medienpolitik.arten[k])return;S.mp=k;save();render();}
 // Faktor des Medienklimas auf Gerüchte über dich (geruechte.js): unter 50 mehr, darüber weniger
 const klimaFaktor=()=>1+REGELN.medienpolitik.klimaWirkung*(50-presseS().klima)/50;
-function medienpolitikWoche(){const P=presseS(),m=medienpolitik(),k=P.klima,s=m.klima;if(!s)return;
-  if(k<m.ziel&&m.richtung>=0)P.klima=fanZahl(Math.min(m.ziel,k+s));else if(k>m.ziel&&m.richtung<=0)P.klima=fanZahl(Math.max(m.ziel,k-s));}
+// Respekt der Medien vor einem bekannten Trainer (K28, 29.11.): das Ziel der Medienpolitik liegt höher, ohne Zufall
+const rufKlima=()=>{const R=RPK.ruf;return R?clamp((ruf()-RV.ruf.start)*R.klimaJe,0,R.klimaMax):0;};
+function medienpolitikWoche(){const P=presseS(),m=medienpolitik(),k=P.klima,s=m.klima,ziel=m.ziel+rufKlima();if(!s)return;
+  if(k<ziel&&m.richtung>=0)P.klima=fanZahl(Math.min(ziel,k+s));else if(k>ziel&&m.richtung<=0)P.klima=fanZahl(Math.max(ziel,k-s));}
 // ---------- Exklusivinterview (K29 §6, K29c) ----------
 // S.mb = {Medium: Beziehung}, S.exkl = absoluter Tag des letzten Interviews. Ohne Zufall.
 const medienBez=m=>S.mb&&S.mb[m]!=null?S.mb[m]:0;
@@ -201,7 +203,7 @@ function maulkorbSetzen(an){if(!darf('presse'))return;S.maulkorb=an?1:0;news(an?
 // ---------- Anzeige ----------
 // Medienpolitik im Medien-Kasten (K29b): aktuelle Art, Knöpfe zum Wechseln (Bereich presse)
 function medienpolitikText(){const M=REGELN.medienpolitik,m=medienpolitik(),aus=lzAus('presse');
-  return`<p class="dim">Medienpolitik: <b>${esc(m.name)}</b> (${esc(m.text)}). Ein schlechtes Medienklima bringt mehr Gerüchte über deinen Verein, öfter erfundene.</p>
+  return`<p class="dim">Medienpolitik: <b>${esc(m.name)}</b> (${esc(m.text)}). Ein schlechtes Medienklima bringt mehr Gerüchte über deinen Verein, öfter erfundene.${rufKlima()>=1?` Dein Ruf als Trainer verschafft dir Respekt: Das Klima zieht um ${Math.round(rufKlima())} Punkte höher.`:''}${ruf()>=RPK.ruf.mehrFragenAb?' Als bekannter Trainer bekommst du in Pressekonferenzen eine Frage mehr.':''}</p>
     <div class="row">${Object.keys(M.arten).map(k=>`<button class="${k===m.k?'go':''}" onclick="medienpolitikSetzen('${k}')"${aus}>${esc(M.arten[k].name)}</button>`).join('')}</div>
     <p class="dim">${autoB('presse')?'Der Co-Trainer gibt die Linie vor: Deine Spieler geben keine Interviews.':S.maulkorb?'Maulkorb: Deine Spieler geben keine Interviews, Diven, Partylöwen und Hitzköpfe sind darüber nicht glücklich.':'Deine Spieler geben ab und zu Interviews, mitteilsame öfter und mit mehr Fettnäpfchen.'} <button onclick="maulkorbSetzen(${S.maulkorb?0:1})"${aus}>${S.maulkorb?'Maulkorb aufheben':'Maulkorb verhängen'}</button></p>
     <p class="dim">Bei schlechtem Klima sitzen in der Pressekonferenz öfter Boulevard und Portal, unter ${RPK.klimaFragen.bohrenUnter} gibt es eine Frage mehr.${S.einst&&S.einst.ifrAus?' <button onclick="spielfeldrandAus(true)">Interviews am Spielfeldrand einschalten</button>':''}</p>${exklusivText()}`;}

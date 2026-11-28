@@ -236,7 +236,7 @@ Nach §5.4 „Wirkt auf“. Die Jobangebote nutzten den Ruf schon seit U12a, jet
 - **Ruf-Gefälle in der Kabine (K14 §12 Nr. 11):** Dein Ruf in der Kabine ist 50 + 0,3 × Ansehen des Vereins + 0,5 je Punkt Ruf über dem Start, höchstens 95. Vorher zählten 3 Punkte je Trainerjahr, als Platzhalter bis K28. Wer lange ohne Erfolg trainiert, gewinnt damit kein Ansehen in der Kabine mehr.
 - **Glaubwürdigkeit beim neuen Verein (K15):** Start 60 + 0,3 je Punkt Ruf über dem Start, zwischen 30 und 90. Sie wird beim Jobwechsel gesetzt, auch bei der Rückkehr zu einem früheren Verein.
 - **Lizenz (K36):** keine neue Funktion.
-- **Noch nicht:** Ruf und Presse (K29), zum Beispiel mehr Pressekonferenzen oder ein anderes Medienklima für bekannte Trainer.
+- **Ruf und Presse seit 29.11.2026 (popolupo, vorläufig, GESCHÄTZT):** Ab Ruf 70 bekommst du in Pressekonferenzen eine Frage mehr. Das Medienklima zieht je Punkt Ruf über dem Start um 0,1 höher, höchstens um 5 (Respekt der Medien, `rufKlima` in `js/presse.js`, Werte `REGELN.presse.ruf`). Die Medienpolitik nennt beides. Nur dein Verein, eigene Ströme. Test: `tests/presse.js` (Ruf und Presse).
 
 ### 5.12 Umsetzung U12i (22. November 2026, popolupo, ohne Testlauf): Präsidentenwahl
 

@@ -667,7 +667,8 @@ const REGELN={
   exklusiv:{tage:28,plus:10,andere:-3,grenzen:[-30,30],klima:2,teiler:60,wirkung:[0.5,1.5],
     // K29d (22.11., GESCHÄTZT): Beziehungen verblassen je Woche um verblassen Richtung 0, eine Antwort ändert die Beziehung zum fragenden Medium um ihre Wirkung aufs Klima × ausAntwort
     verblassen:0.5,ausAntwort:0.5},
-  presse:{budget:20,abstand:4,sperre:21,fragen:[2,3],klimaStart:50,
+  // ruf (K28 §5.10 „Noch nicht“, 29.11., popolupo, vorläufig, GESCHÄTZT): Ab Ruf mehrFragenAb eine Frage mehr je Pressekonferenz, und das Medienklima zieht je Punkt Ruf über dem Start um klimaJe höher, höchstens klimaMax (Respekt der Medien).
+  presse:{budget:20,abstand:4,sperre:21,fragen:[2,3],klimaStart:50,ruf:{mehrFragenAb:70,klimaJe:0.1,klimaMax:5},
     anlass:{spitzeBis:4,spitzeAb:10,pokalAb:3,krise:3,hoehenflug:5,fuehrungAb:5,kantersieg:4,auftaktVorher:2,urteilAb:3,urteilTage:7}, // urteilAb: Pressekonferenz ab so vielen Spielen Sperre (K29g), urteilTage: so lange wartet sie auf einen freien Tag (DR2)
     wirkung:{rueckendeckung:{team:2,spieler:5,medien:1},ankuendigung:{team:1,fans:2,vorstand:-0.5},kritikTeam:{vorstand:1,medien:1,kaempfer:2,empfindlich:-3,sonst:-1},
       kritikSpieler:{spieler:-8,medien:1},kritikSchiri:{team:1,fans:3,vorstand:-1},angriffMedien:{team:1,fans:1,vorstand:-1,medien:-4},provokation:{fans:2,medien:1,beziehung:-3},

@@ -190,4 +190,13 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   pruef(ja&&ohneRot&&sieg&&andereLiga&&einmal&&neuerTag&&nachhol,'Schiedsrichterkritik der Computer-Trainer: nach Niederlage mit Platzverweis, sonst nicht, höchstens schiriMax je Spieltag',
     `Meldung ${ja}, ohne Rot ${ohneRot}, Sieg ${sieg}, andere Liga ${andereLiga}, je Spieltag ${einmal}, neuer Spieltag ${neuerTag}, nach Nachholspiel ${nachhol}`);}
 
+// Ruf und Presse (K28 §5.10, 29.11., noch nie gelaufen): Ab Ruf 70 eine Frage mehr bei gleichem Zufall (wo genug Fragen da sind, nie weniger);
+// das Medienklima zieht mit Ruf 80 bis 5 Punkte über das Ziel der Medienpolitik, mit dem Startruf genau auf das Ziel
+{const st=welt(false).ev('RV').ruf.start,fragen=(r,art,o)=>{const w=welt(false);w.S.ruf=r;w.F.presseAnlass(art,o(w));return w.S.pk?w.S.pk.fragen.filter(f=>!f.st).length:-1;};
+  const faelle=[['krise',()=>({serie:3})],['hoehenflug',()=>({serie:5})],['derby',w=>({gegner:gegner(w)})]].map(([art,o])=>[art,fragen(st,art,o),fragen(80,art,o)]);
+  const mehr=faelle.some(([,a,b])=>a>0&&b===a+1)&&faelle.every(([,a,b])=>b>=a);
+  const klima=r=>{const w=welt(false),{F,S}=w;S.ruf=r;S.mp='offen';const P=F.presseS();P.klima=50;for(let i=0;i<80;i++)F.medienpolitikWoche();return P.klima;},z=welt(false).ev('REGELN').medienpolitik.arten.offen.ziel,k0=klima(st),k1=klima(80);
+  pruef(mehr&&Math.abs(k0-z)<1e-9&&Math.abs(k1-z-5)<1e-9,'Ruf und Presse: bekannter Trainer mit einer Frage mehr, Medienklima bis 5 Punkte höher',
+    `Fragen ${faelle.map(([a,x,y])=>a+' '+x+' → '+y).join(', ')}, Klima mit Startruf ${k0} (Ziel ${z}), mit Ruf 80 ${k1}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

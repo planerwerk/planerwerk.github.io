@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Ruf und Presse (Zweig `mitarbeit/popolupo-k28-ruf-presse`, auf k28-gehaltsrahmen 2521d46)
+
+- Ein bekannter Trainer (Ruf ab 70) bekommt in Pressekonferenzen eine Frage mehr.
+- Das Medienklima zieht mit dem Ruf höher, bis 5 Punkte über dem Ziel der Medienpolitik.
+- Die Medienpolitik im Büro nennt beides. Nur dein Verein, eigene Ströme. Der Sim-Trainer startet mit Ruf 30, darum ändert sich in den Läufen anfangs nichts.
+- **Bitte:** `presse` (neuer Fall am Ende).
+
 ### 29.11.2026: Budgetgespräch über den Gehaltsrahmen (Zweig `mitarbeit/popolupo-k28-gehaltsrahmen`, auf t31-feinschliff b792add)
 
 - Im Budgetgespräch (Büro, einmal je Saison) kannst du jetzt statt mehr Transferbudget einen größeren Gehaltsrahmen beantragen: +10 % bis Saisonende, nur für deinen Verein. Die Zusage kommt 10 Punkte seltener.
