@@ -298,6 +298,12 @@ Hinter demselben Schalter wie dein Investor (`REGELN.finanzen.investor.an`, aus)
 - Ab 25 % rechnet der Kaderplan mit 2 Punkten mehr Niveau. Der Verein sucht stärkere Neuzugänge und ersetzt schwache Stammspieler früher.
 - Meldung für die 1. und 2. Liga. Test `finanzen` Nr. L4b.
 
+Nach den Prüfungen GT (Pokal) und GU (Investoren), beide auf diesem Zweig behoben, Einzelheiten in der Konsistenzprüfung:
+- Die Angebote an Computer-Vereine kamen mit eingeschaltetem Schalter gebündelt, bis zu zwölf in einer Saison. Jetzt sind sie wie bei FX1 nachgemischt, ebenso die Auswahl der Pokalpaarungen.
+- Nach einer Absage kommen zwei Saisons lang keine Angebote. Die Sternsuche rechnet ohne den Aufschlag des Investors.
+- Pokal: Spielt dein Verein in Runde 1 am Sonntag, dauert die Vorbereitung einen Tag länger. Wer am ersten Tag einer geteilten Runde ausscheidet, ist sofort raus, auch schon mit T8.2 ohne Schalter: Pokal-Ansicht, Kalender mit Ergebnis, Rolle „spielt im Pokal“.
+- Beide Tests sind schärfer: keine Zufallszahl, Runde 1 genau die Hälfte, Angebote verstreut.
+
 **Bitte, wenn die Maschine frei ist:** `finanzen` (L4 und L4b). Später gern einmal `welt 10` mit eingeschaltetem Investor, um zu sehen, ob sich die Kräfte über die Jahre verschieben. Dafür in einem Test `vorher` mit `W.ev('RF').investor.an=true` setzen.
 
 ### 28.11.2026 spät: K13l Pokal an zwei Tagen (Zweig `mitarbeit/popolupo-k13l-pokaltage`, auf t30-feinschliff 5fd554f)

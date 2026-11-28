@@ -193,16 +193,19 @@ pruef(supercups.length===N-1&&supercups.every(x=>!x.verl&&(x.hg!==x.ag)===!x.pen
 {const {W:W3,F:F3}=neueWelt();F3.buildWorld(SEED);const S3=W3.S,ev=W3.ev;S3.my=6;S3.cup=S3.cup||{alive:[],hist:[]};
   const RW=ev('RWB'),Z=RW.pokal.zweiTage,sp=ev('pokalSpaet'),stv=ev('spieltageVon'),M=RW.spielplan.mindestTage,schalterAus=Z.an===false;
   const ids=S3.teams.filter(t=>t.lg<=2).map(t=>t.id),paare=[];for(let i=0;i+1<ids.length;i+=2)paare.push([ids[i],ids[i+1]]);
+  const z0=JSON.stringify(S3.zufall);
   const erg=[0,1,2,3,4].map(r=>{const d=S3.plan.pokal[r][0],ohne=sp(r,paare);Z.an=true;const mit=sp(r,paare),nochmal=sp(r,paare);Z.an=false;
     const extra=paare.filter(p=>mit.includes(p[0])&&!ohne.includes(p[0]));
     return{r,n:mit.length/2,ohne:ohne.length/2,extra:extra.length,fest:mit.join()===nochmal.join(),paarweise:paare.every(p=>mit.includes(p[0])===mit.includes(p[1])),
-      abstand:extra.every(p=>p.every(id=>[...stv(id)].every(x=>x===d||Math.abs(x-(d+1))>=M))),hoechstens:mit.length/2<=Math.max(ohne.length/2,Math.round(paare.length*Z.anteil))};});
+      abstand:extra.every(p=>p.every(id=>[...stv(id,null,r)].every(x=>Math.abs(x-(d+1))>=M))),hoechstens:mit.length/2<=Math.max(ohne.length/2,Math.round(paare.length*Z.anteil))};});
   Z.an=true;const fin=sp(5,paare).length===0;Z.an=false;
+  // ohne Zufallszahl; in Runde 1 (Samstag 22.08.) gibt es um den Sonntag keine Ligaspiele, also genau die Hälfte (Prüfung GT)
+  const ohneZufall=JSON.stringify(S3.zufall)===z0,runde1=erg[0].n===Math.max(erg[0].ohne,Math.round(paare.length*Z.anteil));
   const dk=ev('datumKurz'),d2=S3.plan.pokal[2][0],altSp=S3.cup.spaet;S3.cup.spaet={2:[...paare[0]]};
   const anzeige=ev('pokalDatum')(2)===`${dk(d2)} und ${dk(d2+1)}`&&ev('pokalDatum')(1)===dk(S3.plan.pokal[1][0]);S3.cup.spaet=altSp;
-  pruef(schalterAus&&erg.every(x=>x.abstand&&x.fest&&x.paarweise&&x.hoechstens)&&erg.some(x=>x.extra>0)&&fin&&anzeige,
+  pruef(schalterAus&&erg.every(x=>x.abstand&&x.fest&&x.paarweise&&x.hoechstens)&&erg.some(x=>x.extra>0)&&fin&&anzeige&&ohneZufall&&runde1,
     'Pokal an zwei Tagen (K13l): nur mit Schalter, etwa die Hälfte am zweiten Tag, fest aus dem Seed, mit drei Tagen Abstand, Finale an einem Tag, Anzeige beider Tage',
-    erg.map(x=>`Runde ${x.r+1}: ${x.n} von ${paare.length} am zweiten Tag (Europapokal ${x.ohne}, dazu ${x.extra})${x.abstand?'':' OHNE ABSTAND'}${x.fest?'':' WECHSELND'}${x.paarweise?'':' GETRENNT'}${x.hoechstens?'':' ZU VIELE'}`).join('; ')+`; Schalter aus ${schalterAus}, Finale ${fin}, Anzeige ${anzeige}`);}
+    erg.map(x=>`Runde ${x.r+1}: ${x.n} von ${paare.length} am zweiten Tag (Europapokal ${x.ohne}, dazu ${x.extra})${x.abstand?'':' OHNE ABSTAND'}${x.fest?'':' WECHSELND'}${x.paarweise?'':' GETRENNT'}${x.hoechstens?'':' ZU VIELE'}`).join('; ')+`; Schalter aus ${schalterAus}, Finale ${fin}, Anzeige ${anzeige}, ohne Zufall ${ohneZufall}, Runde 1 genau die Hälfte ${runde1}`);}
 
 console.log(`\n${N} Saison(s) in ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

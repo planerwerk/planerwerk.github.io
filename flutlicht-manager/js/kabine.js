@@ -68,7 +68,9 @@ const unerfahren=p=>krStufe(p)<=1&&(p.ppk==null?ppkStart(p):p.ppk)<RKA.bank.uner
 const ersatzTorwart=p=>p.pos==='TW'&&!stammA(p)&&krStufe(p)<3&&kaderRolle(p)!=='pokal';
 const empfindlich=p=>hatEig(p,'diva')||hatEig(p,'nervenschwach');
 const formkrise=p=>{const F=RKA.bank.formkrise,l=p.n5||[];return l.length>=F.noten&&l.reduce((a,b)=>a+b,0)/l.length>=F.note;};
-const imPokal=tid=>!!(S.cup&&S.cup.alive&&S.cup.alive.includes(tid));
+const imPokal=tid=>!!(S.cup&&S.cup.alive&&S.cup.alive.includes(tid))&&!pokalAusAmErstenTag(tid);
+// Geteilte Runde (T8.2, K13l): Die Ergebnisse des ersten Tages stehen bis zum zweiten in S.cup.teil. Wer dort verloren hat, ist schon raus (Prüfung GT).
+const pokalAusAmErstenTag=tid=>{const T=S.cup&&S.cup.teil;return!!T&&T.z.some(z=>z[0]===tid||z[1]===tid)&&!T.s.includes(tid);};
 // Rivalen-Zähler als Abzug: nach der Schonfrist je Spiel mehr, bis −10. Diven und Nervenschwache ohne Schonfrist. Kommt zur Spanne des Bausteins „Einsatz“ dazu.
 function rivalenAbzug(p){if(!p.rz)return 0;const RV=RKA.bank.rivale,frist=empfindlich(p)?0:RV.schonfrist;return p.rz>frist?Math.min(RV.max,(p.rz-frist)*RV.je):0;}
 // Sein Konkurrent in der Startelf: gleiche Feinposition und höchstens 3 Punkte Abstand, oder ein erklärter Rivale (S.bz)

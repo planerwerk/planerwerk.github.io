@@ -90,7 +90,7 @@ function naechstesSpiel(ab){for(let d=ab;d<=S.plan.ende;d++){const e=meinSpiel(d
 function meineLigaspiele(){const lg=myT().lg;return(S.fx[lg]||[]).map((md,k)=>{const i=md.findIndex(f=>f[0]===S.my||f[1]===S.my);return i<0?null:{art:'liga',lg,md:k,i,tag:S.plan.zeit[lg][k][i][0],min:S.plan.zeit[lg][k][i][1]};}).filter(Boolean);}
 const pauseAm=(d,lg)=>S.plan.pausen.find(p=>d>=p.von&&d<=p.bis&&p.ligen.includes(lg));
 const imUrlaub=()=>S.phase==='sommer'||!!sommerStatus(myT())||S.tag<auftaktTag(myT());
-function ersterPflichttermin(){const l=meineLigaspiele();let d=l.length?l[0].tag:S.plan.ende;if(S.cup.alive.includes(S.my)&&!S.cup.hist.length)d=Math.min(d,S.plan.pokal[0][0]);return d;}
+function ersterPflichttermin(){const l=meineLigaspiele();let d=l.length?l[0].tag:S.plan.ende;if(S.cup.alive.includes(S.my)&&!S.cup.hist.length)d=Math.min(d,S.plan.pokal[0][0]+(pokalSpaetIst(0,S.my)?1:0));return d;} // am zweiten Tag der 1. Runde einen Tag später (K13l, Prüfung GT)
 function tagesText(d){if(S.phase==='sommer')return'Sommerpause – die Mannschaft ist im Urlaub';const e=meinSpiel(d);if(e)return spielName(e);
   if(d<auftaktTag(myT()))return`Sommerurlaub bis ${datumKurz(auftaktTag(myT())-1)}`;if(d===auftaktTag(myT()))return'Trainingsauftakt – die Mannschaft ist zurück';
   const p=pauseAm(d,myT().lg);if(p)return p.name+' – spielfrei';if(d<ersterPflichttermin())return'Saisonvorbereitung';const l=meineLigaspiele();if(l.length&&d>l[l.length-1].tag)return'Saisonende naht';return'spielfrei';}

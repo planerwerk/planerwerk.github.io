@@ -119,8 +119,8 @@ function kiUeberschuss(){const U=RCV.finanzen.ueberschuss;if(!U||!U.an)return;
 // Jahresabschluss, reicht also für Sommerfenster und Saison. Ab mitspracheAb will der Investor stärkere Neuzugänge (ki.niveau im Kaderplan, js/computer.js).
 function kiInvestorSaison(){const I=RF.investor,K=I&&I.ki;if(!I||!I.an||!K)return;
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t)||t.lg>3||t.zweite>=0||t.invA||(t.invSp||0)>S.season)return; /* keine Zweite Mannschaft, die gehört zum Verein */
-    if(hash32(['investorKI',S.seed,S.season,t.id].join('|'))/4294967296>=K.chance)return;
-    const e=erwarteteEinnahmen(t),a=t.cash<e*K.knapp?I.max:t.cash<e*K.mittel?K.klein:0;if(!a){t.invSp=S.season+K.sperre;return;}
+    if(mix32(hash32(['investorKI',S.seed,S.season,t.id].join('|')),1)/4294967296>=K.chance)return; /* nachgemischt, sonst kamen die Angebote gebündelt (Prüfung GU1, wie FX1) */
+    const e=erwarteteEinnahmen(t),a=t.cash<e*K.knapp?I.max:t.cash<e*K.mittel?K.klein:0;if(!a){t.invSp=S.season+K.sperre+1;return;} /* invSp: erste Saison mit neuem Angebot, also sperre Saisons Ruhe (GU3) */
     const geld=investorPreis({wert:I.bewertung*e},a);t.cash+=geld;t.invA=a;t.invS=S.season;fanAnlass(t,'fanD',I.fans*a/I.max);
     if(t.lg<=2)news(`Investor bei ${t.name}: ${Math.round(a*100)} % der Anteile für ${fmt(geld)}. Die Mehrheit bleibt nach 50+1 beim Verein.`,'');});}
 // Anspruch eines Computer-Vereins mit mitredendem Investor an Neuzugänge (L4b)

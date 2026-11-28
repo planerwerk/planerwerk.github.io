@@ -32,8 +32,8 @@ function pokalSpaet(r,paare){if(r>=5||!S.plan.pokal[r])return[];const d=S.plan.p
 // am zweiten Tag drei Tage Abstand zu allen übrigen Spielen haben, damit die Liga ihretwegen nichts verlegen muss.
 function pokalZweiterTag(r,rest,d,alle){const Z=RWB.pokal.zweiTage;if(!Z||!Z.an)return[];const M=RWB.spielplan.mindestTage,
     tsp=id=>id===S.my?testspielBelegt():(S.testspiele||[]).filter(x=>x.stand!=='abgesagt'&&x.gegner===id).map(x=>x.tag), // auch kein Testspiel in der Nähe (vor der 1. Runde)
-    frei=id=>{if(id>=1000)return true;for(const x of [...spieltageVon(id),...tsp(id)])if(x!==d&&Math.abs(x-(d+1))<M)return false;return true;},
-    h=p=>hash32(['pokaltag',S.seed,S.season,r,p[0],p[1]].join('|')),n=Math.max(0,Math.round(alle*Z.anteil)-(alle-rest.length));
+    frei=id=>{if(id>=1000)return true;for(const x of [...spieltageVon(id,null,r),...tsp(id)])if(Math.abs(x-(d+1))<M)return false;return true;}, /* ohne diese Runde: ein anderes Spiel am Tag d zählt mit (Prüfung GT1) */
+    h=p=>mix32(hash32(['pokaltag',S.seed,S.season,r,p[0],p[1]].join('|')),2),n=Math.max(0,Math.round(alle*Z.anteil)-(alle-rest.length));
   return rest.filter(p=>frei(p[0])&&frei(p[1])).sort((a,b)=>h(a)-h(b)).slice(0,n);}
 const pokalZweiTageAn=()=>!!(RWB.pokal.zweiTage&&RWB.pokal.zweiTage.an);
 const pokalDatum=r=>{const d=S.plan.pokal[r][0];return datumKurz(d)+(pokalGeteilt(r)?` und ${datumKurz(d+1)}`:'');}; // Tage der Runde für die Anzeige, geteilt nach T8.2 oder K13l
@@ -82,9 +82,9 @@ function verlegungKarte(){if(S.fired||S.phase!=='play')return'';const l=verlegun
   return`<div class="card"><h3>Spielverlegung</h3><p>Für das Spiel am ${datumKurz(l.e.tag)} sind nur ${l.n} Spieler einsatzfähig${l.tw?'':', kein Torwart'}${l.ab?`, ${l.ab} bei Nationalmannschaften`:''}. Die Liga verlegt, wenn weniger als ${RWB.verlegung.minSpieler} Spieler mit einem Torwart bereitstehen${lsAn()?` oder mindestens ${RWB.verlegung.abgestellt} bei Nationalmannschaften sind`:''}, höchstens ${RWB.verlegung.proSaison}-mal je Saison.</p>
     <button onclick="spielVerlegen()"${lzAus('verlegung')}>Verlegung beantragen</button>${lzHinweis('verlegung')}</div>`;}
 // Tage, an denen ein Verein schon spielt (Liga ohne das Spiel ohne, Pokal solange er dabei ist, Supercup, Europapokal)
-function spieltageVon(tid,ohne){const s=new Set(),t=tid<1000?S.teams[tid]:null;if(!t)return s;const lg=t.lg,Z=S.plan.zeit[lg]||[];
+function spieltageVon(tid,ohne,ohneRunde){const s=new Set(),t=tid<1000?S.teams[tid]:null;if(!t)return s;const lg=t.lg,Z=S.plan.zeit[lg]||[]; // ohneRunde: diese Pokalrunde nicht mitzählen (K13l)
   (S.fx[lg]||[]).forEach((md,k)=>md.forEach(([h,a],i)=>{const z=Z[k]&&Z[k][i];if(z&&z!==ohne&&(h===tid||a===tid))s.add(z[0]);}));
-  if(S.cup&&S.cup.alive.includes(tid))S.plan.pokal.forEach(([x],r)=>{if(r>=S.cup.hist.length)s.add(x+(pokalSpaetIst(r,tid)?1:0));});
+  if(S.cup&&S.cup.alive.includes(tid))S.plan.pokal.forEach(([x],r)=>{if(r>=S.cup.hist.length&&r!==ohneRunde)s.add(x+(pokalSpaetIst(r,tid)?1:0));});
   if(S.supercup&&!S.supercup.r&&(S.supercup.h===tid||S.supercup.a===tid))s.add(S.supercup.tag);
   euTageVon(tid).forEach(x=>s.add(x));return s;}
 function pokalAuslosungTag(d){if(S.phase!=='play'||!S.cup||S.cup.alive.length<2)return;const r=S.cup.hist.length,t=pokalLosTag(r);

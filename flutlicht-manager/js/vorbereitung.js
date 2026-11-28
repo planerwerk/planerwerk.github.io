@@ -5,7 +5,7 @@
 // Erster Pflichtspieltag eines Vereins: erstes Ligaspiel, erste Pokalrunde (wenn dabei), Supercup
 function ersterPflichttag(tid){const t=S.teams[tid];if(!t||!S.plan)return null;let d=Infinity;const fx=S.fx&&S.fx[t.lg];
   if(fx)for(let k=0;k<fx.length&&d===Infinity;k++){const i=fx[k].findIndex(f=>f[0]===tid||f[1]===tid);if(i>=0)d=S.plan.zeit[t.lg][k][i][0];}
-  const c=S.cup,P=S.plan.pokal&&S.plan.pokal[0];if(c&&P&&((c.hist[0]||[]).some(m=>m[0]===tid||m[1]===tid)||(!c.hist.length&&c.alive.includes(tid))))d=Math.min(d,P[0]);
+  const c=S.cup,P=S.plan.pokal&&S.plan.pokal[0];if(c&&P&&((c.hist[0]||[]).some(m=>m[0]===tid||m[1]===tid)||(!c.hist.length&&c.alive.includes(tid))))d=Math.min(d,P[0]+(pokalSpaetIst(0,tid)?1:0)); /* zweiter Tag der 1. Runde (K13l, Prüfung GT) */
   const sc=S.supercup;if(sc&&(sc.h===tid||sc.a===tid))d=Math.min(d,sc.tag);
   return d===Infinity?null:d;}
 // Saisoneröffnung: letzter Samstag vor dem ersten Pflichtspiel. Je Saison einmal berechnet (Zwischenspeicher, nicht im Spielstand).

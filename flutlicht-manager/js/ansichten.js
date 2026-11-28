@@ -54,7 +54,7 @@ function kalTermin(d){const r={kurz:'',cls:'',titel:''},l=meineLigaspiele().find
     r.kurz=`${home?'H':'A'} ${S.teams[o].sh}`;r.titel=`${l.md+1}. Spieltag, ${uhr(l.min)} Uhr: ${home?'gegen':'bei'} ${S.teams[o].name}`;r.cls='sp';if(x){const gf=home?x[2]:x[3],ga=home?x[3]:x[2];r.erg=`${x[2]}:${x[3]}`;r.cls+=gf>ga?' win':gf<ga?' loss':' draw';}return r;}
   const eu=euKalTermin(d);if(eu)return Object.assign(r,eu); // Europapokal (K37, U19a)
   for(const e of termineAm(d)){
-    if(e.art==='pokal'){const h=S.cup.hist[e.r],m=h&&pokalMeinTag(e)&&h.find(y=>y[0]===S.my||y[1]===S.my);
+    if(e.art==='pokal'){const h=S.cup.hist[e.r]||(S.cup.teil&&S.cup.teil.r===e.r&&!e.spaet?S.cup.teil.z:null),m=h&&pokalMeinTag(e)&&h.find(y=>y[0]===S.my||y[1]===S.my); /* erster Tag einer geteilten Runde: Ergebnis schon zeigen (Prüfung GT) */
       if(m){const home=m[0]===S.my,o=home?m[1]:m[0];r.kurz=`Pokal ${o>=1000?'Amat.':S.teams[o].sh}`;r.erg=`${m[2]}:${m[3]}${m[4]?' i.E.':''}`;r.cls='sp pk'+(winner({h:m[0],a:m[1],hg:m[2],ag:m[3],pen:m[4]})===S.my?' win':' loss');r.titel=`DFB-Pokal, ${POKAL_RUNDEN[e.r]}`;return r;}
       if(!h&&S.cup.alive.includes(S.my)&&pokalMeinTag(e)){r.kurz='Pokal';r.cls='sp pk';r.titel=`DFB-Pokal, ${POKAL_RUNDEN[e.r]}`;return r;}
       r.kurz='Pokal';r.cls='fremd';r.titel=`DFB-Pokal, ${POKAL_RUNDEN[e.r]} (ohne dich)`;}
@@ -251,7 +251,7 @@ V.kalender=()=>{const h=datumVon(S.tag),y=h.getUTCFullYear(),m=h.getUTCMonth()+K
   <p class="dim" style="margin-top:8px">H = Heimspiel, A = Auswärtsspiel, dazu das Kürzel des Gegners. Gestrichelt: Länderspiel- oder Winterpause. Termine 2026/27 nach dem Rahmenterminkalender, einzelne Spieltage geschätzt.</p></div>
   <div class="card"><h3>Nächste Termine</h3>${komm.length?`<table><tbody>${komm.map(([d,e])=>{const f=e.art==='ende'?null:paarung(e),o=f?(f[0]===S.my?f[1]:f[0]):null;return`<tr><td>${datumKurz(d)}</td><td>${esc(spielName(e))}${f?`<br><span class="dim">${f[0]===S.my?'gegen':'bei'} ${esc(tn(o))}</span>`:e.art==='pokal'?'<br><span class="dim">Gegner wird ausgelost</span>':''}</td></tr>`;}).join('')}</tbody></table>`:'<p class="dim">Keine Termine mehr.</p>'}</div></div>`;};
 V.statistik=()=>statistikAnsicht(); // Statistik und Historie (K34 §5.9, U13, js/statistik.js)
-V.pokal=()=>{const done=S.cup.hist.length>=6,alive=S.cup.alive.includes(S.my);
+V.pokal=()=>{const done=S.cup.hist.length>=6,alive=imPokal(S.my); /* imPokal kennt die Verlierer des ersten Tages einer geteilten Runde (Prüfung GT) */
   return`<div class="card"><h2>DFB-Pokal ${S.season}/${(S.season+1)%100}</h2><p>${done?`Pokalsieger: <b>${esc(tn(S.cup.alive[0]))}</b>`:alive?'Dein Verein ist noch im Wettbewerb.':'Dein Verein ist ausgeschieden.'} <span class="dim">64 Teams: 36 aus der 1. und 2. Liga, ${RF.pokal.drittligisten} aus der 3. Liga und ${RF.pokal.amateure} Amateurklubs. K.-o.-Modus mit Verlängerung und Elfmeterschießen.</span></p>
   <p class="dim">Termine: ${POKAL_RUNDEN.map((n,i)=>`${n} ${pokalDatum(i)}`).join(' · ')}</p>
   ${S.cup.hist.map((rd,i)=>`<h3 style="margin-top:14px">${POKAL_RUNDEN[i]} · ${pokalDatum(i)}</h3><div class="tw"><table><tbody>${rd.map(([h,a,hg,ag,pen])=>`<tr class="${h===S.my||a===S.my?'me':''}"><td>${esc(tn(h))}</td><td class="num"><b>${hg}:${ag}</b>${pen?` <span class="dim">(${pen[0]}:${pen[1]} i.E.)</span>`:''}</td><td>${esc(tn(a))}</td></tr>`).join('')}</tbody></table></div>`).reverse().join('')||`<p class="dim">Die 1. Runde wird am ${datumMittel(S.plan.pokal[0][0])} gespielt.</p>`}</div>${europaKarte()}`;}; // Europapokal (K37, U19a)

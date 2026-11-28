@@ -3283,3 +3283,36 @@ Bericht: `flutlicht-tools/pruefung-gs.md`. Korrekturen auf `mitarbeit/popolupo-t
 | GS9 | **Hinweis:** Der Test L5 ohne Vorlauf setzt voraus, dass `S.plan.eu` schon besteht. Die Testwelt setzt es beim Aufbau. | ✅ vermerkt |
 | GS10 | **Hinweis:** Der Schuldenschnitt zählt in Kachel und Archiv, im Nebenziel nicht. Das war schon vorher so und ist gewollt: Er ist Teil der Saison, das Nebenziel misst nur das eigene Wirtschaften. | ✅ so gewollt |
 | GS11 | **Hinweis:** Das Fan-Gespräch hängt am Trainer, nicht am Verein. Nach einem Wechsel kann das Forum des neuen Vereins ein Gespräch erwähnen. Das bleibt so, es betrifft nur die Anzeige. | offen, klein |
+
+## GT. Prüfung von K13l, Pokal an zwei Tagen (28. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat f2e4bf2 gelesen.
+- **72 Stunden:** Kein Weg gefunden, auf dem ein Verein zweimal in drei Tagen spielt. Die Auswahl prüft beide Vereine einer Paarung, `pokalVerlegen` kennt den zweiten Tag schon. Runde 1, Supercup, Finale und Relegation sind nicht betroffen.
+- **Schalter aus:** Alles bleibt gleich. Keine Zufallszahl, dieselbe Liste in `S.cup.spaet`. Sichtbar ist nur die gewollte Anzeige beider Tage bei Runden, die schon nach T8.2 geteilt sind.
+- **Oberfläche:** Keine Fehler in den Vorlagen, Namen laufen weiter durch `esc`.
+
+Korrekturen auf `mitarbeit/popolupo-l4b-investor-ki`.
+
+| # | Befund | Status |
+|---|---|---|
+| GT1 | **Niedrig:** Die Auswahl übersah ein anderes Spiel am Pokaltag selbst (`x!==d`). Mit dem heutigen Kalender kommt das nicht vor. Jetzt zählt `spieltageVon(id,null,r)` die Runde selbst nicht mit, jedes andere Spiel am Tag `d` aber schon. | ✅ behoben |
+| GT2 | **Niedrig:** Spielte dein Verein in Runde 1 am zweiten Tag, endeten Vorbereitung, Karte „Vor dem Saisonstart“, Trikotvorstellung und Sommertexte im Forum einen Tag zu früh. Jetzt rechnen `ersterPflichttermin` und `ersterPflichttag` den zweiten Tag mit. | ✅ behoben |
+| GT3 | **Niedrig:** Wer am ersten Tag einer geteilten Runde ausschied, galt bis zum zweiten noch als im Pokal: Pokal-Ansicht, Kalender ohne Ergebnis, Rolle „spielt im Pokal“. Das gab es schon mit T8.2, mit dem Schalter trifft es fast jede Runde. Jetzt kennt `imPokal` die Verlierer in `S.cup.teil`, der Kalender zeigt das Ergebnis des ersten Tages. | ✅ behoben |
+| GT4 | **Niedrig:** Der Test prüfte weniger, als er sagte. Jetzt prüft er auch, dass keine Zufallszahl gezogen wird und dass Runde 1 genau die Hälfte bringt. Die Paarungen werden mit `mix32` nachgemischt, sonst wären es jede Saison ähnliche (wie GU1). | ✅ behoben |
+
+## GU. Prüfung von L4b, Investoren bei Computer-Vereinen (28. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat a93d3e1 gelesen und die Hash-Werte von Hand nachgerechnet.
+- **Schalter aus:** Alles bleibt gleich, auch das Niveau im Kaderplan.
+- **Saisonstart:** Auf- und Abstieg, TV-Geld und Bauen laufen vorher, die Einnahmen stimmen für die neue Saison.
+- **Kaderplan:** Das höhere Niveau führt nicht zu Kauf- und Verkaufsschleifen. Lizenz und Insolvenz der Computer-Vereine sehen nur die Kasse. Beim Wechsel zu so einem Verein kommt der Investor mit, Geld erscheint nicht als deine Einlage.
+
+Korrekturen auf `mitarbeit/popolupo-l4b-investor-ki`.
+
+| # | Befund | Status |
+|---|---|---|
+| GU1 | **Hoch, nur mit Schalter:** Der rohe `hash32` hängt in den oberen Bits kaum von der Vereinsnummer ab. Die Angebote kamen gebündelt, bei Seed 4711 zwölf in einer Saison und neun Saisons keins. Jetzt mit `mix32` nachgemischt, wie bei FX1. | ✅ behoben |
+| GU2 | **Niedrig:** Der Test „fest aus dem Seed“ verglich zwei leere Ergebnisse. Jetzt läuft er mit Chance 0,3, verlangt Angebote und prüft, dass sie nicht alle zusammen kommen. | ✅ behoben |
+| GU3 | **Niedrig:** Nach einer Absage fehlte nur eine Saison ein Angebot, die Doku sagte zwei. Jetzt sind es zwei (`invSp` ist die erste Saison mit neuem Angebot). | ✅ behoben |
+| GU4 | **Niedrig:** Das höhere Niveau erschwerte die Sternsuche (`kiStern`). Jetzt sucht sie mit dem Niveau ohne den Anspruch des Investors. | ✅ behoben |
+| GU5 | **Hinweis:** Ein Verein mit Transfersperre aus der Lizenzprüfung kann das Geld im Sommer nicht ausgeben, der nächste Jahresabschluss nimmt dann einen Teil. Das bleibt so: Die Sperre ist gewollt, das Geld hilft trotzdem gegen die Insolvenz. | ✅ so gewollt |
