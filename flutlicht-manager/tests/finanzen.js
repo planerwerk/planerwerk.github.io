@@ -71,6 +71,25 @@ const tagMit=(ev,mmtt)=>{for(let d=0;d<400;d++)if(ev('mmtt')(d)===mmtt)return d;
   RVv.platzAbSpieltag=pa;I.an=false;
   pruef(aus&&ein&&frueh&&bew&&txt&&geld&&fans&&mit&&nochmal&&max&&ziel&&klein,'Investor: nur mit Schalter, ab dem 5. Ligaspiel, Preis aus der Bewertung, 49 % mit Geld, Fans −10 und Mitsprache, höchstens 49 %, nicht im Nebenziel, 20 % ohne Mitsprache',
     `Schalter ${aus}/${ein}, früh ${frueh}, Bewertung ${bew}, Text ${txt}, Geld ${geld} (${p49}), Fans ${t.fanD}, Mitsprache ${mit}, einmal ${nochmal}, 50+1 ${max}, Nebenziel ${ziel}, 20 % ${klein}`);}
+// L4b. Investoren bei Computer-Vereinen (K23 §5.7, 28.11., noch nie gelaufen): ohne Schalter nichts; mit Schalter (Chance hier 1) verkauft eine knappe Kasse 49 %, eine mittlere 20 %,
+//      eine volle lehnt ab und hat Ruhe; Geld nach der Bewertung, Fans anteilig; nie dein Verein, keine Zweite Mannschaft; ab 25 % rechnet der Kaderplan mit mehr Niveau;
+//      mit der echten Chance fest aus dem Seed (zweimal dasselbe Ergebnis)
+{const {F,S,ev,t}=welt(),I=ev('RF').investor,K=I.ki,E=F.erwarteteEinnahmen,preis=ev('investorPreis'),inv=ev('kiInvestorSaison');
+  const L=S.teams.filter(x=>x.id!==S.my&&x.lg<=3&&!(x.zweite>=0)),[a,b,c]=L,z=S.teams.find(x=>x.zweite>=0&&x.lg<=3);
+  a.cash=Math.round(E(a)*K.knapp/2);b.cash=Math.round(E(b)*(K.knapp+K.mittel)/2);c.cash=Math.round(E(c)*K.mittel*2);t.cash=0;if(z)z.cash=0;
+  const k0=[a,b,c].map(x=>x.cash),np0=ev('kaderplan')(a).niveau;
+  inv();const aus=S.teams.every(x=>!x.invA&&!x.invSp);
+  I.an=true;const ch=K.chance;K.chance=1;[a,b,c].forEach(x=>{x.fanD=0;});inv();K.chance=ch;
+  const knapp=a.invA===I.max&&a.cash-k0[0]===preis({wert:I.bewertung*E(a)},I.max)&&Math.abs(a.fanD-I.fans)<0.051&&a.invS===S.season,
+    mittel=b.invA===K.klein&&b.cash-k0[1]===preis({wert:I.bewertung*E(b)},K.klein)&&!ev('investorRedetMit')(b),
+    voll=!c.invA&&c.cash===k0[2]&&c.invSp===S.season+K.sperre,
+    nieDu=!t.invA&&!t.invSp,nieZweite=!z||(!z.invA&&!z.invSp),
+    niveau=ev('kaderplan')(a).niveau-np0===K.niveau&&ev('investorNiveau')(b)===0;
+  // mit der echten Chance: zweimal von vorn, dieselben Vereine
+  const lauf=()=>{const w=welt();w.ev('RF').investor.an=true;w.ev('kiInvestorSaison')();return w.S.teams.filter(x=>x.invA||x.invSp).map(x=>x.id).join();},fest=lauf()===lauf();
+  I.an=false;
+  pruef(aus&&knapp&&mittel&&voll&&nieDu&&nieZweite&&niveau&&fest,'Investoren bei Computer-Vereinen: nur mit Schalter, knappe Kasse 49 %, mittlere 20 %, volle lehnt ab, nie dein Verein oder eine Zweite, Mitsprache hebt das Niveau, fest aus dem Seed',
+    `ohne Schalter ${aus}, knapp ${knapp} (${a.invA}), mittel ${mittel} (${b.invA}), voll ${voll}, dein Verein ${nieDu}, Zweite ${nieZweite}${z?'':' (keine im Spiel)'}, Niveau ${niveau}, fest ${fest} (${lauf()||'kein Angebot'})`);}
 
 // 10. Vereinswechsel (takeJob): Kredite, Raten, Lizenzprüfung und Marketing des alten Vereins gehen nicht mit, der neue Verein zahlt nichts davon
 {const {F,S,ev,t}=welt(),alt=t;F.kreditAufnehmen(2e6,3);(S.raten=S.raten||[]).push({n:'Test',rest:600000,rate:50000});S.lzp={s:S.season,fehlt:1,sperre:S.season};ev('mkS')().ww=99;

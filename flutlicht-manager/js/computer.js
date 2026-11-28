@@ -33,7 +33,7 @@ const kaderNiveau=sq=>{const s=sq.map(p=>p.str).sort((a,b)=>b-a).slice(0,RP.nive
 // Der Plan eines Vereins. niveau: Anspruch = Kaderstärke, mindestens die Grundstärke nach dem Ansehen (so baut ein Verein wieder auf, dessen Kader unter seinen Rang gefallen ist).
 // gr: je Gruppe Soll, Stammplätze und die Spieler nach Stärke. rang: je Spieler stamm, herausforderer, ergaenzung, talent oder ueber.
 // abgabe: wen der Verein nach §5.2 abgeben würde (Spielernummer → Grund). talente: Spieler bis talentBis, die nicht Stammspieler sind.
-function kaderplan(t,kader){const sq=kader||squad(t.id),Q=planQualitaet(t),talentSoll=profilWert(t,'talente',RCV.talente),{soll,stamm}=planSoll(t),niveau=Math.max(kaderNiveau(sq),grundStaerke(t.rep)),gr={},rang=new Map(),abgabe=new Map(),jung=[];
+function kaderplan(t,kader){const sq=kader||squad(t.id),Q=planQualitaet(t),talentSoll=profilWert(t,'talente',RCV.talente),{soll,stamm}=planSoll(t),niveau=Math.max(kaderNiveau(sq),grundStaerke(t.rep))+investorNiveau(t),gr={},rang=new Map(),abgabe=new Map(),jung=[];
   RCV.gruppen.forEach(g=>{gr[g]={g,soll:soll[g],stamm:stamm[g],l:[]};});sq.forEach(p=>gr[planGruppe(p)].l.push(p));
   RCV.gruppen.forEach(g=>{const G=gr[g];G.l.sort((a,b)=>b.str-a.str||a.id-b.id);G.l.forEach((p,i)=>{const r=planRang(G,i);rang.set(p.id,r);if(r==='ueber'&&p.age<=RCV.talentBis)jung.push(p);});});
   // Überzählige junge Spieler besetzen die Talent-Planstellen (die mit dem größten Talent zuerst) und sind kein Überhang

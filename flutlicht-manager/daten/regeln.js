@@ -45,7 +45,7 @@ const REGELN={
     {k:'pokalRotation',pfad:'wettbewerbe.pokal.rotationKI',name:'Pokal-Rotation der Favoriten',text:'In den ersten zwei Pokalrunden schonen Favoriten gegen Amateure und deutlich schwächere Gegner Spieler unter 85 % Frische (K13j).'},
     {k:'kiUnsicherheit',pfad:'computer.unsicherheit',name:'Unsicherheit der Computer-Vereine',text:'Computer-Vereine schätzen fremde Spieler nach der Qualität ihrer Scouts unscharf ein: Fehlkäufe und Schnäppchen (K18i).'},
     {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Stab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'},
-    {k:'investor',pfad:'finanzen.investor',name:'Investoren (50+1)',text:'Ab und zu will ein Investor bei deinem Verein einsteigen: viel Geld für 20 oder 49 % der Anteile, die Mehrheit bleibt beim Verein. Die Fans mögen das nicht, ab 25 % redet der Investor mit (L4).'}],
+    {k:'investor',pfad:'finanzen.investor',name:'Investoren (50+1)',text:'Ab und zu will ein Investor bei deinem Verein einsteigen: viel Geld für 20 oder 49 % der Anteile, die Mehrheit bleibt beim Verein. Die Fans mögen das nicht, ab 25 % redet der Investor mit (L4). Auch Computer-Vereine verkaufen Anteile, vor allem mit knapper Kasse, und kaufen dann ehrgeiziger ein (L4b).'}],
 
   kalender:{
     maxSprung:7,                     // „Tag beenden“ springt höchstens so viele Tage weit
@@ -246,7 +246,9 @@ const REGELN={
     // Preis = Anteil × bewertung × erwartete Einnahmen einer Saison. Höchstens max der Anteile (50+1: die Stimmenmehrheit bleibt beim Verein), ein Investor je Verein.
     // fans: Baustein Entscheidungen der Fanstimmung bei max, kleinere Anteile anteilig. Ab mitspracheAb redet der Investor mit wie ein ehrgeiziger Präsident (Karte praesidentMischtSich).
     // Das Geld steht als „Investor“ in den Finanzen, zählt aber nicht für das Nebenziel Finanzen und nicht für die Prognose (einmalig).
-    investor:{an:false,bewertung:1.5,max:0.49,fans:-10,mitspracheAb:0.25},
+    // ki (L4b, 28.11., popolupo, vorläufig, GESCHÄTZT): Computer-Vereine der 1. bis 3. Liga bekommen zum Saisonstart mit chance je Saison ein Angebot (fest aus dem Seed). Kasse unter knapp ×
+    // erwartete Jahreseinnahmen: 49 %, unter mittel ×: klein, sonst Absage und sperre Saisons Ruhe. Ab mitspracheAb rechnet ihr Kaderplan mit niveau mehr (stärkere Neuzugänge). Etwa ein Angebot je Saison in allen drei Ligen.
+    investor:{an:false,bewertung:1.5,max:0.49,fans:-10,mitspracheAb:0.25,ki:{chance:0.02,knapp:0.25,mittel:0.6,klein:0.2,sperre:2,niveau:2}},
     betrieb:{jePlatz:1,jeLoge:300},  // Stadion und Betrieb je Ligaspieltag
     jugendKosten:[0,20000,40000,70000,110000,160000], // je Ligaspieltag, Index = Stufe
     kreditZins:0.08,                 // pro Saison

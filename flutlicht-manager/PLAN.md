@@ -405,7 +405,7 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
 3. **Danach:**
    - Runde der Usability-Tests mit Menschen an der installierten App. Der Leitfaden ist fertig (K40 §11). Dafür braucht es dich und Testpersonen.
    - A1: Aussehen echter Spieler aus freien Fotos (K39). Ein eigener kleiner Schritt, er braucht Zugriff auf Wikimedia Commons.
-   - Die Punkte in `konzepte/_offene-entscheidungen.md` abhaken, darunter Investoren auch für Computer-Vereine (L4).
+   - Die Punkte in `konzepte/_offene-entscheidungen.md` abhaken (Investoren für Computer-Vereine gibt es seit L4b hinter dem Schalter).
    - Alte Spielstände umstellen, erst beim nächsten Versionssprung (`konzepte/_luecken.md` L1, Prüfung GK5).
 4. **Startsatz** für eine neue Session: „Projekt Flutlicht Manager im Ordner flutlicht-manager/. Lies PLAN.md. Weiter, entscheide du.“ Dann geht es beim nächsten offenen Umsetzungsschritt weiter.
 5. **Vor der Kalibrierung zu recherchieren** (aus den Konzepten gesammelt): Datenquelle für feine Positionen, Fuß und Charakter-Fakten (K03), Fouls und Torschüsse pro Spiel (K04), Regeln zu Liga-Rot im Pokal, Relegation und Trainer-Karten (K09), Verletzungsraten der Männer (K10), Heimrecht in späteren Pokalrunden, Supercup, Zweitmannschaften (K13), Vorvertragsregel und FIFA-Änderungen 2027 (K21), Personalkostenquote, 3.-Liga-Medientopf, Insolvenz-Punktabzug (K23), Abgänge der Bundesliga ins Ausland je Sommer, Ansehen und Finanzkraft der Auslandsvereine (K32, heute geschätzt).

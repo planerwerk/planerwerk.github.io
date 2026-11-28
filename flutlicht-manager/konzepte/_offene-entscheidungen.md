@@ -955,3 +955,4 @@ Beide standen in `konzepte/_luecken.md` ohne Entscheidung. Gebaut habe ich sie, 
    - Das Angebot lautet 49 oder 20 % der Anteile gegen Geld. Die Mehrheit bleibt beim Verein, und je Verein gibt es nur einen Investor.
    - Die Fans sind dagegen. Ab 25 % redet der Investor mit wie ein ehrgeiziger Präsident.
    - Zu entscheiden: Sollen auch Computer-Vereine Investoren bekommen? So könnten sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), es verschiebt aber die Kalibrierung. Vorschlag: erst nach der Kalibrierung der Konten.
+   - **Entschieden (vorläufig, 28.11. spät, ohne Rückfrage):** Ja, hinter demselben Schalter (L4b, K23 §5.7). Die Konten sind seit Lauf 30 grün. Etwa ein Angebot je Saison, die Kasse entscheidet über 49 %, 20 % oder Absage, ab 25 % will der Investor stärkere Neuzugänge. Ohne Schalter ändert sich nichts.

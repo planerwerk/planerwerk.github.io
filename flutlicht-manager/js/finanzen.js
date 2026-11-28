@@ -113,6 +113,18 @@ function kiInsolvenzPruefen(){if(S.phase!=='play')return;const I=RFP.insolvenz;
 // auf das 3,4-Fache der Jahreseinnahmen (Lauf 26). Ohne Zufall, nicht für deinen Verein (dein Geld verwaltest du selbst).
 function kiUeberschuss(){const U=RCV.finanzen.ueberschuss;if(!U||!U.an)return;
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const r=Math.round(erwarteteEinnahmen(t)*U.ruecklage);if(t.cash>r)t.cash-=Math.round((t.cash-r)*U.anteil);});}
+// Investoren bei Computer-Vereinen (L4b, 28.11., popolupo, vorläufig, nur mit dem Investor-Schalter): Zum Saisonstart, nach dem Jahresabschluss, bekommt ein Verein der 1. bis 3. Liga
+// ohne Investor mit der Chance ki.chance ein Angebot, fest aus dem Seed (kein Zufallsstrom). Mit knapper Kasse (unter ki.knapp × erwartete Jahreseinnahmen) verkauft er 49 %,
+// mit mittlerer (unter ki.mittel ×) ki.klein, sonst lehnt er ab und bekommt ki.sperre Saisons kein Angebot. Preis und Fans wie bei deinem Verein. Das Geld kommt nach dem
+// Jahresabschluss, reicht also für Sommerfenster und Saison. Ab mitspracheAb will der Investor stärkere Neuzugänge (ki.niveau im Kaderplan, js/computer.js).
+function kiInvestorSaison(){const I=RF.investor,K=I&&I.ki;if(!I||!I.an||!K)return;
+  S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t)||t.lg>3||t.zweite>=0||t.invA||(t.invSp||0)>S.season)return; /* keine Zweite Mannschaft, die gehört zum Verein */
+    if(hash32(['investorKI',S.seed,S.season,t.id].join('|'))/4294967296>=K.chance)return;
+    const e=erwarteteEinnahmen(t),a=t.cash<e*K.knapp?I.max:t.cash<e*K.mittel?K.klein:0;if(!a){t.invSp=S.season+K.sperre;return;}
+    const geld=investorPreis({wert:I.bewertung*e},a);t.cash+=geld;t.invA=a;t.invS=S.season;fanAnlass(t,'fanD',I.fans*a/I.max);
+    if(t.lg<=2)news(`Investor bei ${t.name}: ${Math.round(a*100)} % der Anteile für ${fmt(geld)}. Die Mehrheit bleibt nach 50+1 beim Verein.`,'');});}
+// Anspruch eines Computer-Vereins mit mitredendem Investor an Neuzugänge (L4b)
+const investorNiveau=t=>t&&t.id!==S.my&&investorRedetMit(t)&&RF.investor.ki?RF.investor.ki.niveau:0;
 
 // ---------- K23g (§5.4, §5.5c): Lizenzprüfung der Computer-Vereine ----------
 // Erwarteter Saldo je Ligaspiel nach dem Modell von kiFinanzenSpiel: halb zu Hause, Heimspiel zum Erwartungswert mit neutraler Form

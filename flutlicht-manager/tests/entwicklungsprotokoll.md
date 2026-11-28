@@ -290,6 +290,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 spät: L4b Investoren bei Computer-Vereinen (Zweig `mitarbeit/popolupo-l4b-investor-ki`, auf k13l-pokaltage f2e4bf2)
+
+Hinter demselben Schalter wie dein Investor (`REGELN.finanzen.investor.an`, aus). In Lauf 31 ändert sich also keine Zahl. Die Konten sind seit Lauf 30 grün, darum jetzt (vorläufig, ohne Rückfrage).
+- Zum Saisonstart nach dem Jahresabschluss bekommt ein Verein der 1. bis 3. Liga ohne Investor mit 2 % ein Angebot, etwa eines je Saison in allen drei Ligen. Es steht fest aus dem Seed und zieht keine Zufallszahl.
+- Die Kasse entscheidet: unter 25 % der erwarteten Jahreseinnahmen 49 %, unter 60 % dann 20 %, sonst Absage und zwei Saisons Ruhe. Zweite Mannschaften bekommen kein Angebot.
+- Ab 25 % rechnet der Kaderplan mit 2 Punkten mehr Niveau. Der Verein sucht stärkere Neuzugänge und ersetzt schwache Stammspieler früher.
+- Meldung für die 1. und 2. Liga. Test `finanzen` Nr. L4b.
+
+**Bitte, wenn die Maschine frei ist:** `finanzen` (L4 und L4b). Später gern einmal `welt 10` mit eingeschaltetem Investor, um zu sehen, ob sich die Kräfte über die Jahre verschieben. Dafür in einem Test `vorher` mit `W.ev('RF').investor.an=true` setzen.
+
 ### 28.11.2026 spät: K13l Pokal an zwei Tagen (Zweig `mitarbeit/popolupo-k13l-pokaltage`, auf t30-feinschliff 5fd554f)
 
 Der letzte offene Punkt aus K13 (Nr. 12). **Der Schalter ist aus**, darum ändert sich in Lauf 31 keine Zahl. Lauf 31 bleibt auf `t30-feinschliff`.

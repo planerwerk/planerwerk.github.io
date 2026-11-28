@@ -85,7 +85,7 @@ Vorschlag: bewusst entscheiden. Ich würde es auf „nach Welle 5“ setzen.
 
 Steht nur als „später denkbar“ in K02. Ausgliederung, Investor mit Geld gegen Mitsprache und die 50+1-Regel wären ein eigenes kleines Konzept in Welle 4 oder als Ereigniskarten (K30).
 
-**Gebaut am 28.11. als Ereigniskarte (popolupo, vorläufig, entschieden ohne Rückfrage, Schalter aus):** „Ein Investor will einsteigen“ für deinen Verein: 49 oder 20 % der Anteile gegen Geld, die Mehrheit bleibt nach 50+1 beim Verein. Die Fans sind dagegen, ab 25 % redet der Investor mit. Einzuschalten im Menü unter „Neue Regeln ausprobieren“. Investoren bei Computer-Vereinen fehlen noch, weil sie die Kalibrierung verschieben. Einzelheiten in K23 §5.7, Test in `tests/finanzen.js` Nr. L4.
+**Gebaut am 28.11. als Ereigniskarte (popolupo, vorläufig, entschieden ohne Rückfrage, Schalter aus):** „Ein Investor will einsteigen“ für deinen Verein: 49 oder 20 % der Anteile gegen Geld, die Mehrheit bleibt nach 50+1 beim Verein. Die Fans sind dagegen, ab 25 % redet der Investor mit. Einzuschalten im Menü unter „Neue Regeln ausprobieren“. Investoren bei Computer-Vereinen gibt es seit L4b (28.11. spät, hinter demselben Schalter): etwa ein Angebot je Saison, knappe Kassen verkaufen, Mitsprache hebt den Anspruch an Neuzugänge. Einzelheiten in K23 §5.7, Test in `tests/finanzen.js` Nr. L4.
 
 ### L5 Soziale Medien (klein, optional)
 

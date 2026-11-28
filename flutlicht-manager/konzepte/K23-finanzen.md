@@ -310,6 +310,12 @@ Aus der Lückenliste (`_luecken.md` L4) und K02 §5.3a („Investoren als Ereign
   - Die Karte hält immer, auch über dem Wochenbudget der Entscheidungen (`halt:'immer'`). Sonst lehnte der Co-Trainer das seltene Angebot still ab.
   - Wer den Schalter nach einem Verkauf ausschaltet, verhindert nur neue Angebote. Der Investor behält seinen Anteil und redet weiter mit, das gehört zum Verein.
   - Die Optionen nennen fest 49 und 20 %. `max` darf deshalb nicht unter 0,49 sinken, ohne den Katalog anzupassen.
+- **Computer-Vereine (L4b, 28.11.2026, popolupo, vorläufig, GESCHÄTZT, nur mit demselben Schalter):**
+  - Zum Saisonstart, nach dem Jahresabschluss (`kiUeberschuss`), bekommt ein Verein der 1. bis 3. Liga ohne Investor mit 2 % je Saison ein Angebot. Das sind etwa ein Angebot je Saison in allen drei Ligen. Ob, steht fest aus dem Seed, es zieht keine Zufallszahl (`kiInvestorSaison` in `js/finanzen.js`).
+  - Die Kasse entscheidet: Unter 25 % der erwarteten Jahreseinnahmen verkauft der Verein 49 %, unter 60 % verkauft er 20 %. Sonst lehnt er ab und bekommt zwei Saisons kein Angebot. Zweite Mannschaften bekommen keins.
+  - Preis und Fans wie bei deinem Verein. Das Geld kommt nach dem Jahresabschluss, es reicht also für das Sommerfenster und die Saison. Was am Saisonende über der Rücklage liegt, nimmt der nächste Jahresabschluss wie sonst auch.
+  - Ab 25 % redet der Investor mit: Der Kaderplan rechnet mit 2 Punkten mehr Niveau (`investorNiveau` in `kaderplan`). Der Verein sucht dann stärkere Neuzugänge und ersetzt schwache Stammspieler früher. So können sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a).
+  - Meldung für Vereine der 1. und 2. Liga. Test: `tests/finanzen.js` Nr. L4b.
 - **Noch nicht:**
   - Investoren bei Computer-Vereinen. Das wäre der Weg, auf dem sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), und verschiebt die Kalibrierung aller Vereine. Erst messen.
   - Ausnahmen von 50+1 (Werksklubs, langjährige Förderer).

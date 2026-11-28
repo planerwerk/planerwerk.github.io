@@ -55,7 +55,7 @@ const AUSLOESER={
   maezen(){return inNot()?{}:null;},
   // Investor (L4, K23 §5.7, nur mit Schalter): dein Verein in der 1. bis 3. Liga, noch ohne Investor, ab dem 5. Ligaspiel. b.wert = Bewertung des ganzen Vereins,
   // fest beim Auslösen, damit Text und Geld gleich bleiben, auch wenn du erst Tage später entscheidest
-  investor(){const t=myT();if(!t||t.lg>3||t.invA||meineSpieltage()<RV.platzAbSpieltag)return null;return{wert:Math.round(RF.investor.bewertung*erwarteteEinnahmen(t)),verein:t.id};}, // verein: Sperre je Verein, nicht je Trainer (Prüfung GR3)
+  investor(){const t=myT();if(!t||t.lg>3||t.invA||(t.invSp||0)>S.season||meineSpieltage()<RV.platzAbSpieltag)return null; /* invSp: Absage als Computer-Verein (L4b), gilt auch nach deinem Wechsel dorthin */return{wert:Math.round(RF.investor.bewertung*erwarteteEinnahmen(t)),verein:t.id};}, // verein: Sperre je Verein, nicht je Trainer (Prüfung GR3)
   steuer(){return{};},
   // Marketing (K25 §8, K25b): ein Spieler deines Vereins bis 20 mit mindestens 3 Ligatoren in dieser Saison
   teenieStar(){const l=squad(S.my).filter(p=>p.age<=20&&(p.g||0)>=3);return l.length?{spieler:pick(l).id}:null;},
