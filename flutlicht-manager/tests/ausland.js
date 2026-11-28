@@ -1,6 +1,6 @@
 // Auslandspool und Nationalitäten (K32 §3.1, §3.2, §10; K18 Ausland; K03 Nationalität; U9b).
 // Daten (Länder, Vereine, Kern), vollständige Poolspieler, Nationalität für alle Spieler, eigener Zufallsstrom, Grundkenntnis 5 mit ehrlicher Spanne,
-// Gebiet der Scouts, Reisekosten, Suchauftrag im Ausland, Kauf und Verkauf, Speichern und Laden, Pool über mehrere Saisons stabil, Spielstand unter 3 MB.
+// Gebiet der Scouts, Reisekosten, Suchauftrag im Ausland, Kauf und Verkauf, Speichern und Laden, Pool über mehrere Saisons stabil, Spielstand unter 3 MB, Abwanderung nach Geld.
 // Aufruf: node tests/ausland.js [Saisons=6] [Seed=5]. Nur Node.js.
 const {neueWelt,saisons}=require('./sim');
 const N=+(process.argv[2]||6),SEED=+(process.argv[3]||5),probleme=[],t0=Date.now();
@@ -131,6 +131,34 @@ const scout=(S,F,q,gebiet,ev=F.__ev)=>{let x;for(let i=0;i<80;i++){x=F.stabNeu('
     const grenze=3072+(r?Math.round(r.W.ev('RSTAT').speicher.max/1024):0);
     pruef(mess.every(m=>m.kb<grenze),`Spielstand bleibt unter 3 MB plus Statistik-Budget (${grenze} KB)`,mess.map(m=>Math.round(m.kb)).join(', ')+' KB');}}
 function S_JUNG_MIN(n){return n*0.08;}
+
+// 15. Abwanderung nach Geld (Wunsch des Nutzers 28.11.2026, RW.ausland.abwanderung.kaeufer): England und Spanien nehmen zusammen mindestens die Hälfte der Spieler aus der 1. Liga
+//     (Sommer 2025: vier der fünf teuersten Zugänge der Premier League kamen aus der Bundesliga). Alle bleiben beim Käufer, kein Preis über dem Budget des Käufers,
+//     höchstens jeKaeufer Käufe je Auslandsverein und jeVerein Abgänge je deutschem Verein.
+{const {S,ev}=welt(),A=ev('RW').ausland.abwanderung,bud=ev('avBudget'),r=ev('auslandAbwanderung')(S.teams.filter(t=>t.id!==S.my)),je={},jeV={};r.forEach(x=>{je[x.v.id]=(je[x.v.id]||0)+1;jeV[x.von]=(jeV[x.von]||0)+1;});
+  const l1=r.filter(x=>S.teams[x.von].lg===1),engEsp=l1.filter(x=>['ENG','ESP'].includes(x.v.land)).length,max=Math.max(0,...Object.values(je)),maxV=Math.max(0,...Object.values(jeV)),PIX=ev('PIX'),
+    bleiben=r.filter(x=>PIX.has(x.p.id)&&S.ausland.pl.includes(x.p)&&x.p.team===x.v.id).length,budget=r.every(x=>x.preis<=bud(x.v));
+  pruef(r.length>0&&bleiben===r.length&&budget&&l1.length>0&&engEsp*2>=l1.length&&max<=A.kaeufer.jeKaeufer&&maxV<=A.jeVerein,'Abwanderung nach Geld: England und Spanien nehmen mindestens die Hälfte aus der 1. Liga, alle bleiben beim Käufer, kein Preis über dem Budget, Grenzen je Käufer und Verein',
+    `${r.length} Abgänge (beim Käufer geblieben ${bleiben}), aus der 1. Liga ${l1.length}, davon England und Spanien ${engEsp}, Preis im Budget: ${budget}, höchstens ${max} je Käufer, höchstens ${maxV} je deutschem Verein`);}
+
+// 16. Zwei Käufe desselben Vereins in einem Sommer (jeKaeufer 2): Der zweite zählt nur, wenn danach beide im Kern bleiben. Sonst strich kernKuerzen den ersten Neuzugang gleich wieder,
+//     samt seiner Tore der laufenden Saison (gefunden mit tests/statistik.js, Saison 2027: 2. Liga 890 Tore in der Tabelle, 888 bei den Spielern).
+{const {S,ev}=welt(),plan=ev('kernPlan'),kader=ev('avKader'),tal=ev('istTalent'),platz=ev('avPlatzFuer');let fall=null;
+  for(const v of S.ausland.v){const P=plan(v);for(const pos in P.platz){const n=P.platz[pos],l=kader(v.id).filter(q=>!tal(q)&&q.pos===pos).sort((a,b)=>b.str-a.str);
+    if(n>=2&&l.length>=n&&l[n-2].str-l[n-1].str>0.05){const b=l[n-1].str,p1={id:-1,n:'Test Eins',pos,age:27,str:b+0.01,pot:b+1},p2={id:-2,n:'Test Zwei',pos,age:27,str:b+0.02,pot:b+1};fall={v,pos,p1,p2};break;}}if(fall)break;}
+  const {v,p1,p2}=fall||{},allein=fall&&platz(v,p1)&&platz(v,p2),zusammen=fall&&platz(v,p2,[p1]);
+  pruef(!!fall&&allein&&zusammen===false,'Zwei Käufe eines Vereins: einzeln hätte jeder Platz, zusammen fiele der erste aus dem Kern, darum kein zweiter Kauf',fall?`${v.name}, ${fall.pos}: einzeln ${allein}, zusammen ${zusammen}`:'kein passender Verein gefunden');}
+
+// 17. Rekordangebot (RW.ausland.abwanderung.kaeufer.rekord, rekordAb, ab Werk aus): Eingeschaltet geht ein Spieler, den kein Auslandsverein zum vollen Preis bezahlen kann, trotzdem,
+//     an einen der reichsten (Finanzkraft ab rekordAb), für dessen ganzes Budget. Ab Werk (rekord 0) bleibt er. Vorbild: Haaland 2022 für seine Ausstiegsklausel von etwa 60 Mio. € zu Manchester City.
+{const lauf=mitRekord=>{const {S,ev}=welt(),KA=ev('RW').ausland.abwanderung.kaeufer,t=S.teams.find(x=>x.lg===1&&x.id!==S.my),p=ev('squad')(t.id).filter(q=>!q.leihe&&!q.wech&&!q.zwP)[0];
+    const ab=KA.rekord;p.str=93;p.pot=95;p.age=21;KA.rekord=mitRekord?1:ab;const preis=Math.round(ev('vwAusland')(p)*ev('RW').ausland.abwanderung.preis/ev('RM').runden)*ev('RM').runden,
+    teuer=S.ausland.v.every(v=>ev('avBudget')(v)<=preis),x=ev('auslandAbwanderung')(S.teams.filter(q=>q.id!==S.my)).find(y=>y.p===p);
+    return{teuer,preis,x,ab:KA.rekordAb,bud:x?ev('avBudget')(x.v):0,werk:ab};};
+  const a=lauf(true),b=lauf(false),ok=a.teuer&&!!a.x&&a.x.v.fin>=a.ab&&a.x.preis<a.preis&&a.x.preis<=a.bud&&a.x.preis>a.bud*0.9&&!b.x&&b.werk===0;
+  pruef(ok,'Rekordangebot: eingeschaltet geht ein für alle zu teurer Spieler an einen der reichsten für dessen Budget, ab Werk (aus) bleibt er',
+    `Wert ${(a.preis/1e6).toFixed(0)} Mio., für alle zu teuer: ${a.teuer}, ${a.x?`an ${a.x.v.name} (Finanzkraft ${a.x.v.fin}) für ${(a.x.preis/1e6).toFixed(0)} Mio.`:'nicht verkauft'}, ab Werk (rekord ${b.werk}) ${b.x?'verkauft':'geblieben'}`);}
+
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

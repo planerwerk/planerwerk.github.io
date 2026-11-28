@@ -100,16 +100,27 @@ function insAusland(p,avId){if(typeof statZeileSchliessen==="function")statZeile
 function auslandKaeufer(p,preis){const A=RW.ausland;return(S.ausland?S.ausland.v:[]).filter(v=>p.str>=avStaerke(v)-A.angebote.niveau&&avBudget(v)>preis);}
 // Abwanderung (K32 §8, T1.3, vorläufig): Einmal je Sommerfenster kaufen Auslandsvereine Spieler aus den drei Ligen, bei allen Vereinen, deren Transfers nicht du führst
 // (Computer-Vereine und dein Verein in der Automatik, gleiche Regel). Je Liga eine gewürfelte Zahl, die Stärksten zuerst (mit Schätzfehler), höchstens jeVerein je Verein.
-// Käufer ist der zahlungsfähige Auslandsverein, dessen Grundstärke der Stärke des Spielers am nächsten liegt. Eigener Strom. Rückgabe [{p, von, preis, v}] für den Markt.
-// Käufer nur, wenn der Spieler dort einen Kernplatz bekäme (kernKuerzen würde ihn behalten), und je Auslandsverein höchstens ein Kauf je Sommer.
+// Käufer ist ein zahlungsfähiger, sportlich passender Auslandsverein, unter den passenden entscheidet das Geld (RW.ausland.abwanderung.kaeufer, Rekordangebot unten).
+// Eigener Strom. Rückgabe [{p, von, preis, v}] für den Markt.
+// Käufer nur, wenn der Spieler dort einen Kernplatz bekäme (kernKuerzen würde ihn behalten), und je Auslandsverein höchstens jeKaeufer Käufe je Sommer (ohne die Regel einer).
+// dazu: Spieler, die derselbe Verein in diesem Sommer schon kauft. Sie zählen mit, und keiner der Neuen darf aus dem Kern fallen (sonst strich kernKuerzen den ersten
+// von zwei Stürmern gleich wieder, mit seinen Toren der laufenden Saison: gefunden mit jeKaeufer 2 in tests/statistik.js, Saison 2027).
 // Nach dem Kauf wird der Kern des Käufers gleich auf Plan gekürzt (sonst hätte er bis zum Saisonende zu viele Kernspieler, gefunden in Lauf 4).
-function avPlatzFuer(v,p){const P=kernPlan(v),k=avKader(v.id);if(istTalent(p)){const t=k.filter(istTalent).sort((a,b)=>b.pot-a.pot);return P.talente>0&&(t.length<P.talente||p.pot>t[P.talente-1].pot);}
-  const n=P.platz[p.pos]||0,l=k.filter(q=>!istTalent(q)&&q.pos===p.pos).sort((a,b)=>b.str-a.str);return n>0&&(l.length<n||p.str>l[n-1].str);}
-function auslandAbwanderung(vereine){if(!S.ausland)return[];const A=RW.ausland.abwanderung,out=[],belegt=new Set();
+function avPlatzFuer(v,p,dazu=[]){const P=kernPlan(v),neu=dazu.concat([p]),tal=istTalent(p),gl=q=>tal?istTalent(q):!istTalent(q)&&q.pos===p.pos,n=tal?P.talente:(P.platz[p.pos]||0);
+  const kern=avKader(v.id).concat(neu).filter(gl).sort((a,b)=>tal?b.pot-a.pot:b.str-a.str).slice(0,n);return neu.filter(gl).every(q=>kern.includes(q));}
+// Ein Auslandsverein aus der Liste, gewichtet nach (Finanzkraft/100) hoch e (im laufenden Zufallsstrom)
+function gewichtetNachGeld(l,e){const g=l.map(x=>Math.pow(x.fin/100,e));let r=R()*g.reduce((a,b)=>a+b,0),i=0;while(i<l.length-1&&(r-=g[i])>0)i++;return l[i];}
+function auslandAbwanderung(vereine){if(!S.ausland)return[];const A=RW.ausland.abwanderung,out=[],belegt=new Map(),geplant=new Map();
   mitStrom(strom('abwanderung',S.season),()=>{for(const lg of [1,2,3]){if(!A.liga[lg])continue;const ids=new Set(vereine.filter(t=>t.lg===lg).map(t=>t.id)),n=riA(A.liga[lg]),jeV=new Map();let k=0;
     const kand=S.pl.filter(p=>ids.has(p.team)&&p.age<=A.alterMax&&p.str>=A.ab[lg]&&!p.wech&&!p.leihe&&!p.zwP&&!(p.ausAb!=null&&absTag(S.tag)-p.ausAb<(A.sperreTage||0))).map( /* gerade erst aus dem Ausland gekommen: nicht gleich zurück (Prüfung GP3) */p=>({p,w:p.str+(R()-0.5)*2*RCV.schaetzFehler})).sort((a,b)=>b.w-a.w||a.p.id-b.p.id);
-    for(const {p} of kand){if(k>=n)break;if((jeV.get(p.team)||0)>=A.jeVerein)continue;const preis=Math.round(vwAusland(p)*A.preis/RM.runden)*RM.runden,l=auslandKaeufer(p,preis).filter(x=>!belegt.has(x.id)&&avPlatzFuer(x,p));if(!l.length)continue;
-      const v=l.reduce((b,x)=>Math.abs(avStaerke(x)-p.str)<Math.abs(avStaerke(b)-p.str)?x:b);belegt.add(v.id);jeV.set(p.team,(jeV.get(p.team)||0)+1);k++;out.push({p,von:p.team,preis,v});}}});
+    for(const {p} of kand){if(k>=n)break;if((jeV.get(p.team)||0)>=A.jeVerein)continue;const preis0=Math.round(vwAusland(p)*A.preis/RM.runden)*RM.runden,KA=A.kaeufer||{},frei=x=>(belegt.get(x.id)||0)<(KA.jeKaeufer||1)&&avPlatzFuer(x,p,geplant.get(x.id));let preis=preis0,l=auslandKaeufer(p,preis).filter(frei);
+      // Rekordangebot (KA.rekord, KA.rekordAb, ab Werk aus, Begründung in daten/regeln.js): Kann kein passender Verein den vollen Preis zahlen, kauft trotzdem einer der reichsten
+      // (Finanzkraft ab rekordAb) und zahlt sein ganzes Budget. Der Verkäufer bekommt weniger, als der Spieler wert ist.
+      let rekord=false;if(!l.length&&KA.rekord){l=S.ausland.v.filter(x=>x.fin>=(KA.rekordAb||0)&&p.str>=avStaerke(x)-RW.ausland.angebote.niveau).filter(frei);rekord=l.length>0;}if(!l.length)continue;
+      // Käufer nach Geld (RW.ausland.abwanderung.kaeufer): Sportlich passen die Vereine, deren Grundstärke höchstens fenster Punkte weiter vom Spieler entfernt ist als die nächste.
+      // Unter ihnen entscheidet das Geld: gewichtet nach Finanzkraft hoch exponent, höchstens jeKaeufer Käufe je Auslandsverein. Ohne exponent wie früher der Verein mit der nächsten Grundstärke.
+      const d0=Math.min(...l.map(x=>Math.abs(avStaerke(x)-p.str))),passend=l.filter(x=>Math.abs(avStaerke(x)-p.str)<=d0+(KA.fenster||0));
+      const v=KA.exponent?gewichtetNachGeld(passend,KA.exponent):l.reduce((b,x)=>Math.abs(avStaerke(x)-p.str)<Math.abs(avStaerke(b)-p.str)?x:b);if(rekord)preis=Math.floor(avBudget(v)*KA.rekord/RM.runden)*RM.runden;belegt.set(v.id,(belegt.get(v.id)||0)+1);geplant.set(v.id,(geplant.get(v.id)||[]).concat([p]));jeV.set(p.team,(jeV.get(p.team)||0)+1);k++;out.push({p,von:p.team,preis,v});}}});
   out.forEach(({p,von,preis,v})=>{const t=S.teams[von];if(von===S.my){money('Transfers',preis);vertragEnde(p);}else t.cash+=preis;
     kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);insAusland(p,v.id);statTransfer(p,preis,von,v.id);
     {const weg=new Set();kernKuerzen(v,avKader(v.id),weg);if(weg.size){S.ausland.pl=S.ausland.pl.filter(q=>!weg.has(q.id));weg.forEach(id=>PIX.delete(id));}} // Kern des Käufers auf Plan
