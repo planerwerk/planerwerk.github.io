@@ -3334,3 +3334,20 @@ Korrekturen auf `mitarbeit/popolupo-t31-feinschliff`.
 | GV4 | **Niedrig:** Ein Pokalfinale gegen einen Derby-Rivalen zeigte nur den Derbytext. Jetzt geht das Finale vor. | ✅ behoben |
 | GV5 | **Niedrig:** Nach einem Europapokalspiel schrieb das Forum noch über das Spiel davor. Jetzt gibt es dann keinen Spielbeitrag. | ✅ behoben |
 | GV6 | **Niedrig, Test:** Die Prüfung „Spielstand unberührt“ galt nur für den ersten Weg, der Name des Rivalen-Fans wurde nicht geprüft. Beides ergänzt, dazu der Fall nach der Kaufoption. | ✅ behoben |
+
+## GW. Prüfung von Präsidentennamen, Scouting-Spannen und den Korrekturen zu Lauf 31 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat f2419fb, 2da26e9 und bfd1bbc gelesen.
+- **Scouting-Spannen:** Auf Normal bleibt alles gleich. `staerkeSicht` dient nur deiner Anzeige und dem Scoutbericht; Computer-Vereine und die Automatik des Stabs rechnen mit `kiSichtStr`. Keine Zufallszahl.
+- **Ablöse 0 bei ablösefreien Wechseln (GV1):** `p.abl` lesen nur das Forum und `teuerNeu`. Forderungen, Berater, Statistik und Weiterverkauf bekommen die Ablöse als Argument.
+- **Kabine, Forum, Tests:** Der Merker gegen den doppelten Abzug, `p.seitLeihe` und die Gültigkeitsbereiche in `welt` sind in Ordnung.
+
+Korrekturen auf `mitarbeit/popolupo-t31-feinschliff` (05e583a).
+
+| # | Befund | Status |
+|---|---|---|
+| GW1 | **Hoch:** `praesidentText` hatte `returng` statt `return g`. Die Zeile ist gültig, wirft aber beim Aufruf: Büro und jeder Saisonwechsel mit einer Präsidentenwahl deines Vereins brachen ab, auch alle Langläufe. Keine der Perl-Prüfungen sah es; neu ist `flutlicht-tools/schluesselwort.pl`. | ✅ behoben |
+| GW2 | **Mittel, Test:** Das Mittel der Wechsel mit Ablöse galt auch bei zwei Saisons, also fast wie die alte Grenze je Saison. Jetzt erst ab fünf Saisons. | ✅ behoben |
+| GW3 | **Niedrig, alt:** In `teuerNeu` wurde eine Grenze 0 zu „unendlich“: Kosteten weniger Spieler eine Ablöse als das obere Viertel, galt niemand als teuer. GV1 machte das häufiger. Jetzt zählt dann jeder mit Ablöse. | ✅ behoben |
+| GW4 | **Hinweis:** Diven und Nervenschwache bekommen in den ersten drei Spielen hinter dem Konkurrenten den Soforteffekt und in bedeutungslosen Spielen trotzdem den Abzug für Reservisten. Das bleibt so: Der Soforteffekt ist ihre Empfindlichkeit, kein Abzug je Spiel. | ✅ so gewollt |
+| GW5 | **Hinweis:** Die Forumsfälle geteilte Pokalrunde, Europapokal danach und Finale vor Derby sowie GV1 haben keinen eigenen Test. | offen, klein |

@@ -301,7 +301,7 @@ Danke für Lauf 31 und besonders für die Trennung in Kopien. Erledigt sind Kond
 - **T31.1, bedeutungslose Spiele:** Wie bei GS3 gibt es keinen doppelten Abzug mehr. Wer hinter dem Konkurrenten schon −2 oder −3 verloren hat, bekommt ohne Einsatz nicht noch −2 dazu. Mit Einsatz gibt es weiter +2.
 - **T31.3, Ausgewogene Kader:** Gewertet wird jetzt das Mittel der letzten fünf Saisons, wie bei T25.1 vorgeschlagen.
 - **T29.2, Wechsel mit Ablöse:** Je Saison müssen es mindestens 12 sein, im Mittel der letzten fünf Saisons mindestens 15. Die Zahl schwankte bei euch auch ohne die Abwanderung um 15.
-- **T28.1, `spielermodell`:** Die Spanne zählt ab der ersten Saison, ohne den Startwert. Alle drei Ligen steigen aus den Startdaten und bleiben dann stehen; das ist Einschwingen, keine Drift. Die 2. Liga läge damit bei 1,9.
+- **T28.1, `spielermodell`:** Die Spanne zählt ohne die erste Saison. Alle drei Ligen steigen in den ersten Saisons und bleiben dann stehen; das ist Einschwingen von den Startdaten, keine Drift. Die 2. Liga läge damit bei 1,9.
 
 Dazu nach Prüfung GV (Fanforum L5b), Einzelheiten in der Konsistenzprüfung:
 - **Ablöse bei ablösefreien Wechseln (Fund im Spiel):** Bei einem Vorvertrag oder einer Verpflichtung per Karte blieb die alte Ablöse eines Spielers stehen. Dann galt er als teurer Neuzugang, auch für die Bankzeit (K21). Jetzt ist sie 0.
@@ -314,7 +314,12 @@ Bewusst nicht geändert:
 
 Auf diesem Zweig liegen auch K13l (Pokal an zwei Tagen, Schalter aus), L4b (Investoren der Computer-Vereine, Schalter aus), L5b (mehr im Forum), Präsidentennamen und die Scouting-Spannen nach Stufe. Auf Normal und ohne Schalter ändern sie keine Zahl.
 
-**Bitte für Lauf 32 auf `mitarbeit/popolupo-t31-feinschliff`:**
+Nach Prüfung GW (Präsidentennamen, Scouting-Spannen und dieser Stand), Einzelheiten in der Konsistenzprüfung:
+- **Wichtig: Bitte erst ab 05e583a testen.** In f2419fb bis bfd1bbc warf `praesidentText` (Tippfehler `returng`). Das hätte das Büro und jeden Saisonwechsel mit einer Präsidentenwahl deines Vereins abgebrochen, also jeden Langlauf. Ein neues Prüfskript (`flutlicht-tools/schluesselwort.pl`) findet solche verschmolzenen Schlüsselwörter jetzt vor dem Commit.
+- Das Mittel der Wechsel mit Ablöse zählt erst ab fünf Saisons, vorher steht es nur als Info da.
+- **Teurer Neuzugang (alte Lücke, wirkt auch auf Normal):** Hatten weniger Spieler eine Ablöse gekostet, als das obere Viertel des Kaders zählt, galt niemand nach der Ablöse als teuer, auch nicht der eine große Einkauf. Jetzt zählt dann jeder mit Ablöse. Das kann die Bankzeit von Neuzugängen etwas verschärfen.
+
+**Bitte für Lauf 32 auf `mitarbeit/popolupo-t31-feinschliff` (ab 05e583a):**
 - alle Tests;
 - `kabine` mit Seed 5, 6 und 7 (Konkurrent, Dauerkrise, bedeutungslose Spiele);
 - `welt 10` (Wechsel mit Ablöse, Ausgewogene Kader, Konten);
