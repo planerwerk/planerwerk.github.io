@@ -187,6 +187,14 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
     &&n1===faellig&&prw1===1&&trust1===65&&n2===0&&t.prw===1&&S.trust===65,
     'Präsidentenwahl: Werte, Takt, Chance, Abwahl mit Vertrauen zur Mitte, Wiederwahl ohne Folgen',
     `andere Werte bei ${anders} von ${alle.length}, Takt ${takt}, Chance ${c0.toFixed(2)} / Aufstieg ${cAuf.toFixed(2)} / Abstieg ${cAb.toFixed(2)} / Fans 80 ${cFans.toFixed(2)}, abgewählt ${n1} von ${faellig}, Vertrauen ${trust1}, danach ${n2}`);}
+// 17b. Namen der Präsidenten (K28 §5.12, 28.11., noch nie gelaufen): fest je Verein und ohne Zufallszahl, fast alle verschieden, nach der Abwahl ein anderer,
+//      die Meldung nennt den alten und den neuen, das Büro den aktuellen
+{const {S,F,ev,B}=welt(),W=B.praesident.wahl,t=ev('myT()'),nm=ev('praesidentName'),alle=S.teams.filter(x=>ev('aktiv')(x));
+  const zu=JSON.stringify(S.zufall),n0=nm(t),fest=nm(t)===n0&&JSON.stringify(S.zufall)===zu,nv=new Set(alle.map(nm)).size,verschieden=nv>=alle.length*0.9;
+  while(!ev('wahlFaellig')(t,S.season))S.season++;S.news=[];Object.assign(W,{grenzen:[0,0]});F.praesidentenWahlen(null);const n1=nm(t),
+    meldung=S.news.some(x=>String(x.t).includes(n0)&&String(x.t).includes(n1)),buero=String(ev('V').buero).includes('praesidentName(t)'); /* das Büro braucht die Oberfläche, darum nur der Aufruf im Quelltext */
+  pruef(fest&&verschieden&&n1!==n0&&meldung&&buero,'Präsidenten mit Namen: fest je Verein, verschieden, nach der Abwahl ein neuer, Meldung mit beiden, Büro mit dem neuen',
+    `${n0} → ${n1}, ohne Zufall ${fest}, verschieden ${nv} von ${alle.length}, Meldung ${meldung}, Büro ${buero}`);}
 
 // 18. Vorstand senkt von sich aus (K28 §5.9, U12k): mindestens 6 Plätze hinter dem Ziel und ein geduldiger Präsident → Ziel um 1 schlechter, ohne Antrag und ohne Budgetabzug,
 //     der Vorschlag rückt mit; ungeduldig oder nur 4 Plätze dahinter → Antrag wie bisher

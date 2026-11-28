@@ -7,7 +7,9 @@
 // ---------- Präsident (K28 §3) ----------
 // Geduld, Ehrgeiz, Sparsamkeit (je 1–20), fest aus der Vereinsnummer. Kein Zufallsstrom, alte Spielstände brauchen nichts. Bisher wirkt nur die Geduld.
 function praesident(t){const P=RV.praesident,b=t.id+1+(t.prw||0)*P.versatz,w=k=>P.min+(Math.imul(b,k)>>>0)%(P.max-P.min+1);return{geduld:w(2654435761),ehrgeiz:w(2246822519),sparsam:w(3266489917)};} /* prw: Zahl der Präsidentenwechsel (U12i), ohne Wechsel wie vorher */
-function praesidentText(t){const g=praesident(t).geduld,F=RV.ruf;return g<=F.ungeduldig?'ungeduldig':g>=F.geduldig?'geduldig':'mittel geduldig';}
+// Name des Präsidenten (K28, 28.11., popolupo, vorläufig): fest aus Seed, Verein und Zahl der Wechsel (prw), nach einer Abwahl also ein anderer. Nichts im Spielstand, keine Zufallszahl.
+const praesidentName=t=>{const h=mix32(hash32(['praesident',S.seed,t.id,t.prw||0].join('|')),3),V=PRAESIDENT_VORNAMEN;return`${V[h%V.length]} ${NACHNAMEN[Math.floor(h/V.length)%NACHNAMEN.length]}`;};
+function praesidentText(t){const g=praesident(t).geduld,F=RV.ruf;returng<=F.ungeduldig?'ungeduldig':g>=F.geduldig?'geduldig':'mittel geduldig';}
 // Chance auf Entlassung nach einem gescheiterten ersten Ultimatum (K28 §5.3): basis + jeGeduld × Geduld. E: Werte (RV.ultimatum.entlassung oder RCV.vorstand.entlassung)
 function entlassChance(t,E){return clamp(E.basis+E.jeGeduld*praesident(t).geduld,0,1);}
 
@@ -252,10 +254,10 @@ function wahlChance(t,sm){const W=RV.praesident.wahl,r=table(t.lg).find(x=>x.id=
 // Saisonwechsel (saison.js newSeasonLauf, vor Auf- und Abstieg): Wahl bei allen Vereinen, bei denen sie fällig ist, eigener Strom je Verein und Saison.
 // Bei dir: Meldung, ein neuer Präsident kennt dich nicht (Vertrauen rückt Richtung 50). Rückgabe: Zahl der neuen Präsidenten.
 function praesidentenWahlen(sm){const W=RV.praesident.wahl;let n=0;
-  S.teams.forEach(t=>{if(!aktiv(t)||!wahlFaellig(t,S.season))return;const c=wahlChance(t,sm),bleibt=mitStrom(strom('praesidentWahl',S.season,t.id),()=>R()<c);
+  S.teams.forEach(t=>{if(!aktiv(t)||!wahlFaellig(t,S.season))return;const c=wahlChance(t,sm),bleibt=mitStrom(strom('praesidentWahl',S.season,t.id),()=>R()<c),alt=praesidentName(t);
     if(!bleibt){t.prw=(t.prw||0)+1;n++;}if(t.id!==S.my||S.fired)return; /* entlassen: keine Meldung, kein Vertrauen (DQ7) */
-    if(bleibt)news(`Mitgliederversammlung: Der Präsident wird wiedergewählt. Er ist ${praesidentText(t)}.`);
-    else{S.trust=clamp(50+(S.trust-50)*W.vertrauen,0,100);news(`Mitgliederversammlung: Der Präsident wird abgewählt. Der neue ist ${praesidentText(t)}${praesident(t).ehrgeiz>=RV.nebenziele.ehrgeizigAb?' und ehrgeizig':''}. Er muss sich erst ein Bild von dir machen.`,'bad');}});
+    if(bleibt)news(`Mitgliederversammlung: Präsident ${alt} wird wiedergewählt. Er ist ${praesidentText(t)}.`);
+    else{S.trust=clamp(50+(S.trust-50)*W.vertrauen,0,100);news(`Mitgliederversammlung: Präsident ${alt} wird abgewählt. Der neue Präsident ${praesidentName(t)} ist ${praesidentText(t)}${praesident(t).ehrgeiz>=RV.nebenziele.ehrgeizigAb?' und ehrgeizig':''}. Er muss sich erst ein Bild von dir machen.`,'bad');}});
   return n;}
 // Anzeige im Büro (Karte Saisonziel)
 function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}`;}

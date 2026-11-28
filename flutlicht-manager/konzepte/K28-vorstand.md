@@ -252,7 +252,9 @@ Nach §8 („Neuer Präsident: Wahl alle 3–4 Jahre“) und K25 §5.5 (Mitglied
   - Bei Computer-Vereinen wirkt die neue Geduld auf Trainerwechsel (K31).
   - Bei dir wirkt sie auf Nebenziele, Tiefstapeln und die Vertragslaufzeit beim nächsten Vertrag. Dein Vertrauen rückt zur Hälfte Richtung 50, denn der Neue muss sich erst ein Bild machen. Du bekommst eine Meldung, auch bei einer Wiederwahl.
 - **Lizenz (K36):** keine neue Funktion.
-- **Noch nicht:** Namen der Präsidenten, Kandidaten mit Programm, Einfluss des Trainers auf die Wahl, Mitglieder als Stimmen (K25d), neue Ziele direkt nach der Wahl (gilt erst mit dem Saisonziel der neuen Saison).
+- **Namen seit 28.11.2026 (popolupo, vorläufig):** Jeder Präsident hat einen Namen, fest aus Seed, Verein und Zahl der Wechsel (`praesidentName`, Vornamen in `daten/namen.js` `PRAESIDENT_VORNAMEN`). Nach einer Abwahl heißt der neue anders. Die Wahlmeldung nennt beide, das Büro den aktuellen. Nichts im Spielstand, keine Zufallszahl. Nur männliche Vornamen, weil alle Texte und Karten „der Präsident“ sagen; eine Präsidentin bräuchte angepasste Texte. Test: `tests/vorstand.js` Nr. 17b.
+- **Neue Ziele nach der Wahl:** Die Wahl liegt beim Saisonwechsel vor dem neuen Saisonziel (`newSeasonLauf`). Der neue Präsident setzt also schon die Ziele der neuen Saison. Mitglieder als Stimmen gibt es seit U12m (unten).
+- **Noch nicht:** Kandidaten mit Programm, Einfluss des Trainers auf die Wahl.
 - **Seit U12m (23.11.2026, popolupo, ohne Testlauf, vorläufig): Mitglieder als Stimmen.** Die Mitglieder wählen, also zählt ihre Stimmung mehr, je mehr Mitglieder ein Verein je Platz hat. Das Gewicht der Fanstimmung in der Wahl geht linear von 0,5 (keine Mitglieder) über 1 (ein Mitglied je Platz, wie bisher) bis 1,5 (ab zwei je Platz).
   - Beispiele: Union, Schalke oder Köln wählen mit 1,5. Leipzig mit 0,5, dort entscheidet der Geldgeber, nicht die Kurve.
   - Das gilt für alle Vereine, ohne Zufall. Die Mitgliederaktion (K25d) wirkt damit auch hier.

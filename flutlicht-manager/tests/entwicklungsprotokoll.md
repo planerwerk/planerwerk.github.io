@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 spät: Namen der Präsidenten (Zweig `mitarbeit/popolupo-k28-praesidentennamen`, auf l5b-fanforum eb68db3)
+
+- Jeder Präsident hat einen Namen, fest aus Seed, Verein und Zahl der Wechsel. Nach einer Abwahl heißt der neue anders. Die Wahlmeldung nennt beide, das Büro den aktuellen (K28 §5.12).
+- Nur Anzeige, nichts im Spielstand, keine Zufallszahl. Vorerst nur männliche Vornamen, weil alle Texte „der Präsident“ sagen.
+- **Bitte:** `vorstand` (neu Nr. 17b).
+
 ### 28.11.2026 spät: L5b Mehr im Fanforum (Zweig `mitarbeit/popolupo-l5b-fanforum`, auf l4b-investor-ki 5fb5f0a)
 
 Nur Anzeige wie L5: nichts im Spielstand, keine Zufallszahl, keine Wirkung. In Lauf 31 ändert sich keine Zahl.
