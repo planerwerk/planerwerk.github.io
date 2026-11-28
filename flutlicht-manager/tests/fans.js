@@ -80,4 +80,15 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   pruef(fw(bvb)===1&&fw(tsg)===0&&nah(bu.entscheid,E.lieblingVerkauf*(1+E.fankultur))&&nah(bt.entscheid,E.lieblingVerkauf)&&grenze===E.spanne[0]&&ohne.entscheid===0&&ohne.fkF===1&&weg,
     'Fankultur: Entscheidungen bei Dortmund × 1,5, bei Hoffenheim einfach, Grenze −15, ohne Anlass nichts, kleine Anlässe verblassen ganz',`Wirkung Dortmund ${fw(bvb)}, Hoffenheim ${fw(tsg)}; Entscheidungen ${bu.entscheid} / ${bt.entscheid}, bei −20 ${grenze}, ohne Anlass ${ohne.entscheid}, nach dem Verblassen ${bvb.fanD} / ${tsg.fanD}`);}
 
+// L5. Fan-Stimmen im Netz (K27 §5.4f, 28.11., noch nie gelaufen): drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, ohne Zufallsstrom und ohne Änderung am Spielstand,
+//     ein Publikumsliebling wird genannt, unter 30 kommt der Protest zuerst, die Fan-Karte zeigt das Forum, mit stimmen.an=false nichts davon
+{const {F,S,ev,t}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,KZ=ev('KZ'),p=ev('squad')(VEREIN)[0],z=[];z[KZ.s]=S.season-1;z[KZ.tid]=VEREIN;z[KZ.lg]=t.lg;z[KZ.sp]=60;z[KZ.min]=5000;for(let i=0;i<=KZ.mw;i++)if(z[i]==null)z[i]=0;p.kar=[z];
+  t.fanE=0;t.fanD=0;t.fanU=0;t.fanst=60;t.price=ev('richtPreis')(t);const L=F.fanBausteine(t).lieb.map(x=>x.n);
+  const zu=JSON.stringify(S.zufall);F.fanStimmen(t);const vorher=JSON.stringify(S),a=F.fanStimmen(t),b=F.fanStimmen(t),gleich=JSON.stringify(a)===JSON.stringify(b)&&JSON.stringify(S)===vorher&&JSON.stringify(S.zufall)===zu;
+  const lieb=L.includes(p.n)&&a.some(x=>L.some(n=>x.text.includes(n))),namen=new Set(a.map(x=>x.name)).size===a.length&&a.every(x=>T.namen.includes(x.name));
+  t.fanst=20;const pr=F.fanStimmen(t),protest=pr.length>0&&T.protest.includes(pr[0].text);t.fanst=60;
+  const karte=F.fansKarte().includes('Aus dem Fanforum');St.an=false;const aus=F.fanStimmen(t).length===0&&!F.fansKarte().includes('Aus dem Fanforum');St.an=true;
+  pruef(a.length===St.anzahl&&gleich&&lieb&&namen&&protest&&karte&&aus,'Fan-Stimmen: drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, Spielstand unberührt, Liebling genannt, Protest zuerst, abschaltbar',
+    `${a.length} Beiträge, gleich ${gleich}, Liebling ${lieb}, Namen ${namen}, Protest ${protest}, Karte ${karte}, aus ${aus}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

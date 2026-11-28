@@ -290,6 +290,24 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026: L5 Fan-Stimmen im Netz (Zweig `mitarbeit/popolupo-l5-fanstimmen`, auf gq-korrekturen cba66b7)
+
+Eine Lücke aus `konzepte/_luecken.md` (L5), entschieden ohne Rückfrage und vorläufig. Gebaut, während ich auf Lauf 30 warte.
+- **Neu:** In der Fan-Karte im Stadion steht „Aus dem Fanforum“ mit drei kurzen Beiträgen unter erfundenen Forumsnamen.
+  - Die Themen kommen aus den Bausteinen der Fanstimmung: Erfolg, Preise, Publikumslieblinge mit Namen, Verkäufe und Fan-Gespräch.
+  - Vorn stehen der Protest (unter 30) und das Derby (nächstes Ligaspiel in 7 Tagen).
+  - Fehlt ein Thema, füllt die allgemeine Stimmung auf. In der Sommerpause geht es um Transfers.
+- **Ohne Wirkung auf den Lauf:** Die Beiträge liegen nicht im Spielstand und wirken auf nichts. Sie wählen über `hash32` je Seed, Saison, Woche und Verein, nicht über einen Zufallsstrom. Lauf 30 rechnet deshalb genau gleich, ob er auf cba66b7 oder auf diesem Zweig läuft.
+- **Test:** neu `tests/fans.js` Nr. L5. Er prüft:
+  - drei Beiträge mit verschiedenen Namen;
+  - gleiche Beiträge bei gleichem Stand;
+  - Spielstand und Grundstrom unverändert;
+  - ein Liebling wird genannt;
+  - bei Stimmung 20 kommt der Protest zuerst;
+  - die Karte zeigt das Forum;
+  - mit `stimmen.an=false` gibt es nichts davon.
+- **Bitte für Lauf 30:** zusätzlich `node tests/fans.js`. Wenn möglich, im Browser einen Blick auf die Fan-Karte im Stadion werfen: Passen Ton und Länge der Beiträge?
+
 ### 28.11.2026: Prüfung GQ (Zweig `mitarbeit/popolupo-gq-korrekturen`, auf t29-konten 839760f)
 
 Ein Prüf-Agent hat 631c67b..839760f nur gelesen: Jahresabschluss der Computer-Vereine, Zufall je Spieler, die neuen Werte aus Lauf 26 bis 29 und die Tests dazu. Einzelheiten in `konzepte/_konsistenzpruefung.md` §GQ.

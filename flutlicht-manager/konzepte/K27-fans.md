@@ -140,6 +140,22 @@ Tradition als Stammdatum (0–3) fehlt weiter. Seit K25f gibt es dafür die Fank
   - Fankultur bei den Dauerkarten: Mitglieder je Platz stecken schon in beiden, das zählte doppelt.
   - Stadionname (K24, Claude).
 
+### 5.4f L5 Fan-Stimmen im Netz (28.11.2026, popolupo, vorläufig)
+
+Aus der Lückenliste (`_luecken.md` L5): Presse und Gerüchte gab es schon (K29), Stimmen der Fans im Netz fehlten. Sie zeigen jetzt die Fanstimmung, sie wirken aber nicht.
+- **Wo:** In der Fan-Karte im Stadion steht unter dem Fan-Gespräch „Aus dem Fanforum“, darunter drei kurze Beiträge mit erfundenen Forumsnamen.
+- **Themen:** Die Bausteine der Fanstimmung (§5.4b) liefern die Themen, wenn ihr Betrag mindestens 2 ist: Erfolg, Preise, Identifikation, Entscheidungen und Umfeld. Bei der Identifikation nennt ein Beitrag einen Publikumsliebling beim Namen. Der stärkste Baustein kommt zuerst.
+- **Vorrang:** Unter 30 (Protest) steht der Aufruf zum Pfeifen vorn. Ist dein nächstes Ligaspiel in den nächsten 7 Tagen ein Derby, folgt ein Beitrag zum Derby.
+- **Auffüllen:** Fehlen Themen, füllt die Stimmung auf: gut ab 75, mies unter 45, sonst ruhig. In der Sommerpause geht es um Transfers und die neue Saison.
+- **Wechsel:** Die Beiträge wechseln jede Woche. Ausgewählt wird über `hash32` je Seed, Saison, Woche und Verein. Kein Zufallsstrom wird benutzt, so verschiebt sich kein anderer Wurf, und Testläufe bleiben vergleichbar.
+- **Daten:** Es gibt nichts im Spielstand. Die Texte stehen in `daten/texte.js` (`FANSTIMMEN`, Ergänzungen erwünscht), die Werte in `REGELN.fanstimmung.stimmen` (`an`, `anzahl` 3, `ab` 2, `derbyTage` 7).
+- **Test:** `tests/fans.js` Nr. L5.
+- **Noch nicht:**
+  - Stimmen zu einzelnen Spielen mit Ergebnis.
+  - Stimmen zu Transfers mit Namen.
+  - Fans anderer Vereine, etwa Häme nach einem Derby.
+  - Eine Wirkung auf Spieler, etwa wenn ein Spieler die Kritik liest.
+
 ### 5.5 Größenordnungen
 
 - **Echte Werte 2024/25:** Auslastung in der 1. Liga 95,9 %, in der 2. Liga nach der Hinrunde 84,3 % bei etwa 29.800 Zuschauern im Schnitt. Die 36 Vereine der 1. und 2. Liga verkauften zusammen knapp 21 Mio. Tickets (Quellen).

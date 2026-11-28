@@ -89,6 +89,8 @@ Steht nur als „später denkbar“ in K02. Ausgliederung, Investor mit Geld geg
 
 Es gibt Presse und Gerüchte (K29), aber keine Fan-Stimmen im Netz. Möglich wäre eine kurze Liste von Fan-Beiträgen als Ansicht der Fanstimmung (K27), ohne neue Spielwirkung.
 
+**Gebaut am 28.11. (popolupo, vorläufig, entschieden ohne Rückfrage):** „Aus dem Fanforum“ in der Fan-Karte im Stadion. Drei Beiträge je Woche nach den Bausteinen der Fanstimmung, dazu Protest, Derby und Publikumslieblinge mit Namen. Sie haben keine Wirkung, liegen nicht im Spielstand und ziehen keine Zufallszahlen. Einzelheiten in K27 §5.4f, Test in `tests/fans.js` Nr. L5.
+
 ### L6 Schriften von Google-Servern
 
 **Erledigt am 27.11.** (Entscheidung des Nutzers: „leg die ins Spiel, bitte nichts dynamisch ziehen“). Barlow, Saira Condensed und VT323 liegen unverändert von Google Fonts eingebettet in `css/schriften.css` (latin und latin-ext, 16 Schnitte, etwa 280 KB). Die Lizenz aller drei ist die SIL Open Font License 1.1 (geprüft an den OFL-Texten im Repository google/fonts), die Texte liegen in `schrift/LIZENZ-*.txt`. `index.html` lädt nichts mehr von außen. Test: `tests/offline.js` (keine fremden Adressen in HTML, CSS und Skripten, im Browser keine einzige Anfrage nach außen, alle Schriften geladen).

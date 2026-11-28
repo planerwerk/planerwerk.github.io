@@ -34,3 +34,30 @@ const TIPPS=[
   'Die Taste M schaltet den Ton stumm.',
   'Eigene Wappen lädst du im Menü: Dateiname gleich Kürzel des Vereins, etwa FCK.png.'
 ];
+// Fan-Stimmen im Netz (L5, K27 §5.4f): erfundene Namen im Fanforum und Beiträge je Thema. {n} Publikumsliebling, {g} Derbygegner. Ergänzen erwünscht, Reihenfolge egal.
+const FANSTIMMEN={
+  namen:['Kurvenkind','Stehplatz_Ede','Auswärtsfahrer','Block_12','Schalparade','Bratwurst_Bernd','Nordkurve_1987','Vereinsbrille','Alte_Liebe','Abseitsfalle',
+    'Rasenfreund','Torjubel_Tom','Gegengerade','Fahnenschwenker','Heimspielheld','Pokalträumer','Kurvenoma','Dauerkarte_seit_82','Choreo_Chris','Flutlichtfieber',
+    'Trommler_Tim','Zaunfahne','Halbzeittee','Elfmeterpunkt'],
+  erfolgPlus:['So macht Fußball Spaß. Weiter so, Jungs!','Wer hätte das gedacht? Ich hab ja immer an uns geglaubt.','Die Mannschaft lebt. Samstag wieder alle ins Stadion!',
+    'Endlich wieder Fußball, für den man gern Eintritt zahlt.'],
+  erfolgMinus:['So kann das nicht weitergehen. Wo ist der Plan?','Ich fahr jedes Wochenende hinterher, und dann so was.','Die Mannschaft muss endlich aufwachen.',
+    'Noch ein paar solche Spiele, und es wird richtig eng.'],
+  preiseMinus:['Die Ticketpreise sind eine Frechheit. Fußball muss bezahlbar bleiben.','Für das Geld geh ich lieber zweimal in die Kneipe.',
+    'Wer soll sich die Karten noch leisten? Die Familien bleiben weg.'],
+  preisePlus:['Faire Preise, volle Kurve. So geht das.','Endlich ein Verein, der an die Fans denkt. Die Karten sind bezahlbar.'],
+  liebling:['{n} ist einer von uns. Den gibt man nicht her!','Ohne {n} wär das hier nur halb so schön.','Hab mir das Trikot von {n} gekauft. Bester Mann!',
+    '{n} kämpft für das Wappen. Mehr will ich gar nicht.'],
+  entscheidMinus:['Unsere Lieblinge zu verkaufen tut weh. Das vergessen wir nicht so schnell.','Geld schießt keine Tore, und der Verein verscherbelt, was wir lieben.',
+    'Erst verkaufen sie unsere Besten, dann wundern sie sich über leere Ränge.'],
+  umfeldPlus:['Gutes Gespräch mit dem Trainer. Der hört wenigstens zu.','Endlich nimmt uns jemand ernst. Daumen hoch für das Fan-Gespräch.'],
+  umfeldMinus:['Wieder nur leere Worte vom Trainer. Ich glaub das nicht mehr.','Fan-Gespräch? Eher Fan-Beschwichtigung.'],
+  derby:['Derby gegen {g}! Die ganze Stadt wartet darauf.','Gegen {g} zählt nur ein Sieg. Alles andere ist egal.','Derbyzeit! {g} soll sich warm anziehen.'],
+  protest:['Am Samstag wird gepfiffen. So geht es nicht weiter!','Uns reicht es. Protest beim nächsten Heimspiel!','Die Kurve bleibt beim Anpfiff stumm. Das hat sich der Verein selbst eingebrockt.'],
+  gut:['Was für eine Stimmung gerade. Ich bin stolz auf diesen Verein.','Selten so gern ins Stadion gegangen wie in dieser Saison.','Die Kurve brennt. So muss das sein!'],
+  mies:['Mir fehlt gerade die Lust aufs Stadion.','Früher war mehr Herz drin. Heute ist alles nur noch Geschäft.','Ich geh noch hin, aber die Stimmung ist im Keller.'],
+  ruhig:['Samstag zählt nur eins: drei Punkte.','Wer fährt mit zum Auswärtsspiel? Im Bus sind noch Plätze frei.','Schöne Grüße an alle aus Block 12!',
+    'Die Bratwurst im Stadion ist immer noch die beste der Liga.','Bin gespannt, was sich der Trainer diese Woche ausdenkt.'],
+  sommer:['Endlich bald wieder Fußball. Die Sommerpause ist viel zu lang.','Wer kommt, wer geht? Ich halt das Transferfenster kaum aus.',
+    'Neue Saison, neues Glück. Die Dauerkarte ist schon bestellt.']
+};

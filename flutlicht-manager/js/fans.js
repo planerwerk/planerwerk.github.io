@@ -43,7 +43,28 @@ const fanGespraechText=d=>d<0?'Fan-Gespräch: Die Fans glauben dir nicht mehr un
 function fansKarte(){const t=myT(),b=fanBausteine(t),v=fanst(t),z=fanZiel(t),f=x=>`${x>0?'+':''}${de(x,1)}`;
   return`<div class="card rgs"><h2>Fans</h2>${rgAnzeige({label:'Fanstimmung',sub:'0–100, wirkt auf Zuschauer und Vorstand',min:0,max:100,wert:Math.round(v),marker:[{v:Math.round(z),t:'Ziel '+Math.round(z)}],zonen:[{von:0,bis:RFS.protestUnter,art:'bad',text:'Protest: Pfiffe in Heimspielen'},{von:RFS.vorstand.zone[1],bis:100,art:'good',text:'Rückenwind'}]})}
     <p class="dim">Bausteine des Ziels (montags 15 % Richtung Ziel): Erfolg ${f(b.erfolg)}, Preise ${f(b.preise)}, Identifikation ${f(b.ident)}${b.lieb.length?` (Lieblinge: ${b.lieb.slice(0,5).map(p=>esc(p.n)).join(', ')}${b.lieb.length>5?' …':''})`:''}, Entscheidungen ${f(b.entscheid)}${b.fkF>1?` (× ${de(b.fkF,2)} nach der Fankultur)`:''}, Umfeld ${f(b.umfeld)}. Zuschauer × ${de(fanFaktor(t),2)}.</p>
-    ${lzHinweis('fangespraech')}<div class="row"><button onclick="fanGespraech()"${lzAus('fangespraech')}${fanGespraechFrei()?'':' disabled'}>Fan-Gespräch</button><span class="dim">einmal im Monat, wirkt nach deiner Glaubwürdigkeit (${Math.round(glaub(t))})</span></div></div>`;}
+    ${lzHinweis('fangespraech')}<div class="row"><button onclick="fanGespraech()"${lzAus('fangespraech')}${fanGespraechFrei()?'':' disabled'}>Fan-Gespräch</button><span class="dim">einmal im Monat, wirkt nach deiner Glaubwürdigkeit (${Math.round(glaub(t))})</span></div>${fanForum(t)}</div>`;}
+
+// ---------- Fan-Stimmen im Netz (L5, K27 §5.4f, 28.11., popolupo, vorläufig) ----------
+// Bis zu RFS.stimmen.anzahl Beiträge aus dem Fanforum in der Fan-Karte. Themen sind die Bausteine der Fanstimmung ab dem Betrag ab, der stärkste zuerst,
+// davor Protest (unter protestUnter) und Derby (nächstes Ligaspiel). Fehlt ein Thema, füllt die Stimmung auf. Texte in daten/texte.js (FANSTIMMEN).
+// Nur Anzeige: nichts im Spielstand, keine Wirkung. Auswahl über hash32 je Seed, Saison, Woche und Verein, kein Zufallsstrom, damit sich kein anderer Wurf verschiebt.
+function fanStimmen(t){const St=RFS.stimmen;if(!St||!St.an||!t)return[];const T=FANSTIMMEN,b=fanBausteine(t),v=fanst(t),Z=RFS.vorstand.zone,woche=Math.floor(S.tag/7),
+    h=k=>hash32(['fanstimmen',S.seed,S.season,woche,t.id,k].join('|')),th=[],auf=(k,w,ph)=>{if(w>=St.ab)th.push({k,w,ph:ph||{}});};
+  if(v<RFS.protestUnter)th.push({k:'protest',w:1e3,ph:{}});
+  const g=derbyNaechstes(t,St.derbyTage);if(g!=null)th.push({k:'derby',w:500,ph:{g:S.teams[g].name}});
+  auf(b.erfolg>0?'erfolgPlus':'erfolgMinus',Math.abs(b.erfolg));auf(b.preise>0?'preisePlus':'preiseMinus',Math.abs(b.preise));
+  if(b.lieb.length)auf('liebling',b.ident,{n:b.lieb[h('lieb')%b.lieb.length].n});
+  if(b.entscheid<0)auf('entscheidMinus',-b.entscheid);auf(b.umfeld>0?'umfeldPlus':'umfeldMinus',Math.abs(b.umfeld));
+  const l=th.sort((x,y)=>y.w-x.w).slice(0,St.anzahl).map(x=>fanText(T[x.k],h(x.k),x.ph)),
+    fk=S.phase!=='play'?'sommer':v>=Z[1]?'gut':v<Z[0]?'mies':'ruhig',f0=h(fk);
+  for(let i=0;l.length<St.anzahl&&i<T[fk].length;i++)l.push(fanText(T[fk],f0+i,{}));
+  const n0=h('name'),N=T.namen;return l.map((text,i)=>({name:N[(n0+i*7)%N.length],text}));}
+const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g\}/g,ph.g||'');
+// Dein nächstes Ligaspiel in höchstens tage Tagen (ab heute, nach dem heutigen Spiel ab morgen): Nummer des Gegners, wenn es ein Derby ist, sonst null
+function derbyNaechstes(t,tage){if(!t||t.id!==S.my||S.phase!=='play'||!S.plan)return null;const ab=S.gespielt===S.tag?S.tag+1:S.tag;
+  for(let d=ab;d<=Math.min(S.plan.ende,ab+tage);d++){const e=meinSpiel(d);if(e&&e.art==='liga'){const f=paarung(e),g=f[0]===S.my?f[1]:f[0];return istDerby(S.my,g)?g:null;}}return null;}
+function fanForum(t){const l=fanStimmen(t);return l.length?`<div style="margin-top:12px"><h3>Aus dem Fanforum</h3>${l.map(x=>`<p><b>${esc(x.name)}:</b> <span class="dim">„${esc(x.text)}“</span></p>`).join('')}</div>`:'';}
 
 // ---------- Dauerkarten (K27 §5.2, K27b, 22.11., popolupo) ----------
 // Nur dein Verein. S.dk = {s Saison, tid Verein, r Rabatt, n verkauft und p Ticketpreis beim Verkauf (beide fehlen bis zum Verkauf)}. Verkauf beim ersten Ligaheimspiel der Saison
