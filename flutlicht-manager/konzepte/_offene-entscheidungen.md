@@ -937,3 +937,17 @@ Entschieden hast du: nur Windows-App in einem eigenen Container, kein Browserspi
 3. **Größenziele des Spielstands** (K32, K33, K34) sind Richtwerte, keine harte Grenze mehr.
 4. **Der Browser-Weg im Code** (`localStorage`, Text-Code, Anzeige des Browser-Speichers, gepackter Rückfall) bleibt für die Browser-Tests und wird nicht weiter ausgebaut.
 5. **Tests mit Menschen** (K40) am Windows-Rechner mit der installierten App.
+
+## Lücken L4 und L5 (28.11.), vorläufig von popolupo, gebaut ohne Testlauf
+
+Beide standen in `konzepte/_luecken.md` ohne Entscheidung. Gebaut habe ich sie, während ich auf Lauf 30 gewartet habe.
+
+1. **L5 Fan-Stimmen im Netz** (K27 §5.4f):
+   - In der Fan-Karte im Stadion stehen drei Beiträge aus dem Fanforum.
+   - Die Beiträge zeigen die Fanstimmung, sie wirken aber auf nichts.
+   - Ein- und ausschalten lassen sie sich über `REGELN.fanstimmung.stimmen.an`, eingeschaltet sind sie.
+2. **L4 Investor und 50+1** (K23 §5.7):
+   - Es gibt eine Ereigniskarte nur für deinen Verein, hinter einem Schalter, der aus ist (Menü „Neue Regeln ausprobieren“).
+   - Das Angebot lautet 49 oder 20 % der Anteile gegen Geld. Die Mehrheit bleibt beim Verein, und je Verein gibt es nur einen Investor.
+   - Die Fans sind dagegen. Ab 25 % redet der Investor mit wie ein ehrgeiziger Präsident.
+   - Zu entscheiden: Sollen auch Computer-Vereine Investoren bekommen? So könnten sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), es verschiebt aber die Kalibrierung. Vorschlag: erst nach der Kalibrierung der Konten.
