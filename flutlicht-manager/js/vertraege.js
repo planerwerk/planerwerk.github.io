@@ -129,7 +129,7 @@ function vertraegeWoche(d){const V=RVT,t=myT();
 // ---------- Bankzeit (K14 §12): Vertragsjahr und teurer Neuzugang ----------
 // Faktor auf das Tempo, mit dem ein Bankplatz die Einsatzerwartung senkt. Wer woanders unterschrieben hat, erwartet nichts mehr (siehe bankFall).
 function teuerNeu(p){const B=RVT.bank;if(p.seit==null||absTag(S.tag)-p.seit>B.neuTage)return false;const sq=squad(p.team),k=Math.max(1,Math.ceil(sq.length*B.teuerAnteil));
-  const sal=sq.map(q=>q.sal).sort((a,b)=>b-a)[k-1]||Infinity,abl=sq.map(q=>q.abl||0).sort((a,b)=>b-a)[k-1]||Infinity;return p.sal>=sal||(p.abl||0)>0&&(p.abl||0)>=abl;}
+  const sal=sq.map(q=>q.sal).sort((a,b)=>b-a)[k-1]||Infinity,ab=sq.map(q=>q.abl||0).filter(x=>x>0).sort((a,b)=>b-a),abl=ab.length>=k?ab[k-1]:0;return p.sal>=sal||(p.abl||0)>0&&(p.abl||0)>=abl;} /* Prüfung GW3: kosteten weniger als k Spieler eine Ablöse, zählt jeder davon (vorher niemand) */
 const vertragsDruck=p=>{const B=RVT.bank;return (p.ct===1&&!p.wech?(hatEig(p,'soeldner')?B.soeldner:B.vertragsjahr):1)*(teuerNeu(p)?B.neuzugang:1);};
 
 // ---------- Anzeige ----------

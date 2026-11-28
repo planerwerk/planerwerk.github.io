@@ -9,7 +9,7 @@
 function praesident(t){const P=RV.praesident,b=t.id+1+(t.prw||0)*P.versatz,w=k=>P.min+(Math.imul(b,k)>>>0)%(P.max-P.min+1);return{geduld:w(2654435761),ehrgeiz:w(2246822519),sparsam:w(3266489917)};} /* prw: Zahl der Präsidentenwechsel (U12i), ohne Wechsel wie vorher */
 // Name des Präsidenten (K28, 28.11., popolupo, vorläufig): fest aus Seed, Verein und Zahl der Wechsel (prw), nach einer Abwahl also ein anderer. Nichts im Spielstand, keine Zufallszahl.
 const praesidentName=t=>{const h=mix32(hash32(['praesident',S.seed,t.id,t.prw||0].join('|')),3),V=PRAESIDENT_VORNAMEN;return`${V[h%V.length]} ${NACHNAMEN[Math.floor(h/V.length)%NACHNAMEN.length]}`;};
-function praesidentText(t){const g=praesident(t).geduld,F=RV.ruf;returng<=F.ungeduldig?'ungeduldig':g>=F.geduldig?'geduldig':'mittel geduldig';}
+function praesidentText(t){const g=praesident(t).geduld,F=RV.ruf;return g<=F.ungeduldig?'ungeduldig':g>=F.geduldig?'geduldig':'mittel geduldig';}
 // Chance auf Entlassung nach einem gescheiterten ersten Ultimatum (K28 §5.3): basis + jeGeduld × Geduld. E: Werte (RV.ultimatum.entlassung oder RCV.vorstand.entlassung)
 function entlassChance(t,E){return clamp(E.basis+E.jeGeduld*praesident(t).geduld,0,1);}
 
