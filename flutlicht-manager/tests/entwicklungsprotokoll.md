@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026: Dauerkarten in der Liste „Vor dem Saisonstart“ (Zweig `mitarbeit/popolupo-l4-investor`, nach 83b7232)
+
+- Neuer Punkt „Dauerkarten“ (K27b, K12b §5.1). Er zeigt den Rabatt: Standard, deine Wahl oder schon verkauft. Er ist nie offen, weil ohne Wahl der Standard gilt. Darum bringt er keine neue Erinnerung.
+- `tests/vorbereitung.js` Nr. 1 erwartet jetzt neun Punkte statt acht, „Dauerkarten“ steht am Anfang auf „Standard“.
+- Kein Zufall, keine Wirkung: Lauf 30 rechnet gleich.
+
 ### 28.11.2026: L4 Investor und 50+1 (Zweig `mitarbeit/popolupo-l4-investor`, auf l5-fanstimmen 84cbd3e)
 
 Eine Lücke aus `konzepte/_luecken.md` (L4), entschieden ohne Rückfrage und vorläufig. **Der Schalter ist aus**, Lauf 30 rechnet deshalb genau gleich.
