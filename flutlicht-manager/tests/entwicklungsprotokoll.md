@@ -304,7 +304,7 @@ Nach den Prüfungen GT (Pokal) und GU (Investoren), beide auf diesem Zweig behob
 - Pokal: Spielt dein Verein in Runde 1 am Sonntag, dauert die Vorbereitung einen Tag länger. Wer am ersten Tag einer geteilten Runde ausscheidet, ist sofort raus, auch schon mit T8.2 ohne Schalter: Pokal-Ansicht, Kalender mit Ergebnis, Rolle „spielt im Pokal“.
 - Beide Tests sind schärfer: keine Zufallszahl, Runde 1 genau die Hälfte, Angebote verstreut.
 
-**Bitte, wenn die Maschine frei ist:** `finanzen` (L4 und L4b). Später gern einmal `welt 10` mit eingeschaltetem Investor, um zu sehen, ob sich die Kräfte über die Jahre verschieben. Dafür in einem Test `vorher` mit `W.ev('RF').investor.an=true` setzen.
+**Bitte, wenn die Maschine frei ist:** `finanzen` (L4 und L4b). Später gern einmal `node tests/welt.js 10 5 investor`, um zu sehen, ob sich die Kräfte über die Jahre verschieben. Am Ende steht eine Liste der Vereine mit Investor, mit Liga, Platz und Ansehen.
 
 ### 28.11.2026 spät: K13l Pokal an zwei Tagen (Zweig `mitarbeit/popolupo-k13l-pokaltage`, auf t30-feinschliff 5fd554f)
 

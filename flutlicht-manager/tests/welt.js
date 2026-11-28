@@ -3,10 +3,10 @@
 // geprüft (nur im Fenster, Bedarf beim Käufer, Grund A und Regel B beim Verkäufer, Budget, Obergrenze je Fenster), dazu Kadergrößen und Konten am Saisonende.
 // Seit U11d1 auch Leihen unter Computer-Vereinen (Nr. 6d, im Ablauf jede Leihe im Moment der Leihe) und das Leihkontingent. Seit U11d2 Vorstand und Trainerwechsel (Nr. 6e, im Ablauf gezählt).
 // Die Zielwerte aus K31 §10, die zehn Saisons brauchen (Langzeit-Spannung, ausgewogene Kader, Stars wandern nach oben), zählen erst ab zehn Saisons, sonst werden sie nur ausgegeben.
-// Aufruf: node tests/welt.js [Saisons=2] [Seed=5]. Nur Node.js.
+// Aufruf: node tests/welt.js [Saisons=2] [Seed=5] [investor: mit Investoren bei allen Vereinen, L4b]. Nur Node.js.
 // ACHTUNG: Dieses Skript ist noch nie gelaufen. U11a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
-const N=+(process.argv[2]||2),SEED=+(process.argv[3]||5),probleme=[],t0=Date.now();
+const N=+(process.argv[2]||2),SEED=+(process.argv[3]||5),INV=process.argv[4]==='investor',probleme=[],t0=Date.now();
 const pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const info=(text,wert)=>console.log(`  ${text}${wert!=null?': '+wert:''}`);
 const pc=x=>(x*100).toFixed(0)+' %',f1=x=>x.toFixed(1),m=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:0;
@@ -236,7 +236,7 @@ const mitLeihProtokoll=(F,getS,C)=>{const log=[],orig=F.kiLeihe;
     vor.forEach(id=>{if(jetzt.has(id))return;const p=PIX.get(id),k=!p?'nicht mehr im Spiel':p.team===-1?'vereinslos':p.leihe?'verliehen':p.team===S.my?'zu deinem Verein':p.team>=0&&S.teams[p.team]?'zu einem Verein der Ligen':'ins Ausland oder anders';wohin[k]=(wohin[k]||0)+1;});
     const zu=P.alle.filter(p=>!vor.has(p.id)).length,merk=[t.lzSperre!=null&&t.lzSperre>=S.season?'Transfersperre':'',t.fins>=S.season?'insolvent':'',t.id===juliMein?'am 1. Juli dein Verein':''].filter(Boolean);
     return `${t.name} (Liga ${t.lg}${merk.length?', '+merk.join(', '):''}): Kader ${P.alle.length}${leer.length?', leer: '+leer.join('/'):''}, am 1. Juli ${vor.size}, nach dem Auffüllen ${sommer.has(t.id)?sommer.get(t.id):'nicht aufgefüllt'}, ${zu} Zugänge, Abgänge: ${Object.entries(wohin).map(([k,n])=>n+' '+k).join(', ')||'keine'}`;};
-  const lauf=saisons({n:N,seed:SEED,verein:6,vorher:(F,W)=>{evL=W.ev;},
+  const lauf=saisons({n:N,seed:SEED,verein:6,vorher:(F,W)=>{evL=W.ev;if(INV)W.ev('RF').investor.an=true;},
     beiSaisonstart:(S,F)=>{merkeJuli(S);if(log){nochVerliehen.push(S.pl.filter(p=>p.leihe).length);return;}S0=S;log=mitProtokoll(F,()=>S0,C.talentBis);leihLog=mitLeihProtokoll(F,()=>S0,C);
       /* Diagnose der Wechsel mit Ablöse (welt 10, späte Saisons 11 bis 14 statt 15): Budget der Computer-Vereine am Anfang jedes Fensters (kiMarkt legt es für alle fest)
          und wie viele Spieler dann auf den Transferlisten stehen. Ohne Zufall, ändert nichts am Lauf. */
@@ -313,7 +313,11 @@ const mitLeihProtokoll=(F,getS,C)=>{const log=[],orig=F.kiLeihe;
     pruef(!stars.length||oben/stars.length>=0.7,'Stars wandern nach oben: Spieler ab Stärke 85 zu mindestens 70 % bei Vereinen mit Ansehen über 75 (K31 §10)',`${oben} von ${stars.length}`);}
   else{info('Erst ab zehn Saisons gewertet (node tests/welt.js 10): Langzeit-Spannung',`fünf höchste Ansehen im Schnitt auf Platz ${f1(m(platz))}`);
     info('Erst ab zehn Saisons gewertet: Stars bei Vereinen mit Ansehen über 75',`${oben} von ${stars.length}`);}
-  info('Nicht gebaut und nicht geprüft','Klugheit, Vorverträge und Klauseln unter Computer-Vereinen (K31 §10, Rest von U11d)');}
+  info('Nicht gebaut und nicht geprüft','Klugheit, Vorverträge und Klauseln unter Computer-Vereinen (K31 §10, Rest von U11d)');
+  // L4b, nur mit dem Zusatz investor: Wer hat einen Investor, seit wann, und wo steht er jetzt (Liga, Platz, Ansehen)
+  if(INV){const l=S.teams.filter(t=>t.invA).sort((a,b)=>a.invS-b.invS);
+    info('Investoren (L4b)',l.length?`${l.length} Vereine: `+l.map(t=>`${t.name} ${Math.round(t.invA*100)} % seit ${t.invS}, jetzt Liga ${t.lg} Platz ${t.lastPos}, Ansehen ${Math.round(t.rep)}`).join('; '):'keiner');
+    info('Investoren (L4b): Absagen, Ruhe bis',S.teams.filter(t=>t.invSp).map(t=>`${t.name} ${t.invSp}`).join(', ')||'keine');}}
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
