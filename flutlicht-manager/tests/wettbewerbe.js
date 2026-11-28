@@ -1,11 +1,11 @@
 // Wettbewerbe und Spielplan (K13 §10): Pokal-Auslosung mit Töpfen und Heimrecht, Auslosung vor der Runde, Bundesligisten raus in Runde 1,
-// Relegation mit Verlängerung und Elfmeterschießen, Supercup, 72 Stunden zwischen zwei Spielen, Zweitmannschaften. Aufruf: node tests/wettbewerbe.js [Saisons=3] [Seed=4]
+// Relegation mit Verlängerung und Elfmeterschießen, Supercup, 72 Stunden zwischen zwei Spielen, Zweitmannschaften. Aufruf: node tests/wettbewerbe.js [Saisons=3] [Seed=4] [zweiTage: alles mit dem Pokal an zwei Tagen, K13l]
 const {saisons,neueWelt}=require('./sim');
-const N=+(process.argv[2]||3),SEED=+(process.argv[3]||4),probleme=[],t0=Date.now();
+const N=+(process.argv[2]||3),SEED=+(process.argv[3]||4),ZWEI=process.argv[4]==='zweiTage',probleme=[],t0=Date.now();
 const pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const f1=x=>x.toFixed(1),pc=x=>(x*100).toFixed(0)+' %';
 const tage={},arten={},gegner={},runde1=[],heimFehler=[],losZuSpaet=[],zweiteFehler=[],supercups=[];let losGeprueft=0,Wl=null;const W0=()=>Wl; // arten: Wettbewerb und Wochentag je Verein und Tag (Lauf 11)
-const {W,F}=saisons({n:N,seed:SEED,verein:6,vorher:(F,W)=>{Wl=W;},
+const {W,F}=saisons({n:N,seed:SEED,verein:6,vorher:(F,W)=>{Wl=W;if(ZWEI)W.ev('RWB').pokal.zweiTage.an=true;},
   beiSaisonstart:S=>{S.teams.forEach(t=>{if(t.zweite>=0&&S.teams[t.zweite]&&S.teams[t.zweite].lg===t.lg&&t.lg<=3)zweiteFehler.push(`${S.season}: ${t.name}`);});},
   beiSpielen:(liste,S,o)=>{const am=id=>id>=1000||S.teams[id].lg>=3;
     // Relegation und Pokalfinale liegen im echten Kalender (Donnerstag, Samstag, Montag) so dicht, dass ein Verein in beiden dreimal in fünf Tagen spielt: ausgenommen
@@ -188,6 +188,21 @@ pruef(supercups.length===N-1&&supercups.every(x=>!x.verl&&(x.hg!==x.ag)===!x.pen
   const aufruf=String(ev('newSeasonLauf')).includes('turnierSommer();S.lineup=besteElfDu()');
   pruef(aus&&keins&&em&&baum&&wm&&ohneRus&&ltOk&&aufruf,'Turniere im Sommer: nur mit Schalter und im Turnierjahr, EM nur mit Europäern, Turnierbaum, Spiele und Belastung, WM ohne Gesperrte, Leistungstest ohne Abgestellte',
     `aus ${aus}, kein Turnier ${keins}, EM ${em} (${nom.length} Spieler), Baum ${baum} (Sieger ${rr.sieger.name}), WM ${wm}, ohne Gesperrte ${ohneRus}, Leistungstest ${ltOk}${mein?'':' (kein Abgestellter)'}, Aufruf ${aufruf}`);}
+// K13l. Pokal an zwei Tagen (Schalter): ohne Schalter nur die Paarungen aus dem Europapokal am zweiten Tag, mit Schalter etwa die Hälfte, fest aus dem Seed,
+// beide Vereine einer Paarung am selben Tag, die dazugekommenen mit drei Tagen Abstand zu allen übrigen Spielen, das Finale an einem Tag; die Anzeige nennt beide Tage
+{const {W:W3,F:F3}=neueWelt();F3.buildWorld(SEED);const S3=W3.S,ev=W3.ev;S3.my=6;S3.cup=S3.cup||{alive:[],hist:[]};
+  const RW=ev('RWB'),Z=RW.pokal.zweiTage,sp=ev('pokalSpaet'),stv=ev('spieltageVon'),M=RW.spielplan.mindestTage,schalterAus=Z.an===false;
+  const ids=S3.teams.filter(t=>t.lg<=2).map(t=>t.id),paare=[];for(let i=0;i+1<ids.length;i+=2)paare.push([ids[i],ids[i+1]]);
+  const erg=[0,1,2,3,4].map(r=>{const d=S3.plan.pokal[r][0],ohne=sp(r,paare);Z.an=true;const mit=sp(r,paare),nochmal=sp(r,paare);Z.an=false;
+    const extra=paare.filter(p=>mit.includes(p[0])&&!ohne.includes(p[0]));
+    return{r,n:mit.length/2,ohne:ohne.length/2,extra:extra.length,fest:mit.join()===nochmal.join(),paarweise:paare.every(p=>mit.includes(p[0])===mit.includes(p[1])),
+      abstand:extra.every(p=>p.every(id=>[...stv(id)].every(x=>x===d||Math.abs(x-(d+1))>=M))),hoechstens:mit.length/2<=Math.max(ohne.length/2,Math.round(paare.length*Z.anteil))};});
+  Z.an=true;const fin=sp(5,paare).length===0;Z.an=false;
+  const dk=ev('datumKurz'),d2=S3.plan.pokal[2][0],altSp=S3.cup.spaet;S3.cup.spaet={2:[...paare[0]]};
+  const anzeige=ev('pokalDatum')(2)===`${dk(d2)} und ${dk(d2+1)}`&&ev('pokalDatum')(1)===dk(S3.plan.pokal[1][0]);S3.cup.spaet=altSp;
+  pruef(schalterAus&&erg.every(x=>x.abstand&&x.fest&&x.paarweise&&x.hoechstens)&&erg.some(x=>x.extra>0)&&fin&&anzeige,
+    'Pokal an zwei Tagen (K13l): nur mit Schalter, etwa die Hälfte am zweiten Tag, fest aus dem Seed, mit drei Tagen Abstand, Finale an einem Tag, Anzeige beider Tage',
+    erg.map(x=>`Runde ${x.r+1}: ${x.n} von ${paare.length} am zweiten Tag (Europapokal ${x.ohne}, dazu ${x.extra})${x.abstand?'':' OHNE ABSTAND'}${x.fest?'':' WECHSELND'}${x.paarweise?'':' GETRENNT'}${x.hoechstens?'':' ZU VIELE'}`).join('; ')+`; Schalter aus ${schalterAus}, Finale ${fin}, Anzeige ${anzeige}`);}
 
 console.log(`\n${N} Saison(s) in ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

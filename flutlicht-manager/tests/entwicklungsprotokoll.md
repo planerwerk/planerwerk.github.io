@@ -290,6 +290,19 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 spät: K13l Pokal an zwei Tagen (Zweig `mitarbeit/popolupo-k13l-pokaltage`, auf t30-feinschliff 5fd554f)
+
+Der letzte offene Punkt aus K13 (Nr. 12). **Der Schalter ist aus**, darum ändert sich in Lauf 31 keine Zahl. Lauf 31 bleibt auf `t30-feinschliff`.
+- Mit Schalter spielt wie beim DFB etwa die Hälfte einer Pokalrunde am zweiten Tag: Dienstag und Mittwoch, in Runde 1 Samstag und Sonntag. Das Finale bleibt an einem Tag.
+- Die Paarungen aus dem Europapokal (T8.2) zählen mit. Welche dazukommen, steht fest aus dem Seed, ohne Zufallsstrom.
+- Dazu kommen nur Paarungen, deren beide Vereine am zweiten Tag drei Tage Abstand zu allen übrigen Spielen und Testspielen haben. Die Liga muss ihretwegen also nichts verlegen.
+- Auslosung, Pokal-Ansicht und Meldung nennen beide Tage.
+- Einzuschalten im Menü unter „Neue Regeln ausprobieren“, gilt ab der nächsten Auslosung (`REGELN.wettbewerbe.pokal.zweiTage`).
+
+**Bitte, wenn die Maschine frei ist:**
+- `wettbewerbe` mit dem neuen Fall K13l;
+- einmal `node tests/wettbewerbe.js 3 4 zweiTage`. Dann laufen alle Prüfungen der Datei mit dem Schalter an, vor allem die 72 Stunden.
+
 ### 28.11.2026 abends: Lauf 30 übernommen: Konkurrent, Ersatzspieler mit Wechselwunsch, Kondition (Zweig `mitarbeit/popolupo-t30-feinschliff`, auf l4-investor 892ead7 und `claude/compassionate-galileo-bsbua4` 3f3a659)
 
 Danke für Lauf 30 und besonders für die Diagnose zum Konkurrenten. Seit Lauf 29 erledigt sind:

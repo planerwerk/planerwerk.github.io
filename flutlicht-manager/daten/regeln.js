@@ -41,6 +41,7 @@ const REGELN={
     {k:'notverkauf',pfad:'computer.notverkauf',name:'Notverkauf bei Computer-Vereinen',text:'Wer über seinem Gehaltsrahmen liegt, setzt seinen teuersten Spieler unter Wert auf die Transferliste (K31d).'},
     {k:'integration',pfad:'spieler.integration.wirkung',name:'Integration wirkt im Spiel',text:'Neuzugänge aller Vereine spielen schwächer, bis sie integriert sind (bis 8 %, K03d). Landsleute, die noch wenig Deutsch sprechen, bilden in der Kabine Grüppchen (K14g).'},
     {k:'laenderspiele',pfad:'wettbewerbe.laenderspiele',name:'Länderspiele',text:'Nationalspieler aller Vereine fehlen in den Länderspielpausen und kommen müde zurück (K13f).'},
+    {k:'pokalZweiTage',pfad:'wettbewerbe.pokal.zweiTage',name:'Pokal an zwei Tagen',text:'Wie beim DFB verteilt sich eine Pokalrunde auf Dienstag und Mittwoch (die 1. Runde auf Samstag und Sonntag). Gilt ab der nächsten Auslosung (K13l).'},
     {k:'pokalRotation',pfad:'wettbewerbe.pokal.rotationKI',name:'Pokal-Rotation der Favoriten',text:'In den ersten zwei Pokalrunden schonen Favoriten gegen Amateure und deutlich schwächere Gegner Spieler unter 85 % Frische (K13j).'},
     {k:'kiUnsicherheit',pfad:'computer.unsicherheit',name:'Unsicherheit der Computer-Vereine',text:'Computer-Vereine schätzen fremde Spieler nach der Qualität ihrer Scouts unscharf ein: Fehlkäufe und Schnäppchen (K18i).'},
     {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Stab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'},
@@ -982,7 +983,9 @@ const REGELN={
   // pokal.rotation (K13e, 23.11., GESCHÄTZT): Pokal-Rotation rächt sich, wenn du als Favorit (Amateur oder Niveau mindestens favorit unter deinem) ausscheidest und mindestens wechsel Spieler der Startelf des letzten Ligaspiels getauscht hast
   // pokal.rotationKI (K13 §4, K13j, 25.11., popolupo, vorläufig, Schalter an vorerst aus): Favoriten (wie rotation.favorit) schonen in den Runden bis bisRunde (0 = 1. Runde)
   // Spieler unter frische % Frische, wenn danach noch minKader Spieler mit Torwart bleiben. Computer-Vereine und dein Verein, wenn der Co-Trainer aufstellt.
-  wettbewerbe:{pokal:{auslosungTage:14,profitopfZweite:14,heimrechtBisRunde:4,losTopAb:80,rotation:{favorit:5,wechsel:4},rotationKI:{an:false,frische:85,bisRunde:1,minKader:14}},supercup:{vorSpieltag:6,anstoss:'20:30',praemie:{sieger:3e6,verlierer:2e6}},spielplan:{mindestTage:3},
+  // pokal.zweiTage (K13l, 28.11., popolupo, vorläufig, Schalter aus): Die Runden 2 bis Halbfinale an Dienstag und Mittwoch, Runde 1 an Samstag und Sonntag, wie beim DFB.
+  // Etwa anteil der Paarungen spielt am zweiten Tag (die wegen des Europapokals mitgezählt), fest aus dem Seed, nur wenn beide Vereine dann drei Tage Abstand haben.
+  wettbewerbe:{pokal:{auslosungTage:14,profitopfZweite:14,heimrechtBisRunde:4,losTopAb:80,rotation:{favorit:5,wechsel:4},rotationKI:{an:false,frische:85,bisRunde:1,minKader:14},zweiTage:{an:false,anteil:0.5}},supercup:{vorSpieltag:6,anstoss:'20:30',praemie:{sieger:3e6,verlierer:2e6}},spielplan:{mindestTage:3},
     // Spielverlegung auf Antrag (K13 §13, K13d, 23.11., popolupo, vorläufig): wie die Regel der DFL aus der Corona-Zeit, mindestens minSpieler einsatzfähige Spieler, darunter ein Torwart, sonst Verlegung möglich.
     // Für dein Ligaspiel in höchstens vorTage Tagen, höchstens proSaison je Saison, neuer Termin bis sucheTage später und vor dem letzten Spieltag deiner Liga.
     // Seit K13f auch mit mindestens abgestellt Spielern bei Nationalmannschaften (K13 §4, nur mit laenderspiele.an).

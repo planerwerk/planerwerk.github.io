@@ -25,7 +25,18 @@ function pokalVerlegen(r,paare){const d=S.plan.pokal[r][0],ids=spaet=>new Set(pa
 function pokalSpaet(r,paare){if(r>=5||!S.plan.pokal[r])return[];const d=S.plan.pokal[r][0],M=RWB.spielplan.mindestTage;
   const ligaNachEu=id=>{const lg=S.teams[id].lg,Z=S.plan.zeit[lg]||[];return(S.fx[lg]||[]).some((md,k)=>md.some(([h,a],i)=>{const x=Z[k]&&Z[k][i]?Z[k][i][0]:-99;
     return(h===id||a===id)&&x>d-M&&x<d&&euTageVon(h===id?a:h).some(e=>e<x&&e>d-2*M);}));};
-  return paare.filter(p=>p.some(id=>id<1000&&(euTageVon(id).some(x=>x<d&&x>=d-5)||ligaNachEu(id)))).flat();}
+  const pflicht=paare.filter(p=>p.some(id=>id<1000&&(euTageVon(id).some(x=>x<d&&x>=d-5)||ligaNachEu(id))));
+  return pflicht.concat(pokalZweiterTag(r,paare.filter(p=>!pflicht.includes(p)),d,paare.length)).flat();}
+// Pokal an zwei Tagen (K13l, Schalter aus, vorläufig): Wie beim DFB spielt etwa die Hälfte der Runde am zweiten Tag (Dienstag und Mittwoch, in Runde 1 Samstag und Sonntag).
+// Die Europapokal-Paarungen oben zählen mit. Welche Paarungen dazukommen, steht fest aus dem Seed (kein Zufallsstrom). Nur Paarungen, deren Vereine
+// am zweiten Tag drei Tage Abstand zu allen übrigen Spielen haben, damit die Liga ihretwegen nichts verlegen muss.
+function pokalZweiterTag(r,rest,d,alle){const Z=RWB.pokal.zweiTage;if(!Z||!Z.an)return[];const M=RWB.spielplan.mindestTage,
+    tsp=id=>id===S.my?testspielBelegt():(S.testspiele||[]).filter(x=>x.stand!=='abgesagt'&&x.gegner===id).map(x=>x.tag), // auch kein Testspiel in der Nähe (vor der 1. Runde)
+    frei=id=>{if(id>=1000)return true;for(const x of [...spieltageVon(id),...tsp(id)])if(x!==d&&Math.abs(x-(d+1))<M)return false;return true;},
+    h=p=>hash32(['pokaltag',S.seed,S.season,r,p[0],p[1]].join('|')),n=Math.max(0,Math.round(alle*Z.anteil)-(alle-rest.length));
+  return rest.filter(p=>frei(p[0])&&frei(p[1])).sort((a,b)=>h(a)-h(b)).slice(0,n);}
+const pokalZweiTageAn=()=>!!(RWB.pokal.zweiTage&&RWB.pokal.zweiTage.an);
+const pokalDatum=r=>{const d=S.plan.pokal[r][0];return datumKurz(d)+(pokalGeteilt(r)?` und ${datumKurz(d+1)}`:'');}; // Tage der Runde für die Anzeige, geteilt nach T8.2 oder K13l
 const pokalSpaetIst=(r,id)=>!!(S.cup&&S.cup.spaet&&(S.cup.spaet[r]||[]).includes(id));
 const pokalGeteilt=r=>!!(S.cup&&S.cup.spaet&&(S.cup.spaet[r]||[]).length);
 const pokalPaareAm=e=>pokalPaare(e.r).filter(p=>pokalSpaetIst(e.r,p[0])===!!e.spaet);
@@ -80,7 +91,7 @@ function pokalAuslosungTag(d){if(S.phase!=='play'||!S.cup||S.cup.alive.length<2)
   if(t==null||d<t||(S.cup.los&&S.cup.los.r===r))return;
   S.cup.los={r,am:d,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalLosDesJahres(S.cup.los.paare,r);(S.cup.spaet=S.cup.spaet||{})[r]=pokalSpaet(r,S.cup.los.paare);pokalVerlegen(r,S.cup.los.paare);
   const m=S.cup.los.paare.find(x=>x.includes(S.my));
-  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?' (einen Tag später wegen des Europapokals)':''}.`,'good');}
+  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?(pokalZweiTageAn()?' (am zweiten Tag der Runde)':' (einen Tag später wegen des Europapokals)'):''}.`,'good');}
 // Paarungen der Runde: aus der Auslosung, sonst jetzt losen (alte Spielstände)
 function pokalPaare(r){if(!S.cup.los||S.cup.los.r!==r){S.cup.los={r,am:S.tag,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalVerlegen(r,S.cup.los.paare);}return S.cup.los.paare;}
 const pokalLosHeute=d=>S.phase==='play'&&S.cup&&S.cup.alive.includes(S.my)&&pokalLosTag(S.cup.hist.length)===d&&!(S.cup.los&&S.cup.los.r===S.cup.hist.length&&S.cup.los.am<d);
