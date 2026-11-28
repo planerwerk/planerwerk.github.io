@@ -1034,10 +1034,10 @@ const REGELN={
       // Konkurrent in der Startelf: nach drei Spielen −1,5, −3 … bis −10. Diven und Nervenschwache sofort, Kämpfer lernen ×1,1.
       // je 1,5 statt 1 (Lauf 29, 28.11., vorläufig): Nach zehn Spielen hinter dem Rivalen erreichten in sechs Vereinen und drei Seeds nur etwa 62 % den Gesprächswunsch (50, 59, 76 %),
       // K14 §12 Nr. 25 verlangt ihn. Mit 1,5 ist der Abzug zum zehnten Spiel −10 statt −7. Kämpfer bleiben in den ersten drei Spielen bei 0, Diven ohne Schonfrist verlieren etwas schneller.
-      // proSpiel (Lauf 30, T30.2, 28.11., vorläufig): Nach der Schonfrist kostet jedes Spiel hinter dem Rivalen sofort Stimmung (Diva doppelt), wie die Tribüne. Nur bis zum Gesprächswunsch (ww < 2), damit die Dauerkrise nicht mitsteigt.
+      // proSpiel (Lauf 30, T30.2, 28.11., vorläufig): Nach der Schonfrist kostet jedes Spiel hinter dem Rivalen sofort Stimmung (Diva doppelt), wie die Tribüne. Nur bis zum Gesprächswunsch (ww < 2), damit die Dauerkrise nicht mitsteigt. −3 statt −2 (Lauf 31, 28.11., vorläufig): Mit −2 erreichten in sieben Seeds nur drei die 70 % (50 bis 76 %), mit −3 alle (76 bis 94 %), gemessen vom Tester. Die Treppe braucht zwei Wochen unter 45, dann zwei unter 40.
       // Der Tester hat gemessen: Das Ziel fällt auf 19 bis 24, die Stimmung folgt mit 0,2 je Woche aber zu träge. je 1, 3 und 6 ergaben dieselben 50 % (Seed 6).
       // Grob gerechnet: −2 je Spiel senken die Stimmung bis zum zehnten Spiel um etwa 8 Punkte mehr. Fälle ohne Wunsch endeten bei 44 bis 55, die Schwelle ist 40.
-      rivale:{staerke:3,schonfrist:3,je:1.5,max:10,sofort:-1,proSpiel:-2,sv:-0.2,lernen:1.1,haltenAb:30},
+      rivale:{staerke:3,schonfrist:3,je:1.5,max:10,sofort:-1,proSpiel:-3,sv:-0.2,lernen:1.1,haltenAb:30},
       unerfahren:{spiele:10,kader:1,einsatz:3,einsatzMin:10,debuet:5}, // unter 10 Profi-Pflichtspielen: keine Erwartung, Kader +1, Einsatz ab 10 Minuten +3, Debüt +5
       torwart:{duell:2,woche:-1,klarNach:5},                 // Nummer 2 höchstens 2 Punkte dahinter: beide −1 pro Woche, bis fünf Spiele in Folge derselbe im Tor steht
       aufbau:{abTagen:14,tage:21},                           // nach einer Verletzung ab 14 Tagen: drei Wochen ohne Erwartung
@@ -1076,7 +1076,9 @@ const REGELN={
     // Computer-Trainer und dein Co-Trainer: Gespräch bei Gesprächswunsch gelingt zu 65 % (K15 §7, Klugheit „normal“, bis K02 Klugheitsstufen hat).
     // 65 statt 55 % (Lauf 29, 28.11., vorläufig): Offizielle Wechselwünsche je Kader und Saison stiegen mit den Käufen im Ausland von etwa 0,75 auf 0,9 bis 1,07 (Seed 5 dreimal über 1, Grenze 1, K14 §10),
     // und der härtere Konkurrent (bank.rivale.je) bringt mehr Spieler zum Gesprächswunsch. Ein misslungenes Gespräch führt nach fünf Wochen zum offiziellen Wunsch.
-    ki:{gelingt:0.65,stimmung:5}},
+    // 72 statt 65 % (Lauf 31, 28.11., vorläufig): Mit dem Konkurrenten bei −3 stieg die Dauerkrise im Mittel von 0,91 auf 0,99 (sieben Seeds, Seed 5 bis 7 über 1). Weniger misslungene Gespräche (35 → 28 %) senken sie,
+    // so wie 55 → 65 % in Lauf 30 (etwa ein Viertel weniger). Der Test Konkurrent misst deinen Verein, dort führst du das Gespräch selbst, er bleibt also gleich.
+    ki:{gelingt:0.72,stimmung:5}},
   // Jugend und Talententwicklung (K08 §11, U9c). Der Jugendkader gehört deinem Verein, Computer-Vereine bekommen ihre Aufrücker weiter über saison.nachwuchs.
   jugend:{
     // Jugendniveau (deine Vorgabe vom 13.11.): Die Ausgaben (Stufe 1–5) setzen das Ziel, das Niveau folgt langsam. Mit +6 je Saison dauert es von 0 bis zum Deckel etwa zwölf Saisons.

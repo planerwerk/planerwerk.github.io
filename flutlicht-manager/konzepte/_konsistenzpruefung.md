@@ -3316,3 +3316,21 @@ Korrekturen auf `mitarbeit/popolupo-l4b-investor-ki`.
 | GU3 | **Niedrig:** Nach einer Absage fehlte nur eine Saison ein Angebot, die Doku sagte zwei. Jetzt sind es zwei (`invSp` ist die erste Saison mit neuem Angebot). | ✅ behoben |
 | GU4 | **Niedrig:** Das höhere Niveau erschwerte die Sternsuche (`kiStern`). Jetzt sucht sie mit dem Niveau ohne den Anspruch des Investors. | ✅ behoben |
 | GU5 | **Hinweis:** Ein Verein mit Transfersperre aus der Lizenzprüfung kann das Geld im Sommer nicht ausgeben, der nächste Jahresabschluss nimmt dann einen Teil. Das bleibt so: Die Sperre ist gewollt, das Geld hilft trotzdem gegen die Insolvenz. | ✅ so gewollt |
+
+## GV. Prüfung von L5b, mehr im Fanforum (28. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat eb68db3 gelesen.
+- **Inhalt:** Nichts wirft, alle Platzhalter werden ersetzt, das Ergebnis steht aus der richtigen Sicht (auch im Elfmeterschießen und für den Rivalen). Amateure laufen über `tn`.
+- **Spielstand und Zufall:** Das Forum zieht weiter keine Zufallszahl und schreibt nichts. Der Aufwand je Anzeige ist klein.
+- **Tests:** L5 und L5 Derby bleiben grün, L5b läuft wie geschrieben. Escaping ist da.
+
+Korrekturen auf `mitarbeit/popolupo-t31-feinschliff`.
+
+| # | Befund | Status |
+|---|---|---|
+| GV1 | **Mittel, Fund im Spiel:** Ablösefreie Wechsel ließen die alte Ablöse stehen (Vorvertrag, verzögerter Tausch, Karte „Verpflichten“). Das Forum nannte so einen Spieler „teuer“, und die Bankzeit für teure Neuzugänge (K21) galt für ihn. Jetzt `p.abl=w.preis||0` und `p.abl=0` bei der Karte. | ✅ behoben |
+| GV2 | **Niedrig:** Am ersten Tag einer geteilten Pokalrunde fehlte das Pokalspiel, das Forum schrieb über das Ligaspiel davor. Jetzt liest es auch `S.cup.teil`. | ✅ behoben |
+| GV3 | **Niedrig:** Nach einer gezogenen Kaufoption hieß ein Spieler, der die ganze Saison da war, zwei Wochen „Neuzugang“. Jetzt merkt sich die Leihe den Tag (`p.seitLeihe`). | ✅ behoben |
+| GV4 | **Niedrig:** Ein Pokalfinale gegen einen Derby-Rivalen zeigte nur den Derbytext. Jetzt geht das Finale vor. | ✅ behoben |
+| GV5 | **Niedrig:** Nach einem Europapokalspiel schrieb das Forum noch über das Spiel davor. Jetzt gibt es dann keinen Spielbeitrag. | ✅ behoben |
+| GV6 | **Niedrig, Test:** Die Prüfung „Spielstand unberührt“ galt nur für den ersten Weg, der Name des Rivalen-Fans wurde nicht geprüft. Beides ergänzt, dazu der Fall nach der Kaufoption. | ✅ behoben |

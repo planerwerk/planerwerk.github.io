@@ -104,7 +104,7 @@ function bankFall(p,c){const B=RKA.bank,t=c.t,gespielt=c.min.has(p.id),m=c.min.g
   if(p.rue&&c.heute>p.rue)delete p.rue;
   if(!gespielt&&c.fehlt.has(p.id)){if(c.fehlt.get(p.id)===1)p.nsp=1;delete p.bg;return;} // verletzt oder gesperrt: zählt nicht
   const e=erwartungEinsatz(p),unerf=unerfahren(p),etabliert=!unerf&&krStufe(p)>=2,diva=hatEig(p,'diva')?B.diva:1,rolle=kaderRolle(p),note=c.r.nt&&c.r.nt[p.id]!=null?c.r.nt[p.id]:null;
-  let anteil=Math.min(1,m/90),tempo=rolle==='pokal'&&c.pokal?B.pokalTempo:RKA.einsatzTempo,zaehlt=true,grund='';
+  let anteil=Math.min(1,m/90),tempo=rolle==='pokal'&&c.pokal?B.pokalTempo:RKA.einsatzTempo,zaehlt=true,grund='',rivAbzug=false;
   if(gespielt){p.ppk=(p.ppk||0)+1;if(note!=null)p.n5=[...(p.n5||[]),note].slice(-5);delete p.nsp;
     if(p.ppk===1)stimmungAendern(p,B.unerfahren.debuet);else if(unerf&&m>=B.unerfahren.einsatzMin)stimmungAendern(p,B.unerfahren.einsatz);
     if(c.xi.has(p.id)){p.bnk=0;p.rz=0;const ab=c.raus.get(p.id);
@@ -133,14 +133,14 @@ function bankFall(p,c){const B=RKA.bank,t=c.t,gespielt=c.min.has(p.id),m=c.min.g
       if(riv){grund='rivale';p.rz=(p.rz||0)+1;
         // Schonfrist: Kämpfer, Vorbildprofis und Mentoren beißen sich rein oder nehmen es hin, Diven und Nervenschwache trifft es sofort
         if(p.rz<=B.rivale.schonfrist){if(hatEig(p,'kaempfer')||hatEig(p,'vorbildprofi')||hatEig(p,'mentor'))zaehlt=false;else if(empfindlich(p)){stimmungAendern(p,B.rivale.sofort*diva);if(hatEig(p,'nervenschwach'))svAendern(p,B.rivale.sv);}}
-        else if((imKader||!etabliert)&&(p.ww||0)<2)stimmungAendern(p,(B.rivale.proSpiel||0)*diva);} /* Lauf 30 (T30.2): danach kostet jedes Spiel sofort, die Stimmung folgte dem Ziel allein zu träge. Auf der Tribüne gilt nur deren Abzug (GS3). Nur bis zum Gesprächswunsch, danach zählt das Gespräch, sonst stiege die Dauerkrise mit (40e9f05: Seed 6 schon 0,98) */
+        else if((imKader||!etabliert)&&(p.ww||0)<2){stimmungAendern(p,(B.rivale.proSpiel||0)*diva);rivAbzug=true;}} /* Lauf 30 (T30.2): danach kostet jedes Spiel sofort, die Stimmung folgte dem Ziel allein zu träge. Auf der Tribüne gilt nur deren Abzug (GS3). Nur bis zum Gesprächswunsch, danach zählt das Gespräch, sonst stiege die Dauerkrise mit (40e9f05: Seed 6 schon 0,98) */
       else{p.rz=0;if(formkrise(p)){grund='form';if(diva===1)tempo*=B.formkrise.faktor;if(hatEig(p,'nervenschwach'))svAendern(p,B.formkrise.sv);}else grund='bank';}
       if(!imKader&&etabliert){stimmungAendern(p,B.tribuene*diva);if(grund==='bank')grund='tribuene';}
       // Kapitän, Führungsspieler oder Altstar (ab 31 mit vielen Einsätzen) fit auf der Bank: seine Freunde murren
       if(t.kap===p.id||hatEig(p,'fuehrungsspieler')||(p.age>=B.altstar.ab&&(p.ppk||0)>=B.altstar.spiele))freundeVon(p).forEach(q=>{if(q.team===p.team)stimmungAendern(q,B.fuehrer.freunde);});}
     delete p.nsp;}
-  // Bedeutungslose Spiele: Reservisten und Talente erwarten Chancen
-  if(c.egal&&!neubeginn(t.id)&&!stammA(p)&&krStufe(p)<=2&&!['ww','aufbau','sperre'].includes(grund))stimmungAendern(p,m>=B.bedeutungslos.minuten?B.bedeutungslos.plus:B.bedeutungslos.minus);
+  // Bedeutungslose Spiele: Reservisten und Talente erwarten Chancen. Ohne Einsatz nicht zusätzlich zum Abzug hinter dem Konkurrenten (Lauf 31, T31.1, wie GS3)
+  if(c.egal&&!neubeginn(t.id)&&!stammA(p)&&krStufe(p)<=2&&!['ww','aufbau','sperre'].includes(grund)&&!(rivAbzug&&m<B.bedeutungslos.minuten))stimmungAendern(p,m>=B.bedeutungslos.minuten?B.bedeutungslos.plus:B.bedeutungslos.minus);
   if(zaehlt&&anteil<p.ea)tempo*=vertragsDruck(p); // Vertragsjahr und teurer Neuzugang: Der Bankplatz wiegt schwerer (K14 §12, U10b)
   if(zaehlt)p.ea=p.ea*(1-tempo)+tempo*anteil;
   // Wer bisher nichts erwartet hat und es jetzt tut (zehntes Profispiel), beginnt bei seiner Erwartung und nicht im Minus

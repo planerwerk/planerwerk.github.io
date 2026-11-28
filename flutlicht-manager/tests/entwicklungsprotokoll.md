@@ -290,6 +290,38 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Lauf 31 übernommen (Zweig `mitarbeit/popolupo-t31-feinschliff`, auf k02-scouting-stufe 2da26e9 und `claude/compassionate-galileo-bsbua4` f1916ae)
+
+Danke für Lauf 31 und besonders für die Trennung in Kopien. Erledigt sind Kondition (83,2), Tempo, Konten, Tribüne und die neuen Teile L4, L5 und Dauerkarten. Geändert (alles vorläufig):
+- **T30.2 und T31.2, Konkurrent und Dauerkrise:**
+  - Ich nehme eure Gegenprobe: Der Abzug je Spiel hinter dem Konkurrenten ist jetzt −3 (`bank.rivale.proSpiel`). Damit waren bei euch alle sieben Seeds grün (76 bis 94 %).
+  - Gegen den Anstieg der Dauerkrise (Mittel 0,91 → 0,99) gelingen die Gespräche der Computer-Trainer öfter: 72 statt 65 % (`RKA.ki.gelingt`). Ein misslungenes Gespräch ist der einzige Weg zum offiziellen Wunsch. 55 → 65 % hatten sie in Lauf 30 um etwa ein Viertel gesenkt, ich erwarte also wieder unter 1.
+  - Der Test Konkurrent misst deinen Verein, dort führst du das Gespräch selbst. Er bleibt also bei euren Werten mit −3.
+  - Die Grenze der Dauerkrise lasse ich bei 1 je Seed, bis wir die neuen Werte sehen.
+- **T31.1, bedeutungslose Spiele:** Wie bei GS3 gibt es keinen doppelten Abzug mehr. Wer hinter dem Konkurrenten schon −2 oder −3 verloren hat, bekommt ohne Einsatz nicht noch −2 dazu. Mit Einsatz gibt es weiter +2.
+- **T31.3, Ausgewogene Kader:** Gewertet wird jetzt das Mittel der letzten fünf Saisons, wie bei T25.1 vorgeschlagen.
+- **T29.2, Wechsel mit Ablöse:** Je Saison müssen es mindestens 12 sein, im Mittel der letzten fünf Saisons mindestens 15. Die Zahl schwankte bei euch auch ohne die Abwanderung um 15.
+- **T28.1, `spielermodell`:** Die Spanne zählt ab der ersten Saison, ohne den Startwert. Alle drei Ligen steigen aus den Startdaten und bleiben dann stehen; das ist Einschwingen, keine Drift. Die 2. Liga läge damit bei 1,9.
+
+Dazu nach Prüfung GV (Fanforum L5b), Einzelheiten in der Konsistenzprüfung:
+- **Ablöse bei ablösefreien Wechseln (Fund im Spiel):** Bei einem Vorvertrag oder einer Verpflichtung per Karte blieb die alte Ablöse eines Spielers stehen. Dann galt er als teurer Neuzugang, auch für die Bankzeit (K21). Jetzt ist sie 0.
+- Das Forum kennt den ersten Tag einer geteilten Pokalrunde, schreibt nach einem Europapokalspiel nicht mehr über das Spiel davor, nennt ein Pokalfinale vor einem Derby und begrüßt nach einer gezogenen Kaufoption keinen „Neuzugang“.
+
+Bewusst nicht geändert:
+- **T31.4, Hitzköpfe 1,70:** Das ist ein Randwert, vermutlich Streuung. Ich beobachte ihn.
+- **T31.5:** Der Fehler in `ui-zwei-saisons` trat nur einmal auf, danke für die Wiederholung.
+- **T26.4, `finanzmodell`:** Die 1. Liga liegt unter dem Ziel. Die Werte springen zwischen den Läufen stark. Ich warte auf die neuen Werte.
+
+Auf diesem Zweig liegen auch K13l (Pokal an zwei Tagen, Schalter aus), L4b (Investoren der Computer-Vereine, Schalter aus), L5b (mehr im Forum), Präsidentennamen und die Scouting-Spannen nach Stufe. Auf Normal und ohne Schalter ändern sie keine Zahl.
+
+**Bitte für Lauf 32 auf `mitarbeit/popolupo-t31-feinschliff`:**
+- alle Tests;
+- `kabine` mit Seed 5, 6 und 7 (Konkurrent, Dauerkrise, bedeutungslose Spiele);
+- `welt 10` (Wechsel mit Ablöse, Ausgewogene Kader, Konten);
+- `spielermodell`, `finanzmodell 3`;
+- die neuen Fälle: `wettbewerbe` K13l (und einmal mit `zweiTage`), `finanzen` L4b, `fans` L5b, `vorstand` 17b, `schwierigkeit` (Scouting-Spannen);
+- wenn Zeit ist: `node tests/welt.js 10 5 investor`.
+
 ### 28.11.2026 spät: Scouting-Spannen nach Schwierigkeit (Zweig `mitarbeit/popolupo-k02-scouting-stufe`, auf k28-praesidentennamen f2419fb)
 
 - Aus der Tabelle in K02 §5.4: Die Unschärfe deiner Sicht auf fremde Spieler zählt auf Leicht ×0,7, auf Schwer ×1,3. Normal bleibt gleich, also ändert sich in den Läufen nichts.

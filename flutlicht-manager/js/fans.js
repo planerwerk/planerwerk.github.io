@@ -56,9 +56,9 @@ function fanStimmen(t){const St=RFS.stimmen;if(!St||!St.an||!t)return[];const T=
   // L5b: das letzte Pflichtspiel mit Ergebnis, nach einem verlorenen Derby Häme von Fans des Rivalen (als Gast), dazu der wichtigste Neuzugang mit Namen
   const sp=fanLetztesSpiel(t,St.spielTage);
   if(sp){const ph={g:tn(sp.g),e:sp.e},derby=sp.g<1000&&istDerby(t.id,sp.g),d=sp.tf-sp.tg;
-    if(derby&&!sp.remis)th.push(sp.sieg?{k:'derbySieg',w:600,ph}:{k:'derbyHaeme',w:600,ph:{g:ph.g,e:sp.eG},gast:S.teams[sp.g].sh||S.teams[sp.g].name}); /* Häme mit dem Ergebnis aus Sicht des Rivalen */
+    if(derby&&!sp.remis&&!sp.finale)th.push( /* ein Pokalfinale geht vor (GV) */sp.sieg?{k:'derbySieg',w:600,ph}:{k:'derbyHaeme',w:600,ph:{g:ph.g,e:sp.eG},gast:S.teams[sp.g].sh||S.teams[sp.g].name}); /* Häme mit dem Ergebnis aus Sicht des Rivalen */
     else th.push({k:sp.pokal?(sp.finale?(sp.sieg?'pokalSieg':'pokalFinale'):sp.sieg?'pokalWeiter':'pokalAus'):sp.remis?'spielRemis':sp.sieg?(d>=3?'spielKantersieg':'spielSieg'):(d<=-3?'spielDebakel':'spielNiederlage'),w:400,ph});}
-  const neu=S.phase==='play'?squad(t.id).filter(p=>p.seit!=null&&!p.leihe&&absTag(S.tag)-p.seit<=St.transferTage).sort((x,y)=>(y.abl||0)-(x.abl||0)||y.str-x.str)[0]:null;
+  const neu=S.phase==='play'?squad(t.id).filter(p=>p.seit!=null&&!p.leihe&&p.seitLeihe!==p.seit&&absTag(S.tag)-p.seit<=St.transferTage) /* nach gezogener Kaufoption kein Neuzugang (GV) */.sort((x,y)=>(y.abl||0)-(x.abl||0)||y.str-x.str)[0]:null;
   if(neu)th.push({k:(neu.abl||0)>=St.teuerAnteil*erwarteteEinnahmen(t)?'zugangTeuer':'zugang',w:300,ph:{n:neu.n}});
   auf(b.erfolg>0?'erfolgPlus':'erfolgMinus',Math.abs(b.erfolg));auf(b.preise>0?'preisePlus':'preiseMinus',Math.abs(b.preise));
   if(b.lieb.length)auf('liebling',b.ident,{n:b.lieb[h('lieb')%b.lieb.length].n});
@@ -77,7 +77,9 @@ function fanLetztesSpiel(t,tage){if(!t||!S.plan||S.phase!=='play'||!tage)return 
     if(d!=null&&d<=heute&&heute-d<=tage&&(!b||d>b.d))b={d,h,a,hg,ag};});
   if(S.cup)S.cup.hist.forEach((rd,r)=>{const d=S.plan.pokal[r][0]+(pokalSpaetIst(r,t.id)?1:0),m=rd.find(y=>y[0]===t.id||y[1]===t.id);
     if(m&&d<=heute&&heute-d<=tage&&(!b||d>b.d))b={d,h:m[0],a:m[1],hg:m[2],ag:m[3],pen:m[4],pokal:true,finale:r===5};});
-  if(!b)return null;const heim=b.h===t.id,tf=heim?b.hg:b.ag,tg=heim?b.ag:b.hg,pen=b.pen?(heim?b.pen:[b.pen[1],b.pen[0]]):null;
+  const T=S.cup&&S.cup.teil; // erster Tag einer geteilten Runde: Ergebnisse stehen bis zum zweiten Tag in S.cup.teil (Prüfung GV2)
+  if(T&&S.plan.pokal[T.r]){const d=S.plan.pokal[T.r][0],m=T.z.find(y=>y[0]===t.id||y[1]===t.id);if(m&&d<=heute&&heute-d<=tage&&(!b||d>b.d))b={d,h:m[0],a:m[1],hg:m[2],ag:m[3],pen:m[4],pokal:true,finale:false};}
+  if(!b||euTageVon(t.id).some(x=>x>b.d&&(x<heute||(x===heute&&S.gespielt===heute))))return null; /* danach schon ein Europapokalspiel: kein veralteter Beitrag (GV) */const heim=b.h===t.id,tf=heim?b.hg:b.ag,tg=heim?b.ag:b.hg,pen=b.pen?(heim?b.pen:[b.pen[1],b.pen[0]]):null;
   return{g:heim?b.a:b.h,tf,tg,e:`${tf}:${tg}`+(pen?`, ${pen[0]}:${pen[1]} im Elfmeterschießen`:''),eG:`${tg}:${tf}`+(pen?`, ${pen[1]}:${pen[0]} im Elfmeterschießen`:''),sieg:tf>tg||(!!pen&&pen[0]>pen[1]),remis:tf===tg&&!pen,pokal:!!b.pokal,finale:!!b.finale};}
 // Dein nächstes Ligaspiel in höchstens tage Tagen (ab heute, nach dem heutigen Spiel ab morgen): Nummer des Gegners, wenn es ein Derby ist, sonst null
 function derbyNaechstes(t,tage){if(!t||t.id!==S.my||S.phase!=='play'||!S.plan)return null;const ab=S.gespielt===S.tag?S.tag+1:S.tag;

@@ -397,11 +397,11 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - Welle 5 vollständig: Farben hell und dunkel, Kacheln, die eigene Schrift Flutlicht Display, Artwork (Wappen, Gesichter, Startbildschirm, Sequenzen für Tor, Einlauf, Titel, Saisonwechsel und Abpfiff) und Klang;
    - seit dem 28.11. die Lücken L5 (Fan-Stimmen im Netz) und L4 (Investor und 50+1, der Schalter ist aus);
    - seit dem 28.11. abends K13l, der Pokal an Dienstag und Mittwoch (Schalter aus). Damit ist K13 vollständig.
-2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 29 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 30 sind diese Werte vorläufig gesetzt, Lauf 31 prüft sie:
-   - Kabine: Konkurrent mit Abzug je Spiel, Dauerkrise;
-   - Wechsel mit Ablöse: Ersatzspieler mit Wechselwunsch bekommen einen Nachfolger;
-   - Kondition zum ersten Ligaspiel;
-   - Drift der 2. Liga und das Finanzmodell (beobachten).
+2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 31 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 31 sind diese Werte vorläufig gesetzt, Lauf 32 prüft sie:
+   - Kabine: Konkurrent mit −3 je Spiel, Gespräche der Computer-Trainer zu 72 %, Dauerkrise;
+   - Wechsel mit Ablöse und Ausgewogene Kader im Mittel der letzten fünf Saisons;
+   - das Gleichgewicht der Ligen ohne den Startwert;
+   - das Finanzmodell (beobachten).
 3. **Danach:**
    - Runde der Usability-Tests mit Menschen an der installierten App. Der Leitfaden ist fertig (K40 §11). Dafür braucht es dich und Testpersonen.
    - A1: Aussehen echter Spieler aus freien Fotos (K39). Ein eigener kleiner Schritt, er braucht Zugriff auf Wikimedia Commons.

@@ -114,12 +114,14 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
     Z[x.md][x.i][0]=S.tag-5;const alt=!hat(T.spielKantersieg,{g:og,e:'4:0'});
     // 2. Derby vorgestern 1:3 verloren: Häme mit 3:1, der Name nennt den Verein des Rivalen
     const y=finde(f=>(f[0]===a.id&&f[1]===g.id)||(f[0]===g.id&&f[1]===a.id)),ah=y.f[0]===a.id;Z[y.md][y.i][0]=S.tag-2;S.res[lg]=[[y.f[0],y.f[1],ah?1:3,ah?3:1,y.md]];
-    const hl=F.fanStimmen(a),haeme=hl.some(z=>T.derbyHaeme.some(q=>q.replace('{e}','3:1')===z.text)&&z.name.includes('Fan von'));S.res[lg]=[];
+    const vorS=JSON.stringify(S),hl=F.fanStimmen(a),unberuehrt=JSON.stringify(S)===vorS, /* Prüfung GV: auch auf diesem Weg nichts am Spielstand */
+      haeme=hl.some(z=>T.derbyHaeme.some(q=>q.replace('{e}','3:1')===z.text)&&z.name.endsWith(`(Fan von ${g.sh||g.name})`));S.res[lg]=[];
     // 3. Neuzugang vor zwei Tagen: teuer, dann ohne Ablöse, dann vor drei Wochen
     const p=ev('squad')(a.id)[3];p.seit=abs(S.tag)-2;p.abl=Math.round(ev('erwarteteEinnahmen')(a)*St.teuerAnteil)+1;const teuer=hat(T.zugangTeuer,{n:p.n});
     p.abl=0;const billig=hat(T.zugang,{n:p.n});p.seit=abs(S.tag)-St.transferTage-1;const vorbei=!hat(T.zugang,{n:p.n})&&!hat(T.zugangTeuer,{n:p.n});
-    ok=kanter&&ohneZ&&alt&&haeme&&teuer&&billig&&vorbei;
-    wert=`${a.name}: Kantersieg ${kanter}, ohne Zufall ${ohneZ}, nach fünf Tagen weg ${alt}, Häme ${haeme} (${hl.map(z=>z.name+': '+z.text).join(' | ')}), teurer Neuzugang ${teuer}, Neuzugang ${billig}, nach drei Wochen weg ${vorbei}`;}
+    p.seit=abs(S.tag)-2;p.seitLeihe=p.seit;const nachLeihe=!hat(T.zugang,{n:p.n})&&!hat(T.zugangTeuer,{n:p.n});delete p.seitLeihe;p.seit=undefined; /* Kaufoption gezogen: kein Neuzugang (GV) */
+    ok=kanter&&ohneZ&&alt&&haeme&&unberuehrt&&teuer&&billig&&vorbei&&nachLeihe;
+    wert=`${a.name}: Kantersieg ${kanter}, ohne Zufall ${ohneZ}, Spielstand unberührt ${unberuehrt}, nach Leihe ${nachLeihe}, nach fünf Tagen weg ${alt}, Häme ${haeme} (${hl.map(z=>z.name+': '+z.text).join(' | ')}), teurer Neuzugang ${teuer}, Neuzugang ${billig}, nach drei Wochen weg ${vorbei}`;}
   pruef(ok,'Fanforum: letztes Spiel mit Ergebnis, Häme nach verlorenem Derby, Neuzugang mit Namen, alles nur kurz und ohne Zufall',wert);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

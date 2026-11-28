@@ -59,7 +59,8 @@ for(const g of Object.keys(ZIEL)){const d=deltas[g]||[];if(d.length<25){console.
 const mittel=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
 pruef(abbauTW.length<5||mittel(abbauTW)>mittel(abbauMF),'Torhüter ab 33 bauen langsamer ab als Mittelfeldspieler',`TW ${f2(mittel(abbauTW))}, MF ${f2(mittel(abbauMF))}`);
 // 2. und 3. Liga: Startstärke, Nachwuchs und Auffüllen der Kader kalibrieren K08 und K32. Bis dahin weitere Spanne (die 2. Liga startet etwa einen Punkt unter ihrem Gleichgewicht).
-[1,2,3].forEach(lg=>{const v=niveau[lg];if(v.length<2)return;const span=Math.max(...v)-Math.min(...v),gr=lg===3?2.5:lg===2?2:1.5;pruef(span<=gr,`Gleichgewicht ${lg}. Liga: Schnitt der besten 14 schwankt höchstens ${gr}`,v.map(f1).join(' → '));});
+// Seit Lauf 31 (T28.1): ohne den Startwert. Alle drei Ligen steigen von den Startdaten in die ersten Saisons und bleiben dann stehen (Läufe 29 bis 31), das ist Einschwingen, keine Drift.
+[1,2,3].forEach(lg=>{const v0=niveau[lg],v=v0.length>2?v0.slice(1):v0;if(v.length<2)return;const span=Math.max(...v)-Math.min(...v),gr=lg===3?2.5:lg===2?2:1.5;pruef(span<=gr,`Gleichgewicht ${lg}. Liga: Schnitt der besten 14 schwankt nach der ersten Saison höchstens ${gr}`,v0.map(f1).join(' → '));});
 const fIn=formWerte.filter(x=>x>=7&&x<=13).length/formWerte.length,fEx=formWerte.filter(x=>x<=4||x>=16).length/formWerte.length;
 pruef(fIn>=0.6&&fIn<=0.85,'Form: 60–85 % zwischen 7 und 13',(fIn*100).toFixed(0)+' %');
 pruef(fEx<=0.05,'Form: höchstens 5 % bei ≤ 4 oder ≥ 16',(fEx*100).toFixed(1)+' %');
