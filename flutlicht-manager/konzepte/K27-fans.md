@@ -154,10 +154,13 @@ Aus der Lückenliste (`_luecken.md` L5): Presse und Gerüchte gab es schon (K29)
   - Die Texte zu Entscheidungen und Umfeld sind allgemein gehalten, weil beide Bausteine viele Anlässe haben: Verkäufe, Geldgeber, Investor, Karten. Vom Fan-Gespräch ist nur in den 30 Tagen danach die Rede.
   - Vom 1. Juli bis zum ersten Pflichtspiel kommen die Sommertexte.
   - Die Namen kommen der Reihe nach aus der Liste.
+- **Seit L5b (28.11. spät, popolupo, vorläufig, nur Anzeige):**
+  - Das letzte Pflichtspiel in Liga oder Pokal, bis 3 Tage danach, mit Gegner und Ergebnis (`{g}`, `{e}`): Sieg, Kantersieg ab drei Toren, Remis, Niederlage, Debakel, im Pokal weiter, raus, Pokalsieg und verlorenes Finale. Nach Elfmeterschießen nennt das Ergebnis beides (`fanLetztesSpiel`).
+  - Nach einem Derby der Derbysieg oder, nach einer Niederlage, Häme von einem Fan des Rivalen. Er steht als „(Fan von …)“ im Namen, das Ergebnis aus seiner Sicht.
+  - Der wichtigste Neuzugang der letzten 14 Tage mit Namen, ab 10 % der erwarteten Jahreseinnahmen als teurer Neuzugang. Leihspieler zählen nicht.
+  - Rangfolge: Protest, Derby-Ergebnis, nächstes Derby, letztes Spiel, Neuzugang, dann die Bausteine. Werte in `REGELN.fanstimmung.stimmen` (`spielTage`, `transferTage`, `teuerAnteil`). Test: `tests/fans.js` Nr. L5b.
 - **Noch nicht:**
-  - Stimmen zu einzelnen Spielen mit Ergebnis.
-  - Stimmen zu Transfers mit Namen.
-  - Fans anderer Vereine, etwa Häme nach einem Derby.
+  - Abgänge mit Namen (dafür fehlt eine Liste der Abgänge, der Spielstand merkt sich nur die Zugänge).
   - Eine Wirkung auf Spieler, etwa wenn ein Spieler die Kritik liest.
 
 ### 5.5 Größenordnungen

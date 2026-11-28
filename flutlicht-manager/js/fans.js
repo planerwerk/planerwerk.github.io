@@ -53,16 +53,32 @@ function fanStimmen(t){const St=RFS.stimmen;if(!St||!St.an||!t)return[];const T=
     h=k=>hash32(['fanstimmen',S.seed,S.season,woche,t.id,k].join('|')),th=[],auf=(k,w,ph)=>{if(w>=St.ab)th.push({k,w,ph:ph||{}});};
   if(v<RFS.protestUnter)th.push({k:'protest',w:1e3,ph:{}});
   const g=derbyNaechstes(t,St.derbyTage);if(g!=null)th.push({k:'derby',w:500,ph:{g:S.teams[g].name}});
+  // L5b: das letzte Pflichtspiel mit Ergebnis, nach einem verlorenen Derby Häme von Fans des Rivalen (als Gast), dazu der wichtigste Neuzugang mit Namen
+  const sp=fanLetztesSpiel(t,St.spielTage);
+  if(sp){const ph={g:tn(sp.g),e:sp.e},derby=sp.g<1000&&istDerby(t.id,sp.g),d=sp.tf-sp.tg;
+    if(derby&&!sp.remis)th.push(sp.sieg?{k:'derbySieg',w:600,ph}:{k:'derbyHaeme',w:600,ph:{g:ph.g,e:sp.eG},gast:S.teams[sp.g].sh||S.teams[sp.g].name}); /* Häme mit dem Ergebnis aus Sicht des Rivalen */
+    else th.push({k:sp.pokal?(sp.finale?(sp.sieg?'pokalSieg':'pokalFinale'):sp.sieg?'pokalWeiter':'pokalAus'):sp.remis?'spielRemis':sp.sieg?(d>=3?'spielKantersieg':'spielSieg'):(d<=-3?'spielDebakel':'spielNiederlage'),w:400,ph});}
+  const neu=S.phase==='play'?squad(t.id).filter(p=>p.seit!=null&&!p.leihe&&absTag(S.tag)-p.seit<=St.transferTage).sort((x,y)=>(y.abl||0)-(x.abl||0)||y.str-x.str)[0]:null;
+  if(neu)th.push({k:(neu.abl||0)>=St.teuerAnteil*erwarteteEinnahmen(t)?'zugangTeuer':'zugang',w:300,ph:{n:neu.n}});
   auf(b.erfolg>0?'erfolgPlus':'erfolgMinus',Math.abs(b.erfolg));auf(b.preise>0?'preisePlus':'preiseMinus',Math.abs(b.preise));
   if(b.lieb.length)auf('liebling',b.ident,{n:b.lieb[h('lieb')%b.lieb.length].n});
   const gespr=t.id===S.my&&S.fanG!=null&&absTag(S.tag)-S.fanG<RFS.gespraechTage; // Texte zum Fan-Gespräch nur in den Wochen danach (Prüfung GR1)
   if(b.entscheid<0)auf('entscheidMinus',-b.entscheid);auf((gespr?'gespraech':'umfeld')+(b.umfeld>0?'Plus':'Minus'),Math.abs(b.umfeld));
   const vorSaison=S.phase!=='play'||(t.id===S.my&&!!S.plan&&S.tag<ersterPflichttermin()); // vom 1. Juli bis zum ersten Pflichtspiel auch Sommertexte (Prüfung GR4)
-  const l=th.sort((x,y)=>y.w-x.w).slice(0,St.anzahl).map(x=>fanText(T[x.k],h(x.k),x.ph)),
+  const l=th.sort((x,y)=>y.w-x.w).slice(0,St.anzahl).map(x=>({text:fanText(T[x.k],h(x.k),x.ph),gast:x.gast})),
     fk=vorSaison?'sommer':v>=Z[1]?'gut':v<Z[0]?'mies':'ruhig',f0=h(fk);
-  for(let i=0;l.length<St.anzahl&&i<T[fk].length;i++)l.push(fanText(T[fk],f0+i,{}));
-  const n0=h('name'),N=T.namen;return l.map((text,i)=>({name:N[(n0+i)%N.length],text}));} // Namen der Reihe nach, verschieden, solange anzahl ≤ Zahl der Namen (GR5)
-const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g\}/g,ph.g||'');
+  for(let i=0;l.length<St.anzahl&&i<T[fk].length;i++)l.push({text:fanText(T[fk],f0+i,{})});
+  const n0=h('name'),N=T.namen;return l.map((x,i)=>({name:N[(n0+i)%N.length]+(x.gast?` (Fan von ${x.gast})`:''),text:x.text}));} // Namen der Reihe nach, verschieden, solange anzahl ≤ Zahl der Namen (GR5)
+const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g\}/g,ph.g||'').replace(/\{e\}/g,ph.e||'');
+// Letztes Pflichtspiel des Vereins in der Liga oder im Pokal, höchstens tage Tage her (L5b): Gegner g, Tore tf:tg aus Sicht des Vereins, Ergebnis e als Text.
+// Nach Elfmeterschießen zählt der Sieger, e nennt beides. Nur gelesen, keine Zufallszahl.
+function fanLetztesSpiel(t,tage){if(!t||!S.plan||S.phase!=='play'||!tage)return null;const heute=S.tag,lg=t.lg,Z=S.plan.zeit[lg]||[],F=S.fx[lg]||[];let b=null;
+  (S.res[lg]||[]).forEach(([h,a,hg,ag,md])=>{if(h!==t.id&&a!==t.id)return;const i=(F[md]||[]).findIndex(f=>f[0]===h&&f[1]===a),z=i>=0&&Z[md]&&Z[md][i],d=z?z[0]:null;
+    if(d!=null&&d<=heute&&heute-d<=tage&&(!b||d>b.d))b={d,h,a,hg,ag};});
+  if(S.cup)S.cup.hist.forEach((rd,r)=>{const d=S.plan.pokal[r][0]+(pokalSpaetIst(r,t.id)?1:0),m=rd.find(y=>y[0]===t.id||y[1]===t.id);
+    if(m&&d<=heute&&heute-d<=tage&&(!b||d>b.d))b={d,h:m[0],a:m[1],hg:m[2],ag:m[3],pen:m[4],pokal:true,finale:r===5};});
+  if(!b)return null;const heim=b.h===t.id,tf=heim?b.hg:b.ag,tg=heim?b.ag:b.hg,pen=b.pen?(heim?b.pen:[b.pen[1],b.pen[0]]):null;
+  return{g:heim?b.a:b.h,tf,tg,e:`${tf}:${tg}`+(pen?`, ${pen[0]}:${pen[1]} im Elfmeterschießen`:''),eG:`${tg}:${tf}`+(pen?`, ${pen[1]}:${pen[0]} im Elfmeterschießen`:''),sieg:tf>tg||(!!pen&&pen[0]>pen[1]),remis:tf===tg&&!pen,pokal:!!b.pokal,finale:!!b.finale};}
 // Dein nächstes Ligaspiel in höchstens tage Tagen (ab heute, nach dem heutigen Spiel ab morgen): Nummer des Gegners, wenn es ein Derby ist, sonst null
 function derbyNaechstes(t,tage){if(!t||t.id!==S.my||S.phase!=='play'||!S.plan)return null;const ab=S.gespielt===S.tag?S.tag+1:S.tag;
   for(let d=ab;d<=Math.min(S.plan.ende,ab+tage);d++){const e=meinSpiel(d);if(e&&e.art==='liga'){const f=paarung(e),g=f[0]===S.my?f[1]:f[0];return istDerby(S.my,g)?g:null;}}return null;}

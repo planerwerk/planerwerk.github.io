@@ -99,4 +99,27 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
     ok=nr===g.id&&!!d&&weit===null;wert=`${a.name} gegen ${g.name}: ${nr===g.id?'erkannt':'nicht erkannt'}, Beitrag ${d?d.text:'fehlt'}, in neun Tagen ${weit===null?'noch keiner':'schon einer'}`;}
   pruef(ok,'Fan-Stimmen: Derby in zwei Tagen gibt einen Beitrag mit dem Gegner, in neun Tagen noch nicht',wert);}
 
+// L5b. Mehr im Fanforum (K27 §5.4f, 28.11., noch nie gelaufen): das letzte Spiel mit Gegner und Ergebnis (4:0 als Kantersieg), nach fünf Tagen nicht mehr;
+//      verlorenes Derby: Häme eines Fans des Rivalen mit dem Ergebnis aus seiner Sicht; teurer und billiger Neuzugang mit Namen, nach drei Wochen nicht mehr; ohne Zufallszahl
+{const {F,S,ev}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,dz=ev('istDerby'),tn=ev('tn'),abs=ev('absTag');
+  const a=S.teams.find(x=>x.lg<=3&&S.teams.some(y=>y.id!==x.id&&y.lg===x.lg&&dz(x.id,y.id))),g=a&&S.teams.find(y=>y.id!==a.id&&y.lg===a.lg&&dz(a.id,y.id));
+  let ok=false,wert='kein Derby in einer Liga gefunden';
+  if(a&&g){S.my=a.id;S.phase='play';const lg=a.lg,FX=S.fx[lg],Z=S.plan.zeit[lg];a.fanE=0;a.fanD=0;a.fanU=0;a.fanst=60;
+    const finde=pr=>{for(let md=0;md<FX.length;md++){const i=FX[md].findIndex(pr);if(i>=0)return{md,i,f:FX[md][i]};}return null;},
+      hat=(l,o)=>F.fanStimmen(a).some(y=>l.some(z=>z.replace('{g}',o.g||'').replace('{e}',o.e||'').replace('{n}',o.n||'')===y.text));
+    // 1. Kantersieg gestern gegen einen Verein, der kein Derby-Rivale ist
+    const x=finde(f=>(f[0]===a.id||f[1]===a.id)&&!dz(a.id,f[0]===a.id?f[1]:f[0])),heim=x.f[0]===a.id,og=tn(heim?x.f[1]:x.f[0]);
+    Z[x.md][x.i][0]=S.tag-1;S.res[lg]=[[x.f[0],x.f[1],heim?4:0,heim?0:4,x.md]];
+    const zu=JSON.stringify(S.zufall),kanter=hat(T.spielKantersieg,{g:og,e:'4:0'}),ohneZ=JSON.stringify(S.zufall)===zu;
+    Z[x.md][x.i][0]=S.tag-5;const alt=!hat(T.spielKantersieg,{g:og,e:'4:0'});
+    // 2. Derby vorgestern 1:3 verloren: Häme mit 3:1, der Name nennt den Verein des Rivalen
+    const y=finde(f=>(f[0]===a.id&&f[1]===g.id)||(f[0]===g.id&&f[1]===a.id)),ah=y.f[0]===a.id;Z[y.md][y.i][0]=S.tag-2;S.res[lg]=[[y.f[0],y.f[1],ah?1:3,ah?3:1,y.md]];
+    const hl=F.fanStimmen(a),haeme=hl.some(z=>T.derbyHaeme.some(q=>q.replace('{e}','3:1')===z.text)&&z.name.includes('Fan von'));S.res[lg]=[];
+    // 3. Neuzugang vor zwei Tagen: teuer, dann ohne Ablöse, dann vor drei Wochen
+    const p=ev('squad')(a.id)[3];p.seit=abs(S.tag)-2;p.abl=Math.round(ev('erwarteteEinnahmen')(a)*St.teuerAnteil)+1;const teuer=hat(T.zugangTeuer,{n:p.n});
+    p.abl=0;const billig=hat(T.zugang,{n:p.n});p.seit=abs(S.tag)-St.transferTage-1;const vorbei=!hat(T.zugang,{n:p.n})&&!hat(T.zugangTeuer,{n:p.n});
+    ok=kanter&&ohneZ&&alt&&haeme&&teuer&&billig&&vorbei;
+    wert=`${a.name}: Kantersieg ${kanter}, ohne Zufall ${ohneZ}, nach fünf Tagen weg ${alt}, Häme ${haeme} (${hl.map(z=>z.name+': '+z.text).join(' | ')}), teurer Neuzugang ${teuer}, Neuzugang ${billig}, nach drei Wochen weg ${vorbei}`;}
+  pruef(ok,'Fanforum: letztes Spiel mit Ergebnis, Häme nach verlorenem Derby, Neuzugang mit Namen, alles nur kurz und ohne Zufall',wert);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

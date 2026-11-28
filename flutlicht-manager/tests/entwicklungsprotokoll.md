@@ -290,6 +290,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 28.11.2026 spät: L5b Mehr im Fanforum (Zweig `mitarbeit/popolupo-l5b-fanforum`, auf l4b-investor-ki 5fb5f0a)
+
+Nur Anzeige wie L5: nichts im Spielstand, keine Zufallszahl, keine Wirkung. In Lauf 31 ändert sich keine Zahl.
+- Bis 3 Tage nach einem Pflichtspiel ein Beitrag mit Gegner und Ergebnis: Sieg, Kantersieg, Remis, Niederlage, Debakel, im Pokal weiter, raus, Pokalsieg, verlorenes Finale.
+- Nach einem verlorenen Derby schreibt ein Fan des Rivalen, „(Fan von …)“, mit dem Ergebnis aus seiner Sicht. Nach einem gewonnenen Derby feiert deine Kurve.
+- Der wichtigste Neuzugang der letzten 14 Tage mit Namen, teure Neuzugänge mit eigenen Texten.
+
+**Bitte, wenn die Maschine frei ist:** `fans` (neu L5b, L5 und L5 Derby sollen grün bleiben).
+
 ### 28.11.2026 spät: L4b Investoren bei Computer-Vereinen (Zweig `mitarbeit/popolupo-l4b-investor-ki`, auf k13l-pokaltage f2e4bf2)
 
 Hinter demselben Schalter wie dein Investor (`REGELN.finanzen.investor.an`, aus). In Lauf 31 ändert sich also keine Zahl. Die Konten sind seit Lauf 30 grün, darum jetzt (vorläufig, ohne Rückfrage).

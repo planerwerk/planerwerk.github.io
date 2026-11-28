@@ -91,7 +91,7 @@ Steht nur als „später denkbar“ in K02. Ausgliederung, Investor mit Geld geg
 
 Es gibt Presse und Gerüchte (K29), aber keine Fan-Stimmen im Netz. Möglich wäre eine kurze Liste von Fan-Beiträgen als Ansicht der Fanstimmung (K27), ohne neue Spielwirkung.
 
-**Gebaut am 28.11. (popolupo, vorläufig, entschieden ohne Rückfrage):** „Aus dem Fanforum“ in der Fan-Karte im Stadion. Drei Beiträge je Woche nach den Bausteinen der Fanstimmung, dazu Protest, Derby und Publikumslieblinge mit Namen. Sie haben keine Wirkung, liegen nicht im Spielstand und ziehen keine Zufallszahlen. Einzelheiten in K27 §5.4f, Test in `tests/fans.js` Nr. L5.
+**Gebaut am 28.11. (popolupo, vorläufig, entschieden ohne Rückfrage):** „Aus dem Fanforum“ in der Fan-Karte im Stadion. Drei Beiträge je Woche nach den Bausteinen der Fanstimmung, dazu Protest, Derby und Publikumslieblinge mit Namen. Sie haben keine Wirkung, liegen nicht im Spielstand und ziehen keine Zufallszahlen. Einzelheiten in K27 §5.4f, Test in `tests/fans.js` Nr. L5. Seit L5b (28.11. spät) auch Beiträge zum letzten Spiel mit Ergebnis, Häme der Rivalen nach einem Derby und Neuzugänge mit Namen.
 
 ### L6 Schriften von Google-Servern
 

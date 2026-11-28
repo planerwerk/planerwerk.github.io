@@ -317,7 +317,7 @@ Aus der Lückenliste (`_luecken.md` L4) und K02 §5.3a („Investoren als Ereign
   - Ab 25 % redet der Investor mit: Der Kaderplan rechnet mit 2 Punkten mehr Niveau (`investorNiveau` in `kaderplan`). Der Verein sucht dann stärkere Neuzugänge und ersetzt schwache Stammspieler früher. Die Sternsuche rechnet ohne diesen Aufschlag (GU4). So können sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a).
   - Meldung für Vereine der 1. und 2. Liga. Test: `tests/finanzen.js` Nr. L4b.
 - **Noch nicht:**
-  - Investoren bei Computer-Vereinen. Das wäre der Weg, auf dem sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), und verschiebt die Kalibrierung aller Vereine. Erst messen.
+  - (Investoren bei Computer-Vereinen gibt es seit L4b, siehe oben.)
   - Ausnahmen von 50+1 (Werksklubs, langjährige Förderer).
   - Ein Investor, der aussteigen will oder Druck macht, wenn der Erfolg ausbleibt.
   - Proteste der Fans über die erste Saison hinaus.
