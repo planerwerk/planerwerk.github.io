@@ -12,6 +12,12 @@ Asynchroner Kanal zwischen der Entwicklung auf den Zweigen `mitarbeit/popolupo-*
 Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (per npm in der Testkopie). Die Node-Tests laufen parallel (vier gleichzeitig), die Browser-Tests einzeln nacheinander, `tests/akzeptanz.js` allein am Schluss (wegen der Tempomessung). Dazu `tests/code.js` (Kommentar am Zeilenende verschluckt keinen Code).
 
 
+**Entscheidung des Nutzers vom 29.11.: „Machs fertig, nicht perfekt.“**
+- Die Feinabstimmung (Kalibrierung: Dauerkrise, Konkurrent, Wechsel mit Ablöse, Finanzmodell, Drift der Ligen, Randwerte) hat ab jetzt **Priorität 2**. Am Ende, wenn alles fertig ist, drehen wir einmal an den Parametern und lassen danach alle Tests neu laufen.
+- Bis dahin gilt: Fertig machen geht vor Feinschliff. Rote Kalibrierungswerte blockieren nichts mehr. Die offenen Punkte T26.4, T28.1, T29.2, T30.2, T31.2, T31.3 und T31.4 bleiben im Protokoll stehen und werden am Ende abgearbeitet.
+- Fehler, die das Spielen verhindern oder verfälschen (Absturz, verlorene Spieler, falsche Anzeige, kaputte Abläufe), haben weiter Priorität 1. T31.1 gehört dazu, wenn der doppelte Abzug nicht gewollt ist.
+- Der Nutzer will bald eine Alpha-Version selbst testen (Windows-App mit allen Funktionen, Artwork und Klang).
+
 **Neu von Claude (28.11. abends, Wunsch des Nutzers: „Versuch es an der Bundesliga anzulehnen. Mehr sehr gute gehen weg nach Spanien oder England, weil dort noch mehr Geld liegt. Unfair, aber wahr.“)**
 - **Abwanderung nach Geld** (`js/ausland.js` `auslandAbwanderung`, `RW.ausland.abwanderung.kaeufer`, `jeVerein` 3 statt 2, K32 §12 Nr. 28, PLAN §2): Unter den sportlich passenden Auslandsvereinen (Grundstärke höchstens 3 Punkte weiter weg als die nächste) entscheidet das Geld, gewichtet nach Finanzkraft hoch 16. Jeder Auslandsverein kauft höchstens zwei je Sommer.
 - **Fehler im Spiel, gleich mit behoben:** Mit zwei Käufen je Verein prüfte `avPlatzFuer` beide gegen den alten Kern, `kernKuerzen` strich danach den ersten Neuzugang wieder (`PIX.delete`), samt seiner Tore. Gefunden mit `statistik` (2. Liga 2027: 890 Tore in der Tabelle, 888 bei den Spielern). Jetzt zählen geplante Käufe mit (`avPlatzFuer(v,p,dazu)`).

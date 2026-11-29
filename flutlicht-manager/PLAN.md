@@ -396,7 +396,7 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - die Windows-App (`desktop/`);
    - Welle 5 vollständig: Farben hell und dunkel, Kacheln, die eigene Schrift Flutlicht Display, Artwork (Wappen, Gesichter, Startbildschirm, Sequenzen für Tor, Einlauf, Titel, Saisonwechsel und Abpfiff) und Klang;
    - seit dem 28.11. die Lücken L5 (Fan-Stimmen im Netz) und L4 (Investor und 50+1, der Schalter ist aus).
-2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 29 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 29 sind diese Werte vorläufig gesetzt, Lauf 30 prüft sie:
+2. **Priorität 2 seit dem 29.11.** (Entscheidung des Nutzers: „Machs fertig, nicht perfekt“): die Kalibrierung. Am Ende einmal alle Parameter abstimmen, danach alle Tests neu. Bis dahin gehen Fertigstellen und Fehler, die das Spielen stören, vor. Bisher lief: die Kalibrierung mit dem Tester. Die Läufe 1 bis 29 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 29 sind diese Werte vorläufig gesetzt, Lauf 30 prüft sie:
    - Konten der Computer-Vereine;
    - Drift der 2. Liga;
    - Kabine (Dauerkrise, Konkurrent);
