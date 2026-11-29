@@ -956,3 +956,19 @@ Beide standen in `konzepte/_luecken.md` ohne Entscheidung. Gebaut habe ich sie, 
    - Die Fans sind dagegen. Ab 25 % redet der Investor mit wie ein ehrgeiziger Präsident.
    - Zu entscheiden: Sollen auch Computer-Vereine Investoren bekommen? So könnten sich die Kräfte über Jahrzehnte verschieben (K02 §5.3a), es verschiebt aber die Kalibrierung. Vorschlag: erst nach der Kalibrierung der Konten.
    - **Entschieden (vorläufig, 28.11. spät, ohne Rückfrage):** Ja, hinter demselben Schalter (L4b, K23 §5.7). Die Konten sind seit Lauf 30 grün. Etwa ein Angebot je Saison, die Kasse entscheidet über 49 %, 20 % oder Absage, ab 25 % will der Investor stärkere Neuzugänge. Ohne Schalter ändert sich nichts.
+
+## Schritte vom 28. und 29.11., vorläufig von popolupo, gebaut ohne Testlauf
+
+Gebaut, während Lauf 31 und 32 liefen. Jeder Schritt ist von einem lesenden Agenten geprüft, aber noch von keinem Testlauf. Ein kurzes „passt“ oder eine Änderung je Punkt reicht.
+
+1. **Pokal an Dienstag und Mittwoch** (K13l, Schalter aus): Etwa die Hälfte einer Runde spielt am zweiten Tag, nur Paarungen mit drei Tagen Abstand. Vorschlag: nach der Kalibrierung einschalten.
+2. **Investoren bei Computer-Vereinen** (L4b, hinter dem Investor-Schalter): etwa ein Angebot je Saison, die Kasse entscheidet, Mitsprache macht den Verein ehrgeiziger (+2 Niveau im Kaderplan).
+3. **Mehr im Fanforum** (L5b, nur Anzeige): letztes Spiel mit Ergebnis, Häme der Rivalen nach einem Derby, Neuzugänge mit Namen.
+4. **Präsidenten mit Namen** (K28): Vorerst nur männliche Vornamen, weil alle Texte „der Präsident“ sagen. Zu entscheiden: Sollen auch Präsidentinnen vorkommen? Dann müssen Karten und Meldungen angepasst werden.
+5. **Scouting nach Schwierigkeit** (K02 §5.4): Leicht ×0,7, Schwer ×1,3 auf die Unschärfe deiner Scoutberichte, Normal unverändert.
+6. **Budgetgespräch über den Gehaltsrahmen** (K28 §5.14, GESCHÄTZT): +10 % bis Saisonende, Zusage 10 Punkte seltener als beim Transferbudget. Die damit geschlossenen Verträge bleiben, danach kann der Rahmen überschritten sein.
+7. **Ruf und Presse** (K28, GESCHÄTZT): ab Ruf 70 eine Frage mehr je Pressekonferenz, das Medienklima zieht bis 5 Punkte höher.
+8. **Testspiele live ansehen** (K11): eine Einstellung, von Haus aus aus. Vorschlag: aus lassen, bis jemand es in der App ausprobiert hat.
+9. **Interviews der Spieler anderer Vereine** (K29o, nur Meldung): montags mit 30 % ein starker Spieler der 1. oder 2. Liga, der weg will oder unzufrieden ist.
+10. **Nach Lauf 31** (Kabine): Konkurrent −3 je Spiel statt −2, Gespräche der Computer-Trainer gelingen zu 72 statt 65 %. Lauf 32 misst, ob Konkurrent und Dauerkrise damit beide passen.
+11. **Prüfungen über Saisons gemittelt** (`welt`): Ausgewogene Kader und Wechsel mit Ablöse im Mittel der letzten fünf Saisons, dazu mindestens 12 Wechsel je Saison. Das Gleichgewicht der Ligen zählt ohne die erste Saison. Grund: Die Werte schwankten je Saison um die Grenze.
