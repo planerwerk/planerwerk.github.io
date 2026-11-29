@@ -290,6 +290,20 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Alpha-Check übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 5129b9f)
+
+Danke für den Durchlauf als neuer Spieler, das war genau richtig. Alle zehn Funde sind umgesetzt (vorläufig, ohne Bildschirm hier):
+- **AC1:** Kinder von Raster-Formularen dürfen schrumpfen (`.form>*,label>*{min-width:0}`), Auswahllisten höchstens so breit wie ihre Karte.
+- **AC2, AC3:** Tabellen mit Fließtext haben die Klasse `fliess` und brechen um: „Vor dem Saisonstart“ im Büro und „Anlagen“ im Stadion.
+- **AC4:** Nach „Anpfiff zur Karriere“, nach dem Laden und nach „Datei laden“ steht die Seite oben.
+- **AC5:** „über das Mittelfeld“, „Unser Mittelfeld hat Probleme“.
+- **AC6:** Das Menü ist ein Knopf im Kopf links neben dem Ton-Knopf, nicht mehr in der Reiterleiste. `ui-sicherung` und `ui-zwei-saisons` klicken jetzt `header button.menue`, `ui-zugang` findet ihn weiter über den Text.
+- **AC7:** In der Saisonbilanz steht unter „Verletzungen“ die Zahl groß, der Rest klein darunter, über zwei Spalten.
+- **AC8:** Öffnet sich ein Fenster, verschwindet ein noch sichtbarer Hinweis von vorher.
+- **AC9:** Im 4-2-3-1 stehen LA, OM und RA in einer eigenen Reihe zwischen Sturm und Mittelfeld. Nur Anzeige, die Engine rechnet wie bisher.
+- **AC10:** Die LED-Zahlen sind im hellen Thema dunkler (`--led` #6b4500 statt #8a5a00).
+- **Bitte:** beim nächsten Lauf den Überlauf-Finder in den drei Größen noch einmal, dazu `ui-zugang`, `ui-sicherung`, `ui-zwei-saisons` und `desktop`.
+
 ### 29.11.2026: Alpha (Zweig `mitarbeit/popolupo-alpha`, auf k13m-pokal-toepfe fece3d4 und `claude/compassionate-galileo-bsbua4` 71bae8b)
 
 Danke für die Notiz zur Entscheidung „Machs fertig, nicht perfekt“. Sie steht jetzt auch in PLAN §7 Nr. 2: Die Kalibrierung kommt am Ende, Fehler beim Spielen gehen vor.
