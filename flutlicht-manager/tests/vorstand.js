@@ -195,6 +195,22 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
     meldung=S.news.some(x=>String(x.t).includes(n0)&&String(x.t).includes(n1)),buero=String(ev('V').buero).includes('praesidentName(t)'); /* das Büro braucht die Oberfläche, darum nur der Aufruf im Quelltext */
   pruef(fest&&verschieden&&n1!==n0&&meldung&&buero,'Präsidenten mit Namen: fest je Verein, verschieden, nach der Abwahl ein neuer, Meldung mit beiden, Büro mit dem neuen',
     `${n0} → ${n1}, ohne Zufall ${fest}, verschieden ${nv} von ${alle.length}, Meldung ${meldung}, Büro ${buero}`);}
+// 17c. Kandidat mit Programm (K28 §5.15, 29.11., noch nie gelaufen): Der Gegenkandidat im Büro ist der, der bei einer Abwahl käme; Programm nach seinen Werten;
+//      Stand heute nach der Chance; nur in der Saison der Wahl und nicht nach einer Entlassung; ohne Zufallszahl; die Meldung zur Wiederwahl nennt ihn
+{const w=welt(),{S,F,ev}=w,t=ev('myT()'),nm=ev('praesidentName'),hf=ev('herausforderer'),prog=F.kandidatProgramm;
+  const p1=prog({ehrgeiz:20,sparsam:20,geduld:1}),p2=prog({ehrgeiz:1,sparsam:1,geduld:20}),p3=prog({ehrgeiz:10,sparsam:10,geduld:10});
+  const programm=/Titel/.test(p1)&&/Sparkurs/.test(p1)&&/schnelle Erfolge/.test(p1)&&/, .* und /.test(p1)&&/Ruhe/.test(p2)&&/mehr Geld/.test(p2)&&/Geduld/.test(p2)&&/Schritt für Schritt/.test(p3)&&!/ und /.test(p3);
+  while(ev('wahlFaellig')(t,S.season))S.season++;const nicht=F.kandidatText(t)==='';
+  while(!ev('wahlFaellig')(t,S.season))S.season++;
+  const zu=JSON.stringify(S.zufall),h=nm(hf(t)),txt=F.kandidatText(t),ohneZufall=JSON.stringify(S.zufall)===zu&&h!==nm(t),
+    anzeige=txt.includes(h)&&txt.includes(prog(F.praesident(hf(t))))&&String(F.wahlText(t)).includes(h);
+  S.fired=true;const entlassen=F.kandidatText(t)==='';S.fired=false;
+  w.W.ev('wahlChance=function(){return 0.9;}');const klar=F.kandidatText(t).includes('klar vorn');
+  w.W.ev('wahlChance=function(){return 0.3;}');const hinten=F.kandidatText(t).includes('Herausforderer liegt vorn');
+  w.W.ev('wahlChance=function(){return 1;}');S.news=[];F.praesidentenWahlen(null);const wieder=S.news.some(x=>String(x.t).includes('wiedergewählt')&&String(x.t).includes(h));
+  w.W.ev('wahlChance=function(){return 0;}');F.praesidentenWahlen(null);const neu=nm(t)===h;
+  pruef(programm&&nicht&&ohneZufall&&anzeige&&entlassen&&klar&&hinten&&wieder&&neu,'Kandidat mit Programm: Gegenkandidat im Büro ist der spätere Präsident, Programm nach Werten, Stand heute, Meldung zur Wiederwahl',
+    `Programm ${programm} („${p1}“ / „${p2}“ / „${p3}“), außerhalb der Wahlsaison leer ${nicht}, ohne Zufall ${ohneZufall}, Anzeige ${anzeige}, entlassen leer ${entlassen}, klar ${klar}, Herausforderer vorn ${hinten}, Meldung ${wieder}, gewählt ${neu}`);}
 
 // 18. Vorstand senkt von sich aus (K28 §5.9, U12k): mindestens 6 Plätze hinter dem Ziel und ein geduldiger Präsident → Ziel um 1 schlechter, ohne Antrag und ohne Budgetabzug,
 //     der Vorschlag rückt mit; ungeduldig oder nur 4 Plätze dahinter → Antrag wie bisher

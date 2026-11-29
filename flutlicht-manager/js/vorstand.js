@@ -251,16 +251,28 @@ function wahlChance(t,sm){const W=RV.praesident.wahl,r=table(t.lg).find(x=>x.id=
     if([...(sm.up||[]),...(sm.up3||[]),...(sm.up4||[])].includes(id)||relAuf(sm.rel,sm.rw)||relAuf(sm.rel2,sm.rw2))c+=W.aufstieg;
     if([...(sm.down||[]),...(sm.down2||[]),...(sm.down3||[])].includes(id)||relAb(sm.rel,sm.rw)||relAb(sm.rel2,sm.rw2))c+=W.abstieg;}
   return clamp(c,W.grenzen[0],W.grenzen[1]);}
+// Kandidat mit Programm (K28 §5.15, 29.11., popolupo, vorläufig): Der Herausforderer ist der Präsident, der bei einer Abwahl käme (prw + 1, gleicher Name und gleiche Werte).
+// Nur Anzeige, ohne Zufallszahl und ohne Wirkung. praesident und praesidentName brauchen nur id und prw.
+const herausforderer=t=>({id:t.id,prw:(t.prw||0)+1});
+function kandidatProgramm(p){const K=RV.praesident.wahl.kandidat,s=[p.ehrgeiz>=RV.nebenziele.ehrgeizigAb?'will um Titel und Pokale mitspielen':p.ehrgeiz<=RV.zielgespraech.tief.ruhigBis?'verspricht Ruhe und kleine Schritte':'will den Verein Schritt für Schritt voranbringen'];
+  if(p.sparsam>=K.sparsamAb)s.push('kündigt einen Sparkurs an');else if(p.sparsam<=K.investiertBis)s.push('will mehr Geld in die Mannschaft stecken');
+  if(p.geduld<=RV.ruf.ungeduldig)s.push('verlangt schnelle Erfolge vom Trainer');else if(p.geduld>=RV.ruf.geduldig)s.push('setzt auf Geduld mit dem Trainer');
+  return s.length>1?`${s.slice(0,-1).join(', ')} und ${s[s.length-1]}`:s[0];}
+// Stand heute nach wahlChance: in der Saison ohne Auf- und Abstieg, nach dem Saisonende mit der Bilanz (S.summary), die auch die Wahl nimmt
+function wahlLage(t){const L=RV.praesident.wahl.kandidat.lage,c=wahlChance(t,S.phase==='play'?null:S.summary);
+  return c>=L[0]?'Der Präsident liegt klar vorn':c>=L[1]?'Der Präsident liegt leicht vorn':c>=L[2]?'Die Wahl ist offen':'Der Herausforderer liegt vorn';}
+// Büro (über wahlText): nur in der Saison, an deren Ende gewählt wird, bis zum Saisonwechsel
+function kandidatText(t){if(S.fired||!wahlFaellig(t,S.season))return'';const h=herausforderer(t);return` Gegenkandidat ist ${esc(praesidentName(h))}. Er ${kandidatProgramm(praesident(h))}. ${wahlLage(t)}.`;}
 // Saisonwechsel (saison.js newSeasonLauf, vor Auf- und Abstieg): Wahl bei allen Vereinen, bei denen sie fällig ist, eigener Strom je Verein und Saison.
 // Bei dir: Meldung, ein neuer Präsident kennt dich nicht (Vertrauen rückt Richtung 50). Rückgabe: Zahl der neuen Präsidenten.
 function praesidentenWahlen(sm){const W=RV.praesident.wahl;let n=0;
   S.teams.forEach(t=>{if(!aktiv(t)||!wahlFaellig(t,S.season))return;const c=wahlChance(t,sm),bleibt=mitStrom(strom('praesidentWahl',S.season,t.id),()=>R()<c),alt=praesidentName(t);
     if(!bleibt){t.prw=(t.prw||0)+1;n++;}if(t.id!==S.my||S.fired)return; /* entlassen: keine Meldung, kein Vertrauen (DQ7) */
-    if(bleibt)news(`Mitgliederversammlung: Präsident ${alt} wird wiedergewählt. Er ist ${praesidentText(t)}.`);
+    if(bleibt)news(`Mitgliederversammlung: Präsident ${alt} wird gegen ${praesidentName(herausforderer(t))} wiedergewählt. Er ist ${praesidentText(t)}.`); /* Herausforderer wie im Büro (K28 §5.15) */
     else{S.trust=clamp(50+(S.trust-50)*W.vertrauen,0,100);news(`Mitgliederversammlung: Präsident ${alt} wird abgewählt. Der neue Präsident ${praesidentName(t)} ist ${praesidentText(t)}${praesident(t).ehrgeiz>=RV.nebenziele.ehrgeizigAb?' und ehrgeizig':''}. Er muss sich erst ein Bild von dir machen.`,'bad');}});
   return n;}
 // Anzeige im Büro (Karte Saisonziel)
-function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}`;}
+function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}${kandidatText(t)}`;}
 
 // ---------- Budgetgespräch (K28, K15 §12 Nr. 20, U12l) ----------
 // S.bg = {s, tid, ok (1 zugesagt, 0 abgelehnt), art}: einmal je Saison und Verein, nur während der Saison, Bereich zielgespraech. Zugesagt: Transferbudget × (1 + plus) bis Saisonende.
