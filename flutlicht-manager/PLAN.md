@@ -397,6 +397,15 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - Welle 5 vollständig: Farben hell und dunkel, Kacheln, die eigene Schrift Flutlicht Display, Artwork (Wappen, Gesichter, Startbildschirm, Sequenzen für Tor, Einlauf, Titel, Saisonwechsel und Abpfiff) und Klang;
    - seit dem 28.11. die Lücken L5 (Fan-Stimmen im Netz) und L4 (Investor und 50+1, der Schalter ist aus);
    - seit dem 28.11. abends K13l, der Pokal an Dienstag und Mittwoch (Schalter aus). Damit ist K13 vollständig.
+   - seit dem 28./29.11., noch ohne Testlauf und jeweils von einem lesenden Agenten geprüft:
+     - L4b Investoren auch bei Computer-Vereinen (hinter dem Investor-Schalter);
+     - L5b mehr im Fanforum (letztes Spiel, Häme der Rivalen, Neuzugänge);
+     - Präsidenten mit Namen;
+     - Scouting-Spannen nach Schwierigkeit (Leicht genauer, Schwer unschärfer);
+     - Budgetgespräch auch über den Gehaltsrahmen;
+     - Ruf und Presse (eine Frage mehr, besseres Medienklima für bekannte Trainer);
+     - Testspiele live ansehen (Einstellung, von Haus aus aus);
+     - Interviews der Spieler anderer Vereine als Hinweis auf Wechselkandidaten.
 2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 31 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 31 sind diese Werte vorläufig gesetzt, Lauf 32 prüft sie:
    - Kabine: Konkurrent mit −3 je Spiel, Gespräche der Computer-Trainer zu 72 %, Dauerkrise;
    - Wechsel mit Ablöse und Ausgewogene Kader im Mittel der letzten fünf Saisons;
