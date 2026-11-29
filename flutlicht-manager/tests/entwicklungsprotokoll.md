@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: W5c5 Kacheln in Kader und Stab (Zweig `mitarbeit/popolupo-w5c5-kacheln`, auf k28-wahlempfehlung ebe54c8)
+
+- Kader: oben vier Kacheln (Zahl und Altersschnitt, Ausfälle, Verträge zum Saisonende, Gehälter gegen den Rahmen des Vorstands).
+- Stab: besetzte Rollen, Gehälter, auslaufende Verträge, vereinslose Mitarbeiter mit Link zur Liste.
+- Nur Anzeige, keine Zahl im Spiel ändert sich.
+- **Bitte:** `ui-zugang` (neuer Fall nach der Kachelfläche im Büro). Gern auch ein Blick in der App, ob die Zeilen gut aussehen.
+
 ### 29.11.2026: Wahlempfehlung (Zweig `mitarbeit/popolupo-k28-wahlempfehlung`, auf k28-kandidat 259f87a)
 
 - Vor der Präsidentenwahl kannst du im Büro den Präsidenten oder den Gegenkandidaten öffentlich unterstützen, einmal je Wahl.
