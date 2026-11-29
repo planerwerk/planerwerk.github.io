@@ -123,11 +123,11 @@ function kaderKacheln(t,sq){const n=sq.length,out=sq.filter(p=>!avail(p)),exp=sq
   return`<div class="kacheln">${kachel({titel:'Kader',icon:'team',wert:`${n} Spieler`,sub:n?`Altersschnitt ${de(alter,1)} Jahre`:'keine Spieler',status:n<18?'achtung':undefined})}
   ${kachel({titel:'Ausfälle',icon:'medizin',wert:out.length,sub:out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':''):'Alle einsatzbereit',status:out.length?'achtung':'gut'})}
   ${kachel({titel:'Verträge',icon:'termin',wert:exp.length,sub:exp.length?(exp.length===1?'Vertrag endet zum Saisonende':'Verträge enden zum Saisonende'):'Kein Vertrag endet zum Saisonende',status:exp.length?'info':undefined})}
-  ${kachel({titel:'Gehälter',icon:'lohn',wert:`${Math.round(ra*100)} %`,sub:`des Rahmens von ${fmt(gehaltsRahmen(t))}`,status:ra>RFP.budget.sperreAb?'kritisch':ra>1?'achtung':'gut'})}</div>`;}
+  ${kachel({titel:'Gehälter',icon:'lohn',wert:`${Math.round(ra*100)} %`,sub:`Kader und Stab, Rahmen ${fmt(gehaltsRahmen(t))}`, /* gehaltsSumme zählt den Stab mit (Prüfung HD1) */status:ra>RFP.budget.sperreAb?'kritisch':ra>1?'achtung':'gut'})}</div>`;}
 function stabKacheln(eig,fehlt,frei){const ende=eig.filter(x=>x.ct<=1).length;
   return`<div class="kacheln">${kachel({titel:'Trainerstab',icon:'team',wert:`${eig.length} Mitarbeiter`,sub:fehlt.length?`${fehlt.length} ${fehlt.length===1?'Rolle':'Rollen'} nicht besetzt`:'Alle Rollen besetzt',status:fehlt.length?'achtung':'gut'})}
   ${kachel({titel:'Gehälter',icon:'lohn',wert:fmt(stabGehaelter(S.my)),sub:'pro Jahr, anteilig je Ligaspiel'})}
-  ${kachel({titel:'Verträge',icon:'termin',wert:ende,sub:ende?(ende===1?'Vertrag läuft noch höchstens ein Jahr':'Verträge laufen noch höchstens ein Jahr'):'Kein Vertrag läuft bald aus',status:ende?'info':undefined})}
+  ${kachel({titel:'Verträge',icon:'termin',wert:ende,sub:ende?(ende===1?'Vertrag endet zum Saisonende':'Verträge enden zum Saisonende'):'Kein Vertrag endet zum Saisonende', /* wie beim Kader (Prüfung HD2) */status:ende?'info':undefined})}
   ${kachel({titel:'Markt',icon:'transfer',wert:frei.length,sub:frei.length===1?'vereinsloser Mitarbeiter':'vereinslose Mitarbeiter',link:frei.length?{text:'Ansehen',onclick:"document.getElementById('stabmarkt').scrollIntoView()"}:undefined})}</div>`;}
 V.kader=()=>{const sq=squad(S.my).sort(SORTS[SORT]),xi=new Set(myXI()),pay=sq.reduce((s,p)=>s+p.sal,0);
   return`${kaderKacheln(myT(),sq)}<div class="card" style="margin-top:14px"><div class="row between"><h2>Kader (${sq.length} Spieler)</h2><label>Sortieren <select id="sortsel" onchange="SORT=this.value;render()">${Object.keys(SORTS).map(k=>`<option value="${k}" ${k===SORT?'selected':''}>${SORTL[k]}</option>`).join('')}</select></label></div>

@@ -3418,3 +3418,12 @@ Ein Agent hat 0962edf gelesen. Keine hohen oder mittleren Befunde: Die vier Fäl
 | HC1 | **Niedrig, Meldung:** Gewann der unterstützte Gegenkandidat, war die Meldung rot und sagte „Er muss sich erst ein Bild von dir machen. Er weiß, dass du ihn unterstützt hast.“ Jetzt grün, wenn dein Kandidat gewinnt, rot, wenn er verliert, und der neue Präsident „rechnet mit dir“. Der Test prüft das. | ✅ behoben |
 | HC2 | **Niedrig, Sprache:** Bei kleinem Ruf stand „um 1 Punkte“ oder „um 0 Punkte“. Jetzt „1 Punkt“, unter einem Punkt „Dein Ruf ist zu klein, um die Wahl zu verschieben“. | ✅ behoben |
 | HC3 | **Hinweis:** Die Stärke rechnet mit dem Ruf am Tag der Wahl, nach der Ruf-Bilanz des Saisonendes. Gewollt, steht jetzt im Konzept und im Hinweis. | ✅ dokumentiert |
+
+## HD. Prüfung der Kacheln in Kader und Stab, W5c5 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 3d4806f gelesen. Keine hohen oder mittleren Befunde: Alle Hilfsfunktionen sind da, kein NaN bei leerem Kader, Rahmen 0 oder Spielstand ohne Stab, Vertragsende wie im Büro, der Link zum Markt passt, der Test in `ui-zugang` sollte grün werden.
+
+| # | Befund | Status |
+|---|---|---|
+| HD1 | **Niedrig:** Die Kachel „Gehälter“ im Kader rechnet wie die Finanzen den Stab mit (Gehaltssumme gegen den Rahmen), die Zeile unter der Kadertabelle nur die Spieler. Die Kachel sagt jetzt „Kader und Stab“. | ✅ behoben |
+| HD2 | **Niedrig, Sprache:** Beim Stab hieß es „läuft noch höchstens ein Jahr“, gemeint ist das Saisonende. Jetzt wie beim Kader. | ✅ behoben |
