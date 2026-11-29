@@ -389,7 +389,14 @@ engine:{
 5. **Abseits** zählt nur als Statistik und als „Tor aberkannt“, ohne Taktik (Abseitsfalle vielleicht in K06).
 6. **Heimvorteil** niedriger als heute (×1,03 statt ×1,04/1,03), weil er in den letzten Jahren gesunken ist. Kalibrierung in K02 entscheidet den Endwert. *Nach Kalibrierung und Akzeptanztests (U3): ×1,03, siehe §13.*
 
-**Noch zu recherchieren:** Fouls und Torschüsse pro Spiel, Endwerte für den Torschnitt der 2. und 3. Liga.
+**Recherche 29.11.2026** (Zahlen selbst aus Saisonsummen gerechnet):
+- **Torschüsse, 1. Liga 2024/25:** Spitze Leverkusen 499 und Dortmund 482 in 34 Spielen, also etwa 14,5 je Team und Spiel ([bundesliga.com, Statistiken](https://www.bundesliga.com/de/bundesliga/statistiken/clubs/2024-2025)). Der Ligaschnitt liegt darunter, grob 12 bis 13 je Team. Der Überschlag weiter oben (zusammen etwa 24 Schüsse bei zwei gleich starken Teams) passt dazu.
+- **Fouls, 1. Liga 2024/25:** von Bayern 282 (8,3 je Spiel) bis Union 401 (11,8 je Spiel) ([bundesliga.com, Fouls](https://www.bundesliga.com/de/bundesliga/statistiken/clubs/fouls/2024-2025)), also etwa 20 je Spiel für beide Teams zusammen.
+- **Torschnitt 3. Liga 2025/26:** 1.219 Tore in 380 Spielen, 3,21 je Spiel ([DFB-Datencenter](https://datencenter.dfb.de/datencenter/ranglisten/3-liga/2025-26)). Liegt im Zielband 2,8 bis 3,4.
+- **Torschnitt 2. Liga 2024/25:** 17 von 18 Vereinen zusammen 847 Tore ([bundesliga.com, Tore](https://www.bundesliga.com/de/2bundesliga/statistiken/clubs/tore/2024-2025)), mit dem fehlenden Verein (vermutlich der HSV) also etwa 3,0 je Spiel. Geschätzt, liegt im Zielband.
+- Damit sind die Zielbänder in §10 bestätigt. Fouls und Torschüsse misst das Spiel bisher nicht als eigene Zielwerte, darum ändert sich nichts.
+
+**Noch zu recherchieren:** nichts mehr aus diesem Abschnitt.
 
 ## 13. Umsetzung U3 (8. November 2026)
 

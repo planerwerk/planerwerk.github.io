@@ -224,7 +224,12 @@ medizin:{
     - Rückfall nach Zerrung 0,095 statt 0,12 und Kreuzbandriss-Anteil 0,006 statt 0,01. Gemessen lagen sie bei 15–16 % Rückfall und 9,5–10 Kreuzbandrissen je Saison (Ziele 10–15 % und 3–8).
     - Zerrung-Anteil 0,22 statt 0,25 (Lauf 19). Mit den Rückfällen lag der gemessene Anteil genau auf der Obergrenze von 25 %. Die Tabelle in §3.1 nennt weiter den Zielwert, nicht den Grundanteil.
 
-**Noch zu recherchieren:** aktuelle Gesamtrate für Männer-Profis (je 1000 Stunden und pro Team und Saison), Anteil der Trainingsverletzungen, Regel zu zusätzlichen Wechseln bei Gehirnerschütterung in Bundesliga und Pokal.
+**Recherche 29.11.2026:**
+- **Rate der Männer-Profis:** In der UEFA-Studie 2001 bis 2008 8,0 Verletzungen je 1000 Stunden, im Spiel 27,5, im Training 4,1; je Spieler 2,0 Verletzungen je Saison, ein 25er-Kader also etwa 50 ([Ekstrand u. a. 2009, BJSM](https://bjsm.bmj.com/content/early/2009/06/23/bjsm.2009.060582.full.pdf)). Über 18 Saisons sank die Rate um etwa 3 % je Saison ([Ekstrand u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8458074)). Das Zielband 30 bis 50 je Team und Saison in §10 passt dazu, eher am oberen Rand.
+- **Anteil der Trainingsverletzungen:** Etwa 85 % der Stunden sind Training ([UEFA-Bericht 2013/14](https://www.uefa.com/MultimediaFiles/Download/uefaorg/Medical/02/19/04/32/2190432_DOWNLOAD.pdf)). Mit den Raten oben ergibt das gut 45 % der Verletzungen im Training (selbst gerechnet: 0,85 × 4,1 gegen 0,15 × 27,5).
+- **Zusätzliche Wechsel bei Gehirnerschütterung:** Das IFAB erlaubt sie seit 1. Juli 2024 dauerhaft, die Wettbewerbe entscheiden selbst ([IFAB](https://theifab.com/laws/latest/additional-permanent-concussion-substitutions-protocol)). Die Bundesliga hat sie 2021 abgelehnt, solange fünf Wechsel erlaubt sind ([Last Word on Sports](https://lastwordonsports.com/football/2021/02/25/bundesliga-concussion-substitutes-will-not-be-allowed-whilst-clubs-can-have-five-replacements/)). Eine spätere Einführung habe ich nicht gefunden. Darum bleibt Nr. 15 (Zusatzwechsel) bewusst ungebaut.
+
+**Noch zu recherchieren:** nichts mehr aus diesem Abschnitt.
 
 ## Quellen
 
