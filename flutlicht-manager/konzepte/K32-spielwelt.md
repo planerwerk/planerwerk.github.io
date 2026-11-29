@@ -161,7 +161,7 @@ Teil von `tests/welt.js` (K31).
 | Karriereende | Schnitt 33–35 Jahre, Torhüter 35–37 |
 | Gleichgewicht | wie K03 §10 |
 | Pool stabil | Größe über 10 Saisons ±15 % |
-| Abwanderung | Bundesliga verliert je Sommer Spieler an reiche Auslandsgruppen. Seit 28.11.2026 nach Geld: die meisten nach England, einige nach Spanien; Rekordangebote gebaut, ab Werk aus (§12 Nr. 28, `tests/ausland.js` Nr. 15 bis 17) |
+| Abwanderung | Bundesliga verliert je Sommer Spieler an reiche Auslandsgruppen. Seit 28.11.2026 nach Geld: die meisten nach England, einige nach Spanien; Rekordangebote gebaut, ab Werk aus (§12 Nr. 28, `tests/ausland.js` Nr. 15 bis 17). Geldmaß seit 29.11.2026 (Nachtrag Nr. 29): Ablösen der 1. Liga etwa 720 Mio. € je Jahr, netto etwa 60 Mio. € mehr gekauft als verkauft; 1. und 2. Liga zusammen gegenüber dem Rest der Welt fast ausgeglichen |
 | Rückkehrer | jede Saison einige deutsche Spieler aus dem Pool zurück |
 
 ## 11. Stellschrauben
@@ -228,8 +228,16 @@ welt:{
     - Verworfen: nur Käufer mit mehr Finanzkraft, als der Verkäufer Ansehen hat (Bayern-Spieler blieben, Spieler ab 85 gingen 34 statt 41, Spanien fiel auf 3 bis 7 %); mehr Abgänge je Sommer (8 bis 14 statt 6 bis 12: kaum mehr Spieler ab 85, aber deutlich mehr Geld in den Ligen).
     - Prüfungen: `tests/ausland.js` Nr. 15 (England und Spanien mindestens die Hälfte aus der 1. Liga, Grenzen, Budget), Nr. 16 (zwei Käufe eines Vereins), Nr. 17 (Rekordangebot eingeschaltet und ab Werk aus).
     - Vorbild (eine Auswahl aus Presseberichten, keine vollständige Statistik): Im Sommer 2025 kamen vier der fünf teuersten Zugänge der Premier League aus der Bundesliga (Wirtz, Ekitiké, Woltemade, Šeško). 2023 Bellingham zu Real Madrid, 2024 Olmo zum FC Barcelona, 2022 Lewandowski für 45 Mio. € plus 5 Mio. € Zusatzzahlungen zum FC Barcelona.
+29. **Nachtrag 29.11.2026 (popolupo): Transferbilanz statt Zahl der Abgänge** ([CIES Football Observatory, Monthly Report Nr. 97, „Global economic analysis of the transfer market (2015-2024)“](https://football-observatory.com/IMG/pdf/mr97en.pdf), September 2024, gelesen):
+    - Eine frei zugängliche Zählung der Abgänge ins Ausland je Sommer habe ich nicht gefunden. Der Bericht zählt Geld, nicht Spieler. Ablösen mit Zusatzzahlungen, auch für Leihen, in Euro zum Tag des Wechsels.
+    - Bundesliga 2015 bis 2024: 7,17 Mrd. € für Ablösen ausgegeben (Platz 5 der Welt), netto −0,59 Mrd. €. Sie hat also gut 59 Mio. € je Jahr mehr ausgegeben als eingenommen.
+    - 2. Bundesliga: 0,39 Mrd. € ausgegeben, netto +0,48 Mrd. €, sie verkauft mehr, als sie kauft (vor allem an die 1. Liga).
+    - Zusammen liegen beide Ligen gegenüber dem Rest der Welt fast bei null (−0,11 Mrd. € in zehn Jahren). Zum Vergleich: Premier League −11,54 Mrd. €, Portugal +2,34 Mrd. €.
+    - Beispiel für einen Sommer (Websuche, Presse): 2025 kauften Vereine der Premier League vier Spieler aus der Bundesliga für zusammen über 380 Mio. € (Wirtz, Ekitiké, Woltemade, Šeško). Leverkusen gab acht Spieler ab, fünf davon nach England.
+    - **Für das Spiel:** Die Prüfung „Abwanderung“ in §10 bekommt ein Geldmaß. Ein langer Lauf kann messen, ob die Ablösen der 1. Liga bei etwa 720 Mio. € je Jahr liegen und ob 1. und 2. Liga im Handel mit dem Auslandspool zusammen ungefähr bei null landen. Geändert wird nichts, der Punkt steht für die Abstimmung am Ende (PLAN §7 Nr. 2).
+    - **Karriereende der Torhüter:** Eine belastbare Studie habe ich nicht gefunden. Seiten ohne Quellenangabe nennen 37 bis 40 Jahre. Eine Studie mit 3.467 Spielern aus Portugal nennt für alle Positionen 32,7 Jahre im Schnitt, ohne Torhüter getrennt. Der Zielwert in §10 (Schnitt 33–35, Torhüter 35–37) bleibt, vorläufig.
 
-**Noch zu recherchieren:** Abgänge der Bundesliga ins Ausland je Sommer (eine vollständige Zählung fehlt, Auswahl in Nr. 28), durchschnittliches Karriereende von Torhütern.
+**Noch zu recherchieren:** nichts mehr für die Abstimmung. Wer genauer will: Zahl der Abgänge ins Ausland je Sommer (Transfermarkt zählt sie, frei abrufbar habe ich sie nicht gefunden).
 
 ## Quellen
 
@@ -239,4 +247,5 @@ welt:{
 - Nationalität der echten Spieler: Kadertabellen der Vereinsartikel in der deutschen Wikipedia und der Saisonartikel 2026/27 in der englischen Wikipedia, abgerufen am 11.11.2026
 - Karriereende im Schnitt mit 33: K03, Quellen (SoccHealth-Studie laut Ärzte Zeitung)
 - Datenbanken der Community: `konzepte/_recherche-genre.md`, Abschnitte 4c und 4d
+- Transferbilanz der Ligen 2015–2024 (§12 Nr. 29): [CIES Football Observatory, Monthly Report Nr. 97](https://football-observatory.com/IMG/pdf/mr97en.pdf) (September 2024, gelesen am 29.11.2026)
 - Abwanderung nach Geld (§12 Nr. 28, Websuche vom 28.11.2026): [Flashscore: Bundesliga fällt hinter die Finanzkraft der Premier League zurück](https://www.flashscore.com/news/soccer-premier-league-bundesliga-continues-to-fall-behind-premier-league-financial-power-as-window-slams-shut/6yUVzrec) (vier der fünf teuersten Zugänge der Premier League 2025 aus der Bundesliga), [Sky Sports: Liverpool verpflichtet Frimpong](https://www.skysports.com/football/news/11661/13370827/jeremie-frimpong-transfer-liverpool-confirm-deal-to-sign-defender-from-bayer-leverkusen), [Goal: teuerste Abgänge der Bundesliga im Sommer 2023](https://www.goal.com/de/listen/teuerste-abg%C3%A4nge-bundesliga-sommer-2023-gravenberch-szoboszlai-bellingham-klopp/blt49f240aaadad890e) (Bellingham 103 Mio. €), [Bulinews: teuerste Abgänge der Bundesliga](https://bulinews.com/news/3159/the-most-expensive-bundesliga-departures-summer) (Olmo 55 Mio. €), [CIES: Transfersystem und Premier League](https://www.cies.ch/cies/news/news-detail/article/transfer-system-and-the-premier-league) (Premier League als größter Nettokäufer), [Bulinews: alle Zu- und Abgänge Sommer 2025](https://bulinews.com/bundesliga-summer-2025-transfer-window-complete-list-arrivals-and-departures-for-every-club) (Leverkusen), [Bundesliga.com: Hincapié zu Arsenal](https://www.bundesliga.com/en/bundesliga/news/piero-hincapie-joins-arsenal-bayer-leverkusen-ecuador-defender-33711), [Sky Sports: Haaland, Ausstiegsklausel](https://www.skysports.com/football/news/11679/12609973/haaland-q-a-how-much-is-the-deal-costing-man-city), [FC Barcelona: Lewandowski](https://www.fcbarcelona.com/en/news/2683853/agreement-with-bayern-munich-for-the-transfer-of-robert-lewandowski)
