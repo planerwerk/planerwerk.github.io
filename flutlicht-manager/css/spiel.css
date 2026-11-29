@@ -81,7 +81,7 @@ td.z1{box-shadow:inset 3px 0 var(--good)} td.z2{box-shadow:inset 3px 0 var(--blu
 label{display:grid;gap:4px;font-size:13px;color:var(--mist)}
 label input,label select{color:var(--chalk)}
 /* Alpha-Check AC1 (29.11.): Kinder von Raster-Formularen dürfen schrumpfen, lange Optionstexte sprengen sonst die Karte */
-.form>*,label>*{min-width:0} select{max-width:100%}
+.form>*,label:not(.pick)>*{min-width:0} select{max-width:100%} /* nicht in .pick (Flex mit Häkchen), sonst schrumpfen die Häkchen (Prüfung HH1) */
 /* AC2, AC3: Tabellen mit Fließtext brechen um (sonst gilt td{white-space:nowrap}) */
 table.fliess td{white-space:normal}
 .slots{display:grid;gap:6px}

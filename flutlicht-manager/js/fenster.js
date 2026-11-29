@@ -1,6 +1,6 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
-function ov(h){const tt=document.getElementById('toast');if(tt&&!tt.hidden){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
+function ov(h){const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
   const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();}
 function closeOv(){ovEl.innerHTML='';}
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).

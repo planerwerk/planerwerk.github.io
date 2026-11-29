@@ -3463,3 +3463,13 @@ Ein Agent hat 6af3ff9 gelesen. Keine hohen oder mittleren Befunde: Jeder Verein 
 | HG2 | **Niedrig, Doku:** Heimrecht gilt gegen Erst- und Zweitligisten, nicht gegen jeden Höherklassigen. | ✅ behoben |
 | HG3 | **Niedrig, Kommentar** in `pokalAuslosen`: übrig bleiben können auch Amateure, Amateure gegen Profis „zu Hause“ ergänzt. | ✅ behoben |
 | HG4 | **Niedrig, alt, jetzt etwas wahrscheinlicher:** Gewann ein Amateurklub den Pokal, zeigte das Archiv „Pokalsieger: ?“. Jetzt mit Namen. | ✅ behoben |
+
+## HH. Prüfung der Korrekturen zum Alpha-Check AC1 bis AC10 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat c164b49 gelesen. Nichts davon kann beim Zeichnen werfen. Menü im Kopf, Tests, Start oben, Artikel und Saisonbilanz sind in Ordnung. Zwei Fehler und eine Kleinigkeit, alle behoben:
+
+| # | Befund | Status |
+|---|---|---|
+| HH1 | **Mittel, Anzeige:** `label>*{min-width:0}` ließ die Häkchen in `label.pick` (Flex) schrumpfen, sobald der Text daneben umbricht, etwa unter „Neue Regeln ausprobieren“, bei Handybreite bis auf 2 bis 3 px. Jetzt nur noch für Labels ohne `.pick`. | ✅ behoben |
+| HH2 | **Mittel:** `ov()` blendete auch Hinweise ab, die derselbe Klick direkt davor zeigte, etwa die Antwort bei der Vertragsverlängerung („lehnt ab, ihm fehlen etwa …“) oder die Meldung zu eigenen Wappen. Jetzt nur Hinweise aus einer früheren Aktion (`toast.neu`). | ✅ behoben |
+| HH3 | **Niedrig, Anzeige:** Die OM-Reihe richtete sich nach den Rollen am Platz statt nach der Grundordnung. Mit einem ZM in der Rolle OM rutschten im 4-3-3 LA und RA nach unten. Jetzt nach der Grundordnung (`slots(t.form)`). | ✅ behoben |

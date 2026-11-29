@@ -17,7 +17,7 @@ const tn=id=>id>=AV0?avVon(id).name:id>=1000?S.am[id-1000].name:S.teams[id].name
 const last=n=>n.split(' ').slice(-1)[0];
 function news(t,c=''){S.news.unshift({t,c,w:datumKurz(S.tag)});if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;}
 function money(k,v){myT().cash+=v;S.fin[k]=(S.fin[k]||0)+v;}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200);}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;toast.neu=1;setTimeout(()=>toast.neu=0,0); /* neu im selben Klick: ov() lässt ihn stehen (Prüfung HH2) */clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200);}
 // Speichern im Browser. Scheitert es (meist: Speicher voll), sagt das Spiel es einmal im Posteingang, statt still nicht mehr zu speichern (T2.5).
 let SPEICHER_FEHLER=false;
 // Speicherort (Desktop-App, 26.11.): In der Windows-App (Ordner desktop/) liegt der Spielstand als Datei im Benutzerordner, ohne die Größengrenze des Browsers
