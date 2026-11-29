@@ -1242,7 +1242,11 @@ const REGELN={
       // Sparkurs ab sparsamAb, mehr Geld für die Mannschaft bis investiertBis (Ehrgeiz und Geduld nach nebenziele.ehrgeizigAb, zielgespraech.tief.ruhigBis, ruf.ungeduldig/geduldig).
       // lage: Grenzen der Chance (wahlChance, in der Saison ohne, nach dem Saisonende mit Auf- und Abstieg aus S.summary, Prüfung HB2) für „klar vorn“, „leicht vorn“, „offen“, darunter liegt der Herausforderer vorn
       versatz:101,wahl:{jahre:[3,4],bleiben:0.65,mitte:1.35,jePunkt:0.3,aufstieg:0.15,abstieg:-0.25,fans:0.005,grenzen:[0.2,0.95],vertrauen:0.5,mitglieder:[0.5,1.5],mitgliederVoll:2,anzeigeAb:0.05, // anzeigeAb: Abweichung des Gewichts von 1, ab der das Büro es nennt (Prüfung ES3)
-        kandidat:{sparsamAb:14,investiertBis:7,lage:[0.8,0.6,0.45]}}},
+        kandidat:{sparsamAb:14,investiertBis:7,lage:[0.8,0.6,0.45]},
+        // Wahlempfehlung (K28 §5.16, 29.11., popolupo, vorläufig, GESCHÄTZT): Du unterstützt öffentlich einen der beiden, einmal je Wahl, Bereich zielgespraech.
+        // Die Chance des Präsidenten verschiebt sich um jeRuf × Ruf (höchstens max) zu deinem Kandidaten. Den Herausforderer zu unterstützen kostet sofort Vertrauen.
+        // Nach der Wahl: dein Kandidat gewinnt → Vertrauen + gewonnen, er verliert → verloren (beim neuen Präsidenten nach dem Rücken zur Mitte)
+        empfehlung:{jeRuf:0.001,max:0.08,sofort:-3,gewonnen:5,verloren:-10}}},
     jobs:{ansehenAbschlag:4,kandidaten:8,angebote:4},
     // Jobangebot während der Saison (K28 §8, U12j, 22.11., GESCHÄTZT): Karte ab Ruf rufAb, Verein mit mindestens abstand mehr Ansehen und höchstens Ruf + rufSpanne;
     // beim Wechsel zahlt der neue Verein dem alten abloese × dein Gehalt je Saison

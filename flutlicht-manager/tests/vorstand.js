@@ -212,7 +212,24 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   w.W.ev('wahlChance=function(){return 1;}');S.news=[];F.praesidentenWahlen(null);const wieder=S.news.some(x=>String(x.t).includes('wiedergewählt')&&String(x.t).includes(h));
   w.W.ev('wahlChance=function(){return 0;}');F.praesidentenWahlen(null);const neu=nm(t)===h;
   pruef(programm&&nicht&&ohneZufall&&anzeige&&entlassen&&klar&&hinten&&wieder&&neu,'Kandidat mit Programm: Gegenkandidat im Büro ist der spätere Präsident, Programm nach Werten, Stand heute, Meldung zur Wiederwahl',
-    `Programm ${programm} („${p1}“ / „${p2}“ / „${p3}“), außerhalb der Wahlsaison leer ${nicht}, ohne Zufall ${ohneZufall}, Anzeige ${anzeige}, entlassen leer ${entlassen}, klar ${klar}, Herausforderer vorn ${hinten}, Meldung ${wieder}, gewählt ${neu}`);}
+    `Programm ${programm} („${p1}“ / „${p2}“ / „${p3}“ / „${p4}“), außerhalb der Wahlsaison leer ${nicht}, ohne Zufall ${ohneZufall}, Anzeige ${anzeige}, entlassen leer ${entlassen}, klar ${klar}, Herausforderer vorn ${hinten}, Meldung ${wieder}, gewählt ${neu}`);}
+// 17d. Wahlempfehlung (K28 §5.16, 29.11., noch nie gelaufen): nur in der Saison der Wahl und einmal; Ruf 50 verschiebt die Chance um 5 Punkte zu deinem Kandidaten,
+//      andere Vereine unverändert; den Herausforderer zu unterstützen kostet sofort 3 Vertrauen; nach der Wahl +5 (gewonnen) oder −10 (verloren),
+//      beim neuen Präsidenten nach dem Rücken zur Mitte; ohne Empfehlung wie bisher; keine Zufallszahl beim Empfehlen
+{const vorb=()=>{const w=welt(),{S,ev}=w,t=ev('myT()');while(ev('wahlFaellig')(t,S.season))S.season++;w.frueh=ev('wahlEmpfOffen')();
+    while(!ev('wahlFaellig')(t,S.season))S.season++;S.ruf=50;S.trust=60;return Object.assign(w,{t});};
+  const a=vorb(),E=a.B.praesident.wahl.empfehlung,o=a.S.teams.find(x=>x.id!==a.S.my&&a.ev('aktiv')(x)),c0=a.F.wahlChance(a.t,null),co=a.F.wahlChance(o,null),zu=JSON.stringify(a.S.zufall);
+  a.F.wahlEmpfehlen('herausforderer');const c1=a.F.wahlChance(a.t,null),sofort=a.S.trust===60+E.sofort&&a.S.wahlEmpf&&a.S.wahlEmpf.fuer==='herausforderer'&&JSON.stringify(a.S.zufall)===zu;
+  a.F.wahlEmpfehlen('praesident');const einmal=a.S.wahlEmpf.fuer==='herausforderer'&&a.S.trust===60+E.sofort&&String(a.F.wahlEmpfText()).includes('Gegenkandidaten');
+  const schub=Math.abs(c0-c1-50*E.jeRuf)<1e-9&&Math.abs(a.F.wahlChance(o,null)-co)<1e-9;
+  a.W.ev('wahlChance=function(){return 1;}'); /* Chance 1: der Präsident bleibt sicher, 0: er wird sicher abgewählt */const t1=a.S.trust;a.F.praesidentenWahlen(null);const verloren=a.S.trust===t1+E.verloren&&a.S.news.some(x=>/seinen Gegner unterstützt/.test(String(x.t)));
+  const b=vorb(),c2=b.F.wahlChance(b.t,null);b.F.wahlEmpfehlen('praesident');const ohneSofort=b.S.trust===60&&Math.abs(b.F.wahlChance(b.t,null)-c2-50*b.B.praesident.wahl.empfehlung.jeRuf)<1e-9;
+  b.W.ev('wahlChance=function(){return 0;}');b.F.praesidentenWahlen(null);const W=b.B.praesident.wahl,neuVerloren=b.S.trust===50+(60-50)*W.vertrauen+W.empfehlung.verloren;
+  const c=vorb();c.W.ev('wahlChance=function(){return 0;}');c.F.wahlEmpfehlen('herausforderer');const tc=c.S.trust;c.F.praesidentenWahlen(null);
+  const gewonnen=c.S.trust===50+(tc-50)*W.vertrauen+W.empfehlung.gewonnen;
+  const d=vorb();d.W.ev('wahlChance=function(){return 0;}');d.F.praesidentenWahlen(null);const ohne=d.S.trust===50+(60-50)*W.vertrauen;
+  pruef(!a.frueh&&sofort&&einmal&&schub&&verloren&&ohneSofort&&neuVerloren&&gewonnen&&ohne,'Wahlempfehlung: nur in der Wahlsaison, einmal, Chance ±5 bei Ruf 50, sofort −3 für den Herausforderer, nach der Wahl +5 oder −10',
+    `vorher offen ${a.frueh}, sofort ${sofort}, einmal ${einmal}, Chance ${c0.toFixed(3)} → ${c1.toFixed(3)} (${schub}), verloren ${verloren}, für den Präsidenten ohne Sofortfolge ${ohneSofort}, abgewählt ${neuVerloren}, gewonnen ${gewonnen}, ohne Empfehlung ${ohne}`);}
 
 // 18. Vorstand senkt von sich aus (K28 §5.9, U12k): mindestens 6 Plätze hinter dem Ziel und ein geduldiger Präsident → Ziel um 1 schlechter, ohne Antrag und ohne Budgetabzug,
 //     der Vorschlag rückt mit; ungeduldig oder nur 4 Plätze dahinter → Antrag wie bisher
