@@ -6,14 +6,15 @@ const amateur=tid=>tid>=1000||S.teams[tid].lg>=3;
 // Tag der Auslosung einer Pokalrunde: zwei Wochen vor der Runde, frühestens am Tag nach der Vorrunde
 function pokalLosTag(r){const P=S.plan&&S.plan.pokal;if(!P||!P[r])return null;return Math.max(P[r][0]-RWB.pokal.auslosungTage,r>0?P[r-1][0]+1:0);}
 // Auslosung (K13 §3.2). Runde 1: Profitopf (18 Erstligisten der Vorsaison und die 14 besten Zweitligisten) gegen Amateurtopf, Amateure zu Hause.
-// Ab Runde 2 bis zum Halbfinale: Amateure gegen Profis zu Hause, die übrigen Paarungen aus einem Topf, der zuerst Gezogene hat Heimrecht. Finale neutral.
+// Runde 2 (bis zweiTopfBisRunde): wieder zwei Töpfe, Amateure gegen Profis zu Hause, die übrigen Profis untereinander. Ab dem Achtelfinale ein Topf, jeder gegen jeden,
+// der zuerst Gezogene hat Heimrecht, bis heimrechtBisRunde aber ein Amateur immer gegen einen Profi (K13m, 29.11., nach dfb.de und bundesliga.com zur Auslosung). Finale neutral.
 function pokalAuslosen(r){const al=shuffle(S.cup.alive.slice()),paare=[];
   if(r===0){const profi=al.filter(id=>id<1000&&(S.teams[id].lastLg===1||(S.teams[id].lastLg===2&&(S.teams[id].lastPos||99)<=RWB.pokal.profitopfZweite)));
     if(profi.length<al.length/2)al.filter(id=>id<1000&&!profi.includes(id)).sort((a,b)=>S.teams[a].lg-S.teams[b].lg||S.teams[b].rep-S.teams[a].rep).slice(0,al.length/2-profi.length).forEach(id=>profi.push(id));
     while(profi.length>al.length/2)profi.pop();const rest=al.filter(id=>!profi.includes(id));profi.forEach((p,i)=>paare.push([rest[i],p]));return paare;}
   const am=al.filter(amateur),pro=al.filter(id=>!amateur(id));
-  if(r<=RWB.pokal.heimrechtBisRunde)while(am.length&&pro.length)paare.push([am.shift(),pro.shift()]);
-  const rest=shuffle([...am,...pro]);for(let i=0;i<rest.length;i+=2)paare.push([rest[i],rest[i+1]]);return paare;}
+  if(r<=RWB.pokal.zweiTopfBisRunde)while(am.length&&pro.length)paare.push([am.shift(),pro.shift()]);
+  const rest=shuffle([...am,...pro]);for(let i=0;i<rest.length;i+=2){const h=rest[i],a=rest[i+1],tausch=r<=RWB.pokal.heimrechtBisRunde&&!amateur(h)&&amateur(a);paare.push(tausch?[a,h]:[h,a]);}return paare;}
 // 72 Stunden (K13 §3.5): Nach der Auslosung verlegt die Liga Spiele, die weniger als drei Tage vor oder nach der Pokalrunde liegen (Sonntag → Samstag davor)
 function pokalVerlegen(r,paare){const d=S.plan.pokal[r][0],ids=spaet=>new Set(paare.filter(p=>pokalSpaetIst(r,p[0])===spaet).flat().filter(id=>id<1000));
   return ligaVerlegen(d,ids(false),'des Pokals')+ligaVerlegen(d+1,ids(true),'des Pokals');}

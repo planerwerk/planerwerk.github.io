@@ -988,7 +988,8 @@ const REGELN={
   // Spieler unter frische % Frische, wenn danach noch minKader Spieler mit Torwart bleiben. Computer-Vereine und dein Verein, wenn der Co-Trainer aufstellt.
   // pokal.zweiTage (K13l, 28.11., popolupo, vorläufig, Schalter aus): Die Runden 2 bis Halbfinale an Dienstag und Mittwoch, Runde 1 an Samstag und Sonntag, wie beim DFB.
   // Etwa anteil der Paarungen spielt am zweiten Tag (die wegen des Europapokals mitgezählt), fest aus dem Seed, nur wenn beide Vereine dann drei Tage Abstand haben.
-  wettbewerbe:{pokal:{auslosungTage:14,profitopfZweite:14,heimrechtBisRunde:4,losTopAb:80,rotation:{favorit:5,wechsel:4},rotationKI:{an:false,frische:85,bisRunde:1,minKader:14},zweiTage:{an:false,anteil:0.5}},supercup:{vorSpieltag:6,anstoss:'20:30',praemie:{sieger:3e6,verlierer:2e6}},spielplan:{mindestTage:3},
+  // K13m (29.11., popolupo): zweiTopfBisRunde 1 = in der 2. Runde noch Amateur- und Profitopf, ab dem Achtelfinale ein Topf; heimrechtBisRunde 4 = Amateure bis zum Halbfinale gegen Profis zu Hause
+  wettbewerbe:{pokal:{auslosungTage:14,profitopfZweite:14,zweiTopfBisRunde:1,heimrechtBisRunde:4,losTopAb:80,rotation:{favorit:5,wechsel:4},rotationKI:{an:false,frische:85,bisRunde:1,minKader:14},zweiTage:{an:false,anteil:0.5}},supercup:{vorSpieltag:6,anstoss:'20:30',praemie:{sieger:3e6,verlierer:2e6}},spielplan:{mindestTage:3},
     // Spielverlegung auf Antrag (K13 §13, K13d, 23.11., popolupo, vorläufig): wie die Regel der DFL aus der Corona-Zeit, mindestens minSpieler einsatzfähige Spieler, darunter ein Torwart, sonst Verlegung möglich.
     // Für dein Ligaspiel in höchstens vorTage Tagen, höchstens proSaison je Saison, neuer Termin bis sucheTage später und vor dem letzten Spieltag deiner Liga.
     // Seit K13f auch mit mindestens abgestellt Spielern bei Nationalmannschaften (K13 §4, nur mit laenderspiele.an).

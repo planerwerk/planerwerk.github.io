@@ -207,5 +207,18 @@ pruef(supercups.length===N-1&&supercups.every(x=>!x.verl&&(x.hg!==x.ag)===!x.pen
     'Pokal an zwei Tagen (K13l): nur mit Schalter, etwa die Hälfte am zweiten Tag, fest aus dem Seed, mit drei Tagen Abstand, Finale an einem Tag, Anzeige beider Tage',
     erg.map(x=>`Runde ${x.r+1}: ${x.n} von ${paare.length} am zweiten Tag (Europapokal ${x.ohne}, dazu ${x.extra})${x.abstand?'':' OHNE ABSTAND'}${x.fest?'':' WECHSELND'}${x.paarweise?'':' GETRENNT'}${x.hoechstens?'':' ZU VIELE'}`).join('; ')+`; Schalter aus ${schalterAus}, Finale ${fin}, Anzeige ${anzeige}, ohne Zufall ${ohneZufall}, Runde 1 genau die Hälfte ${runde1}`);}
 
+// K13m. Pokal-Töpfe wie beim DFB (K13 §3.2, 29.11., noch nie gelaufen): In der 2. Runde trifft jeder Amateur auf einen Profi und spielt zu Hause (zwei Töpfe).
+//       Ab dem Achtelfinale ein Topf: auch Amateur gegen Amateur und Profi gegen Profi; bis zum Halbfinale spielt ein Amateur gegen einen Profi immer zu Hause.
+//       Im Finale entscheidet das Los. Vier Profis und vier Amateure (Nummern ab 1000), 40 Auslosungen je Runde in eigenen Strömen.
+{const {W:W4,F:F4}=neueWelt();F4.buildWorld(SEED);const S4=W4.S,ev=W4.ev,am=ev('amateur'),strom=ev('strom');S4.cup=S4.cup||{hist:[]};
+  const pro=S4.teams.filter(t=>t.lg<=2).map(t=>t.id).slice(0,4),ama=[1000,1001,1002,1003];
+  const lose=(r,alle)=>Array.from({length:40},(_,k)=>{S4.cup.alive=alle.slice();return F4.mitStrom(strom('testlos',k,r),()=>F4.pokalAuslosen(r));});
+  const art=p=>am(p[0])&&am(p[1])?'aa':!am(p[0])&&!am(p[1])?'pp':am(p[0])?'ap':'pa';
+  const r2=lose(1,[...pro,...ama]).flat().map(art),zweiTopf=r2.every(x=>x==='ap');
+  const spaet=[2,3,4].map(r=>lose(r,[...pro,...ama]).flat().map(art)),heim=spaet.every(l=>!l.includes('pa')),gemischt=spaet.every(l=>l.includes('aa')&&l.includes('pp'));
+  const fin=lose(5,[pro[0],ama[0]]).flat().map(art),losFinale=fin.includes('ap')&&fin.includes('pa');
+  pruef(zweiTopf&&heim&&gemischt&&losFinale,'Pokal-Töpfe (K13m): 2. Runde Amateur gegen Profi, ab dem Achtelfinale ein Topf, Amateure bis zum Halbfinale gegen Profis zu Hause, Finale ausgelost',
+    `2. Runde nur Amateur zu Hause gegen Profi ${zweiTopf}, nie Profi zu Hause gegen Amateur ${heim}, Amateur gegen Amateur und Profi gegen Profi ab dem Achtelfinale ${gemischt}, Finale beide Reihenfolgen ${losFinale}`);}
+
 console.log(`\n${N} Saison(s) in ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
