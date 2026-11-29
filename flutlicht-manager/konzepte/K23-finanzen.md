@@ -387,7 +387,13 @@ finanzen:{
 3. **Gehaltsrahmen 50 %** der erwarteten Einnahmen ohne Transfers (Spielwert).
 4. **Insolvenz mit 9 Punkten Abzug** (vorläufig, prüfen).
 
-**Noch zu recherchieren:** Personalkostenquote der Bundesliga, Medientopf der 3. Liga, Punktabzug bei Insolvenz in DFL und 3. Liga, aktuelle Säulengewichtung.
+**Noch zu recherchieren:** aktuelle Säulengewichtung. (Personalkosten, Medientopf der 3. Liga und Punktabzug am 21. und 29.11.2026, unten.)
+
+**Nachtrag 29.11.2026:**
+- **Personalkosten 1. Liga zum Erlös:** 2024/25 Personalaufwand Spielbetrieb 1.722 Mio. € bei 5.123 Mio. € Gesamterlös, also etwa 34 % (selbst gerechnet aus der GuV im [DFL-Wirtschaftsreport 24/25](https://report.bundesliga.de/2425/de/_assets/downloads/key-economic-figures-dfl-er25.pdf)). Der Gesamterlös enthält Transfers. Ohne sie dürfte die Quote bei etwa 40 % liegen (geschätzt).
+- **Folgerung, nur als Hinweis:** Im Modell liegen Gehälter und Stab bei 55 bis 66 % der Einnahmen ohne Transfers (§5.6b). Das ist deutlich mehr als real und passt dazu, dass `finanzmodell` die 1. Liga unter dem Ziel misst (Lauf 30 und 31). Ich ändere nichts, bevor Lauf 32 die Werte zeigt. Ein Gegenmittel wäre ein kleinerer Gehaltsanteil beim Neuvertrag, nicht ein kleinerer Rahmen.
+- **Punktabzug bei Insolvenz:** fester Abzug von 9 Punkten oder Zwangsabstieg ([Fachartikel zu Insolvenzen im Fußball](https://pmc.ncbi.nlm.nih.gov/articles/PMC7399360)). Beispiel 3. Liga: Türkgücü München bekam 2022 insgesamt 11 Punkte abgezogen, 9 davon für die Insolvenz ([Goal](https://www.goal.com/de/meldungen/3-liga-elf-punkte-abzug-fuer-tuerkguecue-muenchen/blt253d45c924f9052a)). Die 9 Punkte im Spiel passen, „GESCHÄTZT“ entfällt.
+- **3. Liga:** Der TV-Vertrag läuft bis 2026/27, ab 2027/28 soll es mehr Geld geben, die Höhe ist noch nicht bekannt. Dazu kommt ein Nachwuchsfördertopf von 3 Mio. € für 2025/26, verteilt nach Einsatzminuten deutscher U21-Spieler ([DFB](https://www.dfb.de/news/nachwuchsfoerdertopf-3-liga-dfb-schuettet-drei-millionen-euro-aus)). Den Topf gibt es im Spiel nicht.
 
 **Recherche vom 21.11.2026 (Suchergebnisse, Auszüge):**
 - **Personalkosten:** 2. Liga 2024/25 Personalaufwand Spielbetrieb 24,6 % des Gesamterlöses (2023/24 27,7 %, 2022/23 31,7 %). 1. Liga 2024/25 Personalaufwand Spielbetrieb 35,3 % der Gesamtaufwendungen, die Quote zum Erlös habe ich nicht gefunden. Folgerung für K23d: 50 % Gehaltsrahmen ist zu hoch, eher 35 bis 40 % der Einnahmen ohne Transfers (offen bis K23d).
