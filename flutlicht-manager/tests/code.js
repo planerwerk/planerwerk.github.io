@@ -11,5 +11,8 @@ const codeNachKommentar=/[;})]\s*(if\(|else\b|const |let |return\b|for\(|[A-Za-z
 dateien.forEach(f=>{const zeilen=fs.readFileSync(path.join(ROOT,f),'utf8').split('\n');let inTemplate=false;
   zeilen.forEach((z,n)=>{const anz=(z.match(/`/g)||[]).length;const war=inTemplate;if(anz%2)inTemplate=!inTemplate;if(war)return; // mehrzeilige Templates (HTML) überspringen
     const i=kommentarStart(z);if(i<0)return;const rest=z.slice(i+2);if(codeNachKommentar.test(rest))probleme.push(`${f}:${n+1}: ${z.trim().slice(0,140)}`);});});
-console.log(probleme.length?probleme.join('\n'):'✓ Kein Kommentar am Zeilenende verschluckt Code');
-console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.length?'Kommentar am Zeilenende vor Code':'keine'));process.exit(probleme.length?1:0);
+// Spielversion im Menü gleich der Version des Installers (desktop/package.json), seit der Alpha (29.11.)
+{const rg=fs.readFileSync(path.join(ROOT,'daten/regeln.js'),'utf8').match(/spielversion:'([^']*)'/),pk=JSON.parse(fs.readFileSync(path.join(ROOT,'desktop/package.json'),'utf8')).version;
+  if(!rg||(rg[1]!==pk&&!rg[1].startsWith(pk+' ')))probleme.push(`Spielversion ${rg?rg[1]:'fehlt'} passt nicht zu desktop/package.json ${pk}`);}
+console.log(probleme.length?probleme.join('\n'):'✓ Kein Kommentar am Zeilenende verschluckt Code, Spielversion passt zum Installer');
+console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.length?'Kommentar am Zeilenende vor Code oder Spielversion':'keine'));process.exit(probleme.length?1:0);

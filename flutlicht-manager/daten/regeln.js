@@ -6,6 +6,8 @@
 // Stärke 1–99 (mit Nachkommastellen, angezeigt gerundet), Form 0–20 (Mitte 10), Frische 0–100 %, Kondition 0–100, Ansehen eines Vereins 0–99.
 const REGELN={
 
+  // Version der Spielfassung (29.11., popolupo, für die Alpha): steht im Menü, gleich wie version in desktop/package.json (Name des Installers, geprüft in tests/code.js)
+  spielversion:'0.2.0 (Alpha)',
   spielstand:{
     version:4,                       // Version des Spielstands (4 = Spielermodell K03: Frische, Kondition, Form 0–20, Entwicklung je Spieltag)
     schluessel:'flutlicht-manager-v4', // Speicherplatz im Browser
