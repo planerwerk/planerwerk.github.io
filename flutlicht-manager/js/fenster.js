@@ -1,6 +1,6 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
-function ov(h){ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
+function ov(h){const tt=document.getElementById('toast');if(tt&&!tt.hidden){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
   const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();}
 function closeOv(){ovEl.innerHTML='';}
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).
@@ -93,7 +93,7 @@ function renderConf(){const c=CONF;if(!c)return;if(!document.getElementById('cf-
 function closeConf(){if(CONF)clearInterval(CONF.timer);CONF=null;BUSY=false;weiterUI();}
 function showSummary(){const sm=S.summary;if(!sm)return;const L=ids=>ids.map(id=>esc(tn(id))).join(', ');
   ov(`<h2>Saisonbilanz ${sm.season}/${(sm.season+1)%100}</h2>
-  <div class="facts">${fact('Dein Platz',sm.pos+'. ('+sm.lg+'. Liga)')}${fact('Ziel',sm.ok?'erreicht':'verfehlt')}${fact('Finanzsaldo',fmt(sm.fin))}${fact('Vorstand',Math.round(S.trust)+' %')}${fact('Verletzungen',sm.verl!=null?sm.verl:verletzungsBilanzText(S.my))}</div>
+  <div class="facts">${fact('Dein Platz',sm.pos+'. ('+sm.lg+'. Liga)')}${fact('Ziel',sm.ok?'erreicht':'verfehlt')}${fact('Finanzsaldo',fmt(sm.fin))}${fact('Vorstand',Math.round(S.trust)+' %')}${(v=>{const i=v.indexOf(', ');return`<div class="fact-breit"><span class="lbl">Verletzungen</span><b>${i>0?v.slice(0,i):v}</b>${i>0?`<span class="dim fact-sub">${v.slice(i+2)}</span>`:''}</div>`;})(String(sm.verl!=null?sm.verl:verletzungsBilanzText(S.my)))}</div>
   <p>Deutscher Meister: <b>${esc(tn(sm.champ))}</b> · Meister 2. Liga: <b>${esc(tn(sm.champ2))}</b> · Meister 3. Liga: <b>${esc(tn(sm.champ3))}</b></p>
   <p><b>1./2. Liga:</b> Absteiger ${L(sm.down)} · Aufsteiger ${L(sm.up)} · Relegation: ${esc(sm.relRes)} → <b>${esc(tn(sm.rw))}</b> spielt in der 1. Liga.</p>
   <p><b>2./3. Liga:</b> Absteiger ${L(sm.down2)} · Aufsteiger ${L(sm.up3)} · Relegation: ${esc(sm.rel2Res)} → <b>${esc(tn(sm.rw2))}</b> spielt in der 2. Liga.</p>
@@ -143,7 +143,7 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;
   try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
-    reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();}
+    reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();window.scrollTo(0,0);} /* oben anfangen (AC4) */
   catch(e){S=alt;STAB_IX=null;try{if(S){reindex();render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
   save();toast('Spielstand geladen.');if(S.live)liveFortsetzen();}
 // Spielstand als Datei (Lücke L1 in konzepte/_luecken.md, 26.11.): Sicherung gegen vollen oder gelöschten Browserspeicher und zum Umziehen auf ein

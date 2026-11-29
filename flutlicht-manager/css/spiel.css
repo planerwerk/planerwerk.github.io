@@ -3,7 +3,7 @@
    data-thema="system" folgt dem Gerät (Menü, Karte „Darstellung“, js/fenster.js). Die alten Namen bleiben, damit nichts anderes geändert werden muss:
    night Grundfläche, turf Kachel, turf2 Knopf und Hover, chalk Text, mist gedämpfter Text, rule Linie, amber Aktion, ink Schrift auf der Aktion,
    led Anzeigewerte der Regler, you dein Wert in Reglern, spur und spur2 die Regler-Spur, glow Leuchten (im hellen Thema aus),
-   tafel die Anzeigetafel im Live-Spiel (in beiden Themen dunkel). Alle Textfarben halten 4,5 : 1 auf night, turf und turf2. */
+   tafel die Anzeigetafel im Live-Spiel (in beiden Themen dunkel). Im hellen Thema ist led seit dem Alpha-Check (AC10) dunkler, die Zahlen der Regler im Kopf waren zu blass. Alle Textfarben halten 4,5 : 1 auf night, turf und turf2. */
 :root{
   --night:#0e1726; --turf:#17233a; --turf2:#1e2d48; --chalk:#eef2f8; --mist:#9fb0c8; --rule:#2a3b5a;
   --amber:#ffc83d; --ink:#1a1300; --good:#3ecf8e; --warn:#ffb020; --bad:#ff6b6b; --blue:#5aa9ff;
@@ -16,13 +16,13 @@
 :root[data-thema=hell]{
   --night:#f3f5f8; --turf:#ffffff; --turf2:#eef2f7; --chalk:#141b26; --mist:#526077; --rule:#d5dce6;
   --amber:#2563eb; --ink:#ffffff; --good:#0f7a54; --warn:#9a5800; --bad:#c92a2f; --blue:#0e7490;
-  --led:#8a5a00; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
+  --led:#6b4500; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
   color-scheme:light;
 }
 @media (prefers-color-scheme:light){:root[data-thema=system]{
   --night:#f3f5f8; --turf:#ffffff; --turf2:#eef2f7; --chalk:#141b26; --mist:#526077; --rule:#d5dce6;
   --amber:#2563eb; --ink:#ffffff; --good:#0f7a54; --warn:#9a5800; --bad:#c92a2f; --blue:#0e7490;
-  --led:#8a5a00; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
+  --led:#6b4500; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
   color-scheme:light;
 }}
 *{box-sizing:border-box}
@@ -80,6 +80,10 @@ td.z1{box-shadow:inset 3px 0 var(--good)} td.z2{box-shadow:inset 3px 0 var(--blu
 .form{display:grid;gap:10px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mist)}
 label input,label select{color:var(--chalk)}
+/* Alpha-Check AC1 (29.11.): Kinder von Raster-Formularen dürfen schrumpfen, lange Optionstexte sprengen sonst die Karte */
+.form>*,label>*{min-width:0} select{max-width:100%}
+/* AC2, AC3: Tabellen mit Fließtext brechen um (sonst gilt td{white-space:nowrap}) */
+table.fliess td{white-space:normal}
 .slots{display:grid;gap:6px}
 .slot{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px}
 .slot select{width:100%;min-width:0}
@@ -89,6 +93,7 @@ label input,label select{color:var(--chalk)}
 .opt span{color:var(--mist);font-size:13px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .facts b{font-family:var(--f-disp);font-size:20px;font-variant-numeric:tabular-nums}
+.facts .fact-breit{grid-column:span 2} .fact-sub{display:block;font-size:12px;line-height:1.3;margin-top:2px} /* AC7 */
 .vs{display:grid;gap:2px} .vs b{font-family:var(--f-disp);font-size:28px;line-height:1.1} .vs span{color:var(--mist);font-size:13px}
 .news{display:grid;gap:6px;max-height:460px;overflow:auto}
 .news div{padding:7px 10px;border-left:3px solid var(--rule);background:var(--night);border-radius:0 6px 6px 0;font-size:14px}
@@ -239,6 +244,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 @keyframes konfetti{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(var(--dx),105vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){#lv-tafel.tor-blitz .board,#lv-tafel.tor-gegner .board{animation:none}.konfetti{display:none}}
 /* Klang (K41, W5f): Stumm-Knopf in der Kopfzeile */
+.menue{height:40px;padding:0 14px;border-radius:8px;flex:none} /* Menü im Kopf (Alpha-Check AC6) */
 .ton{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:8px;flex:none}
 .ton svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Spielergesichter (K39 §3.2, W5e5): erzeugt in js/gesichter.js */

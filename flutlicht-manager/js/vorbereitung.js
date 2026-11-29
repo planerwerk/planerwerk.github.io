@@ -48,7 +48,7 @@ const VB_ZUST={ja:'erledigt',auto:'',offen:'offen'};
 function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitungPunkte(),offen=P.filter(x=>x.zust==='offen').length,d=ersterPflichttag(S.my);
   const wer=x=>{if(!x.b)return'läuft von selbst';const B=RLZ.bereiche[x.b];return B&&B.auto?`erledigt ${B.wer}`:'Standard';};
   return`<div class="card"><h3>Vor dem Saisonstart</h3><p class="dim">Bis zum ersten Pflichtspiel am ${datumMittel(d)}. ${offen?`${offen} Punkt${offen===1?'':'e'} offen, nichts davon ist Pflicht.`:'Alles erledigt.'}</p>
-    <table><tbody>${P.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="dim">${esc(x.text)}</span></td><td>${x.zust==='auto'?`<span class="dim">${esc(wer(x))}</span>`:x.zust==='ja'?'✓ erledigt':'<b>offen</b>'}</td><td>${x.zust==='offen'?`<button onclick="tab('${x.tab}')">Hingehen</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;}
+    <table class="fliess"><tbody>${P.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="dim">${esc(x.text)}</span></td><td>${x.zust==='auto'?`<span class="dim">${esc(wer(x))}</span>`:x.zust==='ja'?'✓ erledigt':'<b>offen</b>'}</td><td>${x.zust==='offen'?`<button onclick="tab('${x.tab}')">Hingehen</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;}
 // Erinnerung vor „Tag beenden“ (kalender.js erinnerungen): höchstens einmal je erinnerungTage, nur bei offenen Punkten
 function vorbereitungErinnerung(){if(!vorbereitungAktiv())return null;const P=vorbereitungPunkte().filter(x=>x.zust==='offen');if(!P.length)return null;
   const heute=absTag(S.tag),vb=S.vb||(S.vb={});if(vb.er!=null&&heute-vb.er<RVB.erinnerungTage)return null;vb.er=heute;

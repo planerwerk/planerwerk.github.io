@@ -49,7 +49,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    if(id!=null){await pg.evaluate(i=>openP(i),id);await pg.click('button:text-is("Angebot abgeben")');actlog.push(tag+' Kauf Listenspieler: '+await msgOrClosed());}else actlog.push(tag+' kein passender Listenspieler');
    const star=await pg.evaluate(()=>{const c=S.pl.filter(p=>p.team===0&&!p.list).sort((a,b)=>b.str-a.str);return c[0].id;});
    await pg.evaluate(i=>openP(i),star);await pg.fill('#fee','0.5');await pg.click('button:text-is("Angebot abgeben")');actlog.push(tag+' Billigangebot für Bayern-Star: '+await msgOrClosed());}
- if(wk===4&&yr===2026&&once(K+'menue')){await tabClick('Menü');const cb=await pg.$$('.ovb .pick input[onchange^="erinnerungAus"]'),soll=await pg.evaluate(()=>Object.keys(REGELN.kalender.erinnerungen).length);if(cb.length!==soll)note(tag,`Menü: ${cb.length} statt ${soll} Erinnerungs-Schalter`);
+ if(wk===4&&yr===2026&&once(K+'menue')){await pg.click('header button.menue');const cb=await pg.$$('.ovb .pick input[onchange^="erinnerungAus"]'),soll=await pg.evaluate(()=>Object.keys(REGELN.kalender.erinnerungen).length);if(cb.length!==soll)note(tag,`Menü: ${cb.length} statt ${soll} Erinnerungs-Schalter`);
    await cb[1].click();const aus=await pg.evaluate(()=>!erinnerungAn('aufstellung'));await cb[1].click();const an=await pg.evaluate(()=>erinnerungAn('aufstellung'));if(!aus||!an)note(tag,'Erinnerung lässt sich nicht ab- und wieder anschalten');await closeModal();
    await tabClick('Kalender');await pg.click('button[aria-label="Monat vor"]');await pg.click('button[aria-label="Monat vor"]');const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kalender: '+sc);await pg.click('button:text-is("Heute")');actlog.push(tag+' Menü-Schalter und Kalender geprüft');}
  if(wk===5&&once(K+'frei')){await tabClick('Transfers');await pg.selectOption('#tf_lg','f');const row=await pg.$('tbody tr.click');if(row){await row.click();await pg.click('button:text-is("Verpflichten")');actlog.push(tag+' Vereinsloser: '+await msgOrClosed());}
@@ -57,10 +57,10 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await pg.selectOption('#tf_pos','ST');await pg.fill('#tf_q','');await pg.locator('#tf_q').dispatchEvent('change');}
  if(wk===6&&once(K+'liste')){const id=await pg.evaluate(()=>squad(S.my).sort((a,b)=>a.str-b.str)[0].id);await pg.evaluate(i=>openP(i),id);
    await pg.fill('#ask',String(await pg.evaluate(i=>(value(PIX.get(i))*0.8/1e6).toFixed(1),id)));await pg.click('button:text-is("Auf die Transferliste setzen")');await closeModal();actlog.push(tag+' Spieler auf Transferliste');}
- if(yr===2026&&wk===8&&once(K+'export')){await tabClick('Menü');const exp=await pg.$eval('#exp',e=>e.value);const before=await pg.evaluate(()=>JSON.stringify(S));
+ if(yr===2026&&wk===8&&once(K+'export')){await pg.click('header button.menue');const exp=await pg.$eval('#exp',e=>e.value);const before=await pg.evaluate(()=>JSON.stringify(S));
    if(exp!==before)note(tag,'Export-Code weicht vom Spielstand ab');await pg.fill('#imp',exp);await pg.click('button:text-is("Laden")');if(await pg.$('#laden-ja'))await pg.click('#laden-ja'); /* seit GK (762d613) fragt das Spiel vor dem Ersetzen (T21.2) */
    const after=await pg.evaluate(()=>JSON.stringify(S));if(after!==before)note(tag,'Import ergibt anderen Spielstand');
-   await tabClick('Menü');await pg.fill('#imp','{"v":1,"teams":[],"pl":[]}');await pg.click('button:text-is("Laden")');if((await pg.evaluate(()=>JSON.stringify(S)))!==before)note(tag,'Code der Version 1 wurde geladen');
+   await pg.click('header button.menue');await pg.fill('#imp','{"v":1,"teams":[],"pl":[]}');await pg.click('button:text-is("Laden")');if((await pg.evaluate(()=>JSON.stringify(S)))!==before)note(tag,'Code der Version 1 wurde geladen');
    await closeModal();actlog.push(tag+' Export/Import geprüft');}
  if(yr===2026&&wk===12&&once(K+'reload')){const before=await pg.evaluate(()=>JSON.stringify(S));await pg.reload();await pg.click('button:text-is("Weiterspielen")');await pg.evaluate(PRUEFUNGEN);const after=await pg.evaluate(()=>JSON.stringify(S));
    if(before!==after)note(tag,'Nach Neuladen anderer Stand');actlog.push(tag+' Neu geladen, weitergespielt');}
