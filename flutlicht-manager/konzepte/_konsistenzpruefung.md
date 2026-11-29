@@ -3427,3 +3427,15 @@ Ein Agent hat 3d4806f gelesen. Keine hohen oder mittleren Befunde: Alle Hilfsfun
 |---|---|---|
 | HD1 | **Niedrig:** Die Kachel „Gehälter“ im Kader rechnet wie die Finanzen den Stab mit (Gehaltssumme gegen den Rahmen), die Zeile unter der Kadertabelle nur die Spieler. Die Kachel sagt jetzt „Kader und Stab“. | ✅ behoben |
 | HD2 | **Niedrig, Sprache:** Beim Stab hieß es „läuft noch höchstens ein Jahr“, gemeint ist das Saisonende. Jetzt wie beim Kader. | ✅ behoben |
+
+## HE. Prüfung der Kacheln in Aufstellung und Pokal, W5c6 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 8ea41d0 gelesen. Kein Absturzpfad: Sommer, Saisonende, Karrierestart und Entlassung zeigen sinnvolle Werte, die Indizes der Pokalrunden sind geschützt. Zwei falsche Anzeigen und drei Kleinigkeiten, alle behoben:
+
+| # | Befund | Status |
+|---|---|---|
+| HE1 | **Mittel, Anzeige:** Nach einem Sieg am ersten Tag einer geteilten Pokalrunde zeigten die Kacheln noch dieselbe Runde als „nächste“. Jetzt die folgende Runde mit ihrem Termin. | ✅ behoben |
+| HE2 | **Mittel, Anzeige:** Die Startelf-Kachel kannte keine Ausfälle, weil die angezeigte Elf nur Einsatzbereite enthält. Jetzt nennt sie wie die Erinnerung „Aufstellung“, wer aus deiner gespeicherten Elf ersetzt wird. | ✅ behoben |
+| HE3 | **Niedrig:** Vereine ohne Pokalteilnahme (Drittligisten außerhalb der Qualifikation, Zweite Mannschaften) hießen „ausgeschieden, nächste Saison wieder“. Jetzt „nicht dabei“ mit Grund. Ausgeschiedene sehen die Runde des Ausscheidens, Verlierer des Finales heißen „Finalist“. | ✅ behoben |
+| HE4 | **Niedrig, Text:** „Gegner offen“ jetzt „Gegner wird ausgelost“ wie im Büro. Pokalfinale „in Berlin“, Europapokal-Finale „neutraler Platz“ statt zu Hause oder auswärts. | ✅ behoben |
+| HE5 | **Niedrig, Text:** „Ausgewogen · Ausgewogen“ bei den Standardwerten. Jetzt „Ausrichtung … · Spielstil …“, „Alle einsatzbereit“ groß wie in den anderen Kacheln. | ✅ behoben |

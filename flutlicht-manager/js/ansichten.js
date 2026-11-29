@@ -203,18 +203,25 @@ function tauziehenNaechstes(){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechste
   return`<h3 style="margin-top:14px">Vergleich mit ${esc(tn(o))}</h3><p class="dim">${esc(spielName(e))}, ${datumKurz(e.tag)}, ${home?'zu Hause':'auswärts'} (mit Heimvorteil)</p>${rgTauziehen('Dein Verein',tn(o),[['Dein Angriff gegen ihre Abwehr',+me.A.toFixed(1),+op.D.toFixed(1)],['Deine Abwehr gegen ihren Angriff',+me.D.toFixed(1),+op.A.toFixed(1)]])}${rot?`<p class="dim">${e.art==='pokal'?`Im Pokal schont der Co-Trainer die Müden (unter ${Math.round(RWB.pokal.rotationKI.frische)} % Frische), gerechnet mit der Frische von heute.`:'Der Co-Trainer schont Spieler mit hoher Saisonbelastung (K10f).'}</p>`:''}${gegnerBeobachtet(myT(),o)?`<p class="dim">${esc(scoutBericht(o,home,e.tag,ro))}</p>`:''}`;} /* Scoutbericht nach der Gegnerbeobachtung (K18g) */
 // Kacheln oben in Aufstellung und Pokal (K35b §13.2, W5c6, 29.11., popolupo, ohne Testlauf). Nur Anzeige.
 // Nächstes Spiel wie im Vergleich darunter (tauziehenNaechstes), Startelf mit freien Plätzen und nicht Einsatzbereiten, Werte ohne Heimvorteil wie unter dem Spielfeld
-function aufstKacheln(t,sl,xi,sd,stil){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1),f=e&&paarung(e),ps=xi.map(id=>PIX.get(id)).filter(Boolean),fehlt=Math.max(0,sl.length-ps.length),weg=ps.filter(p=>!avail(p));
-  const geg=!e?kachel({titel:'Nächstes Spiel',icon:'spiel',wert:'–',sub:'kein Spiel mehr in dieser Saison'}):kachel({titel:'Nächstes Spiel',icon:'spiel',wert:f?tn(f[0]===S.my?f[1]:f[0]):'Gegner offen',sub:`${spielName(e)}, ${datumKurz(e.tag)}${f?`, ${f[0]===S.my?'zu Hause':'auswärts'}`:''}`});
+// myXI() enthält nur Einsatzbereite. Wer in deiner gespeicherten Elf (S.lineup) fehlt, nennt die Kachel wie die Erinnerung „Aufstellung“ (kalender.js, Prüfung HE2).
+// Ort wie in der Spielkarte im Büro: Pokalfinale in Berlin, Europapokal-Finale neutral (Prüfung HE4)
+function aufstKacheln(t,sl,xi,sd,stil){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1),f=e&&paarung(e),ps=xi.map(id=>PIX.get(id)).filter(Boolean),fehlt=Math.max(0,sl.length-ps.length),
+    weg=autoB('aufstellung')?[]:(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p)),
+    ort=!e||!f?'':(e.art==='pokal'&&e.r===5)?', Finale in Berlin':(e.art==='eu'&&e.runde==='fin')?', neutraler Platz':f[0]===S.my?', zu Hause':', auswärts';
+  const geg=!e?kachel({titel:'Nächstes Spiel',icon:'spiel',wert:'–',sub:'kein Spiel mehr in dieser Saison'}):kachel({titel:'Nächstes Spiel',icon:'spiel',wert:f?tn(f[0]===S.my?f[1]:f[0]):'Gegner wird ausgelost',sub:`${spielName(e)}, ${datumKurz(e.tag)}${ort}`});
   return`<div class="kacheln">${geg}
-  ${kachel({titel:'Startelf',icon:'team',wert:`${ps.length} von ${sl.length}`,sub:fehlt?`${fehlt} ${fehlt===1?'Platz':'Plätze'} frei`:weg.length?`nicht einsatzbereit: ${weg.map(p=>last(p.n)).join(', ')}`:'alle einsatzbereit',status:fehlt||weg.length?'achtung':'gut'})}
-  ${kachel({titel:'System',icon:'tabelle',wert:t.form,sub:`${AUSRICHTUNG[t.tac]||'Ausgewogen'} · ${STIL_NAME[stil]}`})}
+  ${kachel({titel:'Startelf',icon:'team',wert:`${ps.length} von ${sl.length}`,sub:weg.length?`${weg.length===1?'ersetzt wird':'ersetzt werden'}: ${weg.map(p=>last(p.n)).join(', ')}`:fehlt?`${fehlt} ${fehlt===1?'Platz':'Plätze'} frei`:'Alle einsatzbereit',status:fehlt||weg.length?'achtung':'gut'})}
+  ${kachel({titel:'System',icon:'tabelle',wert:t.form,sub:`Ausrichtung ${AUSRICHTUNG[t.tac]||'Ausgewogen'} · Spielstil ${STIL_NAME[stil]}`})}
   ${kachel({titel:'Stärke',icon:'ziel',wert:`${sd.A.toFixed(1)} / ${sd.D.toFixed(1)}`,sub:'Angriff / Abwehr, ohne Heimvorteil'})}</div>`;}
 // Pokal: Stand deines Vereins, nächste Runde, dein letztes Pokalspiel. Der erste Tag einer geteilten Runde steht bis zum zweiten in S.cup.teil (wie imPokal, Prüfung GT).
 function pokalKacheln(done,alive){const H=S.cup.hist,T=S.cup.teil,runden=H.map((rd,i)=>[i,rd]).concat(T?[[T.r,T.z]]:[]),sieger=done?S.cup.alive[0]:null;let mein=null;
   for(let k=runden.length-1;k>=0&&!mein;k--){const z=runden[k][1].find(y=>y[0]===S.my||y[1]===S.my);if(z)mein=[runden[k][0],z];}
-  const stand=done?(sieger===S.my?'Pokalsieger':'ausgeschieden'):alive?'im Wettbewerb':'ausgeschieden';
-  return`<div class="kacheln">${kachel({titel:'Dein Verein',icon:'ziel',wert:stand,sub:done?`Pokalsieger: ${tn(sieger)}`:alive?`als Nächstes: ${POKAL_RUNDEN[H.length]}`:'nächste Saison wieder',status:sieger===S.my?'gut':alive&&!done?'info':undefined})}
-  ${kachel({titel:'Nächste Runde',icon:'termin',wert:done?'beendet':POKAL_RUNDEN[H.length],sub:done?'Der Pokal ist ausgespielt.':pokalDatum(H.length)})}
+  /* nr: deine nächste Runde. Gewonnen am ersten Tag einer geteilten Runde: schon die folgende (das Finale wird nie geteilt, Prüfung HE1). dabei: im Pokal gestartet (HE3) */
+  const nr=H.length+(T&&T.s.includes(S.my)?1:0),dabei=alive||!!mein,raus=mein?`raus ${mein[0]<2?'in der':'im'} ${POKAL_RUNDEN[mein[0]]}`:'',
+    nicht=myT().zweite>=0?'Zweite Mannschaften spielen nicht im DFB-Pokal':'nicht für den DFB-Pokal qualifiziert';
+  const stand=sieger===S.my?'Pokalsieger':!dabei?'nicht dabei':done&&mein&&mein[0]===5?'Finalist':alive&&!done?'im Wettbewerb':'ausgeschieden';
+  return`<div class="kacheln">${kachel({titel:'Dein Verein',icon:'ziel',wert:stand,sub:!dabei?nicht:done?`Pokalsieger: ${tn(sieger)}`:alive?`als Nächstes: ${POKAL_RUNDEN[nr]}`:raus,status:sieger===S.my?'gut':alive&&!done?'info':undefined})}
+  ${kachel({titel:'Nächste Runde',icon:'termin',wert:done?'beendet':POKAL_RUNDEN[nr],sub:done?'Der Pokal ist ausgespielt.':pokalDatum(nr)})}
   ${mein?(([r,[h,a,hg,ag,pen]])=>kachel({titel:'Dein letztes Pokalspiel',icon:'spiel',wert:`${hg}:${ag}${pen?` (${pen[0]}:${pen[1]} i.E.)`:''}`,sub:`${POKAL_RUNDEN[r]}: ${tn(h)} – ${tn(a)}`}))(mein):''}</div>`;}
 V.aufst=()=>{const t=myT(),sl=slotsVerein(t),xi=myXI();const sq=squad(S.my).sort(SORTS.pos),sd=side(S.my,false,true),stil=STILE.includes(t.stil)?t.stil:'ausgewogen';
   /* K35c: Plätze und Reservisten lassen sich ziehen, ein Platz nimmt sie auf (aufDrag, aufDrop in aktionen.js); nur wenn die Aufstellung frei ist */
