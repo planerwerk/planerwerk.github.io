@@ -199,4 +199,14 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   pruef(mehr&&Math.abs(k0-z)<1e-9&&Math.abs(k1-z-5)<1e-9&&Math.abs(k2-z-5)<1e-9,'Ruf und Presse: bekannter Trainer mit einer Frage mehr, Medienklima bis 5 Punkte höher',
     `Fragen ${faelle.map(([a,x,y])=>a+' '+x+' → '+y).join(', ')}, Klima mit Startruf ${k0} (Ziel ${z}), mit Ruf 80 ${k1}, mit Ruf 100 ${k2}`);}
 
+// K29k. Interviews von Spielern anderer Vereine (29.11., noch nie gelaufen): mit Chance 1 eine Meldung über den einzigen Spieler mit offiziellem Wechselwunsch,
+// mit Name und Verein; ohne Kandidaten und mit Chance 0 keine; nie dein Verein; keine Zufallszahl und keine Änderung am Spielstand außer der Meldung
+{const w=welt(false),{F,S,ev}=w,I=ev('RPK').interview.fremd,ch=I.chance;S.pl.forEach(p=>{p.ww=0;p.st=60;});
+  const p=S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&S.teams[x.team].lg===1&&!x.leihe).sort((a,b)=>b.str-a.str)[0],du=ev('squad')(S.my)[0];du.ww=3;
+  I.chance=0;S.news=[];F.fremdeInterviewsWoche();const nullC=S.news.length===0;
+  I.chance=1;const zu=JSON.stringify(S.zufall),vorS=JSON.stringify(S.pl);F.fremdeInterviewsWoche();const ohne=S.news.length===0; /* nur dein Spieler will weg: keine Meldung */
+  p.ww=3;F.fremdeInterviewsWoche();const m=S.news[0]&&String(S.news[0].t),mit=!!m&&m.includes(p.n)&&m.includes(S.teams[p.team].name)&&!m.includes(du.n),
+    still=JSON.stringify(S.zufall)===zu&&JSON.stringify(S.pl.map(x=>x===p?Object.assign({},x,{ww:0}):x))===vorS;I.chance=ch;
+  pruef(nullC&&ohne&&mit&&still,'Interviews anderer Vereine: Meldung über den Spieler mit Wechselwunsch, nie dein Verein, ohne Zufall',`Chance 0 ${nullC}, ohne Kandidat ${ohne}, Meldung „${m||'keine'}“, unberührt ${still}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

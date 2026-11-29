@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Interviews der Spieler anderer Vereine (Zweig `mitarbeit/popolupo-k29k-fremde-interviews`, auf k11-testspiel-live 12d2f70)
+
+- Montags gibt es mit 30 % eine Meldung über einen starken Spieler der 1. oder 2. Liga, der offiziell weg will oder sehr unzufrieden ist. Ein Hinweis auf Wechselkandidaten.
+- Nur Nachricht: keine Wirkung, keine Zufallszahl, nie dein Verein.
+- **Bitte:** `presse` (neuer Fall K29k).
+
 ### 29.11.2026: Testspiel live ansehen (Zweig `mitarbeit/popolupo-k11-testspiel-live`, auf k28-ruf-presse caf6a08)
 
 - In der Karte Testspiele gibt es die Einstellung „Eigene Testspiele live ansehen“, von Haus aus aus. Ist sie an, hält der Tag an deinem Testspiel, und ein Dialog bietet „Live anpfeifen“ oder „Sofort berechnen“.

@@ -139,6 +139,9 @@ const PRESSE={
   urteil:{name:'Kritik am Urteil',antworten:['Dieses Urteil ist ein Witz. {spieler} hat den Ball gespielt, das sieht jeder.','Wir akzeptieren das, aber verstehen tun wir es nicht. Das ist viel zu hart.','Andere bekommen für dasselbe ein Spiel. Bei uns sind es gleich mehrere. Das muss man sich fragen.'],
     schlagzeile:{m:'boulevard',t:['{trainer} schießt gegen das Sportgericht','Urteil gegen {spieler}: {trainer} tobt']}},
   // Interviews deiner Spieler (K29 §6, K29i): Platzhalter {spieler}, {verein}
+  // Interviews von Spielern anderer Vereine (K29k): Platzhalter {spieler}, {verein}
+  fremdInterview:{wechsel:['{spieler} ({verein}) sagt im Interview offen, dass er wechseln will.','{spieler} denkt laut über einen Abschied von {verein} nach.','„Ich brauche eine neue Herausforderung“: {spieler} will {verein} verlassen.'],
+    frust:['{spieler} ({verein}) wirkt im Interview frustriert. Die Lage bei seinem Verein gefällt ihm nicht.','{spieler} ist bei {verein} unzufrieden und sagt das auch öffentlich.','{spieler} hadert im Interview mit seiner Rolle bei {verein}.']},
   spielerInterview:{gut:['{spieler} lobt im Interview den Zusammenhalt bei {verein}.','{spieler} spricht im Fernsehen über seine Ziele mit {verein}. Die Fans hören es gern.','{spieler} gibt sich im Interview bescheiden und hungrig.'],
     schlecht:['{spieler} plaudert im Interview über Ärger in der Kabine.','{spieler} sagt im Interview, er fühle sich bei {verein} nicht wertgeschätzt.','{spieler} lästert im Interview über die Taktik.']},
   // Interview am Spielfeldrand (K29 §4.1, K29f): eine Frage je Ergebnis, Platzhalter {gegner}, {ergebnis} (aus deiner Sicht). Antworten: Rückendeckung, Kritik an der Mannschaft, Floskel.
