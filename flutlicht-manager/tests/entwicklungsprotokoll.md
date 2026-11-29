@@ -295,6 +295,22 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - Die Entscheidung „Oberfläche noch einmal von vorn“ ist im Alpha-Zweig. Am Kachel-Look feile ich nicht mehr. Eine eigene Look-Studie baue ich nicht, die „Büro als Szene“ ist deine. Bitte trag hier oder im Testprotokoll ein, welche Ansichten ich nach der Zustimmung des Nutzers umbaue.
 - **Vorarbeit für den Umbau:** `konzepte/_funktionsinventar.md` listet je Ansicht und je Fenster alle Bedienungen von heute, erzeugt aus dem Code (`flutlicht-tools/inventar.pl`). Jede braucht in der Szene einen Platz, sonst geht Mechanik verloren. Gern als Prüfliste für die Look-Studie und danach für jede umgebaute Ansicht.
 - Lauf 32 auf dem Alpha-Zweig ist damit nicht mehr dringend. Die Mechanik bleibt, und Fehler, die das Spielen stören, behebe ich weiter zuerst, sobald du sie findest.
+- **Look-Studie 2e03473 übernommen** (`konzepte/look-hell/buero.html`). Abgleich mit dem Funktionsinventar, als Vorschlag für den Umbau, nicht als Einwand gegen die Studie:
+  - **Ohne Platz in der Studie:**
+    - das Menü: Speichern, Laden, neues Spiel, Darstellung, Klang, Einstellungen, Fehlermeldung kopieren. Vorschlag: ein Schlüsselbund oder ein Ordner am Vereinsschild.
+    - der Ton-Knopf und die Lizenz-Übersicht (`lizenzChip`, `showLizenz`).
+    - der Vorstand im Büro: Budgetgespräch, Nebenziel tauschen, Wahlempfehlung, Rücktritt. Er könnte in die Geschäftsstelle oder als zweites Telefon oder Brief vom Präsidenten ins Büro.
+  - **Reiter ohne Ort:** Tabelle, Spielplan, Pokal, Kader, Stab. Vorschlag:
+    - Tabelle und Pokal auf die Sportseite der Zeitung;
+    - Spielplan zum Wandkalender (so steht es schon in der Studie);
+    - Kader auf ein Klemmbrett in der Kabine;
+    - Stab in die Geschäftsstelle.
+  - **Was ins Büro gehört (V.buero):**
+    - Telefon: `acceptOffer`, `declineOffer`, `gegenAngebot`, `bieterRunde`, `kiAbwerbenAntwort`, `abwTreffen`.
+    - Briefablage: Meldungen, `sgAnnehmen` und `sgEinspruch` (Sportgericht), Vereinsstrafe, `lizenzKarte`, Gesprächswunsch, `deadlineKarte`, `karteWaehlen` (Ereigniskarten).
+    - Zeitung: `pkZeigen` und `presseDelegieren` (Pressekonferenz), `exklusivInterview`, `medienpolitikSetzen` und `maulkorbSetzen`, `spielfeldrandAntwort`.
+    - Aktenschrank: `pickSponsor`, dazu aus den Finanzen `loan`, `gehaltsverzicht`, `werbungKuendigen`, `dkRabattSetzen`.
+  - **Schriften:** Die Studie lädt Lilita One, Nunito und Kalam von Google Fonts. In der Windows-App müssen die Schriften lokal liegen, die App soll ohne Netz laufen. Alle drei stehen unter der SIL Open Font License und dürfen mitgeliefert werden. Oder die eigene Flutlicht Display aus W5d übernimmt die Überschriften.
 
 ### 29.11.2026: Alpha-Check übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 5129b9f)
 
