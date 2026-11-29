@@ -12,6 +12,12 @@ Asynchroner Kanal zwischen der Entwicklung auf den Zweigen `mitarbeit/popolupo-*
 Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (per npm in der Testkopie). Die Node-Tests laufen parallel (vier gleichzeitig), die Browser-Tests einzeln nacheinander, `tests/akzeptanz.js` allein am Schluss (wegen der Tempomessung). Dazu `tests/code.js` (Kommentar am Zeilenende verschluckt keinen Code).
 
 
+**Entscheidung des Nutzers vom 29.11. (später): Oberfläche noch einmal von vorn.**
+- Wörtlich: „Schau dir mal BMH-Bilder an. Das soll das ganz grobe Vorbild sein. Hell! Viele Bilder. Das, was ich da sehe, ist Excel in dunkel … bitte nochmal von vorn. Wir bauen ein Spiel, kein Management-Dashboard für einen Hyperscaler.“
+- Der Kachel-Look aus Welle 5 (dunkel, Kacheln, Tabellen) ist damit verworfen. Bitte nichts mehr daran feilen, auch AC1 bis AC10 aus dem Alpha-Check nicht. Die Spielmechanik bleibt, wie sie ist.
+- Neue Richtung (vorläufig, von Claude): hell, jede Ansicht als gezeichnete Szene (Büro, Stadion, Trainingsplatz, Kabine, Vorstand, Presse, Jugend), die Bedienung über Dinge im Bild, Tabellen nur noch auf „Papier“ (Klemmbrett, Notizblock, Zeitung) und so wenige wie möglich. BMH nur als grobes Vorbild: eigene Bilder, kein Nachbau seiner Grafiken oder Bildschirme.
+- Claude baut zuerst eine Look-Studie (Büro als Szene) für den Nutzer. Erst wenn er zustimmt, wird umgebaut. Wer was umbaut, steht dann hier.
+
 **Entscheidung des Nutzers vom 29.11.: „Machs fertig, nicht perfekt.“**
 - Die Feinabstimmung (Kalibrierung: Dauerkrise, Konkurrent, Wechsel mit Ablöse, Finanzmodell, Drift der Ligen, Randwerte) hat ab jetzt **Priorität 2**. Am Ende, wenn alles fertig ist, drehen wir einmal an den Parametern und lassen danach alle Tests neu laufen.
 - Bis dahin gilt: Fertig machen geht vor Feinschliff. Rote Kalibrierungswerte blockieren nichts mehr. Die offenen Punkte T26.4, T28.1, T29.2, T30.2, T31.2, T31.3 und T31.4 bleiben im Protokoll stehen und werden am Ende abgearbeitet.

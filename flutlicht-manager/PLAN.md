@@ -349,6 +349,12 @@ Deine Vorgabe vom 18.11.: Artwork und GUI- beziehungsweise Usability-Tests komme
 - **Zeitpunkte:** automatische Prüfungen nach U12 als kleiner Schritt UX1 (danach immer). Erste Runde mit Menschen kurz vor der Alpha (Einstieg mit Lernstufen und Grundablauf), zweite nach Welle 5 (Look und Artwork). Du selbst spielst weiter erst die fertige Alpha (§1 Nr. 10), die Testpersonen wären andere.
 - **Befunde** kommen wie bisher in die Konsistenzprüfung, Ergebnisse der Runden in `konzepte/_usability.md`.
 
+### Welle 5b: Oberfläche noch einmal von vorn (29.11.)
+
+Deine Vorgabe vom 29.11.: „Schau dir mal BMH-Bilder an. Das soll das ganz grobe Vorbild sein. Hell! Viele Bilder. Das, was ich da sehe, ist Excel in dunkel … Wir bauen ein Spiel, kein Management-Dashboard.“ Der Kachel-Look unten ist damit verworfen.
+- **Richtung (vorläufig):** hell, jede Ansicht eine gezeichnete Szene mit anklickbaren Dingen, Tabellen nur auf „Papier“ und so wenige wie möglich. BMH nur als grobes Vorbild, alle Bilder eigen.
+- **Erster Schritt:** Look-Studie „Büro als Szene“ zur Abnahme durch dich, dann Umbau Ansicht für Ansicht.
+
 ### Welle 5: Neuausrichtung (25.11.)
 
 Deine Vorgabe vom 25.11. abends: kein Retro-Zwang, vertraut und intuitiv, Kacheln (freundlich, nicht wie Tableau oder Excel), eine eigene Schrift für das Spiel, Artwork auch für Ladebildschirme und Videosequenzen, Audio planen, freie KI-Werkzeuge suchen, Name eventuell als Akronym auf BMH. Ausgearbeitet (vorläufig, von mir):
