@@ -14,7 +14,7 @@ Hängt ab von: K14 (Stimmung, Rollen), K15 (Gespräche), K28 (Gehaltsrahmen) · 
 ## 2. Vorbilder und Abgrenzung
 
 - **Football Manager:** Klauseln (Ausstiegsklausel, Mindestablöse), Berater, Prämien. Community-Wünsche: konsistente Gehaltsforderungen zwischen ähnlichen Vereinen, Vorverträge, individuelle Zielvorgaben im Vertrag, unerwünschte Spieler leichter loswerden (Recherche 3.1, 4b).
-- **Echte Regeln:** Verträge höchstens fünf Jahre, für Spieler unter 18 höchstens drei (FIFA, Artikel 18, Quellen). Mit einem Vertrag, der in höchstens sechs Monaten ausläuft, darf ein Spieler mit anderen Vereinen abschließen (nach meinem Wissen, mit der Suche nicht bestätigt). Ab 2027 plant die FIFA Änderungen am Transfersystem.
+- **Echte Regeln:** Verträge höchstens fünf Jahre, für Spieler unter 18 höchstens drei (FIFA, Artikel 18, Quellen). Mit einem Vertrag, der in höchstens sechs Monaten ausläuft, darf ein Spieler mit anderen Vereinen abschließen (FIFA-Reglement RSTP Art. 18 Abs. 3, bestätigt am 29.11.2026). Der neue Verein muss den bisherigen vorher schriftlich informieren. Ab dem 1. Januar 2027 gilt ein geändertes Transfersystem (Folge des Diarra-Urteils, Nachtrag 29.11. unten).
 - **Echte Prämien in deutschen Profiverträgen** (Beispiele aus Urteilen und Berichten): Punkteinsatzprämie (Geld je Punkt der Mannschaft, nur bei Startelf oder mindestens 45 Minuten als Einwechselspieler, in einem Zweitligafall 2.500 € je Punkt, mit Nachzahlung bei einem Platz unter den ersten sechs), Auflaufprämie (voll bei Einsatz von Beginn an oder ab der Halbzeit, halb bei späterer Einwechslung), Prämien nur bei Klassenerhalt, Aufstiegsprämien nach Zahl der Einsätze (HSV). Gehälter gelten oft je Liga: Für die 2. Liga liefen Verträge in Köln mit 40–50 % weniger Gehalt weiter, die Beispiele streuen von etwa 20 bis 50 %.
 - **Genre:** In den Komplettlösungen zum Fussball Manager 06/07 wird geraten, einem Spieler mit hoher Forderung ein niedrigeres Grundgehalt plus Prämien für Meisterschaft oder Europapokal anzubieten. Wie ran Trainer Verträge gelöst hat, konnte ich nicht belegen.
 - **Bewusst anders:** Verhandlung mit einem Stell-Regler und unscharfer Annahmezone (K35a) statt Zahlenraten.
@@ -224,11 +224,24 @@ vertraege:{
     - Die übliche Klausel kostet kein Gehalt extra: Das Gehalt nach Stärke gilt als Betrag mit Klausel. In alten Spielständen gelten bisher ausgehandelte Verträge ohne Klausel jetzt mit der üblichen, weil „keine“ früher nicht gespeichert wurde.
     - Nicht gebaut: höheres Gehalt nach einem Aufstieg (Nr. 6 nennt +20 bis +100 %).
 
-**Noch zu recherchieren:** Vorvertrags-Regel sechs Monate (FIFA-Text), mögliche FIFA-Änderungen ab 2027, Zahl ablösefreier Wechsel je Liga.
+**Nachtrag Recherche (29.11.2026, popolupo):**
+- **Vorvertrag (Nr. 17), bestätigt:** RSTP Art. 18 Abs. 3: Frei abschließen darf ein Spieler, dessen Vertrag abgelaufen ist oder in höchstens sechs Monaten ausläuft. Die sechs Monate zählen vom echten Vertragsende zurück. Bei Verträgen bis 30. Juni ist das wie im Spiel der 1. Januar. Der neue Verein muss den alten vorher schriftlich informieren.
+  - Im Spiel kommt der Vorvertrag ohne Vorwarnung, wie bei Anstoss 3. Eine Meldung „Verein X verhandelt mit deinem Spieler“ wäre näher an der Regel. Sie ist für später notiert, nicht gebaut („Machs fertig“).
+- **Neues Transfersystem ab dem 1. Januar 2027** (Law Society Gazette, 29.07.2026, nach Pinsent Masons):
+  - Unterschreibt ein Spieler innerhalb von 45 Tagen nach einem Vertragsbruch woanders, gilt der neue Verein als Anstifter, bis er das Gegenteil beweist.
+  - Entschädigung für jeden Vertragsbruch, auch im Voraus vereinbart. Vereine, die Spieler unter Druck setzen (etwa vom Training ausschließen), zahlen bis zu sechs Monatsgehälter.
+  - Spieler mit weniger als 150.000 € im Jahr bekommen einen festen Anteil an der Ablöse.
+  - Spieler unter 18 dürfen in manchen Fällen länger als drei Jahre unterschreiben.
+  - Vorvertrag, Höchstlaufzeit von fünf Jahren und Wechselfenster nennt der Artikel nicht.
+  - **Für das Spiel:** Vertragsbruch gibt es nicht, darum ändert sich nichts. Der Anteil an der Ablöse und längere Verträge unter 18 sind Punkte für die Abstimmung am Ende (PLAN §7 Nr. 2), keine Fehler.
+
+**Noch zu recherchieren:** Zahl ablösefreier Wechsel je Liga.
 
 ## Quellen
 
 - Höchstlaufzeit fünf Jahre, unter 18 drei Jahre, Änderungen ab 2027: [Kaufman & Canoles: FIFA's 2027 transfer system overhaul](https://www.kaufcan.com/newsroom/news/sports-entertainment-client-alert-fifas-2027-transfer-system-overhaul), [Cuatrecasas: FIFA revoluciona el sistema de traspasos](https://www.cuatrecasas.com/es/spain/deporte/art/fifa-revoluciona-sistema-traspasos)
+- Vorvertrag nach RSTP Art. 18 Abs. 3, sechs Monate, schriftliche Mitteilung an den bisherigen Verein: [Goal: What is a pre-contract](https://www.goal.com/en/news/what-is-pre-contract-football-when-can-players-sign-them/blt5d41e839dacbcd34), [Wikipedia: Free transfer](https://en.wikipedia.org/wiki/Free_transfer_(association_football)) (29.11., Zusammenfassungen der Suchergebnisse, den FIFA-Text selbst nicht gelesen)
+- Transfersystem ab 1. Januar 2027: [Law Society Gazette: Football-transfer „upheaval“ on the way](https://www.lawsociety.ie/gazette/top-stories/2026/july/football-transfer-upheaval-on-the-way/) (29.07.2026, gelesen am 29.11.)
 - Auslaufende Verträge ohne Vorwarnung: PLAN §4 (GameStar 4/2000)
 - Klauseln, Vorverträge, Zielvorgaben, Konsistenz der Forderungen: `konzepte/_recherche-genre.md`, Abschnitte 3.1 und 4b
 - Punkteinsatzprämie nur bei Startelf oder 45 Minuten, Nachzahlung nach Tabellenplatz, Auflaufprämie halb bei später Einwechslung, Prämie nur bei Klassenerhalt: [Heuking: Individuelle Punkt-Einsatzprämie](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/individuelle-punkt-einsatzpraemie-fuer-bundesligaspiele.html), [otto-schmidt.de: Punktprämie nur bei Spieleinsatz](https://www.otto-schmidt.de/news/arbeits-und-sozialrecht/profifussballer-punktpramie-nur-bei-spieleinsatz-2026-06-26.html), [betriebsrat.de: Punktprämie trotz Ersatzbank?](https://www.betriebsrat.de/rechtsprechung/br/urteil/profifussball-punktpraemie-trotz-ersatzbank) (10.11., Zusammenfassungen der Suchergebnisse)
