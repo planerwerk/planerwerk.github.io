@@ -3408,3 +3408,13 @@ Ein Agent hat 3ab413c gelesen. Keine hohen oder mittleren Befunde: Der Kandidat 
 |---|---|---|
 | HB1 | **Niedrig, Sprache:** Bei unabhängigen Werten widersprach sich das Programm etwa in jedem achten Fall („will um Titel und Pokale mitspielen und kündigt einen Sparkurs an“, „verspricht Ruhe … und verlangt schnelle Erfolge“). Jetzt mit „aber“ und Komma. Der Test prüft beide Fälle. | ✅ behoben |
 | HB2 | **Niedrig, Kommentar:** In `regeln.js` stand „ohne Auf- und Abstieg“. Nach dem Saisonende zählt die Bilanz mit Auf- und Abstieg mit. | ✅ behoben |
+
+## HC. Prüfung der Wahlempfehlung, K28 §5.16 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 0962edf gelesen. Keine hohen oder mittleren Befunde: Die vier Fälle (Präsident oder Gegenkandidat unterstützt, er gewinnt oder verliert) rechnen richtig, auch mit dem Rücken zur Mitte. Nichts setzt das Vertrauen danach im Saisonwechsel zurück. Gesperrt außerhalb der Wahlsaison, ein zweites Mal, nach einer Entlassung und ohne Verein. Nach einem Vereinswechsel gilt die Empfehlung nicht mehr. Ohne Empfehlung kein Unterschied und keine Zufallszahl. Test 17d sollte grün werden.
+
+| # | Befund | Status |
+|---|---|---|
+| HC1 | **Niedrig, Meldung:** Gewann der unterstützte Gegenkandidat, war die Meldung rot und sagte „Er muss sich erst ein Bild von dir machen. Er weiß, dass du ihn unterstützt hast.“ Jetzt grün, wenn dein Kandidat gewinnt, rot, wenn er verliert, und der neue Präsident „rechnet mit dir“. Der Test prüft das. | ✅ behoben |
+| HC2 | **Niedrig, Sprache:** Bei kleinem Ruf stand „um 1 Punkte“ oder „um 0 Punkte“. Jetzt „1 Punkt“, unter einem Punkt „Dein Ruf ist zu klein, um die Wahl zu verschieben“. | ✅ behoben |
+| HC3 | **Hinweis:** Die Stärke rechnet mit dem Ruf am Tag der Wahl, nach der Ruf-Bilanz des Saisonendes. Gewollt, steht jetzt im Konzept und im Hinweis. | ✅ dokumentiert |

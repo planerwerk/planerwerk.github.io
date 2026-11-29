@@ -272,9 +272,9 @@ function praesidentenWahlen(sm){const W=RV.praesident.wahl;let n=0;
   S.teams.forEach(t=>{if(!aktiv(t)||!wahlFaellig(t,S.season))return;const c=wahlChance(t,sm),bleibt=mitStrom(strom('praesidentWahl',S.season,t.id),()=>R()<c),alt=praesidentName(t);
     if(!bleibt){t.prw=(t.prw||0)+1;n++;}if(t.id!==S.my||S.fired)return; /* entlassen: keine Meldung, kein Vertrauen (DQ7) */
     const e=wahlEmpfMein(),gew=!!e&&(e.fuer==='praesident')===bleibt, /* Wahlempfehlung (K28 §5.16): hat dein Kandidat gewonnen? */
-      folge=!e?'':gew?' Er weiß, dass du ihn unterstützt hast.':' Er weiß, dass du seinen Gegner unterstützt hast.';
-    if(bleibt)news(`Mitgliederversammlung: Präsident ${alt} wird gegen ${praesidentName(herausforderer(t))} wiedergewählt. Er ist ${praesidentText(t)}.${folge}`,e&&!gew?'bad':undefined); /* Herausforderer wie im Büro (K28 §5.15) */
-    else{S.trust=clamp(50+(S.trust-50)*W.vertrauen,0,100);news(`Mitgliederversammlung: Präsident ${alt} wird abgewählt. Der neue Präsident ${praesidentName(t)} ist ${praesidentText(t)}${praesident(t).ehrgeiz>=RV.nebenziele.ehrgeizigAb?' und ehrgeizig':''}. Er muss sich erst ein Bild von dir machen.${folge}`,'bad');}
+      folge=!e?'':gew?' Er weiß, dass du ihn unterstützt hast, und rechnet mit dir.':' Er weiß, dass du seinen Gegner unterstützt hast.',farbe=e?(gew?'good':'bad'):''; /* Farbe nach dem Ausgang (Prüfung HC1) */
+    if(bleibt)news(`Mitgliederversammlung: Präsident ${alt} wird gegen ${praesidentName(herausforderer(t))} wiedergewählt. Er ist ${praesidentText(t)}.${folge}`,farbe); /* Herausforderer wie im Büro (K28 §5.15) */
+    else{S.trust=clamp(50+(S.trust-50)*W.vertrauen,0,100);news(`Mitgliederversammlung: Präsident ${alt} wird abgewählt. Der neue Präsident ${praesidentName(t)} ist ${praesidentText(t)}${praesident(t).ehrgeiz>=RV.nebenziele.ehrgeizigAb?' und ehrgeizig':''}.${gew?'':' Er muss sich erst ein Bild von dir machen.'}${folge}`,farbe||'bad');}
     if(e)S.trust=clamp(S.trust+(gew?W.empfehlung.gewonnen:W.empfehlung.verloren),0,100);});
   return n;}
 // ---------- Wahlempfehlung (K28 §5.16, 29.11., popolupo, vorläufig) ----------
@@ -293,7 +293,7 @@ function wahlEmpfehlen(fuer){if(!darf('zielgespraech')||!wahlEmpfOffen())return;
 function wahlEmpfText(){if(S.fired||S.my==null)return'';const t=myT(),e=wahlEmpfMein(),E=RV.praesident.wahl.empfehlung;
   if(e)return`<p class="dim">Bei der Präsidentenwahl unterstützt du ${e.fuer==='praesident'?'Präsident '+esc(praesidentName(t)):'den Gegenkandidaten '+esc(praesidentName(herausforderer(t)))}.</p>`;
   if(!wahlEmpfOffen())return'';
-  return`<div class="row"><button onclick="wahlEmpfehlen('praesident')"${lzAus('zielgespraech')}>Präsident ${esc(praesidentName(t))} unterstützen</button><button onclick="wahlEmpfehlen('herausforderer')"${lzAus('zielgespraech')}>Gegenkandidat ${esc(praesidentName(herausforderer(t)))} unterstützen (Vertrauen −${Math.abs(E.sofort)} sofort)</button></div><p class="dim">Wahlempfehlung, einmal je Wahl. Dein Ruf verschiebt die Chance um ${Math.round(wahlEmpfStaerke()*100)} Punkte zu deinem Kandidaten. Gewinnt er, Vertrauen +${E.gewonnen}, verliert er, −${Math.abs(E.verloren)}.</p>`;}
+  return`<div class="row"><button onclick="wahlEmpfehlen('praesident')"${lzAus('zielgespraech')}>Präsident ${esc(praesidentName(t))} unterstützen</button><button onclick="wahlEmpfehlen('herausforderer')"${lzAus('zielgespraech')}>Gegenkandidat ${esc(praesidentName(herausforderer(t)))} unterstützen (Vertrauen −${Math.abs(E.sofort)} sofort)</button></div><p class="dim">Wahlempfehlung, einmal je Wahl. ${(n=>n<1?'Dein Ruf ist zu klein, um die Wahl zu verschieben':`Dein Ruf verschiebt die Chance um ${n} Punkt${n===1?'':'e'} zu deinem Kandidaten`)(Math.round(wahlEmpfStaerke()*100))}, gerechnet mit dem Ruf am Tag der Wahl. Gewinnt er, Vertrauen +${E.gewonnen}, verliert er, −${Math.abs(E.verloren)}.</p>`;}
 // Anzeige im Büro (Karte Saisonziel)
 function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}${kandidatText(t)}`;}
 

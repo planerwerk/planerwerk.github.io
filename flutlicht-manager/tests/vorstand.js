@@ -226,7 +226,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const b=vorb(),c2=b.F.wahlChance(b.t,null);b.F.wahlEmpfehlen('praesident');const ohneSofort=b.S.trust===60&&Math.abs(b.F.wahlChance(b.t,null)-c2-50*b.B.praesident.wahl.empfehlung.jeRuf)<1e-9;
   b.W.ev('wahlChance=function(){return 0;}');b.F.praesidentenWahlen(null);const W=b.B.praesident.wahl,neuVerloren=b.S.trust===50+(60-50)*W.vertrauen+W.empfehlung.verloren;
   const c=vorb();c.W.ev('wahlChance=function(){return 0;}');c.F.wahlEmpfehlen('herausforderer');const tc=c.S.trust;c.F.praesidentenWahlen(null);
-  const gewonnen=c.S.trust===50+(tc-50)*W.vertrauen+W.empfehlung.gewonnen;
+  const gewonnen=c.S.trust===50+(tc-50)*W.vertrauen+W.empfehlung.gewonnen&&c.S.news[0].c==='good'&&/ihn unterstützt/.test(c.S.news[0].t)&&!/Bild von dir/.test(c.S.news[0].t); /* Prüfung HC1 */
   const d=vorb();d.W.ev('wahlChance=function(){return 0;}');d.F.praesidentenWahlen(null);const ohne=d.S.trust===50+(60-50)*W.vertrauen;
   pruef(!a.frueh&&sofort&&einmal&&schub&&verloren&&ohneSofort&&neuVerloren&&gewonnen&&ohne,'Wahlempfehlung: nur in der Wahlsaison, einmal, Chance ±5 bei Ruf 50, sofort −3 für den Herausforderer, nach der Wahl +5 oder −10',
     `vorher offen ${a.frueh}, sofort ${sofort}, einmal ${einmal}, Chance ${c0.toFixed(3)} → ${c1.toFixed(3)} (${schub}), verloren ${verloren}, für den Präsidenten ohne Sofortfolge ${ohneSofort}, abgewählt ${neuVerloren}, gewonnen ${gewonnen}, ohne Empfehlung ${ohne}`);}
