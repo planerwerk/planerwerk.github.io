@@ -139,7 +139,7 @@ const PRESSE={
   urteil:{name:'Kritik am Urteil',antworten:['Dieses Urteil ist ein Witz. {spieler} hat den Ball gespielt, das sieht jeder.','Wir akzeptieren das, aber verstehen tun wir es nicht. Das ist viel zu hart.','Andere bekommen für dasselbe ein Spiel. Bei uns sind es gleich mehrere. Das muss man sich fragen.'],
     schlagzeile:{m:'boulevard',t:['{trainer} schießt gegen das Sportgericht','Urteil gegen {spieler}: {trainer} tobt']}},
   // Interviews deiner Spieler (K29 §6, K29i): Platzhalter {spieler}, {verein}
-  // Interviews von Spielern anderer Vereine (K29k): Platzhalter {spieler}, {verein}
+  // Interviews von Spielern anderer Vereine (K29o): Platzhalter {spieler}, {verein}
   fremdInterview:{wechsel:['{spieler} ({verein}) sagt im Interview offen, dass er wechseln will.','{spieler} ({verein}) denkt laut über einen Abschied nach.','„Ich brauche eine neue Herausforderung“: {spieler} ({verein}) will weg.'],
     frust:['{spieler} ({verein}) wirkt im Interview frustriert. Die Lage bei seinem Verein gefällt ihm nicht.','{spieler} ({verein}) ist unzufrieden und sagt das auch öffentlich.','{spieler} ({verein}) hadert im Interview mit seiner Rolle.']}, // Vereinsnamen nur in Klammern: ohne Artikel („von SC Freiburg“), Prüfung HA
   spielerInterview:{gut:['{spieler} lobt im Interview den Zusammenhalt bei {verein}.','{spieler} spricht im Fernsehen über seine Ziele mit {verein}. Die Fans hören es gern.','{spieler} gibt sich im Interview bescheiden und hungrig.'],

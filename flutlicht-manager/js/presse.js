@@ -188,7 +188,7 @@ function spielfeldrandKarte(){if(!ifrOffen())return'';const x=S.ifr,c=ifrKontext
 // ---------- Interviews deiner Spieler und Maulkorb (K29 §6, K29i) ----------
 // S.maulkorb = 1: keine Interviews, Mitteilsame verlieren je Woche Stimmung. Montags (presseWoche), nicht in der Automatik, eigener Strom je Saison und Tag.
 const mitteilsam=p=>RPK.interview.mitteilsam.some(k=>hatEig(p,k));
-// Interviews von Spielern anderer Vereine (K29 §6 „Noch nicht“, K29k, 29.11., popolupo, vorläufig): montags mit fremd.chance eine Meldung, fest aus Seed, Saison und Woche, ohne Zufallszahl.
+// Interviews von Spielern anderer Vereine (K29 §6 „Noch nicht“, K29o, 29.11., popolupo, vorläufig): montags mit fremd.chance eine Meldung, fest aus Seed, Saison und Woche, ohne Zufallszahl.
 // Ein Spieler mit offiziellem Wechselwunsch (ab Stufe wechselAb) oder mit Stimmung unter frustUnter, aus der 1. bis fremd.ligen. Liga, nicht dein Verein, unter den auswahl Stärksten. Nur Nachricht, keine Wirkung:
 // ein Hinweis auf mögliche Wechselkandidaten.
 function fremdeInterviewsWoche(){const I=RPK.interview.fremd;if(!I||S.phase!=='play'||S.fired)return;const w=Math.floor(S.tag/7),h=k=>mix32(hash32(['fremdInterview',S.seed,S.season,w,k].join('|')),5);

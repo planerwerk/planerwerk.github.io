@@ -294,7 +294,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 - Montags gibt es mit 30 % eine Meldung über einen starken Spieler der 1. oder 2. Liga, der offiziell weg will oder sehr unzufrieden ist. Ein Hinweis auf Wechselkandidaten.
 - Nur Nachricht: keine Wirkung, keine Zufallszahl, nie dein Verein.
-- **Bitte:** `presse` (neuer Fall K29k).
+- **Bitte:** `presse` (neuer Fall K29o; die Kennung K29k gehörte schon den Presse-Karten vom 22.11.).
 
 ### 29.11.2026: Testspiel live ansehen (Zweig `mitarbeit/popolupo-k11-testspiel-live`, auf k28-ruf-presse caf6a08)
 

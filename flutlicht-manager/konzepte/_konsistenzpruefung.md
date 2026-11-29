@@ -3390,7 +3390,7 @@ Korrekturen auf `mitarbeit/popolupo-k29k-fremde-interviews`.
 | GZE | **Niedrig:** Der Knopf nannte am Testspieltag „weiter bis …“. Jetzt „heute: Testspiel“. | ✅ behoben |
 | GZF | **Niedrig, Test:** Der Test spielte das Testspiel nicht zu Ende. Jetzt bis zum Abpfiff mit Eintragen, dazu der Tag mit einem Pflichtspiel. | ✅ behoben |
 
-## HA. Prüfung der Interviews anderer Vereine (29. November 2026, popolupo, Prüf-Agent nur lesend)
+## HA. Prüfung der Interviews anderer Vereine, K29o (29. November 2026, popolupo, Prüf-Agent nur lesend)
 
 Ein Agent hat c21a769 gelesen. Keine hohen oder mittleren Befunde: keine Zufallszahl, nichts außer der Meldung, einmal je Woche, nie dein Verein, keine Leihspieler, Vereinslosen oder Ausländer.
 

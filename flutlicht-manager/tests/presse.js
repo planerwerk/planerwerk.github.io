@@ -199,7 +199,7 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   pruef(mehr&&Math.abs(k0-z)<1e-9&&Math.abs(k1-z-5)<1e-9&&Math.abs(k2-z-5)<1e-9,'Ruf und Presse: bekannter Trainer mit einer Frage mehr, Medienklima bis 5 Punkte höher',
     `Fragen ${faelle.map(([a,x,y])=>a+' '+x+' → '+y).join(', ')}, Klima mit Startruf ${k0} (Ziel ${z}), mit Ruf 80 ${k1}, mit Ruf 100 ${k2}`);}
 
-// K29k. Interviews von Spielern anderer Vereine (29.11., noch nie gelaufen): mit Chance 1 eine Meldung über den einzigen Spieler mit offiziellem Wechselwunsch,
+// K29o. Interviews von Spielern anderer Vereine (29.11., noch nie gelaufen): mit Chance 1 eine Meldung über den einzigen Spieler mit offiziellem Wechselwunsch,
 // mit Name und Verein; ohne Kandidaten und mit Chance 0 keine; nie dein Verein; keine Zufallszahl und keine Änderung am Spielstand außer der Meldung
 {const w=welt(false),{F,S,ev}=w,I=ev('RPK').interview.fremd,ch=I.chance;S.pl.forEach(p=>{p.ww=0;p.st=60;});
   const p=S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&S.teams[x.team].lg===1&&!x.leihe).sort((a,b)=>b.str-a.str)[0],du=ev('squad')(S.my)[0];du.ww=3;
