@@ -261,8 +261,10 @@ const REGELN={
     // 26.11. (vorläufig, nach den Läufen 10 bis 14 mit tests/finanzmodell.js 2): gemessen 1. Liga +13 bis +16 Mio., 2. Liga −1 bis −4 Mio., 3. Liga −2,5 bis −3,8 Mio.
     // je Verein und Saison. Anteile im Verhältnis zur Abweichung und zum Grundbetrag (etwa 113, 25 und 17 Mio.) nachgestellt, vorher 0,4 / 0,55 / 0,4.
     verwaltung:{1:0.435,2:0.47,3:0.3},
-    pokalPraemien:[2e5,4e5,8e5,1.6e6,3.2e6,4.5e6], // je gespielter Runde
-    pokalSieg:3e6,
+    // Pokalprämien je gespielter Runde, echte Beträge 2025/26 (dfb.de, Verteilung der DFB-Pokalerlöse, 29.11. popolupo): 1. Runde 211.886 €, je Runde doppelt,
+    // Finale 2,88 Mio. für beide, der Sieger bekommt pokalSieg dazu (zusammen 4,32 Mio.). Vorher 0,2 / 0,4 / 0,8 / 1,6 / 3,2 / 4,5 Mio. und 3 Mio. für den Sieg.
+    pokalPraemien:[211886,423772,847544,1695088,3390175,2880000],
+    pokalSieg:1440000,
     pokal:{drittligisten:4,amateure:24}, // DFB-Pokal: 36 aus 1. und 2. Liga, dazu die besten Drittligisten (ohne Zweitmannschaften) und Amateure
     fremdeEinnahmen:{liga:30,pokal:10}, // bis K23b die Pauschale der Computer-Vereine (Ansehen² × Wert je Spieltag bzw. Pokalrunde), seit K23b nur noch zum Vergleich in tests/finanzmodell.js
     fanartikel:[0,1.5,3,5],          // € je Zuschauer, Index = Fanshop-Stufe

@@ -296,6 +296,8 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - Bisher hat das Spiel bis zum Halbfinale jeden Amateur gegen einen Profi gelost. Jetzt wie beim DFB. Ab dem Achtelfinale sind also auch Duelle Amateur gegen Amateur möglich, Außenseiter kommen etwas öfter weit.
 - Die Auslosung hat einen eigenen Strom je Saison und Runde. Andere Zufallszahlen verschieben sich nicht, die Pokalergebnisse ab dem Achtelfinale aber schon.
 - Dazu geklärt, ohne Änderung im Spiel: Eine Rotsperre aus der Liga gilt nur in der Liga (wie bisher im Spiel). Im Supercup spielt bei einem Double der Vizemeister, ohne Verlängerung.
+- Pokalprämien nach den echten Beträgen 2025/26: 1. Runde 211.886 €, jede Runde doppelt, Finale 2,88 Mio., Sieger zusammen 4,32 Mio. Bisher gab es im Finale 4,5 Mio. und für den Sieg 3 Mio. dazu. Die Finalisten bekommen also weniger, die frühen Runden etwas mehr.
+- Dazu Recherchen ohne Änderung im Spiel (K04, K09, K10, K23): Die Zielbänder für Tore passen, Karten in der Relegation zählen wie im Spiel zur Saison, die Verletzungsrate passt. **Hinweis zum Finanzmodell:** Real geben die Erstligisten etwa 34 % des Erlöses für Gehälter aus, im Modell sind es 55 bis 66 % der Einnahmen ohne Transfers. Das könnte erklären, warum die 1. Liga im `finanzmodell` unter dem Ziel liegt. Ich warte auf Lauf 32, bevor ich daran etwas ändere.
 - **Bitte:** `wettbewerbe` (neuer Fall K13m). In `kalibrierung` einmal auf „Bundesligist kommt gegen Amateure weiter“ achten.
 
 ### 29.11.2026: W5c6 Kacheln in Aufstellung und Pokal (Zweig `mitarbeit/popolupo-w5c6-kacheln`, auf w5c5-kacheln 203ed07)
