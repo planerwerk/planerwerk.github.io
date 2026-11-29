@@ -3473,3 +3473,12 @@ Ein Agent hat c164b49 gelesen. Nichts davon kann beim Zeichnen werfen. Menü im 
 | HH1 | **Mittel, Anzeige:** `label>*{min-width:0}` ließ die Häkchen in `label.pick` (Flex) schrumpfen, sobald der Text daneben umbricht, etwa unter „Neue Regeln ausprobieren“, bei Handybreite bis auf 2 bis 3 px. Jetzt nur noch für Labels ohne `.pick`. | ✅ behoben |
 | HH2 | **Mittel:** `ov()` blendete auch Hinweise ab, die derselbe Klick direkt davor zeigte, etwa die Antwort bei der Vertragsverlängerung („lehnt ab, ihm fehlen etwa …“) oder die Meldung zu eigenen Wappen. Jetzt nur Hinweise aus einer früheren Aktion (`toast.neu`). | ✅ behoben |
 | HH3 | **Niedrig, Anzeige:** Die OM-Reihe richtete sich nach den Rollen am Platz statt nach der Grundordnung. Mit einem ZM in der Rolle OM rutschten im 4-3-3 LA und RA nach unten. Jetzt nach der Grundordnung (`slots(t.form)`). | ✅ behoben |
+
+## HI. Prüfung des Knopfs für Fehlermeldungen und der Reihen auf dem Spielfeld (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat cd14e3d gelesen. Kein Fehler: Der Text für die Fehlermeldung wirft in keinem Zustand, die Zwischenablage geht in der App (file://, keine Sperre), sonst wird der Text markiert. Ziehen und Ablegen nutzt weiter den Index des Platzes. Zwei Kleinigkeiten der Anzeige, beide älter als der Commit, umgesetzt:
+
+| # | Befund | Status |
+|---|---|---|
+| HI1 | Ein einzelner DM stand links neben den ZM („DM ZM ZM“). Jetzt steht er in der Mitte („ZM DM ZM“, im 4-1-4-1 „LM ZM DM ZM RM“). | ✅ behoben |
+| HI2 | LS und RS standen in der Abwehrreihe, ein 3-5-2 sah aus wie ein 5-3-2. Jetzt stehen sie im Mittelfeld. Nur Anzeige, die Engine rechnet sie weiter zur Abwehr. | ✅ behoben |
