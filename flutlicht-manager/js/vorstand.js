@@ -254,10 +254,12 @@ function wahlChance(t,sm){const W=RV.praesident.wahl,r=table(t.lg).find(x=>x.id=
 // Kandidat mit Programm (K28 §5.15, 29.11., popolupo, vorläufig): Der Herausforderer ist der Präsident, der bei einer Abwahl käme (prw + 1, gleicher Name und gleiche Werte).
 // Nur Anzeige, ohne Zufallszahl und ohne Wirkung. praesident und praesidentName brauchen nur id und prw.
 const herausforderer=t=>({id:t.id,prw:(t.prw||0)+1});
-function kandidatProgramm(p){const K=RV.praesident.wahl.kandidat,s=[p.ehrgeiz>=RV.nebenziele.ehrgeizigAb?'will um Titel und Pokale mitspielen':p.ehrgeiz<=RV.zielgespraech.tief.ruhigBis?'verspricht Ruhe und kleine Schritte':'will den Verein Schritt für Schritt voranbringen'];
-  if(p.sparsam>=K.sparsamAb)s.push('kündigt einen Sparkurs an');else if(p.sparsam<=K.investiertBis)s.push('will mehr Geld in die Mannschaft stecken');
-  if(p.geduld<=RV.ruf.ungeduldig)s.push('verlangt schnelle Erfolge vom Trainer');else if(p.geduld>=RV.ruf.geduldig)s.push('setzt auf Geduld mit dem Trainer');
-  return s.length>1?`${s.slice(0,-1).join(', ')} und ${s[s.length-1]}`:s[0];}
+// Widersprüche (ehrgeizig und sparsam, ruhig und ungeduldig) mit „aber“ und Komma statt „und“ (Prüfung HB1)
+function kandidatProgramm(p){const K=RV.praesident.wahl.kandidat,hoch=p.ehrgeiz>=RV.nebenziele.ehrgeizigAb,ruhig=p.ehrgeiz<=RV.zielgespraech.tief.ruhigBis,
+    s=[[hoch?'will um Titel und Pokale mitspielen':ruhig?'verspricht Ruhe und kleine Schritte':'will den Verein Schritt für Schritt voranbringen',0]];
+  if(p.sparsam>=K.sparsamAb)s.push(hoch?['kündigt aber einen Sparkurs an',1]:['kündigt einen Sparkurs an',0]);else if(p.sparsam<=K.investiertBis)s.push(['will mehr Geld in die Mannschaft stecken',0]);
+  if(p.geduld<=RV.ruf.ungeduldig)s.push(ruhig?['verlangt aber schnelle Erfolge vom Trainer',1]:['verlangt schnelle Erfolge vom Trainer',0]);else if(p.geduld>=RV.ruf.geduldig)s.push(['setzt auf Geduld mit dem Trainer',0]);
+  return s.map(([x,aber],i)=>i===0?x:(i===s.length-1&&!aber?' und ':', ')+x).join('');}
 // Stand heute nach wahlChance: in der Saison ohne Auf- und Abstieg, nach dem Saisonende mit der Bilanz (S.summary), die auch die Wahl nimmt
 function wahlLage(t){const L=RV.praesident.wahl.kandidat.lage,c=wahlChance(t,S.phase==='play'?null:S.summary);
   return c>=L[0]?'Der Präsident liegt klar vorn':c>=L[1]?'Der Präsident liegt leicht vorn':c>=L[2]?'Die Wahl ist offen':'Der Herausforderer liegt vorn';}

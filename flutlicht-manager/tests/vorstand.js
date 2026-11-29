@@ -199,7 +199,9 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
 //      Stand heute nach der Chance; nur in der Saison der Wahl und nicht nach einer Entlassung; ohne Zufallszahl; die Meldung zur Wiederwahl nennt ihn
 {const w=welt(),{S,F,ev}=w,t=ev('myT()'),nm=ev('praesidentName'),hf=ev('herausforderer'),prog=F.kandidatProgramm;
   const p1=prog({ehrgeiz:20,sparsam:20,geduld:1}),p2=prog({ehrgeiz:1,sparsam:1,geduld:20}),p3=prog({ehrgeiz:10,sparsam:10,geduld:10});
-  const programm=/Titel/.test(p1)&&/Sparkurs/.test(p1)&&/schnelle Erfolge/.test(p1)&&/, .* und /.test(p1)&&/Ruhe/.test(p2)&&/mehr Geld/.test(p2)&&/Geduld/.test(p2)&&/Schritt für Schritt/.test(p3)&&!/ und /.test(p3);
+  const p4=prog({ehrgeiz:1,sparsam:10,geduld:1}); /* Widerspruch mit „aber“ (Prüfung HB1) */
+  const programm=/Titel/.test(p1)&&/, kündigt aber einen Sparkurs an und verlangt schnelle Erfolge/.test(p1)&&/Ruhe/.test(p2)&&/mehr Geld/.test(p2)&&/ und setzt auf Geduld/.test(p2)&&/Schritt für Schritt/.test(p3)&&!/ und /.test(p3)
+    &&/Schritte, verlangt aber schnelle Erfolge/.test(p4)&&!/ und verlangt/.test(p4);
   while(ev('wahlFaellig')(t,S.season))S.season++;const nicht=F.kandidatText(t)==='';
   while(!ev('wahlFaellig')(t,S.season))S.season++;
   const zu=JSON.stringify(S.zufall),h=nm(hf(t)),txt=F.kandidatText(t),ohneZufall=JSON.stringify(S.zufall)===zu&&h!==nm(t),

@@ -440,6 +440,7 @@ Nach §5.12 („Noch nicht: Kandidaten mit Programm“). Nur Anzeige, ohne Wirku
   - Ehrgeiz ab 14: „will um Titel und Pokale mitspielen“, bis 7: „verspricht Ruhe und kleine Schritte“, sonst „will den Verein Schritt für Schritt voranbringen“.
   - Sparsamkeit ab 14: „kündigt einen Sparkurs an“ (Budgetgespräche werden schwerer), bis 7: „will mehr Geld in die Mannschaft stecken“.
   - Geduld bis 7: „verlangt schnelle Erfolge vom Trainer“, ab 14: „setzt auf Geduld mit dem Trainer“ (dieselben Grenzen wie „ungeduldig“ und „geduldig“ im Büro).
+  - Widersprüche stehen mit „aber“: „will um Titel und Pokale mitspielen, kündigt aber einen Sparkurs an“, „verspricht Ruhe und kleine Schritte, verlangt aber schnelle Erfolge vom Trainer“ (Prüfung HB1).
 - **Stand heute** nach der Chance, dass der Präsident bleibt (§5.12, während der Saison ohne Auf- und Abstieg, danach mit der Saisonbilanz wie die Wahl): ab 80 % „liegt klar vorn“, ab 60 % „leicht vorn“, ab 45 % „offen“, darunter liegt der Herausforderer vorn. Werte `praesident.wahl.kandidat`.
 - **Meldung:** Die Wiederwahl nennt den unterlegenen Gegenkandidaten. Bei einer Abwahl ist der neue Präsident der Kandidat aus dem Büro.
 - Nichts im Spielstand, keine Zufallszahl. Test: `tests/vorstand.js` Nr. 17c.

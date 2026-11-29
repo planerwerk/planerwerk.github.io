@@ -3399,3 +3399,12 @@ Ein Agent hat c21a769 gelesen. Keine hohen oder mittleren Befunde: keine Zufalls
 | HA1 | **Niedrig:** Ein Spieler mit schon vereinbartem Wechsel (auch zu dir) konnte noch Monate als „will weg“ gemeldet werden. Jetzt nicht mehr. | ✅ behoben |
 | HA2 | **Niedrig, Sprache:** „Abschied von SC Freiburg“ ohne Artikel. Jetzt steht der Verein nur in Klammern. | ✅ behoben |
 | HA3 | **Niedrig, Test:** Er verglich nur Spieler und Zufall, nicht den ganzen Spielstand. Jetzt ganz (ohne Meldungen), dazu der vereinbarte Wechsel. | ✅ behoben |
+
+## HB. Prüfung des Kandidaten mit Programm, K28 §5.15 (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 3ab413c gelesen. Keine hohen oder mittleren Befunde: Der Kandidat im Büro ist genau der spätere Präsident (Name und Werte hängen nur an Verein und Zahl der Wechsel), die Anzeige gilt in Saison, Saisonende und Sommerpause vor der Wahl, nicht nach einer Entlassung, ohne Zufallszahl und ohne Schreiben in den Spielstand. Test 17c sollte grün werden.
+
+| # | Befund | Status |
+|---|---|---|
+| HB1 | **Niedrig, Sprache:** Bei unabhängigen Werten widersprach sich das Programm etwa in jedem achten Fall („will um Titel und Pokale mitspielen und kündigt einen Sparkurs an“, „verspricht Ruhe … und verlangt schnelle Erfolge“). Jetzt mit „aber“ und Komma. Der Test prüft beide Fälle. | ✅ behoben |
+| HB2 | **Niedrig, Kommentar:** In `regeln.js` stand „ohne Auf- und Abstieg“. Nach dem Saisonende zählt die Bilanz mit Auf- und Abstieg mit. | ✅ behoben |

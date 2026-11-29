@@ -1240,7 +1240,7 @@ const REGELN={
       // (keine Mitglieder) bis mitglieder[1] (ab mitgliederVoll je Platz), ein Mitglied je Platz ergibt 1 wie bisher
       // Kandidat mit Programm (K28 §5.15, 29.11., popolupo, vorläufig, nur Anzeige): Herausforderer ist der Präsident, der bei einer Abwahl käme. Programm nach seinen Werten:
       // Sparkurs ab sparsamAb, mehr Geld für die Mannschaft bis investiertBis (Ehrgeiz und Geduld nach nebenziele.ehrgeizigAb, zielgespraech.tief.ruhigBis, ruf.ungeduldig/geduldig).
-      // lage: Grenzen der Chance (wahlChance ohne Auf- und Abstieg) für „klar vorn“, „leicht vorn“, „offen“, darunter liegt der Herausforderer vorn
+      // lage: Grenzen der Chance (wahlChance, in der Saison ohne, nach dem Saisonende mit Auf- und Abstieg aus S.summary, Prüfung HB2) für „klar vorn“, „leicht vorn“, „offen“, darunter liegt der Herausforderer vorn
       versatz:101,wahl:{jahre:[3,4],bleiben:0.65,mitte:1.35,jePunkt:0.3,aufstieg:0.15,abstieg:-0.25,fans:0.005,grenzen:[0.2,0.95],vertrauen:0.5,mitglieder:[0.5,1.5],mitgliederVoll:2,anzeigeAb:0.05, // anzeigeAb: Abweichung des Gewichts von 1, ab der das Büro es nennt (Prüfung ES3)
         kandidat:{sparsamAb:14,investiertBis:7,lage:[0.8,0.6,0.45]}}},
     jobs:{ansehenAbschlag:4,kandidaten:8,angebote:4},
