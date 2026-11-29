@@ -254,7 +254,7 @@ Nach §8 („Neuer Präsident: Wahl alle 3–4 Jahre“) und K25 §5.5 (Mitglied
 - **Lizenz (K36):** keine neue Funktion.
 - **Namen seit 28.11.2026 (popolupo, vorläufig):** Jeder Präsident hat einen Namen, fest aus Seed, Verein und Zahl der Wechsel (`praesidentName`, Vornamen in `daten/namen.js` `PRAESIDENT_VORNAMEN`). Nach einer Abwahl heißt der neue anders. Die Wahlmeldung nennt beide, das Büro den aktuellen. Nichts im Spielstand, keine Zufallszahl. Nur männliche Vornamen, weil alle Texte und Karten „der Präsident“ sagen; eine Präsidentin bräuchte angepasste Texte. Test: `tests/vorstand.js` Nr. 17b.
 - **Neue Ziele nach der Wahl:** Die Wahl liegt beim Saisonwechsel vor dem neuen Saisonziel (`newSeasonLauf`). Der neue Präsident setzt also schon die Ziele der neuen Saison. Mitglieder als Stimmen gibt es seit U12m (unten).
-- **Noch nicht:** Kandidaten mit Programm, Einfluss des Trainers auf die Wahl.
+- **Noch nicht:** Einfluss des Trainers auf die Wahl. Kandidaten mit Programm gibt es seit 29.11.2026 (§5.15).
 - **Seit U12m (23.11.2026, popolupo, ohne Testlauf, vorläufig): Mitglieder als Stimmen.** Die Mitglieder wählen, also zählt ihre Stimmung mehr, je mehr Mitglieder ein Verein je Platz hat. Das Gewicht der Fanstimmung in der Wahl geht linear von 0,5 (keine Mitglieder) über 1 (ein Mitglied je Platz, wie bisher) bis 1,5 (ab zwei je Platz).
   - Beispiele: Union, Schalke oder Köln wählen mit 1,5. Leipzig mit 0,5, dort entscheidet der Geldgeber, nicht die Kurve.
   - Das gilt für alle Vereine, ohne Zufall. Die Mitgliederaktion (K25d) wirkt damit auch hier.
@@ -429,3 +429,18 @@ Nach K15 §12 Nr. 20 („Gespräche mit dem Vorstand“), mit der Glaubwürdigke
 - **Abgelehnt:** Vertrauen −3.
 - **Gehaltsrahmen seit 29.11.2026 (popolupo, vorläufig, GESCHÄTZT):** Statt mehr Transferbudget kannst du einen größeren Gehaltsrahmen beantragen, im selben einen Gespräch je Saison. Zusage 10 Punkte seltener (Gehälter binden länger), zugesagt +10 % bis Saisonende, nur für deinen Verein (`bgGehaltFaktor` in `gehaltsRahmen`). Das hilft bei der Freigabe von Verträgen und beim Nebenziel „Kader“. Werte `budgetgespraech.gehaltPlus` und `gehaltSchwerer`, Test `tests/vorstand.js` Nr. 19b.
 - **Noch nicht:** Gespräch über einen Stadionausbau.
+
+### 5.15 Kandidat mit Programm (29. November 2026, popolupo, ohne Testlauf, vorläufig)
+
+Nach §5.12 („Noch nicht: Kandidaten mit Programm“). Nur Anzeige, ohne Wirkung auf die Wahl.
+
+- **Wer:** Der Gegenkandidat ist genau der Präsident, der bei einer Abwahl käme: gleicher Name, gleiche Werte (`herausforderer`, Zahl der Wechsel + 1). Wird der Präsident wiedergewählt, tritt derselbe beim nächsten Mal wieder an.
+- **Wann:** im Büro neben dem Termin der Wahl, in der Saison, an deren Ende gewählt wird, auch nach dem Saisonende bis zum Saisonwechsel. Nicht nach einer Entlassung.
+- **Programm** nach seinen Werten (`kandidatProgramm`):
+  - Ehrgeiz ab 14: „will um Titel und Pokale mitspielen“, bis 7: „verspricht Ruhe und kleine Schritte“, sonst „will den Verein Schritt für Schritt voranbringen“.
+  - Sparsamkeit ab 14: „kündigt einen Sparkurs an“ (Budgetgespräche werden schwerer), bis 7: „will mehr Geld in die Mannschaft stecken“.
+  - Geduld bis 7: „verlangt schnelle Erfolge vom Trainer“, ab 14: „setzt auf Geduld mit dem Trainer“ (dieselben Grenzen wie „ungeduldig“ und „geduldig“ im Büro).
+- **Stand heute** nach der Chance, dass der Präsident bleibt (§5.12, während der Saison ohne Auf- und Abstieg, danach mit der Saisonbilanz wie die Wahl): ab 80 % „liegt klar vorn“, ab 60 % „leicht vorn“, ab 45 % „offen“, darunter liegt der Herausforderer vorn. Werte `praesident.wahl.kandidat`.
+- **Meldung:** Die Wiederwahl nennt den unterlegenen Gegenkandidaten. Bei einer Abwahl ist der neue Präsident der Kandidat aus dem Büro.
+- Nichts im Spielstand, keine Zufallszahl. Test: `tests/vorstand.js` Nr. 17c.
+- **Noch nicht:** Einfluss des Trainers auf die Wahl, etwa eine Empfehlung für einen Kandidaten mit Folgen für das Vertrauen.

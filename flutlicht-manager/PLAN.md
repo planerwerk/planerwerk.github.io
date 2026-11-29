@@ -405,7 +405,8 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
      - Budgetgespräch auch über den Gehaltsrahmen;
      - Ruf und Presse (eine Frage mehr, besseres Medienklima für bekannte Trainer);
      - Testspiele live ansehen (Einstellung, von Haus aus aus);
-     - Interviews der Spieler anderer Vereine als Hinweis auf Wechselkandidaten.
+     - Interviews der Spieler anderer Vereine als Hinweis auf Wechselkandidaten;
+     - ein Gegenkandidat mit Programm vor der Präsidentenwahl (nur Anzeige).
 2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 31 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 31 sind diese Werte vorläufig gesetzt, Lauf 32 prüft sie:
    - Kabine: Konkurrent mit −3 je Spiel, Gespräche der Computer-Trainer zu 72 %, Dauerkrise;
    - Wechsel mit Ablöse und Ausgewogene Kader im Mittel der letzten fünf Saisons;

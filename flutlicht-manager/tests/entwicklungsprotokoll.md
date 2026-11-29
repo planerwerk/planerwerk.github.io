@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Kandidat mit Programm (Zweig `mitarbeit/popolupo-k28-kandidat`, auf k29k-fremde-interviews c40ef25)
+
+- In der Saison vor der Präsidentenwahl deines Vereins nennt das Büro den Gegenkandidaten mit seinem Programm (Ehrgeiz, Sparkurs, Geduld mit dem Trainer) und wer gerade vorn liegt.
+- Der Kandidat ist genau der, der bei einer Abwahl Präsident wird. Die Meldung zur Wiederwahl nennt ihn.
+- Nur Anzeige: keine Wirkung auf die Wahl, keine Zufallszahl, nichts im Spielstand.
+- **Bitte:** `vorstand` (neu Nr. 17c).
+
 ### 29.11.2026: Interviews der Spieler anderer Vereine (Zweig `mitarbeit/popolupo-k29k-fremde-interviews`, auf k11-testspiel-live 12d2f70)
 
 - Montags gibt es mit 30 % eine Meldung über einen starken Spieler der 1. oder 2. Liga, der offiziell weg will oder sehr unzufrieden ist. Ein Hinweis auf Wechselkandidaten.
