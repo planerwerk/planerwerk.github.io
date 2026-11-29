@@ -204,9 +204,10 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
 {const w=welt(false),{F,S,ev}=w,I=ev('RPK').interview.fremd,ch=I.chance;S.pl.forEach(p=>{p.ww=0;p.st=60;});
   const p=S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&S.teams[x.team].lg===1&&!x.leihe).sort((a,b)=>b.str-a.str)[0],du=ev('squad')(S.my)[0];du.ww=3;
   I.chance=0;S.news=[];F.fremdeInterviewsWoche();const nullC=S.news.length===0;
-  I.chance=1;const zu=JSON.stringify(S.zufall),vorS=JSON.stringify(S.pl);F.fremdeInterviewsWoche();const ohne=S.news.length===0; /* nur dein Spieler will weg: keine Meldung */
+  I.chance=1;const ohneNews=()=>JSON.stringify(Object.assign({},S,{news:null})),zu=JSON.stringify(S.zufall),vorS=JSON.stringify(S.pl),vorAlles=ohneNews();F.fremdeInterviewsWoche();const ohne=S.news.length===0; /* nur dein Spieler will weg: keine Meldung */
   p.ww=3;F.fremdeInterviewsWoche();const m=S.news[0]&&String(S.news[0].t),mit=!!m&&m.includes(p.n)&&m.includes(S.teams[p.team].name)&&!m.includes(du.n),
-    still=JSON.stringify(S.zufall)===zu&&JSON.stringify(S.pl.map(x=>x===p?Object.assign({},x,{ww:0}):x))===vorS;I.chance=ch;
-  pruef(nullC&&ohne&&mit&&still,'Interviews anderer Vereine: Meldung über den Spieler mit Wechselwunsch, nie dein Verein, ohne Zufall',`Chance 0 ${nullC}, ohne Kandidat ${ohne}, Meldung „${m||'keine'}“, unberührt ${still}`);}
+    still=JSON.stringify(S.zufall)===zu&&JSON.stringify(S.pl.map(x=>x===p?Object.assign({},x,{ww:0}):x))===vorS;p.ww=0;const ganz=ohneNews()===vorAlles;p.ww=3; /* ganzer Spielstand ohne Meldungen (Prüfung HA) */
+  p.wech={nach:S.my};S.news=[];F.fremdeInterviewsWoche();const vereinbart=S.news.length===0;delete p.wech;I.chance=ch;
+  pruef(nullC&&ohne&&mit&&still&&ganz&&vereinbart,'Interviews anderer Vereine: Meldung über den Spieler mit Wechselwunsch, nie dein Verein, nicht nach vereinbartem Wechsel, ohne Zufall',`Chance 0 ${nullC}, ohne Kandidat ${ohne}, Meldung „${m||'keine'}“, unberührt ${still}/${ganz}, vereinbart ${vereinbart}`);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

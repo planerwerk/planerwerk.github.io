@@ -192,7 +192,7 @@ const mitteilsam=p=>RPK.interview.mitteilsam.some(k=>hatEig(p,k));
 // Ein Spieler mit offiziellem Wechselwunsch (ab Stufe wechselAb) oder mit Stimmung unter frustUnter, aus der 1. bis fremd.ligen. Liga, nicht dein Verein, unter den auswahl Stärksten. Nur Nachricht, keine Wirkung:
 // ein Hinweis auf mögliche Wechselkandidaten.
 function fremdeInterviewsWoche(){const I=RPK.interview.fremd;if(!I||S.phase!=='play'||S.fired)return;const w=Math.floor(S.tag/7),h=k=>mix32(hash32(['fremdInterview',S.seed,S.season,w,k].join('|')),5);
-  if(h('ob')/4294967296>=I.chance)return;const l=S.pl.filter(p=>p.team>=0&&p.team<1000&&p.team!==S.my&&S.teams[p.team]&&S.teams[p.team].lg<=I.ligen&&!p.leihe);
+  if(h('ob')/4294967296>=I.chance)return;const l=S.pl.filter(p=>p.team>=0&&p.team<1000&&p.team!==S.my&&S.teams[p.team]&&S.teams[p.team].lg<=I.ligen&&!p.leihe&&!p.wech); /* Wechsel schon vereinbart: kein Kandidat mehr (Prüfung HA) */
   const ww=l.filter(p=>(p.ww||0)>=I.wechselAb),fr=l.filter(p=>(p.ww||0)<I.wechselAb&&p.st!=null&&p.st<I.frustUnter),art=ww.length&&fr.length?(h('art')%2?'frust':'wechsel'):ww.length?'wechsel':fr.length?'frust':null;if(!art)return;
   const k=(art==='wechsel'?ww:fr).sort((a,b)=>b.str-a.str||a.id-b.id).slice(0,I.auswahl),p=k[h('wer')%k.length],T=PRESSE.fremdInterview[art];
   news(`Interview: ${pkText(T[h('text')%T.length],{spieler:p.n,verein:S.teams[p.team].name})}`,'');}

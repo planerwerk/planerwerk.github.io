@@ -3389,3 +3389,13 @@ Korrekturen auf `mitarbeit/popolupo-k29k-fremde-interviews`.
 | GZD | **Niedrig:** „Sofort berechnen“ zeigte das Ergebnis nur im Posteingang. Jetzt kommt eine kurze Meldung. | ✅ behoben |
 | GZE | **Niedrig:** Der Knopf nannte am Testspieltag „weiter bis …“. Jetzt „heute: Testspiel“. | ✅ behoben |
 | GZF | **Niedrig, Test:** Der Test spielte das Testspiel nicht zu Ende. Jetzt bis zum Abpfiff mit Eintragen, dazu der Tag mit einem Pflichtspiel. | ✅ behoben |
+
+## HA. Prüfung der Interviews anderer Vereine (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat c21a769 gelesen. Keine hohen oder mittleren Befunde: keine Zufallszahl, nichts außer der Meldung, einmal je Woche, nie dein Verein, keine Leihspieler, Vereinslosen oder Ausländer.
+
+| # | Befund | Status |
+|---|---|---|
+| HA1 | **Niedrig:** Ein Spieler mit schon vereinbartem Wechsel (auch zu dir) konnte noch Monate als „will weg“ gemeldet werden. Jetzt nicht mehr. | ✅ behoben |
+| HA2 | **Niedrig, Sprache:** „Abschied von SC Freiburg“ ohne Artikel. Jetzt steht der Verein nur in Klammern. | ✅ behoben |
+| HA3 | **Niedrig, Test:** Er verglich nur Spieler und Zufall, nicht den ganzen Spielstand. Jetzt ganz (ohne Meldungen), dazu der vereinbarte Wechsel. | ✅ behoben |
