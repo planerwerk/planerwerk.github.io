@@ -221,7 +221,7 @@ disziplin:{
 
 1. **Kein „bewusst Gelb abholen“** als Spieleroption. Es wäre ein Exploit und ist im echten Fußball strafbar.
 2. **Liga-Rotsperren gelten vorläufig nur in der Liga,** Pokal-Rotsperren nur im Pokal (auch in der nächsten Pokalsaison). **Belegt am 29.11.2026:** So ist es auch beim DFB (§3.2, Geltungsbereich). Noch nicht im Spiel: die vorläufige Sperre bis zum Urteil, die für alle Spiele gilt.
-3. **Relegation** zählt vorläufig zur Liga: Gelbe Karten und Sperren aus der Liga gelten dort (prüfen).
+3. **Relegation** zählt vorläufig zur Liga: Gelbe Karten und Sperren aus der Liga gelten dort. **Belegt am 29.11.2026** ([t-online zur Relegation 2021](https://www.t-online.de/sport/id_74177458/bundesliga-relegation-drei-spieler-bei-hsv-und-ksc-gesperrt.html), [90min: Gelb-Gefahr vor der Relegation](https://www.90min.de/posts/6369438-obacht-vfb-gelb-gefahr-vor-den-relegationsspielen)): Die Relegation zählt zur laufenden Saison, die Gelben Karten werden mitgenommen, wer dort die fünfte sieht, ist im nächsten Spiel gesperrt. So ist es im Spiel.
 4. **Trainer-Karten** mit Sperre nach der 4. Gelben (Zahl prüfen) und Tribüne als Folge.
 5. **Einspruch-Ausgänge** sind Spielwerte, nicht recherchiert.
 
@@ -264,7 +264,7 @@ disziplin:{
 
 15. **Lernstufen (K36, nachgetragen 9.11.):** Karten, Sperren und Verfahren sind ab der ersten Lizenz (Teamleiter) als Information sichtbar. Strafe annehmen oder Einspruch einlegen ab der A-Lizenz (Stufe 4). Davor entscheidet der Verein nach der Regel der Computer-Vereine (`kiEinspruch`), im Posteingang steht nur eine Zeile.
 
-**Noch zu recherchieren:** Kartenregeln in der Relegation, aktuelle Trainer-Kartenregel, Höhe echter DFB-Geldstrafen für Pyrotechnik.
+**Noch zu recherchieren:** Höhe echter DFB-Geldstrafen für Pyrotechnik. (Am 29.11.2026 geklärt: Liga-Rot im Pokal, §3.2; Relegation, Frage 3. Trainer: Gelb-Rot sperrt für das nächste Spiel desselben Wettbewerbs, die Sperre nach der vierten Gelben stand 2019 in den Plänen von DFB und DFL, [ms-aktuell zur Gelb-Roten für Trainer](https://ms-aktuell.de/?p=156860), [echo24 zur Regel 2019](https://www.echo24.de/sport/fussball/bundesliga-regel-revolution-trainer-nach-vier-gelben-karten-gesperrt-zr-12328637.html); den heutigen Wortlaut habe ich nicht eingesehen. Das Spiel sperrt nach der vierten Gelben oder nach Gelb-Rot, das bleibt.)
 
 ## Quellen
 
