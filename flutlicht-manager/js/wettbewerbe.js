@@ -6,8 +6,8 @@ const amateur=tid=>tid>=1000||S.teams[tid].lg>=3;
 // Tag der Auslosung einer Pokalrunde: zwei Wochen vor der Runde, frühestens am Tag nach der Vorrunde
 function pokalLosTag(r){const P=S.plan&&S.plan.pokal;if(!P||!P[r])return null;return Math.max(P[r][0]-RWB.pokal.auslosungTage,r>0?P[r-1][0]+1:0);}
 // Auslosung (K13 §3.2). Runde 1: Profitopf (18 Erstligisten der Vorsaison und die 14 besten Zweitligisten) gegen Amateurtopf, Amateure zu Hause.
-// Runde 2 (bis zweiTopfBisRunde): wieder zwei Töpfe, Amateure gegen Profis zu Hause, die übrigen Profis untereinander. Ab dem Achtelfinale ein Topf, jeder gegen jeden,
-// der zuerst Gezogene hat Heimrecht, bis heimrechtBisRunde aber ein Amateur immer gegen einen Profi (K13m, 29.11., nach dfb.de und bundesliga.com zur Auslosung). Finale neutral.
+// Runde 2 (bis zweiTopfBisRunde): wieder zwei Töpfe, Amateure gegen Profis zu Hause, die übrigen untereinander (der zuerst Gezogene zu Hause). Ab dem Achtelfinale ein Topf, jeder gegen jeden,
+// der zuerst Gezogene hat Heimrecht, bis heimrechtBisRunde spielt ein Amateur gegen einen Profi aber immer zu Hause (K13m, 29.11., nach dfb.de und bundesliga.com zur Auslosung). Finale neutral.
 function pokalAuslosen(r){const al=shuffle(S.cup.alive.slice()),paare=[];
   if(r===0){const profi=al.filter(id=>id<1000&&(S.teams[id].lastLg===1||(S.teams[id].lastLg===2&&(S.teams[id].lastPos||99)<=RWB.pokal.profitopfZweite)));
     if(profi.length<al.length/2)al.filter(id=>id<1000&&!profi.includes(id)).sort((a,b)=>S.teams[a].lg-S.teams[b].lg||S.teams[b].rep-S.teams[a].rep).slice(0,al.length/2-profi.length).forEach(id=>profi.push(id));

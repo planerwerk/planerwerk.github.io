@@ -3452,3 +3452,14 @@ Ein Agent hat alle Schritte des Tages zusammen gelesen: Kandidat mit Programm, W
 | HF4 | Tipp zu Testspielen live ohne Ort und gegen den Vorschlag in Nr. 8 (aus lassen, bis es jemand in der App ausprobiert hat). Tipp vorerst entfernt. | ✅ behoben |
 | HF5 | Im Büro „Gegenkandidat ist …“, dann „Der Herausforderer liegt vorn“. Jetzt überall „Gegenkandidat“, auch im Test und im Konzept. | ✅ behoben |
 | HF6 | Kommentar zur Lage der Wahlempfehlung im Büro stimmte nicht. | ✅ behoben |
+
+## HG. Prüfung der Pokal-Töpfe, K13m (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 6af3ff9 gelesen. Keine hohen oder mittleren Befunde: Jeder Verein kommt in der Auslosung genau einmal vor, Amateure (Nummern ab 1000) werden ohne Abfrage der Profivereine erkannt, zwei Amateurklubs gegeneinander laufen durch Engine, Nachbereitung, Pokalmeldungen, Einnahmen, Anzeige, Europapokal und Supercup ohne Absturz. Der Test K13m kann praktisch nicht zufällig scheitern.
+
+| # | Befund | Status |
+|---|---|---|
+| HG1 | **Niedrig, Doku:** K13 §3.2 sagte noch „ab Runde 2 ein Topf“. Jetzt Runde 1 und 2 mit zwei Töpfen, ab dem Achtelfinale einer. | ✅ behoben |
+| HG2 | **Niedrig, Doku:** Heimrecht gilt gegen Erst- und Zweitligisten, nicht gegen jeden Höherklassigen. | ✅ behoben |
+| HG3 | **Niedrig, Kommentar** in `pokalAuslosen`: übrig bleiben können auch Amateure, Amateure gegen Profis „zu Hause“ ergänzt. | ✅ behoben |
+| HG4 | **Niedrig, alt, jetzt etwas wahrscheinlicher:** Gewann ein Amateurklub den Pokal, zeigte das Archiv „Pokalsieger: ?“. Jetzt mit Namen. | ✅ behoben |

@@ -7,7 +7,7 @@
 const KZ={s:0,tid:1,lg:2,sp:3,min:4,t:5,v:6,n:7,nz:8,ge:9,ro:10,ps:11,pt:12,pv:13,str:14,mw:15,zn:16,pa:17};
 const PARADEN=new Set(['parade','parade_nah','flanke_tw','elfmeter_gehalten']);
 const stSaison=s=>`${s}/${String((s+1)%100).padStart(2,'0')}`;
-const stVerein=id=>id==null?'–':id>=AV0?((avVon(id)||{}).name||'Ausland'):S.teams[id]?S.teams[id].name:'?';
+const stVerein=id=>id==null?'–':id>=AV0?((avVon(id)||{}).name||'Ausland'):id>=1000?(((S.am||[])[id-1000]||{}).name||'Amateurverein'):S.teams[id]?S.teams[id].name:'?'; // Amateurklubs ab 1000, etwa als Pokalsieger (Prüfung HG4)
 const stNote=n100=>n100?(n100/100).toFixed(2).replace('.',','):'–';
 
 function statS(){const s=S.stat||(S.stat={ab:S.season,tz:{},eg:{},lauf:{},rek:{lg:{},welt:{},v:{}},arch:[],ehem:[],vit:[],st:[]});
