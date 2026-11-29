@@ -31,6 +31,10 @@ const kb=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln 
 pruef(kb.n>=9&&kb.gross,'Büro: Kachelfläche mit großer Kachel und mindestens neun Kacheln',kb.n);
 pruef(!kb.kaputt.length,'Büro: keine Kachel mit undefined oder NaN',kb.kaputt.join(', ')||null);
 await pg.click('.kachel button.k-link:has-text("Ganze Tabelle")');pruef(await pg.evaluate(()=>TAB==='tabelle'),'Büro: Der Link „Ganze Tabelle“ öffnet die Tabelle');
+// Kacheln in Kader und Stab (W5c5, 29.11., noch nie gelaufen): je vier Kacheln oben, keine mit undefined oder NaN
+for(const [name,mind] of [['Kader',4],['Stab',4]]){await pg.click(`.tabs button:text-is("${name}")`);
+  const kk=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')];return{n:k.length,kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).map(x=>x.getAttribute('aria-label'))};});
+  pruef(kk.n>=mind&&!kk.kaputt.length,`${name}: Kachelzeile oben, keine Kachel mit undefined oder NaN`,`${kk.n} Kacheln${kk.kaputt.length?', kaputt: '+kk.kaputt.join(', '):''}`);}
 // Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über das Menü laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
 const mb=await pg.$('button:text-is("Menü")');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
