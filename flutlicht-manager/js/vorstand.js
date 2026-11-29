@@ -263,7 +263,7 @@ function kandidatProgramm(p){const K=RV.praesident.wahl.kandidat,hoch=p.ehrgeiz>
   return s.map(([x,aber],i)=>i===0?x:(i===s.length-1&&!aber?' und ':', ')+x).join('');}
 // Stand heute nach wahlChance: in der Saison ohne Auf- und Abstieg, nach dem Saisonende mit der Bilanz (S.summary), die auch die Wahl nimmt
 function wahlLage(t){const L=RV.praesident.wahl.kandidat.lage,c=wahlChance(t,S.phase==='play'?null:S.summary);
-  return c>=L[0]?'Der Präsident liegt klar vorn':c>=L[1]?'Der Präsident liegt leicht vorn':c>=L[2]?'Die Wahl ist offen':'Der Herausforderer liegt vorn';}
+  return c>=L[0]?'Der Präsident liegt klar vorn':c>=L[1]?'Der Präsident liegt leicht vorn':c>=L[2]?'Die Wahl ist offen':'Der Gegenkandidat liegt vorn';}
 // Büro (über wahlText): nur in der Saison, an deren Ende gewählt wird, bis zum Saisonwechsel
 function kandidatText(t){if(S.fired||!wahlFaellig(t,S.season))return'';const h=herausforderer(t);return` Gegenkandidat ist ${esc(praesidentName(h))}. Er ${kandidatProgramm(praesident(h))}. ${wahlLage(t)}.`;}
 // Saisonwechsel (saison.js newSeasonLauf, vor Auf- und Abstieg): Wahl bei allen Vereinen, bei denen sie fällig ist, eigener Strom je Verein und Saison.
@@ -289,11 +289,11 @@ function wahlEmpfehlen(fuer){if(!darf('zielgespraech')||!wahlEmpfOffen())return;
   if(fuer==='herausforderer'){S.trust=clamp(S.trust+E.sofort,0,100);news(`Du stellst dich öffentlich hinter ${praesidentName(herausforderer(t))}, den Gegenkandidaten bei der Präsidentenwahl. Präsident ${praesidentName(t)} ist verstimmt.`,'bad');}
   else news(`Du stellst dich öffentlich hinter Präsident ${praesidentName(t)} und seine Wiederwahl.`);
   save();render();}
-// Büro (Karte Saisonziel, nach dem Trainervertrag)
+// Büro (Karte Saisonziel, unter dem Termin der Wahl, vor dem Trainervertrag)
 function wahlEmpfText(){if(S.fired||S.my==null)return'';const t=myT(),e=wahlEmpfMein(),E=RV.praesident.wahl.empfehlung;
   if(e)return`<p class="dim">Bei der Präsidentenwahl unterstützt du ${e.fuer==='praesident'?'Präsident '+esc(praesidentName(t)):'den Gegenkandidaten '+esc(praesidentName(herausforderer(t)))}.</p>`;
   if(!wahlEmpfOffen())return'';
-  return`<div class="row"><button onclick="wahlEmpfehlen('praesident')"${lzAus('zielgespraech')}>Präsident ${esc(praesidentName(t))} unterstützen</button><button onclick="wahlEmpfehlen('herausforderer')"${lzAus('zielgespraech')}>Gegenkandidat ${esc(praesidentName(herausforderer(t)))} unterstützen (Vertrauen −${Math.abs(E.sofort)} sofort)</button></div><p class="dim">Wahlempfehlung, einmal je Wahl. ${(n=>n<1?'Dein Ruf ist zu klein, um die Wahl zu verschieben':`Dein Ruf verschiebt die Chance um ${n} Punkt${n===1?'':'e'} zu deinem Kandidaten`)(Math.round(wahlEmpfStaerke()*100))}, gerechnet mit dem Ruf am Tag der Wahl. Gewinnt er, Vertrauen +${E.gewonnen}, verliert er, −${Math.abs(E.verloren)}.</p>`;}
+  return`<div class="row"><button onclick="wahlEmpfehlen('praesident')"${lzAus('zielgespraech')}>Präsident ${esc(praesidentName(t))} unterstützen</button><button onclick="wahlEmpfehlen('herausforderer')"${lzAus('zielgespraech')}>Gegenkandidat ${esc(praesidentName(herausforderer(t)))} unterstützen (Vertrauen −${Math.abs(E.sofort)} sofort)</button></div><p class="dim">Wahlempfehlung, einmal je Wahl. ${(n=>n<1?'Dein Ruf ist zu klein, um die Wahl zu verschieben':`Dein Ruf verschiebt die Chance um ${n} Punkt${n===1?'':'e'} zu deinem Kandidaten`)(Math.round(wahlEmpfStaerke()*100))}, gerechnet mit dem Ruf am Tag der Wahl. Gewinnt er, Vertrauen +${E.gewonnen} (ein neuer Präsident beginnt aber nahe 50), verliert er, −${Math.abs(E.verloren)}.</p>`;}
 // Anzeige im Büro (Karte Saisonziel)
 function wahlText(t){const s=naechsteWahl(t),g=wahlFansGewicht(t);return`Nächste Präsidentenwahl auf der Mitgliederversammlung im Sommer ${s+1}.${Math.abs(g-1)>=RV.praesident.wahl.anzeigeAb?` Die Fanstimmung zählt dort × ${de(g,2)}, ${g>1?'viele':'wenige'} Mitglieder je Platz (U12m).`:''}${kandidatText(t)}`;}
 

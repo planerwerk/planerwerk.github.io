@@ -208,7 +208,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
     anzeige=txt.includes(h)&&txt.includes(prog(F.praesident(hf(t))))&&String(F.wahlText(t)).includes(h);
   S.fired=true;const entlassen=F.kandidatText(t)==='';S.fired=false;
   w.W.ev('wahlChance=function(){return 0.9;}');const klar=F.kandidatText(t).includes('klar vorn');
-  w.W.ev('wahlChance=function(){return 0.3;}');const hinten=F.kandidatText(t).includes('Herausforderer liegt vorn');
+  w.W.ev('wahlChance=function(){return 0.3;}');const hinten=F.kandidatText(t).includes('Gegenkandidat liegt vorn');
   w.W.ev('wahlChance=function(){return 1;}');S.news=[];F.praesidentenWahlen(null);const wieder=S.news.some(x=>String(x.t).includes('wiedergewählt')&&String(x.t).includes(h));
   w.W.ev('wahlChance=function(){return 0;}');F.praesidentenWahlen(null);const neu=nm(t)===h;
   pruef(programm&&nicht&&ohneZufall&&anzeige&&entlassen&&klar&&hinten&&wieder&&neu,'Kandidat mit Programm: Gegenkandidat im Büro ist der spätere Präsident, Programm nach Werten, Stand heute, Meldung zur Wiederwahl',

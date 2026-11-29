@@ -3439,3 +3439,16 @@ Ein Agent hat 8ea41d0 gelesen. Kein Absturzpfad: Sommer, Saisonende, Karrieresta
 | HE3 | **Niedrig:** Vereine ohne Pokalteilnahme (Drittligisten außerhalb der Qualifikation, Zweite Mannschaften) hießen „ausgeschieden, nächste Saison wieder“. Jetzt „nicht dabei“ mit Grund. Ausgeschiedene sehen die Runde des Ausscheidens, Verlierer des Finales heißen „Finalist“. | ✅ behoben |
 | HE4 | **Niedrig, Text:** „Gegner offen“ jetzt „Gegner wird ausgelost“ wie im Büro. Pokalfinale „in Berlin“, Europapokal-Finale „neutraler Platz“ statt zu Hause oder auswärts. | ✅ behoben |
 | HE5 | **Niedrig, Text:** „Ausgewogen · Ausgewogen“ bei den Standardwerten. Jetzt „Ausrichtung … · Spielstil …“, „Alle einsatzbereit“ groß wie in den anderen Kacheln. | ✅ behoben |
+
+## HF. Gesamtprüfung der Schritte vom 29.11. (c40ef25 bis 79fe835, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat alle Schritte des Tages zusammen gelesen: Kandidat mit Programm, Wahlempfehlung, Kacheln in Kader, Stab, Aufstellung und Pokal, neue Tipps. Keine Fehler im Zusammenspiel: „Stand heute“ und der Hinweis zur Wahlempfehlung zählen die Verschiebung nicht doppelt, die Tests 17c und 17d stören sich nicht, keine Namenskonflikte. Sechs Kleinigkeiten, alle erledigt:
+
+| # | Befund | Status |
+|---|---|---|
+| HF1 | In den offenen Entscheidungen standen Nr. 9 und 10 in einer Zeile (Zeilenumbruch beim Einfügen von Nr. 12 verloren). | ✅ behoben |
+| HF2 | Tipp zum Gehaltsrahmen: Die Grenze von 10 % gilt mit dem Gehalt des Neuzugangs, Verlängerungen prüft sie nicht. Tipp genauer gefasst. | ✅ behoben |
+| HF3 | Tipp und Hinweis zur Wahlempfehlung: Gewinnt der unterstützte Gegenkandidat, beginnt der neue Präsident nahe 50, das Vertrauen kann also trotz Bonus sinken. Steht jetzt in beiden. | ✅ behoben |
+| HF4 | Tipp zu Testspielen live ohne Ort und gegen den Vorschlag in Nr. 8 (aus lassen, bis es jemand in der App ausprobiert hat). Tipp vorerst entfernt. | ✅ behoben |
+| HF5 | Im Büro „Gegenkandidat ist …“, dann „Der Herausforderer liegt vorn“. Jetzt überall „Gegenkandidat“, auch im Test und im Konzept. | ✅ behoben |
+| HF6 | Kommentar zur Lage der Wahlempfehlung im Büro stimmte nicht. | ✅ behoben |
