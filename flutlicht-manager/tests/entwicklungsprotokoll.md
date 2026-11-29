@@ -290,6 +290,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: K13m Pokal-Töpfe wie beim DFB (Zweig `mitarbeit/popolupo-k13m-pokal-toepfe`, auf w5c6-kacheln 4102a1c)
+
+- Recherche: Zwei Töpfe (Amateure gegen Profis) gibt es nur in Runde 1 und 2. Ab dem Achtelfinale lost der DFB aus einem Topf, jeder gegen jeden, ein Amateur hat gegen einen Profi aber bis zum Halbfinale Heimrecht.
+- Bisher hat das Spiel bis zum Halbfinale jeden Amateur gegen einen Profi gelost. Jetzt wie beim DFB. Ab dem Achtelfinale sind also auch Duelle Amateur gegen Amateur möglich, Außenseiter kommen etwas öfter weit.
+- Die Auslosung hat einen eigenen Strom je Saison und Runde. Andere Zufallszahlen verschieben sich nicht, die Pokalergebnisse ab dem Achtelfinale aber schon.
+- Dazu geklärt, ohne Änderung im Spiel: Eine Rotsperre aus der Liga gilt nur in der Liga (wie bisher im Spiel). Im Supercup spielt bei einem Double der Vizemeister, ohne Verlängerung.
+- **Bitte:** `wettbewerbe` (neuer Fall K13m). In `kalibrierung` einmal auf „Bundesligist kommt gegen Amateure weiter“ achten.
+
 ### 29.11.2026: W5c6 Kacheln in Aufstellung und Pokal (Zweig `mitarbeit/popolupo-w5c6-kacheln`, auf w5c5-kacheln 203ed07)
 
 - Aufstellung: nächstes Spiel, Startelf (freie Plätze, nicht Einsatzbereite), System mit Ausrichtung und Stil, Angriff und Abwehr.

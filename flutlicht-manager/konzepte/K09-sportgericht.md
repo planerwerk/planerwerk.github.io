@@ -43,7 +43,7 @@ Hängt ab von: K04 (Fouls), K01 (Kalender, Fristen) · Wird gebraucht von: K05, 
 | Gelbe Karten im DFB-Pokal | ebenfalls nach der 5. Gelben im laufenden Wettbewerb ein Pokalspiel. Pokalkarten zählen nicht für die Liga und verfallen nach der Pokalsaison. In der Pokalgeschichte hat bisher kein Spieler wegen einer Gelbsperre gefehlt. |
 | Gelb-Rot | automatisch ein Spiel Sperre im selben Wettbewerb |
 | Rot | Das Sportgericht legt die Dauer im Einzelfall fest. Im Pokal laufen Rot-Sperren in die nächste Pokalsaison weiter. |
-| Geltungsbereich | Liga und Pokal werden getrennt behandelt (Quellen). Ob eine Liga-Rotsperre auch im Pokal gilt, ist nicht geprüft (Frage 2). |
+| Geltungsbereich | Liga und Pokal werden getrennt behandelt (Quellen). Recherche 29.11.2026: Die Sperre des Sportgerichts nach einer Roten Karte in der Liga gilt für Meisterschaftsspiele, nicht für den Pokal, und umgekehrt ([DFB: Sperren](https://www.dfb.de/ueber-uns/verbandsrecht/sperren), [90min: Rote Karte im Pokal, auch in der Bundesliga gesperrt?](https://www.90min.de/rote-karte-im-pokal-ist-manuel-neuer-auch-in-der-bundesliga-gesperrt), [DFB-Rechts- und Verfahrensordnung](https://assets.dfb.de/uploads/000/328/559/original_Heft_07_Rechts_Verfahrensordnung_Ethik_Kodex_20251219.pdf)). Bis zum Urteil ist ein Spieler nach einer Roten Karte aber vorläufig für jeden Spielbetrieb gesperrt. Diese kurze vorläufige Sperre bildet das Spiel noch nicht ab. |
 
 **Heute im Spiel** zählen Sperren über alle Wettbewerbe zusammen, und es gibt nur Gelbsperren nach der 5. Karte (Konsistenzprüfung H3). K09 trennt nach Wettbewerb.
 
@@ -220,7 +220,7 @@ disziplin:{
 **Vorläufig entschieden** (von mir, ohne Rücksprache):
 
 1. **Kein „bewusst Gelb abholen“** als Spieleroption. Es wäre ein Exploit und ist im echten Fußball strafbar.
-2. **Liga-Rotsperren gelten vorläufig nur in der Liga,** Pokal-Rotsperren nur im Pokal (auch in der nächsten Pokalsaison). Ob eine Liga-Rotsperre auch für den Pokal gilt, muss noch geprüft werden.
+2. **Liga-Rotsperren gelten vorläufig nur in der Liga,** Pokal-Rotsperren nur im Pokal (auch in der nächsten Pokalsaison). **Belegt am 29.11.2026:** So ist es auch beim DFB (§3.2, Geltungsbereich). Noch nicht im Spiel: die vorläufige Sperre bis zum Urteil, die für alle Spiele gilt.
 3. **Relegation** zählt vorläufig zur Liga: Gelbe Karten und Sperren aus der Liga gelten dort (prüfen).
 4. **Trainer-Karten** mit Sperre nach der 4. Gelben (Zahl prüfen) und Tribüne als Folge.
 5. **Einspruch-Ausgänge** sind Spielwerte, nicht recherchiert.
@@ -264,7 +264,7 @@ disziplin:{
 
 15. **Lernstufen (K36, nachgetragen 9.11.):** Karten, Sperren und Verfahren sind ab der ersten Lizenz (Teamleiter) als Information sichtbar. Strafe annehmen oder Einspruch einlegen ab der A-Lizenz (Stufe 4). Davor entscheidet der Verein nach der Regel der Computer-Vereine (`kiEinspruch`), im Posteingang steht nur eine Zeile.
 
-**Noch zu recherchieren:** Geltung von Liga-Rotsperren im Pokal, Kartenregeln in der Relegation, aktuelle Trainer-Kartenregel, Höhe echter DFB-Geldstrafen für Pyrotechnik.
+**Noch zu recherchieren:** Kartenregeln in der Relegation, aktuelle Trainer-Kartenregel, Höhe echter DFB-Geldstrafen für Pyrotechnik.
 
 ## Quellen
 
