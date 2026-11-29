@@ -45,6 +45,33 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Alpha-Check, 29.11.2026: die Windows-App wie ein neuer Spieler (Stand 5fd554f)
+
+Der Nutzer will bald selbst eine Alpha testen. Deshalb habe ich die App-Hülle (Electron, `desktop/`) unter Linux gestartet und wie ein neuer Spieler bedient: Startbildschirm, neue Karriere mit den Standard-Einstellungen (Lernstufen an, Werder Bremen, Seed 2911), alle Ansichten, dann eine ganze Saison mit Live-Spielen bis zum Saisonwechsel. Dazu kamen ein Überlauf-Finder in drei typischen Windows-Größen (1280×720, 1536×864, 1920×1080, „Alles frei“, alle Ansichten und die Spielerkarte) und das helle Thema. Skripte und Bilder liegen nur in meiner Kopie, am Zweig ist nichts geändert.
+
+**Was gut läuft:** eine ganze Saison ohne Seitenfehler, ohne Konsolenfehler und ohne Befund aus `__check`/`__scan`. 74 Halte, 36 Pflichtspiele, 100 s. Platz 9, Ziel erreicht, Vorstand 89 %, Konto 30,8 Mio. €, Lizenz von Teamleiter auf C gestiegen. Saisonbilanz, Sommerpause und Saisonwechsel mit Tipp laufen sauber. Live-Spiel mit Einlauf, Halbzeit, Taktik und Abpfiff ohne Hänger. Das helle Thema ist gut lesbar.
+
+Gefunden, Priorität 1 im Sinne von „stört den ersten Eindruck oder das Spielen“ (Entscheidung des Nutzers vom 29.11.):
+- **AC1, Startbildschirm:** Das Formular „Neues Spiel“ ragt aus seiner Karte (bei 1536 und 1920 um 333 px), bei 1280 entsteht eine waagrechte Scrollleiste.
+  - Ursache: Die Option „Mit Lernstufen (empfohlen …)“ ist sehr lang. `.form` und `label` sind Raster (`css/spiel.css:80/81`), ihre Kinder haben `min-width:auto`, also wächst die Spalte auf die Breite des längsten Optionstextes.
+  - Vorschlag: `label,.form>*{min-width:0}` und `select{max-width:100%}`, oder einen kürzeren Optionstext mit der Erklärung darunter.
+- **AC2, Büro „Vor dem Saisonstart“:** Die Tabelle ist 829 px breit in einer 384 px breiten Karte. Die rechte Spalte (Stand der Punkte) ist nicht zu sehen, die ganze Seite scrollt waagrecht (bei 1280 um 494 px, selbst bei 1920 noch um 174 px).
+  - Ursache: `td{white-space:nowrap}` gilt für alle Tabellen (`css/spiel.css:66`), die langen Texte (Werbeverträge mit allen Namen, Trikot, Dauerkarten) brechen nicht um.
+  - Vorschlag: eine Klasse für Tabellen mit Fließtext (`td{white-space:normal}`), oder die Liste ohne Tabelle.
+- **AC3, Stadion „Anlagen“:** Die Knöpfe „Ausbau“ ragen aus der Karte (bei 1280 um 172 px, bei 1536 um 44 px). Gleiche Ursache wie AC2.
+- **AC4, erster Tag:** Nach „Anpfiff zur Karriere“ bleibt die Seite so weit gescrollt wie das Formular. Der erste Blick fällt auf die Mitte des Büros, der Kopf mit „Tag beenden“ ist nicht zu sehen. Vorschlag: `scrollTo(0,0)` beim Spielstart (und beim Laden).
+- **AC5, Text in der Halbzeit:** „Am besten läuft es über die Mittelfeld.“ und, wenn das Mittelfeld der schwächste Bereich ist, „Unsere Mittelfeld hat Probleme“. Ursache: „die“ und „Unsere“ stehen fest im Satz (`js/live.js` Zeile 250, `coEinschaetzung`). Vorschlag: Artikel je Bereich mitgeben (das Mittelfeld, unser Mittelfeld).
+- **AC6, Menü schwer zu finden:** Bei 1280 px liegt der Reiter „Menü“ (Speichern, Laden, Darstellung, Klang) 27 px außerhalb der Reiterleiste und ist nur über deren Scrollleiste erreichbar. Der Tipp zum Saisonwechsel verweist aber genau dorthin. Vorschlag: Menü als Knopf in den Kopf neben den Klang-Knopf.
+
+Priorität 2 (Aussehen):
+- **AC7, Saisonbilanz:** Der Wert „Verletzungen“ („36 Verletzungen, 779 Ausfalltage (Ligaschnitt 41 und 666)“) bricht in der Anzeigeschrift zu einer schmalen, hohen Spalte um. Vorschlag: Zahl groß, Rest klein darunter.
+- **AC8, Hinweis „6 Tage weiter“:** Er liegt über dem Text der Saisonbilanz (Zeile zur Zweiten Mannschaft).
+- **AC9, 4-2-3-1 auf dem Spielfeld:** LA und RA stehen in der Sturmreihe neben dem MS, die beiden DM und der OM darunter. So sieht die Grundordnung aus wie ein 4-3-3.
+- **AC10, helles Thema:** Die Zahl neben dem Vorstandsbalken im Kopf (gelb auf weiß) ist blass.
+- Die Reiterleiste zeigt bei 1280 px eine eigene Scrollleiste (15 Reiter). Das stört wenig, AC6 löst es mit.
+
+Nicht geprüft: der Klang selbst (ohne Lautsprecher im Container; die App meldet keinen Fehler) und der Windows-Installer auf echtem Windows (der Bau auf GitHub ist für 5fd554f grün, Lauf 12).
+
 ## Lauf 31, 28.11.2026 abends: popolupo-t30-feinschliff 5fd554f (Konkurrent −2 je Spiel bis zum Gesprächswunsch, Nachfolger für Ersatzspieler, Vorbereitung Woche 4, L4 Investor, L5 Fan-Stimmen, Dauerkarten, mit der Abwanderung nach Geld)
 
 Alle Tests auf eurem Stand 5fd554f, in einer Kopie, am Zweig nichts geändert. Dazu wie gewünscht `kabine` mit Seed 6 und 7, `node tests/finanzmodell.js 3` und `tests/desktop.js` (11 ✓). **54 grün, 5 rot**, die Zusatzläufe nicht mitgezählt (Lauf 30: 55 grün, 4 rot). Die Claude-Zweige enthalten jetzt euren Stand 5fd554f (vorgespult, ohne Konflikt).
