@@ -408,11 +408,12 @@ Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
      - Interviews der Spieler anderer Vereine als Hinweis auf Wechselkandidaten;
      - ein Gegenkandidat mit Programm vor der Präsidentenwahl (nur Anzeige);
      - die Wahlempfehlung des Trainers (Präsident oder Gegenkandidat, mit Folgen für das Vertrauen).
-2. **Läuft:** die Kalibrierung mit dem Tester. Die Läufe 1 bis 31 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Nach Lauf 31 sind diese Werte vorläufig gesetzt, Lauf 32 prüft sie:
+2. **Priorität 2 seit dem 29.11.** (Entscheidung des Nutzers: „Machs fertig, nicht perfekt“): die Kalibrierung. Am Ende einmal alle Parameter abstimmen, danach alle Tests neu. Bis dahin gehen Fertigstellen und Fehler, die das Spielen stören, vor. Der Nutzer will bald eine Alpha-Version in der Windows-App selbst testen. Die Läufe 1 bis 31 stehen in `tests/testprotokoll.md`, die Antworten in `tests/entwicklungsprotokoll.md`. Für die Abstimmung am Ende stehen offen (nach Lauf 31 vorläufig gesetzt):
    - Kabine: Konkurrent mit −3 je Spiel, Gespräche der Computer-Trainer zu 72 %, Dauerkrise;
    - Wechsel mit Ablöse und Ausgewogene Kader im Mittel der letzten fünf Saisons;
-   - das Gleichgewicht der Ligen ohne den Startwert;
-   - das Finanzmodell (beobachten).
+   - das Gleichgewicht der Ligen ohne den Startwert, Drift der 2. Liga;
+   - das Finanzmodell (Hinweis aus der Recherche vom 29.11.: Gehälter im Modell über der echten Quote, K23 Nachtrag);
+   - die übrigen offenen Punkte des Testprotokolls (T26.4, T28.1, T29.2, T30.2, T31.2 bis T31.4).
 3. **Danach:**
    - Runde der Usability-Tests mit Menschen an der installierten App. Der Leitfaden ist fertig (K40 §11). Dafür braucht es dich und Testpersonen.
    - A1: Aussehen echter Spieler aus freien Fotos (K39). Ein eigener kleiner Schritt, er braucht Zugriff auf Wikimedia Commons.
