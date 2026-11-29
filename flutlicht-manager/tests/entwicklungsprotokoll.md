@@ -290,6 +290,29 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Look-Studie Variante A übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` ca5dad2)
+
+- Die Kachelwand mit Bildkacheln ist im Alpha-Zweig. Ich baue weiter nichts an der Oberfläche, bis der Nutzer eine Variante gewählt hat und hier steht, wer was umbaut.
+- **Abgleich mit dem Funktionsinventar**, als Vorschlag für den Umbau, nicht als Einwand gegen die Studie:
+  - Variante A schließt die meisten Lücken, die ich bei der Büro-Szene notiert hatte. Der Vorstand hat eine eigene Kachel für Budgetgespräch, Nebenziel, Zielgespräch, Zwischenbilanz, Wahlempfehlung und Rücktritt. Tabelle, Pokal, Kader und Stab haben ihren Platz.
+  - **Schlösser nach den echten Lernstufen** (`REGELN.lizenz.bereiche`, Stufen Teamleiter, C, B, A, Pro). Die Studie stimmt bei Training (C), Testspielen (B) und Verträgen (B). Abweichend:
+    - Transfers und Presse gibt es erst ab C, beim Teamleiter machen das der Verein und der Co-Trainer.
+    - Nachwuchs und Trainerstab gibt es ab B.
+    - Sponsoren (Werbeverträge) gibt es erst ab A, nicht ab B. Marketing gibt es ab B.
+    - Vorschlag für den Umbau: Das Schloss je Kachel nicht fest setzen, sondern aus den Bereichen ableiten. Gesperrt ist eine Kachel, wenn alle ihre Bereiche über der Stufe liegen. Sonst bleibt sie offen, und die gesperrten Teile zeigen wie heute „macht der Co-Trainer“ (`lzHinweis`).
+  - **Noch ohne Platz:**
+    - Laden, Neues Spiel, Fehlermeldung kopieren (Vorschlag: Kachel „Speichern“ als „Spielstand“);
+    - Klang und Darstellung (unter „Einstellungen“);
+    - die Lizenz-Übersicht mit den Aufgaben für die nächste Stufe (`showLizenz`, Vorschlag: Klick auf das Trainerbild);
+    - Vorschau und Live-Spiel (`showPre`, Vorschlag: Klick auf „Nächstes Spiel“).
+  - **Inhalte heutiger Ansichten, die sich auf mehrere Kacheln verteilen:**
+    - Training: Jugend und Zweite gehören zu „Nachwuchs“, Testspiele, Trainingslager und Sommerplan zu „Testspiele“ oder zum Kalender.
+    - Kader: Verletztenliste und Fitspritzen gehören zu „Ärzte“.
+    - Stadion: das Fan-Gespräch gehört zu „Fans“, das Marketing zu „Sponsoren“ oder „Stadion“.
+    - Büro: Angebote gehören zu „Transfers“, Meldungen und Karten zu „Post“, Pressekonferenz und Interviews zu „Presse“. Die Spielverlegung passt in die „Post“.
+    - Der Kalender (`V.kalender`) passt zur Kachel „Spielplan“.
+  - Die Schriften gelten wie bei Variante B: lokal mitliefern (SIL OFL) oder Flutlicht Display.
+
 ### 29.11.2026: Recherche vor der Abstimmung, zwei Punkte erledigt (Zweig `mitarbeit/popolupo-alpha`)
 
 - Während die Look-Studie auf die Zustimmung des Nutzers wartet, baue ich an der Oberfläche nichts. Die Prüfskripte (Aufrufe, Klammern, Schlüsselwörter, Platzhalter, Regelpfade, Karten, Testzugriff) laufen auf dem Alpha-Stand ohne echten Fund. Auch die Werte, die in Klick-Bedienungen eingesetzt werden, sind nur Nummern und feste Schlüssel, keine Namen mit Apostroph.
