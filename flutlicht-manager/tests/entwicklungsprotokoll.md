@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: W5c6 Kacheln in Aufstellung und Pokal (Zweig `mitarbeit/popolupo-w5c6-kacheln`, auf w5c5-kacheln 203ed07)
+
+- Aufstellung: nächstes Spiel, Startelf (freie Plätze, nicht Einsatzbereite), System mit Ausrichtung und Stil, Angriff und Abwehr.
+- Pokal: Stand deines Vereins, nächste Runde mit Termin, dein letztes Pokalspiel.
+- Nur Anzeige. Kalender, Tabelle, Spielplan und Statistik bleiben ohne Kacheln, dort ist die Liste der Inhalt.
+- **Bitte:** `ui-zugang` (die Schleife über die Kachelzeilen prüft jetzt auch Aufstellung und Pokal).
+
 ### 29.11.2026: W5c5 Kacheln in Kader und Stab (Zweig `mitarbeit/popolupo-w5c5-kacheln`, auf k28-wahlempfehlung ebe54c8)
 
 - Kader: oben vier Kacheln (Zahl und Altersschnitt, Ausfälle, Verträge zum Saisonende, Gehälter gegen den Rahmen des Vorstands).
