@@ -526,6 +526,7 @@ Die bisherigen Einträge `training.wachstum`, `training.zufall`, `training.fitne
 
 **Noch offen (nur Recherche, keine Entscheidung):**
 1. **Datenquelle** für feine Positionen, Fuß, Kapitänsamt, Karten, Verletzungstage und Elfmeter. Die Wikipedia-Kader haben das nicht vollständig. Klären, wenn die Datenpflege ansteht.
+   - Prüfung am 29.11.2026 (popolupo): Bis die Daten da sind, verteilt das Spiel den Fuß per Zufall mit 77 % Rechtsfüßern (`fuss.rechts` in `daten/regeln.js`). Das passt: Bei der WM 1998 waren 79 % der Spieler Rechtsfüßer (Studie von 2001, laut [Wikipedia: Footedness](https://en.wikipedia.org/wiki/Footedness), Websuche). Eine freie Quelle mit dem Fuß je echtem Spieler habe ich nicht gefunden. Der Punkt bleibt bis zur Datenpflege offen.
 
 ## Quellen
 
