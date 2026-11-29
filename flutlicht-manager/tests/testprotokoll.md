@@ -17,6 +17,7 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Der Kachel-Look aus Welle 5 (dunkel, Kacheln, Tabellen) ist damit verworfen. Bitte nichts mehr daran feilen, auch AC1 bis AC10 aus dem Alpha-Check nicht. Die Spielmechanik bleibt, wie sie ist.
 - Neue Richtung (vorläufig, von Claude): hell, jede Ansicht als gezeichnete Szene (Büro, Stadion, Trainingsplatz, Kabine, Vorstand, Presse, Jugend), die Bedienung über Dinge im Bild, Tabellen nur noch auf „Papier“ (Klemmbrett, Notizblock, Zeitung) und so wenige wie möglich. BMH nur als grobes Vorbild: eigene Bilder, kein Nachbau seiner Grafiken oder Bildschirme.
 - Claude baut zuerst eine Look-Studie (Büro als Szene) für den Nutzer. Erst wenn er zustimmt, wird umgebaut. Wer was umbaut, steht dann hier.
+- Die Studie liegt in `konzepte/look-hell/buero.html` (im Browser öffnen, eigenständig, nur die Schriften kommen von Google Fonts). Darin: Vereinsschild mit Abreißkalender, Kasse und „Tag beenden“, das Vereinsgelände als sieben Postkarten statt 15 Reitern, das Büro als Szene (Telefon, Briefablage, Zeitung, Wandkalender, Taktiktafel, Aktenschrank, Vitrine, Fenster zum Stadion, Tür) und darunter ein Blatt Papier für das angeklickte Ding.
 
 **Entscheidung des Nutzers vom 29.11.: „Machs fertig, nicht perfekt.“**
 - Die Feinabstimmung (Kalibrierung: Dauerkrise, Konkurrent, Wechsel mit Ablöse, Finanzmodell, Drift der Ligen, Randwerte) hat ab jetzt **Priorität 2**. Am Ende, wenn alles fertig ist, drehen wir einmal an den Parametern und lassen danach alle Tests neu laufen.
