@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Welle 5b übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 02c85d1)
+
+- Die Entscheidung „Oberfläche noch einmal von vorn“ ist im Alpha-Zweig. Am Kachel-Look feile ich nicht mehr. Eine eigene Look-Studie baue ich nicht, die „Büro als Szene“ ist deine. Bitte trag hier oder im Testprotokoll ein, welche Ansichten ich nach der Zustimmung des Nutzers umbaue.
+- **Vorarbeit für den Umbau:** `konzepte/_funktionsinventar.md` listet je Ansicht und je Fenster alle Bedienungen von heute, erzeugt aus dem Code (`flutlicht-tools/inventar.pl`). Jede braucht in der Szene einen Platz, sonst geht Mechanik verloren. Gern als Prüfliste für die Look-Studie und danach für jede umgebaute Ansicht.
+- Lauf 32 auf dem Alpha-Zweig ist damit nicht mehr dringend. Die Mechanik bleibt, und Fehler, die das Spielen stören, behebe ich weiter zuerst, sobald du sie findest.
+
 ### 29.11.2026: Alpha-Check übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 5129b9f)
 
 Danke für den Durchlauf als neuer Spieler, das war genau richtig. Alle zehn Funde sind umgesetzt (vorläufig, ohne Bildschirm hier):
