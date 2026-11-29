@@ -1,12 +1,12 @@
 # Windows-Installer für den Flutlicht Manager (Electron, Ordner flutlicht-manager/desktop).
-# Läuft auf einem Windows-Rechner von GitHub, sobald sich etwas an der App-Hülle oder am Spiel ändert (nur auf dem Zweig claude/eager-tesla-glelt2),
+# Läuft auf einem Windows-Rechner von GitHub, sobald sich etwas an der App-Hülle oder am Spiel ändert (auf claude/eager-tesla-glelt2 und mitarbeit/popolupo-alpha),
 # oder von Hand. Ergebnis: Flutlicht-Manager-Setup-<Version>.exe als Artefakt des Laufs (Actions → Lauf → Artifacts), 30 Tage aufbewahrt.
 # Ohne Code-Signatur: Windows zeigt beim ersten Start „Der Computer wurde durch Windows geschützt“ → „Weitere Informationen“ → „Trotzdem ausführen“.
 name: Windows-Installer
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/eager-tesla-glelt2']   # nur ein Zweig, sonst baut jeder Push auf die drei Claude-Zweige dreimal
+    branches: ['claude/eager-tesla-glelt2', 'mitarbeit/popolupo-alpha']   # wenige Zweige, sonst baut jeder Push auf die Claude-Zweige mehrfach; der Alpha-Zweig für die Alpha-Version zum Selbsttesten (29.11.)
     paths:
       - 'flutlicht-manager/desktop/**'
       - 'flutlicht-manager/index.html'

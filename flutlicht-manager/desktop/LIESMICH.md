@@ -25,6 +25,17 @@ Unter Linux lässt sich nur die entpackte Windows-Fassung bauen (`npx electron-b
 
 **Ohne Code-Signatur** warnt Windows beim ersten Start („Der Computer wurde durch Windows geschützt“). Weiter geht es mit „Weitere Informationen“ → „Trotzdem ausführen“. Eine Signatur kostet Geld und ist ein eigener Schritt vor einer Veröffentlichung.
 
+## Alpha-Version zum Selbsttesten (seit 29.11.2026)
+
+Der Zweig `mitarbeit/popolupo-alpha` enthält alles Fertige. Jeder Push darauf, der das Spiel oder die App ändert, baut den Installer.
+- Auf github.com im Repository `planerwerk/planerwerk.github.io` den Reiter **Actions** öffnen.
+- Links **Windows-Installer** wählen, dann den obersten Lauf auf `mitarbeit/popolupo-alpha` (grüner Haken, etwa 10 Minuten nach dem Push).
+- Unten unter **Artifacts** die Datei herunterladen. Das ist ein ZIP mit `Flutlicht-Manager-Setup-0.2.0.exe`.
+- Entpacken und den Installer starten. Bei „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen** und dann **Trotzdem ausführen**.
+- Im Spiel steht unten im Menü „Flutlicht Manager 0.2.0 (Alpha)“. Bei einem Fehler hilft: diese Zeile (Version und Seed), das Datum im Spiel und ein Spielstand als Datei (Menü → „Als Datei sichern“).
+
+Ist kein Lauf da, fehlt die Freigabe für Actions im Repository, oder der letzte Push hat nichts am Spiel geändert. Dann genügt ein Push mit einer Änderung im Spiel, oder du legst den Workflow einmal auch auf `main` (dann gibt es dort den Knopf **Run workflow**).
+
 ## Selbst starten (Entwicklung)
 
 ```

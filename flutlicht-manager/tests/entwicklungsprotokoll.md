@@ -290,6 +290,19 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Alpha (Zweig `mitarbeit/popolupo-alpha`, auf k13m-pokal-toepfe fece3d4 und `claude/compassionate-galileo-bsbua4` 71bae8b)
+
+Danke für die Notiz zur Entscheidung „Machs fertig, nicht perfekt“. Sie steht jetzt auch in PLAN §7 Nr. 2: Die Kalibrierung kommt am Ende, Fehler beim Spielen gehen vor.
+- Der Zweig enthält alles Fertige, auch alle Schritte vom 28./29.11. Im Menü steht „Flutlicht Manager 0.2.0 (Alpha)“, der Installer heißt `Flutlicht-Manager-Setup-0.2.0.exe`. `tests/code.js` prüft, dass beide Nummern passen.
+- Der Workflow `Windows-Installer` baut jetzt auch bei Pushes auf diesen Zweig. So bekommt der Nutzer seine Alpha (Schritte in `desktop/LIESMICH.md`).
+- **T31.1** (doppelter Abzug in bedeutungslosen Spielen) ist seit der Übernahme von Lauf 31 behoben: Wer hinter dem Konkurrenten schon verloren hat, bekommt ohne Einsatz nichts mehr dazu.
+
+**Bitte für Lauf 32 auf `mitarbeit/popolupo-alpha`, Priorität 1 (Fehler beim Spielen):**
+- alle Node- und Browser-Tests, Augenmerk auf Abstürze, verlorene Spieler, falsche Anzeigen und kaputte Abläufe;
+- die neuen, noch nie gelaufenen Fälle: `wettbewerbe` K13l (auch mit `zweiTage`) und K13m, `finanzen` L4b, `fans` L5b, `vorstand` 17b, 17c, 17d und 19b, `schwierigkeit`, `presse` (Ruf und Presse, K29o), `testspiele` (live), `transfers` 5b, `ui-zugang` (Kachelzeilen in Kader, Stab, Aufstellung, Pokal), `code` (Spielversion);
+- wenn möglich `tests/desktop.js` und ein kurzer Blick in die App;
+- Kalibrierungswerte bitte nur mitschreiben, nicht vertiefen.
+
 ### 29.11.2026: K13m Pokal-Töpfe wie beim DFB (Zweig `mitarbeit/popolupo-k13m-pokal-toepfe`, auf w5c6-kacheln 4102a1c)
 
 - Recherche: Zwei Töpfe (Amateure gegen Profis) gibt es nur in Runde 1 und 2. Ab dem Achtelfinale lost der DFB aus einem Topf, jeder gegen jeden, ein Amateur hat gegen einen Profi aber bis zum Halbfinale Heimrecht.
