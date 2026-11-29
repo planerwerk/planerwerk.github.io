@@ -32,7 +32,14 @@ const TIPPS=[
   'Unter „Lizenz und Lernstufen“ im Menü siehst du, welche Bereiche der Stab für dich übernimmt.',
   'Im Menü unter „Darstellung“ wechselst du zwischen dunklem und hellem Thema.',
   'Die Taste M schaltet den Ton stumm.',
-  'Eigene Wappen lädst du im Menü: Dateiname gleich Kürzel des Vereins, etwa FCK.png.'
+  'Eigene Wappen lädst du im Menü: Dateiname gleich Kürzel des Vereins, etwa FCK.png.',
+  // 29.11. (popolupo): Tipps zu den neuen Schritten, damit man sie findet
+  'Vor einer Präsidentenwahl nennt das Büro den Gegenkandidaten und sein Programm. Du kannst einen der beiden öffentlich unterstützen. Gewinnt er, steigt das Vertrauen, sonst sinkt es.',
+  'Einmal je Saison kannst du im Büro ein Budgetgespräch führen: mehr Transferbudget oder ein größerer Gehaltsrahmen bis Saisonende.',
+  'Liegen die Gehälter mehr als 10 % über dem Rahmen des Vorstands, gibt er keine neuen Verträge frei. Die Kachel „Gehälter“ im Kader zeigt den Stand.',
+  'In der Karte Testspiele kannst du einstellen, dass du deine Testspiele live ansiehst.',
+  'Ein bekannter Trainer bekommt in Pressekonferenzen eine Frage mehr, ab Ruf 70.',
+  'Was die Fans über deinen Verein schreiben, steht in der Fan-Karte im Stadion unter „Aus dem Fanforum“.'
 ];
 // Fan-Stimmen im Netz (L5, K27 §5.4f): erfundene Namen im Fanforum und Beiträge je Thema. {n} Publikumsliebling, {g} Derbygegner. Ergänzen erwünscht, Reihenfolge egal.
 const FANSTIMMEN={
