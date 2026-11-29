@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Wahlempfehlung (Zweig `mitarbeit/popolupo-k28-wahlempfehlung`, auf k28-kandidat 259f87a)
+
+- Vor der Präsidentenwahl kannst du im Büro den Präsidenten oder den Gegenkandidaten öffentlich unterstützen, einmal je Wahl.
+- Dein Ruf verschiebt die Chance um bis zu 8 Punkte zu deinem Kandidaten. Den Herausforderer zu unterstützen kostet sofort 3 Punkte Vertrauen. Nach der Wahl gibt es +5, wenn dein Kandidat gewinnt, sonst −10.
+- Nur wenn du sie gibst: Die Sims empfehlen nie, ihre Zahlen ändern sich nicht. Keine neue Zufallszahl.
+- **Bitte:** `vorstand` (neu Nr. 17d).
+
 ### 29.11.2026: Kandidat mit Programm (Zweig `mitarbeit/popolupo-k28-kandidat`, auf k29k-fremde-interviews c40ef25)
 
 - In der Saison vor der Präsidentenwahl deines Vereins nennt das Büro den Gegenkandidaten mit seinem Programm (Ehrgeiz, Sparkurs, Geduld mit dem Trainer) und wer gerade vorn liegt.

@@ -254,7 +254,7 @@ Nach §8 („Neuer Präsident: Wahl alle 3–4 Jahre“) und K25 §5.5 (Mitglied
 - **Lizenz (K36):** keine neue Funktion.
 - **Namen seit 28.11.2026 (popolupo, vorläufig):** Jeder Präsident hat einen Namen, fest aus Seed, Verein und Zahl der Wechsel (`praesidentName`, Vornamen in `daten/namen.js` `PRAESIDENT_VORNAMEN`). Nach einer Abwahl heißt der neue anders. Die Wahlmeldung nennt beide, das Büro den aktuellen. Nichts im Spielstand, keine Zufallszahl. Nur männliche Vornamen, weil alle Texte und Karten „der Präsident“ sagen; eine Präsidentin bräuchte angepasste Texte. Test: `tests/vorstand.js` Nr. 17b.
 - **Neue Ziele nach der Wahl:** Die Wahl liegt beim Saisonwechsel vor dem neuen Saisonziel (`newSeasonLauf`). Der neue Präsident setzt also schon die Ziele der neuen Saison. Mitglieder als Stimmen gibt es seit U12m (unten).
-- **Noch nicht:** Einfluss des Trainers auf die Wahl. Kandidaten mit Programm gibt es seit 29.11.2026 (§5.15).
+- **Seit 29.11.2026:** Kandidaten mit Programm (§5.15) und der Einfluss des Trainers als Wahlempfehlung (§5.16). Früher stand beides hier unter „Noch nicht“.
 - **Seit U12m (23.11.2026, popolupo, ohne Testlauf, vorläufig): Mitglieder als Stimmen.** Die Mitglieder wählen, also zählt ihre Stimmung mehr, je mehr Mitglieder ein Verein je Platz hat. Das Gewicht der Fanstimmung in der Wahl geht linear von 0,5 (keine Mitglieder) über 1 (ein Mitglied je Platz, wie bisher) bis 1,5 (ab zwei je Platz).
   - Beispiele: Union, Schalke oder Köln wählen mit 1,5. Leipzig mit 0,5, dort entscheidet der Geldgeber, nicht die Kurve.
   - Das gilt für alle Vereine, ohne Zufall. Die Mitgliederaktion (K25d) wirkt damit auch hier.
@@ -444,4 +444,15 @@ Nach §5.12 („Noch nicht: Kandidaten mit Programm“). Nur Anzeige, ohne Wirku
 - **Stand heute** nach der Chance, dass der Präsident bleibt (§5.12, während der Saison ohne Auf- und Abstieg, danach mit der Saisonbilanz wie die Wahl): ab 80 % „liegt klar vorn“, ab 60 % „leicht vorn“, ab 45 % „offen“, darunter liegt der Herausforderer vorn. Werte `praesident.wahl.kandidat`.
 - **Meldung:** Die Wiederwahl nennt den unterlegenen Gegenkandidaten. Bei einer Abwahl ist der neue Präsident der Kandidat aus dem Büro.
 - Nichts im Spielstand, keine Zufallszahl. Test: `tests/vorstand.js` Nr. 17c.
-- **Noch nicht:** Einfluss des Trainers auf die Wahl, etwa eine Empfehlung für einen Kandidaten mit Folgen für das Vertrauen.
+- Den Einfluss des Trainers auf die Wahl gibt es seit der Wahlempfehlung (§5.16).
+
+### 5.16 Wahlempfehlung (29. November 2026, popolupo, ohne Testlauf, vorläufig, GESCHÄTZT)
+
+Der Trainer kann sich vor der Präsidentenwahl öffentlich hinter einen der beiden stellen. Das ist ein Hebel mit Risiko.
+
+- **Wann:** in der Saison, an deren Ende gewählt wird, bis zum Saisonwechsel, einmal je Wahl. Im Büro unter dem Termin der Wahl, Bereich `zielgespraech` (Grundlizenz). Nicht nach einer Entlassung. Nach einem Vereinswechsel zählt die Empfehlung für den alten Verein nicht mehr.
+- **Wirkung auf die Wahl:** Dein Ruf verschiebt die Chance des Präsidenten zu deinem Kandidaten, 0,1 Punkte je Punkt Ruf, höchstens 8 Punkte (Ruf 30: 3 Punkte, ab Ruf 80: 8 Punkte). Gewürfelt wird wie bisher, ohne neue Zufallszahl. Der „Stand heute“ im Büro zeigt die Verschiebung schon.
+- **Sofort:** Wer den Herausforderer unterstützt, verärgert den Präsidenten: Vertrauen −3.
+- **Nach der Wahl:** Gewinnt dein Kandidat, Vertrauen +5, verliert er, −10. Kommt ein neuer Präsident, gilt das nach dem Rücken zur Mitte. Die Meldung zur Wahl sagt, dass er es weiß.
+- **Rechnung, warum es sich lohnen kann:** Wackelt ein Präsident, der dich nicht mag, kann es sich lohnen, auf den Neuen zu setzen. Er startet dann bei 50 + Hälfte des Abstands + 5 statt ohne Bonus. Wer einen sicheren Präsidenten unterstützt, gewinnt meist 5 Punkte.
+- Nur wenn du sie gibst: Computer-Vereine und die Läufe ändern sich nicht. Spielstand: `S.wahlEmpf` (fehlt in alten Ständen, dann gilt keine). Werte `praesident.wahl.empfehlung`, Test `tests/vorstand.js` Nr. 17d.
