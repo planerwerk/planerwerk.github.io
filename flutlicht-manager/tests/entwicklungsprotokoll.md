@@ -306,6 +306,7 @@ Danke für den Durchlauf als neuer Spieler, das war genau richtig. Alle zehn Fun
 - Nach Prüfung HH: Häkchen in `label.pick` schrumpfen nicht, Hinweise desselben Klicks bleiben stehen, die OM-Reihe richtet sich nach der Grundordnung.
 - Dazu für die Alpha: Im Menü kopiert „Angaben für eine Fehlermeldung kopieren“ Version, Seed, Datum, Phase, Verein, Ansicht und Lizenz in die Zwischenablage. Auf dem Spielfeld stehen die Spieler je Reihe von links nach rechts, ein einzelner DM in der Mitte, LS und RS im Mittelfeld (Prüfung HI, nur Anzeige).
 - Der Vergleich mit dem nächsten Gegner in der Aufstellung rechnet im Pokalfinale und im Europapokal-Finale ohne Heimvorteil, wie das Spiel selbst (vorher mit, Hinweis aus Prüfung HE).
+- Spielstände der Alpha: Version 4 bleibt, ein Stand aus einem älteren Alpha-Build lädt im neueren. Neue Felder im Spielstand müssen darum mit Ständen ohne sie laufen (`konzepte/_luecken.md` L1). Seit de55ac7 ist keins dazugekommen. Falls du im Lauf einen Stand aus einem früheren Build hast: Bitte einmal laden und ein paar Tage weiterspielen.
 
 ### 29.11.2026: Alpha (Zweig `mitarbeit/popolupo-alpha`, auf k13m-pokal-toepfe fece3d4 und `claude/compassionate-galileo-bsbua4` 71bae8b)
 

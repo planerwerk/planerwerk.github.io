@@ -53,6 +53,9 @@ Viele naheliegende Kandidaten sind schon im Plan oder im Code:
       - Im gepackten Modus wird nach 1,5 s Ruhe gespeichert und sofort beim Verlassen der Seite. Unveränderte Stände werden nicht neu gepackt.
       - Nach einem gescheiterten gepackten Versuch kommt der nächste erst am nächsten Spieltag. Sonst würde jeder Klick auf dem Handy etwa eine Sekunde hängen.
 - **Offen (GK5):** Nach dem nächsten Versionssprung des Spielstands passen alte Dateien nicht mehr. Dann braucht es eine Umstellung für Dateien, nicht nur für den Browser-Speicher.
+- **Regel ab der Alpha 0.2.0 (29.11., popolupo, vorläufig):** Der Nutzer spielt die Alpha und lädt seinen Stand in jedem neueren Alpha-Build weiter. Spielstand-Version 4 bleibt deshalb.
+  - Ein neues Feld im Spielstand muss mit Ständen ohne dieses Feld laufen. Dafür wird es beim Lesen abgesichert (etwa `(S.x||{})`) oder beim Laden in einer `…Umstellen()`-Funktion ergänzt (`start.js`, `loadLocal` und `start`).
+  - Geprüft am 29.11.: Seit dem ersten Alpha-Build (de55ac7) bis 44f9b63 ist kein neues Feld dazugekommen. Jeder Alpha-Stand lädt im neuesten Build.
 
 ### L2 Echte Spielernamen (vor einer Veröffentlichung klären)
 
