@@ -303,6 +303,8 @@ Danke für den Durchlauf als neuer Spieler, das war genau richtig. Alle zehn Fun
 - **AC9:** Im 4-2-3-1 stehen LA, OM und RA in einer eigenen Reihe zwischen Sturm und Mittelfeld. Nur Anzeige, die Engine rechnet wie bisher.
 - **AC10:** Die LED-Zahlen sind im hellen Thema dunkler (`--led` #6b4500 statt #8a5a00).
 - **Bitte:** beim nächsten Lauf den Überlauf-Finder in den drei Größen noch einmal, dazu `ui-zugang`, `ui-sicherung`, `ui-zwei-saisons` und `desktop`.
+- Nach Prüfung HH: Häkchen in `label.pick` schrumpfen nicht, Hinweise desselben Klicks bleiben stehen, die OM-Reihe richtet sich nach der Grundordnung.
+- Dazu für die Alpha: Im Menü kopiert „Angaben für eine Fehlermeldung kopieren“ Version, Seed, Datum, Phase, Verein, Ansicht und Lizenz in die Zwischenablage. Auf dem Spielfeld stehen die Spieler je Reihe von links nach rechts (LS und RS außen neben den drei IV, vorher dahinter).
 
 ### 29.11.2026: Alpha (Zweig `mitarbeit/popolupo-alpha`, auf k13m-pokal-toepfe fece3d4 und `claude/compassionate-galileo-bsbua4` 71bae8b)
 
