@@ -127,8 +127,14 @@ if(lager){const f=ev('lagerMoeglich')('schwarzwald',S.tag+1,7);if(f)return{fehle
 {const {F,S,ev}=welt();S.phase='play';let d=S.tag+3;while(ev('meinSpiel')(d)||ev('termineAm')(d).length)d++;const g=S.teams.find(t=>t.id!==S.my&&t.lg===ev('myT()').lg);
   S.testspiele=[{id:1,tag:d,gegner:g.id,heim:true,stand:'zugesagt',antwortAm:d}];
   const hAus=ev('haltGrund')(d),vAus=F.tagesSpieleVorbereiten(d,true),aus=hAus!=='Testspiel'&&!vAus.G;S.gespielt=-1;
-  F.testLiveSetzen(true);const hAn=ev('haltGrund')(d),vAn=F.tagesSpieleVorbereiten(d,true),an=hAn==='Testspiel'&&!!vAn.G&&!!(vAn.G.o&&vAn.G.o.test);F.testLiveSetzen(false);
-  pruef(aus&&an,'Testspiel live: ohne Einstellung wie bisher, mit Einstellung Halt am Testspiel und ein Live-Spiel nach den Testspiel-Regeln',`aus: Halt „${hAus}“, live ${!!vAus.G}; an: Halt „${hAn}“, live ${!!vAn.G}`);}
+  F.testLiveSetzen(true);const hAn=ev('haltGrund')(d),vAn=F.tagesSpieleVorbereiten(d,true),an=hAn==='Testspiel'&&!!vAn.G&&!!(vAn.G.o&&vAn.G.o.test);
+  // bis zum Abpfiff spielen und eintragen wie liveWeiter (Prüfung GZ): das Testspiel ist danach gespielt und hat ein Ergebnis
+  let gespielt=false;if(vAn.G){let n=0;while(!vAn.G.ende&&n++<400)vAn.G.minute();F.liveEintragen(vAn);F.tagesSpieleAbschliessen(vAn.out);gespielt=S.testspiele[0].stand==='gespielt'&&!!S.testspiele[0].erg;}
+  // Pflichtspiel am selben Tag (GZ A): kein Live-Testspiel, das Live-Spiel ist das Pflichtspiel
+  const w2=welt(),S2=w2.S,ev2=w2.ev;S2.phase='play';let d2=S2.tag;while(!ev2('meinSpiel')(d2))d2++;
+  S2.testspiele=[{id:1,tag:d2,gegner:g.id===S2.my?0:g.id,heim:true,stand:'zugesagt',antwortAm:d2}];w2.F.testLiveSetzen(true);const v2=w2.F.tagesSpieleVorbereiten(d2,true),pflicht=!!v2.G&&!(v2.G.o&&v2.G.o.test);w2.F.testLiveSetzen(false);
+  F.testLiveSetzen(false);
+  pruef(aus&&an&&gespielt&&pflicht,'Testspiel live: ohne Einstellung wie bisher, mit Einstellung Halt am Testspiel, Live-Spiel nach den Testspiel-Regeln, danach gespielt mit Ergebnis, am Tag eines Pflichtspiels nur dieses live',`aus: Halt „${hAus}“, live ${!!vAus.G}; an: Halt „${hAn}“, live ${!!vAn.G}, gespielt ${gespielt}; Pflichtspieltag ${pflicht}`);}
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

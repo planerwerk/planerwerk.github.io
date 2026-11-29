@@ -85,7 +85,7 @@ function anspracheWirkt(L){const W=RL.ansprache.wirkt;if(!W||!L||L.ansprache!=='
 // Ergebnis eintragen und den Tag abschließen
 function liveWeiter(){const L=LIVE;if(!L||!L.ende)return;BUSY=true;let out=null;const co=!!(S.live&&S.live.anspCo);
   try{liveEintragen(L.v);S.live=null;if(!L.vorgespult)aufgabe('liveBisEnde');out=tagesSpieleAbschliessen(L.v.out);LAST=out;
-    if(L.ansprache){const T=myT();T.ansp=[...(T.ansp||[]),L.ansprache].slice(-RL.ansprache.abnutzungSpiele);if(L.anspPasst!=null)halbzeitGlaub(L.anspPasst);if(!co)anspracheWirkt(L);}save();}
+    if(L.ansprache&&!(L.G.o&&L.G.o.test)){const T=myT(); /* im Testspiel keine Glaubwürdigkeit und keine Abnutzung (Prüfung GZ B) */T.ansp=[...(T.ansp||[]),L.ansprache].slice(-RL.ansprache.abnutzungSpiele);if(L.anspPasst!=null)halbzeitGlaub(L.anspPasst);if(!co)anspracheWirkt(L);}save();}
   catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
   LIVE=null;atmoStop();closeOv();weiterUI();}
 
@@ -205,7 +205,7 @@ function liveDruck(){const L=LIVE,G=L.G,D=RL.druckleiste,von=G.m-D.minuten;let w
 function liveTicker(r){const G=LIVE.G,l=G.ev.filter(e=>e.t!=='P'||LIVE.ende).map((e,i)=>({m:e.m,h:evText(e,r),t:e.t,o:0,i}));l.push({m:0,h:'Anpfiff.',t:'K',o:1});
   if(G.m>=45)l.push({m:45,h:'Halbzeit.',t:'K',o:1});if(G.m>90)l.push({m:90,h:'Verlängerung.',t:'K',o:1});if(LIVE.ende)l.push({m:G.m,h:'Abpfiff.',t:'K',o:1});
   l.sort((a,b)=>b.m-a.m||b.o-a.o||(b.i||0)-(a.i||0));return`<div class="tick">${l.map(e=>`<div><span>${e.m}'</span><i class="ic ${e.t}"></i><span>${e.h}</span></div>`).join('')}</div>`;}
-function liveElf(){const L=LIVE,G=L.G,s=L.s,sd=G.Ss[s],fw=G.wechselFrei(s),max=RL.wechsel.anzahl+(G.m>=90&&G.o.ko?RL.wechsel.verlaengerung:0);
+function liveElf(){const L=LIVE,G=L.G,s=L.s,sd=G.Ss[s],fw=G.wechselFrei(s),max=G.o.test?RTS.wechsel:RL.wechsel.anzahl+(G.m>=90&&G.o.ko?RL.wechsel.verlaengerung:0); /* Testspiel: mehr Wechsel (GZ C) */
   const zeile=x=>{const p=x.p,f=Math.round(G.fr[p.id]),rot=G.off.has(p.id),verl=G.inj.some(i=>i.id===p.id),gelb=G.yel[p.id];
     return`<div class="lv-sp ${L.raus===p.id?'sel':''}"><span class="pos ${posGruppe(x.pos)}">${x.pos}</span><span class="lv-n">${esc(p.n)}${gelb?' <i class="ic Y"></i>':''}${verl?' <i class="ic I"></i>':''}${rot?' <i class="ic R"></i>':''}</span>
       <span class="meter" title="Frische ${f} %"><i class="${f<55?'low':f<70?'mid':''}" style="width:${f}%"></i></span><span class="lv-f">${f} %</span>

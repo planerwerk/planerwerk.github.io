@@ -3372,3 +3372,20 @@ Ein Agent hat 5ef3b41 gelesen. Keine hohen oder mittleren Befunde.
 |---|---|---|
 | GY1 | **Niedrig:** Bei einem Aufschlag von 1 hieß es „um 1 Punkte höher“. | ✅ behoben |
 | GY2 | **Niedrig, Test:** Ruf 80 ergibt genau die Obergrenze 5, eine kaputte Deckelung wäre nicht aufgefallen. Jetzt auch Ruf 100 (ungedeckelt 7), und alle drei Anlässe müssen eine Frage mehr zeigen. | ✅ behoben |
+
+## GZ. Prüfung von „Testspiel live ansehen“ (29. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 12d2f70 gelesen (der erste Versuch brach beim Netzausfall ab).
+- **Ohne Einstellung:** Alles bleibt gleich, kein neuer Halt, keine Zufallszahl.
+- **Mit Einstellung:** Das Testspiel läuft live mit den Regeln des Testspiels und wird danach wie sonst eingetragen (Ergebnis, Geld, Müdigkeit, Verletzungen, Turnier). Keine Liga-, Pokal-, Presse- oder Fanfolgen. Nach Neuladen geht es weiter. Der Halt kann dich nicht festhalten.
+
+Korrekturen auf `mitarbeit/popolupo-k29k-fremde-interviews`.
+
+| # | Befund | Status |
+|---|---|---|
+| GZA | **Mittel:** Fiel ein Testspiel auf den Tag eines Pflichtspiels (etwa eine Relegation oder ein spät ausgeloster Europapokaltermin), überschrieb das Pflichtspiel das Live-Testspiel, und beim Eintragen warf es. Das Ergebnis des Pflichtspiels ging verloren. Jetzt gibt es je Tag ein Live-Spiel, ein Testspiel nur ohne Pflichtspiel. | ✅ behoben |
+| GZB | **Mittel:** Die Halbzeitansprache im Testspiel brachte Glaubwürdigkeit und zählte zur Abnutzung der Ansprachen. Jetzt nicht mehr. | ✅ behoben |
+| GZC | **Niedrig:** Die Anzeige der Wechsel nannte im Testspiel 5 als Höchstzahl, erlaubt sind mehr. | ✅ behoben |
+| GZD | **Niedrig:** „Sofort berechnen“ zeigte das Ergebnis nur im Posteingang. Jetzt kommt eine kurze Meldung. | ✅ behoben |
+| GZE | **Niedrig:** Der Knopf nannte am Testspieltag „weiter bis …“. Jetzt „heute: Testspiel“. | ✅ behoben |
+| GZF | **Niedrig, Test:** Der Test spielte das Testspiel nicht zu Ende. Jetzt bis zum Abpfiff mit Eintragen, dazu der Tag mit einem Pflichtspiel. | ✅ behoben |
