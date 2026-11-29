@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 29.11.2026: Recherche vor der Abstimmung, zwei Punkte erledigt (Zweig `mitarbeit/popolupo-alpha`)
+
+- Während die Look-Studie auf die Zustimmung des Nutzers wartet, baue ich an der Oberfläche nichts. Die Prüfskripte (Aufrufe, Klammern, Schlüsselwörter, Platzhalter, Regelpfade, Karten, Testzugriff) laufen auf dem Alpha-Stand ohne echten Fund. Auch die Werte, die in Klick-Bedienungen eingesetzt werden, sind nur Nummern und feste Schlüssel, keine Namen mit Apostroph.
+- **Spielverlegung (K13 §3.6, Nachtrag):** Nach § 34 Nr. 3 der DFB-Spielordnung reicht schon ein Spieler, den der DFB anfordert. Ausländer bei ihren eigenen Verbänden geben kein Recht auf Verlegung. Im Spiel reichen 3 Spieler jeder Nation, nur mit Länderspielen (Schalter aus). Es wird nichts geändert, der Punkt steht für die Abstimmung in PLAN §7 Nr. 2.
+- **Ablösefreie Wechsel (K21 §10, Nachtrag):** Eine Zählung je Liga ist nicht frei zugänglich, wohl aber der Anteil. Etwa 30 % der festen Neuzugänge sind ablösefrei (CIES: 26,2 % im Sommer 2019, 32,2 % im Sommer 2020; über acht Ligen 2013 bis 2025 stabil 29–35 %). Der Zielwert heißt jetzt so. Bitte im nächsten langen Lauf messen, wenn es leicht geht: ablösefreie geteilt durch alle festen Wechsel, ohne Leihen.
+- Offen vor der Abstimmung bleiben nur K03 (Datenquelle für feine Positionen, Fuß, Charakter) und K32 (Abgänge ins Ausland, Auslandsvereine).
+
 ### 29.11.2026: Welle 5b übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 02c85d1)
 
 - Die Entscheidung „Oberfläche noch einmal von vorn“ ist im Alpha-Zweig. Am Kachel-Look feile ich nicht mehr. Eine eigene Look-Studie baue ich nicht, die „Büro als Szene“ ist deine. Bitte trag hier oder im Testprotokoll ein, welche Ansichten ich nach der Zustimmung des Nutzers umbaue.
@@ -310,6 +317,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Briefablage: Meldungen, `sgAnnehmen` und `sgEinspruch` (Sportgericht), Vereinsstrafe, `lizenzKarte`, Gesprächswunsch, `deadlineKarte`, `karteWaehlen` (Ereigniskarten).
     - Zeitung: `pkZeigen` und `presseDelegieren` (Pressekonferenz), `exklusivInterview`, `medienpolitikSetzen` und `maulkorbSetzen`, `spielfeldrandAntwort`.
     - Aktenschrank: `pickSponsor`, dazu aus den Finanzen `loan`, `gehaltsverzicht`, `werbungKuendigen`, `dkRabattSetzen`.
+    - Nachgetragen am 29.11., oben noch nicht verteilt: `spielVerlegen` (Brief an die Liga) in die Briefablage; Werbeangebote (`pickWerbung`, `werbungVerhandlungOeffnen`, `sponsorenTag`, `stadionBehalten`) in den Aktenschrank; Zielgespräch und Zwischenbilanz (`zielVerhandeln`, `zielSenkenAntrag`) zum Vorstand.
   - **Schriften:** Die Studie lädt Lilita One, Nunito und Kalam von Google Fonts. In der Windows-App müssen die Schriften lokal liegen, die App soll ohne Netz laufen. Alle drei stehen unter der SIL Open Font License und dürfen mitgeliefert werden. Oder die eigene Flutlicht Display aus W5d übernimmt die Überschriften.
 
 ### 29.11.2026: Alpha-Check übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` 5129b9f)

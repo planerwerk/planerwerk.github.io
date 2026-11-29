@@ -162,7 +162,7 @@ Forderung = Grundwert(Stärke, Alter) × Liga × Ruf × Markt × Berater × Stim
 | Prüfung | Ziel |
 |---|---|
 | Konsistenz | zwei gleich starke, gleich alte Spieler fordern bei ähnlichen Vereinen Gehälter innerhalb von ±15 % |
-| ablösefreie Wechsel | je Liga und Saison 15–35 Spieler (prüfen) |
+| ablösefreie Wechsel | etwa 30 % der festen Neuzugänge einer Liga (26–35 %, echte Werte, Nachtrag 29.11.2026); vorher geschätzt 15–35 Spieler je Liga und Saison |
 | Ausstiegsklauseln | werden pro Saison ligaweit 1–5-mal gezogen (Spielwert) |
 | Verlängerung | zufriedene Stammspieler verlängern in mindestens 80 % der Fälle, wenn man rechtzeitig redet |
 | Gehaltsgefüge | ein Spieler 30 % unter dem Gefüge verliert über eine Halbserie spürbar Stimmung |
@@ -235,13 +235,19 @@ vertraege:{
   - Vorvertrag, Höchstlaufzeit von fünf Jahren und Wechselfenster nennt der Artikel nicht.
   - **Für das Spiel:** Vertragsbruch gibt es nicht, darum ändert sich nichts. Der Anteil an der Ablöse und längere Verträge unter 18 sind Punkte für die Abstimmung am Ende (PLAN §7 Nr. 2), keine Fehler.
 
-**Noch zu recherchieren:** Zahl ablösefreier Wechsel je Liga.
+**Nachtrag 29.11.2026 (popolupo), ablösefreie Wechsel:** Eine frei zugängliche Zählung je Liga und Saison habe ich nicht gefunden, wohl aber den Anteil.
+- In den fünf großen Ligen waren im Sommer 2019 26,2 % und im Sommer 2020 32,2 % der festen Neuzugänge ablösefrei. Die Bundesliga legte 2020 am stärksten zu ([CIES Football Observatory, Monthly Report 58](https://football-observatory.com/IMG/sites/mr/mr58/en/), Oktober 2020, laut Websuche).
+- Über acht Ligen von 2013 bis 2025 liegt der Anteil fast gleichbleibend bei 29–35 % aller Zugänge ([Econofútbol: Free transfers](https://econofutbol.github.io/econofutbol/free-transfers), laut Websuche, keine eigene Zahl für die Bundesliga).
+- **Für das Spiel:** Der Zielwert in §10 heißt jetzt „etwa 30 % der festen Neuzugänge“ statt einer Spielerzahl. Ein Testlauf kann ihn direkt messen (ablösefreie Wechsel geteilt durch alle festen Wechsel, ohne Leihen). Geprüft wird bei der Abstimmung am Ende (PLAN §7 Nr. 2), nichts wird jetzt geändert.
+
+**Noch zu recherchieren:** nichts mehr.
 
 ## Quellen
 
 - Höchstlaufzeit fünf Jahre, unter 18 drei Jahre, Änderungen ab 2027: [Kaufman & Canoles: FIFA's 2027 transfer system overhaul](https://www.kaufcan.com/newsroom/news/sports-entertainment-client-alert-fifas-2027-transfer-system-overhaul), [Cuatrecasas: FIFA revoluciona el sistema de traspasos](https://www.cuatrecasas.com/es/spain/deporte/art/fifa-revoluciona-sistema-traspasos)
 - Vorvertrag nach RSTP Art. 18 Abs. 3, sechs Monate, schriftliche Mitteilung an den bisherigen Verein: [Goal: What is a pre-contract](https://www.goal.com/en/news/what-is-pre-contract-football-when-can-players-sign-them/blt5d41e839dacbcd34), [Wikipedia: Free transfer](https://en.wikipedia.org/wiki/Free_transfer_(association_football)) (29.11., Zusammenfassungen der Suchergebnisse, den FIFA-Text selbst nicht gelesen)
 - Transfersystem ab 1. Januar 2027: [Law Society Gazette: Football-transfer „upheaval“ on the way](https://www.lawsociety.ie/gazette/top-stories/2026/july/football-transfer-upheaval-on-the-way/) (29.07.2026, gelesen am 29.11.)
+- Anteil ablösefreier Wechsel: [CIES Football Observatory, Monthly Report 58](https://football-observatory.com/IMG/sites/mr/mr58/en/) (Oktober 2020), [Econofútbol: Free transfers](https://econofutbol.github.io/econofutbol/free-transfers) (2013–2025), beide laut Websuche am 29.11.2026
 - Auslaufende Verträge ohne Vorwarnung: PLAN §4 (GameStar 4/2000)
 - Klauseln, Vorverträge, Zielvorgaben, Konsistenz der Forderungen: `konzepte/_recherche-genre.md`, Abschnitte 3.1 und 4b
 - Punkteinsatzprämie nur bei Startelf oder 45 Minuten, Nachzahlung nach Tabellenplatz, Auflaufprämie halb bei später Einwechslung, Prämie nur bei Klassenerhalt: [Heuking: Individuelle Punkt-Einsatzprämie](https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/individuelle-punkt-einsatzpraemie-fuer-bundesligaspiele.html), [otto-schmidt.de: Punktprämie nur bei Spieleinsatz](https://www.otto-schmidt.de/news/arbeits-und-sozialrecht/profifussballer-punktpramie-nur-bei-spieleinsatz-2026-06-26.html), [betriebsrat.de: Punktprämie trotz Ersatzbank?](https://www.betriebsrat.de/rechtsprechung/br/urteil/profifussball-punktpraemie-trotz-ersatzbank) (10.11., Zusammenfassungen der Suchergebnisse)
