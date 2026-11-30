@@ -28,6 +28,13 @@ function rundgang(name,{W,F,ov}){
 function tage(w,t){const {W,F}=w;for(let i=0;i<t;i++){const S=W.S;if(S.phase==='end'||S.fired)break;if(S.sponsOffers)F.sponsorWaehlen(0);if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}}
 
 const a=welt(false);rundgang('Erster Tag',a);
+// Kacheln mit Bildern (W5e13): jede Kachel aus KACHELBILDER zeigt ihr Bild, die kleine Wand unter der Szene bleibt bei den Zeichnungen
+{const {W,F}=a;W.ev("localStorage.setItem(REGELN.darstellung.kachelbild.schluessel,'bild')");
+  pruefe('Kachelwand mit Bildern',()=>{const h=F.kachelwand(),fehlt=W.ev('KACHELBILDER').filter(id=>!h.includes(`src="bilder/kacheln/${id}.webp"`));
+    if(fehlt.length)melde('Kachelwand mit Bildern',`ohne Bild: ${fehlt.join(', ')}`);if(!/class="wand mitbild"/.test(h))melde('Kachelwand mit Bildern','Klasse mitbild fehlt');return h;});
+  pruefe('Kachelwand klein mit Bildern',()=>{const h=F.kachelwand(true);if(/<img/.test(h))melde('Kachelwand klein mit Bildern','zeigt Bilder statt Zeichnungen');return h;});
+  pruefe('Einstellungen mit Bildern',()=>{F.menu('einst');return a.ov();});
+  W.ev("localStorage.removeItem(REGELN.darstellung.kachelbild.schluessel)");}
 tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
 const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
 // Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie

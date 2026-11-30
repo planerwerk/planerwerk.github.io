@@ -14,6 +14,7 @@ on:
       - 'flutlicht-manager/css/**'
       - 'flutlicht-manager/daten/**'
       - 'flutlicht-manager/schrift/**'
+      - 'flutlicht-manager/bilder/**'
       - 'flutlicht-manager/tests/ansichten-rauch.js'
       - 'flutlicht-manager/tests/sim.js'
       - '.github/workflows/windows-installer.yml'

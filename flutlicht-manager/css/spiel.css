@@ -242,7 +242,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .menue{height:40px;padding:0 14px;border-radius:8px;flex:none} /* Menü im Kopf (Alpha-Check AC6) */
 .ton{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:8px;flex:none}
 .ton svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* Spielergesichter (K39 §3.2, W5e5): erzeugt in js/gesichter.js */
+/* Spielergesichter (K39 §3.2, W5e13): erzeugt in js/gesichter.js */
 .gs{flex:none;border-radius:10px;background:var(--turf2);border:1px solid var(--rule)}
 .phead .gs{margin-right:4px}
 td .gs{vertical-align:middle;margin-right:6px;border-radius:6px}
@@ -314,6 +314,9 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 1px 0 var(--kante)}
 .bk .bild{width:100%;background:#fff;border:2px solid var(--kante);border-radius:8px;display:grid;place-items:center}
 .bk .bild svg{width:100%;max-width:112px;height:auto;display:block}
+.bk .bild img{width:100%;height:auto;aspect-ratio:768/528;object-fit:cover;display:block;border-radius:6px} /* Bilder auf den Kacheln (W5e13) */
+.wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))} /* mit Bildern größere Kacheln, Wunsch des Nutzers 30.11. */
+.wand.mitbild .bk .bild svg{max-width:150px}
 .bk .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:19px;line-height:1.1;text-shadow:0 1px 0 rgba(35,49,74,.7)}
 :root[data-schrift=kraeftig] .bk .nm{text-shadow:0 2px 0 rgba(35,49,74,.55)}
 .bk .neu{position:absolute;top:-10px;right:-8px;background:#c22a2f;color:#fff;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:14px;border:2px solid var(--kante);border-radius:999px;min-width:26px;padding:0 6px;text-align:center}
@@ -321,7 +324,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk.zu .schloss{position:absolute;top:6px;right:8px;font-size:14px}
 .bk .ab{font-size:12px;font-weight:800;line-height:1}
 .g-mannschaft{--g:#1f7a43;--g2:#23874a}.g-spiel{--g:#1f6fb3;--g2:#2a78bd}.g-verein{--g:#a65a0a;--g2:#b0620c}.g-medien{--g:#c22a2f;--g2:#d0393a} /* Weiß hält auf beiden Enden des Verlaufs 4,5 : 1 (Prüfung HJ4) */
-@media (max-width:640px){.bks{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.bk .nm{font-size:15px}}
+@media (max-width:640px){.bks{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.bk .nm{font-size:15px}.wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}}
 /* Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name, Schnellwahl mit kleinen Bildern */
 .akopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .akopf .zurueck{background:var(--signal);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:17px;padding:6px 14px;border-width:3px;border-radius:12px;box-shadow:0 3px 0 var(--kante)}

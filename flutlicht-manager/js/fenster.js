@@ -126,6 +126,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
   ov(`<div class="phead"><h2>Einstellungen</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
   <div class="card"><h3>Darstellung</h3><p class="dim">Gilt für dieses Gerät, nicht für den Spielstand.</p>
     <p style="margin:10px 0 6px"><b>Ansicht des Büros</b> <span class="dim">(beide führen zu denselben Seiten)</span></p>${einstWahl('Ansicht des Büros',Object.entries(D.ansicht.stufen),ansichtLesen(),'ansichtSetzen')}
+    <p style="margin:12px 0 6px"><b>Kacheln</b> <span class="dim">(${KACHELBILDER.length} von ${kwKacheln().length} Kacheln haben schon ein Bild, die übrigen zeigen die Zeichnung)</span></p>${einstWahl('Kacheln',Object.entries(D.kachelbild.stufen),kachelbildLesen(),'kachelbildSetzen')}
     <p style="margin:12px 0 6px"><b>Schrift der Überschriften</b></p>${einstWahl('Schrift der Überschriften',Object.entries(D.schrift.stufen),schriftLesen(),'schriftSetzen')}
     <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}
     <p class="dim" style="margin-top:12px">Kurze Animationen bei Toren und großen Momenten (aus, wenn dein Gerät „weniger Bewegung“ will):</p><div class="form">${Object.entries(D.sequenzen.stufen).map(([k,l])=>`<label class="pick"><input type="radio" name="sequenzen" ${sequenzStufe()===k?'checked':''} onchange="sequenzSetzen('${k}')"> ${esc(l)}</label>`).join('')}</div></div>
@@ -198,6 +199,8 @@ function themaSetzen(t){if(!REGELN.darstellung.themen[t])return;try{localStorage
 function schriftSetzen(v){if(!REGELN.darstellung.schrift.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.schrift.schluessel,v);}catch(e){}themaAnwenden();}
 function ansichtLesen(){const D=REGELN.darstellung.ansicht;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Büro als Kachelwand oder als Szene (30.11.)
 function ansichtSetzen(v){if(!REGELN.darstellung.ansicht.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.ansicht.schluessel,v);}catch(e){}if(S)render();}
+function kachelbildLesen(){const D=REGELN.darstellung.kachelbild;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Kacheln mit Bild oder Zeichnung (W5e13)
+function kachelbildSetzen(v){if(!REGELN.darstellung.kachelbild.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.kachelbild.schluessel,v);}catch(e){}if(S)render();}
 function groesseSetzen(v){if(!REGELN.darstellung.groesse.stufen.includes(+v))return;try{localStorage.setItem(REGELN.darstellung.groesse.schluessel,String(+v));}catch(e){}themaAnwenden();}
 
 // ---------- Eigene Wappen (K39 §3.1, W5e2): Echte Wappen liefert das Spiel nicht mit (Urheber- und Markenrecht). Wer sie will, lädt Bilder selbst. ----------

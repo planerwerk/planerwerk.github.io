@@ -34,6 +34,12 @@ const fremd=u=>/^(https?:)?\/\//i.test(String(u).trim());
 {const t=lies('css/schriften-hell.css'),fam=f=>(t.match(new RegExp(`font-family:"${f}"`,'g'))||[]).length; /* heller Look (Welle 5b, 30.11.): Nunito variabel, Lilita One, Kalam 400 und 700 */
   const lz=['LIZENZ-Nunito.txt','LIZENZ-LilitaOne.txt','LIZENZ-Kalam.txt'].every(f=>fs.existsSync(path.join(ROOT,'schrift',f))&&/SIL OPEN FONT LICENSE Version 1\.1/.test(fs.readFileSync(path.join(ROOT,'schrift',f),'utf8')));
   pruef(fam('Nunito')===2&&fam('Lilita One')===2&&fam('Kalam')===4&&!/https?:\/\/fonts\./.test(t.replace(/\/\*[\s\S]*?\*\//g,''))&&lz,'Schriften des hellen Looks eingebettet (Nunito, Lilita One, Kalam, je latin und latin-ext), Lizenztexte vorhanden',`Nunito ${fam('Nunito')}, Lilita ${fam('Lilita One')}, Kalam ${fam('Kalam')}, Lizenzen ${lz}`);}
+// 4b Bilder auf den Kacheln (W5e13): jede Kachel aus KACHELBILDER hat ihre Datei, gibt es als Kachel, ist klein genug; Herkunft in bilder/LIESMICH.md
+{const t=lies('js/kachelwand.js'),liste=JSON.parse((/const KACHELBILDER=(\[[^\]]*\])/.exec(t)||[,'[]'])[1].replace(/'/g,'"')),ids=[...t.matchAll(/\{id:'(\w+)'/g)].map(m=>m[1]);
+  const fehlt=liste.filter(id=>!fs.existsSync(path.join(ROOT,'bilder','kacheln',id+'.webp'))),fremd=liste.filter(id=>!ids.includes(id)),gross=liste.filter(id=>!fehlt.includes(id)&&fs.statSync(path.join(ROOT,'bilder','kacheln',id+'.webp')).size>80000);
+  const lm=fs.existsSync(path.join(ROOT,'bilder','LIESMICH.md'))&&/FLUX\.1-schnell/.test(fs.readFileSync(path.join(ROOT,'bilder','LIESMICH.md'),'utf8'));
+  pruef(!fehlt.length&&!fremd.length&&!gross.length&&lm,`Kachelbilder vorhanden (${liste.length}), je unter 80 KB, Herkunft beschrieben`,`fehlt ${fehlt.join(',')||'-'}, keine Kachel ${fremd.join(',')||'-'}, zu groß ${gross.join(',')||'-'}, LIESMICH ${lm}`);
+  const kop=lies('desktop/kopieren.js');pruef(/'bilder'/.test(kop),'Installer nimmt den Ordner bilder mit (desktop/kopieren.js)',null);}
 // 5
 (async()=>{let pw=null;try{pw=require('playwright');}catch(e){}
   if(pw){const b=await pw.chromium.launch(),pg=await b.newPage(),anfragen=[],fehler=[];

@@ -405,6 +405,7 @@ Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - eigene Seiten hinter den Kacheln: Vorstand, Presse, Post, Ärzte, Nachwuchs, Fans; im Büro nur noch Karten mit offener Entscheidung; Zahlen an den Kacheln, wenn etwas wartet;
    - Tabellen auf „Papier“;
    - Rauchtest der Oberfläche im Installer-Bau auf GitHub (zuletzt 156 Prüfungen ohne Problem); lesende Prüfungen HJ und HK, alle Funde behoben;
+   - Bilder auf den Kacheln (W5e13), erzeugt mit FLUX.1-schnell im kostenlosen Kontingent von Hugging Face, etwa 8 am Tag: 4 von 22 sind fertig, am Zahnrad wählbar (Zeichnungen oder Bilder, vorläufig Zeichnungen bis alle da sind);
    - offen in Welle 5b: noch weniger Tabellen, Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen, weitere Szenen (Stadion, Trainingsplatz, Kabine) nur wenn du sie willst.
 1. **Gebaut sind:**
    - die Wellen 1 bis 5 und 4b, alle Schritte in §5;
