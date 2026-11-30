@@ -296,6 +296,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - Das Vereinsschild oben hat einen Abreißkalender (Klick öffnet den Kalender). Ganz rechts liegen die Diskette (Spielstand) und das Zahnrad (Einstellungen).
   - Im Büro stehen die Trainerkarte (Klick zeigt die Lernstufen), heute und das nächste Spiel mit der Wochenleiste. Darunter folgt die Kachelwand mit 21 Bildkacheln in vier Farbgruppen, danach wie bisher die Übersicht und die Karten.
   - Jede andere Ansicht beginnt mit „◀ Büro“ und einer Schnellwahl. Die Reiter sind weg.
+  - Am Zahnrad lässt sich das Büro als gezeichnete Szene wählen (`js/bueroszene.js`, Wunsch des Nutzers: beides behalten). Neun Dinge im Bild sind Knöpfe, darunter steht die Kachelwand klein. Test in ui-zugang.
   - Einzelheiten stehen in K35b §14.
 - **Zuordnung (vorläufig):** Die Kacheln öffnen die heutigen Ansichten, wo nötig gleich die passende Karte. Ärzte führen zu den Verletzten, Nachwuchs zur Jugendarbeit, Testspiele, Europapokal, Sponsoren & TV, Fans, Vorstand zum Saisonziel, Presse zu den Medien und Post zu den Nachrichten. Der Sprung geht nach dem Anfang der Überschrift (`ankerZeigen`), die Karte bekommt den Fokus.
 - **Schloss:** Eine Kachel ist gesperrt, wenn noch keiner ihrer Bereiche frei ist, und zeigt dann „ab …-Lizenz“. Sie öffnet trotzdem, zum Ansehen.

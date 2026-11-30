@@ -355,7 +355,7 @@ Deine Vorgabe vom 29.11.: „Schau dir mal BMH-Bilder an. Das soll das ganz grob
 - **Richtung (vorläufig):** hell, jede Ansicht eine gezeichnete Szene mit anklickbaren Dingen, Tabellen nur auf „Papier“ und so wenige wie möglich. BMH nur als grobes Vorbild, alle Bilder eigen.
 - **Erster Schritt:** Look-Studie „Büro als Szene“ zur Abnahme durch dich, dann Umbau Ansicht für Ansicht.
 - **Deine Abnahme (30.11.):** Variante A „Kachelwand“, beide Ansichten behalten (der Spieler wählt), Kacheln größer, Diskette und Zahnrad oben rechts, Schrift schlicht oder kräftig wählbar, neues Bild für den Trainerstab. Einzelheiten in K35b §14.
-- ✅ **W5h Kachelwand im Spiel** (30.11., popolupo, ohne Testlauf, Zweig `mitarbeit/popolupo-w5h-kachelwand`): Vereinsschild mit Abreißkalender, Diskette und Zahnrad, Büro mit Trainerkarte und 21 Bildkacheln (Schloss nach den Lernstufen, Zahlen für Wartendes), „◀ Büro“ und Schnellwahl statt Reiter, nur noch hell, Schrift und Größe am Zahnrad, Schriften eingebettet. Als Nächstes: eigene Seiten hinter den Kacheln, dann das Büro als Szene.
+- ✅ **W5h Kachelwand im Spiel** (30.11., popolupo, ohne Testlauf, Zweig `mitarbeit/popolupo-w5h-kachelwand`): Vereinsschild mit Abreißkalender, Diskette und Zahnrad, Büro mit Trainerkarte und 21 Bildkacheln (Schloss nach den Lernstufen, Zahlen für Wartendes), „◀ Büro“ und Schnellwahl statt Reiter, nur noch hell, Schrift und Größe am Zahnrad, Schriften eingebettet. Dazu das Büro als Szene, wählbar am Zahnrad (beides behalten, wie gewünscht). Als Nächstes: eigene Seiten hinter den Kacheln.
 
 ### Welle 5: Neuausrichtung (25.11.)
 

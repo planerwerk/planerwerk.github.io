@@ -161,7 +161,7 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
 ### 14.1 Deine Entscheidung (30.11.)
 
 - Die Kachelwand gefällt, die Farben „sehr gut“, „sonst kann man das absolut so lassen“.
-- Das Büro als Szene gefällt auch: **beide behalten, der Spieler wählt** (Einstellung „Ansicht des Büros“). Grundeinstellung ist die Kachelwand (vorläufig). Die Szene kommt als zweiter Schritt, bis dahin gibt es die Einstellung noch nicht.
+- Das Büro als Szene gefällt auch: **beide behalten, der Spieler wählt** (Einstellung „Ansicht des Büros“ am Zahnrad). Grundeinstellung ist die Kachelwand (vorläufig).
 - Kacheln etwas größer. Speichern und Einstellungen als Diskette und Zahnrad oben in der Ecke, nicht als Kacheln.
 - Schrift „eventuell nicht fett, Geschmackssache“: Überschriften schlicht (Nunito), kräftig (Lilita One) wählbar.
 - Das Bild für den Trainerstab war nicht zu verstehen: neu gezeichnet (zwei Trainer, Klemmbrett, Pfeife).
@@ -178,6 +178,7 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
 - **Kacheln führen in die Ansichten, die es schon gibt**, wo nötig gleich zur passenden Karte (Ärzte zu den Verletzten im Kader, Nachwuchs zur Jugendarbeit, Testspiele, Europapokal, Sponsoren, Fans, Vorstand, Presse, Post). Eigene Seiten für Ärzte, Nachwuchs, Fans, Presse und Post folgen beim Umbau Ansicht für Ansicht.
 - **Zahlen am Rand** der Kachel, wenn etwas wartet: Angebote (Transfers), Verletzte (Ärzte), unzufriedene Spieler (Kabine).
 - **Schloss nach den Lernstufen:** gesperrt ist eine Kachel, wenn noch keiner ihrer Bereiche frei ist (`REGELN.lizenz.bereiche`), mit „ab C-Lizenz“ und so weiter. Sie öffnet ihre Ansicht trotzdem zum Ansehen, dort sagen die Hinweise wie bisher, wer es erledigt.
+- **Büro als Szene** (Wahl am Zahnrad, `js/bueroszene.js`): die gezeichnete Szene aus der Studie mit Wimpel in den Vereinsfarben, Wandkalender mit dem heutigen Datum und einem Zettel zum nächsten Spiel, blinkendem Telefon bei Angeboten und der Zahl der Nachrichten von heute an der Briefablage. Neun Dinge sind Knöpfe (auch mit der Tastatur): Fenster → Stadion, Vitrine → Statistik, Aktenschrank → Finanzen, Wandkalender → Kalender, Taktiktafel → Aufstellung, Telefon → Transfers, Briefablage → Post, Zeitung → Presse, Tür → zur Kachelwand. Darunter steht die Kachelwand klein, damit alles erreichbar bleibt.
 - **Jede andere Ansicht** beginnt mit „◀ Büro“, ihrem Namen und (ab 900 Pixel Breite) einer Schnellwahl mit kleinen Bildern. Die Reiterleiste ist entfallen.
 - **Farben:** nur noch hell (Grund #e6f4f8, Schrift #23314a, kräftige dunkle Kanten und Schatten, Knopf „Tag beenden“ gelb). Ein im Browser gespeichertes „dunkel“ gilt als hell. Die Anzeigetafel im Live-Spiel bleibt dunkel und in der eigenen Schrift Flutlicht Display.
 - **Schriften:** Nunito (Text, schlichte Überschriften), Lilita One (kräftige Überschriften), Kalam (Handschrift), eingebettet in `css/schriften-hell.css` (SIL OFL, Lizenztexte in `schrift/`), keine Verbindung zu Google Fonts.
@@ -186,7 +187,7 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
 ### 14.3 Nächste Schritte (vorläufig)
 
 1. Ansicht für Ansicht im hellen Stil: eigene Seiten für Ärzte, Nachwuchs, Fans, Presse und Post, Tabellen auf „Papier“ und so wenige wie möglich.
-2. Büro als Szene (Variante B) als zweite Ansicht, wählbar unter dem Zahnrad.
+2. ✅ Büro als Szene (Variante B) als zweite Ansicht, wählbar am Zahnrad (30.11.). Weitere Szenen (Stadion, Trainingsplatz, Kabine) später, wenn du sie willst.
 3. Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen.
 
 ## Quellen
