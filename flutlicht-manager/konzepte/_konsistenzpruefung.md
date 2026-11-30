@@ -3520,16 +3520,16 @@ Ein Agent hat 2c6c5d6 (Szene), afd31cf (Vorstand, Presse, Post) und 4d2fc5c (Är
 | HK10 | Die Dinge der Szene hatten Name und Titel doppelt. | ✅ behoben: nur noch der Titel (Name und Tooltip) |
 | HK11 | Die Zahl an der Post zählte nur Nachrichten mit heutigem Datum und sank nach dem Lesen nicht. | ✅ behoben: ungelesene seit dem letzten Öffnen (`S.newsZ`, `S.postGesehen`, ältere Spielstände beginnen bei 0) |
 | HK12 | Veraltete Kommentare und Testtexte. | ✅ teils behoben (Jugend, Test-Kopf), der Rest sind nur Kommentare |
-
-## HL. Prüfung der Papiertabellen und der Kachelbilder, W5e13 (30. November 2026, popolupo, Prüf-Agent nur lesend)
-
-Bereich 6c5fbeb..4807aec. Keine Abstürze, Pfade in der App stimmen, Regex in offline.js 4b passt, Kontrast der Kopfzeile 5,49:1.
-
-| Nr. | Fund | Stand |
-|---|---|---|
-| HL1 | Mit Bildern standen in einer Reihe Bild- und Zeichnungskacheln verschieden hoch, die Namen lagen nicht auf einer Linie. | ✅ behoben: gleich hohe Bildfläche (Seitenverhältnis des Bildes) |
-| HL2 | Die Zeile unter der Maus sah in den Papiertabellen fast aus wie die Zeile deines Vereins. | ✅ behoben: hellblau, deine Zeile bleibt gelb |
-| HL3 | Prüfung 4b wäre ohne Fund der Liste mit 0 Bildern durchgegangen. | ✅ behoben: ohne Fund oder leer schlägt sie fehl |
-| HL4 | Kommentar der Spielergesichter fälschlich auf W5e13 umbenannt. | ✅ behoben (W5e5) |
-| HL5 | PLAN nannte 21 statt 23 Kacheln. | ✅ behoben |
-| HL6 | K39 und Protokoll widersprachen sich beim Rauchtest. | ✅ behoben: Anmerkung des Laufs gelesen, 159 Prüfungen ohne Problem |
+
+## HL. Prüfung der Papiertabellen und der Kachelbilder, W5e13 (30. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 6c5fbeb..4807aec. Keine Abstürze, Pfade in der App stimmen, Regex in offline.js 4b passt, Kontrast der Kopfzeile 5,49:1.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HL1 | Mit Bildern standen in einer Reihe Bild- und Zeichnungskacheln verschieden hoch, die Namen lagen nicht auf einer Linie. | ✅ behoben: gleich hohe Bildfläche (Seitenverhältnis des Bildes) |
+| HL2 | Die Zeile unter der Maus sah in den Papiertabellen fast aus wie die Zeile deines Vereins. | ✅ behoben: hellblau, deine Zeile bleibt gelb |
+| HL3 | Prüfung 4b wäre ohne Fund der Liste mit 0 Bildern durchgegangen. | ✅ behoben: ohne Fund oder leer schlägt sie fehl |
+| HL4 | Kommentar der Spielergesichter fälschlich auf W5e13 umbenannt. | ✅ behoben (W5e5) |
+| HL5 | PLAN nannte 21 statt 23 Kacheln. | ✅ behoben |
+| HL6 | K39 und Protokoll widersprachen sich beim Rauchtest. | ✅ behoben: Anmerkung des Laufs gelesen, 159 Prüfungen ohne Problem |
