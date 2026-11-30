@@ -48,6 +48,7 @@ Hängt ab von: K35b (Look, Abschnitt 13) · Wird gebraucht von: K41 (Audio zu de
 
 - **Ladebildschirm:** eines dieser Bilder passend zum Anlass (Spiel laden, Saisonwechsel, langer Sprung), darüber ein Tipp aus den Lernstufen (K36) oder ein Satz aus der Vereinsgeschichte (K34). Ein Ladebildschirm erscheint nur, wenn etwas wirklich dauert (Saisonwechsel, Laden), höchstens ein bis zwei Sekunden, mit Klick zu überspringen.
 - ✅ **Gebaut in W5e4 (25.11., ohne Testlauf):** Der Startbildschirm zeigt das Stadion bei Nacht als eigene SVG-Illustration (`stadionBild` in `js/start.js`, ohne Datei) und darunter den BMH-Leitspruch (K42). Die Ladebildschirme selbst folgen, wenn der Saisonwechsel spürbar dauert.
+- ✅ **Gebaut in W5e13 (30.11., Installer-Bau mit Rauchtest grün):** Bilder auf den Kacheln der Kachelwand, erzeugt mit FLUX.1-schnell. Am Zahnrad wählbar: Zeichnungen oder Bilder. Bis alle 23 Kacheln ein Bild haben, ist „Zeichnungen“ vorläufig der Standard. Kacheln ohne Bild zeigen die Zeichnung. Stiltext, Seeds und Motive stehen in `bilder/LIESMICH.md`. Danach folgen Startbildschirm, Bilder im Kopf der Seiten und Ladebildschirme aus der Tabelle oben.
 - **Herstellung:** mit einem freien KI-Bildmodell (Abschnitt 11), danach von mir auf Format, Farben der Palette und Größe gebracht. Ohne echte Vereine, Logos, Werbung oder Gesichter. Stil einheitlich: gezeichnet, flächig, leicht körnig, nicht fotorealistisch (passt zu den Comic-Gesichtern und wirkt nicht wie ein Fake-Foto).
 
 ### 3.4 Sequenzen („Videosequenzen“)
@@ -118,12 +119,19 @@ K35b (Palette, Schrift), K41 (Klang zu den Sequenzen), K36 (Tipps im Ladebildsch
 
 - **Was du dafür tun müsstest:** ein kostenloses Konto bei Hugging Face anlegen und in Claude Code den MCP-Server hinzufügen (ein Befehl, Anmeldung im Browser). Ohne das zeichne ich alles als SVG; die Ladebildschirme werden dann schlichter.
 - **Vorsicht:** Gratis-Kontingente ändern sich, Lizenzen auch. Vor jeder Nutzung prüfe ich die aktuelle Lizenz des Modells und schreibe sie in die Quellenliste.
+- **Stand 30.11.2026:**
+  - Der Nutzer hat ein Konto eingerichtet, mit der Vorgabe: nur kostenlos.
+  - Der bezahlte Weg über die Inference Providers fällt damit weg.
+  - Die Bilder entstehen über den öffentlichen Space `black-forest-labs/FLUX.1-schnell`. Er wird über seine Programmschnittstelle (Gradio) angesprochen, ohne MCP-Server und ohne Installation. Das Werkzeug ist `flutlicht-tools/bild-space.pl`.
+  - Das Gratis-Kontingent (ZeroGPU) reicht für etwa 8 Bilder am Tag.
+  - Die Lizenz ist auf der Modellseite geprüft: apache-2.0.
+  - Abgelehnt werden Bilder mit Markenzeichen (Sportartikel-Logos kamen zweimal vor) oder mit Schrift.
 
 ## 12. Offene Fragen
 
 **Vorläufig entschieden:** keine Videodateien, Sequenzen als Animation; Gesichter, Wappen und Symbole als SVG von mir; Ladebildschirme und Illustrationen mit einem freien KI-Bildmodell, wenn du den Zugang einrichtest, sonst als SVG; Stil gezeichnet, nicht fotorealistisch; echte Wappen nicht mitliefern, nur selbst laden (3.1).
 
-**Für dich:** Soll ich die KI-Bilder nutzen (dann Hugging-Face-Konto und MCP-Server, siehe 11)?
+~~**Für dich:** Soll ich die KI-Bilder nutzen (dann Hugging-Face-Konto und MCP-Server, siehe 11)?~~ Entschieden am 30.11.: ja, nur im kostenlosen Kontingent (siehe 11). Klang bleibt vorerst selbst erzeugt; echte Aufnahmen (CC0) nur auf Wunsch.
 
 ## Quellen
 

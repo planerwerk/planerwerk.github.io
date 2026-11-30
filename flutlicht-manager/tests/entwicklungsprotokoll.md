@@ -294,10 +294,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 - Auf die Frage nach Modellen für Bild und Klang gab der Nutzer einen Zugang zu Hugging Face, mit der Vorgabe: nur das kostenlose Kontingent. Der bezahlte Weg über die Inference Providers ist damit aus (das Konto hat dort ohnehin kein Guthaben). Die Bilder entstehen über den öffentlichen Space von FLUX.1-schnell (Apache 2.0), etwa 8 am Tag. Der Schlüssel liegt nur im temporären Ordner der Sitzung, nie im Repo.
 - Stilprobe mit sieben Motiven: Training, Ärzte, Presse und Vorstand sind eingebaut. Trainerstab (zweimal) und Kabine sind abgelehnt, weil Sportartikel-Logos oder Fantasieschrift darauf waren. Seitdem steht im Stiltext „plain clothing without brand logos, no numbers“.
-- Neue Einstellung am Zahnrad: **Kacheln** mit Zeichnungen oder Bildern. Mit Bildern werden die Kacheln größer (mindestens 176 statt 136 Pixel), wie gewünscht. Kacheln ohne Bild zeigen weiter die Zeichnung, ebenso die kleine Wand unter der Szene. Der Standard ist vorläufig „Zeichnungen“, bis alle 22 Kacheln ein Bild haben.
+- Neue Einstellung am Zahnrad: **Kacheln** mit Zeichnungen oder Bildern. Mit Bildern werden die Kacheln größer (mindestens 176 statt 136 Pixel), wie gewünscht. Kacheln ohne Bild zeigen weiter die Zeichnung, ebenso die kleine Wand unter der Szene. Der Standard ist vorläufig „Zeichnungen“, bis alle 23 Kacheln ein Bild haben.
 - Herkunft, Stiltext, Seeds und Motive stehen in `bilder/LIESMICH.md`. Der Installer nimmt den Ordner `bilder` mit (`desktop/kopieren.js`, Pfad im Bau auf GitHub).
 - Prüfungen: `tests/offline.js` 4b sieht nach, ob jede Datei aus `KACHELBILDER` da ist, ob es die Kachel gibt und ob die Datei unter 80 KB bleibt. Der Rauchtest prüft die Kachelwand mit Bildern, die kleine Wand ohne Bilder und das Fenster Einstellungen. Hier ohne Node, darum noch nicht gelaufen. Der Rauchtest läuft beim nächsten Bau im Alpha-Zweig.
-- Offen: 18 weitere Kachelbilder in den nächsten Tagen, danach der Startbildschirm und Bilder im Kopf der Seiten.
+- Offen: 19 weitere Kachelbilder in den nächsten Tagen, danach der Startbildschirm und Bilder im Kopf der Seiten.
 
 ### 30.11.2026: Tabellen auf Papier (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
 

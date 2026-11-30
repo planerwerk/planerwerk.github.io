@@ -29,4 +29,4 @@ Die ersten vier entstanden noch ohne den Zusatz „plain clothing without brand 
 
 ## Noch offen
 
-Die übrigen 18 Kacheln, danach der Startbildschirm und Bilder für die Seiten (Kopf der Ansichten). Bis alle Kacheln ein Bild haben, steht die Einstellung „Kacheln“ auf „Zeichnungen“ (vorläufig).
+Die übrigen 19 Kacheln, danach der Startbildschirm und Bilder für die Seiten (Kopf der Ansichten). Bis alle Kacheln ein Bild haben, steht die Einstellung „Kacheln“ auf „Zeichnungen“ (vorläufig).
