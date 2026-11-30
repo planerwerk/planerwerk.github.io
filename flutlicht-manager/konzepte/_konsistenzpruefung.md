@@ -3501,3 +3501,22 @@ Ein Agent hat 146a35c gelesen (Kachelwand, Vereinsschild, Einstellungen, Tests) 
 | HJ10 | Die Größe über CSS-zoom ändert die Umbrüche für schmale Fenster nicht. | ✅ in der App behoben (echter Seitenzoom über `preload.js`), im Browser bleibt CSS-zoom |
 | HJ11 | Diskette und Zahnrad rutschten bei schmalem Fenster nach links. | ✅ behoben (`margin-left:auto`) |
 | HJ12 | Ton an oder aus auf dem Startbildschirm zeichnete ihn neu, Eingaben gingen verloren. | ✅ behoben (ohne Spielstand kein Neuzeichnen) |
+
+## HK. Prüfung der eigenen Seiten und der Büro-Szene, W5h2 und W5h3 (30. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 2c6c5d6 (Szene), afd31cf (Vorstand, Presse, Post) und 4d2fc5c (Ärzte, Nachwuchs, Fans) gelesen. Kein Code springt nach einer Aktion noch zum alten Ort, alle Entscheidungskarten stehen weiter im Büro, das Markup ist ausgeglichen. Der Rauchtest auf GitHub lief für 4d2fc5c mit 156 Prüfungen ohne Problem.
+
+| # | Befund | Status |
+|---|---|---|
+| HK1 | Test 17b suchte den Präsidentennamen im Quelltext von V.buero, er steht jetzt in `saisonzielKarte`. | ✅ behoben |
+| HK2 | Wahlempfehlung und Ultimatum standen nur noch beim Vorstand, ohne Hinweis im Büro. | ✅ behoben: Karte „Ultimatum des Vorstands“ im Büro, Zahl an der Kachel Vorstand, Links an den Übersichtskacheln |
+| HK3 | Der Zwei-Saisons-Test kannte die sechs neuen Seiten nicht (Texte, Überlauf bei 390 Pixeln). | ✅ behoben |
+| HK4 | Die Meldung zum Jugendkader verwies auf „Training & Jugend“. | ✅ behoben (Seite Nachwuchs) |
+| HK5 | Drei Tipps nannten Büro und Stadion statt Vorstand und Fans. | ✅ behoben |
+| HK6 | Übersichtskacheln „Letztes Spiel“, „Ausfälle“ im Kader und „Talente“ ohne Weg zur neuen Seite. | ✅ behoben (Links zu Post, Ärzten, Nachwuchs) |
+| HK7 | Das Telefon in der Szene blinkte bei Angeboten, führte aber zum Transfermarkt. | ✅ behoben: mit Angeboten zu den Angeboten im Büro, Zahl im Namen; Aktenschrank heißt „Finanzen“ |
+| HK8 | Das Kürzel auf dem Wimpel war auf dem Wimpel kaum lesbar. | ✅ behoben: auf dem Körper des Wimpels, Farbe nach Helligkeit |
+| HK9 | Nach der Entlassung zeigte die Szene noch das nächste Spiel und blinkte. | ✅ behoben |
+| HK10 | Die Dinge der Szene hatten Name und Titel doppelt. | ✅ behoben: nur noch der Titel (Name und Tooltip) |
+| HK11 | Die Zahl an der Post zählte nur Nachrichten mit heutigem Datum und sank nach dem Lesen nicht. | ✅ behoben: ungelesene seit dem letzten Öffnen (`S.newsZ`, `S.postGesehen`, ältere Spielstände beginnen bei 0) |
+| HK12 | Veraltete Kommentare und Testtexte. | ✅ teils behoben (Jugend, Test-Kopf), der Rest sind nur Kommentare |

@@ -1,4 +1,4 @@
-// Barrierefreiheit und Tastatur (K40 §5.1, UX1): axe-core auf Startbildschirm, allen zwölf Ansichten, Spielerkarte und Menü (WCAG 2.0 und 2.1, A und AA),
+// Barrierefreiheit und Tastatur (K40 §5.1, UX1): axe-core auf Startbildschirm, allen Ansichten, Spielerkarte und Menü (WCAG 2.0 und 2.1, A und AA),
 // dann Tastatur: „Tag beenden“ mit Tab erreichbar und mit Enter auslösbar, sichtbarer Fokus, Fenster bekommen den Fokus und schließen mit Escape.
 // Aufruf: node tests/ui-zugang.js. Braucht Playwright, für den ersten Teil dazu axe-core (npm i axe-core). Ohne axe-core prüft es nur die Tastatur.
 // ACHTUNG: Dieses Skript ist noch nie gelaufen (UX1 entstand am 20.11. ohne Node.js und Playwright). Beim ersten Lauf sind Verstöße zu erwarten (K40 §10).
@@ -112,7 +112,8 @@ if(einst){await pg.evaluate(()=>closeOv());await einst.click();await axeLauf('Ei
   await pg.evaluate(()=>ansichtSetzen('szene'));await tabClick('Büro');await axeLauf('Büro als Szene');
   const sz=await pg.evaluate(()=>({dinge:document.querySelectorAll('main .szene [role=button]').length,klein:document.querySelectorAll('main .wand.klein .bk').length}));
   pruef(sz.dinge===9&&sz.klein>=20,'Büro als Szene: neun Dinge zum Anklicken, darunter alle Kacheln klein',JSON.stringify(sz));
-  await pg.click('main .szene [aria-label^="Telefon"]');pruef(await pg.evaluate(()=>TAB==='transfer'),'Büro als Szene: Das Telefon öffnet die Transfers');
+  const anrufe=await pg.evaluate(()=>S.offers.length);await pg.click(`main .szene [onclick="szeneKlick('telefon')"]`); /* Name steht im <title> (Prüfung HK10) */
+  pruef(await pg.evaluate(a=>TAB===(a?'buero':'transfer'),anrufe),'Büro als Szene: Das Telefon öffnet die Transfers, mit Angeboten die Angebote im Büro');
   await pg.evaluate(()=>ansichtSetzen('kacheln'));
   await pg.reload();pruef(await attr('data-schrift')==='kraeftig'&&await zoom()==='1.15','Darstellung: Schrift und Größe bleiben nach dem Neuladen');
   await pg.evaluate(()=>{localStorage.setItem(REGELN.darstellung.schluessel,'dunkel');schriftSetzen('schlicht');groesseSetzen(100);});

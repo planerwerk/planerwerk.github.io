@@ -77,10 +77,14 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
   if(id==='medizin')return sq.filter(p=>p.inj>0).length;
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
-  if(id==='post')return S.news.filter(n=>n.w===datumKurz(S.tag)).length; // Nachrichten von heute
+  if(id==='post')return postNeu(); // ungelesene Nachrichten (Prüfung HK11)
+  if(id==='vorstand')return (wahlEmpfOffen()?1:0)+(ultimatumText()?1:0); // Wahlempfehlung möglich, Ultimatum läuft (Prüfung HK2)
   if(id==='presse')return S.pk||ifrOffen()?1:0; // wartende Pressekonferenz oder Interview am Spielfeldrand
   if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
   return 0;}
+// Ungelesene Nachrichten: news() zählt S.newsZ hoch, das Öffnen der Post merkt sich den Stand (S.postGesehen). Ältere Spielstände ohne Zähler: 0.
+const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.postGesehen||0))):0;
+function postGelesen(){if(S)S.postGesehen=S.newsZ||0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
 function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Legende

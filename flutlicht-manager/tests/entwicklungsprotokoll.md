@@ -296,6 +296,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - „Ausfälle“ in der Übersicht des Büros führt zu den Ärzten. Die Lernstufen führen bei Verletztenliste und fit spritzen zu den Ärzten, bei Jugend und zweiter Mannschaft zum Nachwuchs, beim Fan-Gespräch zu den Fans.
 - Funktionsinventar neu erzeugt: alle Bedienungen da, nur umgezogen. Die Tests sind angepasst: ui-zugang prüft die Seite Ärzte und den Sprung „Taktik“, ui-zwei-saisons stellt die Jugendarbeit auf der Seite Nachwuchs ein.
 - Der Rauchtest für afd31cf (W5h2) lief auf GitHub mit 147 Prüfungen ohne Problem.
+- Der Rauchtest für 4d2fc5c (W5h3) lief mit 156 Prüfungen ohne Problem. Prüfung HJ, dann HK über Szene und Seiten: zwölf Funde, alle behoben (unter anderem Ultimatum zusätzlich im Büro, Zahl an Vorstand und Post, Telefon führt mit Angeboten zu den Angeboten), Einzelheiten in der Konsistenzprüfung HK.
 
 ### 30.11.2026: W5h2 eigene Seiten Vorstand, Presse und Post (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
 

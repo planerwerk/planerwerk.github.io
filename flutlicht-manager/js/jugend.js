@@ -42,7 +42,7 @@ function jugendKader(){if(!S.jg||S.jgV!==S.my){if(S.stab&&!S.jgStab)mitStrom(str
 // Woche: Entwicklung, dazu im Frühjahr die Erinnerung, wer im Sommer 19 wird
 function jugendWoche(d){const A=RJ.aufruecken,l=jugendKader();jugendNiveauWoche();l.forEach(p=>jugendWachsen(p,7));
   if(S.phase==='play'&&d>=S.plan.ende-A.erinnerungTage&&S.jgErin!==S.season&&!autoB('jugendkader')){S.jgErin=S.season;const alt=l.filter(p=>p.age>=A.spaetestens-1);
-    if(alt.length)news(`Jugend: ${alt.map(p=>`${p.n} (${p.pos}, ${Math.round(p.str)})`).join(', ')} ${alt.length>1?'werden':'wird'} im Sommer ${A.spaetestens}. Wer bis zum 1. Juli nicht in den Profikader aufrückt${hatZweite()?' oder in die Zweite wechselt':''}, verlässt den Verein (Training & Jugend).`);}}
+    if(alt.length)news(`Jugend: ${alt.map(p=>`${p.n} (${p.pos}, ${Math.round(p.str)})`).join(', ')} ${alt.length>1?'werden':'wird'} im Sommer ${A.spaetestens}. Wer bis zum 1. Juli nicht in den Profikader aufrückt${hatZweite()?' oder in die Zweite wechselt':''}, verlässt den Verein (Seite Nachwuchs).`);}}
 // In den Profikader: Profivertrag über drei Jahre mit kleinem Gehalt, Rolle „Talent“ kommt mit der nächsten Woche (K14)
 function jugendHoch(p){const N=RS.nachwuchs;S.jg=S.jg.filter(x=>x!==p);p.team=S.my;p.ej=S.my; // Eigengewächs (K27, U16)
   p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;p.sp=RP.startSpielpraxis;p.wiv=0;p.ppk=0;delete p.trf;delete p.ent;
@@ -138,7 +138,7 @@ function jugendArbeitKarte(){const t=myT(),N=RJ.niveau,jn=jugendNiveau(),z=jugen
     <p>Die Ausgaben setzen das Ziel, das Niveau folgt langsam: höchstens +${N.aufbau} Punkte pro Saison nach oben, bis zu −${N.abbau} nach unten. Gute Jugendarbeit ist eine Sache von vielen Jahren.</p>
     <div class="opts">${[1,2,3,4,5].map(l=>`<button class="opt ${t.youth===l?'on':''}" onclick="setJugend(${l})"${lzAus('jugend')}><b>Stufe ${l}</b><span>${fmt(RF.jugendKosten[l])} pro Spieltag · Ziel ${Math.min(N.deckel,N.ziel[l])}</span></button>`).join('')}</div>${lzHinweis('jugend')}
     <p class="dim">Deckel ${jugendDeckel()}: Mehr geht mit dem Ausbau des Nachwuchsleistungszentrums (Stadion, Anlagen: +6 je Stufe). Stufen mit einem Ziel über dem Deckel bringen bis dahin nicht mehr.</p></div>`;}
-// Karte im Reiter „Training & Jugend“
+// Karte auf der Seite Nachwuchs (seit W5h3)
 function jugendKarte(){const A=RJ.aufruecken,l=jugendKader().slice().sort((a,b)=>b.age-a.age||b.str-a.str),hat=S.stab&&stabVon(S.my,'jugend').length,zw=hatZweite();
   const zeile=p=>`<tr class="click" onclick="openP(${p.id})"><td>${esc(p.n)}</td><td><span class="pos ${p.pos}">${p.fp||p.pos}</span></td><td class="num">${p.age}</td><td class="num">${Math.round(p.str)}</td><td>${stars(p)}</td>
     <td>${p.age>=A.ab?`<button onclick="event.stopPropagation();jugendAufruecken(${p.id})"${lzAus('jugendkader')}>Aufrücken</button>`:''}${zw&&p.age>=RZ.aufruecken.ausJugendAb?` <button onclick="event.stopPropagation();jugendInZweite(${p.id})"${lzAus('zweitekader')}>In die Zweite</button>`:''}${p.age>=A.spaetestens-1?' <span class="tag warn">wird im Sommer 19</span>':''}</td><td class="num">${jugendPreis(p)?fmt(jugendPreis(p)):'<span class="dim">–</span>'}</td></tr>`;

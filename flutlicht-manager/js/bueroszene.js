@@ -3,15 +3,17 @@
 // Die Dinge im Bild sind Knöpfe und führen zu denselben Seiten wie die Kacheln; darunter steht die Kachelwand klein, damit alles erreichbar bleibt.
 // Aus der Studie übernommen mit einem einmaligen Skript; eingesetzt werden nur Vereinsfarbe und Kürzel, Datum, nächstes Spiel, Angebote und Nachrichten von heute.
 // Nur Anzeige, ohne Zufall.
+// Telefon: mit Angeboten ins Büro zu den Angeboten (dort antwortest du), sonst zum Transfermarkt (Prüfung HK7)
 const SZENE_ZIEL={fenster:'stadion',vitrine:'statistik',akten:'finanzen',tafel:'aufstellung',telefon:'transfers',post:'post',zeitung:'presse'};
 function szeneKlick(z){if(z==='kalender'){tab('kalender');return;}
   if(z==='tuer'){const b=document.querySelector('.wand .bk');if(b){b.focus();b.scrollIntoView({block:'center'});}return;} // Tür: zum Vereinsgelände, also zur Kachelwand darunter
+  if(z==='telefon'&&S.offers.length&&!S.fired){tab('buero','Angebote');return;}
   if(SZENE_ZIEL[z])kachelOeffnen(SZENE_ZIEL[z]);}
 function szeneTaste(e,z){if(e.key==='Enter'||e.key===' '){e.preventDefault();szeneKlick(z);}}
 // Zettel am Kalender: Datum und Art des nächsten Spiels (heute: „Heute!“)
-function szeneNotiz(){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1);if(!e||S.phase==='end')return null;
+function szeneNotiz(){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1);if(!e||S.phase==='end'||S.fired)return null; /* nach der Entlassung kein Zettel (Prüfung HK9) */
   const art=e.art==='pokal'?'Pokal!':e.art==='eu'?'Europa!':e.art==='supercup'?'Supercup!':e.art==='liga'?'Liga':'Spiel';return[e.tag===S.tag?'Heute':datumKurz(e.tag),art];}
-function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.sh||'',monat=`${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`.toUpperCase(),notiz=szeneNotiz(),np=S.news.filter(n=>n.w===datumKurz(S.tag)).length;
+function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.sh||'',monat=`${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`.toUpperCase(),notiz=szeneNotiz(),np=postNeu(),ink=farbHell(fb)>0.2?'#141b26':'#ffffff',anrufe=S.fired?0:S.offers.length;
   return`<section class="szene" aria-label="Dein Büro als Bild: Dinge anklicken">
 <svg viewBox="0 0 1200 660" role="group" aria-label="Dein Büro: Schreibtisch mit Telefon, Briefablage und Zeitung, Fenster mit Blick aufs Stadion, Kalender, Taktiktafel, Vitrine, Aktenschrank und Tür">
   <defs>
@@ -31,10 +33,10 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   <ellipse cx="600" cy="600" rx="420" ry="40" fill="#a86a36" opacity=".35"/>
 
   <!-- Wimpel -->
-  <g><line x1="90" y1="40" x2="250" y2="40" stroke="#8e5a2e" stroke-width="3"/><path d="M110 42h120l-60 70z" fill="${fb}" stroke="#23314a" stroke-width="3"/><path d="M150 42h40l-20 24z" fill="#fff"/><text x="170" y="64" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="${sh.length>3?11:14}" fill="${fb}">${esc(sh)}</text></g>
+  <g><line x1="90" y1="40" x2="250" y2="40" stroke="#8e5a2e" stroke-width="3"/><path d="M110 42h120l-60 70z" fill="${fb}" stroke="#23314a" stroke-width="3"/><path d="M150 42h40l-20 24z" fill="#fff"/><text x="170" y="82" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="${sh.length>3?11:14}" fill="${ink}">${esc(sh)}</text></g>
 
   <!-- Fenster mit Blick aufs Stadion -->
-  <g class="ding" tabindex="0" role="button" aria-label="Fenster: Blick aufs Stadion, öffnet das Stadion" onclick="szeneKlick('fenster')" onkeydown="szeneTaste(event,'fenster')"><title>Fenster: Blick aufs Stadion, öffnet das Stadion</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('fenster')" onkeydown="szeneTaste(event,'fenster')"><title>Fenster: Blick aufs Stadion, öffnet das Stadion</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="320" y="50" width="380" height="290" rx="8" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <rect x="320" y="50" width="380" height="290" rx="8" fill="#fff" stroke="#23314a" stroke-width="4"/>
     <g clip-path="url(#sz-glas)">
@@ -64,7 +66,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   <rect x="280" y="32" width="460" height="10" rx="5" fill="#8e5a2e"/>
 
   <!-- Vitrine mit Pokalen und Mannschaftsfoto -->
-  <g class="ding" tabindex="0" role="button" aria-label="Vitrine: Erfolge und Statistik" onclick="szeneKlick('vitrine')" onkeydown="szeneTaste(event,'vitrine')"><title>Vitrine: Erfolge und Statistik</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('vitrine')" onkeydown="szeneTaste(event,'vitrine')"><title>Vitrine: Erfolge und Statistik</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="52" y="128" width="216" height="120" rx="6" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <rect x="56" y="132" width="208" height="112" rx="6" fill="#eaf6fb" stroke="#23314a" stroke-width="3" opacity=".9"/>
     <rect x="56" y="236" width="208" height="12" fill="#8e5a2e" stroke="#23314a" stroke-width="3"/>
@@ -80,7 +82,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   </g>
 
   <!-- Aktenschrank -->
-  <g class="ding" tabindex="0" role="button" aria-label="Aktenschrank: Finanzen und Verträge" onclick="szeneKlick('akten')" onkeydown="szeneTaste(event,'akten')"><title>Aktenschrank: Finanzen und Verträge</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('akten')" onkeydown="szeneTaste(event,'akten')"><title>Aktenschrank: Finanzen</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="64" y="284" width="168" height="194" rx="8" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <rect x="68" y="288" width="160" height="186" rx="6" fill="#9db4c7" stroke="#23314a" stroke-width="3"/>
     <g fill="#b9cddc" stroke="#23314a" stroke-width="2.5"><rect x="80" y="300" width="136" height="50" rx="4"/><rect x="80" y="358" width="136" height="50" rx="4"/><rect x="80" y="416" width="136" height="50" rx="4"/></g>
@@ -91,7 +93,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   </g>
 
   <!-- Wandkalender -->
-  <g class="ding" tabindex="0" role="button" aria-label="Wandkalender: Termine und Spielplan" onclick="szeneKlick('kalender')" onkeydown="szeneTaste(event,'kalender')"><title>Wandkalender: Termine und Spielplan</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('kalender')" onkeydown="szeneTaste(event,'kalender')"><title>Wandkalender: Termine und Spielplan</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="746" y="70" width="128" height="176" rx="6" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <line x1="810" y1="52" x2="790" y2="74" stroke="#23314a" stroke-width="2"/><line x1="810" y1="52" x2="830" y2="74" stroke="#23314a" stroke-width="2"/><circle cx="810" cy="52" r="4" fill="#e2483d"/>
     <rect x="750" y="74" width="120" height="168" rx="4" fill="#fff" stroke="#23314a" stroke-width="3"/>
@@ -104,7 +106,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   </g>
 
   <!-- Taktiktafel -->
-  <g class="ding" tabindex="0" role="button" aria-label="Taktiktafel: Aufstellung und Taktik" onclick="szeneKlick('tafel')" onkeydown="szeneTaste(event,'tafel')"><title>Taktiktafel: Aufstellung und Taktik</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('tafel')" onkeydown="szeneTaste(event,'tafel')"><title>Taktiktafel: Aufstellung und Taktik</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="896" y="76" width="168" height="220" rx="8" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <rect x="900" y="80" width="160" height="212" rx="6" fill="#8e5a2e" stroke="#23314a" stroke-width="3"/>
     <rect x="910" y="90" width="140" height="192" rx="3" fill="#2f7d3d"/>
@@ -115,7 +117,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   </g>
 
   <!-- Tür zum Vereinsgelände -->
-  <g class="ding" tabindex="0" role="button" aria-label="Tür: zum Vereinsgelände" onclick="szeneKlick('tuer')" onkeydown="szeneTaste(event,'tuer')"><title>Tür: zum Vereinsgelände</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('tuer')" onkeydown="szeneTaste(event,'tuer')"><title>Tür: zum Vereinsgelände</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="1080" y="96" width="112" height="378" rx="6" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <rect x="1084" y="100" width="104" height="370" fill="#a86a36" stroke="#23314a" stroke-width="4"/>
     <g fill="none" stroke="#8e5a2e" stroke-width="4"><rect x="1100" y="120" width="72" height="140" rx="4"/><rect x="1100" y="290" width="72" height="150" rx="4"/></g>
@@ -139,17 +141,17 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   <g fill="#ffc531" stroke="#23314a" stroke-width="2"><rect x="350" y="496" width="40" height="10" rx="5"/><rect x="350" y="582" width="40" height="10" rx="5"/><rect x="810" y="496" width="40" height="10" rx="5"/><rect x="810" y="582" width="40" height="10" rx="5"/></g>
 
   <!-- Telefon -->
-  <g class="ding" tabindex="0" role="button" aria-label="Telefon: Transfers und Angebote" onclick="szeneKlick('telefon')" onkeydown="szeneTaste(event,'telefon')"><title>Telefon: Transfers und Angebote</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('telefon')" onkeydown="szeneTaste(event,'telefon')"><title>Telefon: ${anrufe?`${anrufe} ${anrufe===1?'Angebot':'Angebote'} für deine Spieler`:'Transfers'}</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="276" y="352" width="124" height="74" rx="14" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <path d="M290 422l10-44h76l10 44z" fill="#e2483d" stroke="#23314a" stroke-width="3.5"/>
     <path d="M286 372q0-16 16-16h72q16 0 16 16v6q-10 4-20 0v-6h-64v6q-10 4-20 0z" fill="#23314a"/>
     <circle cx="338" cy="402" r="13" fill="#fff" stroke="#23314a" stroke-width="2.5"/>
     <g fill="#23314a"><circle cx="338" cy="394" r="2"/><circle cx="345" cy="398" r="2"/><circle cx="345" cy="406" r="2"/><circle cx="338" cy="410" r="2"/><circle cx="331" cy="406" r="2"/><circle cx="331" cy="398" r="2"/></g>
-    ${S.offers.length?'<circle class="blink" cx="374" cy="392" r="5" fill="#ffc531" stroke="#23314a" stroke-width="1.5"/>':''}
+    ${anrufe?'<circle class="blink" cx="374" cy="392" r="5" fill="#ffc531" stroke="#23314a" stroke-width="1.5"/>':''}
   </g>
 
   <!-- Briefablage -->
-  <g class="ding" tabindex="0" role="button" aria-label="Briefablage: Post${np?`, ${np} neu`:''}" onclick="szeneKlick('post')" onkeydown="szeneTaste(event,'post')"><title>Briefablage: Post${np?`, ${np} neu`:''}</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('post')" onkeydown="szeneTaste(event,'post')"><title>Briefablage: Post${np?`, ${np} neu`:''}</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="420" y="360" width="140" height="66" rx="8" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <g transform="rotate(-4 490 396)"><rect x="440" y="378" width="96" height="36" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M440 378l48 20 48-20" fill="none" stroke="#23314a" stroke-width="2"/></g>
     <g transform="rotate(3 490 400)"><rect x="436" y="384" width="100" height="34" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><line x1="448" y1="396" x2="510" y2="396" stroke="#9fb0c4" stroke-width="3"/><line x1="448" y1="406" x2="490" y2="406" stroke="#9fb0c4" stroke-width="3"/></g>
@@ -159,7 +161,7 @@ function bueroSzene(){const t=myT(),dt=datumVon(S.tag),fb=t.col||'#1e9b57',sh=t.
   </g>
 
   <!-- Zeitung -->
-  <g class="ding" tabindex="0" role="button" aria-label="Zeitung: Presse und Medien" onclick="szeneKlick('zeitung')" onkeydown="szeneTaste(event,'zeitung')"><title>Zeitung: Presse und Medien</title>
+  <g class="ding" tabindex="0" role="button" onclick="szeneKlick('zeitung')" onkeydown="szeneTaste(event,'zeitung')"><title>Zeitung: Presse und Medien</title>
     <g class="glanz" filter="url(#sz-schein)"><rect x="578" y="370" width="150" height="58" rx="6" fill="none" stroke="#ffc531" stroke-width="8"/></g>
     <g transform="rotate(-3 652 400)">
       <rect x="584" y="378" width="136" height="44" fill="#fbfaf3" stroke="#23314a" stroke-width="2.5"/>

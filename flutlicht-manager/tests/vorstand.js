@@ -192,8 +192,8 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
 {const {S,F,ev,B}=welt(),W=B.praesident.wahl,t=ev('myT()'),nm=ev('praesidentName'),alle=S.teams.filter(x=>ev('aktiv')(x));
   const zu=JSON.stringify(S.zufall),n0=nm(t),fest=nm(t)===n0&&JSON.stringify(S.zufall)===zu,nv=new Set(alle.map(nm)).size,verschieden=nv>=alle.length*0.9;
   while(!ev('wahlFaellig')(t,S.season))S.season++;S.news=[];Object.assign(W,{grenzen:[0,0]});F.praesidentenWahlen(null);const n1=nm(t),
-    meldung=S.news.some(x=>String(x.t).includes(n0)&&String(x.t).includes(n1)),buero=String(ev('V').buero).includes('praesidentName(t)'); /* das Büro braucht die Oberfläche, darum nur der Aufruf im Quelltext */
-  pruef(fest&&verschieden&&n1!==n0&&meldung&&buero,'Präsidenten mit Namen: fest je Verein, verschieden, nach der Abwahl ein neuer, Meldung mit beiden, Büro mit dem neuen',
+    meldung=S.news.some(x=>String(x.t).includes(n0)&&String(x.t).includes(n1)),buero=String(ev('saisonzielKarte')).includes('praesidentName(t)'); /* Karte Saisonziel, seit W5h2 auf der Seite Vorstand; braucht die Oberfläche, darum nur der Aufruf im Quelltext (Prüfung HK1) */
+  pruef(fest&&verschieden&&n1!==n0&&meldung&&buero,'Präsidenten mit Namen: fest je Verein, verschieden, nach der Abwahl ein neuer, Meldung mit beiden, Vorstand mit dem neuen',
     `${n0} → ${n1}, ohne Zufall ${fest}, verschieden ${nv} von ${alle.length}, Meldung ${meldung}, Büro ${buero}`);}
 // 17c. Kandidat mit Programm (K28 §5.15, 29.11., noch nie gelaufen): Der Gegenkandidat im Büro ist der, der bei einer Abwahl käme; Programm nach seinen Werten;
 //      Stand heute nach der Chance; nur in der Saison der Wahl und nicht nach einer Entlassung; ohne Zufallszahl; die Meldung zur Wiederwahl nennt ihn

@@ -34,11 +34,11 @@ const TIPPS=[
   'Die Taste M schaltet den Ton stumm.',
   'Eigene Wappen lädst du am Zahnrad oben rechts: Dateiname gleich Kürzel des Vereins, etwa FCK.png.',
   // 29.11. (popolupo): Tipps zu den neuen Schritten, damit man sie findet
-  'Vor einer Präsidentenwahl nennt das Büro den Gegenkandidaten und sein Programm. Du kannst einen der beiden öffentlich unterstützen. Liegst du richtig, gibt es einen Bonus beim Vertrauen, sonst einen Abzug. Ein neuer Präsident beginnt aber nahe 50.',
-  'Einmal je Saison kannst du im Büro ein Budgetgespräch führen: mehr Transferbudget oder ein größerer Gehaltsrahmen bis Saisonende.',
+  'Vor einer Präsidentenwahl nennt der Vorstand (Kachel im Büro) den Gegenkandidaten und sein Programm. Du kannst einen der beiden öffentlich unterstützen. Liegst du richtig, gibt es einen Bonus beim Vertrauen, sonst einen Abzug. Ein neuer Präsident beginnt aber nahe 50.',
+  'Einmal je Saison kannst du beim Vorstand ein Budgetgespräch führen: mehr Transferbudget oder ein größerer Gehaltsrahmen bis Saisonende.',
   'Mit einem Neuzugang dürfen die Gehälter höchstens 10 % über dem Rahmen des Vorstands liegen, sonst gibt er das Gehalt nicht frei. Die Kachel „Gehälter“ im Kader zeigt den Stand.',
   'Ein bekannter Trainer bekommt in Pressekonferenzen eine Frage mehr, ab Ruf 70.',
-  'Was die Fans über deinen Verein schreiben, steht in der Fan-Karte im Stadion unter „Aus dem Fanforum“.'
+  'Was die Fans über deinen Verein schreiben, steht auf der Seite Fans unter „Aus dem Fanforum“.'
 ];
 // Fan-Stimmen im Netz (L5, K27 §5.4f): erfundene Namen im Fanforum und Beiträge je Thema. {n} Publikumsliebling, {g} Derbygegner. Ergänzen erwünscht, Reihenfolge egal.
 const FANSTIMMEN={
