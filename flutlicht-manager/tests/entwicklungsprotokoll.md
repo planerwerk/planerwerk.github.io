@@ -297,6 +297,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - Funktionsinventar neu erzeugt: alle Bedienungen da, nur umgezogen. Die Tests sind angepasst: ui-zugang prüft die Seite Ärzte und den Sprung „Taktik“, ui-zwei-saisons stellt die Jugendarbeit auf der Seite Nachwuchs ein.
 - Der Rauchtest für afd31cf (W5h2) lief auf GitHub mit 147 Prüfungen ohne Problem.
 - Der Rauchtest für 4d2fc5c (W5h3) lief mit 156 Prüfungen ohne Problem. Prüfung HJ, dann HK über Szene und Seiten: zwölf Funde, alle behoben (unter anderem Ultimatum zusätzlich im Büro, Zahl an Vorstand und Post, Telefon führt mit Angeboten zu den Angeboten), Einzelheiten in der Konsistenzprüfung HK.
+- Der Rauchtest zählt seit 6c5fbeb je Ansicht auch geöffnete und geschlossene Kästen (div, section, table, tr, button, svg, g). Lauf für 6c5fbeb: 156 Prüfungen, kein Problem, alle Ansichten sind ausgeglichen.
 
 ### 30.11.2026: W5h2 eigene Seiten Vorstand, Presse und Post (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
 
