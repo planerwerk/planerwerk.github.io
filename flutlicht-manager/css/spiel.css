@@ -336,3 +336,21 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahlreihe button[aria-pressed="true"]{background:var(--signal)}
 /* Notizzettel in Handschrift */
 .hand{font-family:var(--f-hand);font-size:18px;line-height:1.35}
+/* Büro als Szene (js/bueroszene.js, Wahl am Zahnrad): Dinge im Bild leuchten beim Zeigen und mit der Tastatur auf; darunter die Kachelwand klein */
+.szene{position:relative;border:3px solid var(--kante);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--kante);background:#d3ecf3}
+.szene svg{display:block;width:100%;height:auto}
+.ding{cursor:pointer}
+.ding .glanz{opacity:0;transition:opacity .15s}
+.ding:hover .glanz,.ding:focus-visible .glanz{opacity:1}
+.ding:focus{outline:none}
+@keyframes blinken{0%,60%{opacity:1}61%,100%{opacity:.15}}
+.szene .blink{animation:blinken 1.1s infinite}
+@keyframes dampf{0%{transform:translateY(4px);opacity:0}40%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}
+.szene .dampf{animation:dampf 2.6s ease-in infinite}
+.szene .dampf2{animation-delay:1.3s}
+@media (prefers-reduced-motion:reduce){.szene .blink,.szene .dampf{animation:none}}
+.wand.klein .legende{display:none}
+.wand.klein .bks{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.wand.klein .bk{padding:5px 5px 5px}
+.wand.klein .bk .bild svg{max-width:64px}
+.wand.klein .bk .nm{font-size:14px}

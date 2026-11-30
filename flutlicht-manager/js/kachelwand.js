@@ -79,8 +79,8 @@ function kwZahl(id){const sq=squad(S.my);
   return 0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;tab(k.tab,k.anker);}
-function kachelwand(){
-  return`<section class="wand" aria-label="Kachelwand: alle Bereiche deines Vereins"><div class="legende" aria-hidden="true">${KACHELWAND.map(([n,kl])=>`<span class="${kl}">${n}</span>`).join('')}</div>
+function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Legende
+  return`<section class="wand${klein?' klein':''}" aria-label="Kachelwand: alle Bereiche deines Vereins"><div class="legende" aria-hidden="true">${KACHELWAND.map(([n,kl])=>`<span class="${kl}">${n}</span>`).join('')}</div>
   <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id);
     return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${ab?`, macht noch der Stab, frei ab der ${esc(lizenzName(ab))}`:''}${z?`, ${z} offen`:''}"><span class="bild">${bild(k.id)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}</button>`;}).join('')}</div></section>`;}
 // Trainerkarte im Büro: Gesicht aus dem Namen (wie bei den Spielern), Lizenz; Klick zeigt die Lernstufen

@@ -104,6 +104,12 @@ if(einst){await pg.evaluate(()=>closeOv());await einst.click();await axeLauf('Ei
   if(gr){await gr.click();pruef(await zoom()==='1.15','Einstellungen: Größe 115 % gilt sofort',await zoom());}else pruef(false,'Einstellungen: Auswahl der Größe');
   await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt die Einstellungen');
   for(const t of ['Büro','Kader','Aufstellung','Tabelle','Finanzen']){await tabClick(t);await axeLauf(`Ansicht ${t} (kräftig, 115 %)`);}
+  // Büro als Szene (Wunsch des Nutzers 30.11.): am Zahnrad wählbar, die Dinge im Bild sind Knöpfe, darunter alle Kacheln klein
+  await pg.evaluate(()=>ansichtSetzen('szene'));await tabClick('Büro');await axeLauf('Büro als Szene');
+  const sz=await pg.evaluate(()=>({dinge:document.querySelectorAll('main .szene [role=button]').length,klein:document.querySelectorAll('main .wand.klein .bk').length}));
+  pruef(sz.dinge===9&&sz.klein>=20,'Büro als Szene: neun Dinge zum Anklicken, darunter alle Kacheln klein',JSON.stringify(sz));
+  await pg.click('main .szene [aria-label^="Telefon"]');pruef(await pg.evaluate(()=>TAB==='transfer'),'Büro als Szene: Das Telefon öffnet die Transfers');
+  await pg.evaluate(()=>ansichtSetzen('kacheln'));
   await pg.reload();pruef(await attr('data-schrift')==='kraeftig'&&await zoom()==='1.15','Darstellung: Schrift und Größe bleiben nach dem Neuladen');
   await pg.evaluate(()=>{localStorage.setItem(REGELN.darstellung.schluessel,'dunkel');schriftSetzen('schlicht');groesseSetzen(100);});
   pruef(await attr('data-thema')===null&&await attr('data-schrift')===null&&await zoom()===''&&await grund()==='rgb(230, 244, 248)','Darstellung: altes „dunkel“ gilt als hell, zurück auf schlicht und 100 %');}
