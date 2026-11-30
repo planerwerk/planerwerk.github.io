@@ -242,7 +242,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .menue{height:40px;padding:0 14px;border-radius:8px;flex:none} /* Menü im Kopf (Alpha-Check AC6) */
 .ton{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:8px;flex:none}
 .ton svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* Spielergesichter (K39 §3.2, W5e13): erzeugt in js/gesichter.js */
+/* Spielergesichter (K39 §3.2, W5e5): erzeugt in js/gesichter.js */
 .gs{flex:none;border-radius:10px;background:var(--turf2);border:1px solid var(--rule)}
 .phead .gs{margin-right:4px}
 td .gs{vertical-align:middle;margin-right:6px;border-radius:6px}
@@ -316,6 +316,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk .bild svg{width:100%;max-width:112px;height:auto;display:block}
 .bk .bild img{width:100%;height:auto;aspect-ratio:768/528;object-fit:cover;display:block;border-radius:6px} /* Bilder auf den Kacheln (W5e13) */
 .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))} /* mit Bildern größere Kacheln, Wunsch des Nutzers 30.11. */
+.wand.mitbild .bk .bild{aspect-ratio:768/528;overflow:hidden} /* gleich hohe Bildfläche für Bild und Zeichnung, Namen in einer Reihe (Prüfung HL1) */
 .wand.mitbild .bk .bild svg{max-width:150px}
 .bk .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:19px;line-height:1.1;text-shadow:0 1px 0 rgba(35,49,74,.7)}
 :root[data-schrift=kraeftig] .bk .nm{text-shadow:0 2px 0 rgba(35,49,74,.55)}
@@ -363,6 +364,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tw th{background:#f3ecd9;border-bottom:2px solid #d9cba6;font-weight:800}
 .tw td{border-bottom:1px solid #e9dfc6}
 .tw tr:last-child td{border-bottom:0}
-.tw tr.click:hover td{background:#fff3c4}
+.tw tr.click:hover td{background:#e3f0fa} /* hellblau, nicht wie dein Verein (Prüfung HL2) */
+.tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}
 .tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
 .kachel .tw{box-shadow:none;border-width:1px}

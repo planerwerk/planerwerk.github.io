@@ -400,7 +400,7 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
 0. **Neu seit dem 30.11., Welle 5b nach deiner Abnahme der Look-Studie** (K35b §14, alles im Alpha-Zweig, Installer wird bei jedem Stand neu gebaut):
-   - Kachelwand im Büro mit 21 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
+   - Kachelwand im Büro mit 23 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
    - nur noch hell; Schrift schlicht oder kräftig, Größe 100/115/130 % und die Ansicht des Büros (Kachelwand oder gezeichnete Szene) am Zahnrad;
    - eigene Seiten hinter den Kacheln: Vorstand, Presse, Post, Ärzte, Nachwuchs, Fans; im Büro nur noch Karten mit offener Entscheidung; Zahlen an den Kacheln, wenn etwas wartet;
    - Tabellen auf „Papier“;

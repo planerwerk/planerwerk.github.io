@@ -296,7 +296,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - Stilprobe mit sieben Motiven: Training, Ärzte, Presse und Vorstand sind eingebaut. Trainerstab (zweimal) und Kabine sind abgelehnt, weil Sportartikel-Logos oder Fantasieschrift darauf waren. Seitdem steht im Stiltext „plain clothing without brand logos, no numbers“.
 - Neue Einstellung am Zahnrad: **Kacheln** mit Zeichnungen oder Bildern. Mit Bildern werden die Kacheln größer (mindestens 176 statt 136 Pixel), wie gewünscht. Kacheln ohne Bild zeigen weiter die Zeichnung, ebenso die kleine Wand unter der Szene. Der Standard ist vorläufig „Zeichnungen“, bis alle 23 Kacheln ein Bild haben.
 - Herkunft, Stiltext, Seeds und Motive stehen in `bilder/LIESMICH.md`. Der Installer nimmt den Ordner `bilder` mit (`desktop/kopieren.js`, Pfad im Bau auf GitHub).
-- Prüfungen: `tests/offline.js` 4b sieht nach, ob jede Datei aus `KACHELBILDER` da ist, ob es die Kachel gibt und ob die Datei unter 80 KB bleibt. Der Rauchtest prüft die Kachelwand mit Bildern, die kleine Wand ohne Bilder und das Fenster Einstellungen. Hier ohne Node, darum noch nicht gelaufen. Der Rauchtest läuft beim nächsten Bau im Alpha-Zweig.
+- Prüfungen: `tests/offline.js` 4b sieht nach, ob jede Datei aus `KACHELBILDER` da ist, ob es die Kachel gibt und ob die Datei unter 80 KB bleibt. Der Rauchtest prüft die Kachelwand mit Bildern, die kleine Wand ohne Bilder und das Fenster Einstellungen. Hier ohne Node. Im Installer-Bau auf GitHub (3754835) meldet der Rauchtest 159 Prüfungen ohne Problem. Das steht in der Anmerkung des Laufs, nicht nur im grünen Bau. offline.js läuft dort nicht mit.
+- Prüfung HL (lesend, 6c5fbeb..4807aec) fand sechs kleine Fehler, alle behoben:
+  - Bild- und Zeichnungskacheln haben jetzt eine gleich hohe Bildfläche.
+  - Die Zeile unter der Maus ist in den Papiertabellen hellblau, vorher sah sie fast aus wie die Zeile deines Vereins.
+  - Prüfung 4b schlägt fehl, wenn die Liste nicht gefunden wird.
+  - Ein verrutschter Kommentar ist korrigiert.
+  - Im PLAN stimmt die Zahl der Kacheln jetzt (23).
 - Offen: 19 weitere Kachelbilder in den nächsten Tagen, danach der Startbildschirm und Bilder im Kopf der Seiten.
 
 ### 30.11.2026: Tabellen auf Papier (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
