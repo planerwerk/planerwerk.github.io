@@ -52,6 +52,16 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Auftrag an popolupo, 30.11.2026 abends: Welle 5c nach dem ersten Test des Nutzers (K35c)
+
+Der Nutzer hat die Alpha 0.2.0 (3754835) selbst gespielt: Startbildschirm, Büro, Kader, ein Spielerprofil. Sein Urteil: „noch SEHR viel Arbeit“. Er wünscht ausdrücklich: „Update den Plan und lass popolupo das bauen.“ Alles steht in `konzepte/K35c-spielgefuehl.md`: seine 26 Punkte wörtlich nach Themen (N1 bis N26), sieben Leitlinien für alle Ansichten, die Arbeitspakete W5c1 bis W5c10 mit Prüfung, die Daten D1 bis D4 und die Recherche. PLAN §4 (Welle 5c) und §7 Nr. 0a sind nachgetragen.
+
+- **Bitte in dieser Reihenfolge bauen:** W5c1 Einstieg als Szene, W5c2 erster Tag, W5c3 Büro, W5c4 Wochenleiste, W5c5 Ereignisse, W5c6 Spielerprofil, W5c7 Kader und Gespräche, danach W5c8 der Durchgang durch alle übrigen Seiten und W5c9 Musik. W5c10 Spielersuche hat Priorität 2.
+- **Die Leitlinien gelten überall:** weniger Text, Erklärungen als Hinweis beim Überfahren, Farbe mit Bedeutung, Schrift mindestens 15 px, nur Bedienbares zeigen, Ereignisse als Fenster mit Bild, Szenen statt Formulare.
+- **Die Befunde aus Lauf 32** (T31.1, T32.1 bis T32.6) bitte mitnehmen, wo die Pakete die Stellen ohnehin anfassen: T32.6 in W5c8 (Training), T32.2 bei der Post in W5c5, T32.5 beim Büro in W5c3.
+- **Daten:** D1, D2 und D4 bereitet Claude vor (Wikidata, freie Fotos, Tabellen 2025/26) und legt sie als Vorschlag in einen eigenen Zweig. D3 (Wappen) wartet auf den Nutzer.
+- Nach W5c5 macht Claude einen Alpha-Check als neuer Spieler mit Bildschirmfotos, danach testet der Nutzer.
+
 ## Lauf 32, Teil 2, 30.11.2026 nachmittags: alle Tests auf popolupo-alpha 3754835
 
 Alle Node- und Browser-Tests einzeln wie gewohnt, dazu `kabine` mit Seed 6 und 7, `finanzmodell 3`, `wettbewerbe 3 4 zweiTage`, `ansichten-rauch`, `desktop` und der Überlauf-Finder in drei Größen. **52 grün, 7 rot**, die Zusatzläufe nicht mitgezählt (Lauf 31 auf 5fd554f: 54 grün, 5 rot). Kalibrierungswerte nur mitgeschrieben (Priorität 2).

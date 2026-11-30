@@ -349,6 +349,13 @@ Deine Vorgabe vom 18.11.: Artwork und GUI- beziehungsweise Usability-Tests komme
 - **Zeitpunkte:** automatische Prüfungen nach U12 als kleiner Schritt UX1 (danach immer). Erste Runde mit Menschen kurz vor der Alpha (Einstieg mit Lernstufen und Grundablauf), zweite nach Welle 5 (Look und Artwork). Du selbst spielst weiter erst die fertige Alpha (§1 Nr. 10), die Testpersonen wären andere.
 - **Befunde** kommen wie bisher in die Konsistenzprüfung, Ergebnisse der Runden in `konzepte/_usability.md`.
 
+### Welle 5c: Spielgefühl und Übersicht (30.11., nach deinem ersten Test)
+
+Dein Test der Alpha 0.2.0 (Start, Büro, Kader, ein Spielerprofil): „noch SEHR viel Arbeit“, die Punkte gelten für alle Kacheln, erst ein stimmiges Gesamtkonzept. Ausgearbeitet in **K35c** (26 Rückmeldungen N1 bis N26, sieben Leitlinien, Arbeitspakete W5c1 bis W5c10, Daten D1 bis D4, Recherche). Gebaut wird von popolupo, Claude testet.
+- **Priorität 1, in dieser Reihenfolge:** W5c1 Einstieg als Szene (Name, Gesicht, Verein, Geschichte mit Saisonziel in Worten, Vorstand startet zufrieden), W5c2 erster Tag mit Tutorial und höchstens zwei Nachrichten, Lizenz als Weg mit Aufgaben, W5c3 Büro entschlacken (Kontostand oben, höchstens vier Felder, keine Legende, gesperrte Kacheln blass und tot), W5c4 Wochenleiste mit „kein Gegner“ und Ausblick, W5c5 Ereignisse als Fenster, W5c6 Spielerprofil neu, W5c7 Kader ohne gesperrte Auswahllisten und Gespräche als Ereignis, W5c8 Gesamtdurchgang aller Seiten, W5c9 Musik.
+- **Priorität 2:** W5c10 Spielersuche.
+- **Daten:** D1 Spielerdaten (im Verein seit, Vertrag, Marktwert, Gehalt geschätzt), D2 Aussehen echter Spieler statt Zufall, D4 Vorsaison je Verein. D3 Wappen wartet auf deine Entscheidung (K35c §5).
+
 ### Welle 5b: Oberfläche noch einmal von vorn (29.11.)
 
 Deine Vorgabe vom 29.11.: „Schau dir mal BMH-Bilder an. Das soll das ganz grobe Vorbild sein. Hell! Viele Bilder. Das, was ich da sehe, ist Excel in dunkel … Wir bauen ein Spiel, kein Management-Dashboard.“ Der Kachel-Look unten ist damit verworfen.
@@ -399,6 +406,7 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 
 Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
+0a. **Als Nächstes: Welle 5c (K35c), Priorität 1 vor allem anderen.** Nach deinem ersten Test am 30.11. baut popolupo Einstieg, ersten Tag, Büro, Wochenleiste, Ereignisse, Spielerprofil und Kader neu, danach alle übrigen Seiten nach denselben Leitlinien. Claude testet nach W5c5 als neuer Spieler, dann du.
 0. **Neu seit dem 30.11., Welle 5b nach deiner Abnahme der Look-Studie** (K35b §14, alles im Alpha-Zweig, Installer wird bei jedem Stand neu gebaut):
    - Kachelwand im Büro mit 21 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
    - nur noch hell; Schrift schlicht oder kräftig, Größe 100/115/130 % und die Ansicht des Büros (Kachelwand oder gezeichnete Szene) am Zahnrad;
