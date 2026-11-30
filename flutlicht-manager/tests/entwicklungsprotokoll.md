@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 30.11.2026: Tabellen auf Papier (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
+
+- Alle Tabellen in Karten und Fenstern liegen jetzt auf „Papier“: cremefarbener Notizblock mit dünnen Linien statt Gitter, Kopfzeile wie ein bedruckter Rand, die Zeile unter der Maus leicht gelb, dein Verein gelb hinterlegt (K35b §14.3). Nur CSS, die Tabellen selbst sind unverändert.
+
 ### 30.11.2026: W5h3 eigene Seiten Ärzte, Nachwuchs und Fans (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
 
 - Die Kacheln Ärzte, Nachwuchs und Fans öffnen eigene Seiten (`V.aerzte`, `V.nachwuchs`, `V.fans`). Die Karten dazu standen vorher in Kader, Training und Stadion, dort sind sie jetzt heraus. Die Ansicht „Training & Jugend“ heißt nur noch „Training“.

@@ -188,7 +188,7 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
 
 ### 14.3 Nächste Schritte (vorläufig)
 
-1. Ansicht für Ansicht im hellen Stil: ✅ eigene Seiten Vorstand, Presse und Post (W5h2, 30.11.), Ärzte, Nachwuchs und Fans (W5h3, 30.11.); als Nächstes Tabellen auf „Papier“ und so wenige wie möglich.
+1. Ansicht für Ansicht im hellen Stil: ✅ eigene Seiten Vorstand, Presse und Post (W5h2, 30.11.), Ärzte, Nachwuchs und Fans (W5h3, 30.11.); ✅ Tabellen auf „Papier“ (Notizblock mit Linien, 30.11.); weiter so wenige Tabellen wie möglich.
 2. ✅ Büro als Szene (Variante B) als zweite Ansicht, wählbar am Zahnrad (30.11.). Weitere Szenen (Stadion, Trainingsplatz, Kabine) später, wenn du sie willst.
 3. Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen.
 

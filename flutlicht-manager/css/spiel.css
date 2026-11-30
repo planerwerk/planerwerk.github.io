@@ -354,3 +354,12 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wand.klein .bk{padding:5px 5px 5px}
 .wand.klein .bk .bild svg{max-width:64px}
 .wand.klein .bk .nm{font-size:14px}
+/* Tabellen auf Papier (K35b §14.3, 30.11.): Notizblock mit Linien statt Gitter, Kopfzeile wie ein bedruckter Rand, Zeile mit Maus leicht gelb.
+   Die dicke Kante der Karte bleibt außen, das Papier liegt innen. Kontrast: gedämpfte Schrift auf dem Kopf 5,4 : 1. */
+.tw{background:var(--papier);border:2px solid var(--kante);border-radius:8px;box-shadow:2px 3px 0 rgba(35,49,74,.16)}
+.tw th{background:#f3ecd9;border-bottom:2px solid #d9cba6;font-weight:800}
+.tw td{border-bottom:1px solid #e9dfc6}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.click:hover td{background:#fff3c4}
+.tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
+.kachel .tw{box-shadow:none;border-width:1px}
