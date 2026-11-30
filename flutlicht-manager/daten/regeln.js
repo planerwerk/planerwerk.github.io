@@ -1309,7 +1309,7 @@ const REGELN={
       ausrichtung3:{ab:1,name:'Ausrichtung (defensiv, ausgewogen, offensiv)',tab:'aufst'},
       live:{ab:1,name:'Spiel live ansehen',tab:'buero'},
       wechsel:{ab:1,name:'Wechsel im Live-Spiel',tab:'buero'},
-      verletzte:{ab:1,name:'Verletztenliste',tab:'kader'},
+      verletzte:{ab:1,name:'Verletztenliste',tab:'aerzte'},
       pokal:{ab:1,name:'Pokal, Relegation, Supercup',tab:'pokal'},
       ruecktritt:{ab:1,name:'Rücktritt',tab:'vorstand'}, // K28 §5.7, U12b
       zielgespraech:{ab:1,name:'Zielgespräch mit dem Vorstand',tab:'vorstand'}, // K28 §5.2, U12e: ohne Automatik, ohne Entscheidung gilt der Vorschlag
@@ -1335,10 +1335,10 @@ const REGELN={
       lager:{ab:3,name:'Trainingslager',tab:'training'},
       stab:{ab:3,name:'Trainerstab',tab:'stab',auto:1,wer:'der Verein',tut:'verlängert die Verträge der Mitarbeiter meistens und ersetzt einen fehlenden Co-Trainer'},
       vertraege:{ab:3,name:'Verträge',tab:'kader',auto:1,wer:'der Verein',tut:'verlängert die Verträge der Spieler, die er braucht, schon im Herbst und lässt Überzählige gehen'},
-      jugend:{ab:3,name:'Jugendarbeit',tab:'training',auto:1,wer:'der Verein',tut:'hält die Jugendarbeit auf der üblichen Stufe'},
-      jugendkader:{ab:3,name:'Jugendkader (Aufrücken und Verkauf)',tab:'training',auto:1,wer:'der Verein',tut:'holt jeden Sommer die zwei Besten ab 17 Jahren in den Profikader'},
-      zweite:{ab:3,name:'Budget der zweiten Mannschaft',tab:'training',auto:1,wer:'der Verein',tut:'hält die Zweite auf der üblichen Stufe'},
-      zweitekader:{ab:3,name:'Zweite Mannschaft (Aufrücken, Wechsel aus der Jugend, Verkauf)',tab:'training',auto:1,wer:'der Verein',tut:'schickt brauchbare 19-Jährige in die Zweite und holt jeden Sommer höchstens einen, der fast so gut ist wie die Profis, hoch'},
+      jugend:{ab:3,name:'Jugendarbeit',tab:'nachwuchs',auto:1,wer:'der Verein',tut:'hält die Jugendarbeit auf der üblichen Stufe'},
+      jugendkader:{ab:3,name:'Jugendkader (Aufrücken und Verkauf)',tab:'nachwuchs',auto:1,wer:'der Verein',tut:'holt jeden Sommer die zwei Besten ab 17 Jahren in den Profikader'},
+      zweite:{ab:3,name:'Budget der zweiten Mannschaft',tab:'nachwuchs',auto:1,wer:'der Verein',tut:'hält die Zweite auf der üblichen Stufe'},
+      zweitekader:{ab:3,name:'Zweite Mannschaft (Aufrücken, Wechsel aus der Jugend, Verkauf)',tab:'nachwuchs',auto:1,wer:'der Verein',tut:'schickt brauchbare 19-Jährige in die Zweite und holt jeden Sommer höchstens einen, der fast so gut ist wie die Profis, hoch'},
       pate:{ab:4,name:'Paten für Talente',tab:'kader'},
       praemien:{ab:4,name:'Prämien und Klauseln in Verträgen',tab:'kader'},
       berater:{ab:3,name:'Berater einladen',tab:'transfer'},
@@ -1349,11 +1349,11 @@ const REGELN={
       suchauftrag:{ab:4,name:'Suchauftrag für Scouts',tab:'transfer'},
       abwerben:{ab:4,name:'Spieler heimlich abwerben',tab:'transfer'}, // K20 §5.4, U15 (ohne Automatik: dein Verein wirbt nie von selbst ab)
       verlegung:{ab:4,name:'Spielverlegung beantragen',tab:'buero'}, // K13 §13, K13d (ohne Automatik: dein Verein beantragt nie von selbst)
-      fangespraech:{ab:2,name:'Fan-Gespräch',tab:'stadion'}, // K27 §5.4b, U16 (ohne Automatik)
+      fangespraech:{ab:2,name:'Fan-Gespräch',tab:'fans'}, // K27 §5.4b, U16 (ohne Automatik)
       presse:{ab:2,name:'Pressekonferenzen',tab:'presse',auto:1,wer:'der Co-Trainer',tut:'geht zu jeder Pressekonferenz und antwortet mit Floskeln'}, // K29 §5.4, U17a
       marketing:{ab:3,name:'Marketing (Trikot und Kampagnen)',tab:'stadion',auto:1,wer:'der Verein',tut:'nimmt das klassische Trikot und startet keine Kampagnen'}, // K25 §5.4, K25a
       sportgericht:{ab:4,name:'Sportgericht',tab:'buero',auto:1,wer:'der Verein',tut:'nimmt Strafen an oder legt bei harten Anträgen Einspruch ein'},
-      medizin:{ab:4,name:'Fit spritzen und früher zurückholen',tab:'kader',auto:1,wer:'der Mannschaftsarzt',tut:'spritzt nur in wichtigen Spielen Stammspieler mit kurzer Verletzung fit'},
+      medizin:{ab:4,name:'Fit spritzen und früher zurückholen',tab:'aerzte',auto:1,wer:'der Mannschaftsarzt',tut:'spritzt nur in wichtigen Spielen Stammspieler mit kurzer Verletzung fit'},
       sponsor:{ab:4,name:'Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname)',tab:'buero',auto:1,wer:'der Verein',tut:'nimmt je Fläche das Angebot mit dem höchsten festen Betrag'}, // seit K24a alle Werbeflächen
       preise:{ab:4,name:'Eintrittspreis',tab:'finanzen',auto:1,wer:'der Verein',tut:'setzt den Richtpreis nach Liga und Ansehen'},
       stadion:{ab:5,name:'Stadionausbau',tab:'stadion'},

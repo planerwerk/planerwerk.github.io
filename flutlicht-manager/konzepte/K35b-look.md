@@ -175,7 +175,8 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
   - Verein (orange): Transfers, Verträge, Finanzen, Sponsoren, Stadion, Fans, Vorstand;
   - Medien (rot): Presse, Post.
   - Darunter wie bisher die Übersicht in Kacheln und die Karten mit Entscheidungen und Nachrichten.
-- **Kacheln führen in die Ansichten, die es schon gibt**, wo nötig gleich zur passenden Karte (Ärzte zu den Verletzten im Kader, Nachwuchs zur Jugendarbeit, Testspiele, Europapokal, Sponsoren, Fans). Eigene Seiten für Ärzte, Nachwuchs und Fans folgen beim Umbau Ansicht für Ansicht.
+- **Kacheln führen in die Ansichten, die es schon gibt**, wo nötig gleich zur passenden Karte (Taktik in der Aufstellung, Testspiele im Training, Europapokal beim Pokal, Sponsoren in den Finanzen oder bei offener Wahl im Büro).
+- **Eigene Seiten seit W5h3 (30.11.):** Ärzte (Verletzte und Kranke, fit spritzen, früher zurückholen, zweite Meinung), Nachwuchs (Jugendarbeit, Jugendkader, zweite Mannschaft, Talente bis 21) und Fans (Fan-Gespräch, Stimmung, Forum). Kader, Training und Stadion sind dadurch kürzer.
 - **Eigene Seiten seit W5h2 (30.11.):** Vorstand (Saisonziel, Vertrauen, Präsident und Wahl, Vertrag, Budgetgespräch, Zielgespräch, Zwischenbilanz, Rücktritt, Beziehungen), Presse (Medien, Pressekonferenzen, Spielfeldrand, Gerüchte) und Post (alle Nachrichten, Noten des letzten Spiels). Im Büro bleiben unter der Wand nur Karten, die jetzt eine Entscheidung brauchen: eine wartende Pressekonferenz oder ein Interview am Spielfeldrand, Zielgespräch, Zwischenbilanz, Ereigniskarten, Angebote, Sponsoren, Sportgericht, Spielverlegung und die Hinweise.
 - **Zahlen am Rand** der Kachel, wenn etwas wartet: Angebote (Transfers), Verletzte (Ärzte), unzufriedene Spieler (Kabine), offene Sponsorenwahl (Sponsoren), wartende Pressekonferenz (Presse), Nachrichten von heute (Post).
 - **Schloss nach den Lernstufen:** gesperrt ist eine Kachel, wenn noch keiner ihrer Bereiche frei ist (`REGELN.lizenz.bereiche`), mit „ab C-Lizenz“ und so weiter. Sie öffnet ihre Ansicht trotzdem zum Ansehen, dort sagen die Hinweise wie bisher, wer es erledigt.
@@ -187,7 +188,7 @@ Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel i
 
 ### 14.3 Nächste Schritte (vorläufig)
 
-1. Ansicht für Ansicht im hellen Stil: ✅ eigene Seiten Vorstand, Presse und Post (W5h2, 30.11.); noch eigene Seiten für Ärzte, Nachwuchs und Fans, Tabellen auf „Papier“ und so wenige wie möglich.
+1. Ansicht für Ansicht im hellen Stil: ✅ eigene Seiten Vorstand, Presse und Post (W5h2, 30.11.), Ärzte, Nachwuchs und Fans (W5h3, 30.11.); als Nächstes Tabellen auf „Papier“ und so wenige wie möglich.
 2. ✅ Büro als Szene (Variante B) als zweite Ansicht, wählbar am Zahnrad (30.11.). Weitere Szenen (Stadion, Trainingsplatz, Kabine) später, wenn du sie willst.
 3. Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen.
 

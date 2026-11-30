@@ -47,8 +47,8 @@ const KACHELWAND=[
     {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
     {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
-    {id:'medizin',name:'Ärzte',tab:'kader',anker:'Verletzte',ber:['verletzte','medizin']},
-    {id:'nachwuchs',name:'Nachwuchs',tab:'training',anker:'Jugendarbeit',ber:['jugend','jugendkader','zweite','zweitekader']}]],
+    {id:'medizin',name:'Ärzte',tab:'aerzte',ber:['verletzte','medizin']}, /* eigene Seiten Ärzte, Nachwuchs, Fans seit W5h3 */
+    {id:'nachwuchs',name:'Nachwuchs',tab:'nachwuchs',ber:['jugend','jugendkader','zweite','zweitekader']}]],
   ['Spielbetrieb','g-spiel',[
     {id:'tabelle',name:'Tabelle',tab:'tabelle'},
     {id:'spielplan',name:'Spielplan',tab:'spielplan'},
@@ -63,7 +63,7 @@ const KACHELWAND=[
     {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing'], /* offene Entscheidungen stehen im Büro (Prüfung HJ7) */
       wohin:()=>S.sponsOffers?{tab:'buero',anker:'Trikotsponsor'}:werbungAusstehend()?{tab:'buero',anker:'Werbeflächen'}:null},
     {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
-    {id:'fans',name:'Fans',tab:'stadion',anker:'Fans',ber:['fangespraech']},
+    {id:'fans',name:'Fans',tab:'fans',ber:['fangespraech']},
     {id:'vorstand',name:'Vorstand',tab:'vorstand',ber:['zielgespraech','ruecktritt']}]], /* eigene Seiten Vorstand, Presse, Post seit W5h2 */
   ['Medien','g-medien',[
     {id:'presse',name:'Presse',tab:'presse',ber:['presse']},

@@ -19,7 +19,7 @@ await pg.evaluate(PRUEFUNGEN);
 if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschirm nicht übernommen');
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
-const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post'};
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
 const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
 const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();await closeModal();return 'abgelehnt: '+m;}return 'OK';};
@@ -36,11 +36,11 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await pg.selectOption('#stilsel','pressing');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.selectOption('#einstsel','saison');
    const el=await pg.$$('.schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
- if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await pg.click('.opt:has(b:text-is("Stufe 4"))');
+ if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
    await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
    await tabClick('Stadion');await pg.click('.opt:has(b:text-is("Tribüne ausbauen"))');actlog.push(tag+' Training hart, Jugend 4, Preis 38, Kredit, Tribüne');
    // Zweite Mannschaft (K08 §5.6, U9d): Budget, ein Jugendspieler in die Zweite, Spielerkarte eines Amateurs, Aufrücken
-   await tabClick('Training & Jugend');const zk='.card:has(h2:text-is("Zweite Mannschaft"))';
+   await tabClick('Nachwuchs');const zk='.card:has(h2:text-is("Zweite Mannschaft"))';
    if(!await pg.$(zk+' .opt'))note(tag,'Zweite: keine Karte mit Budget (Freiburg hat eine Zweite in der Regionalliga Südwest)');
    else{await pg.click(zk+' .opt:has(b:text-is("Stufe 5"))');const z0=await pg.evaluate(()=>zweiteKader().length);const jb=await pg.$('.card:has(h2:text-is("Jugendkader")) button:text-is("In die Zweite")');
      if(jb)await jb.click();const z1=await pg.evaluate(()=>({n:zweiteKader().length,stufe:zweiteStufe(),liga:zweiteLigaName()}));if(z1.stufe!==5||(jb&&z1.n!==z0+1))note(tag,'Zweite: Stufe oder Wechsel aus der Jugend ohne Wirkung '+JSON.stringify(z1));
@@ -104,7 +104,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('.opt:has(b:has-text("Fanshop"))');if(f){await f.click();actlog.push(tag+' Fanshop');}}
  if(wk===20&&once(K+'tilgen')){await tabClick('Finanzen');await pg.click('button:text-is("Alles tilgen")');}
  // Jugend (K08, U9c): Karte Jugendarbeit mit Jugendniveau, Jugendkader, Spielerkarte eines Jugendspielers, Aufrücken, Belastungsregler und Pate bei einem jungen Profi
- if(yr===2026&&wk===4&&once(K+'jugend')){await tabClick('Training & Jugend');const j=await pg.evaluate(()=>({n:jugendKader().length,jn:myT().jn,alt:(jugendKader().filter(p=>p.age>=17).sort((a,b)=>b.str-a.str)[0]||{}).id,jung:(jugendKader().find(p=>p.age<17)||{}).id,kader:squad(S.my).length}));
+ if(yr===2026&&wk===4&&once(K+'jugend')){await tabClick('Nachwuchs');const j=await pg.evaluate(()=>({n:jugendKader().length,jn:myT().jn,alt:(jugendKader().filter(p=>p.age>=17).sort((a,b)=>b.str-a.str)[0]||{}).id,jung:(jugendKader().find(p=>p.age<17)||{}).id,kader:squad(S.my).length}));
    const zeilen=await pg.$$eval('.card:has(h2:text-is("Jugendkader")) tbody tr',x=>x.length);if(zeilen!==j.n||j.n<6)note(tag,`Jugendkader: ${zeilen} Zeilen, ${j.n} Spieler`);
    if(!(await pg.$('.card:has(h2:text-is("Jugendarbeit")) .rg')))note(tag,'Jugendarbeit ohne Regler für das Jugendniveau');
    if(j.jung!=null){await pg.evaluate(i=>openP(i),j.jung);const txt=await pg.$eval('.ovb',x=>x.innerText);if(!/Jugend\)/.test(txt)||!/Aufrücken geht ab 17/i.test(txt))note(tag,'Spielerkarte Jugend: Text fehlt');const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Jugend: '+sc);await closeModal();}

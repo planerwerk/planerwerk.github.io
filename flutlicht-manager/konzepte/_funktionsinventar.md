@@ -1,6 +1,6 @@
 # Funktionsinventar je Ansicht (für Welle 5b)
 
-Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand und den eigenen Seiten Vorstand, Presse und Post (Zweig mitarbeit/popolupo-w5h-kachelwand); erste Fassung 29.11. nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
+Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand und den eigenen Seiten Vorstand, Presse, Post, Ärzte, Nachwuchs und Fans (Zweig mitarbeit/popolupo-w5h-kachelwand); erste Fassung 29.11. nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
 
 **Wozu:** Du hast am 29.11. entschieden, die Oberfläche neu zu bauen (PLAN §4, Welle 5b): hell, jede Ansicht eine gezeichnete Szene mit anklickbaren Dingen. Beim Umbau Ansicht für Ansicht braucht jede Bedienung von heute einen Platz in der Szene, sonst geht Spielmechanik verloren. Diese Liste ist die Prüfliste dafür. Sie legt keinen Look fest. Die Look-Studie „Büro als Szene“ baut der Tester (Testprotokoll).
 
@@ -18,7 +18,10 @@ Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand und den eigenen Seite
 | V.vorstand (ansichten.js) | – | budgetGespraechText: budgetGespraech; lzHinweis: lizenzAuto; nebenzielTauschText: nebenzielTauschen; saisonzielKarte: ruecktrittFragen; wahlEmpfText: wahlEmpfehlen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
 | V.presse (ansichten.js) | – | exklusivText: exklusivInterview; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus |
 | V.post (ansichten.js) | – | letztesSpielKarte: openP |
-| V.kader (ansichten.js) | openP | euListeKarte: euListeUmschalten; lzHinweis: lizenzAuto; verletztenKarte: medFrueher, medSpritzen, medZweite, openP |
+| V.aerzte (ansichten.js) | – | lzHinweis: lizenzAuto; verletztenKarte: medFrueher, medSpritzen, medZweite, openP |
+| V.nachwuchs (ansichten.js) | openP | jugendArbeitKarte: setJugend; jugendKarte: jugendAufruecken, jugendInZweite, openP; lzHinweis: lizenzAuto; zweiteKarte: openP, setZweite, zweiteAufruecken |
+| V.fans (ansichten.js) | – | fansKarte: fanGespraech; lzHinweis: lizenzAuto |
+| V.kader (ansichten.js) | openP | euListeKarte: euListeUmschalten; lzHinweis: lizenzAuto |
 | V.aufst (ansichten.js) | autoXI, setEin, setEinstellung, setForm, setSlot, setStil, setTac | lzHinweis: lizenzAuto; rolleWahl: setRolle; schuetzenKarte: setSchuetze; vorschlagAufstellungKarte: autoXI, vorschlagSchalten |
 | V.tabelle (ansichten.js) | openP | – |
 | V.spielplan (ansichten.js) | – | – |
@@ -27,8 +30,8 @@ Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand und den eigenen Seite
 | V.pokal (ansichten.js) | – | – |
 | V.transfer (ansichten.js) | openP | beraterKarte: beraterEinladen; lzHinweis: lizenzAuto; suchKarte: openP, sucheBeenden, sucheStarten; wechselKarte: openP |
 | V.finanzen (ansichten.js) | loan | dauerkartenText: dkRabattSetzen; finanzenKarte: gehaltsverzicht; lzHinweis: lizenzAuto; werbungVertraege: werbungKuendigen |
-| V.stadion (ansichten.js) | startBuild | anlagenKarte: startBuild; fansKarte: fanGespraech; lzHinweis: lizenzAuto; marketingKarte: kampagneStarten, onlineShopEroeffnen, trikotWaehlen |
-| V.training (ansichten.js) | openP, setVorlage | eigeneVorlageKarte: eigeneVorlageLoeschen, eigeneVorlageSpeichern; jugendArbeitKarte: setJugend; jugendKarte: jugendAufruecken, jugendInZweite, openP; kiTestspielText: kiTestspielAntwort; lagerKarte: lagerBuchen; lagerZimmerText: lagerZimmerArt; lzHinweis: lizenzAuto; sommerKarte: setAuftakt, setUrlaub; testspielKarte: testLiveSetzen, tsAnfragen; turnierText: turnierAnmelden; vorschlagVorlageText: setVorlage, vorschlagSchalten; zweiteKarte: openP, setZweite, zweiteAufruecken |
+| V.stadion (ansichten.js) | startBuild | anlagenKarte: startBuild; lzHinweis: lizenzAuto; marketingKarte: kampagneStarten, onlineShopEroeffnen, trikotWaehlen |
+| V.training (ansichten.js) | openP, setVorlage | eigeneVorlageKarte: eigeneVorlageLoeschen, eigeneVorlageSpeichern; kiTestspielText: kiTestspielAntwort; lagerKarte: lagerBuchen; lagerZimmerText: lagerZimmerArt; lzHinweis: lizenzAuto; sommerKarte: setAuftakt, setUrlaub; testspielKarte: testLiveSetzen, tsAnfragen; turnierText: turnierAnmelden; vorschlagVorlageText: setVorlage, vorschlagSchalten |
 | V.stab (ansichten.js) | stabEinstellen, stabEntlassen, stabVerlaengern | lzHinweis: lizenzAuto |
 | V.kabine (ansichten.js) | mansAnsprache, openP, setKapitaen, teameventUI | gespraechswunschKarte: openP; lzHinweis: lizenzAuto; teampraemieKarte: teampraemieSetzen |
 

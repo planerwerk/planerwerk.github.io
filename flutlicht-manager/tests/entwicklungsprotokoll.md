@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 30.11.2026: W5h3 eigene Seiten Ärzte, Nachwuchs und Fans (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
+
+- Die Kacheln Ärzte, Nachwuchs und Fans öffnen eigene Seiten (`V.aerzte`, `V.nachwuchs`, `V.fans`). Die Karten dazu standen vorher in Kader, Training und Stadion, dort sind sie jetzt heraus. Die Ansicht „Training & Jugend“ heißt nur noch „Training“.
+- „Ausfälle“ in der Übersicht des Büros führt zu den Ärzten. Die Lernstufen führen bei Verletztenliste und fit spritzen zu den Ärzten, bei Jugend und zweiter Mannschaft zum Nachwuchs, beim Fan-Gespräch zu den Fans.
+- Funktionsinventar neu erzeugt: alle Bedienungen da, nur umgezogen. Die Tests sind angepasst: ui-zugang prüft die Seite Ärzte und den Sprung „Taktik“, ui-zwei-saisons stellt die Jugendarbeit auf der Seite Nachwuchs ein.
+- Der Rauchtest für afd31cf (W5h2) lief auf GitHub mit 147 Prüfungen ohne Problem.
+
 ### 30.11.2026: W5h2 eigene Seiten Vorstand, Presse und Post (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
 
 - Die Kacheln Vorstand, Presse und Post öffnen jetzt eigene Seiten (`V.vorstand`, `V.presse`, `V.post`). Saisonziel, Präsident, Wahl, Vertrag, Budgetgespräch und Rücktritt (`saisonzielKarte`) und die Beziehungen stehen beim Vorstand, Medien und Gerüchte bei der Presse, alle Nachrichten und die Noten des letzten Spiels (`letztesSpielKarte`) bei der Post.
