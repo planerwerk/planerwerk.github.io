@@ -14,6 +14,8 @@ on:
       - 'flutlicht-manager/css/**'
       - 'flutlicht-manager/daten/**'
       - 'flutlicht-manager/schrift/**'
+      - 'flutlicht-manager/tests/ansichten-rauch.js'
+      - 'flutlicht-manager/tests/sim.js'
       - '.github/workflows/windows-installer.yml'
 # Nur lesen (Prüfung GL11): Der Bau braucht keine Schreibrechte am Repository, ein kompromittiertes Paket beim npm ci soll nichts pushen können.
 permissions:

@@ -5,6 +5,7 @@
 // Aufruf: node tests/ansichten-rauch.js [Tage, Standard 45]
 const {neueWelt}=require('./sim');
 const TAGE=+process.argv[2]||45,CI=!!process.env.GITHUB_ACTIONS,probleme=[];let n=0;
+if(CI)process.on('uncaughtException',e=>{console.log(`::error title=Rauchtest Oberfläche::Abbruch: ${String(e&&e.message).replace(/[\r\n]+/g,' ').slice(0,300)}`);process.exit(1);}); // auch ein Abbruch beim Laden erscheint als Anmerkung
 const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was}: ${text}`);if(CI)console.log(`::error title=Rauchtest Oberfläche::${was}: ${String(text).replace(/[\r\n]+/g,' ').slice(0,300)}`);};
 function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
     if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);}
@@ -29,4 +30,6 @@ const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
 // Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie
 {const {W}=b,K=W.ev('kwKacheln()'),zu=id=>W.ev('kwSperre')(K.find(k=>k.id===id));
   const soll={training:2,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
-console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);process.exit(probleme.length?1:0);
+console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);
+if(CI)console.log(`::notice title=Rauchtest Oberfläche::${n} Prüfungen, ${probleme.length} Probleme`); // Zusammenfassung immer als Anmerkung, damit man sieht, dass er gelaufen ist
+process.exit(probleme.length?1:0);
