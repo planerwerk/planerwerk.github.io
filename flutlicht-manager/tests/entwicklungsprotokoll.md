@@ -290,6 +290,29 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 30.11.2026: Rückmeldung des Nutzers zur Look-Studie, Studie angepasst (Zweig `mitarbeit/popolupo-alpha`)
+
+- **Entscheidung des Nutzers** (direkt an popolupo, 30.11.):
+  - Die Kachelwand gefällt, die Farben „sehr gut“, „sonst kann man das absolut so lassen“.
+  - Das Büro als Szene gefällt auch. Wunsch: **beide behalten, der Spieler entscheidet.** Umgesetzt als Einstellung „Ansicht des Büros: Kachelwand oder Büro als Szene“. Grundeinstellung ist die Kachelwand (vorläufig). Beide führen zu denselben Seiten.
+  - Kacheln „wenn möglich noch etwas größer“.
+  - Speichern und Einstellungen als Diskette und Zahnrad oben in der Ecke, nicht als Kacheln.
+  - Schrift „eventuell nicht fett, Geschmackssache“.
+  - Das Bild für den Trainerstab war nicht zu verstehen.
+- **In der Studie umgesetzt** (`konzepte/look-hell/buero.html`):
+  - Kacheln größer: mindestens 136 statt 104 Pixel breit, Bilder bis 112 Pixel, Beschriftung 17 Pixel. Auf schmalen Bildschirmen 104 statt 88 Pixel.
+  - Diskette und Zahnrad oben rechts im Vereinsschild. Die Gruppe „Spiel“ mit ihren zwei Kacheln entfällt.
+    - Hinter der Diskette liegt der **Spielstand**: Jetzt speichern, Als Datei sichern, Laden, Neues Spiel und Angaben für eine Fehlermeldung kopieren. Damit haben Laden, Neues Spiel und die Fehlermeldung ihren Platz.
+    - Hinter dem Zahnrad liegen die **Einstellungen**: Ansicht (Kachelwand oder Büro), Schrift (schlicht oder kräftig), Größe (100, 115 oder 130 %) und Klang.
+    - Die Größe gilt für das ganze Spiel und bleibt gespeichert. Strg und Plus kennt nicht jeder, und die App merkt sich diesen Zoom nicht.
+  - Schrift: Die Überschriften sind jetzt in Nunito (Stärke 700) statt in Lilita One (vorläufig). Unter dem Zahnrad lässt sich „kräftig“ wieder einschalten.
+  - Trainerstab: Das neue Bild zeigt zwei Trainer in Trainingsjacken, einen mit Klemmbrett, einen mit Pfeife. Vorher war nur eine Pfeife zu sehen.
+- **Umbau im Spiel:** Der Nutzer hat zugestimmt, hier steht aber noch keine Aufteilung. popolupo beginnt deshalb (vorläufig) mit dem Gerüst, jeweils mit dem Funktionsinventar als Prüfliste:
+  - Vereinsschild mit Diskette und Zahnrad, die Kachelwand als neues Büro, die Einstellungen;
+  - die Schriften lokal mitgeliefert (SIL OFL, keine Verbindung zu Google Fonts in der App);
+  - Schlösser nach `REGELN.lizenz.bereiche`.
+  - Die Ansichten hinter den Kacheln folgen danach. Der Tester kann im Testprotokoll anders aufteilen.
+
 ### 29.11.2026: Look-Studie Variante A übernommen (Zweig `mitarbeit/popolupo-alpha`, mit `claude/compassionate-galileo-bsbua4` ca5dad2)
 
 - Die Kachelwand mit Bildkacheln ist im Alpha-Zweig. Ich baue weiter nichts an der Oberfläche, bis der Nutzer eine Variante gewählt hat und hier steht, wer was umbaut.
