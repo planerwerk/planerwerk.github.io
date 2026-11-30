@@ -290,7 +290,7 @@ td .gs{vertical-align:middle;margin-right:6px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.stadion .st-an{animation:none}}
 /* ---------- Kachelwand (Welle 5b, 30.11.2026, Look-Studie konzepte/look-hell/buero.html, vom Nutzer abgenommen) ---------- */
 /* Diskette und Zahnrad oben rechts im Vereinsschild (Wunsch des Nutzers: keine Kacheln dafür) */
-.ecke{display:flex;gap:8px;align-self:flex-start}
+.ecke{display:flex;gap:8px;align-self:flex-start;margin-left:auto} /* bleibt rechts, auch wenn der Kopf umbricht (HJ11) */
 .rund{width:46px;height:46px;padding:4px;display:grid;place-items:center;border:3px solid var(--kante);border-radius:12px;box-shadow:0 3px 0 var(--kante);background:#fff}
 .rund svg{width:100%;height:100%;display:block}
 button.kal{cursor:pointer;font:inherit;color:inherit}
@@ -317,10 +317,10 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:19px;line-height:1.1;text-shadow:0 1px 0 rgba(35,49,74,.7)}
 :root[data-schrift=kraeftig] .bk .nm{text-shadow:0 2px 0 rgba(35,49,74,.55)}
 .bk .neu{position:absolute;top:-10px;right:-8px;background:#c22a2f;color:#fff;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:14px;border:2px solid var(--kante);border-radius:999px;min-width:26px;padding:0 6px;text-align:center}
-.bk.zu{filter:grayscale(1);opacity:.72}
+.bk.zu{filter:grayscale(1)} /* ohne Durchsichtigkeit, sonst reicht der Kontrast nicht (HJ4) */
 .bk.zu .schloss{position:absolute;top:6px;right:8px;font-size:14px}
 .bk .ab{font-size:12px;font-weight:800;line-height:1}
-.g-mannschaft{--g:#2e9e57;--g2:#5cc77f}.g-spiel{--g:#2f86d1;--g2:#62adf0}.g-verein{--g:#c46d0f;--g2:#f0a040}.g-medien{--g:#d4473d;--g2:#f07a6e}
+.g-mannschaft{--g:#1f7a43;--g2:#23874a}.g-spiel{--g:#1f6fb3;--g2:#2a78bd}.g-verein{--g:#a65a0a;--g2:#b0620c}.g-medien{--g:#c22a2f;--g2:#d0393a} /* Weiß hält auf beiden Enden des Verlaufs 4,5 : 1 (Prüfung HJ4) */
 @media (max-width:640px){.bks{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.bk .nm{font-size:15px}}
 /* Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name, Schnellwahl mit kleinen Bildern */
 .akopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}

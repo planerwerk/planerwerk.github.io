@@ -3482,3 +3482,22 @@ Ein Agent hat cd14e3d gelesen. Kein Fehler: Der Text für die Fehlermeldung wirf
 |---|---|---|
 | HI1 | Ein einzelner DM stand links neben den ZM („DM ZM ZM“). Jetzt steht er in der Mitte („ZM DM ZM“, im 4-1-4-1 „LM ZM DM ZM RM“). | ✅ behoben |
 | HI2 | LS und RS standen in der Abwehrreihe, ein 3-5-2 sah aus wie ein 5-3-2. Jetzt stehen sie im Mittelfeld. Nur Anzeige, die Engine rechnet sie weiter zur Abwehr. | ✅ behoben |
+
+## HJ. Prüfung der Kachelwand, W5h (30. November 2026, popolupo, Prüf-Agent nur lesend)
+
+Ein Agent hat 146a35c gelesen (Kachelwand, Vereinsschild, Einstellungen, Tests) und den Folgeschritt 2c6c5d6 mitbedacht. Keine Laufzeitfehler: Alle benutzten Funktionen gibt es, alle Bereiche der Schlösser stehen in den Regeln, keine Probleme mit der Ladereihenfolge, alle Selektoren der Tests passen zum neuen Aufbau.
+
+| # | Befund | Status |
+|---|---|---|
+| HJ1 | Nach dem Laden eigener Wappen öffnete sich der Spielstand statt der Einstellungen. | ✅ behoben (`menu('einst')`) |
+| HJ2 | Der Sprung zur Karte traf zuerst die Kacheln der Übersicht („Vorstand“ landete auf der Kachel „Saisonziel“, „Fans“ auf „Fanshop“). | ✅ behoben: nur Karten, ganzes Wort |
+| HJ3 | Wartet eine Pressekonferenz, heißt die Karte nach ihr, die Kachel „Presse“ fand nichts. | ✅ behoben: mehrere Anfänge je Kachel |
+| HJ4 | Weiße Schrift auf den Kacheln und der Legende unter 4,5 : 1, gesperrte Kacheln zusätzlich durchsichtig. | ✅ behoben: Farben dunkler (Weiß hält 4,5 : 1 auf beiden Enden des Verlaufs), gesperrt nur grau |
+| HJ5 | Zwei Meldungen bei misslungenem Speichern nannten noch das „Menü“. | ✅ behoben (Diskette oben rechts) |
+| HJ6 | Drei Tipps beim Saisonwechsel und die Anleitung der App nannten das Menü und die Themenwahl. | ✅ behoben |
+| HJ7 | „Sponsoren“ führte in die Finanzen, die offenen Entscheidungen stehen im Büro. | ✅ behoben: mit offener Wahl ins Büro zur Karte, Zahl am Rand |
+| HJ8 | „Testspiele“ fand in der Sommerpause keine Karte. | ✅ behoben: dann Sommerpause oder Trainingslager |
+| HJ9 | Nach jeder Wahl in den Einstellungen sprang der Fokus auf „Schließen“. | ✅ behoben: Fokus bleibt auf dem gewählten Knopf |
+| HJ10 | Die Größe über CSS-zoom ändert die Umbrüche für schmale Fenster nicht. | ✅ in der App behoben (echter Seitenzoom über `preload.js`), im Browser bleibt CSS-zoom |
+| HJ11 | Diskette und Zahnrad rutschten bei schmalem Fenster nach links. | ✅ behoben (`margin-left:auto`) |
+| HJ12 | Ton an oder aus auf dem Startbildschirm zeichnete ihn neu, Eingaben gingen verloren. | ✅ behoben (ohne Spielstand kein Neuzeichnen) |

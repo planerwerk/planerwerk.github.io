@@ -55,17 +55,18 @@ const KACHELWAND=[
     {id:'pokal',name:'DFB-Pokal',tab:'pokal',ber:['pokal']},
     {id:'europa',name:'Europapokal',tab:'pokal',anker:'Europapokal',nurWenn:()=>euAktiv()},
     {id:'statistik',name:'Statistik',tab:'statistik'},
-    {id:'testspiele',name:'Testspiele',tab:'training',anker:'Testspiele',ber:['testspiele','lager']}]],
+    {id:'testspiele',name:'Testspiele',tab:'training',anker:['Testspiele','Sommerpause','Trainingslager'],ber:['testspiele','lager']}]], /* Testspiele gibt es nur in der Saison (Prüfung HJ8) */
   ['Verein','g-verein',[
     {id:'transfers',name:'Transfers',tab:'transfer',ber:['transfers','beobachten','berater','ausland','suchauftrag','abwerben']},
     {id:'vertraege',name:'Verträge',tab:'kader',ber:['vertraege','leihe','pate','praemien']},
     {id:'finanzen',name:'Finanzen',tab:'finanzen'},
-    {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing']},
+    {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing'], /* offene Entscheidungen stehen im Büro (Prüfung HJ7) */
+      wohin:()=>S.sponsOffers?{tab:'buero',anker:'Trikotsponsor'}:werbungAusstehend()?{tab:'buero',anker:'Werbeflächen'}:null},
     {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
     {id:'fans',name:'Fans',tab:'stadion',anker:'Fans',ber:['fangespraech']},
     {id:'vorstand',name:'Vorstand',tab:'buero',anker:'Saisonziel',ber:['zielgespraech','ruecktritt']}]],
   ['Medien','g-medien',[
-    {id:'presse',name:'Presse',tab:'buero',anker:'Medien',ber:['presse']},
+    {id:'presse',name:'Presse',tab:'buero',anker:['Medien','Antrittspressekonferenz','Pressekonferenz'],ber:['presse']}, /* mit wartender Pressekonferenz heißt die Karte nach ihr (Prüfung HJ3) */
     {id:'post',name:'Post',tab:'buero',anker:'Nachrichten'}]]
 ];
 const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)));
@@ -76,9 +77,10 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
   if(id==='medizin')return sq.filter(p=>p.inj>0).length;
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
+  if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
   return 0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;tab(k.tab,k.anker);}
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
 function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Legende
   return`<section class="wand${klein?' klein':''}" aria-label="Kachelwand: alle Bereiche deines Vereins"><div class="legende" aria-hidden="true">${KACHELWAND.map(([n,kl])=>`<span class="${kl}">${n}</span>`).join('')}</div>
   <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id);
@@ -90,6 +92,8 @@ function trainerKarte(){const lz=S.lizenz&&S.lizenz.an?lizenzName(S.lizenz.stufe
 function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!=='buero'&&!k.anker&&!erste.has(k.tab))erste.set(k.tab,k);});
   return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
   <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}" title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
-// Zur Karte springen, deren Überschrift so beginnt (Kachel mit anker). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
-function ankerZeigen(a){if(typeof document==='undefined')return;const h=[...document.querySelectorAll('main h2, main h3')].find(x=>x.textContent.trim().startsWith(a));if(!h)return;
-  const c=h.closest('.card')||h;try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});c.scrollIntoView({block:'start'});}catch(e){}}
+// Zur Karte springen, deren Überschrift mit einem der Anfänge beginnt (in dieser Reihenfolge), als ganzes Wort: „Fans“ trifft nicht „Fanshop“. Nur Karten,
+// nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
+function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3')];let h=null;
+  for(const p of [].concat(a)){h=hs.find(x=>{const t=x.textContent.trim();return t.startsWith(p)&&!/^[\p{L}\p{N}]/u.test(t.slice(p.length));});if(h)break;}
+  if(!h)return;const c=h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});c.scrollIntoView({block:'start'});}catch(e){}}

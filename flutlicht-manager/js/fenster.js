@@ -120,8 +120,9 @@ function menu(teil){if(teil==='einst'){einstellungen();return;}let j='',size='';
   <div class="row"><button onclick="fehlerberichtKopieren()" title="Version, Seed, Datum und Ansicht zum Einfügen in eine Fehlermeldung">Angaben für eine Fehlermeldung kopieren</button><button onclick="confirmNew()">Neues Spiel beginnen</button></div>
   <textarea id="fehlerbericht" readonly hidden aria-label="Angaben für eine Fehlermeldung">${esc(fehlerberichtText())}</textarea>`);}
 // Einstellungen (Zahnrad oben rechts): Schrift, Größe und Animationen gelten je Gerät; Erinnerungen, Meldungsdichte und neue Regeln gehören zum Spielstand
-const einstWahl=(name,stufen,an,setzen)=>`<div class="wahlreihe" role="group" aria-label="${esc(name)}">${stufen.map(([k,l])=>`<button type="button" aria-pressed="${an===k}" onclick="${setzen}('${k}');einstellungen()">${esc(l)}</button>`).join('')}</div>`;
-function einstellungen(){const D=REGELN.darstellung;
+const einstWahl=(name,stufen,an,setzen)=>`<div class="wahlreihe" role="group" aria-label="${esc(name)}">${stufen.map(([k,l])=>`<button type="button" aria-pressed="${an===k}" data-f="${setzen}:${k}" onclick="${setzen}('${k}');einstellungen('${setzen}:${k}')">${esc(l)}</button>`).join('')}</div>`;
+// fokus: nach einer Wahl liegt der Fokus wieder auf demselben Knopf, nicht auf dem Schließen-Knopf (Prüfung HJ9)
+function einstellungen(fokus){const D=REGELN.darstellung;
   ov(`<div class="phead"><h2>Einstellungen</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
   <div class="card"><h3>Darstellung</h3><p class="dim">Gilt für dieses Gerät, nicht für den Spielstand.</p>
     <p style="margin:10px 0 6px"><b>Ansicht des Büros</b> <span class="dim">(beide führen zu denselben Seiten)</span></p>${einstWahl('Ansicht des Büros',Object.entries(D.ansicht.stufen),ansichtLesen(),'ansichtSetzen')}
@@ -132,7 +133,8 @@ function einstellungen(){const D=REGELN.darstellung;
   ${S?`<div class="card"><h3>Erinnerungen vor „Tag beenden“</h3><p class="dim">Sie erscheinen nur, wenn wirklich etwas offen ist.</p><div class="form">${Object.entries(RK.erinnerungen).map(([k,l])=>`<label class="pick"><input type="checkbox" ${erinnerungAn(k)?'checked':''} onchange="erinnerungAus('${k}',!this.checked)"> ${l}</label>`).join('')}</div></div>
   <div class="card"><h3>Meldungsdichte</h3><p class="dim">Wie oft dich Ereigniskarten mit einer Entscheidung anhalten. Was darüber hinausgeht, entscheidet der Co-Trainer, die Karten selbst kommen gleich oft (K30).</p><div class="form">${Object.entries(RKT.dichte.stufen).map(([k,o])=>`<label class="pick"><input type="radio" name="dichte" ${kartenDichteStufe()===k?'checked':''} onchange="kartenDichteSetzen('${k}')"> ${esc(o.name)}</label>`).join('')}</div></div>
   <div class="card"><h3>Neue Regeln ausprobieren</h3><p class="dim">Diese Regeln sind fertig, aber noch nicht vermessen. Sie gelten für alle Vereine und nur in diesem Spielstand. Du kannst sie jederzeit wieder ausschalten.</p><div class="form">${(REGELN.experimente||[]).map(x=>`<label class="pick"><input type="checkbox" ${experimentAn(x.k)?'checked':''} onchange="experimentSetzen('${x.k}',this.checked)"> <b>${esc(x.name)}</b> <span class="dim">${esc(x.text)}</span></label>`).join('')}</div></div>
-  <div class="row"><button onclick="showLizenz()">Lizenz und Lernstufen</button></div>`:''}`);}
+  <div class="row"><button onclick="showLizenz()">Lizenz und Lernstufen</button></div>`:''}`);
+  if(fokus&&typeof document!=='undefined'){const b=[...document.querySelectorAll('.ovb [data-f]')].find(x=>x.getAttribute('data-f')===fokus);if(b)b.focus();}}
 // Fehlermeldung für die Alpha (29.11., popolupo): kurze Angaben zum Kopieren, damit sich ein Fehler nachstellen lässt. Der Spielstand selbst kommt über „Als Datei sichern“.
 function fehlerberichtText(){const t=S&&S.teams?S.teams[S.my]:null,lz=S&&S.lizenz&&S.lizenz.an?`, Lizenz ${lizenzName(S.lizenz.stufe)}`:'';
   return[`Flutlicht Manager ${REGELN.spielversion||''}`,`Seed ${S.seed}, Spielstand-Version ${S.v}`,`Saison ${S.season}/${(S.season+1)%100}, ${datumLang(S.tag)}, Phase ${S.phase}${S.fired?', entlassen':''}`,
@@ -190,7 +192,8 @@ function themaLesen(){const D=REGELN.darstellung;return einstLesen(D.schluessel,
 function schriftLesen(){const D=REGELN.darstellung.schrift;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
 function groesseLesen(){const D=REGELN.darstellung.groesse;return +einstLesen(D.schluessel,v=>D.stufen.includes(+v),D.standard);}
 function themaAnwenden(){if(typeof document==='undefined')return;const r=document.documentElement,g=groesseLesen();r.removeAttribute('data-thema');
-  if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');r.style.zoom=g===100?'':String(g/100);}
+  if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');const A=typeof window!=='undefined'&&window.flutlichtApp; /* in der Windows-App echter Seitenzoom, dann gelten auch die Umbrüche für schmale Fenster (Prüfung HJ10) */
+  if(A&&typeof A.zoom==='function'){r.style.zoom='';try{A.zoom(g/100);}catch(e){}}else r.style.zoom=g===100?'':String(g/100);}
 function themaSetzen(t){if(!REGELN.darstellung.themen[t])return;try{localStorage.setItem(REGELN.darstellung.schluessel,t);}catch(e){}themaAnwenden();}
 function schriftSetzen(v){if(!REGELN.darstellung.schrift.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.schrift.schluessel,v);}catch(e){}themaAnwenden();}
 function ansichtLesen(){const D=REGELN.darstellung.ansicht;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Büro als Kachelwand oder als Szene (30.11.)
@@ -206,7 +209,7 @@ const eigenesWappen=sh=>{const u=sh&&eigeneWappen()[sh];return typeof u==='strin
 // Höchstens REGELN.darstellung.wappenMaxKB, damit der Spielstand im selben Browser-Speicher immer Platz behält (Hinweis aus Prüfung GB)
 function eigeneWappenSpeichern(m){const j=JSON.stringify(m);if(j.length>REGELN.darstellung.wappenMaxKB*1024)return'grenze';try{localStorage.setItem(REGELN.darstellung.wappenSchluessel,j);EIGENE_WAPPEN=m;return'ok';}catch(e){return'fehler';}}
 function eigeneWappenLaden(dateien){const l=[...(dateien||[])];if(!l.length||!S)return;const D=REGELN.darstellung,[bw,bh]=D.wappenPx,m=Object.assign({},eigeneWappen());let n=0,offen=l.length;const fremd=[];
-  const fertig=()=>{if(--offen>0)return;const r=eigeneWappenSpeichern(m);toast(r==='ok'?`${n} Wappen geladen${fremd.length?`, ohne passenden Verein: ${fremd.slice(0,5).join(', ')}${fremd.length>5?' …':''}`:''}.`:r==='grenze'?`Zu viele oder zu große Bilder: Eigene Wappen dürfen zusammen ${REGELN.darstellung.wappenMaxKB} KB belegen, damit der Spielstand Platz behält. Nichts gespeichert.`:'Der Speicher im Browser ist voll, die Wappen sind nicht gespeichert.');render();menu();};
+  const fertig=()=>{if(--offen>0)return;const r=eigeneWappenSpeichern(m);toast(r==='ok'?`${n} Wappen geladen${fremd.length?`, ohne passenden Verein: ${fremd.slice(0,5).join(', ')}${fremd.length>5?' …':''}`:''}.`:r==='grenze'?`Zu viele oder zu große Bilder: Eigene Wappen dürfen zusammen ${REGELN.darstellung.wappenMaxKB} KB belegen, damit der Spielstand Platz behält. Nichts gespeichert.`:'Der Speicher im Browser ist voll, die Wappen sind nicht gespeichert.');render();menu('einst');} /* zurück in die Einstellungen (Prüfung HJ1) */;
   l.forEach(f=>{const k=f.name.replace(/\.[^.]+$/,'').trim().toUpperCase(),t=S.teams.find(x=>x.sh&&x.sh.toUpperCase()===k);if(!t||!String(f.type||'').startsWith('image/')){fremd.push(f.name);fertig();return;}
     const r=new FileReader();r.onerror=()=>{fremd.push(f.name);fertig();};
     r.onload=()=>{const img=new Image();img.onerror=()=>{fremd.push(f.name);fertig();};

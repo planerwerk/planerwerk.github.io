@@ -32,7 +32,7 @@ Der Zweig `mitarbeit/popolupo-alpha` enthält alles Fertige. Jeder Push darauf, 
 - Links **Windows-Installer** wählen, dann den obersten Lauf auf `mitarbeit/popolupo-alpha` (grüner Haken, etwa 10 Minuten nach dem Push).
 - Unten unter **Artifacts** die Datei herunterladen. Das ist ein ZIP mit `Flutlicht-Manager-Setup-0.2.0.exe`.
 - Entpacken und den Installer starten. Bei „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen** und dann **Trotzdem ausführen**.
-- Im Spiel steht unten im Menü „Flutlicht Manager 0.2.0 (Alpha)“. Bei einem Fehler hilft: diese Zeile (Version und Seed), das Datum im Spiel und ein Spielstand als Datei (Menü → „Als Datei sichern“).
+- Im Spiel steht unter der Diskette oben rechts (Spielstand) „Flutlicht Manager 0.2.0 (Alpha)“. Bei einem Fehler hilft: dort „Angaben für eine Fehlermeldung kopieren“ und ein Spielstand als Datei („Als Datei sichern“).
 
 Ist kein Lauf da, fehlt die Freigabe für Actions im Repository, oder der letzte Push hat nichts am Spiel geändert. Dann genügt ein Push mit einer Änderung im Spiel, oder du legst den Workflow einmal auch auf `main` (dann gibt es dort den Knopf **Run workflow**).
 
