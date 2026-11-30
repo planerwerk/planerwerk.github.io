@@ -8,7 +8,10 @@ const TAGE=+process.argv[2]||45,CI=!!process.env.GITHUB_ACTIONS,probleme=[];let 
 if(CI)process.on('uncaughtException',e=>{console.log(`::error title=Rauchtest Oberfläche::Abbruch: ${String(e&&e.message).replace(/[\r\n]+/g,' ').slice(0,300)}`);process.exit(1);}); // auch ein Abbruch beim Laden erscheint als Anmerkung
 const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was}: ${text}`);if(CI)console.log(`::error title=Rauchtest Oberfläche::${was}: ${String(text).replace(/[\r\n]+/g,' ').slice(0,300)}`);};
 function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
-    if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);}
+    if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);
+    // Kästen sauber geöffnet und geschlossen (der Browser repariert das still, das Layout verrutscht dann): div, section, table, tr, button, svg, g
+    for(const tag of ['div','section','table','tr','button','svg','g']){const auf=(ohne.match(new RegExp(`<${tag}[\\s>]`,'g'))||[]).length,zu=(ohne.match(new RegExp(`</${tag}>`,'g'))||[]).length;
+      if(auf!==zu)melde(was,`<${tag}> ${auf}× geöffnet, ${zu}× geschlossen`);}}
   catch(e){melde(was,`${e.message} (${String(e.stack||'').split('\n')[1]||''})`.trim());}}
 
 function welt(lernstufen){const {W,F}=neueWelt();let ovHtml='';F.ov=h=>{ovHtml=h;};F.scrollTo=()=>{};
