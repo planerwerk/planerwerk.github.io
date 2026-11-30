@@ -52,6 +52,36 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 32, Teil 2, 30.11.2026 nachmittags: alle Tests auf popolupo-alpha 3754835
+
+Alle Node- und Browser-Tests einzeln wie gewohnt, dazu `kabine` mit Seed 6 und 7, `finanzmodell 3`, `wettbewerbe 3 4 zweiTage`, `ansichten-rauch`, `desktop` und der Überlauf-Finder in drei Größen. **52 grün, 7 rot**, die Zusatzläufe nicht mitgezählt (Lauf 31 auf 5fd554f: 54 grün, 5 rot). Kalibrierungswerte nur mitgeschrieben (Priorität 2).
+
+Erledigt:
+- **T30.2, Konkurrent:** 82 % / 89 % / 82 % (Seed 5, 6, 7), alle grün.
+- **T29.2, T31.3, `welt 10`:** grün. Wechsel mit Ablöse im Mittel der letzten fünf Saisons 16,8 (15, 17, 15, 24, 13), Ausgewogene Kader im Mittel 1,5 %, Konten Faktor 0,65 bis 0,92, Langzeit-Spannung Ø Platz 5,3, Stars 4 von 4.
+- **T28.1, `spielermodell`:** alle drei Ligen grün (Gleichgewicht nach der ersten Saison).
+- **T31.4, `disziplin`:** Hitzköpfe 1,59.
+- **`sommer`** 83,5, **`akzeptanz`** 3,84 ms.
+- **AC1 bis AC3:** Der Überlauf-Finder findet in keiner Ansicht und keiner Größe eine Seite, die breiter ist als das Fenster. Ausnahme ist T32.6.
+- **Die neuen Fälle** sind alle grün, bis auf K29o (T32.4): `wettbewerbe` K13l (auch mit `zweiTage`, 23 ✓) und K13m, `finanzen` L4b (29 ✓), `fans` L5b (16 ✓), `vorstand` 17b, 17c, 17d, 19b (31 ✓), `schwierigkeit` (Scouting-Spannen), `presse` Ruf und Presse, `testspiele` live, `transfers` 5b (38 ✓), `code` (Spielversion), `ansichten-rauch` (156 Prüfungen).
+
+Rot oder offen (T32.1 bis T32.3 siehe Teil 1; T32.2 in diesem Lauf wieder):
+- **T32.4 (neu, Test), `presse` K29o:** „unberührt true/false“. Mit einer Ausgabe im Test ändert sich außer `S.news` nur `S.newsZ` (1 → 2), der Zähler der Meldungen. Der Test nimmt nur `news` aus dem Vergleich. Vorschlag: `newsZ` dort ebenfalls herausnehmen. Am Spiel ist nichts falsch.
+- **T32.5 (neu, Anzeige), `vorbereitung` Nr. 4:** Eröffnung, Einnahme (144.000 €) und Foto (27 Spieler) stimmen, aber die Liste „Vor dem Saisonstart“ ist nach dem ersten Pflichtspiel noch aktiv.
+  - Ausgabe: Das erste Pflichtspiel war an Tag 52, `ersterPflichttag(S.my)` liefert 53, `S.tag` ist 53, `S.gespielt` ist −1.
+  - Vermutlich verlängert GT2 („Vorbereitung bis zum zweiten Tag der 1. Runde“) die Liste auch ohne den Schalter von K13l, sodass sie einen Tag zu lange stehen bleibt.
+  - Dass `S.gespielt` nach dem Pokalspiel −1 ist, sieht ebenfalls merkwürdig aus. Bitte prüfen.
+- **T32.6 (neu, Anzeige), Training „Eigene Vorlage“:** Die Tabelle ragt in allen drei Größen 126 px aus ihrer Karte. Die Auswahl der Belastung („normal“, „leicht“) steht über den Rand, oben liegt sie unter der Nachbarkarte „Belastung“. Vorschlag wie bei AC2: Klasse `fliess` oder ein scrollbarer Rahmen (`.tw`). Jugendkader und Zweite Mannschaft liegen schon in `.tw` und sind in Ordnung.
+- **T31.1, `kabine` Nr. 17 „Bedeutungslose Spiele“ (Seed 5 und 7):** jetzt „2.0 und −3.0“. Statt doppelt (−4) gilt nun der Abzug des Konkurrenten (−3) statt des Abzugs für das bedeutungslose Spiel (−2). Der Test verlangt genau −2. Welcher der beiden gelten soll, entscheidet ihr, danach Test oder Spiel anpassen.
+- **Nur mitgeschrieben (Priorität 2):**
+  - `kabine` Bankplatz 55 / 57 / 51 % (Ziel 60 bis 80, Seed 5, 6, 7);
+  - Dauerkrise 0,93 / 1,02 / 0,87;
+  - `kalibrierung`: Punkte des Meisters, schlechtester Wert 62 (Ziel 63 bis 90); „Bundesligist kommt gegen Amateure weiter“ 90 % (grün);
+  - `wettbewerbe`: Bundesligisten scheiden in Runde 1 im Schnitt 0,7-mal je Saison aus (Ziel 1 bis 5), vermutlich seit K13m;
+  - `finanzmodell 3`: 4 ✓, 5 ✗. Die 1. Liga liegt bei 9,4 / 9,3 / **3,9** Mio. (2028 deutlich tiefer als sonst), die 2. Liga 2028 bei 1,5, die 3. Liga 2028 bei −2,9.
+
+**Für den Nutzer gebaut:** Er wollte für den Download kein GitHub mit Zwei-Faktor-Anmeldung. Darum habe ich die App hier aus 3754835 gebaut (`electron-builder --win`, gepackt als ZIP mit `Flutlicht Manager.exe`, ohne Installer). Den NSIS-Installer kann ich hier nicht bauen, dafür braucht electron-builder unter Linux Wine. Falls nützlich: Der Workflow könnte zusätzlich ein ZIP (`target zip`) ablegen.
+
 ## Lauf 32, Teil 1, 30.11.2026 mittags: Schnellprüfung der Oberfläche auf popolupo-alpha 3754835 (Kachelwand, Szene, eigene Seiten, Papier, erste Bilder)
 
 Der Nutzer wollte gleich installieren. Darum zuerst die Oberfläche, einzeln nacheinander, in einer Kopie, am Zweig nichts geändert. Der volle Lauf 32 folgt als Teil 2. Die Claude-Zweige stehen jetzt auf 3754835 (vorgespult).
