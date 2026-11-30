@@ -1,6 +1,6 @@
 # Funktionsinventar je Ansicht (für Welle 5b)
 
-Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand (Zweig mitarbeit/popolupo-w5h-kachelwand); erste Fassung 29.11. nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
+Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand und den eigenen Seiten Vorstand, Presse und Post (Zweig mitarbeit/popolupo-w5h-kachelwand); erste Fassung 29.11. nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
 
 **Wozu:** Du hast am 29.11. entschieden, die Oberfläche neu zu bauen (PLAN §4, Welle 5b): hell, jede Ansicht eine gezeichnete Szene mit anklickbaren Dingen. Beim Umbau Ansicht für Ansicht braucht jede Bedienung von heute einen Platz in der Szene, sonst geht Spielmechanik verloren. Diese Liste ist die Prüfliste dafür. Sie legt keinen Look fest. Die Look-Studie „Büro als Szene“ baut der Tester (Testprotokoll).
 
@@ -14,7 +14,10 @@ Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand (Zweig mitarbeit/popo
 
 | Ansicht | Bedienungen direkt | über Helfer (Helfer: Bedienungen) |
 |---|---|---|
-| V.buero (ansichten.js) | acceptOffer, declineOffer, gegenAngebot, openP, pickSponsor, ruecktrittFragen | bieterKnoepfe: bieterRunde; budgetGespraechText: budgetGespraech; deadlineKarte: openP; exklusivText: exklusivInterview; gespraechswunschKarte: openP; kachelwand: kachelOeffnen; kartenKarte: karteWaehlen; kiAbwerbenKarte: kiAbwerbenAntwort; lizenzKarte: lizenzKarteZu, lizenzMerken; lizenzMerkKarte: lizenzMerken, tab; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; nebenzielTauschText: nebenzielTauschen; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus; sportgerichtKarte: sgAnnehmen, sgEinspruch; trainerKarte: showLizenz; vereinsstrafeKarte: vereinsstrafe; verlegungKarte: spielVerlegen; vorbereitungKarte: tab; wahlEmpfText: wahlEmpfehlen; werbungAngebotsKarte: pickWerbung, sponsorenTag, stadionBehalten, werbungVerhandlungOeffnen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
+| V.buero (ansichten.js) | acceptOffer, declineOffer, gegenAngebot, pickSponsor | bieterKnoepfe: bieterRunde; bueroSzene: szeneKlick; deadlineKarte: openP; exklusivText: exklusivInterview; gespraechswunschKarte: openP; kachelwand: kachelOeffnen; kartenKarte: karteWaehlen; kiAbwerbenKarte: kiAbwerbenAntwort; lizenzKarte: lizenzKarteZu, lizenzMerken; lizenzMerkKarte: lizenzMerken, tab; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; nebenzielTauschText: nebenzielTauschen; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus; sportgerichtKarte: sgAnnehmen, sgEinspruch; trainerKarte: showLizenz; vereinsstrafeKarte: vereinsstrafe; verlegungKarte: spielVerlegen; vorbereitungKarte: tab; werbungAngebotsKarte: pickWerbung, sponsorenTag, stadionBehalten, werbungVerhandlungOeffnen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
+| V.vorstand (ansichten.js) | – | budgetGespraechText: budgetGespraech; lzHinweis: lizenzAuto; nebenzielTauschText: nebenzielTauschen; saisonzielKarte: ruecktrittFragen; wahlEmpfText: wahlEmpfehlen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
+| V.presse (ansichten.js) | – | exklusivText: exklusivInterview; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus |
+| V.post (ansichten.js) | – | letztesSpielKarte: openP |
 | V.kader (ansichten.js) | openP | euListeKarte: euListeUmschalten; lzHinweis: lizenzAuto; verletztenKarte: medFrueher, medSpritzen, medZweite, openP |
 | V.aufst (ansichten.js) | autoXI, setEin, setEinstellung, setForm, setSlot, setStil, setTac | lzHinweis: lizenzAuto; rolleWahl: setRolle; schuetzenKarte: setSchuetze; vorschlagAufstellungKarte: autoXI, vorschlagSchalten |
 | V.tabelle (ansichten.js) | openP | – |
@@ -42,7 +45,7 @@ Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand (Zweig mitarbeit/popo
 | openZ (zweite.js) | closeOv, zweiteAufruecken, zweiteVerkaufen | lzHinweis: lizenzAuto |
 | pkZeigen (presse.js) | closeOv, pkAntwort | – |
 | renderConf (fenster.js) | closeConf | confFrame: confEnd, confSpeed |
-| renderStart (start.js) | dateiWaehlen, importSave, loadLocal, newGame | dateiFeld: ladeDatei |
+| renderStart (start.js) | dateiWaehlen, importSave, loadLocal, menu, newGame | dateiFeld: ladeDatei |
 | ruecktrittFragen (vorstand.js) | closeOv, ruecktritt | – |
 | showFired (fenster.js) | confirmNew, takeJob | mitnehmenText: mitnehmenWahl |
 | showLizenz (lizenz.js) | closeOv, lizenzAbschalten, lizenzAllesSelbst, lizenzAuto, lizenzHolen | – |

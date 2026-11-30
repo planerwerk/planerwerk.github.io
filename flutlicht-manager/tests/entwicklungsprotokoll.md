@@ -290,6 +290,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 30.11.2026: W5h2 eigene Seiten Vorstand, Presse und Post (Zweig `mitarbeit/popolupo-w5h-kachelwand`, im Alpha-Zweig)
+
+- Die Kacheln Vorstand, Presse und Post öffnen jetzt eigene Seiten (`V.vorstand`, `V.presse`, `V.post`). Saisonziel, Präsident, Wahl, Vertrag, Budgetgespräch und Rücktritt (`saisonzielKarte`) und die Beziehungen stehen beim Vorstand, Medien und Gerüchte bei der Presse, alle Nachrichten und die Noten des letzten Spiels (`letztesSpielKarte`) bei der Post.
+- Im Büro bleiben unter der Wand nur Karten, die jetzt eine Entscheidung brauchen. Eine wartende Pressekonferenz oder ein Interview am Spielfeldrand steht weiter auch im Büro, Zielgespräch und Zwischenbilanz ebenso.
+- Zahlen am Rand: Presse bei wartender Pressekonferenz, Post mit den Nachrichten von heute. „Alle Nachrichten“ in der Übersicht öffnet die Post. Die Lernstufen führen bei Zielgespräch und Rücktritt zum Vorstand, bei den Pressekonferenzen zur Presse.
+- Funktionsinventar neu erzeugt: Alle Bedienungen sind noch da, nur an neuem Ort. Die Tests kennen die drei Seiten. Der Rauchtest auf GitHub ruft sie mit auf, weil er alle Ansichten durchgeht.
+- Der Rauchtest lief für 74ef144 auf GitHub mit 138 Prüfungen ohne Problem.
+
 ### 30.11.2026: W5h Kachelwand im Spiel (Zweig `mitarbeit/popolupo-w5h-kachelwand`, auf alpha b666cf5)
 
 - **Was du siehst:**

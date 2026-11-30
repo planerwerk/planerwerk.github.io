@@ -64,10 +64,10 @@ const KACHELWAND=[
       wohin:()=>S.sponsOffers?{tab:'buero',anker:'Trikotsponsor'}:werbungAusstehend()?{tab:'buero',anker:'Werbeflächen'}:null},
     {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
     {id:'fans',name:'Fans',tab:'stadion',anker:'Fans',ber:['fangespraech']},
-    {id:'vorstand',name:'Vorstand',tab:'buero',anker:'Saisonziel',ber:['zielgespraech','ruecktritt']}]],
+    {id:'vorstand',name:'Vorstand',tab:'vorstand',ber:['zielgespraech','ruecktritt']}]], /* eigene Seiten Vorstand, Presse, Post seit W5h2 */
   ['Medien','g-medien',[
-    {id:'presse',name:'Presse',tab:'buero',anker:['Medien','Antrittspressekonferenz','Pressekonferenz'],ber:['presse']}, /* mit wartender Pressekonferenz heißt die Karte nach ihr (Prüfung HJ3) */
-    {id:'post',name:'Post',tab:'buero',anker:'Nachrichten'}]]
+    {id:'presse',name:'Presse',tab:'presse',ber:['presse']},
+    {id:'post',name:'Post',tab:'post'}]]
 ];
 const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)));
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
@@ -77,6 +77,8 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
   if(id==='medizin')return sq.filter(p=>p.inj>0).length;
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
+  if(id==='post')return S.news.filter(n=>n.w===datumKurz(S.tag)).length; // Nachrichten von heute
+  if(id==='presse')return S.pk||ifrOffen()?1:0; // wartende Pressekonferenz oder Interview am Spielfeldrand
   if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
   return 0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
