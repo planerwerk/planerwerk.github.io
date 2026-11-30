@@ -52,6 +52,30 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 32, Teil 1, 30.11.2026 mittags: Schnellprüfung der Oberfläche auf popolupo-alpha 3754835 (Kachelwand, Szene, eigene Seiten, Papier, erste Bilder)
+
+Der Nutzer wollte gleich installieren. Darum zuerst die Oberfläche, einzeln nacheinander, in einer Kopie, am Zweig nichts geändert. Der volle Lauf 32 folgt als Teil 2. Die Claude-Zweige stehen jetzt auf 3754835 (vorgespult).
+
+| Test | Ergebnis |
+|---|---|
+| `code`, `ansichten-rauch` (156 Prüfungen) | ✓ |
+| `ui-lernstufen`, `offline`, `ui-sicherung`, `live-neuladen`, `seed` | ✓ |
+| `desktop` (App startet, Datei, Neustart, große Stände, kaputte Datei) | ✓ |
+| `ui-zugang` | 1 ✗ (T32.1) |
+| `ui-zwei-saisons` | 2 ✗ (T32.2, T32.3) |
+
+Befunde:
+- **T32.1 (neu, Barrierefreiheit), `ui-zugang`:** „axe Ansicht Kader (kräftig, 115 %): scrollable-region-focusable (serious, 1×)“. Ein waagrecht scrollbarer Bereich im Kader ist mit der Tastatur nicht erreichbar, vermutlich der Rahmen um die Tabelle bei großer Schrift. Vorschlag: `tabindex="0"` und ein `aria-label` am scrollbaren Rahmen. Alle anderen Ansichten und Größen sind ohne schweren Verstoß.
+- **T32.2 (neu, Anzeige), „Nach Neuladen anderer Stand“ am 27.9.2026:** In zwei Läufen gleich. Mit einer Ausgabe im Test ist der einzige Unterschied `S.postGesehen` (218 im Speicher, 209 nach dem Neuladen).
+  - Das Öffnen der Post setzt den Zähler im Spielstand, gespeichert wird er erst beim nächsten Speichern. Lädt man vorher neu, zählen 9 schon gelesene Nachrichten wieder als neu.
+  - Nur die Zahl an der Post-Kachel ist falsch, sonst nichts. Vorschlag: nach dem Setzen speichern, oder den Zähler wie die Darstellung nur im Browser merken.
+- **T32.3 (Test, erklärt T31.5), „TESTFEHLER page.selectOption: Timeout“ am Sa 18.12.2027 (W24, Verträge verlängern):** wieder an genau diesem Tag, in der Wiederholung nicht.
+  - Ursache gefunden: Der Test nimmt `squad(S.my).filter(p=>p.ct<=1&&!p.wech)`. Darin stehen auch Spieler, die dein Verein ausgeliehen hat (`p.leihe`, `p.team===S.my`).
+  - Ihre Spielerkarte zeigt zu Recht nur „Leihe“ statt „Vertrag“ (der Vertrag liegt beim anderen Verein), also gibt es kein `#ext`. Nachgestellt in einer Kopie: eigener Spieler mit Feld, Leihspieler im Kader und im Filter, aber ohne Feld.
+  - Ob ein Leihspieler im Kader ist, hängt am Verlauf (Jobwechsel, Live oder Sofort per Zufall im Test). Darum nur manchmal.
+  - Vorschlag: im Filter `&&!p.leihe` ergänzen. Am Spiel ist nichts falsch.
+- Die vier KI-Bilder (Training, Ärzte, Presse, Vorstand) habe ich angesehen: einheitlicher, heller Stil, keine Logos, keine Schrift zu sehen.
+
 ## Alpha-Check, 29.11.2026: die Windows-App wie ein neuer Spieler (Stand 5fd554f)
 
 Der Nutzer will bald selbst eine Alpha testen. Deshalb habe ich die App-Hülle (Electron, `desktop/`) unter Linux gestartet und wie ein neuer Spieler bedient: Startbildschirm, neue Karriere mit den Standard-Einstellungen (Lernstufen an, Werder Bremen, Seed 2911), alle Ansichten, dann eine ganze Saison mit Live-Spielen bis zum Saisonwechsel. Dazu kamen ein Überlauf-Finder in drei typischen Windows-Größen (1280×720, 1536×864, 1920×1080, „Alles frei“, alle Ansichten und die Spielerkarte) und das helle Thema. Skripte und Bilder liegen nur in meiner Kopie, am Zweig ist nichts geändert.
