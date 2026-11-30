@@ -290,6 +290,29 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 30.11.2026: W5h Kachelwand im Spiel (Zweig `mitarbeit/popolupo-w5h-kachelwand`, auf alpha b666cf5)
+
+- **Was du siehst:**
+  - Das Vereinsschild oben hat einen Abreißkalender (Klick öffnet den Kalender). Ganz rechts liegen die Diskette (Spielstand) und das Zahnrad (Einstellungen).
+  - Im Büro stehen die Trainerkarte (Klick zeigt die Lernstufen), heute und das nächste Spiel mit der Wochenleiste. Darunter folgt die Kachelwand mit 21 Bildkacheln in vier Farbgruppen, danach wie bisher die Übersicht und die Karten.
+  - Jede andere Ansicht beginnt mit „◀ Büro“ und einer Schnellwahl. Die Reiter sind weg.
+  - Einzelheiten stehen in K35b §14.
+- **Zuordnung (vorläufig):** Die Kacheln öffnen die heutigen Ansichten, wo nötig gleich die passende Karte. Ärzte führen zu den Verletzten, Nachwuchs zur Jugendarbeit, Testspiele, Europapokal, Sponsoren & TV, Fans, Vorstand zum Saisonziel, Presse zu den Medien und Post zu den Nachrichten. Der Sprung geht nach dem Anfang der Überschrift (`ankerZeigen`), die Karte bekommt den Fokus.
+- **Schloss:** Eine Kachel ist gesperrt, wenn noch keiner ihrer Bereiche frei ist, und zeigt dann „ab …-Lizenz“. Sie öffnet trotzdem, zum Ansehen.
+- **Zahlen am Rand:** Angebote bei Transfers, Verletzte bei den Ärzten, unzufriedene Spieler bei der Kabine.
+- **Einstellungen und Spielstand getrennt:**
+  - `menu()` zeigt den Spielstand: Sichern, Laden, Code, Karriere, Fehlermeldung, neues Spiel.
+  - `menu('einst')` zeigt die Einstellungen: Schrift, Größe, Animationen, Klang, eigene Wappen, Erinnerungen, Meldungsdichte, neue Regeln und Lernstufen.
+  - Der Stumm-Knopf ist entfallen, stumm schaltet die Taste M.
+  - Die Themenwahl ist entfallen: nur noch hell, ein altes „dunkel“ gilt als hell.
+- **Schriften:** Nunito, Lilita One und Kalam liegen eingebettet in `css/schriften-hell.css`, je latin und latin-ext, Lizenzen in `schrift/`. Die Anzeigetafel bleibt in Flutlicht Display.
+- **Tests umgestellt, nicht gelaufen:**
+  - ui-zugang: Kachelwand, Sprung „Ärzte“, „◀ Büro“, Abreißkalender, Einstellungen mit Schrift und Größe, Klang über die Einstellungen und die Taste M, altes „dunkel“.
+  - ui-lernstufen, ui-zwei-saisons: `tabClick` klickt jetzt die Kacheln, die Erinnerungen liegen am Zahnrad.
+  - offline: sechs Schriften.
+- **Prüfungen:** Statische Prüfungen sauber (Klammern, Kommentar-Wächter, doppelte Deklarationen, Aufrufe, Schlüsselwörter, Testzugriff, Platzhalter, Dubletten, Karten). Regelpfade 3 und Testnamen 1 wie bisher. Das Funktionsinventar ist neu erzeugt, keine Bedienung ist verloren. Lesende Prüfung HJ läuft.
+- **Bitte an den Tester:** `node tests/ui-zugang.js`, `tests/ui-lernstufen.js`, `tests/ui-zwei-saisons.js`, `tests/offline.js`, dazu einmal per Hand durch alle Kacheln. Bitte achten auf Kontrast der weißen Beschriftung auf den Kacheln, auf das Vereinsschild bei schmalem Fenster und auf die Größe 130 %.
+
 ### 30.11.2026: Rückmeldung des Nutzers zur Look-Studie, Studie angepasst (Zweig `mitarbeit/popolupo-alpha`)
 
 - **Entscheidung des Nutzers** (direkt an popolupo, 30.11.):

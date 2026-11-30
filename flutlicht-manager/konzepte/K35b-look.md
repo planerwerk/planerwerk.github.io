@@ -1,6 +1,6 @@
 # K35b – Look und Stil
 
-Status: **Entwurf** (8. November 2026), nach „weiter, entscheide du“. Vorläufige Entscheidungen stehen in Abschnitt 12. **Neu ausgerichtet am 25.11.2026** nach deiner Vorgabe (Abschnitt 13): kein Retro-Zwang, vertraut und intuitiv, Kacheln, eigene Schrift. Abschnitt 13 geht den Abschnitten 1 bis 12 vor, wo sie sich widersprechen.
+Status: **Entwurf** (8. November 2026), nach „weiter, entscheide du“. Vorläufige Entscheidungen stehen in Abschnitt 12. **Neu ausgerichtet am 25.11.2026** nach deiner Vorgabe (Abschnitt 13). **Kachelwand am 30.11.2026** nach deiner Abnahme der Look-Studie (Abschnitt 14): kein Retro-Zwang, vertraut und intuitiv, Kacheln, eigene Schrift. Abschnitt 13 geht den Abschnitten 1 bis 12 vor, wo sie sich widersprechen.
 Hängt ab von: K35a (Bedienkonzept, Regler) · Wird gebraucht von: –
 
 ## 1. Ziel und Spielgefühl
@@ -153,6 +153,41 @@ Keine in `regeln.js`. Farben und Abstände als CSS-Variablen in `css/spiel.css`.
 4. **W5d Eigene Schrift:** Zeichen entwerfen, TrueType erzeugen, einbinden. ✅ **W5d1 Ziffern** (25.11., ohne Testlauf): `schrift/schrift.pl` baut aus Strichskeletten (Strich 14, Radius 20, Gehrung bis 2) eine TrueType-Datei `schrift/FlutlichtDisplay.ttf` (4,5 KB, Ziffern, : . , - + / %, Minus, Leerzeichen) und `css/schrift.css` mit der Schrift als data-URL (lädt auch über file://). Die Anzeigeschrift des Spiels nimmt sie zuerst, per unicode-range nur für Ziffern und Zahlzeichen; Buchstaben kommen weiter aus Saira Condensed. Das Skript prüft sich selbst (Prüfsummen, Tabellenlängen, Zeichenzuordnung). ✅ **W5d2 Großbuchstaben** (25.11.): A bis Z mit Ä Ö Ü (O und Q breiter als die Null, M und W breiter). Sie gelten über die zweite Familie „Flutlicht Versal“ (dieselbe Datei, andere unicode-range) nur für Text in Versalien: Hauptknöpfe (`.go`) und Titel (`.logo`). ✅ **W5d3 Kleinbuchstaben** (25.11.): a bis z mit ä ö ü ß, €, Klammern, ! ? · – (85 Zeichen, 18 KB; x-Höhe 504, Rundungen Radius 16). Seitdem ist „Flutlicht Display“ die Anzeigeschrift für alle Überschriften, Kennzahlen und Knöpfe; fehlende Zeichen nimmt der Browser einzeln aus Saira Condensed, die Zwischenlösung „Flutlicht Versal“ entfällt. ✅ **W5d4 Kerning** (26.11., vorläufig): 53 Paare als kern-Tabelle (T, V, W, Y, F vor runden Kleinbuchstaben, Punkt und Komma nach offenen Formen, L vor T V W Y; Umlaute wie ihr Grundbuchstabe). Die eckigen Großbuchstaben mit senkrechten Seiten (A, H, O) brauchen keins. ✅ **W5d5 Satzzeichen** (26.11.): deutsche Anführungszeichen „…“ und ‚…‘, Apostroph ’, gerade ' und ", Semikolon und Gleichheitszeichen (95 Zeichen, 19 KB). Offen: Feinschliff nach Blick auf echte Ansichten.
 5. **W5e Artwork, Ladebildschirme, Sequenzen** (K39) und **W5f Audio** (K41).
 6. Erst nach dem ersten Testlauf des Testers zusammenführen, damit Fehler der Mechanik und der Oberfläche getrennt bleiben.
+
+## 14. Kachelwand (Welle 5b, 30.11.2026, deine Abnahme, Umsetzung popolupo)
+
+Am 29.11. hast du den dunklen Kachel-Look aus Abschnitt 13 verworfen („Excel in dunkel“, „hell, viele Bilder, BMH als grobes Vorbild“). Der Tester hat dazu die Look-Studie `konzepte/look-hell/buero.html` gebaut: Variante A „Kachelwand mit Bildkacheln“ und Variante B „Büro als gezeichnete Szene“.
+
+### 14.1 Deine Entscheidung (30.11.)
+
+- Die Kachelwand gefällt, die Farben „sehr gut“, „sonst kann man das absolut so lassen“.
+- Das Büro als Szene gefällt auch: **beide behalten, der Spieler wählt** (Einstellung „Ansicht des Büros“). Grundeinstellung ist die Kachelwand (vorläufig). Die Szene kommt als zweiter Schritt, bis dahin gibt es die Einstellung noch nicht.
+- Kacheln etwas größer. Speichern und Einstellungen als Diskette und Zahnrad oben in der Ecke, nicht als Kacheln.
+- Schrift „eventuell nicht fett, Geschmackssache“: Überschriften schlicht (Nunito), kräftig (Lilita One) wählbar.
+- Das Bild für den Trainerstab war nicht zu verstehen: neu gezeichnet (zwei Trainer, Klemmbrett, Pfeife).
+
+### 14.2 Aufbau (umgesetzt 30.11., ohne Testlauf)
+
+- **Vereinsschild** oben: Wappen, Verein, Trainer, Liga und Platz, Abreißkalender (Klick öffnet den Kalender), Kasse und Vorstand, der gelbe Knopf „Tag beenden“, ganz rechts **Diskette** (Spielstand: sichern, laden, Code, Karriere, Fehlermeldung, neues Spiel) und **Zahnrad** (Einstellungen: Schrift, Größe 100/115/130 %, Animationen, Klang, eigene Wappen, Erinnerungen, Meldungsdichte, neue Regeln, Lernstufen). Den Stumm-Knopf gibt es nicht mehr, stumm schaltet die Taste M.
+- **Büro:** Trainerkarte (Gesicht aus dem Namen, Lizenz; Klick zeigt die Lernstufen), daneben heute und das nächste Spiel mit der Wochenleiste. Darunter die **Kachelwand** mit 21 Bildkacheln in vier Farbgruppen:
+  - Mannschaft (grün): Kader, Aufstellung, Taktik, Training, Kabine, Trainerstab, Ärzte, Nachwuchs;
+  - Spielbetrieb (blau): Tabelle, Spielplan, DFB-Pokal, Europapokal (nur wenn der Europapokal läuft), Statistik, Testspiele;
+  - Verein (orange): Transfers, Verträge, Finanzen, Sponsoren, Stadion, Fans, Vorstand;
+  - Medien (rot): Presse, Post.
+  - Darunter wie bisher die Übersicht in Kacheln und die Karten mit Entscheidungen und Nachrichten.
+- **Kacheln führen in die Ansichten, die es schon gibt**, wo nötig gleich zur passenden Karte (Ärzte zu den Verletzten im Kader, Nachwuchs zur Jugendarbeit, Testspiele, Europapokal, Sponsoren, Fans, Vorstand, Presse, Post). Eigene Seiten für Ärzte, Nachwuchs, Fans, Presse und Post folgen beim Umbau Ansicht für Ansicht.
+- **Zahlen am Rand** der Kachel, wenn etwas wartet: Angebote (Transfers), Verletzte (Ärzte), unzufriedene Spieler (Kabine).
+- **Schloss nach den Lernstufen:** gesperrt ist eine Kachel, wenn noch keiner ihrer Bereiche frei ist (`REGELN.lizenz.bereiche`), mit „ab C-Lizenz“ und so weiter. Sie öffnet ihre Ansicht trotzdem zum Ansehen, dort sagen die Hinweise wie bisher, wer es erledigt.
+- **Jede andere Ansicht** beginnt mit „◀ Büro“, ihrem Namen und (ab 900 Pixel Breite) einer Schnellwahl mit kleinen Bildern. Die Reiterleiste ist entfallen.
+- **Farben:** nur noch hell (Grund #e6f4f8, Schrift #23314a, kräftige dunkle Kanten und Schatten, Knopf „Tag beenden“ gelb). Ein im Browser gespeichertes „dunkel“ gilt als hell. Die Anzeigetafel im Live-Spiel bleibt dunkel und in der eigenen Schrift Flutlicht Display.
+- **Schriften:** Nunito (Text, schlichte Überschriften), Lilita One (kräftige Überschriften), Kalam (Handschrift), eingebettet in `css/schriften-hell.css` (SIL OFL, Lizenztexte in `schrift/`), keine Verbindung zu Google Fonts.
+- **Code:** `js/kachelwand.js` (Bilder, Wand, Trainerkarte, Kopf der Ansichten, Sprung zur Karte), `hdr()` und `render()` in `js/ansichten.js`, `menu()` und `einstellungen()` in `js/fenster.js`, Farben und Bausteine in `css/spiel.css`. Prüfliste aller Bedienungen: `konzepte/_funktionsinventar.md` (neu erzeugt, keine Bedienung verloren außer dem Stumm-Knopf und der Themenwahl).
+
+### 14.3 Nächste Schritte (vorläufig)
+
+1. Ansicht für Ansicht im hellen Stil: eigene Seiten für Ärzte, Nachwuchs, Fans, Presse und Post, Tabellen auf „Papier“ und so wenige wie möglich.
+2. Büro als Szene (Variante B) als zweite Ansicht, wählbar unter dem Zahnrad.
+3. Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen.
 
 ## Quellen
 
