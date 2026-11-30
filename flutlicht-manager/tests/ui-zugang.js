@@ -10,6 +10,9 @@ let AXE=null;try{AXE=require('axe-core');}catch(e){hinweise.push('axe-core fehlt
 (async()=>{
 const b=await chromium.launch();const pg=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
 pg.on('pageerror',e=>probleme.push('JS: '+e.message));
+// Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab'};
+const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
 await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
 // axe-core in die Seite laden und prüfen. Rückgabe: Verstöße [{id, impact, n, help}]
 const axeLauf=async wo=>{if(!AXE)return;if(typeof AXE.source!=='string'){hinweise.push('axe-core ohne axe.source, Prüfung übersprungen');AXE=null;return;}
@@ -24,19 +27,27 @@ const schrift=await pg.evaluate(async()=>{try{const f=await document.fonts.load(
 pruef(schrift==='loaded','Schrift: Flutlicht Display lädt',schrift);
 // Karriere wie in tests/ui-zwei-saisons.js: Freiburg, ohne Lernstufen, fester Seed
 await pg.selectOption('#club',{label:'SC Freiburg'});await pg.selectOption('#lernstufen','0');await pg.fill('#mgr','Testtrainer');await pg.click('summary:text-is("Erweitert")');await pg.fill('#seed','4711');await pg.click('text=Anpfiff zur Karriere');
-for(const t of TABS){await pg.click(`.tabs button:text-is("${t}")`);await axeLauf('Ansicht '+t);}
-// Büro als Kachelfläche (K35b §13.2, W5c): große Kachel „Heute“, mindestens neun Kacheln, keine mit undefined oder NaN, Link „Ganze Tabelle“ führt zur Tabelle
-await pg.click('.tabs button:text-is("Büro")');
-const kb=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')];return{n:k.length,gross:!!document.querySelector('.kacheln .k-gross'),kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).map(x=>x.getAttribute('aria-label'))};});
-pruef(kb.n>=9&&kb.gross,'Büro: Kachelfläche mit großer Kachel und mindestens neun Kacheln',kb.n);
+for(const t of TABS){await tabClick(t);await axeLauf('Ansicht '+t);}
+// Büro als Kachelwand (Welle 5b, 30.11.): Trainerkarte, mindestens 20 Bildkacheln mit Namen, darunter die Übersicht in mindestens neun Kacheln, nirgends undefined oder NaN
+await tabClick('Büro');
+const kb=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')],b=[...document.querySelectorAll('.bks .bk')];return{n:k.length,bk:b.length,trainer:!!document.querySelector('.oben .trainer'),
+  ohneName:b.filter(x=>!x.getAttribute('aria-label')).length,kaputt:k.concat(b).filter(x=>/undefined|NaN/.test(x.textContent+(x.getAttribute('aria-label')||''))).map(x=>x.getAttribute('aria-label'))};});
+pruef(kb.bk>=20&&!kb.ohneName&&kb.trainer,'Büro: Kachelwand mit mindestens 20 Bildkacheln (jede mit Namen) und Trainerkarte',`${kb.bk} Bildkacheln`);
+pruef(kb.n>=9,'Büro: Übersicht mit mindestens neun Kacheln',kb.n);
 pruef(!kb.kaputt.length,'Büro: keine Kachel mit undefined oder NaN',kb.kaputt.join(', ')||null);
 await pg.click('.kachel button.k-link:has-text("Ganze Tabelle")');pruef(await pg.evaluate(()=>TAB==='tabelle'),'Büro: Der Link „Ganze Tabelle“ öffnet die Tabelle');
+// Kachel mit Sprungziel: „Ärzte“ öffnet den Kader bei den Verletzten, der Fokus liegt auf der Karte; „◀ Büro“ führt zurück; der Abreißkalender öffnet den Kalender
+await tabClick('Büro');await pg.click('.bk[data-nav="medizin"]');
+const arzt=await pg.evaluate(()=>{const c=document.activeElement&&document.activeElement.closest('.card'),h=c&&c.querySelector('h2,h3');return{tab:TAB,karte:h?h.textContent.trim():''};});
+pruef(arzt.tab==='kader'&&arzt.karte.startsWith('Verletzte'),'Kachelwand: „Ärzte“ springt zu den Verletzten im Kader',JSON.stringify(arzt));
+await pg.click('.akopf .zurueck');pruef(await pg.evaluate(()=>TAB==='buero'),'Kachelwand: „◀ Büro“ führt zurück ins Büro');
+await pg.click('header .kal');pruef(await pg.evaluate(()=>TAB==='kalender'),'Vereinsschild: Der Abreißkalender öffnet den Kalender');
 // Kacheln in Kader und Stab (W5c5), Aufstellung und Pokal (W5c6, 29.11., noch nie gelaufen): Kachelzeile oben, keine mit undefined oder NaN (im Pokal vor dem ersten Spiel zwei)
-for(const [name,mind] of [['Kader',4],['Stab',4],['Aufstellung',4],['Pokal',2]]){await pg.click(`.tabs button:text-is("${name}")`);
+for(const [name,mind] of [['Kader',4],['Stab',4],['Aufstellung',4],['Pokal',2]]){await tabClick(name);
   const kk=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')];return{n:k.length,kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).map(x=>x.getAttribute('aria-label'))};});
   pruef(kk.n>=mind&&!kk.kaputt.length,`${name}: Kachelzeile oben, keine Kachel mit undefined oder NaN`,`${kk.n} Kacheln${kk.kaputt.length?', kaputt: '+kk.kaputt.join(', '):''}`);}
-// Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über das Menü laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
-const mb=await pg.$('button:text-is("Menü")');
+// Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über die Einstellungen (Zahnrad) laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
+const mb=await pg.$('header button.einst');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
   if(fi){const kurz=await pg.evaluate(()=>myT().sh);
     await fi.setInputFiles({name:kurz+'.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64')});
@@ -44,7 +55,7 @@ if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneW
     pruef(await pg.evaluate(()=>!!document.querySelector('header .club img.wp')&&!JSON.stringify(S).includes('data:image')),'Eigene Wappen: Bild geladen, in der Kopfzeile, nicht im Spielstand');
     await pg.evaluate(()=>eigeneWappenLoeschen());
     pruef(await pg.evaluate(()=>!document.querySelector('header .club img.wp')&&!!document.querySelector('header .club svg.wp')),'Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her');}
-  else pruef(false,'Eigene Wappen: Das Menü hat die Auswahl');
+  else pruef(false,'Eigene Wappen: Die Einstellungen haben die Auswahl');
   await pg.evaluate(()=>closeOv());}
 // Sequenzen (K39 §3.4, W5e3): Torjubel mit Konfetti bei „an“, nichts bei „aus“, Konfetti verschwindet von selbst
 const seq=await pg.evaluate(async()=>{const warte=ms=>new Promise(r=>setTimeout(r,ms));sequenzSetzen('an');torSequenz(true,'#c8102e');const an=document.querySelectorAll('.konfetti i').length;
@@ -54,20 +65,21 @@ pruef(seq.an>=20&&seq.weg&&seq.aus,'Sequenzen: Konfetti bei „an“, verschwind
 const sw=await pg.evaluate(async()=>{const warte=ms=>new Promise(r=>setTimeout(r,ms));SAISON_GESEHEN=`${S.seed}|${S.season-1}`;saisonSequenz();const el=document.querySelector('.saisonwechsel');
   const da=!!el&&el.textContent.includes(String(S.season))&&getComputedStyle(el).pointerEvents==='none';await warte(3300);return{da,weg:!document.querySelector('.saisonwechsel')};});
 pruef(sw.da&&sw.weg,'Saisonwechsel: Tafel mit neuer Saison, klickdurchlässig, verschwindet von selbst',JSON.stringify(sw));
-// Klang (K41, W5f): Stumm-Knopf in der Kopfzeile und Taste M schalten um, die Wahl steht im Browser, nicht im Spielstand; alle Klänge laufen ohne Fehler
-const tonLabel=()=>pg.evaluate(()=>{const b=document.querySelector('header button.ton');return b?b.getAttribute('aria-label'):null;});
-const ton0=await tonLabel();await pg.click('header button.ton');const ton1=await tonLabel();
+// Klang (K41, W5f): Einstellungen (Zahnrad) und Taste M schalten um (den Stumm-Knopf im Kopf gibt es seit der Kachelwand nicht mehr), die Wahl steht im Browser,
+// nicht im Spielstand; alle Klänge laufen ohne Fehler
+const tonAn=()=>pg.evaluate(()=>klangEinst().an);
+const ton0=await tonAn();await pg.evaluate(()=>closeOv());await pg.click('header button.einst');await pg.click('.ovb input.klang-an');const ton1=await tonAn();await pg.evaluate(()=>closeOv());
 const tonAus=await pg.evaluate(()=>{try{return JSON.parse(localStorage.getItem(REGELN.klang.schluessel)).an===false&&!JSON.stringify(S).includes('flutlicht-klang');}catch(e){return false;}});
-await pg.evaluate(()=>document.body.focus());await pg.keyboard.press('m');const ton2=await tonLabel();
+await pg.evaluate(()=>document.body.focus());await pg.keyboard.press('m');const ton2=await tonAn();
 await pg.evaluate(()=>['klick','brief','pfiff','pfiff3','jubel','raunen'].forEach(a=>klang(a)));
-pruef(ton0==='Ton ausschalten'&&ton1==='Ton einschalten'&&tonAus&&ton2==='Ton ausschalten','Klang: Stumm-Knopf und Taste M schalten um, Wahl nur im Browser',`${ton0} → ${ton1} → ${ton2}`);
-await pg.click('.tabs button:text-is("Kader")');const zeile=await pg.$('tr.click');
+pruef(ton0===true&&ton1===false&&tonAus&&ton2===true,'Klang: Einstellungen und Taste M schalten um, Wahl nur im Browser',`${ton0} → ${ton1} → ${ton2}`);
+await tabClick('Kader');const zeile=await pg.$('tr.click');
 if(zeile){await zeile.click();await axeLauf('Spielerkarte');
   const fokus=await pg.evaluate(()=>{const a=document.activeElement;return !!a&&!!a.closest('.ovb');});pruef(fokus,'Fenster: Beim Öffnen liegt der Fokus im Fenster');
   await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt die Spielerkarte');}
 else hinweise.push('keine Kaderzeile zum Öffnen gefunden');
 // Tastatur: vom Seitenanfang mit Tab zu „Tag beenden“, jeder Fokus sichtbar und kein div ohne Rolle
-await pg.click('.tabs button:text-is("Büro")');await pg.evaluate(()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();window.scrollTo(0,0);const h=document.querySelector("header.top")||document.body;h.setAttribute("tabindex","-1");h.focus();h.removeAttribute("tabindex"); /* Startpunkt an den Seitenanfang: Nach blur() macht Chrome sonst an der zuletzt fokussierten Stelle weiter (T1.4) */});
+await tabClick('Büro');await pg.evaluate(()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();window.scrollTo(0,0);const h=document.querySelector("header.top")||document.body;h.setAttribute("tabindex","-1");h.focus();h.removeAttribute("tabindex"); /* Startpunkt an den Seitenanfang: Nach blur() macht Chrome sonst an der zuletzt fokussierten Stelle weiter (T1.4) */});
 let gefunden=false,schritte=0;const unsichtbar=[];
 for(;schritte<80&&!gefunden;schritte++){await pg.keyboard.press('Tab');const f=await pg.evaluate(()=>{const a=document.activeElement;if(!a||a===document.body)return null;const r=a.getBoundingClientRect();
     return{text:(a.innerText||a.value||a.getAttribute('aria-label')||'').trim().slice(0,40),tag:a.tagName,rolle:a.getAttribute('role'),sichtbar:r.width>0&&r.height>0};});
@@ -77,21 +89,25 @@ pruef(!unsichtbar.length,'Tastatur: jeder Fokus sichtbar, kein div ohne Rolle',u
 if(gefunden){const vor=await pg.evaluate(()=>S.tag);await pg.keyboard.press('Enter');await pg.waitForTimeout(150);
   const nach=await pg.evaluate(()=>({tag:S.tag,ov:!!document.getElementById('ov').innerHTML}));
   pruef(nach.tag!==vor||nach.ov,'Tastatur: Enter auf „Tag beenden“ geht weiter (oder öffnet den Vorbericht beziehungsweise eine Erinnerung)',`Tag ${vor} → ${nach.tag}${nach.ov?', Fenster offen':''}`);}
-// Menü: Fokus und Escape
-const menu=await pg.$('button:text-is("Menü")');if(menu){await pg.evaluate(()=>closeOv());await menu.click();await axeLauf('Menü');await pg.keyboard.press('Escape');
-  pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt das Menü');}
-// Darstellung (K35b §13.3, W5b): Standard dunkel; hell über das Menü, axe im hellen Thema; Wahl bleibt nach dem Neuladen; „Wie das Gerät“ folgt dem Gerät
-const grund=()=>pg.evaluate(()=>getComputedStyle(document.body).backgroundColor),thema=()=>pg.evaluate(()=>document.documentElement.getAttribute('data-thema'));
-pruef(await thema()===null&&await grund()==='rgb(14, 23, 38)','Darstellung: Standard ist dunkel (Flutlichtnacht)',await grund());
-if(menu){await pg.evaluate(()=>closeOv());await menu.click();const hell=await pg.$('input[name=thema][onchange*="hell"]');
-  if(hell){await hell.check();pruef(await thema()==='hell'&&await grund()==='rgb(243, 245, 248)','Darstellung: Das Menü schaltet auf hell',await grund());
-    await axeLauf('Menü (hell)');await pg.keyboard.press('Escape');
-    for(const t of ['Büro','Kader','Aufstellung','Tabelle','Finanzen']){await pg.click(`.tabs button:text-is("${t}")`);await axeLauf(`Ansicht ${t} (hell)`);}
-    await pg.reload();pruef(await thema()==='hell','Darstellung: Die Wahl bleibt nach dem Neuladen');
-    await pg.evaluate(()=>themaSetzen('system'));await pg.emulateMedia({colorScheme:'light'});pruef(await grund()==='rgb(243, 245, 248)','Darstellung: „Wie das Gerät“ folgt einem hellen Gerät',await grund());
-    await pg.emulateMedia({colorScheme:'dark'});pruef(await grund()==='rgb(14, 23, 38)','Darstellung: „Wie das Gerät“ folgt einem dunklen Gerät',await grund());
-    await pg.evaluate(()=>themaSetzen('dunkel'));pruef(await thema()===null,'Darstellung: zurück auf dunkel, ohne Attribut');}
-  else pruef(false,'Darstellung: Das Menü hat die Auswahl „Darstellung“');}
+// Spielstand (Diskette): Fokus und Escape
+const menu=await pg.$('header button.menue');if(menu){await pg.evaluate(()=>closeOv());await menu.click();await axeLauf('Spielstand');await pg.keyboard.press('Escape');
+  pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt den Spielstand');}
+else pruef(false,'Vereinsschild: Diskette für den Spielstand');
+// Darstellung (Welle 5b, 30.11.): nur noch hell (Grund #e6f4f8), ein altes „dunkel“ im Browser gilt als hell; Schrift und Größe am Zahnrad, beide bleiben nach dem Neuladen
+const grund=()=>pg.evaluate(()=>getComputedStyle(document.body).backgroundColor),attr=n=>pg.evaluate(n=>document.documentElement.getAttribute(n),n),zoom=()=>pg.evaluate(()=>document.documentElement.style.zoom);
+pruef(await attr('data-thema')===null&&await grund()==='rgb(230, 244, 248)','Darstellung: hell (Kachelwand)',await grund());
+const einst=await pg.$('header button.einst');
+if(einst){await pg.evaluate(()=>closeOv());await einst.click();await axeLauf('Einstellungen');
+  const kr=await pg.$(`.ovb .wahlreihe button[onclick^="schriftSetzen('kraeftig')"]`);
+  if(kr){await kr.click();pruef(await attr('data-schrift')==='kraeftig','Einstellungen: Schrift „kräftig“ gilt sofort');}else pruef(false,'Einstellungen: Auswahl der Schrift');
+  const gr=await pg.$(`.ovb .wahlreihe button[onclick^="groesseSetzen('115')"]`);
+  if(gr){await gr.click();pruef(await zoom()==='1.15','Einstellungen: Größe 115 % gilt sofort',await zoom());}else pruef(false,'Einstellungen: Auswahl der Größe');
+  await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt die Einstellungen');
+  for(const t of ['Büro','Kader','Aufstellung','Tabelle','Finanzen']){await tabClick(t);await axeLauf(`Ansicht ${t} (kräftig, 115 %)`);}
+  await pg.reload();pruef(await attr('data-schrift')==='kraeftig'&&await zoom()==='1.15','Darstellung: Schrift und Größe bleiben nach dem Neuladen');
+  await pg.evaluate(()=>{localStorage.setItem(REGELN.darstellung.schluessel,'dunkel');schriftSetzen('schlicht');groesseSetzen(100);});
+  pruef(await attr('data-thema')===null&&await attr('data-schrift')===null&&await zoom()===''&&await grund()==='rgb(230, 244, 248)','Darstellung: altes „dunkel“ gilt als hell, zurück auf schlicht und 100 %');}
+else pruef(false,'Vereinsschild: Zahnrad für die Einstellungen');
 await b.close();
 if(hinweise.length)console.log('\nHINWEISE\n'+hinweise.join('\n'));
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

@@ -1,64 +1,59 @@
-/* Layout: Anzeigetafel oben (Verein, Konto, Vorstand, Weiter), darunter Reiter, darunter Arbeitsfläche; Spieltag-Konferenz als Overlay.
-   Farben (K35b §13.3, W5b): dunkles Thema „Flutlichtnacht“ als Standard, helles Thema „Tageslicht“ mit data-thema="hell" am html-Element,
-   data-thema="system" folgt dem Gerät (Menü, Karte „Darstellung“, js/fenster.js). Die alten Namen bleiben, damit nichts anderes geändert werden muss:
-   night Grundfläche, turf Kachel, turf2 Knopf und Hover, chalk Text, mist gedämpfter Text, rule Linie, amber Aktion, ink Schrift auf der Aktion,
-   led Anzeigewerte der Regler, you dein Wert in Reglern, spur und spur2 die Regler-Spur, glow Leuchten (im hellen Thema aus),
-   tafel die Anzeigetafel im Live-Spiel (in beiden Themen dunkel). Im hellen Thema ist led seit dem Alpha-Check (AC10) dunkler, die Zahlen der Regler im Kopf waren zu blass. Alle Textfarben halten 4,5 : 1 auf night, turf und turf2. */
+/* Layout: Vereinsschild oben (Wappen, Verein, Abreißkalender, Kasse und Vorstand, „Tag beenden“, Diskette und Zahnrad), darunter das Büro als Kachelwand
+   oder eine Ansicht mit der Leiste „Zurück ins Büro“; Spieltag-Konferenz als Overlay.
+   Farben (Welle 5b, 30.11.2026, Entscheidung des Nutzers für die Look-Studie „Kachelwand“): nur noch hell, kräftige dunkle Kanten, Bildkacheln in fünf
+   Farbgruppen. Das dunkle Thema „Flutlichtnacht“ ist entfallen („Excel in dunkel“). Die alten Namen bleiben, damit nichts anderes geändert werden muss:
+   night Grundfläche, turf Karte, turf2 Knopf und Hover, chalk Text, mist gedämpfter Text, rule dünne Linie, kante dicke Kante und Schatten, amber Akzent
+   (Fokus, Links, Hervorhebung), ink Schrift auf amber, signal der gelbe Hauptknopf, led Anzeigewerte der Regler, you dein Wert in Reglern,
+   spur und spur2 die Regler-Spur, tafel die Anzeigetafel im Live-Spiel (bleibt dunkel). Alle Textfarben halten 4,5 : 1 auf night, turf und turf2.
+   Schrift: Nunito für alles, Überschriften wahlweise „schlicht“ (Nunito 700, Standard) oder „kräftig“ (Lilita One), Einstellung am Zahnrad
+   (data-schrift am html-Element, js/fenster.js). Handschrift auf Notizzetteln: Kalam. Alle drei liegen in css/schriften-hell.css. */
 :root{
-  --night:#0e1726; --turf:#17233a; --turf2:#1e2d48; --chalk:#eef2f8; --mist:#9fb0c8; --rule:#2a3b5a;
-  --amber:#ffc83d; --ink:#1a1300; --good:#3ecf8e; --warn:#ffb020; --bad:#ff6b6b; --blue:#5aa9ff;
-  --led:#ffc83d; --you:#7cc4ff; --spur:#0a1220; --spur2:#111b2c; --glow:rgba(255,255,255,.18); --glow-led:rgba(255,200,61,.4); --go-unter:.8;
+  --night:#e6f4f8; --turf:#ffffff; --turf2:#eef6fa; --chalk:#23314a; --mist:#4f5f78; --rule:#c6d5e2; --kante:#23314a;
+  --amber:#1f6fb3; --ink:#ffffff; --good:#13703e; --warn:#8f5200; --bad:#c22a2f; --blue:#0e6a87;
+  --signal:#ffc531; --signal-dunkel:#e0a400; --papier:#fffdf6; --notiz:#fff59d;
+  --led:#6b4500; --you:#0e6a87; --spur:#e3ebf1; --spur2:#d3dee8; --glow:transparent; --glow-led:transparent; --go-unter:1;
   --tafel:#070d17; --tafel-text:#eef2f8; --tafel-led:#ffc83d;
-  --f-disp:"Flutlicht Display","Saira Condensed","Arial Narrow",system-ui,sans-serif; /* eigene Schrift (css/schrift.css, W5d), was ihr fehlt, aus Saira */
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:dark;
+  --f-disp:"Nunito","Segoe UI",system-ui,sans-serif; --w-disp:700;
+  --f-body:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-hand:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  --f-tafel:"Flutlicht Display","Saira Condensed","Arial Narrow",system-ui,sans-serif; /* eigene Schrift (css/schrift.css, W5d) nur noch auf der Anzeigetafel */
+  color-scheme:light;font-synthesis:none;
 }
-:root[data-thema=hell]{
-  --night:#f3f5f8; --turf:#ffffff; --turf2:#eef2f7; --chalk:#141b26; --mist:#526077; --rule:#d5dce6;
-  --amber:#2563eb; --ink:#ffffff; --good:#0f7a54; --warn:#9a5800; --bad:#c92a2f; --blue:#0e7490;
-  --led:#6b4500; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:light){:root[data-thema=system]{
-  --night:#f3f5f8; --turf:#ffffff; --turf2:#eef2f7; --chalk:#141b26; --mist:#526077; --rule:#d5dce6;
-  --amber:#2563eb; --ink:#ffffff; --good:#0f7a54; --warn:#9a5800; --bad:#c92a2f; --blue:#0e7490;
-  --led:#6b4500; --you:#0e7490; --spur:#e6eaf0; --spur2:#d9dfe7; --glow:transparent; --glow-led:transparent; --go-unter:1;
-  color-scheme:light;
-}}
+:root[data-schrift=kraeftig]{--f-disp:"Lilita One","Nunito","Segoe UI",system-ui,sans-serif;--w-disp:400} /* Lilita One hat nur einen Schnitt */
 *{box-sizing:border-box}
 html,body{background:var(--night);color:var(--chalk)}
 body{margin:0;font-family:var(--f-body);font-size:15px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 48px}
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:var(--turf2);border:1px solid var(--rule);border-radius:6px;padding:7px 12px}
-button:hover{border-color:var(--mist)}
+button{cursor:pointer;background:#fff;border:2px solid var(--kante);border-radius:10px;padding:6px 12px;font-weight:700;box-shadow:0 2px 0 var(--kante)}
+button:hover{background:var(--turf2)} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-select,input,textarea{background:var(--night);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;max-width:100%}
+select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6px 8px;max-width:100%}
 textarea{width:100%;min-height:90px;font-size:12px}
-.go{background:var(--amber);color:var(--ink);border:0;font-family:var(--f-disp);font-weight:700;font-size:18px;letter-spacing:.04em;padding:9px 18px;text-transform:uppercase}
-.go:hover{filter:brightness(1.08)}
+.go{background:var(--signal);color:var(--kante);border:3px solid var(--kante);border-radius:16px;box-shadow:0 4px 0 var(--kante);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.01em;padding:8px 18px 7px;line-height:1.1}
+.go:hover{background:var(--signal);filter:brightness(1.05)}
 .wrap{max-width:1180px;margin:0 auto;display:grid;gap:14px}
 .wrap>*,.ovb>*{min-width:0}
-.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--turf);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:linear-gradient(#fff,#f3fafc);border:3px solid var(--kante);border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 var(--kante)}
 .club{display:flex;gap:10px;align-items:center;min-width:0}
-.cn{font-family:var(--f-disp);font-size:25px;font-weight:700;line-height:1.05}
-.sub{color:var(--mist);font-size:13px}
+.cn{font-family:var(--f-disp);font-size:27px;font-weight:var(--w-disp);line-height:1.05}
+.sub{color:var(--mist);font-size:13px;font-weight:700}
 .stats{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
-.stats b{font-family:var(--f-disp);font-size:21px;font-variant-numeric:tabular-nums}
+.stats b{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:24px;font-variant-numeric:tabular-nums}
 .neg{color:var(--bad)} .posv{color:var(--good)} .dim{color:var(--mist);font-size:13px}
 .meter{width:120px;height:8px;background:var(--night);border-radius:4px;overflow:hidden;margin-top:7px}
 .meter i{display:block;height:100%;background:var(--good)}
 .meter i.mid{background:var(--warn)} .meter i.low{background:var(--bad)}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
-.tabs button{white-space:nowrap;background:transparent;border-color:transparent;color:var(--mist);font-weight:600}
-.tabs button.on{color:var(--chalk);border-color:var(--rule);background:var(--turf)}
+.tabs button{white-space:nowrap;background:transparent;border-color:transparent;box-shadow:none;color:var(--mist);font-weight:700}
+.tabs button.on{color:var(--chalk);border-color:var(--kante);background:var(--turf)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;align-items:start}
 .wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media (max-width:820px){.wide{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--turf);border:1px solid var(--rule);border-radius:10px;padding:14px;min-width:0}
-h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.02em;margin:0 0 10px;text-wrap:balance;line-height:1.1}
-h2{font-size:23px} h3{font-size:18px}
+.card{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:14px;min-width:0;box-shadow:0 4px 0 var(--kante)}
+h2,h3{font-family:var(--f-disp);font-weight:var(--w-disp);letter-spacing:.01em;margin:0 0 10px;text-wrap:balance;line-height:1.1}
+h2{font-size:24px} h3{font-size:19px}
 p{margin:0 0 8px}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
@@ -100,8 +95,8 @@ table.fliess td{white-space:normal}
 .news small{color:var(--mist);margin-right:6px}
 .news .good{border-color:var(--good)} .news .bad{border-color:var(--bad)} .news .offer{border-color:var(--amber)} .news .tr{border-color:var(--blue)}
 .ov{position:fixed;inset:0;background:color-mix(in srgb,var(--night) 88%,transparent);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
-.ovb{background:var(--turf);border:1px solid var(--rule);border-radius:12px;padding:18px;width:min(1000px,100%);display:grid;gap:14px;min-width:0}
-.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--tafel);color:var(--tafel-text);border-radius:10px;padding:14px 16px;border:1px solid var(--rule)}
+.ovb{background:var(--night);border:3px solid var(--kante);border-radius:18px;padding:18px;width:min(1000px,100%);display:grid;gap:14px;min-width:0;box-shadow:0 6px 0 var(--kante)}
+.board,.sw-tafel,.clock,.score{--f-disp:var(--f-tafel)} /* Anzeigetafel in der eigenen Schrift (W5d) */ .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--tafel);color:var(--tafel-text);border-radius:10px;padding:14px 16px;border:1px solid var(--rule)}
 .board .t{font-family:var(--f-disp);font-size:clamp(17px,3.4vw,26px);font-weight:700;line-height:1.1}
 .board .t:last-child{text-align:right}
 .score{font-family:var(--f-disp);font-size:clamp(38px,8vw,56px);font-weight:800;color:var(--tafel-led);font-variant-numeric:tabular-nums;letter-spacing:.04em;text-align:center;text-shadow:0 0 22px rgba(255,200,61,.4)}
@@ -132,10 +127,10 @@ table.fliess td{white-space:normal}
 .zieh:active{cursor:grabbing}
 .phead{display:flex;gap:10px;align-items:center}
 .phead h2{margin:0;flex:1}
-.x{background:transparent;border:0;font-size:20px;line-height:1}
+.x{background:transparent;border:0;box-shadow:none;font-size:22px;line-height:1}
 .msg{color:var(--amber);min-height:1.4em;margin-top:8px}
 details summary{cursor:pointer;font-weight:600}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--amber);color:var(--ink);padding:9px 16px;border-radius:8px;font-weight:600;z-index:40;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--kante);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;max-width:calc(100% - 32px)}
 .start{max-width:620px;margin:5vh auto 0;display:grid;gap:18px}
 .logo{font-family:var(--f-disp);font-weight:800;font-size:clamp(48px,11vw,92px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 40px var(--glow)}
 .logo span{display:block;color:var(--amber);text-shadow:0 0 34px var(--glow-led)}
@@ -144,10 +139,10 @@ details summary{cursor:pointer;font-weight:600}
 .tagline{color:var(--mist);font-size:16px;margin:0}
 hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 /* Kalender (K01): Kalenderblatt in der Kopfzeile, Wochenleiste im Büro, Monatsansicht */
-.go small{display:block;font-family:var(--f-body);font-size:12px;font-weight:600;letter-spacing:0;opacity:var(--go-unter);margin-top:1px}
-.kal{display:grid;justify-items:center;min-width:86px;padding:4px 10px;border:1px solid var(--rule);border-top:5px solid var(--amber);border-radius:6px;background:var(--night);line-height:1.1}
-.kal span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
-.kal b{font-family:var(--f-disp);font-size:21px;font-variant-numeric:tabular-nums}
+.go small{display:block;font-family:var(--f-body);font-size:12px;font-weight:800;letter-spacing:0;opacity:var(--go-unter);margin-top:1px}
+.kal{display:grid;justify-items:center;min-width:90px;padding:0 0 3px;border:2px solid var(--kante);border-radius:8px;background:var(--papier);line-height:1.15;overflow:hidden;box-shadow:0 3px 0 var(--kante)} /* Abreißkalender, Klick führt zum Kalender */
+.kal span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)} .kal span:first-child{display:block;width:100%;text-align:center;background:#c22a2f;color:#fff;padding:2px 6px}
+.kal b{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;font-variant-numeric:tabular-nums;padding:2px 8px 0}
 .woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
 .wt,.kt{display:grid;gap:1px;align-content:start;padding:5px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--night);font-size:12px;min-width:0;text-align:center}
 .wt span,.kt>span{color:var(--mist);font-size:11px}
@@ -203,7 +198,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .tag.good{color:var(--good,#7bd88f)}
 /* Kacheln (K35b §13.2, W5c): Büro als Kachelfläche. 4 Spalten ab 1.100 px, 2 ab 600 px, darunter 1. Marken mit 10 % Farbton halten 4,5 : 1 in beiden Themen. */
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-flow:row dense}
-.kachel{background:var(--turf);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:148px}
+.kachel{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:148px;box-shadow:0 4px 0 var(--kante)}
 .k-gross{grid-column:span 2;grid-row:span 2}
 .k-breit{grid-column:span 2}
 .k-kopf{display:flex;align-items:center;gap:8px;color:var(--mist);min-width:0}
@@ -214,12 +209,12 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-marke.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .k-marke.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .k-marke.blue{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
-.k-wert{font-family:var(--f-disp);font-size:30px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.k-wert{font-family:var(--f-disp);font-size:30px;font-weight:var(--w-disp);line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .k-sub{color:var(--mist);font-size:13px}
 .k-trend{font-size:13px;font-weight:700}
 .k-trend.good{color:var(--good)} .k-trend.warn{color:var(--warn)} .k-trend.bad{color:var(--bad)}
-.k-link{margin-top:auto;align-self:flex-start;background:transparent;border:0;padding:6px 0;color:var(--amber);font-weight:700;font-size:13px}
-.k-link:hover{text-decoration:underline}
+.k-link{margin-top:auto;align-self:flex-start;background:transparent;border:0;box-shadow:none;padding:6px 0;color:var(--amber);font-weight:800;font-size:13px}
+.k-link:hover{text-decoration:underline;background:transparent}
 .k-tab{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .k-tab th{color:var(--mist);font-weight:600;font-size:12px;text-align:left;padding:2px 6px}
 .k-tab td{padding:4px 6px}
@@ -293,3 +288,51 @@ td .gs{vertical-align:middle;margin-right:6px;border-radius:6px}
 @keyframes flutAn{0%{opacity:0}55%{opacity:1}70%{opacity:.55}100%{opacity:1}}
 .stadion.still .st-an{animation:none}
 @media (prefers-reduced-motion:reduce){.stadion .st-an{animation:none}}
+/* ---------- Kachelwand (Welle 5b, 30.11.2026, Look-Studie konzepte/look-hell/buero.html, vom Nutzer abgenommen) ---------- */
+/* Diskette und Zahnrad oben rechts im Vereinsschild (Wunsch des Nutzers: keine Kacheln dafür) */
+.ecke{display:flex;gap:8px;align-self:flex-start}
+.rund{width:46px;height:46px;padding:4px;display:grid;place-items:center;border:3px solid var(--kante);border-radius:12px;box-shadow:0 3px 0 var(--kante);background:#fff}
+.rund svg{width:100%;height:100%;display:block}
+button.kal{cursor:pointer;font:inherit;color:inherit}
+button.kal:hover{background:var(--papier);filter:brightness(.98)}
+/* Büro oben: Trainerkarte und nächstes Spiel */
+.oben{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.trainer{display:grid;justify-items:center;align-content:center;gap:2px;min-width:130px;text-align:center;background:#fff;border:3px solid var(--kante);border-radius:14px;box-shadow:0 4px 0 var(--kante);padding:10px 14px}
+.trainer svg{width:78px;height:78px}
+.trainer b{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:18px;line-height:1.1}
+.trainer small{font-weight:800;color:var(--mist);font-size:12px}
+.naechstes{background:linear-gradient(#e9f7ff,#fff)}
+.naechstes .vs b{font-size:30px}
+@media (max-width:640px){.oben{grid-template-columns:minmax(0,1fr)}.trainer{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:12px}.trainer svg{grid-row:span 3;width:56px;height:56px}}
+/* Bildkacheln in fünf Farbgruppen; gesperrt (Lernstufe) grau mit Schloss, öffnen trotzdem die Ansicht zum Ansehen */
+.wand{display:grid;gap:10px}
+.legende{display:flex;flex-wrap:wrap;gap:8px}
+.legende span{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:15px;color:#fff;background:var(--g);border:3px solid var(--kante);border-radius:10px;padding:0 10px;box-shadow:0 3px 0 var(--kante)}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.bk{position:relative;display:grid;gap:5px;justify-items:center;align-content:start;padding:8px 7px 7px;color:#fff;background:linear-gradient(var(--g2),var(--g));border:3px solid var(--kante);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 var(--kante)}
+.bk:hover{background:linear-gradient(var(--g2),var(--g));filter:brightness(1.06);transform:translateY(-2px)}
+.bk:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 1px 0 var(--kante)}
+.bk .bild{width:100%;background:#fff;border:2px solid var(--kante);border-radius:8px;display:grid;place-items:center}
+.bk .bild svg{width:100%;max-width:112px;height:auto;display:block}
+.bk .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:19px;line-height:1.1;text-shadow:0 1px 0 rgba(35,49,74,.7)}
+:root[data-schrift=kraeftig] .bk .nm{text-shadow:0 2px 0 rgba(35,49,74,.55)}
+.bk .neu{position:absolute;top:-10px;right:-8px;background:#c22a2f;color:#fff;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:14px;border:2px solid var(--kante);border-radius:999px;min-width:26px;padding:0 6px;text-align:center}
+.bk.zu{filter:grayscale(1);opacity:.72}
+.bk.zu .schloss{position:absolute;top:6px;right:8px;font-size:14px}
+.bk .ab{font-size:12px;font-weight:800;line-height:1}
+.g-mannschaft{--g:#2e9e57;--g2:#5cc77f}.g-spiel{--g:#2f86d1;--g2:#62adf0}.g-verein{--g:#c46d0f;--g2:#f0a040}.g-medien{--g:#d4473d;--g2:#f07a6e}
+@media (max-width:640px){.bks{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.bk .nm{font-size:15px}}
+/* Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name, Schnellwahl mit kleinen Bildern */
+.akopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.akopf .zurueck{background:var(--signal);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:17px;padding:6px 14px;border-width:3px;border-radius:12px;box-shadow:0 3px 0 var(--kante)}
+.akopf h1{margin:0;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:26px;line-height:1.1;flex:1;min-width:0}
+.schnell{display:flex;flex-wrap:wrap;gap:6px}
+.schnell button{width:44px;height:38px;padding:2px;border-radius:9px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center}
+.schnell button svg{width:100%;height:100%;display:block;background:#fff;border-radius:5px}
+.schnell button[aria-current="page"]{outline:3px solid var(--signal-dunkel);outline-offset:2px}
+@media (max-width:900px){.schnell{display:none}}
+/* Einstellungen am Zahnrad */
+.wahlreihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wahlreihe button[aria-pressed="true"]{background:var(--signal)}
+/* Notizzettel in Handschrift */
+.hand{font-family:var(--f-hand);font-size:18px;line-height:1.35}

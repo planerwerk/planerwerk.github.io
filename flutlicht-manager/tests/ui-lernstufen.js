@@ -12,7 +12,9 @@ await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload(
 if(await pg.$eval('#lernstufen',e=>e.value)!=='1')note('Start: Lernstufen sind nicht voreingestellt');
 await pg.selectOption('#club',{label:'SC Freiburg'});await pg.fill('#mgr','Lerntrainer');await pg.click('summary:text-is("Erweitert")');await pg.fill('#seed','4711');await pg.click('text=Anpfiff zur Karriere');
 await pg.evaluate(PRUEFUNGEN);
-const tabClick=async t=>{await pg.click(`.tabs button:text-is("${t}")`);};
+// Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab'};
+const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
 const scan=async wo=>{const s=await pg.evaluate(()=>__scan());if(s)note(wo+': '+s);const e=await pg.evaluate(()=>__check());if(e.length)note(wo+' Daten: '+e.slice(0,3).join(' | '));};
 let L=await pg.evaluate(()=>S.lizenz);if(!L||!L.an||L.stufe!==1)note('Start: keine Lizenz Teamleiter');
 if(!(await pg.$('.lzchip')))note('Kopfzeile ohne Lizenz');if(await pg.evaluate(()=>!!S.sponsOffers))note('Sponsor nicht vom Verein gewählt');

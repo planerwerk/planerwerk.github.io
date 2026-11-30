@@ -57,9 +57,8 @@ function atmoStop(sofort){if(!KLANG_ATMO)return;const {c,q,g,j,lfo}=KLANG_ATMO;K
   [g,j].forEach(x=>{atmoHalten(x.gain,t);x.gain.setTargetAtTime(0.0001,t,tc);});try{q.stop(t+(sofort?0.5:3));lfo.stop(t+(sofort?0.5:3));}catch(x){}}
 // Nach Ton an, neuer Lautstärke oder Rückkehr in den Tab: Atmosphäre im laufenden Live-Spiel sofort nachführen, nicht erst beim nächsten Neuzeichnen (Prüfung GE3)
 const atmoNachziehen=()=>{try{if(typeof atmoNachfuehren==='function')atmoNachfuehren();}catch(x){}};
-// Knopf in der Kopfzeile (Stumm, Taste M) und Karte im Menü
-function klangKnopf(){const an=klangEinst().an;return`<button class="ton" onclick="klangUmschalten()" aria-label="${an?'Ton ausschalten':'Ton einschalten'}" title="${an?'Ton aus':'Ton an'} (Taste M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${an?'M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11':'M4 10v4h3l5 4V6L7 10zM16 9l5 6M21 9l-5 6'}"></path></svg></button>`;}
-function klangKarte(){const e=klangEinst();return`<div class="card"><h3>Klang</h3><p class="dim">Pfiffe, Torjubel und Stadionatmosphäre im Live-Spiel, erzeugt im Browser. Gilt für dieses Gerät. Stumm auch über den Knopf oben oder die Taste M.</p>
+// Karte in den Einstellungen (Zahnrad oben rechts). Der Stumm-Knopf in der Kopfzeile ist mit der Kachelwand entfallen (30.11.), stumm schaltet weiter die Taste M.
+function klangKarte(){const e=klangEinst();return`<div class="card"><h3>Klang</h3><p class="dim">Pfiffe, Torjubel und Stadionatmosphäre im Live-Spiel, erzeugt im Browser. Gilt für dieses Gerät. Stumm auch mit der Taste M.</p>
   <div class="form"><label class="pick"><input type="checkbox" class="klang-an" ${e.an?'checked':''} onchange="klangSetzen(this.checked)"> Ton an</label><label>Lautstärke <input type="range" min="0" max="100" step="5" value="${Math.round(e.laut*100)}" onchange="klangLautSetzen(this.value)" aria-label="Lautstärke"></label>
   <label>Stadion <input type="range" min="0" max="100" step="5" value="${Math.round(e.stadion*100)}" onchange="klangTeilSetzen('stadion',this.value)" aria-label="Lautstärke Stadion: Pfiffe, Jubel, Atmosphäre"></label>
   <label>Oberfläche <input type="range" min="0" max="100" step="5" value="${Math.round(e.ober*100)}" onchange="klangTeilSetzen('ober',this.value)" aria-label="Lautstärke Oberfläche: Klicks und Brief-Ton"></label></div></div>`;}

@@ -4,6 +4,7 @@
 // 3. Kein Skript lädt etwas nach (fetch, XMLHttpRequest, import(), WebSocket, EventSource, sendBeacon oder ein Element mit fremder Adresse).
 //    Links auf Quellen im Text (Wikipedia und Ähnliches) sind erlaubt, sie öffnet nur, wer darauf klickt.
 // 4. Die Schriften Barlow, Saira Condensed und VT323 liegen eingebettet in css/schriften.css, je latin und latin-ext, die Lizenztexte in schrift/.
+//    Ebenso Nunito, Lilita One und Kalam in css/schriften-hell.css (heller Look, Welle 5b, 30.11.).
 // 5. Im Browser (Playwright): Beim Start und beim ersten Tag geht keine einzige Anfrage an einen fremden Server, alle drei Schriften sind geladen.
 // Aufruf: node tests/offline.js. Teil 5 braucht Playwright, ohne Playwright wird er übersprungen.
 const fs=require('fs'),path=require('path'),ROOT=path.resolve(__dirname,'..');
@@ -30,6 +31,9 @@ const fremd=u=>/^(https?:)?\/\//i.test(String(u).trim());
 {const t=lies('css/schriften.css'),fam=f=>(t.match(new RegExp(`font-family:"${f}"`,'g'))||[]).length;
   const lz=['LIZENZ-Barlow.txt','LIZENZ-SairaCondensed.txt','LIZENZ-VT323.txt'].every(f=>fs.existsSync(path.join(ROOT,'schrift',f))&&/SIL OPEN FONT LICENSE Version 1\.1/.test(fs.readFileSync(path.join(ROOT,'schrift',f),'utf8')));
   pruef(fam('Barlow')===8&&fam('Saira Condensed')===6&&fam('VT323')===2&&!/https?:\/\/fonts\./.test(t.replace(/\/\*[\s\S]*?\*\//g,''))&&lz,'Schriften eingebettet (Barlow 4 Schnitte, Saira Condensed 3, VT323 1, je latin und latin-ext), Lizenztexte vorhanden',`Barlow ${fam('Barlow')}, Saira ${fam('Saira Condensed')}, VT323 ${fam('VT323')}, Lizenzen ${lz}`);}
+{const t=lies('css/schriften-hell.css'),fam=f=>(t.match(new RegExp(`font-family:"${f}"`,'g'))||[]).length; /* heller Look (Welle 5b, 30.11.): Nunito variabel, Lilita One, Kalam 400 und 700 */
+  const lz=['LIZENZ-Nunito.txt','LIZENZ-LilitaOne.txt','LIZENZ-Kalam.txt'].every(f=>fs.existsSync(path.join(ROOT,'schrift',f))&&/SIL OPEN FONT LICENSE Version 1\.1/.test(fs.readFileSync(path.join(ROOT,'schrift',f),'utf8')));
+  pruef(fam('Nunito')===2&&fam('Lilita One')===2&&fam('Kalam')===4&&!/https?:\/\/fonts\./.test(t.replace(/\/\*[\s\S]*?\*\//g,''))&&lz,'Schriften des hellen Looks eingebettet (Nunito, Lilita One, Kalam, je latin und latin-ext), Lizenztexte vorhanden',`Nunito ${fam('Nunito')}, Lilita ${fam('Lilita One')}, Kalam ${fam('Kalam')}, Lizenzen ${lz}`);}
 // 5
 (async()=>{let pw=null;try{pw=require('playwright');}catch(e){}
   if(pw){const b=await pw.chromium.launch(),pg=await b.newPage(),anfragen=[],fehler=[];
@@ -37,11 +41,11 @@ const fremd=u=>/^(https?:)?\/\//i.test(String(u).trim());
     await pg.goto('file://'+path.join(ROOT,'index.html'));await pg.evaluate(()=>localStorage.clear());await pg.reload();
     await pg.evaluate(()=>{buildWorld(4242);S.my=6;S.mgr='Offline';setTarget();sponsOffers();S.lineup=bestXI(6,myT().form);save();TAB='buero';render();});
     for(let i=0;i<3;i++){await pg.click('header .go');await pg.waitForTimeout(60);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
-    const geladen=await pg.evaluate(async()=>{await document.fonts.ready;const t=['Barlow','Saira Condensed','VT323'];
+    const geladen=await pg.evaluate(async()=>{await document.fonts.ready;const t=['Barlow','Saira Condensed','VT323','Nunito','Lilita One','Kalam'];
       await Promise.all(t.map(f=>document.fonts.load(`700 16px "${f}"`,'ÄÖÜß€Łş').catch(()=>null)));return t.filter(f=>document.fonts.check(`700 16px "${f}"`,'ÄÖÜß€Łş'));});
     await b.close();
     pruef(!anfragen.length,'Browser: keine Anfrage an fremde Server beim Start und an drei Tagen',anfragen.slice(0,5).join(', ')||null);
-    pruef(geladen.length===3,'Browser: alle drei Schriften geladen, auch für Umlaute, €, Ł und ş',geladen.join(', '));
+    pruef(geladen.length===6,'Browser: alle sechs Schriften geladen, auch für Umlaute, €, Ł und ş',geladen.join(', '));
     pruef(!fehler.length,'Browser: keine Seitenfehler',fehler.join(' | ')||null);}
   else console.log('Teil 5 übersprungen (Playwright fehlt)');
   console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);})();

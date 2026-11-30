@@ -1,6 +1,6 @@
 // Aktionen des Spielers.
 // Beim Öffnen der Aufstellung wird die Startelf mit den Ausfällen abgeglichen und gespeichert (Erinnerung „Aufstellung“ erledigt)
-function tab(k){TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);}
+function tab(k,anker){TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);if(anker)ankerZeigen(anker);} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
 function setSlot(i,id){const xi=myXI().slice();if(!darf('aufstellung','startelf'))return;id=+id;const j=xi.indexOf(id);if(j>=0)xi[j]=xi[i];xi[i]=id;S.lineup=xi;save();render();} /* Prüfung FT1: die angezeigte Elf (auch die des Co-Trainers) vor darf sichern, darf schaltet dessen Automatik ab */
 // Aufstellung per Ziehen und Ablegen (K35 §5, K06 §2, K35c, 25.11., popolupo, vorläufig): Ein Platz im Spielfeld oder ein Reservist wird auf einen Platz gezogen,
 // das wirkt wie die Auswahl im Platz (setSlot, tauscht bei Bedarf). Daten im Ziehen: „s:Platz“ oder „p:Spieler“. Ohne Touch-Unterstützung, die Auswahllisten bleiben.

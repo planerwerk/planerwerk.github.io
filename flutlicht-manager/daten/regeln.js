@@ -17,10 +17,12 @@ const REGELN={
     dateiName:'flutlicht',           // Anfang des Dateinamens beim Sichern als Datei (Lücke L1, konzepte/_luecken.md)
     sicherungSchluessel:'flutlicht-sicherung' // je Gerät: Saison der letzten Sicherung als Datei, für die Erinnerung zum Saisonende (nicht im Spielstand)
   },
-  darstellung:{                      // Thema je Gerät (K35b §13.3, W5b): im Browser gespeichert, nicht im Spielstand; Farben in css/spiel.css
+  darstellung:{                      // Darstellung je Gerät (K35b §13.3, Welle 5b): im Browser gespeichert, nicht im Spielstand; Farben in css/spiel.css
     schluessel:'flutlicht-thema',    // Speicherplatz im Browser
-    standard:'dunkel',               // ohne gespeicherte Wahl
-    themen:{dunkel:'Dunkel (Flutlichtnacht)',hell:'Hell (Tageslicht)',system:'Wie das Gerät'},
+    standard:'hell',                 // ohne gespeicherte Wahl
+    themen:{hell:'Hell'},            // 30.11.2026, Entscheidung des Nutzers für die Kachelwand: nur noch hell, das dunkle Thema ist entfallen
+    schrift:{schluessel:'flutlicht-schrift',standard:'schlicht',stufen:{schlicht:'Schlicht (Nunito)',kraeftig:'Kräftig (Lilita One)'}}, // Überschriften, Wunsch des Nutzers „eventuell nicht fett“ (vorläufig schlicht)
+    groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     wappenSchluessel:'flutlicht-wappen', // eigene Wappen (K39 §3.1, W5e2): nur im Browser, nie im Spielstand
     wappenPx:[96,112],               // so groß werden eigene Wappen gespeichert (Breite, Höhe in Pixeln)
     wappenMaxKB:900,                 // eigene Wappen zusammen höchstens so viel Browser-Speicher (der Spielstand braucht bis etwa 4 MB, Browser erlauben meist 5 MB)

@@ -1,0 +1,95 @@
+// Kachelwand (Welle 5b, 30.11.2026, popolupo, ohne Testlauf): das Büro als Wand aus Bildkacheln in vier Farbgruppen, nach der vom Nutzer abgenommenen
+// Look-Studie konzepte/look-hell/buero.html (Variante A, „kann man absolut so lassen“). Jede Kachel führt in eine Ansicht, die es schon gibt (V.x in
+// js/ansichten.js), wo nötig zu einer Karte darin (anker: Anfang ihrer Überschrift). Speichern und Einstellungen sind keine Kacheln, sondern Diskette
+// und Zahnrad oben rechts im Vereinsschild (Wunsch des Nutzers).
+// Schloss nach den Lernstufen (K36): Eine Kachel ist gesperrt, wenn keiner ihrer Bereiche (ber, Schlüssel in REGELN.lizenz.bereiche) schon frei ist.
+// Gesperrte Kacheln öffnen ihre Ansicht trotzdem zum Ansehen, dort sagen die Hinweise wie bisher, wer es erledigt (lzHinweis). Nur Anzeige, ohne Zufall.
+
+// Bilder der Kacheln (viewBox 0 0 64 44), aus der Look-Studie; Trainerstab neu gezeichnet (30.11., das alte Bild war für den Nutzer nicht zu erkennen)
+const BILD_TRIKOT=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6l6-5h4q2 3 4 0h4l6 5-3 5-3-2v14H6V9l-3 2z" fill="${f}" stroke="#23314a" stroke-width="${2/s}"/>`;
+const BILD={
+  kader:BILD_TRIKOT(10,8,1.25,'#9fd9b3')+BILD_TRIKOT(24,12,1.25,'#1e9b57'),
+  aufstellung:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#4cb35a" stroke="#23314a" stroke-width="2"/><g stroke="#fff" stroke-width="1.5" fill="none"><line x1="32" y1="4" x2="32" y2="40"/><circle cx="32" cy="22" r="6"/></g><g fill="#fff" stroke="#23314a"><circle cx="12" cy="22" r="3"/><circle cx="22" cy="12" r="3"/><circle cx="22" cy="32" r="3"/><circle cx="40" cy="14" r="3"/><circle cx="40" cy="30" r="3"/><circle cx="52" cy="22" r="3"/></g>`,
+  taktik:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#2f7d3d" stroke="#8e5a2e" stroke-width="3"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M14 12l8 8M22 12l-8 8"/></g><circle cx="44" cy="30" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 26q10 10 14 2" fill="none" stroke="#ffc531" stroke-width="2.5" stroke-dasharray="3 3"/>`,
+  training:`<rect x="2" y="30" width="60" height="12" fill="#4cb35a"/><g fill="#ff8a3d" stroke="#23314a" stroke-width="1.5"><path d="M10 34l5-14 5 14z"/><path d="M26 34l5-14 5 14z"/></g><circle cx="48" cy="30" r="8" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M48 24l4 4-2 5h-4l-2-5z" fill="#23314a"/>`,
+  kabine:`<rect x="14" y="4" width="36" height="38" rx="2" fill="#7fa7c9" stroke="#23314a" stroke-width="2"/><g stroke="#23314a" stroke-width="2"><line x1="20" y1="9" x2="28" y2="9"/><line x1="20" y1="13" x2="28" y2="13"/></g>`+BILD_TRIKOT(20,16,1,'#1e9b57'),
+  stab:`<g stroke="#23314a" stroke-width="2"><rect x="7" y="22" width="20" height="21" rx="6" fill="#2f86d1"/><rect x="37" y="20" width="20" height="23" rx="6" fill="#1e9b57"/></g><g stroke="#fff" stroke-width="2"><line x1="14" y1="25" x2="14" y2="42"/><line x1="47" y1="23" x2="47" y2="42"/></g><g stroke="#23314a" stroke-width="2"><circle cx="17" cy="14" r="6.5" fill="#ffd9b0"/><circle cx="47" cy="12" r="6.5" fill="#e0b48a"/></g><path d="M10.5 13q0-7 6.5-7t6.5 7z" fill="#e2483d" stroke="#23314a" stroke-width="1.5"/><path d="M19 12.5h8" stroke="#23314a" stroke-width="2.5" stroke-linecap="round"/><path d="M40.5 11q0-6.5 6.5-6.5t6.5 6.5q-3-2.5-6.5-2.5t-6.5 2.5z" fill="#6b4226" stroke="#23314a" stroke-width="1.5"/><path d="M42 21q5 9 10 0" fill="none" stroke="#e2483d" stroke-width="1.5"/><rect x="45" y="28" width="7" height="4" rx="2" fill="#c9d6e3" stroke="#23314a" stroke-width="1.2"/><rect x="21" y="25" width="14" height="17" rx="1.5" fill="#fffdf6" stroke="#23314a" stroke-width="2"/><rect x="25" y="23" width="6" height="4" rx="1" fill="#9fb0c4" stroke="#23314a" stroke-width="1.5"/><g stroke="#e2483d" stroke-width="1.6" stroke-linecap="round"><path d="M24 30l3 3M27 30l-3 3"/></g><circle cx="31" cy="37" r="2" fill="none" stroke="#2f86d1" stroke-width="1.6"/><path d="M27 36q2-3 3-1" fill="none" stroke="#23314a" stroke-width="1.2"/>`,
+  medizin:`<rect x="12" y="12" width="40" height="28" rx="5" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M24 12v-5h16v5" fill="none" stroke="#23314a" stroke-width="2.5"/><path d="M29 18h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e2483d"/>`,
+  nachwuchs:`<rect x="2" y="32" width="60" height="10" fill="#5cbf68"/><circle cx="20" cy="14" r="6" fill="#ffd9b0" stroke="#23314a" stroke-width="2"/><rect x="15" y="20" width="10" height="14" rx="3" fill="#1e9b57" stroke="#23314a" stroke-width="2"/><circle cx="32" cy="36" r="4" fill="#fff" stroke="#23314a" stroke-width="1.5"/><rect x="38" y="6" width="22" height="13" rx="3" fill="#fff" stroke="#23314a" stroke-width="2"/><text x="49" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#23314a">U19</text>`,
+  tabelle:`<rect x="14" y="5" width="36" height="37" rx="3" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><rect x="24" y="2" width="16" height="7" rx="2" fill="#9fb0c4" stroke="#23314a" stroke-width="2"/><g font-size="7" font-weight="800" fill="#23314a"><text x="18" y="18">1</text><text x="18" y="27">2</text><text x="18" y="36">3</text></g><g stroke="#9fb0c4" stroke-width="3"><line x1="24" y1="16" x2="45" y2="16"/><line x1="24" y1="25" x2="42" y2="25"/></g><line x1="24" y1="34" x2="44" y2="34" stroke="#1e9b57" stroke-width="3"/>`,
+  spielplan:`<rect x="10" y="6" width="44" height="36" rx="3" fill="#fff" stroke="#23314a" stroke-width="2.5"/><rect x="10" y="6" width="44" height="10" fill="#e2483d" stroke="#23314a" stroke-width="2.5"/><g fill="#c9d6e3"><rect x="15" y="21" width="7" height="6"/><rect x="25" y="21" width="7" height="6"/><rect x="15" y="31" width="7" height="6"/><rect x="25" y="31" width="7" height="6"/></g><circle cx="43" cy="31" r="7" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M43 26l3 3-1 4h-4l-1-4z" fill="#23314a"/>`,
+  pokal:`<path d="M20 6h24v8q0 14-12 18q-12-4-12-18z" fill="#ffc531" stroke="#23314a" stroke-width="2.5"/><path d="M20 10q-9 0-8 7q1 5 9 5M44 10q9 0 8 7q-1 5-9 5" fill="none" stroke="#23314a" stroke-width="2.5"/><rect x="28" y="32" width="8" height="5" fill="#c9a227" stroke="#23314a" stroke-width="2"/><rect x="22" y="37" width="20" height="5" rx="1" fill="#8e5a2e" stroke="#23314a" stroke-width="2"/>`,
+  europa:`<circle cx="32" cy="23" r="10" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M32 16l4 4-2 5h-4l-2-5z" fill="#23314a"/><g fill="#ffc531" stroke="#23314a" stroke-width="1">${[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=i/10*Math.PI*2;return`<circle cx="${(32+18*Math.cos(a)).toFixed(1)}" cy="${(23+18*Math.sin(a)).toFixed(1)}" r="2.6"/>`;}).join('')}</g>`,
+  statistik:`<line x1="8" y1="40" x2="58" y2="40" stroke="#23314a" stroke-width="2.5"/><g stroke="#23314a" stroke-width="2"><rect x="12" y="24" width="9" height="16" fill="#62adf0"/><rect x="25" y="14" width="9" height="26" fill="#2f86d1"/><rect x="38" y="20" width="9" height="20" fill="#62adf0"/><rect x="51" y="8" width="7" height="32" fill="#ffc531"/></g>`,
+  testspiele:`<rect x="6" y="10" width="50" height="24" rx="5" fill="#ffc531" stroke="#23314a" stroke-width="2.5"/><g fill="#bfe8ff" stroke="#23314a" stroke-width="1.5"><rect x="11" y="14" width="9" height="8"/><rect x="23" y="14" width="9" height="8"/><rect x="35" y="14" width="9" height="8"/></g><rect x="47" y="14" width="6" height="16" fill="#fff" stroke="#23314a" stroke-width="1.5"/><g fill="#23314a"><circle cx="17" cy="35" r="5"/><circle cx="45" cy="35" r="5"/></g>`,
+  transfers:BILD_TRIKOT(6,10,1.1,'#1e9b57')+`<path d="M34 16h14l-4-5M48 28H34l4 5" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  vertraege:`<path d="M16 4h24l8 8v30H16z" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><g stroke="#9fb0c4" stroke-width="2.5"><line x1="21" y1="14" x2="38" y2="14"/><line x1="21" y1="20" x2="43" y2="20"/><line x1="21" y1="26" x2="40" y2="26"/></g><path d="M21 36q4-6 7 0t6-2" fill="none" stroke="#2f86d1" stroke-width="2"/><path d="M44 26l10-10 4 4-10 10-5 1z" fill="#ffc531" stroke="#23314a" stroke-width="2"/>`,
+  finanzen:`<g stroke="#23314a" stroke-width="2"><rect x="6" y="18" width="38" height="20" rx="2" fill="#7cc48a"/><rect x="10" y="12" width="38" height="20" rx="2" fill="#9ad6a5"/></g><circle cx="29" cy="22" r="5" fill="none" stroke="#23314a" stroke-width="2"/><g stroke="#23314a" stroke-width="2"><ellipse cx="52" cy="36" rx="8" ry="4" fill="#ffc531"/><ellipse cx="52" cy="31" rx="8" ry="4" fill="#ffd95a"/></g>`,
+  sponsoren:BILD_TRIKOT(14,6,1.6,'#1e9b57')+`<rect x="21" y="22" width="22" height="7" fill="#ffc531" stroke="#23314a" stroke-width="1.5"/>`,
+  stadion:`<rect x="2" y="34" width="60" height="8" fill="#4cb35a"/><path d="M8 34q0-20 24-21q24 1 24 21z" fill="#eef2f5" stroke="#23314a" stroke-width="2"/><path d="M12 26q20-12 40 0" fill="none" stroke="#1e9b57" stroke-width="4"/><g stroke="#5b6b85" stroke-width="2"><line x1="6" y1="34" x2="6" y2="8"/><line x1="58" y1="34" x2="58" y2="8"/></g><g fill="#23314a"><rect x="2" y="5" width="8" height="5"/><rect x="54" y="5" width="8" height="5"/></g>`,
+  fans:`<path d="M6 30 46 8l6 8-40 22z" fill="#1e9b57" stroke="#23314a" stroke-width="2"/><g fill="#fff"><path d="M16 25l8-4 4 6-8 4z"/><path d="M32 16l8-4 4 6-8 4z"/></g><g stroke="#23314a" stroke-width="2"><line x1="10" y1="36" x2="8" y2="42"/><line x1="14" y1="35" x2="13" y2="42"/><line x1="50" y1="14" x2="57" y2="12"/><line x1="51" y1="18" x2="58" y2="18"/></g>`,
+  vorstand:`<rect x="6" y="28" width="52" height="8" rx="2" fill="#8e5a2e" stroke="#23314a" stroke-width="2"/><g fill="#ffd9b0" stroke="#23314a" stroke-width="2"><circle cx="18" cy="14" r="6"/><circle cx="32" cy="12" r="6"/><circle cx="46" cy="14" r="6"/></g><g fill="#23314a"><rect x="12" y="20" width="12" height="9" rx="2"/><rect x="26" y="18" width="12" height="11" rx="2"/><rect x="40" y="20" width="12" height="9" rx="2"/></g><path d="M31 19h2l1 6-2 2-2-2z" fill="#e2483d"/>`,
+  presse:`<rect x="24" y="4" width="16" height="24" rx="8" fill="#5b6b85" stroke="#23314a" stroke-width="2.5"/><g stroke="#c9d6e3" stroke-width="2"><line x1="27" y1="11" x2="37" y2="11"/><line x1="27" y1="16" x2="37" y2="16"/><line x1="27" y1="21" x2="37" y2="21"/></g><path d="M18 20q0 14 14 14t14-14" fill="none" stroke="#23314a" stroke-width="2.5"/><line x1="32" y1="34" x2="32" y2="41" stroke="#23314a" stroke-width="2.5"/><rect x="22" y="40" width="20" height="3" fill="#23314a"/>`,
+  post:`<rect x="8" y="10" width="48" height="30" rx="3" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M8 12l24 16 24-16" fill="none" stroke="#23314a" stroke-width="2.5"/>`,
+  kalender:`<rect x="10" y="6" width="44" height="36" rx="3" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><rect x="10" y="6" width="44" height="11" fill="#c22a2f" stroke="#23314a" stroke-width="2.5"/><text x="32" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#23314a">31</text>`,
+  speichern:`<rect x="12" y="4" width="40" height="38" rx="3" fill="#2f86d1" stroke="#23314a" stroke-width="2.5"/><rect x="20" y="4" width="22" height="12" fill="#c9d6e3" stroke="#23314a" stroke-width="2"/><rect x="34" y="6" width="5" height="8" fill="#23314a"/><rect x="18" y="24" width="28" height="16" rx="1" fill="#fff" stroke="#23314a" stroke-width="2"/>`,
+  einstellungen:`<circle cx="32" cy="23" r="13" fill="none" stroke="#6b7c96" stroke-width="9" stroke-dasharray="5 3.2"/><circle cx="32" cy="23" r="10" fill="#c9d6e3" stroke="#23314a" stroke-width="2.5"/><circle cx="32" cy="23" r="4" fill="#fff" stroke="#23314a" stroke-width="2"/>`
+};
+const bild=(id,box='0 0 64 44')=>`<svg viewBox="${box}" aria-hidden="true" focusable="false">${BILD[id]||''}</svg>`;
+
+// Die Wand: Gruppe, Farbe, Kacheln {id, name, tab, anker, ber}. Zuordnung zu den heutigen Ansichten (vorläufig, Protokoll 29.11.: Inhalte verteilen sich
+// später auf eigene Seiten, etwa Ärzte, Nachwuchs, Fans und Post). Der Kalender liegt am Abreißkalender im Vereinsschild.
+const KACHELWAND=[
+  ['Mannschaft','g-mannschaft',[
+    {id:'kader',name:'Kader',tab:'kader'},
+    {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation']},
+    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Taktik',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
+    {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
+    {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
+    {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
+    {id:'medizin',name:'Ärzte',tab:'kader',anker:'Verletzte',ber:['verletzte','medizin']},
+    {id:'nachwuchs',name:'Nachwuchs',tab:'training',anker:'Jugendarbeit',ber:['jugend','jugendkader','zweite','zweitekader']}]],
+  ['Spielbetrieb','g-spiel',[
+    {id:'tabelle',name:'Tabelle',tab:'tabelle'},
+    {id:'spielplan',name:'Spielplan',tab:'spielplan'},
+    {id:'pokal',name:'DFB-Pokal',tab:'pokal',ber:['pokal']},
+    {id:'europa',name:'Europapokal',tab:'pokal',anker:'Europapokal',nurWenn:()=>euAktiv()},
+    {id:'statistik',name:'Statistik',tab:'statistik'},
+    {id:'testspiele',name:'Testspiele',tab:'training',anker:'Testspiele',ber:['testspiele','lager']}]],
+  ['Verein','g-verein',[
+    {id:'transfers',name:'Transfers',tab:'transfer',ber:['transfers','beobachten','berater','ausland','suchauftrag','abwerben']},
+    {id:'vertraege',name:'Verträge',tab:'kader',ber:['vertraege','leihe','pate','praemien']},
+    {id:'finanzen',name:'Finanzen',tab:'finanzen'},
+    {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing']},
+    {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
+    {id:'fans',name:'Fans',tab:'stadion',anker:'Fans',ber:['fangespraech']},
+    {id:'vorstand',name:'Vorstand',tab:'buero',anker:'Saisonziel',ber:['zielgespraech','ruecktritt']}]],
+  ['Medien','g-medien',[
+    {id:'presse',name:'Presse',tab:'buero',anker:'Medien',ber:['presse']},
+    {id:'post',name:'Post',tab:'buero',anker:'Nachrichten'}]]
+];
+const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)));
+// gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
+function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an||!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
+// Zahl am Rand der Kachel: etwas wartet auf dich
+function kwZahl(id){const sq=squad(S.my);
+  if(id==='transfers')return S.offers.length;
+  if(id==='medizin')return sq.filter(p=>p.inj>0).length;
+  if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
+  return 0;}
+// Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;tab(k.tab,k.anker);}
+function kachelwand(){
+  return`<section class="wand" aria-label="Kachelwand: alle Bereiche deines Vereins"><div class="legende" aria-hidden="true">${KACHELWAND.map(([n,kl])=>`<span class="${kl}">${n}</span>`).join('')}</div>
+  <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id);
+    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${ab?`, macht noch der Stab, frei ab der ${esc(lizenzName(ab))}`:''}${z?`, ${z} offen`:''}"><span class="bild">${bild(k.id)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}</button>`;}).join('')}</div></section>`;}
+// Trainerkarte im Büro: Gesicht aus dem Namen (wie bei den Spielern), Lizenz; Klick zeigt die Lernstufen
+function trainerKarte(){const lz=S.lizenz&&S.lizenz.an?lizenzName(S.lizenz.stufe):'ohne Lernstufen',jahre=S.season-((S.hist&&S.hist.length?S.hist[0].s:S.season))+1;
+  return`<button type="button" class="trainer" onclick="showLizenz()" aria-label="Trainer ${esc(S.mgr)}, ${esc(lz)}: Lizenz und Lernstufen ansehen">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my},78)}<b>${esc(S.mgr)}</b><small>${esc(lz)}</small><small>${jahre===1?'erste Saison':jahre+'. Saison als Trainer'}</small></button>`;}
+// Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name der Ansicht, Schnellwahl mit kleinen Bildern (ab 900 Pixel Breite)
+function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!=='buero'&&!k.anker&&!erste.has(k.tab))erste.set(k.tab,k);});
+  return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
+  <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}" title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
+// Zur Karte springen, deren Überschrift so beginnt (Kachel mit anker). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
+function ankerZeigen(a){if(typeof document==='undefined')return;const h=[...document.querySelectorAll('main h2, main h3')].find(x=>x.textContent.trim().startsWith(a));if(!h)return;
+  const c=h.closest('.card')||h;try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});c.scrollIntoView({block:'start'});}catch(e){}}

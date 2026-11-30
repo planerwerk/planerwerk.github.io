@@ -1,20 +1,20 @@
 # Funktionsinventar je Ansicht (für Welle 5b)
 
-Stand 29.11.2026 (popolupo), Alpha-Zweig nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
+Stand 30.11.2026 (popolupo), nach dem Umbau zur Kachelwand (Zweig mitarbeit/popolupo-w5h-kachelwand); erste Fassung 29.11. nach galileo 02c85d1. Erzeugt mit `perl flutlicht-tools/inventar.pl flutlicht-manager` (Perl, ohne Installation).
 
 **Wozu:** Du hast am 29.11. entschieden, die Oberfläche neu zu bauen (PLAN §4, Welle 5b): hell, jede Ansicht eine gezeichnete Szene mit anklickbaren Dingen. Beim Umbau Ansicht für Ansicht braucht jede Bedienung von heute einen Platz in der Szene, sonst geht Spielmechanik verloren. Diese Liste ist die Prüfliste dafür. Sie legt keinen Look fest. Die Look-Studie „Büro als Szene“ baut der Tester (Testprotokoll).
 
 **So gelesen:**
 - „Bedienungen“ sind die Funktionen, die ein Klick, eine Auswahl oder ein Regler aufruft (`onclick`, `onchange`, `oninput`). Der Name sagt meist, was passiert (`stabEinstellen`, `pkAntwort`, `lizenzHolen`).
 - „über Helfer“ heißt: Die Ansicht zeigt eine Karte oder einen Text aus einer anderen Funktion, und dort steht die Bedienung (bis zur dritten Ebene).
-- Nicht mitgezählt: das Wechseln der Reiter (`tab`), die Kopfzeile mit Menü, Ton und „Weiter“ steht in der letzten Tabelle.
+- Nicht mitgezählt: das Wechseln der Ansichten (`tab`, seit 30.11. über die Kachelwand und die Leiste „◀ Büro“), das Vereinsschild mit Diskette, Zahnrad und „Tag beenden“ steht in der letzten Tabelle. Der Stumm-Knopf ist entfallen (Taste M, Klang in den Einstellungen), ebenso die Wahl des Themas (nur noch hell).
 - Grenzen: Bedienungen, die erst beim Klick zusammengesetzt werden, und Formularfelder ohne eigenen Aufruf (zum Beispiel Thema und Haltung im Spielergespräch, gelesen von `gespraechUI`) fehlen. Nach jedem Umbau das Skript neu laufen lassen und vergleichen.
 
 ### Ansichten (Reiter)
 
 | Ansicht | Bedienungen direkt | über Helfer (Helfer: Bedienungen) |
 |---|---|---|
-| V.buero (ansichten.js) | acceptOffer, declineOffer, gegenAngebot, openP, pickSponsor, ruecktrittFragen | bieterKnoepfe: bieterRunde; budgetGespraechText: budgetGespraech; deadlineKarte: openP; exklusivText: exklusivInterview; gespraechswunschKarte: openP; kartenKarte: karteWaehlen; kiAbwerbenKarte: kiAbwerbenAntwort; lizenzKarte: lizenzKarteZu, lizenzMerken; lizenzMerkKarte: lizenzMerken, tab; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; nebenzielTauschText: nebenzielTauschen; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus; sportgerichtKarte: sgAnnehmen, sgEinspruch; vereinsstrafeKarte: vereinsstrafe; verlegungKarte: spielVerlegen; vorbereitungKarte: tab; wahlEmpfText: wahlEmpfehlen; werbungAngebotsKarte: pickWerbung, sponsorenTag, stadionBehalten, werbungVerhandlungOeffnen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
+| V.buero (ansichten.js) | acceptOffer, declineOffer, gegenAngebot, openP, pickSponsor, ruecktrittFragen | bieterKnoepfe: bieterRunde; budgetGespraechText: budgetGespraech; deadlineKarte: openP; exklusivText: exklusivInterview; gespraechswunschKarte: openP; kachelwand: kachelOeffnen; kartenKarte: karteWaehlen; kiAbwerbenKarte: kiAbwerbenAntwort; lizenzKarte: lizenzKarteZu, lizenzMerken; lizenzMerkKarte: lizenzMerken, tab; lzHinweis: lizenzAuto; medienpolitikText: maulkorbSetzen, medienpolitikSetzen, spielfeldrandAus; nebenzielTauschText: nebenzielTauschen; presseKarte: pkZeigen, presseDelegieren; spielfeldrandKarte: spielfeldrandAntwort, spielfeldrandAus; sportgerichtKarte: sgAnnehmen, sgEinspruch; trainerKarte: showLizenz; vereinsstrafeKarte: vereinsstrafe; verlegungKarte: spielVerlegen; vorbereitungKarte: tab; wahlEmpfText: wahlEmpfehlen; werbungAngebotsKarte: pickWerbung, sponsorenTag, stadionBehalten, werbungVerhandlungOeffnen; zielgespraechKarte: zielVerhandeln; zwischenbilanzKarte: zielSenkenAntrag |
 | V.kader (ansichten.js) | openP | euListeKarte: euListeUmschalten; lzHinweis: lizenzAuto; verletztenKarte: medFrueher, medSpritzen, medZweite, openP |
 | V.aufst (ansichten.js) | autoXI, setEin, setEinstellung, setForm, setSlot, setStil, setTac | lzHinweis: lizenzAuto; rolleWahl: setRolle; schuetzenKarte: setSchuetze; vorschlagAufstellungKarte: autoXI, vorschlagSchalten |
 | V.tabelle (ansichten.js) | openP | – |
@@ -36,7 +36,7 @@ Stand 29.11.2026 (popolupo), Alpha-Zweig nach galileo 02c85d1. Erzeugt mit `perl
 | confFrame (fenster.js) | confEnd, confSpeed | – |
 | ladenFragen (fenster.js) | ab, ladenBestaetigt, saveDatei | – |
 | liveFrame (live.js) | liveEinstSetzen, liveTab | – |
-| menu (fenster.js) | closeOv, confirmNew, copyExp, dateiWaehlen, erinnerungAus, experimentSetzen, fehlerberichtKopieren, importSave, kartenDichteSetzen, saveDatei, sequenzSetzen, showLizenz, themaSetzen | dateiFeld: ladeDatei; eigeneWappenKarte: eigeneWappenLaden, eigeneWappenLoeschen; klangKarte: klangLautSetzen, klangSetzen, klangTeilSetzen |
+| menu (fenster.js) | closeOv, confirmNew, copyExp, dateiWaehlen, fehlerberichtKopieren, importSave, saveDatei | dateiFeld: ladeDatei; eigeneWappenKarte: eigeneWappenLaden, eigeneWappenLoeschen; einstWahl: einstellungen; einstellungen: closeOv, erinnerungAus, experimentSetzen, kartenDichteSetzen, sequenzSetzen, showLizenz; klangKarte: klangLautSetzen, klangSetzen, klangTeilSetzen; menu: closeOv, confirmNew, copyExp, dateiWaehlen, fehlerberichtKopieren, importSave, saveDatei |
 | openJ (jugend.js) | closeOv, jugendAufruecken, jugendInZweite, jugendVerkaufen | lzHinweis: lizenzAuto |
 | openP (fenster.js) | closeOv, extend, offer, release, setLernziel, setListed, setUmschulung, setUnverkaeuflich | abwKarte: abwTreffen; jugendHinweis: setPate; leiheKarte: ausleihenUI, inZweiteUI, leiheZurueck, verleihenUI; lzHinweis: lizenzAuto; openJ: closeOv, jugendAufruecken, jugendInZweite, jugendVerkaufen; openZ: closeOv, zweiteAufruecken, zweiteVerkaufen; scoutKarte: beobachten; statKarte: vergleichen; stimmungKarte: gespraechUI, setBankFest, setKaderrolle, setTribuene; vertragFormular: vertragDetails |
 | openZ (zweite.js) | closeOv, zweiteAufruecken, zweiteVerkaufen | lzHinweis: lizenzAuto |
@@ -55,16 +55,15 @@ Stand 29.11.2026 (popolupo), Alpha-Zweig nach galileo 02c85d1. Erzeugt mit `perl
 
 | Funktion | Bedienungen |
 |---|---|
+| ansichtKopf (kachelwand.js) | kachelOeffnen, tab |
 | confirmNew (fenster.js) | closeOv |
-| hdr (ansichten.js) | menu, tagBeenden |
-| klangKnopf (klang.js) | klangUmschalten |
+| hdr (ansichten.js) | menu, tab, tagBeenden |
 | liveElf (live.js) | liveRaus, liveRein, liveSpielerZuruf |
 | liveElfmeter (live.js) | liveReihe |
 | liveHalbzeit (live.js) | liveAnsprache |
 | liveSteuer (live.js) | liveBisEnde, liveProtest, liveSpulen, liveStart, liveStop, liveWeiter |
 | liveTaktikAnsicht (live.js) | liveTaktik, liveZuruf |
 | lizenzChip (lizenz.js) | showLizenz |
-| render (ansichten.js) | tab |
 | stAnsichtSaison (statistik.js) | openP |
 | stEuropaTorjaeger (statistik.js) | openP |
 | stKaderTabelle (statistik.js) | openP |
