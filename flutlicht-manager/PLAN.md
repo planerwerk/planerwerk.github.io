@@ -397,12 +397,19 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 
 ## 7. Nächster Schritt
 
-Stand 28. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
+Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
+0. **Neu seit dem 30.11., Welle 5b nach deiner Abnahme der Look-Studie** (K35b §14, alles im Alpha-Zweig, Installer wird bei jedem Stand neu gebaut):
+   - Kachelwand im Büro mit 21 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
+   - nur noch hell; Schrift schlicht oder kräftig, Größe 100/115/130 % und die Ansicht des Büros (Kachelwand oder gezeichnete Szene) am Zahnrad;
+   - eigene Seiten hinter den Kacheln: Vorstand, Presse, Post, Ärzte, Nachwuchs, Fans; im Büro nur noch Karten mit offener Entscheidung; Zahlen an den Kacheln, wenn etwas wartet;
+   - Tabellen auf „Papier“;
+   - Rauchtest der Oberfläche im Installer-Bau auf GitHub (zuletzt 156 Prüfungen ohne Problem); lesende Prüfungen HJ und HK, alle Funde behoben;
+   - offen in Welle 5b: noch weniger Tabellen, Startbildschirm, Live-Spiel und Fenster im hellen Stil nachziehen, weitere Szenen (Stadion, Trainingsplatz, Kabine) nur wenn du sie willst.
 1. **Gebaut sind:**
    - die Wellen 1 bis 5 und 4b, alle Schritte in §5;
    - die Windows-App (`desktop/`);
-   - Welle 5 vollständig: Farben hell und dunkel, Kacheln, die eigene Schrift Flutlicht Display, Artwork (Wappen, Gesichter, Startbildschirm, Sequenzen für Tor, Einlauf, Titel, Saisonwechsel und Abpfiff) und Klang;
+   - Welle 5: Kacheln, die eigene Schrift Flutlicht Display (heute nur noch auf der Anzeigetafel), Artwork (Wappen, Gesichter, Startbildschirm, Sequenzen für Tor, Einlauf, Titel, Saisonwechsel und Abpfiff) und Klang; der dunkle Look ist mit Welle 5b entfallen;
    - seit dem 28.11. die Lücken L5 (Fan-Stimmen im Netz) und L4 (Investor und 50+1, der Schalter ist aus);
    - seit dem 28.11. abends K13l, der Pokal an Dienstag und Mittwoch (Schalter aus). Damit ist K13 vollständig.
    - seit dem 28./29.11., noch ohne Testlauf und jeweils von einem lesenden Agenten geprüft:
