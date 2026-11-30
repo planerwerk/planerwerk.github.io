@@ -37,6 +37,16 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: flutlicht-manager/desktop/package-lock.json
+      # Rauchtest der Oberfläche und Stilprüfung (30.11.2026): nur Node, ohne Pakete. Funde stehen als Anmerkungen am Lauf (::error::),
+      # der Installer wird trotzdem gebaut, damit eine Alpha zum Selbsttesten nicht an einem Prüffehler hängt.
+      - name: Stilprüfung des Codes
+        working-directory: flutlicht-manager
+        continue-on-error: true
+        run: node tests/code.js
+      - name: Rauchtest der Oberfläche
+        working-directory: flutlicht-manager
+        continue-on-error: true
+        run: node tests/ansichten-rauch.js
       - run: npm ci
       - run: npm run installer
         env:

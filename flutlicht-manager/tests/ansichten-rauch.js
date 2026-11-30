@@ -1,0 +1,32 @@
+// Rauchtest der Oberfläche ohne Browser (30.11.2026, popolupo): baut eine Welt wie tests/sim.js und ruft das Vereinsschild, jede Ansicht, die Kachelwand
+// (groß und klein), das Büro als Szene, die Trainerkarte, den Kopf der Ansichten, Spielstand und Einstellungen auf, dazu jede Kachel. Geprüft wird nur:
+// kein Fehler und kein „undefined“ oder „NaN“ im erzeugten HTML (ohne die onclick-Texte). Dreimal: am ersten Tag, nach einigen Wochen und mit Lernstufen.
+// Läuft nur mit Node, ohne Installation. Im Installer-Bau auf GitHub meldet er Funde zusätzlich als ::error:: (in den Anmerkungen des Laufs zu sehen).
+// Aufruf: node tests/ansichten-rauch.js [Tage, Standard 45]
+const {neueWelt}=require('./sim');
+const TAGE=+process.argv[2]||45,CI=!!process.env.GITHUB_ACTIONS,probleme=[];let n=0;
+const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was}: ${text}`);if(CI)console.log(`::error title=Rauchtest Oberfläche::${was}: ${String(text).replace(/[\r\n]+/g,' ').slice(0,300)}`);};
+function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
+    if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);}
+  catch(e){melde(was,`${e.message} (${String(e.stack||'').split('\n')[1]||''})`.trim());}}
+
+function welt(lernstufen){const {W,F}=neueWelt();let ovHtml='';F.ov=h=>{ovHtml=h;};F.scrollTo=()=>{};
+  F.buildWorld(4711);const S=W.S;S.my=6;S.mgr='Rauchtest';if(lernstufen)F.lizenzStart(true);F.setTarget();F.sponsOffers();S.lineup=F.bestXI(6,W.ev('myT()').form);
+  return {W,F,ov:()=>ovHtml};}
+function rundgang(name,{W,F,ov}){
+  pruefe(`${name}: Vereinsschild`,()=>F.hdr());
+  for(const k of Object.keys(W.ev('V')))pruefe(`${name}: Ansicht ${k}`,()=>{W.ev(`TAB='${k}'`);return W.ev(`V['${k}']()`)+(k==='buero'?'':F.ansichtKopf());});
+  pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));
+  pruefe(`${name}: Büro als Szene`,()=>F.bueroSzene());pruefe(`${name}: Trainerkarte`,()=>F.trainerKarte());
+  pruefe(`${name}: Spielstand`,()=>{F.menu();return ov();});pruefe(`${name}: Einstellungen`,()=>{F.menu('einst');return ov();});
+  for(const k of W.ev('kwKacheln()'))pruefe(`${name}: Kachel ${k.id}`,()=>{F.kachelOeffnen(k.id);const tab=W.ev('TAB');if(!W.ev('V')[tab])throw new Error('führt zu unbekannter Ansicht '+tab);return W.ev(`V['${tab}']()`);});
+  W.ev("TAB='buero'");}
+function tage(w,t){const {W,F}=w;for(let i=0;i<t;i++){const S=W.S;if(S.phase==='end'||S.fired)break;if(S.sponsOffers)F.sponsorWaehlen(0);if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}}
+
+const a=welt(false);rundgang('Erster Tag',a);
+tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
+const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
+// Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie
+{const {W}=b,K=W.ev('kwKacheln()'),zu=id=>W.ev('kwSperre')(K.find(k=>k.id===id));
+  const soll={training:2,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
+console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);process.exit(probleme.length?1:0);
