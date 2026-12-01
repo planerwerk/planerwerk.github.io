@@ -290,6 +290,20 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 abends: W5c7 Kader und Gespräche (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **N21:** Auf der Spielerkarte stehen keine gesperrten Auswahllisten und Formulare mehr neben bedienbaren.
+  - Ist ein Bereich nach der Lizenz noch zu, steht dort ein Satz, wer ihn führt und ab welcher Lizenz er frei wird. Betroffen sind Kaderrolle, Lernziel, Umschulung, Gespräche, Transferliste, Vertrag, Verleihen und bei fremden Spielern Angebot und Ausleihen.
+  - Tribüne und Bank erscheinen nur, wenn die Aufstellung frei ist (ab dem Teamleiter immer).
+- **Gespräch als Fenster** (`gespraechDialog`, `gespraechAusfuehren` in js/aktionen.js):
+  - Erst das Thema als große Knöpfe mit Hinweis, dann die Haltung, dann die Antwort mit „Zur Spielerkarte“.
+  - Themen mit Zusage erscheinen erst ab der Lizenz für Zusagen.
+  - Wochenzähler und Glaubwürdigkeit stehen weiter darunter.
+  - `gespraechUI` bleibt für ältere Aufrufe.
+- Im Kopf der Statistik ist der Knopf „Vergleichen“ wieder lesbar.
+- Angesehen mit `schau.pl spieler-lern` (Teamleiter) und `schau.pl gespraech`.
+- `ui-zwei-saisons` ist auf den neuen Gesprächsweg umgestellt. Nicht gelaufen.
+
 ### 1.12.2026 abends: W5c6 Spielerprofil neu (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Kopf** (`spielerKopf` in js/fenster.js):

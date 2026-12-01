@@ -403,6 +403,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .pkopf .x{align-self:start}
 .card.band>h3:first-child,.card.band>.row:first-child{background:var(--g);color:#fff;margin:-14px -14px 12px;padding:8px 14px;border-radius:11px 11px 0 0}
 .card.band>.row:first-child h3{color:#fff;margin:0}
+.card.band>.row:first-child button{color:var(--chalk);background:#fff;padding:3px 10px}
 .grid.pk-oben{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-bottom:14px}
 .pk-leist .pk-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
 .pk-leist th[scope=row]{text-align:left}

@@ -74,7 +74,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kabine: '+sc);
    const id=await pg.evaluate(()=>squad(S.my).filter(p=>p.inj<=0).sort((a,b)=>(a.ea||0)-(b.ea||0))[0].id);await pg.evaluate(i=>openP(i),id);
    await pg.selectOption('#krsel','rotation');if(await pg.evaluate(i=>PIX.get(i).kr,id)!=='rotation')note(tag,'Kaderrolle nicht gesetzt');
-   await pg.selectOption('#gthema','rolle');await pg.selectOption('#ghaltung','v');await pg.click('button:text-is("Gespräch führen")');const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();if(!m)note(tag,'Gespräch ohne Antwort');
+   await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="rolle"]');await pg.click('[data-haltung="v"]'); /* Gespräch als Fenster seit K35c W5c7 */const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();if(!m)note(tag,'Gespräch ohne Antwort');
    const sc2=await pg.evaluate(()=>__scan());if(sc2)note(tag,'Spielerkarte mit Gespräch: '+sc2);await closeModal();actlog.push(tag+' Kabine: Kapitän, Ansprache, Teamevent, Rolle, Gespräch („'+m.slice(0,60)+'“)');}
  // Scouting (K18): Stärke fremder Spieler als Spanne, Beobachtung über die Spielerkarte, Suchauftrag im Transfermarkt
  if(yr===2026&&wk===9&&once(K+'scout')){await tabClick('Transfers');const sp=await pg.$$eval('td.str',x=>x.slice(0,20).map(e=>e.textContent));if(!sp.some(t=>t.includes('–')))note(tag,'Transfermarkt zeigt keine Spannen');
@@ -98,7 +98,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await tabClick('Transfers');await pg.selectOption('#tf_lg','');actlog.push(tag+' Ausland: Markt, Karte, Kauf: '+kauf);}
  if(yr===2026&&wk===14&&once(K+'scout2')){const n=await pg.evaluate(()=>{const a=(S.auftraege||[]).find(x=>x.art==='suche');return a?a.kand.length:-1;});if(n>=0&&n<3)note(tag,`Suchauftrag hat nach fünf Wochen nur ${n} Kandidaten`);actlog.push(tag+` Suchauftrag: ${n} Kandidaten`);}
  // Gesprächswunsch (K14 §5.4): über das Büro zum Gespräch, Einsatz versprechen
- const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.selectOption('#gthema','einsatz');await pg.click('button:text-is("Gespräch führen")');
+ const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
    const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();await closeModal();actlog.push(tag+' Gesprächswunsch: '+m.slice(0,90));}
  if(wk===10&&once(K+'logen')){await tabClick('Stadion');const l=await pg.$('.opt:has(b:text-is("10 VIP-Logen"))');if(l){await l.click();actlog.push(tag+' Logen gebaut (falls Geld)');}}
  if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('.opt:has(b:has-text("Fanshop"))');if(f){await f.click();actlog.push(tag+' Fanshop');}}

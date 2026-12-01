@@ -163,6 +163,19 @@ function setKapitaen(v){if(!darf('kapitaen'))return;const t=myT(),id=+v,neu=PIX.
   const frei=f?(f.s===S.season&&S.tag<=f.bis):(S.season===RW.startSaison&&S.tag<=14);
   if(alt&&alt.team===S.my&&!frei){stimmungAendern(alt,K.absetzen);freundeVon(alt).forEach(q=>{if(q.team===S.my)stimmungAendern(q,K.absetzenFreunde);});news(`${alt.n} ist nicht mehr Kapitän und enttäuscht. Neuer Kapitän: ${neu.n}.`,'bad');}
   else news(`Neuer Kapitän: ${neu.n}.`);t.kap=id;t.kapAuto=0;kapitaenPruefen(t);save();render();}
+// Gespräch als Fenster (K35c W5c7, N21): nicht mehr Thema und Haltung als Auswahllisten einstellen, sondern ein kleines Gespräch mit Gesicht:
+// erst das Thema (große Knöpfe, mit Hinweis), dann die Haltung, dann seine Antwort. Zusagen nur, wenn die Lizenz sie erlaubt, sonst erscheinen sie nicht.
+function gespraechDialog(id,thema){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;
+  const kopf=`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>`;
+  if(!thema){const l=Object.keys(THEMEN).filter(k=>!RGS.versprechen[k]||frei('versprechen'));
+    ov(`${kopf}<p class="ag-text">Worüber willst du mit ihm reden?</p><div class="ein-wahl">${l.map(k=>{const ohne=themaAnlass(p,k);return`<button type="button" class="ein-gross" data-thema="${k}" onclick="gespraechDialog(${id},'${k}')"><b>${esc(THEMEN[k])}</b><small>${esc(THEMA_HILFE[k]||'')}${ohne?' Gerade gibt es keinen Anlass dafür.':''}</small></button>`;}).join('')}</div>
+      <div class="row"><button type="button" class="zurueck" onclick="openP(${id})">◀ Zurück zur Spielerkarte</button></div>`);return;}
+  ov(`${kopf}<p class="ag-text">${esc(THEMEN[thema]||thema)}: Wie gehst du ins Gespräch?</p><div class="ein-wahl">${Object.entries(HALTUNGEN).map(([k,n])=>`<button type="button" class="ein-gross" data-haltung="${k}" onclick="gespraechAusfuehren(${id},'${thema}','${k}')"><b>${esc(n[0].toUpperCase()+n.slice(1))}</b></button>`).join('')}</div>
+    <div class="row"><button type="button" class="zurueck" onclick="gespraechDialog(${id})">◀ Anderes Thema</button></div>`);}
+function gespraechAusfuehren(id,thema,haltung){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;if(RGS.versprechen[thema]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
+  const r=gespraechFuehren(id,thema,haltung);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();render();
+  ov(`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>
+    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button><button type="button" onclick="closeOv()">Schließen</button></div>`);}
 function gespraechUI(id){const th=document.getElementById('gthema'),ha=document.getElementById('ghaltung');if(!th||!ha||!darf('gespraeche'))return;
   if(RGS.versprechen[th.value]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,th.value,ha.value);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();

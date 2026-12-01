@@ -175,23 +175,21 @@ function bankHinweis(p){const B=RKA.bank,l=[];
   const t=myT();if(t.rotAn&&absTag(S.tag)<=t.rotAn.bis&&stammA(p))l.push('Rotation ist angekündigt: Eine Pause auf der Bank nimmt er diese Woche nicht übel.');
   if(p.trib)l.push('Du hast ihn auf die Tribüne gesetzt.');
   return l.length?`<p class="dim">${l.map(esc).join(' ')}</p>`:'';}
-function stimmungKarte(p){const B=bausteine(p),z=zielStimmung(p),e=erwartungEinsatz(p),f=freundeVon(p),r=rivalen(p),vs=(S.vs||[]).filter(v=>v.pid===p.id&&v.stand==='offen'),frei=gespraecheFrei();
+function stimmungKarte(p){const B=bausteine(p),z=zielStimmung(p),e=erwartungEinsatz(p),f=freundeVon(p),r=rivalen(p),vs=(S.vs||[]).filter(v=>v.pid===p.id&&v.stand==='offen'),gFrei=gespraecheFrei();
   const teile=Object.entries(B).filter(([,v])=>Math.abs(v)>=0.5).map(([k,v])=>`${BAUSTEIN_NAME[k]} ${v>0?'+':'−'}${de(Math.abs(v))}`).join(' · ')||'alles im Gleichgewicht';
   const anlass=Object.keys(THEMEN).map(k=>[k,themaAnlass(p,k)]);
   return`<div class="card band g-medien"><h3>Stimmung und Gespräch</h3><div class="rgs">${rgAnzeige({label:'Stimmung',sub:`0–100, bewegt sich langsam zum Ziel ${Math.round(z)}`,min:0,max:100,wert:Math.round(stimmung(p)),zonen:RU.zonenStimmung,marker:[{v:Math.round(z),t:'Ziel'}]})}</div>
     <p class="dim">Gründe: ${teile}</p>
     <div class="facts">${fact('Wechselwunsch',esc(WW_NAME[p.ww||0]))}${(p.ea==null?e:p.ea)<e-0.1?`<div class="fact-breit pk-satz" title="Bisher ${Math.round((p.ea==null?e:p.ea)*100)} % der möglichen Spielzeit, er rechnet mit etwa ${Math.round(e*100)} %.">Er erwartet mehr Spielzeit.</div>`:''}${fact('Sieht sich als',esc(KR_NAME[KR_AUS_STUFE[einschaetzung(p)]])+(p.krP?' (Anspruch aus Leistung)':''))}${fact('Profi-Pflichtspiele',String(p.ppk||0)+(unerfahren(p)?' (unerfahren)':''))}${p.bg?fact('Letztes Spiel',esc(BANK_GRUND[p.bg]||'')):''}</div>
     ${bankHinweis(p)}${jugendHinweis(p)}
-    <label>Kaderrolle <select id="krsel" onchange="setKaderrolle(${p.id},this.value)"${lzAus('kaderrollen')}><option value="">Co-Trainer: ${esc(KR_NAME[p.krA||'ergaenzung'])}</option>${KR_LISTE.filter(k=>k!=='pokal'||p.kr==='pokal'||imPokal(S.my)).map(k=>`<option value="${k}" ${p.kr===k?'selected':''}>${KR_NAME[k]}</option>`).join('')}</select></label>
-    <label style="grid-auto-flow:column;align-items:center;justify-content:start;gap:6px"><input type="checkbox" id="tribchk" ${p.trib?'checked':''} onchange="setTribuene(${p.id})"${lzAus('aufstellung')}> Tribüne: nicht in den Spieltagskader</label>
-    <label style="grid-auto-flow:column;align-items:center;justify-content:start;gap:6px"><input type="checkbox" id="bankchk" ${p.bankF?'checked':''} onchange="setBankFest(${p.id})"${lzAus('aufstellung')}> Fest auf die Bank, wenn er nicht in der Startelf steht</label>
+    ${/* Nur Bedienbares zeigen (K35c W5c7, N21): Was die Lizenz noch nicht erlaubt, übernimmt der Co-Trainer, ohne graue Auswahllisten */''}
+    ${frei('kaderrollen')?`<label>Kaderrolle <select id="krsel" onchange="setKaderrolle(${p.id},this.value)"><option value="">Co-Trainer: ${esc(KR_NAME[p.krA||'ergaenzung'])}</option>${KR_LISTE.filter(k=>k!=='pokal'||p.kr==='pokal'||imPokal(S.my)).map(k=>`<option value="${k}" ${p.kr===k?'selected':''}>${KR_NAME[k]}</option>`).join('')}</select></label>`:`<p class="dim">Seine Rolle im Kader (${esc(KR_NAME[p.krA||'ergaenzung'])}) legt der Co-Trainer fest, bis du die ${esc(lizenzName(bereich('kaderrollen').ab))} hast.</p>`}
+    ${frei('aufstellung')?`<label style="grid-auto-flow:column;align-items:center;justify-content:start;gap:6px"><input type="checkbox" id="tribchk" ${p.trib?'checked':''} onchange="setTribuene(${p.id})"> Tribüne: nicht in den Spieltagskader</label>
+    <label style="grid-auto-flow:column;align-items:center;justify-content:start;gap:6px"><input type="checkbox" id="bankchk" ${p.bankF?'checked':''} onchange="setBankFest(${p.id})"> Fest auf die Bank, wenn er nicht in der Startelf steht</label>`:''}
     ${f.length||r.length?`<p class="dim">${f.length?'Freunde: '+f.map(q=>esc(q.n)).join(', '):''}${f.length&&r.length?' · ':''}${r.length?'Rivale um den Platz: '+r.map(q=>esc(q.n)).join(', '):''}</p>`:''}
     ${vs.length?`<p><b>Zusagen:</b> ${vs.map(v=>esc(versprechenText(v))).join('; ')}</p>`:''}
-    <div class="form"><label>Thema <select id="gthema">${anlass.map(([k,a])=>`<option value="${k}" title="${esc(THEMA_HILFE[k])}">${THEMEN[k]}${a?' (kein Anlass)':''}</option>`).join('')}</select></label>
-    <label>Haltung <select id="ghaltung">${Object.entries(HALTUNGEN).map(([k,l])=>`<option value="${k}" ${k==='s'?'selected':''}>${l}</option>`).join('')}</select></label>
-    <button onclick="gespraechUI(${p.id})" ${frei?'':'disabled'}${lzAus('gespraeche')}>Gespräch führen</button></div>
-    ${lzHinweis('kaderrollen')}${lzHinweis('gespraeche')}${lzAus('gespraeche')?'':lzHinweis('versprechen')}
-    <p class="dim">Gespräche diese Woche: ${RGS.proWoche-frei} von ${RGS.proWoche} · Glaubwürdigkeit ${Math.round(glaub())} · Zusagen musst du halten, sonst leidet die Glaubwürdigkeit.</p><p id="gmsg" class="msg" aria-live="polite"></p></div>`;}
+    ${frei('gespraeche')?`<div class="row"><button type="button" class="go" onclick="gespraechDialog(${p.id})" ${gFrei?'':'disabled title="Diese Woche keine Gespräche mehr frei"'}>Gespräch führen</button></div>
+    <p class="dim">Gespräche diese Woche: ${RGS.proWoche-gFrei} von ${RGS.proWoche} · Glaubwürdigkeit ${Math.round(glaub())}${frei('versprechen')?' · Zusagen musst du halten, sonst leidet die Glaubwürdigkeit.':''}</p>`:`<p class="dim">Gespräche mit den Spielern führt der Co-Trainer, bis du die ${esc(lizenzName(bereich('gespraeche').ab))} hast. Will ein Spieler reden, erfährst du es im Büro.</p>`}<p id="gmsg" class="msg" aria-live="polite"></p></div>`;}
 // Scouting auf der Spielerkarte (K18): Stärke als Spanne, Kenntnis, Auftrag
 function scoutWerte(p,kad){const s=staerkeSicht(p),jung=p.age<=23;
   return`<div class="card rgs">${rgUnscharf({label:'Stärke',sub:`Kenntnis ${s.k} von 100${jung?` · Talent ${stars(p)}`:''}`,min:1,max:99,spanne:[s.lo,s.hi]})}

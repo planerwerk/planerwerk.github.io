@@ -160,6 +160,21 @@ Vorbild für die Ordnung, nicht für das Aussehen, ist die Beispielseite des Nut
 
 ### W5c7 Kader und Gespräche (N21), Priorität 1
 
+✅ **Gebaut am 1.12.** (popolupo, vorläufig, mit Bildschirmfotos geprüft):
+- **Spielerkarte ohne graue Bedienelemente:** Ist ein Bereich nach der Lizenz noch gesperrt, erscheint statt Auswahlliste oder Formular ein Satz, wer es übernimmt und ab welcher Lizenz es frei wird, zum Beispiel „Seine Rolle im Kader (Ergänzung) legt der Co-Trainer fest, bis du die B-Lizenz hast.“. Das gilt für:
+  - Kaderrolle, Tribüne und Bank;
+  - Lernziel und Umschulung;
+  - Gespräche;
+  - Transferliste, Vertrag und Verleihen bei eigenen Spielern;
+  - Angebot und Ausleihen bei fremden Spielern.
+- **Gespräch als Fenster:**
+  - „Gespräch führen“ öffnet ein kleines Gespräch mit Gesicht.
+  - Zuerst wählst du das Thema als große Knöpfe, mit dem Hinweis, wann es passt, und „Gerade gibt es keinen Anlass dafür“.
+  - Dann die Haltung, dann kommt seine Antwort.
+  - Zusagen erscheinen erst, wenn die Lizenz sie erlaubt. Nichts wird „dauerhaft eingestellt“.
+- **Entscheidung:** Die Gespräche bleiben auf der Spielerkarte, nicht beim Co-Trainer und nicht in einer eigenen Seite. So spricht man den Spieler dort an, wo man ihn sieht. Will ein Spieler reden, kommt die Karte im Büro wie bisher. Als Ereignisfenster folgt das mit W5c5.
+- Der UI-Test `ui-zwei-saisons` geht den neuen Weg: Thema per `[data-thema]`, Haltung per `[data-haltung]`, Antwort in `#gmsg`.
+
 - Rolle, Gespräch und ähnliche Einstellungen im Kader nur zeigen, wenn die Lernstufe sie erlaubt. Für Anfänger übernimmt sie der Co-Trainer. Es gibt keine sichtbaren gesperrten Auswahllisten.
 - Gespräche nicht „dauerhaft einstellen“. Ein Gespräch ist ein Ereignis (W5c5): Will ein Spieler reden, kommt ein Fenster mit seinem Gesicht und den Antworten. Wer selbst reden will, findet in der Spielerkarte den Knopf „Gespräch führen“.
 - Ob die Gespräche zum Co-Trainer gehören oder in ein eigenes „Personalgespräch“, entscheidet popolupo nach dem Funktionsinventar. Der Nutzer hat beides genannt.
