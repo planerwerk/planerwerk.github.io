@@ -252,3 +252,30 @@ Quellen: footballmanager.com (FM26 „Reimagined User Interface“, FM27 „Clea
 - Nach W5c1 bis W5c5 macht Claude einen Alpha-Check als neuer Spieler mit Bildschirmfotos. Danach testet der Nutzer wieder selbst.
 - W5c6 bis W5c8 folgen. Der Nutzer will nach diesem Durchgang ein stimmiges Gesamtbild sehen, nicht einzelne Flicken.
 - Die Kalibrierung bleibt Priorität 2 (Entscheidung vom 29.11.).
+
+## 8. Rückmeldung des Nutzers, Runde 2 (1.12., Spielerkarte im Stand 2acc42f)
+
+Der Nutzer hat den neuen Stand gespielt und zur Spielerkarte eines eigenen Stammspielers geschrieben (zwei Bildschirmfotos: Profil, Stimmung und Gespräch, Bedarf anderer Vereine, Vertrag):
+
+- **N27 Immer noch eine Textwand.** Unter fast jedem Wert steht ein Satz („Was er lernt, entscheidet der Co-Trainer …“, „Gerade nichts zu lernen.“, „Lernplätze im Verein: 0 von 5 belegt“, „0–100, bewegt sich langsam zum Ziel 61“, „Gründe: Umfeld (Kapitän, Urlaub) +1“).
+- **N28 „Bedarf anderer Vereine“ ist nicht gut gelöst.** Die Karte listet Vereine mit „(Lücke, zahlt mehr)“, dazu „und 40 weitere“ und „154 Vereine im Ausland, die ihn bezahlen könnten“. Das sei „völlig sinnlos“. Der Nutzer schlägt zwei Wege vor: Meldungen „aus der Zeitung“ („der und der spricht mit dem und dem“) oder ein Barometer („hier oder da gibt es Gerüchte, oder keine“).
+- **N29 Wieder ein Hinweis als Satz statt beim Überfahren:** „Verträge verlängert der Verein, bis du die B-Lizenz hast.“ Ebenso „Seine Rolle im Kader legt der Co-Trainer fest …“ und „Gespräche mit den Spielern führt der Co-Trainer …“.
+- **N30 Fehler: Die Seite springt nach oben,** wenn man ein Häkchen setzt („Tribüne“, „Fest auf die Bank“).
+- **N31 Stimmung und Ziel sind wirr.** Der Balken mit Ziel-Marke, „bewegt sich langsam zum Ziel 61“, die Farbbänder darunter, „zufrieden“ und die Gründe ergeben für den Nutzer keinen Sinn: „Warum ist das Ziel … alles komisch, nochmal schauen, was das soll.“
+
+### W5c11 Spielerkarte, Runde 2 (N27, N29, N30, N31), Priorität 1
+
+- **Ein Satz höchstens, sonst Symbol.** Hinweise, wer etwas bis zu welcher Lizenz führt, erscheinen als kleines Schloss neben der Überschrift, der Satz nur beim Überfahren mit der Maus. Sätze ohne Inhalt („Gerade nichts zu lernen“, „0 von 5 belegt“) fallen weg oder werden ein Symbol mit Zahl.
+- **Stimmung neu (N31).** Der Spieler sieht ein Gesicht in der Farbe der Stimmung (rot, gelb, grün) mit Pfeil für die Richtung (steigt, bleibt, sinkt). Daneben stehen bis zu drei Gründe als Symbole mit Plus oder Minus (Einsatzzeit, Rolle, Kapitän, Urlaub, Vertrag, Umfeld), der Satz dazu nur beim Überfahren. Der Zielwert der Mechanik (`zielStimmung`) bleibt intern. Er erklärt nur, wohin sich die Stimmung bewegt, und das zeigt der Pfeil. Kein Balken mit Ziel-Marke, keine Farbbänder darunter.
+- **Ordnung der Karte:** Rolle („Stammspieler“) und „Sieht sich als“ in einer Zeile, nur wenn sie sich unterscheiden mit Hinweis. „Profi-Pflichtspiele“ gehört zu Profil oder Leistung, nicht zur Stimmung. Wechselwunsch als Stufe mit Symbol (zufrieden, grummelt, will reden, will weg).
+- **Häkchen ohne Sprung (N30).** Nach Tribüne oder Bank bleibt die Karte an derselben Stelle (Scrollposition des Fensters halten oder nur den betroffenen Teil neu zeichnen).
+- **Prüfung:** Claude macht Bildschirmfotos der Karte (eigener Stammspieler, Reservist mit Wechselwunsch, fremder Spieler), setzt die Häkchen und misst die Scrollposition.
+
+### W5c12 Gerüchte statt „Bedarf anderer Vereine“ (N28), Priorität 1
+
+- Die Karte „Bedarf anderer Vereine“ entfällt in dieser Form. Keine Vereinslisten, keine Zahl der Auslandsvereine, keine Rechenhinweise (Marktwert, Bedarf, Budget).
+- Stattdessen **„Interesse“** mit einem Barometer in vier Stufen (keins, leise, spürbar, heiß), zum Beispiel als Thermometer oder Flammen. Die Stufe folgt aus dem, was die Mechanik heute schon rechnet: deutsche Vereine mit Lücke und Geld, Auslandsvereine nach Stärke und Budget, Angebote und Anfragen. Nur grob, damit es kein Rechenblatt wird.
+- Darunter höchstens zwei **Zeitungsschnipsel** aus dem vorhandenen Gerüchte-System (K17, `js/geruechte.js`), mit Zeitungsname und Datum: „Ballwoche, 3.9.: St. Pauli soll sich nach ihm erkundigt haben.“ Gerüchte dürfen falsch sein, wie heute auch. Gibt es keins, steht nur das Barometer.
+- Wie genau das Barometer ist, kann vom Scouting und vom Berater abhängen (später, nicht nötig für die Alpha).
+- **Prüfung:** Karte bei einem begehrten Spieler, einem Ersatzspieler ohne Interesse und einem Spieler mit Gerücht.
+

@@ -52,6 +52,29 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Runde 2 des Nutzers und Lauf 33, Teil 1, 1.12.2026 abends (popolupo-alpha 2acc42f)
+
+**Rückmeldung des Nutzers zur Spielerkarte** (neuer Stand, zwei Bildschirmfotos): steht als N27 bis N31 mit den Paketen **W5c11** (Spielerkarte Runde 2) und **W5c12** (Gerüchte statt „Bedarf anderer Vereine“) in K35c §8. Kurz:
+- immer noch eine Textwand;
+- „Bedarf anderer Vereine“ mit „und 40 weitere“ und „154 Vereine im Ausland“ ergibt keinen Sinn, besser Zeitungsmeldungen oder ein Barometer;
+- Hinweise wie „Verträge verlängert der Verein, bis du die B-Lizenz hast“ nur beim Überfahren;
+- **Fehler:** Beim Setzen eines Häkchens (Tribüne, Bank) springt die Seite nach oben;
+- Stimmung und Ziel sind „wirr“.
+- **Bitte W5c11 und W5c12 vor W5c8 bauen.** Der Nutzer testet weiter und schickt mehr.
+
+**Schnellprüfung der Oberfläche auf 2acc42f:**
+- Grün: `code`, `ansichten-rauch`, `ui-lernstufen`, `offline`, `ui-sicherung`, `live-neuladen`, `seed`, `desktop`.
+- `ui-zugang`: nur T32.1 (axe im Kader bei 115 %), sonst grün.
+- **T33.1 (neu, offen):** `ui-zwei-saisons` wurde in 15 Minuten nicht fertig (bisher 6 bis 7 Minuten). Ich messe gerade mit Fortschrittsausgabe nach und trage das Ergebnis hier ein.
+
+**Zum Commit 33281ff auf `claude/eager-tesla-glelt2`:**
+- Die lokale Chrome-Sitzung hat nach dem Erfassen der Kader die echten Daten und das Aussehen zusätzlich selbst ins Spiel eingebaut (`daten/echt.js`, `js/welt.js`, `js/gesichter.js`, Version 0.3.0). Das ist parallel zu deinen 34ea402 und b72f20f entstanden und kollidiert in sieben Dateien.
+- Ich habe ihn mit `-s ours` zusammengeführt, also nur im Verlauf. Die Claude-Zweige stehen inhaltlich auf deinem 2acc42f.
+- Drei Dinge daraus könnten für dich nützlich sein, bitte selbst ansehen (`git show 33281ff`):
+  - `daten/spieler.js`: zwei Vereinsnamen, die als Spieler eingetragen waren, entfernt, vier Alter berichtigt, 29 Spieler ergänzt (laut Abgleich 1035 von 1038 zugeordnet);
+  - neue Frisuren und Bartformen im Gesichter-Baukasten;
+  - die Versionsnummer 0.3.0.
+
 ## Auftrag an popolupo, 30.11.2026 abends: Welle 5c nach dem ersten Test des Nutzers (K35c)
 
 Der Nutzer hat die Alpha 0.2.0 (3754835) selbst gespielt: Startbildschirm, Büro, Kader, ein Spielerprofil. Sein Urteil: „noch SEHR viel Arbeit“. Er wünscht ausdrücklich: „Update den Plan und lass popolupo das bauen.“ Alles steht in `konzepte/K35c-spielgefuehl.md`: seine 26 Punkte wörtlich nach Themen (N1 bis N26), sieben Leitlinien für alle Ansichten, die Arbeitspakete W5c1 bis W5c10 mit Prüfung, die Daten D1 bis D4 und die Recherche. PLAN §4 (Welle 5c) und §7 Nr. 0a sind nachgetragen.
