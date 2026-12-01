@@ -86,16 +86,19 @@ function kwZahl(id){const sq=squad(S.my);
 const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.postGesehen||0))):0;
 function postGelesen(){if(S)S.postGesehen=S.newsZ||0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
+// Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Stab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['training','medizin','presse','vorstand'];
 const mitBildern=klein=>!klein&&KACHELBILDER.length>0&&kachelbildLesen()==='bild';
 const kachelBild=(id,klein)=>mitBildern(klein)&&KACHELBILDER.includes(id)?`<img src="bilder/kacheln/${id}.webp" alt="" draggable="false">`:bild(id);
 function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Legende
-  return`<section class="wand${klein?' klein':''}${mitBildern(klein)?' mitbild':''}" aria-label="Kachelwand: alle Bereiche deines Vereins"><div class="legende" aria-hidden="true">${KACHELWAND.map(([n,kl])=>`<span class="${kl}">${n}</span>`).join('')}</div>
-  <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id);
-    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${ab?`, macht noch der Stab, frei ab der ${esc(lizenzName(ab))}`:''}${z?`, ${z} offen`:''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}</button>`;}).join('')}</div></section>`;}
+  // ohne Legende der Farbgruppen (K35c W5c3, N8); Transferfenster als Band an der Kachel Transfers (N11)
+  const fe=typeof fensterEnde==='function'?fensterEnde(S.tag):null;
+  return`<section class="wand${klein?' klein':''}${mitBildern(klein)?' mitbild':''}" aria-label="Kachelwand: alle Bereiche deines Vereins">
+  <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
+    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}, bis dahin macht es der Stab`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}</button>`;}).join('')}</div></section>`;}
 // Trainerkarte im Büro: Gesicht aus dem Namen (wie bei den Spielern), Lizenz; Klick zeigt die Lernstufen
 function trainerKarte(){const lz=S.lizenz&&S.lizenz.an?lizenzName(S.lizenz.stufe):'ohne Lernstufen',jahre=S.season-((S.hist&&S.hist.length?S.hist[0].s:S.season))+1;
   return`<button type="button" class="trainer" onclick="showLizenz()" aria-label="Trainer ${esc(S.mgr)}, ${esc(lz)}: Lizenz und Lernstufen ansehen">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},78)}<b>${esc(S.mgr)}</b><small>${esc(lz)}</small><small>${jahre===1?'erste Saison':jahre+'. Saison als Trainer'}</small></button>`;}

@@ -26,8 +26,9 @@ if(!(await pg.$eval('#tacsel option[value="SO"]',e=>e.disabled)))note('„Sehr o
 if(!(await pg.evaluate(()=>/frei ab der C-Lizenz/.test(document.getElementById('app').innerText))))note('Hinweis „frei ab der C-Lizenz“ fehlt in der Aufstellung');
 await scan('Aufstellung');
 for(const [t,text] of [['Training & Jugend','frei ab der C-Lizenz'],['Kabine','frei ab der C-Lizenz'],['Finanzen','frei ab der A-Lizenz'],['Stadion','frei ab der Pro-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
-  await tabClick(t);if(!(await pg.evaluate(x=>document.getElementById('app').innerText.includes(x),text)))note(`${t}: Hinweis „${text}“ fehlt`);await scan(t);}
-await tabClick('Stadion');if(await pg.$('button.opt:not([disabled])'))note('Stadion: Ausbau ist als Teamleiter klickbar');
+  // Seit K35c W5c3 sind gesperrte Kacheln tot: Der Klick öffnet die Seite nicht, sondern meldet kurz die Lizenz. Offene Seiten zeigen weiter ihren Hinweis.
+  await tabClick(t);const lz=text.replace('frei ab der ','');if(!(await pg.evaluate(([x,l])=>document.getElementById('app').innerText.includes(x)||((document.getElementById('toast')||{}).innerText||'').includes(l),[text,lz])))note(`${t}: weder Hinweis „${text}“ noch Meldung zur ${lz}`);await scan(t);}
+await tabClick('Stadion');if(await pg.evaluate(()=>TAB==='stadion'&&!!document.querySelector('button.opt:not([disabled])')))note('Stadion: Ausbau ist als Teamleiter klickbar');
 // Lizenz-Ansicht
 await pg.click('.lzchip');if(!(await pg.evaluate(()=>/Weg zur C-Lizenz/.test(document.getElementById('ov').innerText))))note('Lizenz-Ansicht zeigt den Weg zur C-Lizenz nicht');await scan('Lizenz-Ansicht');await pg.evaluate(()=>closeOv());
 // Aufgaben: Ordnung, Startelf

@@ -91,6 +91,14 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c3 Büro entschlacken (N7, N8, N10, N11), Priorität 1
 
+✅ **Gebaut am 1.12.** (popolupo, vorläufig, ohne Testlauf):
+- Im Büro stehen vier Felder in den Gruppenfarben: Posteingang, Tabelle, „Vorstand und Ziel“ und „Mannschaft“.
+- Der Kontostand steht nur noch im Vereinsschild.
+- Das Transferfenster ist ein Band an der Kachel Transfers.
+- Die Legende ist weg.
+- Gesperrte Kacheln sind blass, haben keine Bewegung und melden beim Klick nur die Lizenz.
+- T32.5 (Liste „Vor dem Saisonstart“ einen Tag zu lang) ist noch offen.
+
 - Kontostand ins Vereinsschild oben, neben Datum und Diskette.
 - Unter der Kachelwand höchstens vier Statusfelder, jedes mit eigenem Bild und eigener Farbe. „Transferfenster offen“ wird ein Band oder eine Plakette am Vereinsschild bzw. an der Kachel Transfers („Fenster offen bis 1.9.“), kein eigenes Feld.
 - Legende der Farbgruppen weg.

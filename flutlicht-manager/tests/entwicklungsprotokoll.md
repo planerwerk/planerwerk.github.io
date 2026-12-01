@@ -290,6 +290,26 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026: W5c3 Büro entschlackt (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Unter der Kachelwand stehen nur noch vier Felder (N11).** Jedes hat seinen Kopf in der Farbe seiner Gruppe:
+  - Posteingang (rot, Medien);
+  - Tabelle (blau, Spielbetrieb);
+  - „Vorstand und Ziel“ (braun, Verein): Platz, Saisonziel und Stimmung des Vorstands;
+  - „Mannschaft“ (grün): wer fehlt und die Stimmung, der Link führt zu den Ärzten oder in die Kabine.
+- **Weggefallen sind:**
+  - Kontostand, er steht oben im Vereinsschild (N10);
+  - Training, das liegt hinter seiner Kachel;
+  - Transfers: Das Fenster ist jetzt ein gelbes Band „Fenster offen bis 1.9.“ an der Kachel Transfers (N11), die Zahl der Angebote steht wie bisher an der Kachel;
+  - Letztes Spiel, das steht in der Post.
+- **Die Legende der Farbgruppen ist weg (N8).**
+- **Gesperrte Kacheln sind blass und tot (N7):**
+  - heller grauer Grund, gestrichelter Rand, Bild grau und blass, dunkle Schrift (Kontrast wie HJ4);
+  - keine Bewegung und kein Schatten beim Überfahren, kein Hand-Zeiger;
+  - ein Klick öffnet die Seite nicht mehr, sondern meldet kurz: „Transfers kommt mit der C-Lizenz. Bis dahin erledigt das der Stab.“ (`aria-disabled`).
+  - Das gilt auch für die Dinge in der Büro-Szene.
+- **Test:** `ui-lernstufen` erwartet bei gesperrten Bereichen jetzt diese Meldung statt des Hinweises auf der Seite. Hier nicht gelaufen.
+
 ### 1.12.2026: W5c1 Einstieg als Szene (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Statt des Formulars gibt es jetzt einen Ablauf mit vier Schritten (N3). Jeder Schritt ist ein Bildschirm mit „◀ Zurück“, „Weiter ▶“ und der Schrittleiste oben:

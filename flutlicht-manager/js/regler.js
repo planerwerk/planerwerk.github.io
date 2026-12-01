@@ -66,9 +66,9 @@ const KACHEL_ICON={
   versprechen:'M8 12l3 3 5-6M12 3a9 9 0 1 0 .01 0z'
 };
 const KACHEL_STATUS={gut:['✓','gut','good'],achtung:['!','Achtung','warn'],kritisch:['✕','kritisch','bad'],info:['i','Info','blue']};
-function kachel(o){const{titel,icon,groesse='',wert,sub,status,trend,inhalt='',link}=o,m=KACHEL_STATUS[status];
+function kachel(o){const{titel,icon,groesse='',wert,sub,status,trend,inhalt='',link,farbe}=o,m=KACHEL_STATUS[status]; // farbe: Gruppe der Kachelwand (g-mannschaft, g-spiel, g-verein, g-medien), Kopf in dieser Farbe (K35c W5c3)
   const ic=KACHEL_ICON[icon]?`<svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${KACHEL_ICON[icon]}"></path></svg>`:'';
-  return`<section class="kachel${groesse?' k-'+groesse:''}" aria-label="${esc(titel)}"><div class="k-kopf">${ic}<h2>${esc(titel)}</h2>${m?`<span class="k-marke ${m[2]}"><b aria-hidden="true">${m[0]}</b>${m[1]}</span>`:''}</div>`
+  return`<section class="kachel${groesse?' k-'+groesse:''}${farbe?' mitfarbe '+farbe:''}" aria-label="${esc(titel)}"><div class="k-kopf">${ic}<h2>${esc(titel)}</h2>${m?`<span class="k-marke ${m[2]}"><b aria-hidden="true">${m[0]}</b>${m[1]}</span>`:''}</div>`
     +(wert!=null?`<div class="k-wert">${esc(String(wert))}</div>`:'')+(sub?`<div class="k-sub">${esc(sub)}</div>`:'')
     +(trend?`<div class="k-trend ${trend.art}"><span aria-hidden="true">${trend.hoch?'▲':'▼'}</span> ${esc(trend.text)}</div>`:'')
     +inhalt+(link?`<button class="k-link" onclick="${link.onclick}">${esc(link.text)} ›</button>`:'')+`</section>`;}

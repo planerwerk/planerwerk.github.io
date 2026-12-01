@@ -92,17 +92,14 @@ function bueroKacheln(d){const t=myT(),sq=squad(S.my),out=sq.filter(p=>!avail(p)
   const post=`<div class="news">${S.news.slice(0,3).map(n=>`<div class="${n.c}"><small>${n.w}</small>${esc(n.t)}</div>`).join('')||'<p class="dim">Noch keine Nachrichten.</p>'}</div>`;
   const vz=zonenVertrauen().find(z=>S.trust>=z.von&&S.trust<=z.bis),ART={good:'gut',warn:'achtung',bad:'kritisch'};
   const ms=Math.round(mannschaftsStimmung(S.my)),W=RKA.wechsel,unz=sq.filter(p=>stimmungArt(p)).length,vl=vorlageDef(t.vorlage,t),lm=LAST&&LAST.mine,ang=S.offers.length;
-  return`<div class="kacheln">
-  ${kachel({titel:'Posteingang',icon:'post',groesse:'breit',inhalt:post,link:{text:'Alle Nachrichten',onclick:"tab('post')"}})}
-  ${kachel({titel:`Tabelle · ${t.lg}. Liga`,icon:'tabelle',groesse:'breit',inhalt:tabelle,link:{text:'Ganze Tabelle',onclick:"tab('tabelle')"}})}
-  ${kachel({titel:'Kontostand',icon:'geld',wert:fmt(t.cash),sub:t.cash<0?'Im Minus: Der Vorstand verliert Vertrauen.':'Geld des Vereins heute',status:t.cash<0?'kritisch':undefined,link:{text:'Finanzen',onclick:"tab('finanzen')"}})}
-  ${kachel({titel:'Vorstand',icon:'vorstand',wert:`${Math.round(S.trust)} von 100`,sub:vz&&vz.text?vz.text:'Vertrauen des Vorstands',status:vz?ART[vz.art]:undefined,link:{text:'Vorstand',onclick:"tab('vorstand')"}})}
-  ${kachel({titel:'Saisonziel',icon:'ziel',wert:`Platz ${rg}`,sub:targetText(t.lg,S.target),link:{text:'Vorstand',onclick:"tab('vorstand')"}})}
-  ${kachel({titel:'Stimmung',icon:'stimmung',wert:`${ms} von 100`,sub:unz?`${unz} Spieler unzufrieden`:'Niemand ist unzufrieden',status:ms<W.gespraech[0]?'kritisch':ms<W.grummeln[0]?'achtung':'gut',link:{text:'Kabine',onclick:"tab('kabine')"}})}
-  ${kachel({titel:'Ausfälle',icon:'medizin',wert:out.length,sub:out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':''):'Alle einsatzbereit',status:out.length?'achtung':'gut',link:{text:'Ärzte',onclick:"tab('aerzte')"}})}
-  ${kachel({titel:'Training',icon:'training',wert:vl&&!autoB('vorlage')?vl.name:'Co-Trainer',sub:vl&&!autoB('vorlage')?'Trainingsvorlage dieser Woche':autoB('vorlage')?'Der Stab plant (Automatik)':'Der Co-Trainer entscheidet',link:{text:'Training',onclick:"tab('training')"}})}
-  ${kachel({titel:'Transfers',icon:'transfer',wert:fensterOffen(d)?'Fenster offen':'Fenster zu',sub:ang?`${ang} ${ang===1?'Angebot':'Angebote'} für deine Spieler`:'Keine Angebote für deine Spieler',status:ang?'info':undefined,link:{text:'Transfers',onclick:"tab('transfer')"}})}
-  ${lm?kachel({titel:'Letztes Spiel',icon:'spiel',wert:`${lm.hg}:${lm.ag}`,sub:`${tn(lm.h)} – ${tn(lm.a)}`,link:{text:'Noten',onclick:"tab('post')"}}):''}</div>`;}
+  // Höchstens vier Felder, jedes in der Farbe seiner Gruppe (K35c W5c3, N11). Kontostand steht oben im Vereinsschild, das Transferfenster als Band an der Kachel Transfers,
+  // Training, Angebote und das letzte Spiel hinter ihren Kacheln und in der Post.
+  const msArt=ms<W.gespraech[0]?'kritisch':ms<W.grummeln[0]?'achtung':'gut',ausArt=out.length?'achtung':'gut';
+  return`<div class="kacheln vier">
+  ${kachel({titel:'Posteingang',icon:'post',farbe:'g-medien',groesse:'breit',inhalt:post,link:{text:'Alle Nachrichten',onclick:"tab('post')"}})}
+  ${kachel({titel:`Tabelle · ${t.lg}. Liga`,icon:'tabelle',farbe:'g-spiel',groesse:'breit',inhalt:tabelle,link:{text:'Ganze Tabelle',onclick:"tab('tabelle')"}})}
+  ${kachel({titel:'Vorstand und Ziel',icon:'vorstand',farbe:'g-verein',groesse:'breit',wert:`Platz ${rg}`,sub:`Saisonziel: ${targetText(t.lg,S.target)}. ${vz&&vz.text?vz.text:`Vertrauen ${Math.round(S.trust)} von 100`}.`.replace('..','.'),status:vz?ART[vz.art]:undefined,link:{text:'Vorstand',onclick:"tab('vorstand')"}})}
+  ${kachel({titel:'Mannschaft',icon:'stimmung',farbe:'g-mannschaft',groesse:'breit',wert:out.length?`${out.length} ${out.length===1?'fehlt':'fehlen'}`:'Alle fit',sub:(out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':'')+'. ':'')+`Stimmung ${ms} von 100${unz?`, ${unz} unzufrieden`:''}.`,status:msArt==='kritisch'?'kritisch':msArt==='achtung'||ausArt==='achtung'?'achtung':'gut',link:{text:out.length?'Ärzte':'Kabine',onclick:out.length?"tab('aerzte')":"tab('kabine')"}})}</div>`;}
 V.buero=()=>{const t=myT(),d=S.tag;let heute='';
   if(S.fired)heute=`<p><b>Du wurdest entlassen.</b> Oben auf „Jobangebote“ klicken.</p>`;
   else if(S.phase==='end')heute=`<p>Die Saison ist vorbei. Oben geht es zur Saisonbilanz.</p>`;

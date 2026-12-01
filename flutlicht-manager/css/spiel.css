@@ -306,8 +306,6 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 @media (max-width:640px){.oben{grid-template-columns:minmax(0,1fr)}.trainer{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:12px}.trainer svg{grid-row:span 3;width:56px;height:56px}}
 /* Bildkacheln in fünf Farbgruppen; gesperrt (Lernstufe) grau mit Schloss, öffnen trotzdem die Ansicht zum Ansehen */
 .wand{display:grid;gap:10px}
-.legende{display:flex;flex-wrap:wrap;gap:8px}
-.legende span{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:15px;color:#fff;background:var(--g);border:3px solid var(--kante);border-radius:10px;padding:0 10px;box-shadow:0 3px 0 var(--kante)}
 .bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
 .bk{position:relative;display:grid;gap:5px;justify-items:center;align-content:start;padding:8px 7px 7px;color:#fff;background:linear-gradient(var(--g2),var(--g));border:3px solid var(--kante);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 var(--kante)}
 .bk:hover{background:linear-gradient(var(--g2),var(--g));filter:brightness(1.06);transform:translateY(-2px)}
@@ -321,7 +319,15 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:19px;line-height:1.1;text-shadow:0 1px 0 rgba(35,49,74,.7)}
 :root[data-schrift=kraeftig] .bk .nm{text-shadow:0 2px 0 rgba(35,49,74,.55)}
 .bk .neu{position:absolute;top:-10px;right:-8px;background:#c22a2f;color:#fff;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:14px;border:2px solid var(--kante);border-radius:999px;min-width:26px;padding:0 6px;text-align:center}
-.bk.zu{filter:grayscale(1)} /* ohne Durchsichtigkeit, sonst reicht der Kontrast nicht (HJ4) */
+/* Gesperrte Kacheln blass und tot (K35c W5c3, N7): heller Grund, gestrichelter Rand, keine Bewegung, kein Schatten. Schrift dunkel auf hell, ohne Durchsichtigkeit (Kontrast, HJ4) */
+.bk.zu{filter:none;background:#eef2f5;color:var(--mist);border-color:#a9b6c5;border-style:dashed;box-shadow:none;cursor:default}
+.bk.zu .nm{text-shadow:none}
+.bk.zu .bild{filter:grayscale(1);opacity:.45;border-color:#a9b6c5}
+.bk.zu:hover,.bk.zu:active:not(:disabled){background:#eef2f5;filter:none;transform:none;box-shadow:none}
+.bk .band{position:absolute;left:-6px;right:-6px;bottom:30%;background:var(--signal);color:var(--kante);border:2px solid var(--kante);border-radius:6px;font-size:12px;font-weight:800;line-height:1.2;padding:2px 4px;transform:rotate(-4deg)} /* Transferfenster offen (N11) */
+.kachel.mitfarbe .k-kopf{background:var(--g);color:#fff;margin:-14px -16px 4px;padding:9px 16px;border-radius:11px 11px 0 0}
+.kachel.mitfarbe .k-kopf h2{color:#fff;font-size:13px}
+.kachel.mitfarbe .k-marke{background:#fff}
 .bk.zu .schloss{position:absolute;top:6px;right:8px;font-size:14px}
 .bk .ab{font-size:12px;font-weight:800;line-height:1}
 .g-mannschaft{--g:#1f7a43;--g2:#23874a}.g-spiel{--g:#1f6fb3;--g2:#2a78bd}.g-verein{--g:#a65a0a;--g2:#b0620c}.g-medien{--g:#c22a2f;--g2:#d0393a} /* Weiß hält auf beiden Enden des Verlaufs 4,5 : 1 (Prüfung HJ4) */
