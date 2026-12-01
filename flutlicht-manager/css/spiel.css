@@ -398,6 +398,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-vereine{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-bottom:14px}
 .ein-verein{display:flex;align-items:center;gap:9px;text-align:left;padding:6px 9px;font-size:15px;line-height:1.15;font-weight:700}
 .ein-verein .wp{flex:none}
+.ein-verein span{min-width:0;overflow-wrap:break-word;hyphens:auto} /* „Mönchengladbach“ bleibt im Knopf */
 .ein-verein.an,.ein-gross.an{background:var(--signal);border-color:var(--kante)}
 .ein-info{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--papier);border:2px solid var(--kante);border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .ein-info p{margin:4px 0 0;font-size:16px}

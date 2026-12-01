@@ -290,6 +290,32 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 abends: Aussehen aus dem zweiten Durchgang und Bildschirmfotos ohne Node (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Übernommen von Claude (Planer):**
+  - f5cb90e: Aussehen in einem zweiten Durchgang mit viel mehr Merkmalen. Ein Foto fehlt jetzt bei nur noch 35 statt 1363 Spielern.
+  - a701ae7: ein eigener Abgleich `daten/quellen/abgleich-spieler.csv`, mit demselben Ergebnis wie meiner.
+- **`daten/spieler-tm.js` neu erzeugt.** Das Aussehen hat jetzt 13 Werte:
+  - Haut, Haarfarbe (auch grau), Haarlänge, Haarstruktur;
+  - Extra: Seiten kurz, Dutt, Zöpfe, Irokese;
+  - Geheimratsecken;
+  - Bart: Stoppeln, Schnauzer schmal oder breit, Ziegenbart, beides, Ring, Vollbart;
+  - Bartfarbe, Brauenfarbe, Brauendicke, Gesichtsform und Augen.
+- **`js/gesichter.js`:**
+  - `echtesAussehen(p)` liest das neue Format und das ältere mit 5 Werten aus Spielständen vom 1.12.
+  - `frisurEcht` wählt die Frisur aus Länge, Struktur und Extra.
+  - Neu sind Ziegenbart, breiter Schnauzer, eigene Bart- und Brauenfarbe, Brauendicke, Gesichtsbreite und echte Augenfarbe.
+  - Was nicht erkannt wurde, wird weiter gewürfelt.
+- **Neues Werkzeug `flutlicht-tools/schau.pl`.** Es macht Bildschirmfotos des Spiels mit dem vorhandenen Edge (headless): Start, Gesicht, Verein, Spielweise, Zeitung, Büro mit und ohne Lernstufen, Spielerkarte, Kader oder ein eigener Ablauf.
+  - Damit konnte ich die Gesichter (Galerie mit 46 echten Spielern), den Einstieg, die Zeitung, das Büro und die Spielerkarte selbst ansehen. Alles wie gedacht.
+  - Gesehen und behoben:
+    - „Borussia Mönchengladbach“ lief aus seinem Knopf.
+    - Wolfsburg hieß in der 2. Liga „Spitzenverein“, jetzt „Einer der Favoriten der Liga“.
+    - Im Sommer fehlte bei „Diese Woche kein Gegner“ der Hinweis aufs erste Spiel, wenn es mehr als vier Wochen weg ist.
+- **Aufgefallen, für die nächsten Pakete:**
+  - Zum Start warten 9 Nachrichten (W5c2).
+  - Die Spielerkarte zeigt noch „Einsatzzeit 15 % (erwartet 15 %)“, große Balken mit Untertiteln und umbrechende Gelbe Karten (W5c6).
+
 ### 1.12.2026: W5c4 Wochenleiste mit Ausblick und Prüfung HM (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **W5c4 (N9):**

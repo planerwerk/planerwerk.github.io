@@ -32,7 +32,7 @@ const ZIEL_SATZ={'Klassenerhalt':'den Klassenerhalt schaffen','Meisterschaft':'D
   'gesichertes Mittelfeld':'ins gesicherte Mittelfeld','sofortiger Wiederaufstieg':'sofort zurück in die Bundesliga','oben mitspielen':'oben mitspielen','Aufstieg':'in die Bundesliga aufsteigen'};
 // Platz nach Ansehen in der Liga und Ziel wie setTarget, aber ohne Spielstand (für die Karte beim Verein)
 function einstiegZiel(i){const c=VEREINE[i],l=VEREINE.filter(x=>x.liga===c.liga).sort((a,b)=>b.ansehen-a.ansehen),r=l.indexOf(c)+1,t=targetFor(r,c.liga);return{r,n:l.length,t:c.liga>=2?Math.max(RV.ziel.unterhalbMindestens,t):t};}
-function vereinKarte(i){const c=VEREINE[i],{r,n,t}=einstiegZiel(i),lage=r<=3?'Ein Spitzenverein: viel Geld, hohe Erwartungen.':r<=8?'Eine gute Mannschaft mit Luft nach oben.':r<=n-5?'Solide Mitte: Mit Geduld geht mehr.':'Eine schwere Aufgabe: Jeder Punkt zählt.';
+function vereinKarte(i){const c=VEREINE[i],{r,n,t}=einstiegZiel(i),lage=r<=3?(c.liga===1?'Ein Spitzenverein: viel Geld, hohe Erwartungen.':'Einer der Favoriten der Liga: viel Geld, hohe Erwartungen.'):r<=8?'Eine gute Mannschaft mit Luft nach oben.':r<=n-5?'Solide Mitte: Mit Geduld geht mehr.':'Eine schwere Aufgabe: Jeder Punkt zählt.';
   return`<div class="ein-info" aria-live="polite">${wappenVon(c.farbe,c.kurz,i,64)}<div><b class="ein-info-name">${esc(c.name)}</b>
     <p>${c.vor==='ab'?'Gerade abgestiegen. ':c.vor==='auf'?'Gerade aufgestiegen. ':''}${lage}</p>
     <p class="dim">Erwartung: <b>${esc(zielKurz(c.liga,t,c.vor))}</b> · Stadion: ${fmtZahl(c.plaetze)} Plätze · Region ${esc(c.region)}</p></div></div>`;}

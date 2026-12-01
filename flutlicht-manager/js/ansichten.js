@@ -77,6 +77,7 @@ function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag
     for(let d=a;d<a+7&&d<=ende;d++){const k=kalTermin(d);if(/\bsp\b/.test(k.cls)){sp.push({d,k,o:ligaGegnerAm(d)});if(naechster==null)naechster=d;}}
     const dt=datumVon(a),txt=sp.length?sp.map(x=>`${datumKurz(x.d)} ${x.k.titel||x.k.kurz}`).join(', '):'kein Spiel';
     h+=`<div class="aw${sp.length?'':' leer'}" role="group" aria-label="Woche ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.: ${esc(txt)}" title="${esc(txt)}"><span>ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</span>${sp.length?sp.slice(0,3).map(x=>x.o!=null?wappen(x.o,20):`<i>${esc(x.k.kurz)}</i>`).join(''):'<i>kein Spiel</i>'}</div>`;}
+  if(naechster==null)for(let d=S.tag+35;d<=ende;d++)if(/\bsp\b/.test(kalTermin(d).cls)){naechster=d;break;} // erstes Spiel auch nach den vier Wochen nennen (Sommer)
   return{html:h?`<div class="ausblick">${h}</div>`:'',naechster};}
 function wochenLeiste(){let h='',spiele=0;for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktTag(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
     if(/\bsp\b/.test(k.cls))spiele++;h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}" title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;}
