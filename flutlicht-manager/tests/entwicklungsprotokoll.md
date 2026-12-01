@@ -290,6 +290,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 nachts: echte Wappen im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Auf Wunsch des Nutzers liegen die Wappen jetzt in `bilder/wappen` (Claude, 2d305c9): 56 deutsche (Kürzel), 78 aus England, Spanien, Italien, Frankreich (Transfermarkt-ID).
+- `flutlicht-tools/wappen-liste.pl` schreibt `daten/wappen.js` (`WAPPEN_ECHT`): welche Kürzel eine Datei haben und welcher Auslandsverein (Name aus `daten/ausland.js`) welche ID. Nur Namen und Zahlen.
+- `wappenDatei` und `wappenVon` in js/ansichten.js: zuerst das eigene Wappen des Spielers, dann die Datei aus `bilder/wappen`, sonst das erzeugte Wappen. `wappen(id)` kennt jetzt auch Auslandsvereine (ab 2000): Sie zeigen ihr Wappen überall, wo `wappen` oder `chip` sie zeichnet (Spielkarte, Tabellen im Europapokal).
+- Schalter `REGELN.darstellung.echteWappen` (false: wie vorher). Die Grenze im localStorage (T34.1) betrifft die Dateiwappen nicht.
+- Angesehen mit `schau.pl verein`: alle 36 Wappen im Raster richtig. Dabei behoben: Fokusrahmen um die Frage, „Mönchengladbach“ mit weichem Trennstrich.
+- Die übrigen 130 Auslandsvereine behalten das erzeugte Wappen, weitere Teams und Wappen erst in Version 2.0 (PLAN §8).
+
 ### 1.12.2026 nachts: W5c2 Teil 2, Führung und Lizenzweg, dazu 6 Kachelbilder (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Führung durchs Büro (N2):**

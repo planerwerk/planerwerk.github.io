@@ -457,6 +457,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-schritte li[aria-current]{border-color:var(--kante);color:var(--kante);background:var(--signal)}
 .ein-schritte li.fertig{color:var(--good);border-color:var(--good)}
 .ein-frage{font-size:clamp(26px,5vw,36px);margin:2px 0 16px}
+.ein-frage:focus{outline:none} /* Fokus nur für Screenreader, ohne Rahmen */
 .ein-name{font-size:24px;padding:10px 14px;width:100%;max-width:440px}
 .ein-gesicht{display:flex;align-items:center;justify-content:center;gap:22px}
 .ein-gesicht .gs{background:var(--turf2);border:3px solid var(--kante);border-radius:16px}

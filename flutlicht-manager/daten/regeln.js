@@ -25,6 +25,7 @@ const REGELN={
     groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
     kachelbild:{schluessel:'flutlicht-kachelbild',standard:'zeichnung',stufen:{zeichnung:'Zeichnungen',bild:'Bilder'}}, // W5e13: Bilder auf den Kacheln (bilder/LIESMICH.md); Standard Zeichnung, bis alle Kacheln ein Bild haben (vorläufig)
+    echteWappen:true,                // echte Vereinswappen aus bilder/wappen (daten/wappen.js), Wunsch des Nutzers 1.12.2026, nur private Alpha; false: erzeugte Wappen
     wappenSchluessel:'flutlicht-wappen', // eigene Wappen (K39 §3.1, W5e2): nur im Browser, nie im Spielstand
     wappenPx:[96,112],               // so groß werden eigene Wappen gespeichert (Breite, Höhe in Pixeln)
     wappenMaxKB:900,                 // eigene Wappen zusammen höchstens so viel Browser-Speicher (der Spielstand braucht bis etwa 4 MB, Browser erlauben meist 5 MB)
