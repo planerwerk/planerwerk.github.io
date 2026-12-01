@@ -65,3 +65,28 @@ Hinweise zum zweiten Durchgang:
 - `augen` ist bei 1625 von 3131 Spielern mit Foto eingetragen, sonst war die Farbe im kleinen Bild nicht sicher zu erkennen.
 - `ziegenbart` und `ring` wurden nirgends vergeben.
 - Lücken bei vorhandenem Foto: 39-mal `haarfarbe`, 7-mal `bartfarbe`.
+
+## Abgleich mit `daten/spieler.js`
+
+- **Datei:** `abgleich-spieler.csv`, gleiches Format wie oben
+- **Inhalt:** eine Zeile je Spieler im Spiel (1011) und 29 Zeilen für Spieler, die nur bei transfermarkt im Kader stehen. Zugeordnet über Verein, Namen und Alter am 1.7.2026.
+- **Spalten:** `kurz` (Vereinskürzel im Spiel), `spiel_name`, `spiel_alter`, `spiel_nation`, `treffer`, `spieler_id`, `tm_name`, `tm_verein`, `tm_alter`, `hinweis`
+
+| `treffer` | Anzahl | Bedeutung |
+|---|---:|---|
+| exakt | 985 | gleicher Name (ohne Akzente verglichen) |
+| umgestellt | 2 | Vor- und Nachname vertauscht (koreanische Namen) |
+| nachname_alter | 7 | gleicher Nachname, Alter passt (z. B. Vinícius Souza / Vini Souza) |
+| teilname_alter | 2 | ein Name steckt im anderen, Alter passt (z. B. Jordan Siebatcheu / Jordan) |
+| aehnlich_alter | 9 | andere Umschrift, Alter passt (z. B. Juchym Konoplja / Yukhym Konoplia) |
+| von_hand | 1 | Budu Siwsiwadse / Budu Zivzivadze |
+| keiner | 5 | kein Gegenstück bei transfermarkt |
+| nur_tm | 29 | steht nur bei transfermarkt im Kader (6 in der 1. Liga, 23 in der 2. Liga) |
+
+Alle Treffer außer „exakt“ sind von Hand geprüft.
+
+Auffällig in `daten/spieler.js` (dort nicht geändert):
+
+- Zwei Einträge sind Vereinsnamen statt Spieler: „SV Eintracht Trier“ (Holstein Kiel) und „FSV Basdorf Jugend“ (Energie Cottbus).
+- Bei vier Spielern weicht das Alter stark ab (Spiel / transfermarkt): Isac Lidberg 20 / 27, Francis Onyeka 22 / 19, Marcus Mathisen 25 / 30, Jacob Rasmussen 26 / 29.
+- Nicht im Profikader bei transfermarkt: Naba Mensah (Leverkusen), Tristan Spranger (Hoffenheim), Ivan Knežević (Kaiserslautern).
