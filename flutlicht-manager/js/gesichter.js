@@ -5,7 +5,7 @@
 // Echte Spieler (K35c D2, seit 1.12.2026): p.aus = [Hautton, Haarfarbe oder -1 für Glatze, grau, Bart 0/1/2, Braue 0–3] aus daten/spieler-tm.js gilt vor dem Würfeln.
 // Das sind dieselben groben Stufen wie beim Würfeln (Rückmeldung N22: Gerhardt war dunkel), weiter kein Porträt. Fehlt ein Wert (null), wird er gewürfelt.
 // Rein dekorativ (aria-hidden), der Name steht immer daneben.
-const gesichtWurf=(p,m)=>mix32(hash32(`gesicht|${p.n}|${p.nat||''}|${m}`),7)/4294967296; // nachgemischt, sonst hängen die Merkmale zusammen (Prüfung FX1)
+const gesichtWurf=(p,m)=>mix32(hash32(`gesicht|${p.n}|${p.nat||''}|${m}${p.gs?'|'+p.gs:''}`),7)/4294967296; // nachgemischt, sonst hängen die Merkmale zusammen (Prüfung FX1). p.gs: Wahl beim Einstieg (K35c W5c1, Trainergesicht), 0 wie vorher
 const gesichtWahl=(u,w)=>{const s=w.reduce((a,b)=>a+b,0);let x=u*s;for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i;}return w.length-1;};
 const gesichtRegion=nat=>{const R=AUSSEHEN.region;for(const k in R)if((' '+R[k]+' ').includes(' '+nat+' '))return k;return'welt';};
 const gesichtMisch=(hex,f)=>{const m=/^#([0-9a-f]{6})$/i.exec(hex||'');if(!m)return hex;return'#'+[0,2,4].map(i=>Math.round(parseInt(m[1].substr(i,2),16)*(1-f)).toString(16).padStart(2,'0')).join('');};

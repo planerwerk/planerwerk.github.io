@@ -14,32 +14,73 @@ function stadionBild(){const masten=[[70,50],[200,70],[420,70],[550,50]],kegel=[
   <path d="M-60 240L95 196H525L680 240Z" fill="url(#st-rasen)"/><path d="M28 217L95 196H150L114 217ZM200 217L204 196H259L288 217ZM374 217L368 196H423L460 217ZM546 217L476 196H525L600 217Z" fill="#ffffff" opacity=".05"/>
   <path d="M310 196V240M95 196H525M-60 240L95 196M525 196L680 240" fill="none" stroke="#e9f5ec" stroke-width="1.5" opacity=".55"/><ellipse cx="310" cy="222" rx="60" ry="12" fill="none" stroke="#e9f5ec" stroke-width="1.5" opacity=".55"/>
   ${masten.map(([x,y],i)=>`<path d="M${x} ${y+10}L${x<310?x+12:x-12} 150" stroke="#24324d" stroke-width="3"/><circle ${an(i)} cx="${x}" cy="${y}" r="60" fill="url(#st-schein)"/>${lampen([x,y],i)}`).join('')}</svg>`;}
-function renderStart(){
-  const opt=lg=>VEREINE.map((c,i)=>[c,i]).filter(([c])=>c.liga===lg).map(([c,i])=>`<option value="${i}" ${c.kurz==='SCF'?'selected':''}>${c.name}</option>`).join('');
+// Einstieg als Szene (K35c W5c1, 1.12.2026, popolupo, vorläufig): kein Formular mehr, je Schritt ein Bildschirm mit Weiter und Zurück.
+// Schritte: 0 Start, 1 Name, 2 Gesicht (◀ ▶ würfelt), 3 Verein (Wappen nach Liga, Karte mit Lage und Erwartung), 4 Spielweise (Schwierigkeit, Lernstufen, Seed unter „Mehr“).
+// Danach baut newGame die Welt und zeigt die Zeitung mit Schlagzeile und Saisonziel in Worten (geschichteZeigen), erst dann das Büro.
+const EIN={s:0,name:'Trainer',gs:0,club:null,stufe:null,lern:null,seed:''};
+const EIN_SCHRITTE=['Name','Gesicht','Verein','Spielweise'];
+function einstieg(s){if(EIN.stufe==null)EIN.stufe=REGELN.schwierigkeit.standard;if(EIN.lern==null)EIN.lern=RLZ.start?1:0;EIN.s=Math.max(0,Math.min(4,s));renderStart();window.scrollTo(0,0);}
+function einstiegWeiter(){const s=EIN.s;
+  if(s===1){const f=document.getElementById('mgr');EIN.name=((f&&f.value)||'').trim().slice(0,30)||'Trainer';}
+  if(s===3&&EIN.club==null)return;
+  if(s===4){newGame();return;}
+  einstieg(s+1);}
+// Saisonziel in Worten (K35c W5c1): nach Liga, Ziel des Vorstands und Vorsaison (vor: auf/ab in daten/vereine.js)
+function zielKurz(lg,t,vor){const sl=RV.ziel.schlechtester[lg];if(lg===1){if(vor==='auf'||t>=sl)return'Klassenerhalt';return t===1?'Meisterschaft':t<=4?'Champions League':t<=7?'Europapokal':t<=12?'gesichertes Mittelfeld':'Klassenerhalt';}
+  if(vor==='ab')return t<=3?'sofortiger Wiederaufstieg':'oben mitspielen';return t<=2?'Aufstieg':t===3?'oben mitspielen':vor==='auf'||t>=sl?'Klassenerhalt':'gesichertes Mittelfeld';}
+const ZIEL_SATZ={'Klassenerhalt':'den Klassenerhalt schaffen','Meisterschaft':'Deutscher Meister werden','Champions League':'in die Champions League','Europapokal':'nach Europa',
+  'gesichertes Mittelfeld':'ins gesicherte Mittelfeld','sofortiger Wiederaufstieg':'sofort zurück in die Bundesliga','oben mitspielen':'oben mitspielen','Aufstieg':'in die Bundesliga aufsteigen'};
+// Platz nach Ansehen in der Liga und Ziel wie setTarget, aber ohne Spielstand (für die Karte beim Verein)
+function einstiegZiel(i){const c=VEREINE[i],l=VEREINE.filter(x=>x.liga===c.liga).sort((a,b)=>b.ansehen-a.ansehen),r=l.indexOf(c)+1,t=targetFor(r,c.liga);return{r,n:l.length,t:c.liga>=2?Math.max(RV.ziel.unterhalbMindestens,t):t};}
+function vereinKarte(i){const c=VEREINE[i],{r,n,t}=einstiegZiel(i),lage=r<=3?'Ein Spitzenverein: viel Geld, hohe Erwartungen.':r<=8?'Eine gute Mannschaft mit Luft nach oben.':r<=n-5?'Solide Mitte: Mit Geduld geht mehr.':'Eine schwere Aufgabe: Jeder Punkt zählt.';
+  return`<div class="ein-info" aria-live="polite">${wappenVon(c.farbe,c.kurz,i,64)}<div><b class="ein-info-name">${esc(c.name)}</b>
+    <p>${c.vor==='ab'?'Gerade abgestiegen. ':c.vor==='auf'?'Gerade aufgestiegen. ':''}${lage}</p>
+    <p class="dim">Erwartung: <b>${esc(zielKurz(c.liga,t,c.vor))}</b> · Stadion: ${fmtZahl(c.plaetze)} Plätze · Region ${esc(c.region)}</p></div></div>`;}
+const fmtZahl=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
+  const kopf=`<div class="ein-kopf"><button type="button" class="zurueck" onclick="einstieg(${s-1})">◀ Zurück</button><ol class="ein-schritte" aria-label="Schritte zur neuen Karriere">${EIN_SCHRITTE.map((n,i)=>`<li${i+1===s?' aria-current="step"':i+1<s?' class="fertig"':''}>${esc(n)}</li>`).join('')}</ol></div>`;
+  let inhalt='',weiter=true;
+  if(s===1)inhalt=`<h2 class="ein-frage">Wie heißt du?</h2><input id="mgr" class="ein-name" value="${esc(EIN.name)}" maxlength="30" autocomplete="off" aria-label="Dein Name" onkeydown="if(event.key==='Enter')einstiegWeiter()">`;
+  else if(s===2)inhalt=`<h2 class="ein-frage">Wie siehst du aus?</h2><div class="ein-gesicht"><button type="button" class="rund" id="gs-zurueck" onclick="EIN.gs--;einstiegZeigen('gs-zurueck')" aria-label="Voriges Gesicht">◀</button>${gesicht({n:EIN.name,nat:'GER',age:45,team:-1,gs:EIN.gs},150)}<button type="button" class="rund" id="gs-vor" onclick="EIN.gs++;einstiegZeigen('gs-vor')" aria-label="Nächstes Gesicht">▶</button></div><p class="dim" style="text-align:center">Klick auf die Pfeile, bis eines passt. Dein Gesicht erscheint auf der Trainerkarte im Büro.</p>`;
+  else if(s===3){weiter=EIN.club!=null;inhalt=`<h2 class="ein-frage">Welcher Verein?</h2>${EIN.club!=null?vereinKarte(EIN.club):'<p class="dim">Wähle einen Verein, dann siehst du, was dich dort erwartet.</p>'}
+    ${[1,2].map(lg=>`<h3>${lg}. Bundesliga</h3><div class="ein-vereine">${VEREINE.map((c,i)=>[c,i]).filter(([c])=>c.liga===lg).map(([c,i])=>`<button type="button" class="ein-verein${EIN.club===i?' an':''}" id="v-${c.kurz}" data-verein="${c.kurz}" aria-pressed="${EIN.club===i}" onclick="EIN.club=${i};einstiegZeigen('v-${c.kurz}')">${wappenVon(c.farbe,c.kurz,i,36)}<span>${esc(c.name)}</span></button>`).join('')}</div>`).join('')}`;}
+  else if(s===4){const SW=REGELN.schwierigkeit,st=[...Object.entries(SW.stufen).map(([k,x])=>[k,x.name,x.text]),...(SW.mitwachsend?[['mitwachsend',SW.mitwachsend.name,SW.mitwachsend.text]]:[])];
+    const gross=(id,an,klick,n,t)=>`<button type="button" class="ein-gross${an?' an':''}" id="${id}" aria-pressed="${an}" onclick="${klick};einstiegZeigen('${id}')"><b>${esc(n)}</b><small>${esc(t)}</small></button>`;
+    inhalt=`<h2 class="ein-frage">Wie willst du spielen?</h2><h3>Schwierigkeit</h3><div class="ein-wahl" role="group" aria-label="Schwierigkeit">${st.map(([k,n,t])=>gross('st-'+k,EIN.stufe===k,`EIN.stufe='${k}'`,n,t)).join('')}</div>
+    <h3>Einstieg</h3><div class="ein-wahl" role="group" aria-label="Einstieg">${gross('ln-1',EIN.lern===1,'EIN.lern=1','Mit Lernstufen','Du beginnst mit Aufstellung und Spiel, der Stab macht den Rest. Schritt für Schritt kommt mehr dazu. Empfohlen für den Einstieg.')}${gross('ln-0',EIN.lern===0,'EIN.lern=0','Alles frei','Jede Entscheidung liegt von Anfang an bei dir.')}</div>
+    <details class="ein-mehr"><summary>Mehr</summary><label style="margin-top:8px">Startwert für den Zufall (Seed, leer = zufällig) <input id="seed" inputmode="numeric" placeholder="zum Beispiel 12345" value="${esc(EIN.seed)}" oninput="EIN.seed=this.value"></label></details>`;}
+  app.innerHTML=`<div class="start einstieg">${kopf}<section class="card ein-karte">${inhalt}<div class="row ein-nav"><button type="button" class="go" id="weiter" onclick="einstiegWeiter()"${weiter?'':' disabled'}>${s===4?'Anpfiff zur Karriere':'Weiter ▶'}</button></div></section></div>`;
+  const f=document.getElementById(fokus||(s===1?'mgr':''));if(f)f.focus();}
+// Zeitung nach dem Aufbau der Welt (K35c W5c1, N4): Schlagzeile mit dem Saisonziel in Worten, Foto aus Trainergesicht und Wappen
+function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.target,c.vor),pr=typeof praesidentName==='function'?praesidentName(t):'',sp=S.teams.filter(x=>x.lg===t.lg).length;
+  const lage=c.vor==='ab'?'Nach dem Abstieg soll es schnell wieder nach oben gehen.':c.vor==='auf'?'Nach dem Aufstieg zählt vor allem eins: drinbleiben.':t.expPos<=3?'Die Ansprüche sind hoch, die Fans träumen von mehr.':t.expPos>sp-5?'Es wird ein harter Kampf, aber das Umfeld steht hinter dem neuen Trainerteam.':'Ruhe, Entwicklung und eine Saison ohne Sorgen: Das ist der Auftrag.';
+  app.innerHTML=`<div class="start einstieg"><article class="zeitung" aria-label="Zeitungsmeldung zu deinem Antritt"><header class="zt-kopf"><b>Flutlicht-Kurier</b><span>1. Juli ${S.season}</span></header>
+    <h1 class="zt-titel">${esc(t.name)}: ${esc(S.mgr)} soll ${esc(ZIEL_SATZ[z]||z)}</h1>
+    <div class="zt-bild">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},120)}${wappen(S.my,90)}</div>
+    <p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
+    <p class="zt-ziel"><b>Saisonziel:</b> ${esc(targetText(t.lg,S.target))}</p></article>
+    <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0)">Los geht's: ab ins Büro</button></div>`;
+  const b=document.getElementById('losgehts');if(b)b.focus();}
+function renderStart(){if(EIN.s>0)return einstiegZeigen();
   app.innerHTML=`<div class="start"><button type="button" class="rund einst" style="justify-self:end" onclick="menu('einst')" aria-label="Einstellungen: Schrift, Größe, Klang" title="Einstellungen">${bild('einstellungen','9 0 46 46')}</button>${stadionBild()}<div><h1 class="logo">Flutlicht<span>Manager</span></h1><p class="leitspruch">${esc(REGELN.darstellung.leitspruch)}</p></div>
   <p class="tagline">Fußballmanager für die Saison 2026/27 · 1. bis 3. Liga · DFB-Pokal · Transfers, Stadion, Finanzen, Vorstand.</p>
-  ${hasSave()?`<button class="go" onclick="loadLocal()">Weiterspielen</button>`:''}
-  <div class="card"><h2>Neues Spiel</h2><div class="form"><label>Dein Name <input id="mgr" value="Trainer" maxlength="30"></label>
-  <label>Verein <select id="club"><optgroup label="1. Bundesliga 2026/27">${opt(1)}</optgroup><optgroup label="2. Bundesliga 2026/27">${opt(2)}</optgroup></select></label>
-  <label>Schwierigkeit <select id="stufe">${Object.entries(REGELN.schwierigkeit.stufen).map(([k,s])=>`<option value="${k}" ${k===REGELN.schwierigkeit.standard?'selected':''}>${s.name}: ${s.text}</option>`).join('')}${REGELN.schwierigkeit.mitwachsend?`<option value="mitwachsend">${REGELN.schwierigkeit.mitwachsend.name}: ${REGELN.schwierigkeit.mitwachsend.text}</option>`:''}</select></label>
-  <label>Einstieg <select id="lernstufen"><option value="1" ${RLZ.start?'selected':''}>Mit Lernstufen (empfohlen für den Einstieg): Du beginnst mit Aufstellung und Spiel, der Stab macht den Rest, Schritt für Schritt kommt mehr dazu</option><option value="0" ${RLZ.start?'':'selected'}>Alles frei: jede Entscheidung von Anfang an bei dir</option></select></label>
-  <details><summary>Erweitert</summary><label style="margin-top:8px">Startwert für den Zufall (Seed, leer = zufällig) <input id="seed" inputmode="numeric" placeholder="zum Beispiel 12345"></label></details>
-  <button class="go" onclick="newGame()">Anpfiff zur Karriere</button></div></div>
+  <div class="start-wahl">${hasSave()?`<button type="button" class="go" onclick="loadLocal()">Weiterspielen</button>`:''}<button type="button" class="go${hasSave()?' zweit':''}" id="neu" onclick="einstieg(1)">Neue Karriere</button></div>
   <details class="card"><summary>Spielstand laden (Datei oder Code)</summary><div class="row" style="margin-top:8px"><button onclick="dateiWaehlen()">Datei laden</button>${dateiFeld()}</div><textarea id="imp" placeholder="Code hier einfügen" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button onclick="importSave()">Laden</button></div></details>
   <p class="dim">Kader aller 36 Vereine: deutsche Wikipedia, Stand Ende August bis Ende Oktober 2026. Die Stärkewerte sind geschätzt. Korrekturen gehören in die Datei daten/spieler.js, nicht ins Spiel. Nachwuchsspieler, Vereinslose, die Kader der 3. Liga und die Amateurklubs im Pokal sind erfunden. Die 208 Auslandsvereine tragen echte Namen (höchste Ligen 2026/27), ihre Spieler sind erfunden. Die 3. Liga erreichst du per Abstieg oder Jobwechsel.</p></div>`;}
 // Spielstände älterer Testversionen passen nicht mehr und werden gelöscht
 try{REGELN.spielstand.alteSchluessel.forEach(k=>localStorage.removeItem(k));}catch(e){}
 themaAnwenden(themaLesen()); // Darstellung je Gerät (K35b §13.3, W5b), vor dem ersten Zeichnen
 function loadLocal(){try{const s=speicherLesen(REGELN.spielstand.schluessel);if(s){const d=JSON.parse(s);if(d.v!==REGELN.spielstand.version){toast('Der gespeicherte Spielstand passt nicht zu dieser Version.');return;}S=d;delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();TAB='buero';render();window.scrollTo(0,0);if(S.live)liveFortsetzen();}}catch(e){toast('Spielstand konnte nicht geladen werden.');}}
-function newGame(){const id=+document.getElementById('club').value,name=(document.getElementById('mgr').value||'Trainer').trim().slice(0,30)||'Trainer';
-  const se=(document.getElementById('seed')||{}).value,seed=se&&/^\d+$/.test(se.trim())?(+se.trim())>>>0:neuerSeed();
-  buildWorld(seed);S.my=id;S.mgr=name;stufeAnwenden((document.getElementById('stufe')||{}).value);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
+function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex(c=>c.kurz==='SCF')),name=String(EIN.name||'Trainer').trim().slice(0,30)||'Trainer'; // Werte aus dem Einstieg (K35c W5c1)
+  const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();
+  buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
+  S.trust=Math.max(S.trust,RV.neuerTrainer); // „er hat dich gerade geholt“ (K35c N6)
   // Lernstufen (K36): gesperrte Bereiche führt der Stab, deshalb vor den Sponsorangeboten anlegen
-  const ls=document.getElementById('lernstufen');lizenzStart(ls?ls.value!=='0':RLZ.start);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id); /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
+  lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id); /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
   news(`Tipp: Kader und Aufstellung prüfen, Sponsor wählen, dann oben auf „Tag beenden ▶“ klicken. Dein erstes Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`);
   news(`Willkommen, ${name}! Der Vorstand von ${myT().name} erwartet: ${targetText(myT().lg,S.target)}.`,'good');
   if(S.lizenz.an)news(`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Alles andere erledigt der Stab, bis du die nächste Lizenz hast. Oben steht deine Lizenz, ein Klick zeigt den Weg.`);
-  experimenteAnwenden();save();TAB='buero';render();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; oben anfangen, nicht auf der Höhe des Formulars (Alpha-Check AC4) */
+  experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.
 

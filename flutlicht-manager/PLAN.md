@@ -408,6 +408,7 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
 0a. **Als Nächstes: Welle 5c (K35c), Priorität 1 vor allem anderen.** Nach deinem ersten Test am 30.11. baut popolupo Einstieg, ersten Tag, Büro, Wochenleiste, Ereignisse, Spielerprofil und Kader neu, danach alle übrigen Seiten nach denselben Leitlinien. Claude testet nach W5c5 als neuer Spieler, dann du.
+   - ✅ W5c1 Einstieg als Szene (1.12.): Name, Gesicht würfeln, Verein aus dem Wappenraster, Spielweise mit großen Knöpfen, dann eine Zeitungsseite mit dem Saisonziel in Worten; der Vorstand startet mit 78 %.
 0. **Neu seit dem 30.11., Welle 5b nach deiner Abnahme der Look-Studie** (K35b §14, alles im Alpha-Zweig, Installer wird bei jedem Stand neu gebaut):
    - Kachelwand im Büro mit 23 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
    - nur noch hell; Schrift schlicht oder kräftig, Größe 100/115/130 % und die Ansicht des Büros (Kachelwand oder gezeichnete Szene) am Zahnrad;

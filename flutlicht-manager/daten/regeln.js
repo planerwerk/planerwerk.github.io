@@ -1252,6 +1252,7 @@ const REGELN={
     pokalAus:-6,pokalWeiter:1.5,pokalSieg:10,
     saisonErreicht:20,saisonWeitAb:3,saisonWeit:-25,saisonVerfehlt:-8,entlassenSaisonUnter:15,
     neuerJob:55,
+    neuerTrainer:78, // Vertrauen zum Start einer neuen Karriere (K35c N6, 1.12.2026, vorläufig): Der Vorstand hat dich gerade geholt, 60 % wirkten wie eine schlechte Wahl. Gilt nur über den Einstieg (newGame), die Welt selbst beginnt mit welt.startVertrauen.
     praesident:{min:1,max:20, // Geduld, Ehrgeiz, Sparsamkeit des Präsidenten (K28 §3), fest aus der Vereinsnummer und der Zahl der Wechsel (versatz je Wechsel)
       // Präsidentenwahl (K28 §8, K25 §5.5, U12i, 22.11., GESCHÄTZT): Mitgliederversammlung im Sommer alle jahre (je nach Vereinsnummer). Der Präsident bleibt mit bleiben
       // + jePunkt × (Punkte je Spiel − mitte) + aufstieg/abstieg + fans × (Fanstimmung − 50), in grenzen. Sonst ein neuer; bei dir rückt das Vertrauen um vertrauen Richtung 50.

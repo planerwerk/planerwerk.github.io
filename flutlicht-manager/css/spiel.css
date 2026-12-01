@@ -368,3 +368,35 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}
 .tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
 .kachel .tw{box-shadow:none;border-width:1px}
+/* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
+.start-wahl{display:flex;flex-wrap:wrap;gap:12px}
+.go.zweit{background:#fff}
+.start.einstieg{max-width:780px}
+.ein-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ein-schritte{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.ein-schritte li{font-size:14px;font-weight:800;padding:3px 11px;border-radius:999px;border:2px solid var(--rule);color:var(--mist);background:#fff}
+.ein-schritte li[aria-current]{border-color:var(--kante);color:var(--kante);background:var(--signal)}
+.ein-schritte li.fertig{color:var(--good);border-color:var(--good)}
+.ein-frage{font-size:clamp(26px,5vw,36px);margin:2px 0 16px}
+.ein-name{font-size:24px;padding:10px 14px;width:100%;max-width:440px}
+.ein-gesicht{display:flex;align-items:center;justify-content:center;gap:22px}
+.ein-gesicht .gs{background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
+.ein-vereine{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-bottom:14px}
+.ein-verein{display:flex;align-items:center;gap:9px;text-align:left;padding:6px 9px;font-size:15px;line-height:1.15;font-weight:700}
+.ein-verein .wp{flex:none}
+.ein-verein.an,.ein-gross.an{background:var(--signal);border-color:var(--kante)}
+.ein-info{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--papier);border:2px solid var(--kante);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.ein-info p{margin:4px 0 0;font-size:16px}
+.ein-info-name{font-family:var(--f-disp);font-size:22px}
+.ein-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.ein-gross{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px}
+.ein-gross b{font-family:var(--f-disp);font-size:20px}
+.ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}
+.ein-nav{justify-content:flex-end;margin-top:18px}
+.zeitung{background:var(--papier);border:3px solid var(--kante);border-radius:6px;padding:18px 22px;box-shadow:4px 6px 0 rgba(35,49,74,.18);font-family:Georgia,"Times New Roman",serif;color:#1d1d1d}
+.zt-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px double #1d1d1d;padding-bottom:6px;margin-bottom:12px}
+.zt-kopf b{font-size:28px;letter-spacing:.02em}
+.zt-titel{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:0 0 14px;text-transform:none}
+.zt-bild{display:flex;gap:18px;align-items:flex-end;justify-content:center;background:#efe6d0;border:1px solid #cdbf9e;padding:12px;margin-bottom:12px}
+.zt-text{font-size:17px;line-height:1.55;margin:0 0 10px}
+.zt-ziel{font-size:17px;margin:0}

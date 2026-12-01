@@ -16,6 +16,8 @@
 //   Hoffenheim und Stuttgart haben ihre Zweite in der 3. Liga, dort ist sie ein eigener Eintrag mit Feld zweite.
 // profil (optional, K31 §3.2, U11b): zweites Vereinsprofil, eines von sparsam, ausbildung, altherren, spekulant, malocher (oder "kein"). Ohne Eintrag lost das Spiel
 //   beim Aufbau der Welt. Noch steht bei keinem Verein eins: Welcher echte Verein welches Profil hat, ist nicht recherchiert.
+// vor (K35c W5c1, 1.12.2026, popolupo, vorläufig bis D4): "auf" aufgestiegen oder "ab" abgestiegen in die Liga dieser Saison, aus der Ligazugehörigkeit 2025/26 gegen 2026/27.
+//   Für das Saisonziel in Worten beim Einstieg (Absteiger: sofort zurück, Aufsteiger: Klassenerhalt). D4 (Platz der Vorsaison, Pokalsieger) bereitet Claude vor.
 // Bearbeiten: Werte hier ändern und das Spiel neu laden. Das wirkt ab der nächsten neuen Karriere.
 const VEREINE=[
   {name:"FC Bayern München",kurz:"FCB",gegr:1900,liga:1,ansehen:95,plaetze:75000,fans:75000,mitglieder:432000,farbe:"#dc052d",region:"Bayern",zw:4,ewig3:0},
@@ -33,13 +35,13 @@ const VEREINE=[
   {name:"1. FC Köln",kurz:"KOE",gegr:1948,liga:1,ansehen:65,plaetze:50000,fans:49500,mitglieder:155000,farbe:"#ed1c24",region:"West",zw:4,ewig3:0},
   {name:"FC Augsburg",kurz:"FCA",gegr:1907,liga:1,ansehen:64,plaetze:30660,fans:28000,mitglieder:30660,farbe:"#ba3733",region:"Bayern",zw:4,ewig3:0},
   {name:"1. FC Union Berlin",kurz:"FCU",gegr:1966,liga:1,ansehen:64,plaetze:22012,fans:22000,mitglieder:71328,farbe:"#d4011d",region:"Nordost",ewig3:78},
-  {name:"FC Schalke 04",kurz:"S04",gegr:1904,liga:1,ansehen:64,plaetze:62271,fans:61000,mitglieder:204000,farbe:"#004d9d",region:"West",zw:4,ewig3:0},
-  {name:"SV Elversberg",kurz:"SVE",gegr:1907,liga:1,ansehen:55,plaetze:10000,fans:9000,mitglieder:4607,farbe:"#2a2a2a",region:"Südwest",zw:5,ol:"Oberliga Rheinland-Pfalz/Saar",ewig3:114},
-  {name:"SC Paderborn 07",kurz:"SCP",gegr:1907,liga:1,ansehen:55,plaetze:15000,fans:13500,mitglieder:9507,farbe:"#005ca9",region:"West",zw:4,ewig3:195},
-  {name:"VfL Wolfsburg",kurz:"WOB",gegr:1945,liga:2,ansehen:62,plaetze:30000,fans:22000,mitglieder:22000,farbe:"#65b32e",region:"Nord",ewig3:0},
-  {name:"FC St. Pauli",kurz:"STP",gegr:1910,liga:2,ansehen:58,plaetze:29546,fans:29000,mitglieder:52357,farbe:"#6b4226",region:"Nord",zw:4,ewig3:0},
+  {name:"FC Schalke 04",kurz:"S04",vor:"auf",gegr:1904,liga:1,ansehen:64,plaetze:62271,fans:61000,mitglieder:204000,farbe:"#004d9d",region:"West",zw:4,ewig3:0},
+  {name:"SV Elversberg",kurz:"SVE",vor:"auf",gegr:1907,liga:1,ansehen:55,plaetze:10000,fans:9000,mitglieder:4607,farbe:"#2a2a2a",region:"Südwest",zw:5,ol:"Oberliga Rheinland-Pfalz/Saar",ewig3:114},
+  {name:"SC Paderborn 07",kurz:"SCP",vor:"auf",gegr:1907,liga:1,ansehen:55,plaetze:15000,fans:13500,mitglieder:9507,farbe:"#005ca9",region:"West",zw:4,ewig3:195},
+  {name:"VfL Wolfsburg",kurz:"WOB",vor:"ab",gegr:1945,liga:2,ansehen:62,plaetze:30000,fans:22000,mitglieder:22000,farbe:"#65b32e",region:"Nord",ewig3:0},
+  {name:"FC St. Pauli",kurz:"STP",vor:"ab",gegr:1910,liga:2,ansehen:58,plaetze:29546,fans:29000,mitglieder:52357,farbe:"#6b4226",region:"Nord",zw:4,ewig3:0},
   {name:"Hertha BSC",kurz:"BSC",gegr:1892,liga:2,ansehen:57,plaetze:74475,fans:45000,mitglieder:60620,farbe:"#005ca9",region:"Nordost",zw:4,ewig3:0},
-  {name:"1. FC Heidenheim",kurz:"FCH",gegr:1846,liga:2,ansehen:56,plaetze:15000,fans:14500,mitglieder:13000,farbe:"#e2001a",region:"Südwest",ewig3:321},
+  {name:"1. FC Heidenheim",kurz:"FCH",vor:"ab",gegr:1846,liga:2,ansehen:56,plaetze:15000,fans:14500,mitglieder:13000,farbe:"#e2001a",region:"Südwest",ewig3:321},
   {name:"Hannover 96",kurz:"H96",gegr:1896,liga:2,ansehen:55,plaetze:49000,fans:36000,mitglieder:23309,farbe:"#00843d",region:"Nord",zw:4,ewig3:0},
   {name:"1. FC Kaiserslautern",kurz:"FCK",gegr:1900,liga:2,ansehen:55,plaetze:49327,fans:42000,mitglieder:39100,farbe:"#c8102e",region:"Südwest",zw:4,ewig3:212},
   {name:"1. FC Nürnberg",kurz:"FCN",gegr:1900,liga:2,ansehen:54,plaetze:50000,fans:36000,mitglieder:39500,farbe:"#a3112d",region:"Bayern",zw:4,ewig3:0},
@@ -52,8 +54,8 @@ const VEREINE=[
   {name:"Dynamo Dresden",kurz:"SGD",gegr:1953,liga:2,ansehen:49,plaetze:32000,fans:30000,mitglieder:36091,farbe:"#fdd100",region:"Nordost",zw:5,ol:"NOFV-Oberliga Süd",ewig3:575},
   {name:"Eintracht Braunschweig",kurz:"EBS",gegr:1895,liga:2,ansehen:47,plaetze:23325,fans:21000,mitglieder:8144,farbe:"#f6d200",region:"Nord",zw:5,ol:"Oberliga Niedersachsen",ewig3:365},
   {name:"SpVgg Greuther Fürth",kurz:"SGF",gegr:1903,liga:2,ansehen:47,plaetze:16626,fans:11000,mitglieder:4948,farbe:"#00843d",region:"Bayern",zw:4,ewig3:0},
-  {name:"VfL Osnabrück",kurz:"OSN",gegr:1899,liga:2,ansehen:45,plaetze:15741,fans:15000,mitglieder:8785,farbe:"#6a2c91",region:"Nord",ewig3:783},
-  {name:"FC Energie Cottbus",kurz:"FCE",gegr:1966,liga:2,ansehen:45,plaetze:22528,fans:15500,mitglieder:5904,farbe:"#e30613",region:"Nordost",ewig3:276},
+  {name:"VfL Osnabrück",kurz:"OSN",vor:"auf",gegr:1899,liga:2,ansehen:45,plaetze:15741,fans:15000,mitglieder:8785,farbe:"#6a2c91",region:"Nord",ewig3:783},
+  {name:"FC Energie Cottbus",kurz:"FCE",vor:"auf",gegr:1966,liga:2,ansehen:45,plaetze:22528,fans:15500,mitglieder:5904,farbe:"#e30613",region:"Nordost",ewig3:276},
   // 3. Liga 2026/27: Kader erfunden. Kapazität und Fanpotenzial aus dem Zuschauerschnitt laut Wikipedia (Stand 6.11.2026).
   // zweite: Zweitmannschaft dieses Vereins. Sie darf nicht in die 2. Liga aufsteigen und spielt nicht im DFB-Pokal.
   {name:"Fortuna Düsseldorf",kurz:"F95",gegr:1895,liga:3,ansehen:47,plaetze:54600,fans:43500,mitglieder:36000,farbe:"#e30613",region:"West",zw:5,ol:"Oberliga Niederrhein",ewig3:85},

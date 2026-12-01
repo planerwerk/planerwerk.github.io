@@ -290,6 +290,29 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026: W5c1 Einstieg als Szene (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Statt des Formulars gibt es jetzt einen Ablauf mit vier Schritten (N3). Jeder Schritt ist ein Bildschirm mit „◀ Zurück“, „Weiter ▶“ und der Schrittleiste oben:
+  1. Name;
+  2. Gesicht: ◀ ▶ würfelt ein neues Trainergesicht. Es steht im Spielstand (`S.mgrGs`) und erscheint auf der Trainerkarte. Ohne Wahl ist das Gesicht wie vorher;
+  3. Verein: die Wappen als Raster nach 1. und 2. Bundesliga. Ein Klick zeigt eine Karte mit Lage, Erwartung, Stadion und Region;
+  4. Spielweise: Schwierigkeit und Lernstufen als große Knöpfe, der Seed unter „Mehr“.
+- Danach baut das Spiel die Welt und zeigt eine Zeitungsseite, den „Flutlicht-Kurier“ vom 1. Juli (N4):
+  - Schlagzeile mit dem Saisonziel in Worten, zum Beispiel „VfL Wolfsburg: Trainer soll sofort zurück in die Bundesliga“;
+  - Foto aus Trainergesicht und Wappen, zwei, drei Sätze zur Lage und ein Satz des Präsidenten;
+  - darunter das Saisonziel wie im Spiel;
+  - „Los geht's“ führt ins Büro.
+- Für Auf- und Absteiger hat `daten/vereine.js` jetzt das Feld `vor` („auf“ oder „ab“), abgeleitet aus der Ligazugehörigkeit 2025/26 gegen 2026/27. Vorläufig, bis D4 den Platz der Vorsaison bringt.
+  - Aufsteiger in die 1. Liga: Schalke, Paderborn, Elversberg.
+  - Absteiger in die 2. Liga: Wolfsburg, St. Pauli, Heidenheim.
+  - Aufsteiger in die 2. Liga: Cottbus, Osnabrück.
+- Ein Aufsteiger spielt um den Klassenerhalt, ein Absteiger soll sofort zurück.
+- Der Vorstand vertraut dir zum Start einer neuen Karriere zu 78 statt 60 % (N6, `REGELN.vorstand.neuerTrainer`). Das gilt nur über den Einstieg. Die Welt in den Tests beginnt weiter mit 60, ein Jobwechsel weiter mit 55.
+- Die Musik auf dem Startbildschirm (N1) kommt mit W5c9.
+- Weiterspielen und Neue Karriere stehen als große Knöpfe auf dem Startbildschirm, Spielstand laden darunter.
+- Wappen gibt es jetzt auch ohne Spielstand (`wappenVon` in js/ansichten.js).
+- Die Tests ui-lernstufen, ui-zugang und ui-zwei-saisons gehen den neuen Ablauf über `#neu`, `#mgr`, `#weiter`, `[data-verein="SCF"]`, `#ln-0`, „Mehr“, `#seed` und `#losgehts`. Hier nicht gelaufen. Der Rauchtest lädt start.js nicht.
+
 ### 1.12.2026: K35c D1/D2 echte Spielerdaten im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Grundlage:** Die Kaderdaten von transfermarkt.de hat die lokale Sitzung am 30.11. abgelegt (`daten/quellen/tm-kader-2026.csv`). Der Nutzer wies am 1.12. darauf hin. Abgleich und Einbau habe ich gleich zusammen gemacht, damit Claude den Vorschlag nicht doppelt baut.

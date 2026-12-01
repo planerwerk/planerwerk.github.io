@@ -26,7 +26,7 @@ await axeLauf('Startbildschirm');
 const schrift=await pg.evaluate(async()=>{try{const f=await document.fonts.load('700 30px "Flutlicht Display"','0123456789:');return f.length?f.map(x=>x.status).join(','):'keine Schrift gefunden';}catch(e){return 'Fehler: '+e.message;}});
 pruef(schrift==='loaded','Schrift: Flutlicht Display lädt',schrift);
 // Karriere wie in tests/ui-zwei-saisons.js: Freiburg, ohne Lernstufen, fester Seed
-await pg.selectOption('#club',{label:'SC Freiburg'});await pg.selectOption('#lernstufen','0');await pg.fill('#mgr','Testtrainer');await pg.click('summary:text-is("Erweitert")');await pg.fill('#seed','4711');await pg.click('text=Anpfiff zur Karriere');
+await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts'); /* Einstieg als Szene seit K35c W5c1 */
 for(const t of TABS){await tabClick(t);await axeLauf('Ansicht '+t);}
 // Büro als Kachelwand (Welle 5b, 30.11.): Trainerkarte, mindestens 20 Bildkacheln mit Namen, darunter die Übersicht in mindestens neun Kacheln, nirgends undefined oder NaN
 await tabClick('Büro');

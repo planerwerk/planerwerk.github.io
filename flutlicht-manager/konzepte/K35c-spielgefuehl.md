@@ -64,6 +64,13 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c1 Einstieg als Szene (N1, N3, N4, N6), Priorität 1
 
+✅ **Gebaut am 1.12.** (popolupo, vorläufig, ohne Testlauf):
+- Ablauf: Start, dann Name, Gesicht (◀ ▶), Verein (Wappenraster mit Karte), Spielweise, danach die Zeitung „Flutlicht-Kurier“ mit Schlagzeile und Saisonziel in Worten.
+- Auf- und Absteiger kommen vorläufig aus dem Feld `vor` in `daten/vereine.js`, bis D4 da ist.
+- Der Vorstand startet mit 78 statt 60 (`REGELN.vorstand.neuerTrainer`).
+- Musik folgt mit W5c9.
+- Einzelheiten stehen im Entwicklungsprotokoll.
+
 - Ablauf statt Formular, je Schritt ein Bildschirm mit großem Bild, Weiter und Zurück:
   1. Startbild mit Musik (W5c9), „Neue Karriere“ oder „Weiterspielen“.
   2. „Wie heißt du?“ (ein Feld).
