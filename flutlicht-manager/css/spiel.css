@@ -382,6 +382,43 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}
 .tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
 .kachel .tw{box-shadow:none;border-width:1px}
+/* Spielerprofil neu (K35c W5c6): Kopf in einer Zeile, Marken für den Zustand, Leistung mit Symbolen, schmale Balken, Karten mit farbigem Kopf */
+.pkopf{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center}
+.pk-bild .gs{display:block;background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
+.pk-name{display:flex;align-items:center;gap:10px;min-width:0}
+.pk-name h2{margin:0;font-size:clamp(22px,3vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-zeile{margin:4px 0 8px;font-size:16px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-zeile .sterne{color:#b07f00;letter-spacing:1px}
+.pk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pk-chip{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:2px solid var(--rule);background:#fff;color:var(--chalk);white-space:nowrap}
+.pk-chip.good{border-color:var(--good);color:var(--good)}
+.pk-chip.warn{border-color:var(--warn);color:var(--warn);background:#fff6e0}
+.pk-chip.bad{border-color:var(--bad);color:#fff;background:var(--bad)}
+.pk-chip.info{border-color:var(--blue);color:var(--blue)}
+.pk-verein{display:flex;gap:10px;align-items:center;justify-content:flex-end;text-align:right}
+.pk-verein>div{display:grid;justify-items:end;gap:1px}
+.pk-verein b{font-family:var(--f-disp);font-size:18px}
+.pk-verein small{color:var(--mist);font-size:13px}
+.pk-mw{font-family:var(--f-disp);font-weight:800;font-size:28px;line-height:1.1;margin-top:4px}
+.pkopf .x{align-self:start}
+.card.band>h3:first-child,.card.band>.row:first-child{background:var(--g);color:#fff;margin:-14px -14px 12px;padding:8px 14px;border-radius:11px 11px 0 0}
+.card.band>.row:first-child h3{color:#fff;margin:0}
+.grid.pk-oben{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-bottom:14px}
+.pk-leist .pk-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
+.pk-leist th[scope=row]{text-align:left}
+.pk-leist tfoot th,.pk-leist tfoot td{font-weight:800;border-top:2px solid #d9cba6}
+.mbs{display:grid;gap:8px}
+.mb{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px}
+.mb-l{font-weight:700}
+.mb-bar{height:10px;background:var(--spur);border-radius:999px;overflow:hidden}
+.mb-bar i{display:block;height:100%;border-radius:999px;background:var(--mist)}
+.mb-bar i.good{background:var(--good)}
+.mb-bar i.warn{background:#e0a400}
+.mb-bar i.bad{background:var(--bad)}
+.mb b{font-family:var(--f-disp);text-align:right;font-variant-numeric:tabular-nums}
+.pk-satz{font-weight:700;color:var(--warn)}
+.card.band .facts{margin-bottom:10px}
+@media (max-width:760px){.pkopf{grid-template-columns:auto minmax(0,1fr) auto}.pk-verein{grid-column:1/-1;grid-row:2;justify-content:flex-start;text-align:left}.pk-verein>div{justify-items:start}.grid.pk-oben{grid-template-columns:1fr}}
 /* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
 .aufgehen{display:grid;gap:14px}
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */

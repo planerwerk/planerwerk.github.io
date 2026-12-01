@@ -133,6 +133,21 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c6 Spielerprofil neu (N14 bis N20, N24), Priorität 1
 
+✅ **Gebaut am 1.12.** (popolupo, vorläufig, mit Bildschirmfotos geprüft):
+- **Kopf in einer Zeile:**
+  - großes Gesicht, Position, Name;
+  - Position ausgeschrieben, Land, Alter, Größe, Fuß, Talentsterne;
+  - darunter Marken für den Zustand: Verletzung, Sperre, „Noch 1 Gelbe bis zur Sperre“ nur wenn sie droht, Form, Selbstvertrauen, Integration, Deutsch, Berater, letzte Note;
+  - rechts Wappen, Verein, Vertrag bis und seit wann, groß der Marktwert, darunter das Gehalt.
+- **Leistung der Saison** als Tabelle mit Symbolen (Spiele, Tore, Vorlagen, Gelb, Rot, Minuten) für Liga, Pokal und Gesamt. „Ligatore“ und die doppelten Gelben Karten sind weg.
+- **Fähigkeiten und Zustand** als schmale Balken dicht untereinander, rot, gelb oder grün nach Höhe. Die Erklärung steht als Satz im Hinweis.
+- Profil, Transferliste und Vertrag (braun), Stimmung (rot) und Statistik (blau) haben farbige Köpfe.
+- Einsatzzeit: kein „erwartet 15 %“ mehr. Nur wenn er deutlich weniger spielt als erwartet, steht „Er erwartet mehr Spielzeit.“
+- Noch offen:
+  - Europapokal-Zeile, die Daten je Spieler fehlen;
+  - Transferhistorie, die Daten fehlen;
+  - Kader und Gespräche (W5c7).
+
 Vorbild für die Ordnung, nicht für das Aussehen, ist die Beispielseite des Nutzers (§1 N17). Aufbau:
 - **Kopf:** Gesicht groß, Nummer, Name, Position als Piktogramm, Flagge, Alter, Größe, Fuß. Rechts Wappen, Vertrag bis, im Verein seit, Marktwert groß. Alles einzeilig, ohne Umbruch.
 - **Leistungsdaten** als kleine Tabelle mit Piktogrammen in den Spalten (Spiele, Tore, Vorlagen, Gelb, Gelb-Rot, Rot, Minuten) und einer Zeile je Wettbewerb (Liga, Pokal, Europapokal) plus Summe. Damit entfallen „Ligatore“ als eigener Wert und die zwei Arten von Gelben Karten. Die Zähler für Sperren stehen nur, wenn eine Sperre droht, als Warnung („noch 1 Gelbe bis zur Sperre“).

@@ -290,6 +290,24 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 abends: W5c6 Spielerprofil neu (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Kopf** (`spielerKopf` in js/fenster.js):
+  - links Gesicht (96 px), Position und Name;
+  - darunter eine Zeile mit Position, Land, Alter, Größe, Fuß und bei Jungen den Talentsternen;
+  - darunter Marken (`zustandChips`): Verletzung und Sperre (rot), „Noch 1 Gelbe in der Liga bis zur Sperre“ (gelb, nur wenn sie droht, nach `RD.gelbsperre`), bei der Nationalmannschaft, Form (gut, normal, schwach), Selbstvertrauen, Integration, Deutsch, Berater, letzte Note und Verletzungen in zwei Jahren. Jede Marke hat einen erklärenden Satz im Hinweis;
+  - rechts Wappen, Verein, „Vertrag bis 2027 · seit 2022“, groß der Marktwert, darunter das Gehalt.
+- **Leistung** (`leistungKarte`): Tabelle der Saison mit Symbolen (Spiele, Tore, Vorlagen, Gelb, Rot, Minuten) für Liga und DFB-Pokal, dazu Gesamt. Darunter ein Satz zur Karriere seit Spielbeginn.
+  - „Ligatore“, „Einsätze“ und „Gelbe Karten: Liga · Pokal“ sind aus dem Kopf verschwunden (N15, N17).
+  - Gelesen wird `p.kt` direkt, nicht über `gelbe()`, weil das den Spielstand beim Anzeigen ändert.
+- **Fähigkeiten und Zustand** (`faehigkeitenKarte`, N14): Stärke, Form, Frische, Kondition, Spielpraxis und Belastung als schmale Balken.
+  - Die Farbe richtet sich nach der Höhe, bei der Stärke nach dem Kaderschnitt.
+  - Der Wert steht rechts, die Erklärung als Satz im Hinweis (N18).
+  - Der Regler für die Belastung bleibt.
+- **Karten mit farbigem Kopf** (N19): Profil, Transferliste und Vertrag braun, Stimmung rot, Leistung und Statistik blau, Fähigkeiten grün.
+- **Einsatzzeit** (N20): „15 % (erwartet 15 %)“ ist weg. Spielt er deutlich weniger als erwartet, steht „Er erwartet mehr Spielzeit.“, die Zahlen im Hinweis.
+- Mit `schau.pl spieler` angesehen. Der Rauchtest prüft die Karte weiter (Geboren, Größe, im Verein seit).
+
 ### 1.12.2026 abends: W5c2 Teil 1, Meldungen des ersten Tages gehen auf (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Wunsch des Nutzers: Am Anfang dürfen einige Meldungen kommen, aber sie sollen aufgehen und eine nach der anderen weggeklickt werden, und es müssen nicht 9 sein.
