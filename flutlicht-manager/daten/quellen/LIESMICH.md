@@ -68,25 +68,34 @@ Hinweise zum zweiten Durchgang:
 
 ## Abgleich mit `daten/spieler.js`
 
-- **Datei:** `abgleich-spieler.csv`, gleiches Format wie oben
-- **Inhalt:** eine Zeile je Spieler im Spiel (1011) und 29 Zeilen für Spieler, die nur bei transfermarkt im Kader stehen. Zugeordnet über Verein, Namen und Alter am 1.7.2026.
+- **Datei:** `abgleich-spieler.csv`, gleiches Format wie oben, eine Zeile je Spieler im Spiel (1038). Zugeordnet über Verein, Namen und Alter am 1.7.2026.
 - **Spalten:** `kurz` (Vereinskürzel im Spiel), `spiel_name`, `spiel_alter`, `spiel_nation`, `treffer`, `spieler_id`, `tm_name`, `tm_verein`, `tm_alter`, `hinweis`
 
 | `treffer` | Anzahl | Bedeutung |
 |---|---:|---|
-| exakt | 985 | gleicher Name (ohne Akzente verglichen) |
+| exakt | 1014 | gleicher Name (ohne Akzente verglichen) |
 | umgestellt | 2 | Vor- und Nachname vertauscht (koreanische Namen) |
 | nachname_alter | 7 | gleicher Nachname, Alter passt (z. B. Vinícius Souza / Vini Souza) |
 | teilname_alter | 2 | ein Name steckt im anderen, Alter passt (z. B. Jordan Siebatcheu / Jordan) |
 | aehnlich_alter | 9 | andere Umschrift, Alter passt (z. B. Juchym Konoplja / Yukhym Konoplia) |
 | von_hand | 1 | Budu Siwsiwadse / Budu Zivzivadze |
-| keiner | 5 | kein Gegenstück bei transfermarkt |
-| nur_tm | 29 | steht nur bei transfermarkt im Kader (6 in der 1. Liga, 23 in der 2. Liga) |
+| keiner | 3 | nicht im Profikader bei transfermarkt: Naba Mensah (Leverkusen), Tristan Spranger (Hoffenheim), Ivan Knežević (Kaiserslautern) |
 
-Alle Treffer außer „exakt“ sind von Hand geprüft.
+Alle Treffer außer „exakt“ sind von Hand geprüft. Der erste Abgleich (1.12.2026) hat in `daten/spieler.js` Fehler gefunden, die dort am selben Tag berichtigt wurden: zwei Vereinsnamen als Spieler („SV Eintracht Trier“ bei Holstein Kiel, „FSV Basdorf Jugend“ bei Energie Cottbus) entfernt, das Alter von Isac Lidberg, Francis Onyeka, Marcus Mathisen und Jacob Rasmussen nach dem Geburtsdatum berichtigt und 29 Spieler ergänzt, die nur bei transfermarkt im Kader standen (Stärke aus Marktwert und Alter geschätzt).
 
-Auffällig in `daten/spieler.js` (dort nicht geändert):
+## Im Spiel: `daten/echt.js`
 
-- Zwei Einträge sind Vereinsnamen statt Spieler: „SV Eintracht Trier“ (Holstein Kiel) und „FSV Basdorf Jugend“ (Energie Cottbus).
-- Bei vier Spielern weicht das Alter stark ab (Spiel / transfermarkt): Isac Lidberg 20 / 27, Francis Onyeka 22 / 19, Marcus Mathisen 25 / 30, Jacob Rasmussen 26 / 29.
-- Nicht im Profikader bei transfermarkt: Naba Mensah (Leverkusen), Tristan Spranger (Hoffenheim), Ivan Knežević (Kaiserslautern).
+Aus beiden Dateien entsteht `daten/echt.js`: je echtem Spieler Transfermarkt-ID, Marktwert, Vertrag bis, im Verein seit und Aussehen. Das Spiel nimmt den Marktwert als Startwert (REGELN.spieler.marktwert.echt), den Vertrag statt der gewürfelten Laufzeit und das Aussehen statt der gewürfelten Gesichtsteile. „Im Verein seit“ steht auf der Spielerkarte. Das Gehalt rechnet das Spiel weiter aus der Stärke.
+
+Auffällig beim Marktwert: Bei 44 Spielern ist der echte Wert kleiner als ein Zehntel des Spielwerts, bei 37 größer als das Fünffache. Fast alles junge Spieler, deren geschätzte Stärke nicht zum Wert passt (z. B. Mikey Moore, Stärke 54, echt 18 Mio. €; Malek El Mala, Stärke 71, echt 0,25 Mio. €). Dort lohnt ein Blick auf die Stärke in `daten/spieler.js`.
+
+## Werkzeuge
+
+Aus `flutlicht-manager/`, nach einer Änderung an `daten/spieler.js` oder an den Rohdaten:
+
+```
+python3 daten/quellen/werkzeuge/abgleich.py
+python3 daten/quellen/werkzeuge/echt_erzeugen.py
+```
+
+`abgleich.py` braucht Node.js zum Lesen der Spieldaten. Der Ordner `daten/quellen` kommt nicht mit in die Windows-App (`desktop/kopieren.js`).

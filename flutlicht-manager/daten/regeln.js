@@ -7,7 +7,7 @@
 const REGELN={
 
   // Version der Spielfassung (29.11., popolupo, für die Alpha): steht im Menü, gleich wie version in desktop/package.json (Name des Installers, geprüft in tests/code.js)
-  spielversion:'0.2.0 (Alpha)',
+  spielversion:'0.3.0 (Alpha)',
   spielstand:{
     version:4,                       // Version des Spielstands (4 = Spielermodell K03: Frische, Kondition, Form 0–20, Entwicklung je Spieltag)
     schluessel:'flutlicht-manager-v4', // Speicherplatz im Browser
@@ -233,8 +233,13 @@ const REGELN={
     gehaltAlt:{basis:1e6,steigung:0.1,mitte:75},  // Kurve vor K23c, nur zum Umrechnen alter Spielstände (welt.js, k23cUmstellen)
     // Marktwert ebenso steiler (K23c, vorher basis 8 Mio., steigung 0,1): Kaderwert 1. Liga im Schnitt etwa 220 Mio. €, 2. Liga 37 Mio. €, 3. Liga 11 Mio. €.
     // Stärke 60 im besten Alter 0,35 Mio., 70 2,6 Mio., 75 7 Mio., 80 19 Mio., 85 52 Mio., 90 140 Mio. €.
+    // echt (K35c D1, 1.12.2026, vorläufig): Echte Spieler starten mit dem Marktwert von transfermarkt.de (daten/echt.js). Beim Spielstart wird der Faktor
+    // echter Wert / Spielwert gemerkt (begrenzt auf min bis max). Er wirkt auf den Spielwert und verblasst danach: nach halbwert Saisons zählt er nur noch
+    // halb (als Exponent), so folgt der Wert mit der Zeit der Entwicklung im Spiel. Beim Start liegt der Faktor im Median bei 0,77, die Hälfte zwischen 0,37
+    // und 1,41. Weit daneben liegen vor allem junge Spieler, deren geschätzte Stärke nicht zum echten Wert passt (Faktor unter 0,1 bei 44, über 5 bei 37 Spielern).
     marktwert:{basis:7e6,steigung:0.2,mitte:75,jungUnter:24,staerkeAnteil:0.6,talentAnteil:0.4,
-      alter:[[21,1.5],[24,1.25],[28,1],[30,0.7],[32,0.45]],alterSonst:0.22,minimum:25000,runden:25000},
+      alter:[[21,1.5],[24,1.25],[28,1],[30,0.7],[32,0.45]],alterSonst:0.22,minimum:25000,runden:25000,
+      echt:{halbwert:2,min:0.05,max:20}},
     sterne:[12,8,4],                 // Talent − Stärke ab diesem Wert: 4, 3 oder 2 Sterne
     niveauSpieler:14,                // Kaderstärke = Schnitt der besten 14
     niveauLeer:50                    // Kaderstärke ohne Spieler

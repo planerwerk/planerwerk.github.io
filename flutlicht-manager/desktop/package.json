@@ -1,7 +1,7 @@
 {
   "name": "flutlicht-manager",
   "productName": "Flutlicht Manager",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fußballmanager für die Saison 2026/27 als Windows-App",
   "author": "Flutlicht Manager",
   "private": true,

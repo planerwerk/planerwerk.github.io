@@ -7,6 +7,11 @@
 //     Fehlt das Kürzel in einer Zeile, leitet das Spiel die Nationalität aus dem Nachnamen ab (wie bei erfundenen Spielern).
 // Bearbeiten: Werte hier ändern und das Spiel neu laden. Das wirkt ab der nächsten neuen Karriere.
 // Fehlende Plätze im Kader füllt das Spiel mit erfundenen Spielern auf.
+// Abgleich mit transfermarkt.de am 1.12.2026 (K35c D1, daten/quellen/abgleich-spieler.csv):
+//   29 Spieler ergänzt, die dort im Kader 2026/27 stehen und hier fehlten. Ihre Stärke ist aus Marktwert und Alter geschätzt (Ausgleichsrechnung über die
+//   übrigen Spieler, Streuung etwa ±4), ohne Marktwert 50. Entfernt: zwei Vereinsnamen, die als Spieler eingetragen waren (Holstein Kiel, Energie Cottbus).
+//   Alter nach dem Geburtsdatum berichtigt: Isac Lidberg, Francis Onyeka, Marcus Mathisen, Jacob Rasmussen.
+//   Marktwert, Vertrag, im Verein seit und Aussehen der echten Spieler stehen in daten/echt.js.
 const KADER={
   // FC Bayern München, Stand 31. August 2026
   FCB:[
@@ -33,13 +38,15 @@ const KADER={
     ["Harry Kane","ST",32,90,"ENG"],
     ["Luis Díaz","ST",29,86,"COL"],
     ["Michael Olise","ST",24,88,"FRA"],
-    ["Ismael Saibari","ST",25,84,"MAR"]
+    ["Ismael Saibari","ST",25,84,"MAR"],
+    ["Tim Binder","ST",19,64,"GER"]
   ],
   // Borussia Dortmund, Stand 25. Oktober 2026
   BVB:[
     ["Gregor Kobel","TW",28,85,"SUI"],
     ["Patrick Drewes","TW",33,69,"GER"],
     ["Alexander Meyer","TW",35,68,"GER"],
+    ["Silas Ostrzinski","TW",22,64,"GER"],
     ["Waldemar Anton","AB",29,79,"GER"],
     ["Nico Schlotterbeck","AB",26,83,"GER"],
     ["Ramy Bensebaini","AB",31,76,"ALG"],
@@ -122,6 +129,7 @@ const KADER={
     ["Neil El Aynaoui","MF",24,82,"MAR"],
     ["Andrija Maksimović","MF",19,63,"SRB"],
     ["Viggo Gebel","MF",18,66,"GER"],
+    ["Benno Kaltefleiter","MF",18,50,"GER"],
     ["Antonio Nusa","ST",21,79,"NOR"],
     ["Marc Guiu","ST",20,75,"ESP"],
     ["Johan Bakayoko","ST",23,79,"BEL"],
@@ -268,6 +276,7 @@ const KADER={
     ["Silvan Widmer","AB",33,72,"SUI"],
     ["Dominik Kohr","AB",32,75,"GER"],
     ["Kacper Potulski","AB",18,58,"POL"],
+    ["Rael Nakuzola","AB",19,62,"GER"],
     ["Eric Martel","MF",24,77,"GER"],
     ["Kaishū Sano","MF",25,79,"JPN"],
     ["Jae-sung Lee","MF",33,75,"KOR"],
@@ -311,7 +320,7 @@ const KADER={
     ["Wael Mohya","MF",17,61,"GER"],
     ["Hugo Bolin","MF",22,69,"SWE"],
     ["Zento Uno","MF",22,72,"JPN"],
-    ["Isac Lidberg","ST",20,71,"SWE"],
+    ["Isac Lidberg","ST",27,71,"SWE"],
     ["Tim Kleindienst","ST",30,78,"GER"],
     ["Shūto Machino","ST",26,76,"JPN"],
     ["Iaia Manco Danfa","ST",19,62,"GNB"]
@@ -438,6 +447,7 @@ const KADER={
     ["Anton Kade","MF",22,74,"GER"],
     ["Fabian Rieder","MF",24,68,"SUI"],
     ["Tim Schnitzer","MF",18,56,"GER"],
+    ["Loris Husic","MF",18,58,"AUT"],
     ["Rodrigo Ribeiro","ST",21,68,"POR"],
     ["Michael Gregoritsch","ST",32,75,"AUT"],
     ["Steve Mounié","ST",31,72,"BEN"],
@@ -531,7 +541,7 @@ const KADER={
     ["Lukas Petkov","MF",25,72,"BUL"],
     ["Tom Zimmerschied","MF",27,66,"GER"],
     ["Cole Campbell","MF",20,62,"USA"],
-    ["Francis Onyeka","MF",22,60,"GER"],
+    ["Francis Onyeka","MF",19,60,"GER"],
     ["Noel Futkeu","ST",23,66,"GER"],
     ["Luca Pfeiffer","ST",28,64,"GER"],
     ["Luca Schnellbacher","ST",32,66,"GER"],
@@ -569,7 +579,8 @@ const KADER={
     ["Steffen Tigges","ST",27,67,"GER"],
     ["Stefano Marino","ST",22,66,"GER"],
     ["Deniz Zeitler","ST",19,53,"GER"],
-    ["Gabriel Vidović","ST",22,65,"CRO"]
+    ["Gabriel Vidović","ST",22,65,"CRO"],
+    ["Lasse Eickel","ST",18,57,"GER"]
   ],
   // VfL Wolfsburg, Stand 24. September 2026
   WOB:[
@@ -600,7 +611,8 @@ const KADER={
     ["Alexander Bernhardsson","ST",27,67,"SWE"],
     ["Robert Glatzel","ST",32,74,"GER"],
     ["Alessio Besio","ST",22,65,"SUI"],
-    ["Trevor Benedict","ST",19,60,"GER"]
+    ["Trevor Benedict","ST",19,60,"GER"],
+    ["Bruno Katz","ST",18,50,"FIN"]
   ],
   // FC St. Pauli, Stand 29. August 2026
   STP:[
@@ -609,7 +621,7 @@ const KADER={
     ["Dimitar Mitow","TW",29,59,"BUL"],
     ["Rony Jansson","AB",22,72,"FIN"],
     ["David Nemeth","AB",25,68,"AUT"],
-    ["Marcus Mathisen","AB",25,73,"DEN"],
+    ["Marcus Mathisen","AB",30,73,"DEN"],
     ["Arkadiusz Pyrka","AB",23,74,"POL"],
     ["Tomoya Andō","AB",27,72,"JPN"],
     ["Lars Ritzka","AB",28,72,"GER"],
@@ -638,6 +650,7 @@ const KADER={
     ["Konstantin Heide","TW",20,69,"GER"],
     ["Marius Gersbeck","TW",31,64,"GER"],
     ["Tim Goller","TW",21,60,"GER"],
+    ["Burak Özkanli","TW",19,50,"TUR"],
     ["Julian Eitschberger","AB",22,66,"GER"],
     ["Mads Pedersen","AB",29,74,"DEN"],
     ["Niklas Kolbe","AB",29,73,"GER"],
@@ -645,6 +658,8 @@ const KADER={
     ["Pascal Klemens","AB",21,62,"GER"],
     ["Deyovaisio Zeefuik","AB",28,69,"NED"],
     ["Linus Gechter","AB",22,66,"GER"],
+    ["Jerome Diallo","AB",17,50,"GER"],
+    ["Mayson Grothe","AB",17,50,"GER"],
     ["Kevin Sessa","MF",25,74,"GER"],
     ["Oluwaseun Adewumi","MF",21,65,"AUT"],
     ["Boris Lum","MF",18,59,"GER"],
@@ -658,13 +673,15 @@ const KADER={
     ["Luca Schuler","ST",27,70,"GER"],
     ["Farid Alfa-Ruprecht","ST",20,65,"GER"],
     ["Jón Dagur Þorsteinsson","ST",27,72,"ISL"],
-    ["Jelani Ndi","ST",18,60,"GER"]
+    ["Jelani Ndi","ST",18,60,"GER"],
+    ["Niklas Hildebrandt","ST",17,50,"GER"]
   ],
   // 1. FC Heidenheim, Stand 31. August 2026
   FCH:[
     ["Frank Feller","TW",22,68,"GER"],
     ["Thomas Dähne","TW",32,63,"GER"],
     ["Paul Tschernuth","TW",24,57,"AUT"],
+    ["Felix Mark","TW",18,50,"GER"],
     ["Marnon Busch","AB",31,65,"GER"],
     ["Tim Siersleben","AB",26,66,"GER"],
     ["Patrick Mainka","AB",31,73,"GER"],
@@ -681,6 +698,7 @@ const KADER={
     ["Luca Kerber","MF",24,67,"GER"],
     ["Sirlord Conteh","MF",29,66,"GER"],
     ["Marko Zrilić","MF",18,53,"CRO"],
+    ["Torben Leis","MF",17,50,"GER"],
     ["Budu Siwsiwadse","ST",32,69,"GEO"],
     ["Maximilian Breunig","ST",25,68,"GER"],
     ["Alessandro Vogt","ST",21,68,"SUI"],
@@ -701,6 +719,8 @@ const KADER={
     ["Hayate Matsuda","AB",22,68,"JPN"],
     ["Maurice Neubauer","AB",30,63,"GER"],
     ["Joschua Siewert","AB",17,55,"GER"],
+    ["Virgil Ghita","AB",28,70,"ROU"],
+    ["Asuma Ikari","AB",20,58,"JPN"],
     ["Waniss Taïbi","MF",24,71,"FRA"],
     ["Marcel Hartel","MF",30,71,"GER"],
     ["Franz Roggow","MF",23,69,"GER"],
@@ -718,7 +738,9 @@ const KADER={
     ["Benedikt Pichler","ST",28,73,"AUT"],
     ["Tom Hobrecht","ST",19,61,"GER"],
     ["Taycan Etçibaşı","ST",19,55,"GER"],
-    ["Emir Sahiti","ST",27,69,"KVX"]
+    ["Emir Sahiti","ST",27,69,"KVX"],
+    ["Taycan Kurt","ST",18,53,"TUR"],
+    ["Merlin Sinanovic","ST",20,55,"GER"]
   ],
   // 1. FC Kaiserslautern, Stand 8. Oktober 2026
   FCK:[
@@ -729,7 +751,7 @@ const KADER={
     ["Alex Murphy","AB",22,70,"IRL"],
     ["Maxwell Gyamfi","AB",26,74,"GER"],
     ["Kelven Frees","AB",21,67,"GER"],
-    ["Jacob Rasmussen","AB",26,71,"DEN"],
+    ["Jacob Rasmussen","AB",29,71,"DEN"],
     ["Mika Haas","AB",20,58,"GER"],
     ["Ivan Knežević","AB",19,63,"CRO"],
     ["Paul Joly","AB",26,70,"FRA"],
@@ -814,7 +836,8 @@ const KADER={
     ["Daniel Hanslik","ST",29,63,"GER"],
     ["Babis Drakas","ST",23,68,"GER"],
     ["Mansour Ouro-Tagba","ST",21,60,"GER"],
-    ["Philipp Hofmann","ST",33,58,"GER"]
+    ["Philipp Hofmann","ST",33,58,"GER"],
+    ["Luis Pick","ST",18,54,"GER"]
   ],
   // SV Darmstadt 98, Stand 10. September 2026
   D98:[
@@ -885,7 +908,7 @@ const KADER={
     ["Timon Weiner","TW",27,74,"GER"],
     ["Marcel Engelhardt","TW",33,57,"GER"],
     ["Lio Rothenhagen","TW",19,48,"GER"],
-    ["SV Eintracht Trier","TW",18,48,"GER"],
+    ["Ben Schmit","TW",18,52,"LUX"],
     ["Frederik Roslyng","AB",20,60,"DEN"],
     ["Niko Takahashi","AB",20,59,"JPN"],
     ["Sebastian Schonlau","AB",31,71,"GER"],
@@ -908,17 +931,20 @@ const KADER={
     ["Jonas Meffert","MF",31,73,"GER"],
     ["Tayar Taşdelen","MF",20,53,"GER"],
     ["Hamza Muqaj","MF",20,57,"KVX"],
+    ["Till Wiese","MF",18,55,"GER"],
     ["Giorgi Kwilitaia","ST",32,70,"GEO"],
     ["Gyan de Regt","ST",22,62,"NED"],
     ["Faride Alidou","ST",24,62,"GER"],
     ["Phil Harres","ST",24,65,"GER"],
-    ["Adrián Kaprálik","ST",24,62,"SVK"]
+    ["Adrián Kaprálik","ST",24,62,"SVK"],
+    ["Mark Richter Monserrat","ST",17,53,"GER"]
   ],
   // 1. FC Magdeburg, Stand 29. August 2026
   FCM:[
     ["Dominik Reimann","TW",29,72,"GER"],
     ["Noah Kruth","TW",23,62,"GER"],
     ["Robert Kampa","TW",21,51,"GER"],
+    ["Tjark Möbius","TW",17,50,"GER"],
     ["Anselmo García MacNulty","AB",23,70,"IRL"],
     ["Eldin Dzogovic","AB",23,67,"LUX"],
     ["Tobias Müller","AB",31,70,"GER"],
@@ -973,7 +999,8 @@ const KADER={
     ["David Min","ST",27,70,"NED"],
     ["Joel Grodowski","ST",28,64,"GER"],
     ["Monju Momuluh","ST",24,64,"GER"],
-    ["Isaiah Young","ST",28,66,"USA"]
+    ["Isaiah Young","ST",28,66,"USA"],
+    ["Vincent Ocansey","ST",25,63,"GER"]
   ],
   // Dynamo Dresden, Stand Herbst 2026
   SGD:[
@@ -992,6 +1019,7 @@ const KADER={
     ["Thomas Keller","AB",26,62,"GER"],
     ["Friedrich Müller","AB",20,57,"GER"],
     ["Simon Straudi","AB",27,64,"ITA"],
+    ["Niklas Remus","AB",18,50,"GER"],
     ["Nicolai Rapp","MF",29,64,"GER"],
     ["Luca Herrmann","MF",27,67,"GER"],
     ["Jakob Lemmer","MF",26,69,"GER"],
@@ -1000,6 +1028,8 @@ const KADER={
     ["Tobias Raschl","MF",26,63,"GER"],
     ["Patrice Čović","MF",19,62,"CRO"],
     ["Niklas Hauptmann","MF",30,66,"GER"],
+    ["Aaron Riedel","MF",19,50,"GER"],
+    ["Quentin Enold","MF",18,50,"GER"],
     ["Kennedy Okpala","ST",21,62,"GER"],
     ["Vincent Vermeij","ST",31,70,"NED"],
     ["Kaan İnanoğlu","ST",20,58,"TUR"],
@@ -1029,6 +1059,7 @@ const KADER={
     ["Tristan Wagner","MF",20,57,"GER"],
     ["Robin Heußer","MF",28,59,"GER"],
     ["Sidney Raebiger","MF",21,55,"GER"],
+    ["Abdel Awali","MF",17,50,"GER"],
     ["Yann Sturm","ST",21,65,"GER"],
     ["Maximilian Entrup","ST",28,64,"AUT"],
     ["Jovan Mijatović","ST",20,63,"SRB"],
@@ -1111,6 +1142,7 @@ const KADER={
     ["Anderson Lucoqui","AB",28,61,"ANG"],
     ["Jannis Zaydan","AB",19,57,"GER"],
     ["Joey Taubeneck","AB",19,52,"GER"],
+    ["Leon Guwara","AB",30,65,"GAM"],
     ["Dominik Pelivan","MF",30,67,"GER"],
     ["Jonas Hofmann","MF",29,69,"GER"],
     ["Lukas Michelbrink","MF",21,66,"LTU"],
@@ -1119,7 +1151,7 @@ const KADER={
     ["Jannis Boziaris","MF",23,62,"GRE"],
     ["Axel Borgmann","MF",31,61,"GER"],
     ["Leonardo Bittencourt","MF",32,72,"GER"],
-    ["FSV Basdorf Jugend","MF",17,52,"GER"],
+    ["Aaron Reschke","MF",17,50,"GER"],
     ["Christian Kinsombi","ST",26,62,"GER"],
     ["Lucas Copado","ST",22,66,"GER"],
     ["Moritz Hannemann","ST",28,62,"GER"],

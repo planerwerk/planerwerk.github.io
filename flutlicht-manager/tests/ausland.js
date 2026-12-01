@@ -152,7 +152,7 @@ function S_JUNG_MIN(n){return n*0.08;}
 // 17. Rekordangebot (RW.ausland.abwanderung.kaeufer.rekord, rekordAb, ab Werk aus): Eingeschaltet geht ein Spieler, den kein Auslandsverein zum vollen Preis bezahlen kann, trotzdem,
 //     an einen der reichsten (Finanzkraft ab rekordAb), für dessen ganzes Budget. Ab Werk (rekord 0) bleibt er. Vorbild: Haaland 2022 für seine Ausstiegsklausel von etwa 60 Mio. € zu Manchester City.
 {const lauf=mitRekord=>{const {S,ev}=welt(),KA=ev('RW').ausland.abwanderung.kaeufer,t=S.teams.find(x=>x.lg===1&&x.id!==S.my),p=ev('squad')(t.id).filter(q=>!q.leihe&&!q.wech&&!q.zwP)[0];
-    const ab=KA.rekord;p.str=93;p.pot=95;p.age=21;KA.rekord=mitRekord?1:ab;const preis=Math.round(ev('vwAusland')(p)*ev('RW').ausland.abwanderung.preis/ev('RM').runden)*ev('RM').runden,
+    const ab=KA.rekord;p.str=93;p.pot=95;p.age=21;delete p.mwf; /* künstlicher Superstar ohne echten Startwert (K35c D1) */KA.rekord=mitRekord?1:ab;const preis=Math.round(ev('vwAusland')(p)*ev('RW').ausland.abwanderung.preis/ev('RM').runden)*ev('RM').runden,
     teuer=S.ausland.v.every(v=>ev('avBudget')(v)<=preis),x=ev('auslandAbwanderung')(S.teams.filter(q=>q.id!==S.my)).find(y=>y.p===p);
     return{teuer,preis,x,ab:KA.rekordAb,bud:x?ev('avBudget')(x.v):0,werk:ab};};
   const a=lauf(true),b=lauf(false),ok=a.teuer&&!!a.x&&a.x.v.fin>=a.ab&&a.x.preis<a.preis&&a.x.preis<=a.bud&&a.x.preis>a.bud*0.9&&!b.x&&b.werk===0;

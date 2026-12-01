@@ -7,6 +7,6 @@ const nimm=['index.html','css','js','daten','schrift','bilder'],ohne=/\.(pl|md)$
 let n=0;
 function kopiere(von,nach){const st=fs.statSync(von);
   if(st.isDirectory()){fs.mkdirSync(nach,{recursive:true});for(const x of fs.readdirSync(von))kopiere(path.join(von,x),path.join(nach,x));return;}
-  if(ohne.test(von))return;fs.copyFileSync(von,nach);n++;}
+  if(ohne.test(von)||path.relative(quelle,von).split(path.sep).join('/').startsWith('daten/quellen/'))return;fs.copyFileSync(von,nach);n++;} // Rohdaten und Werkzeuge (daten/quellen) bleiben draußen
 for(const x of nimm)kopiere(path.join(quelle,x),path.join(ziel,x));
 console.log(`${n} Dateien nach ${path.relative(process.cwd(),ziel)||'.'} kopiert`);

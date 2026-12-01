@@ -23,9 +23,11 @@ FCB;Harry Kane;32;ENG;exakt;132098;Harry Kane;FC Bayern München;32;
 FCB;Luis Díaz;29;COL;exakt;480692;Luis Díaz;FC Bayern München;29;
 FCB;Michael Olise;24;FRA;exakt;566723;Michael Olise;FC Bayern München;24;
 FCB;Ismael Saibari;25;MAR;exakt;702869;Ismael Saibari;FC Bayern München;25;
+FCB;Tim Binder;19;GER;exakt;1070018;Tim Binder;FC Bayern München;19;
 BVB;Gregor Kobel;28;SUI;exakt;257814;Gregor Kobel;Borussia Dortmund;28;
 BVB;Patrick Drewes;33;GER;exakt;94192;Patrick Drewes;Borussia Dortmund;33;
 BVB;Alexander Meyer;35;GER;exakt;76158;Alexander Meyer;Borussia Dortmund;35;
+BVB;Silas Ostrzinski;22;GER;exakt;684116;Silas Ostrzinski;Borussia Dortmund;22;
 BVB;Waldemar Anton;29;GER;exakt;193004;Waldemar Anton;Borussia Dortmund;29;
 BVB;Nico Schlotterbeck;26;GER;exakt;388198;Nico Schlotterbeck;Borussia Dortmund;26;
 BVB;Ramy Bensebaini;31;ALG;exakt;284732;Ramy Bensebaini;Borussia Dortmund;31;
@@ -102,6 +104,7 @@ RBL;Rocco Reitz;24;GER;exakt;467434;Rocco Reitz;RB Leipzig;24;
 RBL;Neil El Aynaoui;24;MAR;exakt;901019;Neil El Aynaoui;RB Leipzig;24;
 RBL;Andrija Maksimović;19;SRB;exakt;952779;Andrija Maksimovic;RB Leipzig;19;
 RBL;Viggo Gebel;18;GER;exakt;1074526;Viggo Gebel;RB Leipzig;18;
+RBL;Benno Kaltefleiter;18;GER;exakt;1279157;Benno Kaltefleiter;RB Leipzig;18;
 RBL;Antonio Nusa;21;NOR;exakt;894914;Antonio Nusa;RB Leipzig;21;
 RBL;Marc Guiu;20;ESP;exakt;938158;Marc Guiu;RB Leipzig;20;
 RBL;Johan Bakayoko;23;BEL;exakt;565424;Johan Bakayoko;RB Leipzig;23;
@@ -233,6 +236,7 @@ M05;Danny da Costa;32;GER;exakt;85906;Danny da Costa;1.FSV Mainz 05;32;
 M05;Silvan Widmer;33;SUI;exakt;168989;Silvan Widmer;1.FSV Mainz 05;33;
 M05;Dominik Kohr;32;GER;exakt;118847;Dominik Kohr;1.FSV Mainz 05;32;
 M05;Kacper Potulski;18;POL;exakt;1073748;Kacper Potulski;1.FSV Mainz 05;18;
+M05;Rael Nakuzola;19;GER;exakt;1112952;Rael Nakuzola;1.FSV Mainz 05;19;
 M05;Eric Martel;24;GER;exakt;597000;Eric Martel;1.FSV Mainz 05;24;
 M05;Kaishū Sano;25;JPN;exakt;643574;Kaishu Sano;1.FSV Mainz 05;25;
 M05;Jae-sung Lee;33;KOR;exakt;314398;Jae-sung Lee;1.FSV Mainz 05;33;
@@ -273,7 +277,7 @@ BMG;Mathieu Nguefack;18;GER;exakt;1070980;Mathieu Nguefack;Borussia Mönchenglad
 BMG;Wael Mohya;17;GER;exakt;1070979;Wael Mohya;Borussia Mönchengladbach;17;
 BMG;Hugo Bolin;22;SWE;exakt;667251;Hugo Bolin;Borussia Mönchengladbach;22;
 BMG;Zento Uno;22;JPN;exakt;957526;Zento Uno;Borussia Mönchengladbach;22;
-BMG;Isac Lidberg;20;SWE;exakt;322073;Isac Lidberg;Borussia Mönchengladbach;27;Alter weicht ab (20 zu 27)
+BMG;Isac Lidberg;27;SWE;exakt;322073;Isac Lidberg;Borussia Mönchengladbach;27;
 BMG;Tim Kleindienst;30;GER;exakt;193033;Tim Kleindienst;Borussia Mönchengladbach;30;
 BMG;Shūto Machino;26;JPN;exakt;550580;Shuto Machino;Borussia Mönchengladbach;26;
 BMG;Iaia Manco Danfa;19;GNB;exakt;1211929;Iaia Manco Danfa;Borussia Mönchengladbach;19;
@@ -388,6 +392,7 @@ FCA;Arijon Ibrahimović;20;GER;exakt;744728;Arijon Ibrahimovic;FC Augsburg;20;
 FCA;Anton Kade;22;GER;exakt;654234;Anton Kade;FC Augsburg;22;
 FCA;Fabian Rieder;24;SUI;exakt;507341;Fabian Rieder;FC Augsburg;24;
 FCA;Tim Schnitzer;18;GER;exakt;1162968;Tim Schnitzer;FC Augsburg;18;
+FCA;Loris Husic;18;AUT;exakt;1121026;Loris Husic;FC Augsburg;18;
 FCA;Rodrigo Ribeiro;21;POR;exakt;726701;Rodrigo Ribeiro;FC Augsburg;21;
 FCA;Michael Gregoritsch;32;AUT;exakt;120205;Michael Gregoritsch;FC Augsburg;32;
 FCA;Steve Mounié;31;BEN;exakt;238639;Steve Mounié;FC Augsburg;31;
@@ -472,7 +477,7 @@ SVE;Frederik Schmahl;23;GER;exakt;604756;Frederik Schmahl;SV 07 Elversberg;23;
 SVE;Lukas Petkov;25;BUL;exakt;401639;Lukas Petkov;SV 07 Elversberg;25;
 SVE;Tom Zimmerschied;27;GER;exakt;337097;Tom Zimmerschied;SV 07 Elversberg;27;
 SVE;Cole Campbell;20;USA;exakt;866579;Cole Campbell;SV 07 Elversberg;20;
-SVE;Francis Onyeka;22;GER;exakt;929943;Francis Onyeka;SV 07 Elversberg;19;Alter weicht ab (22 zu 19)
+SVE;Francis Onyeka;19;GER;exakt;929943;Francis Onyeka;SV 07 Elversberg;19;
 SVE;Noel Futkeu;23;GER;exakt;675535;Noel Futkeu;SV 07 Elversberg;23;
 SVE;Luca Pfeiffer;28;GER;exakt;232463;Luca Pfeiffer;SV 07 Elversberg;29;
 SVE;Luca Schnellbacher;32;GER;exakt;229991;Luca Schnellbacher;SV 07 Elversberg;32;
@@ -508,6 +513,7 @@ SCP;Steffen Tigges;27;GER;exakt;296879;Steffen Tigges;SC Paderborn 07;27;
 SCP;Stefano Marino;22;GER;exakt;829267;Stefano Marino;SC Paderborn 07;22;
 SCP;Deniz Zeitler;19;GER;exakt;1108022;Deniz Zeitler;SC Paderborn 07;19;
 SCP;Gabriel Vidović;22;CRO;exakt;604327;Gabriel Vidovic;SC Paderborn 07;22;
+SCP;Lasse Eickel;18;GER;exakt;1299403;Lasse Eickel;SC Paderborn 07;18;
 WOB;Timon Wellenreuther;30;GER;exakt;196829;Timon Wellenreuther;VfL Wolfsburg;30;
 WOB;Pavao Pervan;38;AUT;exakt;51977;Pavao Pervan;VfL Wolfsburg;38;
 WOB;Jakub Zieliński;18;POL;exakt;1068257;Jakub Zielinski;VfL Wolfsburg;18;
@@ -536,12 +542,13 @@ WOB;Alexander Bernhardsson;27;SWE;exakt;633454;Alexander Bernhardsson;VfL Wolfsb
 WOB;Robert Glatzel;32;GER;exakt;196139;Robert Glatzel;VfL Wolfsburg;32;
 WOB;Alessio Besio;22;SUI;exakt;659278;Alessio Besio;VfL Wolfsburg;22;
 WOB;Trevor Benedict;19;GER;exakt;1029413;Trevor Benedict;VfL Wolfsburg;19;
+WOB;Bruno Katz;18;FIN;exakt;1139729;Bruno Katz;VfL Wolfsburg;18;
 STP;Ben Voll;25;GER;exakt;453742;Ben Voll;FC St. Pauli;25;
 STP;Simon Spari;24;AUT;exakt;527597;Simon Spari;FC St. Pauli;24;
 STP;Dimitar Mitow;29;BUL;aehnlich_alter;264302;Dimitar Mitov;FC St. Pauli;29;
 STP;Rony Jansson;22;FIN;exakt;716897;Rony Jansson;FC St. Pauli;22;
 STP;David Nemeth;25;AUT;exakt;451906;David Nemeth;FC St. Pauli;25;
-STP;Marcus Mathisen;25;DEN;exakt;268216;Marcus Mathisen;FC St. Pauli;30;Alter weicht ab (25 zu 30)
+STP;Marcus Mathisen;30;DEN;exakt;268216;Marcus Mathisen;FC St. Pauli;30;
 STP;Arkadiusz Pyrka;23;POL;exakt;599733;Arkadiusz Pyrka;FC St. Pauli;23;
 STP;Tomoya Andō;27;JPN;exakt;610795;Tomoya Ando;FC St. Pauli;27;
 STP;Lars Ritzka;28;GER;exakt;333903;Lars Ritzka;FC St. Pauli;28;
@@ -567,6 +574,7 @@ STP;Ricky-Jade Jones;23;ENG;exakt;677935;Ricky-Jade Jones;FC St. Pauli;23;
 BSC;Konstantin Heide;20;GER;exakt;829831;Konstantin Heide;Hertha BSC;20;
 BSC;Marius Gersbeck;31;GER;exakt;196382;Marius Gersbeck;Hertha BSC;31;
 BSC;Tim Goller;21;GER;exakt;822960;Tim Goller;Hertha BSC;21;
+BSC;Burak Özkanli;19;TUR;exakt;1045445;Burak Özkanli;Hertha BSC;19;
 BSC;Julian Eitschberger;22;GER;exakt;706617;Julian Eitschberger;Hertha BSC;22;
 BSC;Mads Pedersen;29;DEN;exakt;288429;Mads Pedersen;Hertha BSC;29;
 BSC;Niklas Kolbe;29;GER;exakt;388508;Niklas Kolbe;Hertha BSC;29;
@@ -574,6 +582,8 @@ BSC;Márton Dárdai;24;HUN;exakt;432281;Márton Dárdai;Hertha BSC;24;
 BSC;Pascal Klemens;21;GER;exakt;820261;Pascal Klemens;Hertha BSC;21;
 BSC;Deyovaisio Zeefuik;28;NED;exakt;338032;Deyovaisio Zeefuik;Hertha BSC;28;
 BSC;Linus Gechter;22;GER;exakt;692734;Linus Gechter;Hertha BSC;22;
+BSC;Jerome Diallo;17;GER;exakt;1379283;Jerome Diallo;Hertha BSC;17;
+BSC;Mayson Grothe;17;GER;exakt;1228839;Mayson Grothe;Hertha BSC;17;
 BSC;Kevin Sessa;25;GER;exakt;448028;Kevin Sessa;Hertha BSC;25;
 BSC;Oluwaseun Adewumi;21;AUT;exakt;982081;Oluwaseun Adewumi;Hertha BSC;21;
 BSC;Boris Lum;18;GER;nachname_alter;1067659;Boris Mamuzah Lum;Hertha BSC;18;
@@ -588,9 +598,11 @@ BSC;Luca Schuler;27;GER;exakt;388029;Luca Schuler;Hertha BSC;27;
 BSC;Farid Alfa-Ruprecht;20;GER;exakt;897402;Farid Alfa-Ruprecht;Hertha BSC;20;
 BSC;Jón Dagur Þorsteinsson;27;ISL;exakt;331739;Jón Dagur Thorsteinsson;Hertha BSC;27;
 BSC;Jelani Ndi;18;GER;exakt;1062715;Jelani Ndi;Hertha BSC;18;
+BSC;Niklas Hildebrandt;17;GER;exakt;1163050;Niklas Hildebrandt;Hertha BSC;17;
 FCH;Frank Feller;22;GER;exakt;806948;Frank Feller;1.FC Heidenheim 1846;22;
 FCH;Thomas Dähne;32;GER;exakt;115979;Thomas Dähne;1.FC Heidenheim 1846;32;
 FCH;Paul Tschernuth;24;AUT;exakt;519035;Paul Tschernuth;1.FC Heidenheim 1846;24;
+FCH;Felix Mark;18;GER;exakt;1153621;Felix Mark;1.FC Heidenheim 1846;18;
 FCH;Marnon Busch;31;GER;exakt;117478;Marnon Busch;1.FC Heidenheim 1846;31;
 FCH;Tim Siersleben;26;GER;exakt;337092;Tim Siersleben;1.FC Heidenheim 1846;26;
 FCH;Patrick Mainka;31;GER;exakt;133731;Patrick Mainka;1.FC Heidenheim 1846;31;
@@ -607,6 +619,7 @@ FCH;Mathias Honsak;29;AUT;exakt;283497;Mathias Honsak;1.FC Heidenheim 1846;29;
 FCH;Luca Kerber;24;GER;exakt;809498;Luca Kerber;1.FC Heidenheim 1846;24;
 FCH;Sirlord Conteh;29;GER;exakt;307183;Sirlord Conteh;1.FC Heidenheim 1846;29;
 FCH;Marko Zrilić;18;CRO;exakt;1344455;Marko Zrilić;1.FC Heidenheim 1846;18;
+FCH;Torben Leis;17;GER;exakt;1140822;Torben Leis;1.FC Heidenheim 1846;17;
 FCH;Budu Siwsiwadse;32;GEO;von_hand;187097;Budu Zivzivadze;1.FC Heidenheim 1846;32;
 FCH;Maximilian Breunig;25;GER;exakt;584254;Maximilian Breunig;1.FC Heidenheim 1846;25;
 FCH;Alessandro Vogt;21;SUI;exakt;987770;Alessandro Vogt;1.FC Heidenheim 1846;21;
@@ -624,6 +637,8 @@ H96;Ime Okon;22;RSA;exakt;1107265;Ime Okon;Hannover 96;22;
 H96;Hayate Matsuda;22;JPN;exakt;957531;Hayate Matsuda;Hannover 96;22;
 H96;Maurice Neubauer;30;GER;exakt;216422;Maurice Neubauer;Hannover 96;30;
 H96;Joschua Siewert;17;GER;exakt;1307411;Joschua Siewert;Hannover 96;17;
+H96;Virgil Ghita;28;ROU;exakt;340977;Virgil Ghita;Hannover 96;28;
+H96;Asuma Ikari;20;JPN;exakt;1025013;Asuma Ikari;Hannover 96;20;
 H96;Waniss Taïbi;24;FRA;exakt;680447;Waniss Taïbi;Hannover 96;24;
 H96;Marcel Hartel;30;GER;exakt;189073;Marcel Hartel;Hannover 96;30;
 H96;Franz Roggow;23;GER;exakt;567974;Franz Roggow;Hannover 96;23;
@@ -642,6 +657,8 @@ H96;Benedikt Pichler;28;AUT;exakt;331362;Benedikt Pichler;Hannover 96;28;
 H96;Tom Hobrecht;19;GER;exakt;1282776;Tom Hobrecht;Hannover 96;19;
 H96;Taycan Etçibaşı;19;GER;exakt;1009443;Taycan Etcibasi;Hannover 96;19;
 H96;Emir Sahiti;27;KVX;exakt;403177;Emir Sahiti;Hannover 96;27;
+H96;Taycan Kurt;18;TUR;exakt;1201298;Taycan Kurt;Hannover 96;18;
+H96;Merlin Sinanovic;20;GER;exakt;910594;Merlin Sinanovic;Hannover 96;20;
 FCK;Julian Krahl;26;GER;exakt;337082;Julian Krahl;1.FC Kaiserslautern;26;
 FCK;Yannick Onohiol;21;GER;exakt;1037925;Yannick Onohiol;1.FC Kaiserslautern;21;
 FCK;Enis Kamga;18;GER;exakt;1144518;Enis Kamga;1.FC Kaiserslautern;18;
@@ -649,7 +666,7 @@ FCK;Simon Asta;25;GER;exakt;392131;Simon Asta;1.FC Kaiserslautern;25;
 FCK;Alex Murphy;22;IRL;exakt;900601;Alex Murphy;1.FC Kaiserslautern;22;
 FCK;Maxwell Gyamfi;26;GER;exakt;452078;Maxwell Gyamfi;1.FC Kaiserslautern;26;
 FCK;Kelven Frees;21;GER;exakt;934529;Kelven Frees;1.FC Kaiserslautern;21;
-FCK;Jacob Rasmussen;26;DEN;exakt;283233;Jacob Rasmussen;1.FC Kaiserslautern;29;Alter weicht ab (26 zu 29)
+FCK;Jacob Rasmussen;29;DEN;exakt;283233;Jacob Rasmussen;1.FC Kaiserslautern;29;
 FCK;Mika Haas;20;GER;exakt;924087;Mika Haas;1.FC Kaiserslautern;20;
 FCK;Ivan Knežević;19;CRO;keiner;;;;;
 FCK;Paul Joly;26;FRA;exakt;806168;Paul Joly;1.FC Kaiserslautern;26;
@@ -729,6 +746,7 @@ BOC;Daniel Hanslik;29;GER;exakt;416809;Daniel Hanslik;VfL Bochum;29;
 BOC;Babis Drakas;23;GER;exakt;675612;Babis Drakas;VfL Bochum;23;
 BOC;Mansour Ouro-Tagba;21;GER;exakt;705020;Mansour Ouro-Tagba;VfL Bochum;21;
 BOC;Philipp Hofmann;33;GER;exakt;119037;Philipp Hofmann;VfL Bochum;33;
+BOC;Luis Pick;18;GER;exakt;1162986;Luis Pick;VfL Bochum;18;
 D98;Marcel Schuhen;33;GER;exakt;93651;Marcel Schuhen;SV Darmstadt 98;33;
 D98;Benedikt Börner;20;GER;exakt;1008242;Benedikt Börner;SV Darmstadt 98;20;
 D98;Alexander Brunst;30;GER;exakt;146693;Alexander Brunst;SV Darmstadt 98;30;
@@ -790,7 +808,7 @@ KSC;Jason Ponente-Ramirez;19;ITA;exakt;1141053;Jason Ponente-Ramirez;Karlsruher 
 KSV;Timon Weiner;27;GER;exakt;296428;Timon Weiner;Holstein Kiel;27;
 KSV;Marcel Engelhardt;33;GER;exakt;124080;Marcel Engelhardt;Holstein Kiel;33;
 KSV;Lio Rothenhagen;19;GER;exakt;939807;Lio Rothenhagen;Holstein Kiel;19;
-KSV;SV Eintracht Trier;18;GER;keiner;;;;;
+KSV;Ben Schmit;18;LUX;exakt;1200691;Ben Schmit;Holstein Kiel;18;
 KSV;Frederik Roslyng;20;DEN;exakt;1051739;Frederik Roslyng;Holstein Kiel;20;
 KSV;Niko Takahashi;20;JPN;exakt;834465;Niko Takahashi;Holstein Kiel;20;
 KSV;Sebastian Schonlau;31;GER;exakt;213751;Sebastian Schonlau;Holstein Kiel;31;
@@ -813,14 +831,17 @@ KSV;Ikem Ugoh;20;GER;exakt;915433;Ikem Ugoh;Holstein Kiel;20;
 KSV;Jonas Meffert;31;GER;exakt;107574;Jonas Meffert;Holstein Kiel;31;
 KSV;Tayar Taşdelen;20;GER;exakt;1215798;Tayar Tasdelen;Holstein Kiel;20;
 KSV;Hamza Muqaj;20;KVX;exakt;920013;Hamza Muqaj;Holstein Kiel;20;
+KSV;Till Wiese;18;GER;exakt;1282916;Till Wiese;Holstein Kiel;18;
 KSV;Giorgi Kwilitaia;32;GEO;aehnlich_alter;186233;Giorgi Kvilitaia;Holstein Kiel;32;
 KSV;Gyan de Regt;22;NED;exakt;747243;Gyan de Regt;Holstein Kiel;22;
 KSV;Faride Alidou;24;GER;exakt;456492;Faride Alidou;Holstein Kiel;24;
 KSV;Phil Harres;24;GER;exakt;606119;Phil Harres;Holstein Kiel;24;
 KSV;Adrián Kaprálik;24;SVK;exakt;546822;Adrián Kaprálik;Holstein Kiel;24;
+KSV;Mark Richter Monserrat;17;GER;exakt;1284934;Mark Richter Monserrat;Holstein Kiel;17;
 FCM;Dominik Reimann;29;GER;exakt;238722;Dominik Reimann;1.FC Magdeburg;29;
 FCM;Noah Kruth;23;GER;exakt;818246;Noah Kruth;1.FC Magdeburg;23;
 FCM;Robert Kampa;21;GER;exakt;1023784;Robert Kampa;1.FC Magdeburg;21;
+FCM;Tjark Möbius;17;GER;exakt;1133120;Tjark Möbius;1.FC Magdeburg;17;
 FCM;Anselmo García MacNulty;23;IRL;exakt;631904;Anselmo García MacNulty;1.FC Magdeburg;23;
 FCM;Eldin Dzogovic;23;LUX;exakt;627658;Eldin Dzogovic;1.FC Magdeburg;23;
 FCM;Tobias Müller;31;GER;exakt;19483;Tobias Müller;1.FC Magdeburg;31;
@@ -873,6 +894,7 @@ DSC;David Min;27;NED;exakt;604813;David Min;Arminia Bielefeld;27;
 DSC;Joel Grodowski;28;GER;exakt;503854;Joel Grodowski;Arminia Bielefeld;28;
 DSC;Monju Momuluh;24;GER;exakt;605242;Monju Momuluh;Arminia Bielefeld;24;
 DSC;Isaiah Young;28;USA;exakt;433956;Isaiah Young;Arminia Bielefeld;28;
+DSC;Vincent Ocansey;25;GER;exakt;809693;Vincent Ocansey;Arminia Bielefeld;25;
 SGD;Tim Schreiber;24;GER;exakt;426685;Tim Schreiber;SG Dynamo Dresden;24;
 SGD;Lennart Grill;27;GER;exakt;309397;Lennart Grill;SG Dynamo Dresden;27;
 SGD;Daniel Mesenhöler;30;GER;exakt;150080;Daniel Mesenhöler;SG Dynamo Dresden;30;
@@ -888,6 +910,7 @@ SGD;Till Neininger;19;GER;exakt;1070022;Till Neininger;SG Dynamo Dresden;19;
 SGD;Thomas Keller;26;GER;exakt;485747;Thomas Keller;SG Dynamo Dresden;26;
 SGD;Friedrich Müller;20;GER;exakt;921485;Friedrich Müller;SG Dynamo Dresden;20;
 SGD;Simon Straudi;27;ITA;exakt;379879;Simon Straudi;SG Dynamo Dresden;27;
+SGD;Niklas Remus;18;GER;exakt;1279160;Niklas Remus;SG Dynamo Dresden;18;
 SGD;Nicolai Rapp;29;GER;exakt;185427;Nicolai Rapp;SG Dynamo Dresden;29;
 SGD;Luca Herrmann;27;GER;exakt;296372;Luca Herrmann;SG Dynamo Dresden;27;
 SGD;Jakob Lemmer;26;GER;exakt;453324;Jakob Lemmer;SG Dynamo Dresden;26;
@@ -896,6 +919,8 @@ SGD;Ben Bobzien;23;GER;exakt;658116;Ben Bobzien;SG Dynamo Dresden;23;
 SGD;Tobias Raschl;26;GER;exakt;384745;Tobias Raschl;SG Dynamo Dresden;26;
 SGD;Patrice Čović;19;CRO;exakt;1114155;Patrice Covic;SG Dynamo Dresden;19;
 SGD;Niklas Hauptmann;30;GER;exakt;205544;Niklas Hauptmann;SG Dynamo Dresden;30;
+SGD;Aaron Riedel;19;GER;exakt;920101;Aaron Riedel;SG Dynamo Dresden;19;
+SGD;Quentin Enold;18;GER;exakt;1149111;Quentin Enold;SG Dynamo Dresden;18;
 SGD;Kennedy Okpala;21;GER;exakt;1104418;Kennedy Okpala;SG Dynamo Dresden;21;
 SGD;Vincent Vermeij;31;NED;exakt;273054;Vincent Vermeij;SG Dynamo Dresden;31;
 SGD;Kaan İnanoğlu;20;TUR;exakt;1186442;Kaan Inanoglu;SG Dynamo Dresden;20;
@@ -922,6 +947,7 @@ EBS;Lino Tempelmann;27;GER;exakt;378883;Lino Tempelmann;Eintracht Braunschweig;2
 EBS;Tristan Wagner;20;GER;exakt;913501;Tristan Wagner;Eintracht Braunschweig;20;
 EBS;Robin Heußer;28;GER;exakt;337042;Robin Heußer;Eintracht Braunschweig;28;
 EBS;Sidney Raebiger;21;GER;exakt;717345;Sidney Raebiger;Eintracht Braunschweig;21;
+EBS;Abdel Awali;17;GER;exakt;1293806;Abdel Awali;Eintracht Braunschweig;17;
 EBS;Yann Sturm;21;GER;exakt;829820;Yann Sturm;Eintracht Braunschweig;21;
 EBS;Maximilian Entrup;28;AUT;exakt;403184;Maximilian Entrup;Eintracht Braunschweig;28;
 EBS;Jovan Mijatović;20;SRB;exakt;673432;Jovan Mijatovic;Eintracht Braunschweig;20;
@@ -995,6 +1021,7 @@ FCE;Fousseny Doumbia;21;MLI;exakt;782187;Fousseny Doumbia;FC Energie Cottbus;21;
 FCE;Anderson Lucoqui;28;ANG;exakt;240274;Anderson Lucoqui;FC Energie Cottbus;28;
 FCE;Jannis Zaydan;19;GER;exakt;1145861;Jannis Zaydan;FC Energie Cottbus;19;
 FCE;Joey Taubeneck;19;GER;exakt;1157079;Joey Taubeneck;FC Energie Cottbus;19;
+FCE;Leon Guwara;30;GAM;exakt;201135;Leon Guwara;FC Energie Cottbus;30;
 FCE;Dominik Pelivan;30;GER;exakt;178643;Dominik Pelivan;FC Energie Cottbus;30;
 FCE;Jonas Hofmann;29;GER;exakt;227085;Jonas Hofmann;FC Energie Cottbus;29;
 FCE;Lukas Michelbrink;21;LTU;exakt;878796;Lukas Michelbrink;FC Energie Cottbus;21;
@@ -1003,39 +1030,10 @@ FCE;Julian Guttau;26;GER;exakt;469814;Julian Guttau;FC Energie Cottbus;26;
 FCE;Jannis Boziaris;23;GRE;exakt;815030;Jannis Boziaris;FC Energie Cottbus;23;
 FCE;Axel Borgmann;31;GER;exakt;119032;Axel Borgmann;FC Energie Cottbus;31;
 FCE;Leonardo Bittencourt;32;GER;exakt;93844;Leonardo Bittencourt;FC Energie Cottbus;32;
-FCE;FSV Basdorf Jugend;17;GER;keiner;;;;;
+FCE;Aaron Reschke;17;GER;exakt;1157080;Aaron Reschke;FC Energie Cottbus;17;
 FCE;Christian Kinsombi;26;GER;exakt;342968;Christian Kinsombi;FC Energie Cottbus;26;
 FCE;Lucas Copado;22;GER;exakt;636898;Lucas Copado;FC Energie Cottbus;22;
 FCE;Moritz Hannemann;28;GER;exakt;337237;Moritz Hannemann;FC Energie Cottbus;28;
 FCE;Dmytro Bohdanow;19;UKR;aehnlich_alter;1045446;Dmytro Bogdanov;FC Energie Cottbus;19;
 FCE;Erik Engelhardt;28;GER;exakt;291537;Erik Engelhardt;FC Energie Cottbus;28;
 FCE;Justin Butler;25;USA;exakt;453861;Justin Butler;FC Energie Cottbus;25;
-FCB;;;;nur_tm;1070018;Tim Binder;FC Bayern München;19;fehlt im Spiel
-BVB;;;;nur_tm;684116;Silas Ostrzinski;Borussia Dortmund;22;fehlt im Spiel
-RBL;;;;nur_tm;1279157;Benno Kaltefleiter;RB Leipzig;18;fehlt im Spiel
-M05;;;;nur_tm;1112952;Rael Nakuzola;1.FSV Mainz 05;19;fehlt im Spiel
-FCA;;;;nur_tm;1121026;Loris Husic;FC Augsburg;18;fehlt im Spiel
-SCP;;;;nur_tm;1299403;Lasse Eickel;SC Paderborn 07;18;fehlt im Spiel
-WOB;;;;nur_tm;1139729;Bruno Katz;VfL Wolfsburg;18;fehlt im Spiel
-BSC;;;;nur_tm;1045445;Burak Özkanli;Hertha BSC;19;fehlt im Spiel
-BSC;;;;nur_tm;1379283;Jerome Diallo;Hertha BSC;17;fehlt im Spiel
-BSC;;;;nur_tm;1228839;Mayson Grothe;Hertha BSC;17;fehlt im Spiel
-BSC;;;;nur_tm;1163050;Niklas Hildebrandt;Hertha BSC;17;fehlt im Spiel
-FCH;;;;nur_tm;1153621;Felix Mark;1.FC Heidenheim 1846;18;fehlt im Spiel
-FCH;;;;nur_tm;1140822;Torben Leis;1.FC Heidenheim 1846;17;fehlt im Spiel
-H96;;;;nur_tm;340977;Virgil Ghita;Hannover 96;28;fehlt im Spiel
-H96;;;;nur_tm;1025013;Asuma Ikari;Hannover 96;20;fehlt im Spiel
-H96;;;;nur_tm;1201298;Taycan Kurt;Hannover 96;18;fehlt im Spiel
-H96;;;;nur_tm;910594;Merlin Sinanovic;Hannover 96;20;fehlt im Spiel
-BOC;;;;nur_tm;1162986;Luis Pick;VfL Bochum;18;fehlt im Spiel
-KSV;;;;nur_tm;1200691;Ben Schmit;Holstein Kiel;18;fehlt im Spiel
-KSV;;;;nur_tm;1282916;Till Wiese;Holstein Kiel;18;fehlt im Spiel
-KSV;;;;nur_tm;1284934;Mark Richter Monserrat;Holstein Kiel;17;fehlt im Spiel
-FCM;;;;nur_tm;1133120;Tjark Möbius;1.FC Magdeburg;17;fehlt im Spiel
-DSC;;;;nur_tm;809693;Vincent Ocansey;Arminia Bielefeld;25;fehlt im Spiel
-SGD;;;;nur_tm;1279160;Niklas Remus;SG Dynamo Dresden;18;fehlt im Spiel
-SGD;;;;nur_tm;920101;Aaron Riedel;SG Dynamo Dresden;19;fehlt im Spiel
-SGD;;;;nur_tm;1149111;Quentin Enold;SG Dynamo Dresden;18;fehlt im Spiel
-EBS;;;;nur_tm;1293806;Abdel Awali;Eintracht Braunschweig;17;fehlt im Spiel
-FCE;;;;nur_tm;201135;Leon Guwara;FC Energie Cottbus;30;fehlt im Spiel
-FCE;;;;nur_tm;1157080;Aaron Reschke;FC Energie Cottbus;17;fehlt im Spiel
