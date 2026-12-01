@@ -3,7 +3,7 @@
 // js/ansichten.js), wo nötig zu einer Karte darin (anker: Anfang ihrer Überschrift). Speichern und Einstellungen sind keine Kacheln, sondern Diskette
 // und Zahnrad oben rechts im Vereinsschild (Wunsch des Nutzers).
 // Schloss nach den Lernstufen (K36): Eine Kachel ist gesperrt, wenn keiner ihrer Bereiche (ber, Schlüssel in REGELN.lizenz.bereiche) schon frei ist.
-// Gesperrte Kacheln öffnen ihre Ansicht trotzdem zum Ansehen, dort sagen die Hinweise wie bisher, wer es erledigt (lzHinweis). Nur Anzeige, ohne Zufall.
+// Gesperrte Kacheln sind seit K35c W5c3 tot (N7): blass, ohne Bewegung, ein Klick meldet nur kurz die Lizenz. Die Seite dahinter öffnet erst mit der Lizenz. Nur Anzeige, ohne Zufall.
 
 // Bilder der Kacheln (viewBox 0 0 64 44), aus der Look-Studie; Trainerstab neu gezeichnet (30.11., das alte Bild war für den Nutzer nicht zu erkennen)
 const BILD_TRIKOT=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6l6-5h4q2 3 4 0h4l6 5-3 5-3-2v14H6V9l-3 2z" fill="${f}" stroke="#23314a" stroke-width="${2/s}"/>`;
@@ -109,7 +109,7 @@ function trainerKarte(){const L=S.lizenz,an=L&&L.an,lz=an?lizenzName(L.stufe):'o
 // Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name der Ansicht, Schnellwahl mit kleinen Bildern (ab 900 Pixel Breite)
 function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!=='buero'&&!k.anker&&!erste.has(k.tab))erste.set(k.tab,k);});
   return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
-  <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}" title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
+  <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}${kwSperre(k)?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${kwSperre(k)?`, kommt mit der ${esc(lizenzName(kwSperre(k)))}`:''}"${kwSperre(k)?' aria-disabled="true"':''} title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
 // Zur Karte springen, deren Überschrift mit einem der Anfänge beginnt (in dieser Reihenfolge), als ganzes Wort: „Fans“ trifft nicht „Fanshop“. Nur Karten,
 // nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
 function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3')];let h=null;

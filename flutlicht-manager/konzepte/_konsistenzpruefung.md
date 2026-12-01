@@ -3546,3 +3546,21 @@ Commit 34ea402. Keine Namenskonflikte (`p.seit` ist richtig gemieden), kein zus�
 | HM4 | Grau wurde bei vorhandenem Aussehen ohne Wert nicht gewürfelt. | ✅ behoben |
 | HM5 | `jungeEchte` hing am echten statt am Listenalter (heute ohne Wirkung). | ✅ behoben |
 | HM6 | Die Rohdaten (CSV) kämen in den Installer. | ✅ behoben: `desktop/kopieren.js` lässt *.csv weg. Offen: Das Repository ist öffentlich, die Daten liegen damit schon im Netz (dem Nutzer gemeldet) |
+
+## HN. Prüfung von W5c1 bis W5c7: Einstieg, Büro, Wochenleiste, Meldungen, Spielerprofil, Gespräche (1. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 34ea402..73e5d14. Keine Laufzeitfehler, keine doppelten Namen, `S.auf` endet immer, Post-Zähler stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HN1 | Hoch: `ui-lernstufen` fragte `#lernstufen` auf dem Startbildschirm ab, den es nicht mehr gibt. | ✅ behoben: geprüft bei der Spielweise (`#ln-1` gedrückt) |
+| HN2 | Gesperrte Kacheln tragen `aria-disabled`, Playwright klickt sie nicht. | ✅ behoben: `tabClick` öffnet gesperrte über `kachelOeffnen` |
+| HN3 | Die Kachel Stadion wird mit Marketing schon ab der B-Lizenz frei, der Test erwartete die Pro-Lizenz. | ✅ behoben (Test) |
+| HN4 | `ui-zugang` erwartete mindestens neun Felder im Büro, jetzt sind es vier. | ✅ behoben |
+| HN5 | `ui-zwei-saisons` suchte die Beschriftung „Nationalität“. | ✅ behoben: sucht den Ländernamen |
+| HN6 | `ui-zwei-saisons` zählte nur die großen Regler. | ✅ behoben: Regler und Balken |
+| HN7 | Meldungen wurden erst beim nächsten Speichern gemerkt, nach dem Neuladen begannen sie von vorn. | ✅ behoben: speichern bei jedem „Weiter“ |
+| HN8 | Kommentare widersprachen dem Code (Esc, gesperrte Kacheln, „Informationen sind immer frei“). | ✅ behoben. Entscheidung (vorläufig, nach K35c §2.4): Gesperrte Seiten sind nicht mehr zu sehen, was der Stab tut, steht in der Post |
+| HN9 | Die Schnellwahl zeigte gesperrte Bereiche wie offene, die Meldung war für Screenreader stumm. | ✅ behoben: blass, `aria-disabled`, Lizenz im Namen, `#toast` mit `role="status"` |
+| HN10 | Nach „Weiter“ im Einstieg lag der Fokus nirgends. | ✅ behoben: Fokus auf der Frage |
+| HN11 | Die Paten-Auswahl erschien noch gesperrt. | ✅ behoben: Satz statt Liste |

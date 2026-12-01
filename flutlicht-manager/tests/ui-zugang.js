@@ -28,12 +28,12 @@ pruef(schrift==='loaded','Schrift: Flutlicht Display lädt',schrift);
 // Karriere wie in tests/ui-zwei-saisons.js: Freiburg, ohne Lernstufen, fester Seed
 await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter'))await pg.click('#ag-weiter'); /* Einstieg als Szene seit K35c W5c1 */
 for(const t of TABS){await tabClick(t);await axeLauf('Ansicht '+t);}
-// Büro als Kachelwand (Welle 5b, 30.11.): Trainerkarte, mindestens 20 Bildkacheln mit Namen, darunter die Übersicht in mindestens neun Kacheln, nirgends undefined oder NaN
+// Büro als Kachelwand (Welle 5b, 30.11.): Trainerkarte, mindestens 20 Bildkacheln mit Namen, darunter die Übersicht in vier Feldern (K35c W5c3), nirgends undefined oder NaN
 await tabClick('Büro');
 const kb=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')],b=[...document.querySelectorAll('.bks .bk')];return{n:k.length,bk:b.length,trainer:!!document.querySelector('.oben .trainer'),
   ohneName:b.filter(x=>!x.getAttribute('aria-label')).length,kaputt:k.concat(b).filter(x=>/undefined|NaN/.test(x.textContent+(x.getAttribute('aria-label')||''))).map(x=>x.getAttribute('aria-label'))};});
 pruef(kb.bk>=20&&!kb.ohneName&&kb.trainer,'Büro: Kachelwand mit mindestens 20 Bildkacheln (jede mit Namen) und Trainerkarte',`${kb.bk} Bildkacheln`);
-pruef(kb.n>=9,'Büro: Übersicht mit mindestens neun Kacheln',kb.n);
+pruef(kb.n===4,'Büro: Übersicht in vier Feldern (K35c W5c3)',kb.n);
 pruef(!kb.kaputt.length,'Büro: keine Kachel mit undefined oder NaN',kb.kaputt.join(', ')||null);
 await pg.click('.kachel button.k-link:has-text("Ganze Tabelle")');pruef(await pg.evaluate(()=>TAB==='tabelle'),'Büro: Der Link „Ganze Tabelle“ öffnet die Tabelle');
 // Eigene Seite: „Ärzte“ öffnet die Verletzten (W5h3); „◀ Büro“ führt zurück; der Abreißkalender öffnet den Kalender

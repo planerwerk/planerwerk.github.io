@@ -446,6 +446,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lz-auf .ok{color:var(--good)}
 .lz-neu{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:4px}
 .trainer .lz-neu svg{width:30px;height:21px;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.schnell button.zu{filter:grayscale(1);opacity:.55;cursor:default} /* gesperrt in der Schnellwahl (Prüfung HN9) */
 /* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
 .start-wahl{display:flex;flex-wrap:wrap;gap:12px}
 .go.zweit{background:#fff}

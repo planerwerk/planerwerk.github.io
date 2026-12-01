@@ -9,12 +9,12 @@ const b=await chromium.launch();const pg=await (await b.newContext({viewport:{wi
 pg.on('pageerror',e=>note('PAGEERR '+e.message));pg.on('console',m=>{if(m.type()==='error')note('CONSOLE '+m.text());});
 await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
 // Voreinstellung: mit Lernstufen
-if(await pg.$eval('#lernstufen',e=>e.value)!=='1')note('Start: Lernstufen sind nicht voreingestellt');
-await pg.click('#neu');await pg.fill('#mgr','Lerntrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter'))await pg.click('#ag-weiter'); /* Einstieg als Szene seit K35c W5c1 */
+/* geprüft im Einstieg bei der Spielweise (#ln-1 gedrückt), seit K35c W5c1 */
+await pg.click('#neu');await pg.fill('#mgr','Lerntrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');if(!(await pg.$('#ln-1[aria-pressed="true"]')))note('Start: Lernstufen sind nicht voreingestellt');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter'))await pg.click('#ag-weiter'); /* Einstieg als Szene seit K35c W5c1 */
 await pg.evaluate(PRUEFUNGEN);
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
 const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
-const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
+const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}}; /* gesperrte Kacheln tragen aria-disabled und melden nur die Lizenz (K35c W5c3, Prüfung HN2) */
 const scan=async wo=>{const s=await pg.evaluate(()=>__scan());if(s)note(wo+': '+s);const e=await pg.evaluate(()=>__check());if(e.length)note(wo+' Daten: '+e.slice(0,3).join(' | '));};
 let L=await pg.evaluate(()=>S.lizenz);if(!L||!L.an||L.stufe!==1)note('Start: keine Lizenz Teamleiter');
 if(!(await pg.$('.lzchip')))note('Kopfzeile ohne Lizenz');if(await pg.evaluate(()=>!!S.sponsOffers))note('Sponsor nicht vom Verein gewählt');
@@ -25,7 +25,7 @@ if(await pg.$eval('#formsel',e=>e.disabled))note('Grundordnung ist gesperrt');
 if(!(await pg.$eval('#tacsel option[value="SO"]',e=>e.disabled)))note('„Sehr offensiv“ ist als Teamleiter wählbar');
 if(!(await pg.evaluate(()=>/frei ab der C-Lizenz/.test(document.getElementById('app').innerText))))note('Hinweis „frei ab der C-Lizenz“ fehlt in der Aufstellung');
 await scan('Aufstellung');
-for(const [t,text] of [['Training & Jugend','frei ab der C-Lizenz'],['Kabine','frei ab der C-Lizenz'],['Finanzen','frei ab der A-Lizenz'],['Stadion','frei ab der Pro-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
+for(const [t,text] of [['Training & Jugend','frei ab der C-Lizenz'],['Kabine','frei ab der C-Lizenz'],['Finanzen','frei ab der A-Lizenz'],['Stadion','frei ab der B-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
   // Seit K35c W5c3 sind gesperrte Kacheln tot: Der Klick öffnet die Seite nicht, sondern meldet kurz die Lizenz. Offene Seiten zeigen weiter ihren Hinweis.
   await tabClick(t);const lz=text.replace('frei ab der ','');if(!(await pg.evaluate(([x,l])=>document.getElementById('app').innerText.includes(x)||((document.getElementById('toast')||{}).innerText||'').includes(l),[text,lz])))note(`${t}: weder Hinweis „${text}“ noch Meldung zur ${lz}`);await scan(t);}
 await tabClick('Stadion');if(await pg.evaluate(()=>TAB==='stadion'&&!!document.querySelector('button.opt:not([disabled])')))note('Stadion: Ausbau ist als Teamleiter klickbar');

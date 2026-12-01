@@ -4,11 +4,11 @@ function ov(h){const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toa
   const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();}
 function closeOv(){ovEl.innerHTML='';}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
-// Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Stab (js/start.js newGame). Esc schließt, der Rest bleibt in der Post.
+// Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Stab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
 function aufgehenBild(von){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my},84);
   if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my},84);}
   return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
-function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();closeOv();render();}return;}
+function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();save();closeOv();render();}return;}
   const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1,nT=q.filter(x=>x.tut).length;
   if(m.hl){const z0=document.querySelector(m.hl),r0=z0&&z0.getBoundingClientRect&&z0.getBoundingClientRect();if(r0&&(r0.top<70||r0.bottom>(window.innerHeight||900)-240))window.scrollTo(0,Math.max(0,r0.top+(window.scrollY||0)-90));} // nur rücken, wenn es nicht schon zu sehen ist, dann das Fenster
   const zaehler=m.tut?`Führung, Schritt ${m.tut} von ${m.tut+nT-1}`:m.frage?'Führung':`Nachricht ${i} von ${n-q.filter(x=>x.tut||x.frage).length}`;
@@ -20,7 +20,7 @@ function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete
   if(ovd&&z&&z.getBoundingClientRect){const r=z.getBoundingClientRect();ovd.classList.add('tut');
     ovd.insertAdjacentHTML('afterbegin',`<div class="tut-spot" aria-hidden="true" style="left:${Math.round(r.left-6)}px;top:${Math.round(r.top-6)}px;width:${Math.round(r.width+12)}px;height:${Math.round(r.height+12)}px"></div>`);}
   const b=document.getElementById('ag-weiter');if(b)b.focus();}
-function aufgehenWeiter(){if(S&&S.auf)S.auf.shift();aufgehenZeigen();}
+function aufgehenWeiter(){if(S&&S.auf){S.auf.shift();save();}aufgehenZeigen();} // gleich speichern, sonst beginnt die Reihe nach dem Neuladen von vorn (Prüfung HN7)
 function aufgehenUeberspringen(){if(S&&S.auf)S.auf=S.auf.filter(x=>!x.tut&&!x.frage);aufgehenZeigen();} // Führung überspringen oder beenden, Meldungen bleiben
 // Führung durchs Büro (K35c W5c2, N2): nach den Meldungen des ersten Tages als Frage, später am Zahnrad noch einmal. Fünf Schritte mit Hervorhebung.
 function fuehrungSchritte(){const lz=S.lizenz&&S.lizenz.an,s=[

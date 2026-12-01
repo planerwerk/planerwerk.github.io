@@ -1,6 +1,7 @@
 // Einstieg mit Lernstufen (Konzept K36, UL). Zahlen und Bereiche in daten/regeln.js unter REGELN.lizenz (Kurzform RLZ).
 // Die Lernstufen heißen im Spiel „Lizenz“ (Teamleiter, C, B, A, Pro). Gesperrt heißt automatisch, nicht abgeschaltet:
-// Was du noch nicht selbst entscheidest, erledigt der Stab nach denselben Regeln wie bei den Computer-Vereinen. Informationen sind immer frei.
+// Was du noch nicht selbst entscheidest, erledigt der Stab nach denselben Regeln wie bei den Computer-Vereinen. Seit K35c W5c3 und W5c7 (1.12.2026, vorläufig):
+// Gesperrte Kacheln öffnen ihre Seite nicht, und gesperrte Bedienelemente erscheinen nicht, statt dessen ein Satz, wer es macht. Was der Stab tut, steht in der Post.
 // Ohne S.lizenz (alte Spielstände, Tests ohne Lernstufen) ist alles frei und nichts läuft in der Automatik: Das Spiel verhält sich wie vor UL.
 
 const lizenzName=n=>RLZ.namen[clamp(n,1,RLZ.namen.length)-1];
