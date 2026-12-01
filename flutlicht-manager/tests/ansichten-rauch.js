@@ -37,6 +37,11 @@ const a=welt(false);rundgang('Erster Tag',a);
   W.ev("localStorage.removeItem(REGELN.darstellung.kachelbild.schluessel)");}
 // Wochenleiste mit Ausblick (K35c W5c4): am ersten Tag (Vorbereitung) die vier Wochen danach, ohne Spiel in dieser Woche der Hinweis „kein Gegner“
 pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="ausblick"/.test(h))melde('Wochenleiste','Ausblick fehlt');if(!/class="wt[^"]*\bsp\b/.test(h)&&!/kein Gegner/.test(h))melde('Wochenleiste','weder Spiel noch „kein Gegner“');return h;});
+// Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, danach gelesen und weg
+{const {W,F}=a,S=W.S;S.auf=[{von:'vorstand',titel:'Der Vorstand',t:'Willkommen'},{von:'co',titel:'Co-Trainer',t:'Tipp'},{von:'stab',titel:'Stab',liste:['eins','zwei']}];S.aufN=3;
+  pruefe('Meldung 1 von 3',()=>{F.aufgehenZeigen();const h=a.ov();if(!/Nachricht 1 von 3/.test(h))melde('Meldungen','Zähler fehlt');return h;});
+  pruefe('Meldung 3 von 3 mit Liste',()=>{F.aufgehenWeiter();F.aufgehenWeiter();const h=a.ov();if(!/Nachricht 3 von 3/.test(h)||!/<li>zwei<\/li>/.test(h))melde('Meldungen','dritte Meldung oder Liste fehlt');return h;});
+  n++;F.aufgehenWeiter();if(S.auf)melde('Meldungen','nach der letzten nicht leer');}
 // Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
 {const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
   const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');

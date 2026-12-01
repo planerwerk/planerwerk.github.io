@@ -84,6 +84,15 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c2 Erster Tag mit Führung (N2, N5, N13), Priorität 1
 
+✅ **Teil 1 gebaut am 1.12.** (popolupo, vorläufig; N5 nach dem Wunsch des Nutzers vom 1.12.: „die dürfen gern aufgehen und müssen eine nach der anderen weggeklickt werden, vielleicht müssen es nicht 9 sein“):
+- Statt 9 Meldungen gibt es am ersten Tag 3. Sie gehen nach der Zeitung nacheinander als Fenster auf und werden mit „Weiter“ weggeklickt:
+  1. Der Vorstand mit dem Saisonziel, mit Gesicht des Präsidenten.
+  2. Der Co-Trainer mit Lizenz und Tipp in einem.
+  3. „Der Stab hat schon erledigt“ als Liste der Werbeverträge und des Sponsors, ohne doppelte Sponsormeldung.
+- Danach gelten sie als gelesen.
+- Der Mechanismus (`S.auf`, `aufgehenZeigen`) ist allgemein und kann in W5c5 auch für Ereignisse dienen.
+- Offen in W5c2: Tutorial mit Hervorhebung und Lizenz als Weg mit Aufgaben (N2, N13).
+
 - Kurzes Tutorial beim ersten Start, überspringbar und später im Zahnrad wieder aufrufbar. Vier bis sechs Schritte mit Hervorhebung: „Hier beendest du den Tag“, „Das ist deine Kachelwand“, „Hier stellst du die Elf auf“, „Das ist deine Lizenz mit den nächsten Aufgaben“, „Hier speicherst du“.
 - Am ersten Tag höchstens zwei Nachrichten: die Begrüßung des Vorstands (mit dem Ziel aus W5c1) und ein Hinweis des Co-Trainers. Die übrigen kommen über die ersten Tage verteilt oder gesammelt als eine Nachricht.
 - Lizenz als Weg (N13): Die Trainerkarte zeigt „Teamleiter → C → B → A → Pro“ als Leiste mit dem aktuellen Schritt. Darunter „Deine nächsten Aufgaben“ mit Haken und Fortschritt (zum Beispiel „Gewinne 3 Ligaspiele: 1 von 3“) und was die nächste Lizenz freischaltet, mit den Kachelbildern. Farben passend zu den Kachelgruppen.

@@ -59,7 +59,7 @@ function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.
     <div class="zt-bild">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},120)}${wappen(S.my,90)}</div>
     <p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
     <p class="zt-ziel"><b>Saisonziel:</b> ${esc(targetText(t.lg,S.target))}</p></article>
-    <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0)">Los geht's: ab ins Büro</button></div>`;
+    <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}
 function renderStart(){if(EIN.s>0)return einstiegZeigen();
   app.innerHTML=`<div class="start"><button type="button" class="rund einst" style="justify-self:end" onclick="menu('einst')" aria-label="Einstellungen: Schrift, Größe, Klang" title="Einstellungen">${bild('einstellungen','9 0 46 46')}</button>${stadionBild()}<div><h1 class="logo">Flutlicht<span>Manager</span></h1><p class="leitspruch">${esc(REGELN.darstellung.leitspruch)}</p></div>
@@ -70,16 +70,23 @@ function renderStart(){if(EIN.s>0)return einstiegZeigen();
 // Spielstände älterer Testversionen passen nicht mehr und werden gelöscht
 try{REGELN.spielstand.alteSchluessel.forEach(k=>localStorage.removeItem(k));}catch(e){}
 themaAnwenden(themaLesen()); // Darstellung je Gerät (K35b §13.3, W5b), vor dem ersten Zeichnen
-function loadLocal(){try{const s=speicherLesen(REGELN.spielstand.schluessel);if(s){const d=JSON.parse(s);if(d.v!==REGELN.spielstand.version){toast('Der gespeicherte Spielstand passt nicht zu dieser Version.');return;}S=d;delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();TAB='buero';render();window.scrollTo(0,0);if(S.live)liveFortsetzen();}}catch(e){toast('Spielstand konnte nicht geladen werden.');}}
+function loadLocal(){try{const s=speicherLesen(REGELN.spielstand.schluessel);if(s){const d=JSON.parse(s);if(d.v!==REGELN.spielstand.version){toast('Der gespeicherte Spielstand passt nicht zu dieser Version.');return;}S=d;delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();TAB='buero';render();window.scrollTo(0,0);if(S.live)liveFortsetzen();else if(S.auf&&S.auf.length)aufgehenZeigen();}}catch(e){toast('Spielstand konnte nicht geladen werden.');}}
 function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex(c=>c.kurz==='SCF')),name=String(EIN.name||'Trainer').trim().slice(0,30)||'Trainer'; // Werte aus dem Einstieg (K35c W5c1)
   const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();
   buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
   S.trust=Math.max(S.trust,RV.neuerTrainer); // „er hat dich gerade geholt“ (K35c N6)
   // Lernstufen (K36): gesperrte Bereiche führt der Stab, deshalb vor den Sponsorangeboten anlegen
   lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id); /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
-  news(`Tipp: Kader und Aufstellung prüfen, Sponsor wählen, dann oben auf „Tag beenden ▶“ klicken. Dein erstes Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`);
-  news(`Willkommen, ${name}! Der Vorstand von ${myT().name} erwartet: ${targetText(myT().lg,S.target)}.`,'good');
-  if(S.lizenz.an)news(`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Alles andere erledigt der Stab, bis du die nächste Lizenz hast. Oben steht deine Lizenz, ein Klick zeigt den Weg.`);
+  // Erster Tag (K35c W5c2, N5, Wunsch des Nutzers 1.12.): höchstens drei Meldungen, sie gehen nacheinander auf und werden weggeklickt (aufgehenZeigen in js/fenster.js).
+  // Was der Stab beim Start schon erledigt hat (Werbeverträge, Sponsor), kommt gesammelt als eine Meldung mit Liste; doppelte Sponsormeldungen fallen weg.
+  const stabL=S.news.splice(0).map(x=>x.t).reverse(),firma=t=>(/:\s*([^:(]+?)\.?$/.exec(t)||[])[1];
+  const stabListe=stabL.filter((t,i)=>{const f=firma(t);return!f||!stabL.some((u,j)=>j!==i&&u.length>t.length&&u.includes(f));});
+  S.newsZ=0;const co=(stabVon(id,'co')[0]||{}).n;
+  const tVorstand=`Willkommen, ${name}! Der Vorstand von ${myT().name} erwartet: ${targetText(myT().lg,S.target)}.`;
+  const tCo=`${S.lizenz.an?`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Um alles andere kümmert sich der Stab, bis du die nächste Lizenz hast. `:''}Schau dir Kader und Aufstellung an${S.sponsOffers?', wähl einen Trikotsponsor':''} und klick dann oben auf „Tag beenden ▶“. Das erste Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`;
+  if(stabListe.length)news(`Der Stab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
+  news(`Co-Trainer${co?' '+co:''}: ${tCo}`);news(tVorstand,'good');
+  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Stab hat schon erledigt',liste:stabListe}]:[])];S.aufN=S.auf.length;
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.
@@ -88,5 +95,5 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
 window.FM={get S(){return S;},buildWorld,weiter,sommerpause,tagesSpiele,meinSpiel,heuteMeinSpiel,seasonEnd,newSeason,takeJob,render,V,tab,table};
 // Start, mit Erhalt des Spielstands bei Live-Updates
 try{window.claude?.hot?.snapshot?.(()=>({S,TAB}));}catch(e){}
-function start(d){if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();}
+function start(d){if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();}
 try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}catch(e){start({});}

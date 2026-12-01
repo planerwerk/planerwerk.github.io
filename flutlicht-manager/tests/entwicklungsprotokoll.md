@@ -290,6 +290,20 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 abends: W5c2 Teil 1, Meldungen des ersten Tages gehen auf (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Wunsch des Nutzers: Am Anfang dürfen einige Meldungen kommen, aber sie sollen aufgehen und eine nach der anderen weggeklickt werden, und es müssen nicht 9 sein.
+- **Vorher:** drei Meldungen zur Begrüßung (Vorstand, Lizenz, Tipp) und sechs vom Stab. Dazu zählten Werbeverträge, Stadionname und Sponsor, der Sponsor kam doppelt.
+- **Jetzt drei, nacheinander als Fenster nach der Zeitung:**
+  1. Vorstand mit Saisonziel, mit dem Gesicht des Präsidenten.
+  2. Co-Trainer mit Lizenz und Tipp in einem, mit seinem Gesicht. Der Hinweis „Trikotsponsor wählen“ kommt nur, wenn die Wahl offen ist.
+  3. „Der Stab hat schon erledigt“ als Liste.
+- „Weiter ▶“ zeigt die nächste Meldung, „Los geht’s“ schließt. Danach zählen sie als gelesen, die Zahl an der Post ist 0.
+- Nach dem Neuladen gehen offene Meldungen wieder auf. Esc schließt, der Rest steht in der Post.
+- Allgemein über `S.auf` und `aufgehenZeigen` in js/fenster.js, für W5c5 wiederverwendbar.
+- Rauchtest und die drei UI-Tests klicken die Meldungen weg.
+- Mit Bildschirmfotos aus `schau.pl` angesehen. Das Fenster ist jetzt schmal und weiß wie ein Brief.
+
 ### 1.12.2026 abends: Aussehen aus dem zweiten Durchgang und Bildschirmfotos ohne Node (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Übernommen von Claude (Planer):**

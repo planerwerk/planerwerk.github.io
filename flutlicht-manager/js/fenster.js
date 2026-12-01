@@ -3,6 +3,16 @@
 function ov(h){const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
   const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();}
 function closeOv(){ovEl.innerHTML='';}
+// Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
+// Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Stab (js/start.js newGame). Esc schließt, der Rest bleibt in der Post.
+function aufgehenBild(von){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my},84);
+  if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my},84);}
+  return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
+function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();closeOv();render();}return;}
+  const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1;
+  ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von)}<div><small>Nachricht ${i} von ${n}</small><h2>${esc(m.titel)}</h2></div></div>${m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`}<div class="row ag-nav"><button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button></div></div>`);
+  const b=document.getElementById('ag-weiter');if(b)b.focus();}
+function aufgehenWeiter(){if(S&&S.auf)S.auf.shift();aufgehenZeigen();}
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector('.ovb .x')){e.preventDefault();closeOv();}});
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)

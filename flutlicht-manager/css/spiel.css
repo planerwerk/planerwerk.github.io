@@ -382,6 +382,18 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}
 .tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
 .kachel .tw{box-shadow:none;border-width:1px}
+/* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
+.aufgehen{display:grid;gap:14px}
+.ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */
+.ag-kopf{display:flex;gap:14px;align-items:center}
+.ag-kopf small{color:var(--mist);font-weight:800;font-size:13px}
+.ag-kopf h2{margin:2px 0 0}
+.ag-kopf .gs,.ag-bild{background:var(--turf2);border:3px solid var(--kante);border-radius:14px;flex:none}
+.ag-bild{width:84px;height:84px;display:grid;place-items:center;padding:6px}
+.ag-bild svg{width:100%;height:auto}
+.ag-text{font-size:18px;line-height:1.5;margin:0}
+.ag-liste{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
+.ag-nav{justify-content:flex-end}
 /* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
 .start-wahl{display:flex;flex-wrap:wrap;gap:12px}
 .go.zweit{background:#fff}

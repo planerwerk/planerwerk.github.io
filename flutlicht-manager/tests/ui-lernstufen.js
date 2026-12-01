@@ -10,7 +10,7 @@ pg.on('pageerror',e=>note('PAGEERR '+e.message));pg.on('console',m=>{if(m.type()
 await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
 // Voreinstellung: mit Lernstufen
 if(await pg.$eval('#lernstufen',e=>e.value)!=='1')note('Start: Lernstufen sind nicht voreingestellt');
-await pg.click('#neu');await pg.fill('#mgr','Lerntrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts'); /* Einstieg als Szene seit K35c W5c1 */
+await pg.click('#neu');await pg.fill('#mgr','Lerntrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter'))await pg.click('#ag-weiter'); /* Einstieg als Szene seit K35c W5c1 */
 await pg.evaluate(PRUEFUNGEN);
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
 const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
