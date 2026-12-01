@@ -365,7 +365,10 @@ const REGELN={
     fenster:[['07-01','09-01'],['01-01','02-01']],
     stellenwert:{schluessel:1.5,stamm:1.3,rotation:1,pokal:1,talent:1,ergaenzung:0.8},
     kauf:{besser:1.2,gleich:1,schlechter:0.7,spanne:2},
-    bedarfAnzeige:{max:5}, // K31b (22.11., popolupo): höchstens so viele Vereine mit Bedarf auf der Spielerkarte, der Rest als Zahl
+    bedarfAnzeige:{max:5}, // K31b (22.11., popolupo): höchstens so viele Vereine mit Bedarf auf der Spielerkarte, der Rest als Zahl (seit W5c12 nur noch für das Barometer gezählt)
+    // Interesse an deinem Spieler als Barometer (K35c W5c12, N28, 2.12.2026, popolupo, vorläufig): grob aus deutschen Vereinen mit Bedarf und Geld (davon mit Lücke),
+    // Auslandsvereinen, die ihn bezahlen könnten, offenen Angeboten und Gerüchten der letzten „tage“ Tage. Die erste erfüllte Stufe von oben gilt. Nur Anzeige.
+    interesse:{tage:30,heiss:{angebote:1,luecke:3},spuerbar:{luecke:1,vereine:3,geruechte:1},leise:{vereine:1,ausland:5},schnipsel:2},
     // Weiterverkaufsbeteiligung (K19 §5.2, K19d, 22.11., popolupo): anteil am nächsten Verkauf durch den Käufer; er bewertet sie mit bewertung × anteil × Ablöse und zahlt so viel weniger
     weiterverkauf:{anteil:0.15,bewertung:0.2},
     // Boni als Teil der Ablöse beim Kauf (K19 §5.2, K19i, 24.11., popolupo, vorläufig): Der Verkäufer rechnet einen Bonus mit wert seines Betrags an. Höchstens maxAnteil der

@@ -432,6 +432,13 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .st-gruende{margin-bottom:8px}
 .st-rolle{margin:6px 0 8px;font-size:15px}
 .st-warn{color:var(--warn);font-weight:700}
+/* Interesse als Barometer (K35c W5c12): drei Flammen, die sich füllen, darunter Zeitungsschnipsel */
+.ib{display:flex;align-items:flex-end;gap:5px}
+.ib-f{width:14px;height:24px;border-radius:8px 8px 4px 4px;background:var(--spur);border:2px solid var(--rule)}
+.ib-f:nth-child(2){height:30px}.ib-f:nth-child(3){height:36px}
+.ib-f.an:nth-child(1){background:#f5c400;border-color:#b08a00}.ib-f.an:nth-child(2){background:#f08c00;border-color:#a65a0a}.ib-f.an:nth-child(3){background:#d23a3a;border-color:#7a1d1d}
+.ib b{margin-left:8px;font-family:var(--f-disp);font-size:19px;align-self:center}
+.ib-zeitung{font-family:Georgia,"Times New Roman",serif;font-size:15px;margin:10px 0 0}
 /* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
 .aufgehen{display:grid;gap:14px}
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */

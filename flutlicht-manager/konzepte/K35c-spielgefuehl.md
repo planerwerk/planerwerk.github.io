@@ -286,6 +286,12 @@ Der Nutzer hat den neuen Stand gespielt und zur Spielerkarte eines eigenen Stamm
 
 ### W5c12 Gerüchte statt „Bedarf anderer Vereine“ (N28), Priorität 1
 
+✅ **Gebaut am 2.12.** (popolupo, vorläufig, mit Bildschirmfotos geprüft):
+- Die Karte heißt „Interesse“, mit einem Barometer aus drei Flammen: kein, leises, spürbares oder heißes Interesse. Der Satz dazu steht im Hinweis.
+- Die Stufe kommt grob aus dem, was die Mechanik ohnehin rechnet: deutsche Vereine mit Bedarf und Geld, davon mit Lücke, Auslandsvereine, die ihn bezahlen könnten, offene Angebote und Gerüchte der letzten 30 Tage. Schwellen in `REGELN.transfers.interesse`.
+- Darunter stehen höchstens zwei Zeitungsschnipsel aus der Gerüchteküche mit dem Namen der Zeitung. Gerüchte dürfen falsch sein.
+- Keine Vereinsliste, keine Zahl der Auslandsvereine, keine Rechenhinweise mehr. `bedarfAndereText` bleibt für den Test `transfers` erhalten.
+
 - Die Karte „Bedarf anderer Vereine“ entfällt in dieser Form. Keine Vereinslisten, keine Zahl der Auslandsvereine, keine Rechenhinweise (Marktwert, Bedarf, Budget).
 - Stattdessen **„Interesse“** mit einem Barometer in vier Stufen (keins, leise, spürbar, heiß), zum Beispiel als Thermometer oder Flammen. Die Stufe folgt aus dem, was die Mechanik heute schon rechnet: deutsche Vereine mit Lücke und Geld, Auslandsvereine nach Stärke und Budget, Angebote und Anfragen. Nur grob, damit es kein Rechenblatt wird.
 - Darunter höchstens zwei **Zeitungsschnipsel** aus dem vorhandenen Gerüchte-System (K17, `js/geruechte.js`), mit Zeitungsname und Datum: „Ballwoche, 3.9.: St. Pauli soll sich nach ihm erkundigt haben.“ Gerüchte dürfen falsch sein, wie heute auch. Gibt es keins, steht nur das Barometer.

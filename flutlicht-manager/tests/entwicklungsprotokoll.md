@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c12 Interesse statt „Bedarf anderer Vereine“ (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- N28: Statt der Vereinsliste mit „Lücke, zahlt mehr“, „und 40 weitere“ und „154 Vereine im Ausland“ zeigt die Spielerkarte ein Barometer in vier Stufen (`interesseStufe`, `interesseKarte` in js/transfers.js, Schwellen `REGELN.transfers.interesse`, vorläufig) und höchstens zwei Zeitungsschnipsel aus der Gerüchteküche zu diesem Spieler.
+- Rauchtest: Karte „Interesse“ ohne Vereinsliste. Angesehen mit einem eigenen Ablauf und einem Beispielgerücht.
+
 ### 2.12.2026: W5c11 Spielerkarte Runde 2 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Nach der Rückmeldung des Nutzers N27 bis N31 (K35c §8): Schlösser mit Satz beim Überfahren statt Lizenz-Sätzen (`lzSchloss` in js/lizenz.js), Stimmung als Gesicht mit Richtung und bis zu drei Gründen als Marken (`stimmungGesicht`, neue `stimmungKarte`), Wechselwunsch als Marke, Rolle und Selbsteinschätzung in einer Zeile, Pflichtspiele ins Profil, Lernplätze als Marke, gesperrte Transferkarte bei fremden Spielern weg.

@@ -51,6 +51,7 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="a
   const echt=S.pl.filter(p=>p.team>=0&&p.mwf);chk('Anteil',echt.length>=950,`${echt.length} Spieler mit echten Daten (erwartet etwa 1000)`);
   const abw=S.teams.filter(t=>t.lg<=2).map(t=>{const l=echt.filter(p=>p.team===t.id),vor=l.reduce((s,p)=>s+W.ev('salaryFor')(p.str),0),nach=l.reduce((s,p)=>s+p.sal,0);return[t.sh,vor?Math.abs(nach/vor-1):0];}).filter(([,x])=>x>0.01);
   chk('Gehaltssumme',!abw.length,`weicht ab bei ${abw.map(([k,x])=>k+' '+Math.round(x*100)+' %').join(', ')}`);
+  pruefe('Interesse statt Bedarf (W5c12)',()=>{const p=S.pl.find(x=>x.team===S.my&&!x.leihe),h=F.interesseKarte(p);if(!/Interesse/.test(h)||/Bedarf anderer/.test(h))melde('Interesse','Karte fehlt oder zeigt noch die Vereinsliste');return h;});
   pruefe('Spielerkarte mit echten Daten',()=>{F.openP(sv.id);const h=a.ov();if(!/Geboren/.test(h)||!/1,86 m/.test(h)||!/Im Verein seit/.test(h))melde('Echte Daten: Spielerkarte','Geburtsdatum, Größe oder „im Verein seit“ fehlt');return h;});}
 tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
 const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
