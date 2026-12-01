@@ -452,3 +452,11 @@ Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - Alte Spielstände umstellen, erst beim nächsten Versionssprung (`konzepte/_luecken.md` L1, Prüfung GK5).
 4. **Startsatz** für eine neue Session: „Projekt Flutlicht Manager im Ordner flutlicht-manager/. Lies PLAN.md. Weiter, entscheide du.“ Dann geht es beim nächsten offenen Umsetzungsschritt weiter.
 5. **Vor der Kalibrierung zu recherchieren** (aus den Konzepten gesammelt): Datenquelle für feine Positionen, Fuß und Charakter-Fakten (K03), Ansehen und Finanzkraft der Auslandsvereine (K32, heute geschätzt). Erledigt am 29.11.: Abgänge ins Ausland als Transferbilanz in Geld, Karriereende der Torhüter ohne belastbare Studie (K32 §12 Nr. 29), ablösefreie Wechsel als Anteil von etwa 30 % (K21, Nachtrag), Schwelle für Spielverlegungen nach § 34 der DFB-Spielordnung (K13 §3.6 und Nachtrag), Zweitmannschaften (K13 §12, passt zum Bau), Vorvertrag sechs Monate und das Transfersystem ab 2027 (K21, Nachtrag, ändert im Spiel nichts), Liga-Rot im Pokal (K09 §3.2), Karten in der Relegation und für Trainer (K09 §12), Fouls, Torschüsse und Torschnitt (K04), Verletzungsraten und Gehirnerschütterung (K10), Personalkosten, 3. Liga und Insolvenz (K23, mit einem Hinweis für das Finanzmodell), Heimrecht in späteren Pokalrunden (K13 §3.2, dabei die Auslosung korrigiert, K13m) und Supercup (K13 §5.2).
+
+## 8. Für Version 2.0 (nicht in der Alpha)
+
+Entscheidung des Nutzers vom 1.12.2026: „Weitere Teams und Wappen etc. erst in der Version 2.0.“
+- Wappen der übrigen 130 Auslandsvereine (Belgien, Niederlande, Portugal, Türkei, Österreich, Schweiz, Skandinavien, Osteuropa). Bis dahin gilt für sie das erzeugte Wappen.
+- Weitere Teams und Ligen über den heutigen Stand hinaus (1. bis 3. Liga, Regionalligen als Zweite, 208 Auslandsvereine).
+- Für die Alpha bleiben die 56 deutschen und 78 Auslandswappen in `bilder/wappen` (Entscheidung vom 1.12., `bilder/wappen/LIESMICH.md`).
+

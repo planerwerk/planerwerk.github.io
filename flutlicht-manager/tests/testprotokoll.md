@@ -61,7 +61,7 @@ Der Nutzer will die Wappen jetzt doch im Projekt, damit du sie einbauen kannst. 
   - Für Auslandsvereine braucht das Spiel die Transfermarkt-ID. Am einfachsten als sechstes Feld in `daten/ausland.js` aus `daten/quellen/ausland-tm-ids.csv`. Die CSV kommt nicht mit in die App (`kopieren.js` lässt `.csv` weg).
   - Wappen bei Auslandsvereinen zeigen, wo sie vorkommen: Europapokal, Transfers, Abwanderung, Verlauf in der Spielerkarte.
   - `desktop/kopieren.js` nimmt `bilder/` schon mit, die Wappen landen also in der App.
-- Die übrigen 130 Auslandsvereine (Belgien, Niederlande, Portugal, Türkei, Österreich, Schweiz, Skandinavien, Osteuropa) haben noch keine Datei und behalten vorerst das erzeugte Wappen.
+- Die übrigen 130 Auslandsvereine (Belgien, Niederlande, Portugal, Türkei, Österreich, Schweiz, Skandinavien, Osteuropa) behalten das erzeugte Wappen. **Entscheidung des Nutzers:** Weitere Teams und Wappen kommen erst in Version 2.0 (PLAN §8). Bitte für die Alpha nichts dafür vorbereiten.
 
 ## Echte Wappen, 1.12.2026 nachts (Entscheidung des Nutzers)
 
