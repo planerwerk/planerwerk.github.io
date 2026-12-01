@@ -1,0 +1,473 @@
+<title>Flutlicht Bildschirme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: eine feste Spielbühne 1280×720, die sich ins Fenster einpasst. Bildschirm A: Leiste oben, links nächstes Spiel und Woche, rechts Kachelraster, unten Leiste zum Anpassen. Bildschirm B: Liste links, Spielfeld oder Taktiktafel in der Mitte, Schalter rechts. Bewusst nur hell. */
+:root{
+  --grund:#dcefff; --wand:#eaf6fb; --papier:#fffdf6; --tinte:#23314a; --tinte2:#5b6b85; --linie:#c9d6e3;
+  --signal:#ffc531; --signal2:#e0a400; --rot:#e2483d; --gruen:#2e9e57; --gruen2:#5cc77f; --blau:#2f86d1; --blau2:#62adf0;
+  --orange:#e3881f; --orange2:#f7b04f; --medien:#d4473d; --medien2:#f07a6e; --grau:#6b7c96; --grau2:#98a7bd;
+  --rasen:#3f9e4d; --rasen2:#4cb35a; --tafel:#2f6b3d; --verein:#65b32e;
+  --f-display:"Lilita One","Arial Rounded MT Bold",sans-serif; --f-text:"Nunito","Segoe UI",system-ui,sans-serif; --f-hand:"Kalam","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font-family:var(--f-text);font-size:14px;line-height:1.35;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--signal2);outline-offset:2px}
+.huelle{width:100%;max-width:1600px;margin:0 auto}
+.platz{position:relative;width:100%;overflow:hidden}
+.buehne{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--wand);border:3px solid var(--tinte);border-radius:18px;box-shadow:0 6px 0 var(--tinte);overflow:hidden}
+.fuss{margin:10px 0 0;text-align:center;color:var(--tinte2);font-size:13px}
+.schirm{position:absolute;inset:0;padding:12px}
+.schirm[hidden]{display:none!important}
+
+/* gemeinsame Teile */
+.kasten{background:#fff;border:3px solid var(--tinte);border-radius:14px;box-shadow:0 4px 0 var(--tinte)}
+.titel{font-family:var(--f-display);font-weight:400}
+.klein{font-size:12px;color:var(--tinte2);font-weight:700}
+.wappen{display:block}
+
+/* Bildschirm A: Leiste oben */
+.oben{display:grid;grid-template-columns:104px 250px minmax(0,1fr) 112px 104px 104px 176px;gap:10px;height:128px}
+.kal{background:var(--papier);text-align:center;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto auto}
+.kal b{background:var(--rot);color:#fff;font-size:11px;letter-spacing:.12em;padding:3px 0;font-weight:900}
+.kal span{font-family:var(--f-display);font-size:50px;line-height:1;align-self:center}
+.kal i{font-style:normal;font-weight:800;font-size:13px}
+.kal small{font-size:11px;color:var(--tinte2);font-weight:800;padding-bottom:5px}
+.kasse{display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:8px;padding:8px 12px}
+.kasse svg{grid-row:span 2}
+.kasse strong{font-family:var(--f-display);font-weight:400;font-size:26px;font-variant-numeric:tabular-nums}
+.eintritt{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.eintritt input{width:100%;accent-color:var(--gruen)}
+.eintritt output{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.meldung{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px}
+.post{position:relative}
+.post b{position:absolute;top:-6px;right:-4px;background:var(--rot);color:#fff;border:2px solid var(--tinte);border-radius:999px;font-family:var(--f-display);font-size:14px;min-width:24px;text-align:center}
+.meldung .quelle{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--tinte2)}
+.meldung p{margin:2px 0 4px;font-family:var(--f-hand);font-size:18px;line-height:1.2}
+.blaettern{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;color:var(--tinte2)}
+.blaettern button{border:2px solid var(--tinte);background:#fff;border-radius:8px;padding:0 7px;line-height:18px}
+.trainer{display:grid;justify-items:center;align-content:center;gap:2px;padding:6px}
+.trainer b{font-family:var(--f-display);font-weight:400;font-size:16px}
+.chip{display:inline-block;font-size:11px;font-weight:900;border:2px solid var(--tinte);border-radius:999px;padding:0 7px;background:var(--signal)}
+.verein{display:grid;place-items:center;padding:6px}
+.auto{display:grid;justify-items:center;align-content:center;gap:3px;padding:6px}
+.schalter{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;border:2px solid var(--tinte);border-radius:999px;padding:1px 8px 1px 3px;background:#fff;white-space:nowrap}
+.auto .schalter{font-size:11px;gap:4px;padding-right:6px}
+.schalter i{width:28px;height:16px;border-radius:999px;background:var(--grau2);position:relative;transition:background .15s}
+.schalter i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+.schalter[aria-pressed="true"] i{background:var(--gruen)}
+.schalter[aria-pressed="true"] i::after{left:14px}
+.weiter{background:var(--signal);border:3px solid var(--tinte);border-radius:16px;box-shadow:0 5px 0 var(--tinte);display:grid;place-items:center;align-content:center;gap:2px;transition:transform .08s,box-shadow .08s}
+.weiter svg{margin-bottom:2px}
+.weiter b{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1}
+.weiter span{font-size:11px;font-weight:900}
+.weiter:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinte)}
+
+/* Bildschirm A: Mitte */
+.mitte{display:grid;grid-template-columns:352px minmax(0,1fr);gap:12px;margin-top:12px;height:466px}
+.links{display:grid;grid-template-rows:auto auto 1fr;gap:10px;min-height:0}
+.spiel{padding:10px 12px}
+.spiel .kopf{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:var(--tinte2)}
+.paarung{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:6px 0 4px;text-align:center}
+.paarung b{display:block;font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05;margin-top:2px}
+.paarung .vs{font-family:var(--f-display);font-size:22px;color:var(--tinte2)}
+.vergleich{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:12px;font-weight:800}
+.vergleich .balken{display:flex;height:10px;border-radius:999px;overflow:hidden;border:2px solid var(--tinte)}
+.vergleich .balken span:first-child{background:var(--verein)}
+.vergleich .balken span:last-child{background:#2c5aa0}
+.form{display:flex;gap:4px;align-items:center;justify-content:center;margin-top:6px;font-size:11px;font-weight:900;color:var(--tinte2)}
+.form i{width:16px;height:16px;border-radius:50%;border:2px solid var(--tinte);font-style:normal;font-size:9px;display:grid;place-items:center;color:#fff}
+.form .s{background:var(--gruen)}.form .u{background:var(--grau2)}.form .n{background:var(--rot)}
+.woche{padding:8px 10px}
+.tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:5px}
+.tag{border:2px solid var(--linie);border-radius:8px;text-align:center;padding:2px 0 3px;font-size:11px;font-weight:900;background:#fff}
+.tag svg{display:block;margin:2px auto 0}
+.tag.heute{border-color:var(--tinte);background:#fff6d6}
+.tag.spieltag{border-color:var(--tinte);background:var(--signal)}
+.ausblick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+.ausblick div{border:2px dashed var(--linie);border-radius:8px;padding:2px 4px;font-size:11px;font-weight:800;text-align:center;line-height:1.2}
+.ausblick div.spiel{border-style:solid;border-color:var(--tinte2)}
+.ausblick small{display:block;color:var(--tinte2);font-size:10px}
+.lizenz{padding:8px 10px;display:grid;gap:4px;align-content:start}
+.stufen{display:flex;gap:4px;align-items:center}
+.stufen span{flex:1;text-align:center;font-size:10px;font-weight:900;border:2px solid var(--tinte);border-radius:6px;padding:1px 0;background:#fff;color:var(--tinte2)}
+.stufen span.da{background:var(--gruen2);color:var(--tinte)}
+.stufen span.jetzt{background:var(--signal);color:var(--tinte)}
+.aufgaben{list-style:none;margin:0;padding:0;font-size:12px;font-weight:700;display:grid;gap:1px}
+.aufgaben li::before{content:"○ ";color:var(--tinte2);font-weight:900}
+.aufgaben li.ok::before{content:"✓ ";color:var(--gruen)}
+
+.raster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:146px;gap:9px;align-content:start}
+.kachel{position:relative;display:grid;grid-template-rows:1fr auto;gap:4px;padding:6px 6px 5px;background:linear-gradient(var(--g2),var(--g));border:3px solid var(--tinte);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 var(--tinte);transition:transform .08s}
+.kachel .bild{background:#fff;border:2px solid var(--tinte);border-radius:8px;overflow:hidden;display:grid;place-items:center;min-height:0}
+.kachel .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.kachel .bild svg{width:86%;height:auto}
+.kachel>span{font-family:var(--f-display);font-size:15px;line-height:1.05;color:#fff;text-shadow:0 2px 0 rgba(35,49,74,.55);text-align:center}
+.kachel:not(.zu):hover{transform:translateY(-2px)}
+.kachel .zahl{position:absolute;top:-9px;right:-7px;background:var(--rot);color:#fff;font-family:var(--f-display);font-size:14px;border:2px solid var(--tinte);border-radius:999px;min-width:24px;padding:0 6px;text-align:center}
+.kachel .band{position:absolute;left:-3px;right:-3px;top:16px;background:var(--signal);border-block:2px solid var(--tinte);font-size:10px;font-weight:900;text-align:center;transform:rotate(-6deg)}
+.kachel.zu{filter:grayscale(1);opacity:.42;box-shadow:none;cursor:default}
+.kachel.zu::after{content:"";position:absolute;top:6px;right:8px;width:13px;height:10px;border:2px solid var(--tinte);border-radius:2px;background:#fff}
+.kachel.zu::before{content:"";position:absolute;top:0;right:10px;width:9px;height:9px;border:2px solid var(--tinte);border-bottom:none;border-radius:6px 6px 0 0}
+.g-mannschaft{--g:#2e9e57;--g2:#5cc77f}.g-spiel{--g:#2f86d1;--g2:#62adf0}.g-verein{--g:#e3881f;--g2:#f7b04f}.g-medien{--g:#d4473d;--g2:#f07a6e}.g-system{--g:#6b7c96;--g2:#98a7bd}
+.anpassen .kachel:not(.zu){outline:3px dashed var(--tinte);outline-offset:2px;animation:wackeln .45s ease-in-out infinite alternate;cursor:grab}
+.anpassen .kachel.zu{outline:3px dashed var(--tinte2);outline-offset:2px;opacity:.6;cursor:grab}
+.anpassen .kachel:nth-child(2n){animation-delay:.2s}
+@keyframes wackeln{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.kachel.ziel{box-shadow:0 0 0 4px var(--signal),0 4px 0 var(--tinte)}
+
+/* Bildschirm A: Leiste unten */
+.unten{position:absolute;left:12px;right:12px;bottom:12px;height:64px;display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.eimer{height:60px;display:grid;place-items:center;background:#fff;border:3px solid var(--tinte);border-radius:12px}
+.eimer.ziel{background:#ffe1dd}
+.vorrat{height:60px;display:flex;gap:6px;align-items:center;padding:0 10px;background:#fff;border:3px solid var(--tinte);border-radius:12px;overflow-x:auto}
+.vorrat .leer{font-size:12px;font-weight:800;color:var(--tinte2)}
+.mini{flex:0 0 auto;width:52px;height:44px;border:2px solid var(--tinte);border-radius:8px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center;padding:3px;cursor:grab}
+.mini svg,.mini img{width:100%;height:100%;object-fit:cover;background:#fff;border-radius:5px}
+.knopf{border:3px solid var(--tinte);border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--tinte);padding:8px 14px;font-weight:900;height:52px;display:flex;align-items:center;gap:8px}
+.knopf[aria-pressed="true"]{background:var(--signal)}
+
+/* Bildschirm B */
+.bkopf{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:10px;align-items:center;height:64px}
+.zurueck{background:var(--signal);border:3px solid var(--tinte);border-radius:12px;box-shadow:0 4px 0 var(--tinte);font-family:var(--f-display);font-size:18px;padding:6px 14px}
+.bkopf h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:28px}
+.gegner{display:flex;align-items:center;gap:8px;justify-self:center;font-weight:800;font-size:13px;background:#fff;border:3px solid var(--tinte);border-radius:12px;padding:4px 10px}
+.gegner b{font-family:var(--f-display);font-weight:400;font-size:15px}
+.bmitte{display:grid;grid-template-columns:330px 560px minmax(0,1fr);gap:12px;margin-top:10px;height:622px}
+.liste{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.liste .reiter{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:2px solid var(--linie)}
+.liste .reiter b{font-family:var(--f-display);font-weight:400;font-size:17px}
+.zeilen{overflow-y:auto;padding:4px 6px 8px}
+.abschnitt{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--tinte2);padding:6px 4px 2px}
+.zeile{display:grid;grid-template-columns:30px minmax(0,1fr) 28px 18px 34px;gap:6px;align-items:center;padding:2px 4px;border-radius:8px;font-size:13px;font-weight:700;cursor:grab;border:2px solid transparent}
+.zeile:hover{background:#eef6ff}
+.zeile.ziel{border-color:var(--signal2);background:#fff6d6}
+.zeile .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos{font-size:10px;font-weight:900;text-align:center;border-radius:6px;padding:1px 0;color:#fff;border:2px solid var(--tinte)}
+.pos.TW{background:#c98a1b}.pos.AB{background:var(--blau)}.pos.MF{background:var(--gruen)}.pos.ST{background:var(--rot)}
+.st{font-family:var(--f-display);font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.frische{height:8px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff}
+.frische span{display:block;height:100%}
+.feldkasten{position:relative;padding:8px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+.unterfeld{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start}
+.unterfeld h2{margin:0 0 4px;font-family:var(--f-display);font-weight:400;font-size:15px}
+.umschalt{display:flex;gap:6px;justify-content:center}
+.umschalt button{border:3px solid var(--tinte);border-radius:999px;background:#fff;padding:2px 14px;font-weight:900}
+.umschalt button[aria-pressed="true"]{background:var(--signal)}
+.feld{position:relative;border:3px solid var(--tinte);border-radius:12px;overflow:hidden}
+.feld svg.rasen,.feld svg.tafelbild{position:absolute;inset:0;width:100%;height:100%}
+.token{position:absolute;width:86px;margin-left:-43px;margin-top:-22px;display:grid;justify-items:center;gap:1px;cursor:grab;user-select:none}
+.token .kreis{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--tinte);display:grid;place-items:center;font-family:var(--f-display);font-size:16px;position:relative;box-shadow:0 3px 0 rgba(35,49,74,.5)}
+.token .kreis i{position:absolute;right:-6px;bottom:-4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--tinte)}
+.token .name{font-size:11px;font-weight:900;color:#fff;background:rgba(35,49,74,.78);border-radius:6px;padding:0 5px;white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
+.token .rolle{font-size:9px;font-weight:900;color:#e8f5e9}
+.token.ziel .kreis{box-shadow:0 0 0 4px var(--signal)}
+.rechts{display:grid;grid-template-rows:auto auto auto;gap:8px;min-height:0;align-content:start}
+.block{padding:8px 10px}
+.block h2{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.formationen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.formationen button{border:2px solid var(--tinte);border-radius:8px;background:#fff;padding:3px;display:grid;gap:1px;justify-items:center;font-size:11px;font-weight:900}
+.formationen button[aria-pressed="true"]{background:var(--signal)}
+.formationen svg{width:auto;height:58px;border-radius:4px}
+.segmente{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:2px solid var(--tinte);border-radius:10px;overflow:hidden}
+.segmente button{border:none;border-right:2px solid var(--tinte);background:#fff;padding:3px 1px;font-size:10px;font-weight:900;display:grid;justify-items:center;gap:1px;line-height:1.1}
+.segmente button:last-child{border-right:none}
+.segmente button[aria-pressed="true"]{background:var(--signal)}
+.stile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.stile button{border:2px solid var(--tinte);border-radius:8px;background:#fff;padding:3px 2px;font-size:11px;font-weight:900;display:grid;justify-items:center;gap:1px}
+.stile button[aria-pressed="true"]{background:var(--signal)}
+.schuetzen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;font-size:10px;font-weight:900}
+.schuetzen div{border:2px solid var(--linie);border-radius:8px;padding:3px 2px;background:#fff}
+.schuetzen b{display:block;font-size:12px}
+.staerke{display:grid;grid-template-columns:64px 1fr 28px 28px;gap:4px 6px;align-items:center;font-size:12px;font-weight:800}
+.staerke .b2{display:flex;height:10px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff}
+.staerke .b2 span:first-child{background:var(--verein)}
+.staerke .b2 span:last-child{background:#2c5aa0}
+.staerke .w{font-family:var(--f-display);font-size:14px;text-align:right}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinte);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:5}
+.toast.zu{opacity:1}
+@media (prefers-reduced-motion:reduce){.anpassen .kachel{animation:none}.kachel,.weiter{transition:none}}
+</style>
+
+<div class="huelle">
+  <div class="platz" id="platz"><div class="buehne" id="buehne">
+
+  <!-- Bildschirm A: Hauptbildschirm -->
+  <section class="schirm" id="schirmA" aria-label="Hauptbildschirm">
+    <div class="oben">
+      <div class="kasten kal" aria-label="Heute: Montag, 17. August 2026"><b>MONTAG</b><span id="tagZahl">17</span><i>August 2026</i><small>Saison 26/27</small></div>
+      <div class="kasten kasse">
+        <svg viewBox="0 0 78 56" width="78" height="56" aria-hidden="true"><g stroke="#23314a" stroke-width="2.5"><rect x="4" y="22" width="58" height="28" rx="3" fill="#7cc48a"/><rect x="10" y="14" width="58" height="28" rx="3" fill="#9ad6a5"/><rect x="16" y="6" width="58" height="28" rx="3" fill="#b5e6be"/></g><circle cx="45" cy="20" r="8" fill="none" stroke="#23314a" stroke-width="2.5"/><text x="45" y="24" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="11" fill="#23314a">€</text><rect x="38" y="6" width="6" height="28" fill="#ffc531" stroke="#23314a" stroke-width="2"/></svg>
+        <div><div class="klein">Kasse</div><strong>18,4 Mio €</strong></div>
+        <div class="eintritt"><label for="preis">Eintritt</label><input id="preis" type="range" min="12" max="45" value="24"><output id="preisAus" for="preis">24 €</output></div>
+      </div>
+      <div class="kasten meldung" aria-live="polite">
+        <div class="post"><svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><rect x="4" y="8" width="56" height="36" rx="4" fill="#fff" stroke="#23314a" stroke-width="3"/><path d="M4 11l28 20 28-20" fill="none" stroke="#23314a" stroke-width="3"/></svg><b id="postZahl">3</b></div>
+        <div><div class="quelle" id="mQuelle">Ballwoche</div><p id="mText">Neuer Trainer in Wolfsburg: „Wir wollen sofort zurück.“</p>
+          <div class="blaettern"><button type="button" id="mZurueck" aria-label="Vorige Meldung">◀</button><span id="mNr">1 von 3</span><button type="button" id="mVor" aria-label="Nächste Meldung">▶</button></div></div>
+      </div>
+      <div class="kasten trainer"><svg viewBox="0 0 80 80" width="62" height="62" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#8fd3f7" stroke="#23314a" stroke-width="3"/><path d="M14 78q4-22 26-22t26 22z" fill="#65b32e" stroke="#23314a" stroke-width="3"/><path d="M34 56l6 8 6-8z" fill="#fff"/><circle cx="40" cy="36" r="17" fill="#ffd9b0" stroke="#23314a" stroke-width="3"/><path d="M23 33q2-16 17-16t17 16q-8-6-17-6t-17 6z" fill="#6b4226" stroke="#23314a" stroke-width="2.5"/><circle cx="34" cy="37" r="2.2" fill="#23314a"/><circle cx="46" cy="37" r="2.2" fill="#23314a"/><path d="M34 44q6 5 12 0" fill="none" stroke="#23314a" stroke-width="2.5" stroke-linecap="round"/></svg><b>Alpha</b><span class="chip">Teamleiter</span></div>
+      <div class="kasten verein" title="VfL Wolfsburg, 2. Bundesliga"><svg class="wappen" viewBox="0 0 58 66" width="70" height="80" aria-label="Wappen VfL Wolfsburg (erzeugt)"><path d="M4 4h50v26c0 18-12 28-25 33C16 58 4 48 4 30z" fill="#65b32e" stroke="#23314a" stroke-width="3"/><path d="M4 18h50" stroke="#fff" stroke-width="5"/><text x="29" y="44" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="15" fill="#fff">WOB</text></svg></div>
+      <div class="kasten auto"><svg viewBox="0 0 64 48" width="56" height="42" aria-hidden="true"><rect x="10" y="6" width="44" height="28" rx="4" fill="#c9d6e3" stroke="#23314a" stroke-width="3"/><rect x="16" y="11" width="32" height="18" rx="2" fill="#2f86d1"/><path d="M22 24l6-6 5 4 8-8" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="24" y="34" width="16" height="5" fill="#98a7bd" stroke="#23314a" stroke-width="2"/><rect x="16" y="39" width="32" height="5" rx="2" fill="#6b7c96" stroke="#23314a" stroke-width="2"/></svg><span class="titel" style="font-size:15px">AUTO</span><button type="button" class="schalter" id="autoAlle" aria-pressed="true" title="Der Stab erledigt alles, was du nicht selbst machst"><i></i>Stab hilft</button></div>
+      <button type="button" class="weiter" id="weiter"><svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#23314a" stroke-width="3"/><path d="M16 8l6 5-2 7h-8l-2-7z" fill="#23314a"/><path d="M32 8l12 8-12 8z" fill="#23314a"/></svg><b>Tag beenden</b><span id="weiterText">weiter bis Mi 19.8. · Training</span></button>
+    </div>
+
+    <div class="mitte">
+      <div class="links">
+        <div class="kasten spiel">
+          <div class="kopf"><span>Nächstes Spiel · 2. Liga, 1. Spieltag</span><span>So 23.8. · 13:30</span></div>
+          <div class="paarung">
+            <div><svg viewBox="0 0 58 66" width="44" height="50" aria-hidden="true"><path d="M4 4h50v26c0 18-12 28-25 33C16 58 4 48 4 30z" fill="#65b32e" stroke="#23314a" stroke-width="3"/><path d="M4 18h50" stroke="#fff" stroke-width="5"/><text x="29" y="44" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="15" fill="#fff">WOB</text></svg><b>VfL Wolfsburg</b></div>
+            <span class="vs">:</span>
+            <div><svg viewBox="0 0 58 66" width="44" height="50" aria-hidden="true"><path d="M6 6h46v24c0 18-11 27-23 32C17 57 6 48 6 30z" fill="#2c5aa0" stroke="#23314a" stroke-width="3"/><path d="M29 6v56" stroke="#fff" stroke-width="7"/><text x="29" y="40" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#23314a" stroke="#fff" stroke-width="3" paint-order="stroke">FCM</text></svg><b>1. FC Magdeburg</b></div>
+          </div>
+          <div class="vergleich" id="vergleichA"></div>
+          <div class="form">Form <i class="s">S</i><i class="s">S</i><i class="u">U</i><i class="n">N</i><i class="s">S</i><span style="margin-left:6px">(Testspiele)</span></div>
+        </div>
+        <div class="kasten woche">
+          <div class="klein">Diese Woche</div>
+          <div class="tage" id="tage"></div>
+          <div class="ausblick" id="ausblick"></div>
+        </div>
+        <div class="kasten lizenz" title="Mit jeder Lizenz machst du mehr selbst">
+          <div class="stufen"><span class="jetzt">Teamleiter</span><span>C</span><span>B</span><span>A</span><span>Pro</span></div>
+          <ul class="aufgaben"><li class="ok">Elf selbst aufstellen</li><li class="ok">Ein Testspiel live ansehen</li><li>3 Pflichtspiele gewinnen (0 von 3)</li><li>Eine Pressekonferenz führen</li></ul>
+        </div>
+      </div>
+      <div class="raster" id="raster" aria-label="Kachelwand"></div>
+    </div>
+
+    <div class="unten">
+      <div class="eimer" id="eimer" aria-label="Papierkorb: Kachel hierher ziehen, um sie wegzulegen" title="Kachel hierher ziehen, um sie wegzulegen"><svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true"><path d="M6 10h28l-3 30H9z" fill="#c9d6e3" stroke="#23314a" stroke-width="3"/><rect x="3" y="5" width="34" height="6" rx="2" fill="#98a7bd" stroke="#23314a" stroke-width="3"/><path d="M15 16v18M20 16v18M25 16v18" stroke="#23314a" stroke-width="2"/></svg></div>
+      <div class="vorrat" id="vorrat" aria-label="Weitere Funktionen"></div>
+      <button type="button" class="knopf" id="anpassen" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#ffc531" stroke="#23314a" stroke-width="2"/></svg>Kachelwand anpassen</button>
+      <button type="button" class="knopf" id="zuruecksetzen">Zurücksetzen</button>
+    </div>
+  </section>
+
+  <!-- Bildschirm B: Aufstellung und Taktik -->
+  <section class="schirm" id="schirmB" aria-label="Aufstellung und Taktik" hidden>
+    <div class="bkopf">
+      <button type="button" class="zurueck" id="zumBuero">◀ Büro</button>
+      <h1>Aufstellung &amp; Taktik</h1>
+      <div class="gegner"><span>So 23.8. · gegen</span><svg viewBox="0 0 58 66" width="26" height="30" aria-hidden="true"><path d="M6 6h46v24c0 18-11 27-23 32C17 57 6 48 6 30z" fill="#2c5aa0" stroke="#23314a" stroke-width="3"/><path d="M29 6v56" stroke="#fff" stroke-width="7"/></svg><b>1. FC Magdeburg</b><span>· Stärke 66</span></div>
+      <button type="button" class="schalter" id="autoElf" aria-pressed="false" title="Der Co-Trainer stellt die Elf vor jedem Spiel auf" style="height:40px;padding-right:12px"><i></i>AUTO: Co-Trainer stellt auf</button>
+      <button type="button" class="knopf" id="besteElf">Beste Elf</button>
+      <button type="button" class="weiter" style="padding:4px 16px;height:52px"><b style="font-size:18px">Tag beenden</b></button>
+    </div>
+    <div class="bmitte">
+      <div class="kasten liste"><div class="reiter"><b>Kader</b><span class="klein">ziehen und ablegen</span></div><div class="zeilen" id="zeilen"></div></div>
+      <div class="kasten feldkasten">
+        <div class="umschalt"><button type="button" id="ansichtFeld" aria-pressed="true">Spielfeld</button><button type="button" id="ansichtTafel" aria-pressed="false">Taktiktafel</button></div>
+        <div class="feld" id="feld"></div>
+        <div class="unterfeld"><div><h2>Stärke im Vergleich</h2><div class="staerke" id="staerke"></div></div><div><h2>Schützen</h2><div class="schuetzen" id="schuetzen"></div></div></div>
+      </div>
+      <div class="rechts">
+        <div class="kasten block"><h2>Formation <span class="klein" id="formName">4-2-3-1</span></h2><div class="formationen" id="formationen"></div></div>
+        <div class="kasten block" style="display:grid;gap:6px"><h2 style="margin:0">Ausrichtung</h2><div class="segmente" id="ausrichtung"></div><h2 style="margin:2px 0 0">Einsatz</h2><div class="segmente" id="einsatz"></div></div>
+        <div class="kasten block"><h2>Spielweise</h2><div class="stile" id="stile"></div></div>
+      </div>
+    </div>
+  </section>
+
+  </div></div>
+  <p class="fuss">Look-Studie: jede Ansicht passt auf einen Bildschirm (1280×720). Beispielwerte aus dem Spielstand VfL Wolfsburg 2026/27. Kacheln mit „Kachelwand anpassen“ verschieben oder in den Papierkorb ziehen.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // Bühne ins Fenster einpassen
+  const platz=$('platz'),buehne=$('buehne');
+  function einpassen(){const w=platz.clientWidth,h=Math.max(240,window.innerHeight-70),s=Math.min(w/1286,h/726,1.35);buehne.style.transform=`scale(${s})`;platz.style.height=Math.round(726*s)+'px';}
+  window.addEventListener('resize',einpassen);einpassen();
+  const toast=$('toast');function melde(t){toast.textContent=t;toast.classList.add('zu');clearTimeout(melde.t);melde.t=setTimeout(()=>toast.classList.remove('zu'),2300);}
+  const lies=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},merke=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+
+    const tri=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6l6-5h4q2 3 4 0h4l6 5-3 5-3-2v14H6V9l-3 2z" fill="${f}" stroke="#23314a" stroke-width="${2/s}"/>`;
+  const I={
+    kader:tri(10,8,1.25,'#9fd9b3')+tri(24,12,1.25,'#1e9b57'),
+    aufstellung:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#4cb35a" stroke="#23314a" stroke-width="2"/><g stroke="#fff" stroke-width="1.5" fill="none"><line x1="32" y1="4" x2="32" y2="40"/><circle cx="32" cy="22" r="6"/></g><g fill="#fff" stroke="#23314a"><circle cx="12" cy="22" r="3"/><circle cx="22" cy="12" r="3"/><circle cx="22" cy="32" r="3"/><circle cx="40" cy="14" r="3"/><circle cx="40" cy="30" r="3"/><circle cx="52" cy="22" r="3"/></g>`,
+    taktik:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#2f7d3d" stroke="#8e5a2e" stroke-width="3"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M14 12l8 8M22 12l-8 8"/></g><circle cx="44" cy="30" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 26q10 10 14 2" fill="none" stroke="#ffc531" stroke-width="2.5" stroke-dasharray="3 3"/>`,
+    training:`<rect x="2" y="30" width="60" height="12" fill="#4cb35a"/><g fill="#ff8a3d" stroke="#23314a" stroke-width="1.5"><path d="M10 34l5-14 5 14z"/><path d="M26 34l5-14 5 14z"/></g><circle cx="48" cy="30" r="8" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M48 24l4 4-2 5h-4l-2-5z" fill="#23314a"/>`,
+    kabine:`<rect x="14" y="4" width="36" height="38" rx="2" fill="#7fa7c9" stroke="#23314a" stroke-width="2"/><g stroke="#23314a" stroke-width="2"><line x1="20" y1="9" x2="28" y2="9"/><line x1="20" y1="13" x2="28" y2="13"/></g>`+tri(20,16,1,'#1e9b57'),
+    // Trainerstab (30.11.): zwei Trainer in Trainingsjacken, links mit Klemmbrett, rechts mit Pfeife (vorher nur eine Pfeife, für den Nutzer nicht zu erkennen)
+    stab:`<g stroke="#23314a" stroke-width="2"><rect x="7" y="22" width="20" height="21" rx="6" fill="#2f86d1"/><rect x="37" y="20" width="20" height="23" rx="6" fill="#1e9b57"/></g><g stroke="#fff" stroke-width="2"><line x1="14" y1="25" x2="14" y2="42"/><line x1="47" y1="23" x2="47" y2="42"/></g><g stroke="#23314a" stroke-width="2"><circle cx="17" cy="14" r="6.5" fill="#ffd9b0"/><circle cx="47" cy="12" r="6.5" fill="#e0b48a"/></g><path d="M10.5 13q0-7 6.5-7t6.5 7z" fill="#e2483d" stroke="#23314a" stroke-width="1.5"/><path d="M19 12.5h8" stroke="#23314a" stroke-width="2.5" stroke-linecap="round"/><path d="M40.5 11q0-6.5 6.5-6.5t6.5 6.5q-3-2.5-6.5-2.5t-6.5 2.5z" fill="#6b4226" stroke="#23314a" stroke-width="1.5"/><path d="M42 21q5 9 10 0" fill="none" stroke="#e2483d" stroke-width="1.5"/><rect x="45" y="28" width="7" height="4" rx="2" fill="#c9d6e3" stroke="#23314a" stroke-width="1.2"/><rect x="21" y="25" width="14" height="17" rx="1.5" fill="#fffdf6" stroke="#23314a" stroke-width="2"/><rect x="25" y="23" width="6" height="4" rx="1" fill="#9fb0c4" stroke="#23314a" stroke-width="1.5"/><g stroke="#e2483d" stroke-width="1.6" stroke-linecap="round"><path d="M24 30l3 3M27 30l-3 3"/></g><circle cx="31" cy="37" r="2" fill="none" stroke="#2f86d1" stroke-width="1.6"/><path d="M27 36q2-3 3-1" fill="none" stroke="#23314a" stroke-width="1.2"/>`,
+    medizin:`<rect x="12" y="12" width="40" height="28" rx="5" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M24 12v-5h16v5" fill="none" stroke="#23314a" stroke-width="2.5"/><path d="M29 18h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e2483d"/>`,
+    nachwuchs:`<rect x="2" y="32" width="60" height="10" fill="#5cbf68"/><circle cx="20" cy="14" r="6" fill="#ffd9b0" stroke="#23314a" stroke-width="2"/><rect x="15" y="20" width="10" height="14" rx="3" fill="#1e9b57" stroke="#23314a" stroke-width="2"/><circle cx="32" cy="36" r="4" fill="#fff" stroke="#23314a" stroke-width="1.5"/><rect x="38" y="6" width="22" height="13" rx="3" fill="#fff" stroke="#23314a" stroke-width="2"/><text x="49" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#23314a">U19</text>`,
+    tabelle:`<rect x="14" y="5" width="36" height="37" rx="3" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><rect x="24" y="2" width="16" height="7" rx="2" fill="#9fb0c4" stroke="#23314a" stroke-width="2"/><g font-size="7" font-weight="800" fill="#23314a"><text x="18" y="18">1</text><text x="18" y="27">2</text><text x="18" y="36">3</text></g><g stroke="#9fb0c4" stroke-width="3"><line x1="24" y1="16" x2="45" y2="16"/><line x1="24" y1="25" x2="42" y2="25"/></g><line x1="24" y1="34" x2="44" y2="34" stroke="#1e9b57" stroke-width="3"/>`,
+    spielplan:`<rect x="10" y="6" width="44" height="36" rx="3" fill="#fff" stroke="#23314a" stroke-width="2.5"/><rect x="10" y="6" width="44" height="10" fill="#e2483d" stroke="#23314a" stroke-width="2.5"/><g fill="#c9d6e3"><rect x="15" y="21" width="7" height="6"/><rect x="25" y="21" width="7" height="6"/><rect x="15" y="31" width="7" height="6"/><rect x="25" y="31" width="7" height="6"/></g><circle cx="43" cy="31" r="7" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M43 26l3 3-1 4h-4l-1-4z" fill="#23314a"/>`,
+    pokal:`<path d="M20 6h24v8q0 14-12 18q-12-4-12-18z" fill="#ffc531" stroke="#23314a" stroke-width="2.5"/><path d="M20 10q-9 0-8 7q1 5 9 5M44 10q9 0 8 7q-1 5-9 5" fill="none" stroke="#23314a" stroke-width="2.5"/><rect x="28" y="32" width="8" height="5" fill="#c9a227" stroke="#23314a" stroke-width="2"/><rect x="22" y="37" width="20" height="5" rx="1" fill="#8e5a2e" stroke="#23314a" stroke-width="2"/>`,
+    europa:`<circle cx="32" cy="23" r="10" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M32 16l4 4-2 5h-4l-2-5z" fill="#23314a"/><g fill="#ffc531" stroke="#23314a" stroke-width="1">${[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=i/10*Math.PI*2;return `<circle cx="${(32+18*Math.cos(a)).toFixed(1)}" cy="${(23+18*Math.sin(a)).toFixed(1)}" r="2.6"/>`;}).join('')}</g>`,
+    statistik:`<line x1="8" y1="40" x2="58" y2="40" stroke="#23314a" stroke-width="2.5"/><g stroke="#23314a" stroke-width="2"><rect x="12" y="24" width="9" height="16" fill="#62adf0"/><rect x="25" y="14" width="9" height="26" fill="#2f86d1"/><rect x="38" y="20" width="9" height="20" fill="#62adf0"/><rect x="51" y="8" width="7" height="32" fill="#ffc531"/></g>`,
+    testspiele:`<rect x="6" y="10" width="50" height="24" rx="5" fill="#ffc531" stroke="#23314a" stroke-width="2.5"/><g fill="#bfe8ff" stroke="#23314a" stroke-width="1.5"><rect x="11" y="14" width="9" height="8"/><rect x="23" y="14" width="9" height="8"/><rect x="35" y="14" width="9" height="8"/></g><rect x="47" y="14" width="6" height="16" fill="#fff" stroke="#23314a" stroke-width="1.5"/><g fill="#23314a"><circle cx="17" cy="35" r="5"/><circle cx="45" cy="35" r="5"/></g>`,
+    transfers:tri(6,10,1.1,'#1e9b57')+`<path d="M34 16h14l-4-5M48 28H34l4 5" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="22" r="0"/>`,
+    vertraege:`<path d="M16 4h24l8 8v30H16z" fill="#fffdf6" stroke="#23314a" stroke-width="2.5"/><g stroke="#9fb0c4" stroke-width="2.5"><line x1="21" y1="14" x2="38" y2="14"/><line x1="21" y1="20" x2="43" y2="20"/><line x1="21" y1="26" x2="40" y2="26"/></g><path d="M21 36q4-6 7 0t6-2" fill="none" stroke="#2f86d1" stroke-width="2"/><path d="M44 26l10-10 4 4-10 10-5 1z" fill="#ffc531" stroke="#23314a" stroke-width="2"/>`,
+    finanzen:`<g stroke="#23314a" stroke-width="2"><rect x="6" y="18" width="38" height="20" rx="2" fill="#7cc48a"/><rect x="10" y="12" width="38" height="20" rx="2" fill="#9ad6a5"/></g><circle cx="29" cy="22" r="5" fill="none" stroke="#23314a" stroke-width="2"/><g stroke="#23314a" stroke-width="2"><ellipse cx="52" cy="36" rx="8" ry="4" fill="#ffc531"/><ellipse cx="52" cy="31" rx="8" ry="4" fill="#ffd95a"/></g>`,
+    sponsoren:tri(14,6,1.6,'#1e9b57')+`<rect x="21" y="22" width="22" height="7" fill="#ffc531" stroke="#23314a" stroke-width="1.5"/>`,
+    stadion:`<rect x="2" y="34" width="60" height="8" fill="#4cb35a"/><path d="M8 34q0-20 24-21q24 1 24 21z" fill="#eef2f5" stroke="#23314a" stroke-width="2"/><path d="M12 26q20-12 40 0" fill="none" stroke="#1e9b57" stroke-width="4"/><g stroke="#5b6b85" stroke-width="2"><line x1="6" y1="34" x2="6" y2="8"/><line x1="58" y1="34" x2="58" y2="8"/></g><g fill="#23314a"><rect x="2" y="5" width="8" height="5"/><rect x="54" y="5" width="8" height="5"/></g>`,
+    fans:`<path d="M6 30 46 8l6 8-40 22z" fill="#1e9b57" stroke="#23314a" stroke-width="2"/><g fill="#fff"><path d="M16 25l8-4 4 6-8 4z"/><path d="M32 16l8-4 4 6-8 4z"/></g><g stroke="#23314a" stroke-width="2"><line x1="10" y1="36" x2="8" y2="42"/><line x1="14" y1="35" x2="13" y2="42"/><line x1="50" y1="14" x2="57" y2="12"/><line x1="51" y1="18" x2="58" y2="18"/></g>`,
+    vorstand:`<rect x="6" y="28" width="52" height="8" rx="2" fill="#8e5a2e" stroke="#23314a" stroke-width="2"/><g fill="#ffd9b0" stroke="#23314a" stroke-width="2"><circle cx="18" cy="14" r="6"/><circle cx="32" cy="12" r="6"/><circle cx="46" cy="14" r="6"/></g><g fill="#23314a"><rect x="12" y="20" width="12" height="9" rx="2"/><rect x="26" y="18" width="12" height="11" rx="2"/><rect x="40" y="20" width="12" height="9" rx="2"/></g><path d="M31 19h2l1 6-2 2-2-2z" fill="#e2483d"/>`,
+    presse:`<rect x="24" y="4" width="16" height="24" rx="8" fill="#5b6b85" stroke="#23314a" stroke-width="2.5"/><g stroke="#c9d6e3" stroke-width="2"><line x1="27" y1="11" x2="37" y2="11"/><line x1="27" y1="16" x2="37" y2="16"/><line x1="27" y1="21" x2="37" y2="21"/></g><path d="M18 20q0 14 14 14t14-14" fill="none" stroke="#23314a" stroke-width="2.5"/><line x1="32" y1="34" x2="32" y2="41" stroke="#23314a" stroke-width="2.5"/><rect x="22" y="40" width="20" height="3" fill="#23314a"/>`,
+    zeitung:`<rect x="8" y="6" width="48" height="34" fill="#fbfaf3" stroke="#23314a" stroke-width="2.5"/><rect x="12" y="10" width="40" height="7" fill="#23314a"/><rect x="12" y="21" width="16" height="15" fill="#9fb0c4"/><g stroke="#5b6b85" stroke-width="2"><line x1="31" y1="22" x2="52" y2="22"/><line x1="31" y1="27" x2="52" y2="27"/><line x1="31" y1="32" x2="48" y2="32"/></g>`,
+    post:`<rect x="8" y="10" width="48" height="30" rx="3" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M8 12l24 16 24-16" fill="none" stroke="#23314a" stroke-width="2.5"/>`,
+    speichern:`<rect x="12" y="4" width="40" height="38" rx="3" fill="#2f86d1" stroke="#23314a" stroke-width="2.5"/><rect x="20" y="4" width="22" height="12" fill="#c9d6e3" stroke="#23314a" stroke-width="2"/><rect x="34" y="6" width="5" height="8" fill="#23314a"/><rect x="18" y="24" width="28" height="16" rx="1" fill="#fff" stroke="#23314a" stroke-width="2"/>`,
+    einstellungen:`<circle cx="32" cy="23" r="13" fill="none" stroke="#6b7c96" stroke-width="9" stroke-dasharray="5 3.2"/><circle cx="32" cy="23" r="10" fill="#c9d6e3" stroke="#23314a" stroke-width="2.5"/><circle cx="32" cy="23" r="4" fill="#fff" stroke="#23314a" stroke-width="2"/>`
+  };
+  const BILDER={aufstellung:"../../bilder/kacheln/aufstellung.webp",kabine:"../../bilder/kacheln/kabine.webp",kader:"../../bilder/kacheln/kader.webp",medizin:"../../bilder/kacheln/medizin.webp",nachwuchs:"../../bilder/kacheln/nachwuchs.webp",presse:"../../bilder/kacheln/presse.webp",stab:"../../bilder/kacheln/stab.webp",taktik:"../../bilder/kacheln/taktik.webp",training:"../../bilder/kacheln/training.webp",vorstand:"../../bilder/kacheln/vorstand.webp"}; // im Projekt: Bilder aus bilder/kacheln (im veröffentlichten Artifact eingebettet)
+
+  // ---------- Bildschirm A ----------
+  const KACHELN={
+    kader:['Kader','g-mannschaft'],aufstellung:['Aufstellung','g-mannschaft'],taktik:['Taktik','g-mannschaft'],training:['Training','g-mannschaft'],kabine:['Kabine','g-mannschaft'],stab:['Trainerstab','g-mannschaft'],medizin:['Ärzte','g-mannschaft'],nachwuchs:['Nachwuchs','g-mannschaft'],
+    tabelle:['Tabelle','g-spiel'],spielplan:['Spielplan','g-spiel'],pokal:['DFB-Pokal','g-spiel'],statistik:['Statistik','g-spiel'],testspiele:['Testspiele','g-spiel'],europa:['Europapokal','g-spiel'],
+    transfers:['Transfers','g-verein'],vertraege:['Verträge','g-verein'],finanzen:['Finanzen','g-verein'],sponsoren:['Sponsoren','g-verein'],stadion:['Stadion','g-verein'],fans:['Fans','g-verein'],vorstand:['Vorstand','g-verein'],
+    presse:['Presse','g-medien'],zeitung:['Zeitung','g-medien']};
+  const GESPERRT={vertraege:'B-Lizenz',sponsoren:'B-Lizenz',testspiele:'C-Lizenz'};
+  const EXTRA={transfers:{band:'Fenster offen bis 1.9.'},presse:{zahl:1}};
+  const START={raster:['kader','aufstellung','taktik','training','kabine','stab','medizin','tabelle','spielplan','pokal','statistik','nachwuchs','fans','presse','transfers','finanzen','stadion','vorstand','sponsoren','vertraege','zeitung'],vorrat:['testspiele','europa']};
+  let lage=lies('flutlicht-bildschirme-wand')||JSON.parse(JSON.stringify(START));
+  const bild=id=>BILDER[id]?`<img src="${BILDER[id]}" alt="">`:`<svg viewBox="0 0 64 44" aria-hidden="true">${I[id]||''}</svg>`;
+  function kachel(id){const [n,g]=KACHELN[id],zu=GESPERRT[id],x=EXTRA[id]||{};
+    return `<button type="button" class="kachel ${g}${zu?' zu':''}" data-id="${id}" draggable="false" aria-label="${n}${zu?', kommt mit der '+zu:''}">${x.band?`<em class="band">${x.band}</em>`:''}<span class="bild">${bild(id)}</span><span>${n}</span>${x.zahl?`<b class="zahl">${x.zahl}</b>`:''}</button>`;}
+  const raster=$('raster'),vorrat=$('vorrat'),eimer=$('eimer');let anpassen=false;
+  function zeichneWand(){raster.innerHTML=lage.raster.map(kachel).join('');
+    vorrat.innerHTML=lage.vorrat.length?lage.vorrat.map(id=>`<span class="mini ${KACHELN[id][1]}" data-id="${id}" draggable="${anpassen}" title="${KACHELN[id][0]}: auf die Kachelwand ziehen">${bild(id)}</span>`).join(''):'<span class="leer">Alle Funktionen liegen auf der Kachelwand.</span>';
+    raster.querySelectorAll('.kachel').forEach(k=>{k.draggable=anpassen;});merke('flutlicht-bildschirme-wand',lage);}
+  zeichneWand();
+  raster.addEventListener('click',e=>{const k=e.target.closest('.kachel');if(!k||anpassen)return;const id=k.dataset.id;
+    if(GESPERRT[id]){melde(`${KACHELN[id][0]}: macht der Stab, bis du die ${GESPERRT[id]} hast`);return;}
+    if(id==='aufstellung'||id==='taktik'){zeige('B');return;}
+    melde(`${KACHELN[id][0]}: dieser Bildschirm folgt in der nächsten Studie`);});
+  // Anpassen: ziehen, tauschen, wegwerfen, aus dem Vorrat holen
+  $('anpassen').addEventListener('click',()=>{anpassen=!anpassen;$('anpassen').setAttribute('aria-pressed',String(anpassen));raster.classList.toggle('anpassen',anpassen);zeichneWand();melde(anpassen?'Kacheln ziehen: tauschen, in den Papierkorb, aus der Leiste holen':'Kachelwand gespeichert');});
+  $('zuruecksetzen').addEventListener('click',()=>{lage=JSON.parse(JSON.stringify(START));zeichneWand();melde('Kachelwand zurückgesetzt');});
+  let gezogen=null;
+  document.addEventListener('dragstart',e=>{if(!anpassen)return;const k=e.target.closest('.kachel,.mini');if(!k)return;gezogen={id:k.dataset.id,von:k.classList.contains('mini')?'vorrat':'raster'};e.dataTransfer.setData('text/plain',k.dataset.id);e.dataTransfer.effectAllowed='move';});
+  document.addEventListener('dragend',()=>{gezogen=null;document.querySelectorAll('.ziel').forEach(x=>x.classList.remove('ziel'));});
+  function ueber(el,e){if(!gezogen)return;e.preventDefault();el.classList.add('ziel');}
+  raster.addEventListener('dragover',e=>{const k=e.target.closest('.kachel');document.querySelectorAll('.kachel.ziel').forEach(x=>x!==k&&x.classList.remove('ziel'));if(k)ueber(k,e);else if(gezogen)e.preventDefault();});
+  raster.addEventListener('drop',e=>{if(!gezogen)return;e.preventDefault();const k=e.target.closest('.kachel'),ziel=k?k.dataset.id:null,{id,von}=gezogen;
+    if(von==='raster'){if(ziel&&ziel!==id){const a=lage.raster.indexOf(id),b=lage.raster.indexOf(ziel);[lage.raster[a],lage.raster[b]]=[lage.raster[b],lage.raster[a]];}}
+    else{lage.vorrat=lage.vorrat.filter(x=>x!==id);if(ziel){const b=lage.raster.indexOf(ziel);lage.raster.splice(b,0,id);}else lage.raster.push(id);
+      if(lage.raster.length>21){lage.vorrat.unshift(lage.raster.pop());melde('Die Wand hat 21 Plätze, die letzte Kachel liegt jetzt in der Leiste');}}
+    zeichneWand();});
+  eimer.addEventListener('dragover',e=>ueber(eimer,e));eimer.addEventListener('dragleave',()=>eimer.classList.remove('ziel'));
+  eimer.addEventListener('drop',e=>{if(!gezogen||gezogen.von!=='raster')return;e.preventDefault();lage.raster=lage.raster.filter(x=>x!==gezogen.id);lage.vorrat.push(gezogen.id);eimer.classList.remove('ziel');melde(`${KACHELN[gezogen.id][0]} liegt jetzt unten in der Leiste`);zeichneWand();});
+  vorrat.addEventListener('dragover',e=>{if(gezogen&&gezogen.von==='raster')e.preventDefault();});
+  vorrat.addEventListener('drop',e=>{if(!gezogen||gezogen.von!=='raster')return;e.preventDefault();lage.raster=lage.raster.filter(x=>x!==gezogen.id);lage.vorrat.push(gezogen.id);zeichneWand();});
+
+  // Eintritt
+  const preis=$('preis'),preisAus=$('preisAus');function zuschauer(p){return Math.round(Math.min(30000,30000*(1.32-p/52))/100)*100;}
+  function preisZeigen(){const p=+preis.value;preisAus.textContent=`${p} € · ≈ ${zuschauer(p).toLocaleString('de-DE')} Fans`;}
+  preis.addEventListener('input',preisZeigen);preisZeigen();
+  // Meldungen
+  const MELD=[['Ballwoche','Neuer Trainer in Wolfsburg: „Wir wollen sofort zurück.“'],['Co-Trainer','Svanberg hat im Training wieder überzeugt. Er will in die Startelf.'],['Vorstand','Ziel der Saison: direkter Wiederaufstieg. Wir glauben an dich.']];let mi=0;
+  function meldung(){$('mQuelle').textContent=MELD[mi][0];$('mText').textContent=MELD[mi][1];$('mNr').textContent=`${mi+1} von ${MELD.length}`;}
+  $('mVor').addEventListener('click',()=>{mi=(mi+1)%MELD.length;meldung();});$('mZurueck').addEventListener('click',()=>{mi=(mi+MELD.length-1)%MELD.length;meldung();});
+  $('autoAlle').addEventListener('click',e=>{const b=e.currentTarget,an=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(an));melde(an?'Der Stab erledigt alles, was du nicht selbst machst':'Du machst alles selbst, was deine Lizenz erlaubt');});
+  // Woche und Ausblick
+  const SYM={training:'<svg viewBox="0 0 24 18" width="22" height="16"><path d="M3 16l4-12 4 12z" fill="#ff8a3d" stroke="#23314a" stroke-width="1.5"/><circle cx="17" cy="12" r="4.5" fill="#fff" stroke="#23314a" stroke-width="1.5"/></svg>',frei:'<svg viewBox="0 0 24 18" width="22" height="16"><rect x="2" y="9" width="20" height="6" rx="2" fill="#8fd3f7" stroke="#23314a" stroke-width="1.5"/><rect x="3" y="5" width="7" height="5" rx="2" fill="#fff" stroke="#23314a" stroke-width="1.5"/></svg>',spiel:'<svg viewBox="0 0 24 18" width="22" height="16"><circle cx="12" cy="9" r="7.5" fill="#fff" stroke="#23314a" stroke-width="1.8"/><path d="M12 4.5l3.4 2.5-1.3 4h-4.2l-1.3-4z" fill="#23314a"/></svg>'};
+  const TAGE=[['Mo','17.','training',1],['Di','18.','frei'],['Mi','19.','training'],['Do','20.','training'],['Fr','21.','training'],['Sa','22.','training'],['So','23.','spiel']];
+  $('tage').innerHTML=TAGE.map(([w,d,a,h])=>`<div class="tag${h?' heute':''}${a==='spiel'?' spieltag':''}" title="${w} ${d}: ${a==='spiel'?'Spiel gegen Magdeburg':a==='frei'?'frei':'Training'}">${w}<br>${d}${SYM[a]}</div>`).join('');
+  $('ausblick').innerHTML=[['nächste Woche','in Darmstadt',1],['in 2 Wochen','Pokal: Teutonia Ottensen',1],['in 3 Wochen','gegen Bochum',1],['in 4 Wochen','kein Spiel',0]].map(([w,t,s])=>`<div class="${s?'spiel':''}">${t}<small>${w}</small></div>`).join('');
+
+  // ---------- Bildschirm B ----------
+  const KADER=[["Timon Wellenreuther","TW",72],["Pavao Pervan","TW",60],["Jakub Zieliński","TW",51],["Kilian Fischer","AB",73],["Hauke Wahl","AB",75],["Rogério","AB",70],["Jonas Adjetey","AB",72],["Joakim Mæhle","AB",69],["Mathys Angély","AB",62],["Aaron Zehnter","AB",65],["Saël Kumbedi","AB",63],["Cleiton","AB",69],["Vinícius Souza","MF",72],["Bence Dárdai","MF",67],["Pharrell Hensel","MF",63],["Muhammed Damar","MF",71],["Maximilian Arnold","MF",73],["Yannick Gerhardt","MF",66],["Mattias Svanberg","MF",65],["Aster Vranckx","MF",67],["Elvis Rexhbeçaj","MF",75],["Kento Shiogai","ST",69],["Fraser Hornby","ST",73],["Fabian Reese","ST",70],["Alexander Bernhardsson","ST",67],["Robert Glatzel","ST",74],["Alessio Besio","ST",65],["Trevor Benedict","ST",60]];
+  // Form (−1, 0, +1) und Frische fest aus dem Namen, damit die Studie bei jedem Laden gleich aussieht
+  const h=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x;};
+  const SP=KADER.map(([n,p,st],i)=>({id:i,n,p,st,form:(h(n)%3)-1,fr:80+h(n+'f')%21,kurz:n.split(' ').slice(-1)[0]}));
+  SP.find(x=>x.n==='Jonas Adjetey').verletzt='Muskelfaserriss, noch 9 Tage';
+  const FORM={'4-2-3-1':[['TW',50,91],['LV',14,72],['IV',37,76],['IV',63,76],['RV',86,72],['DM',37,56],['DM',63,56],['LA',15,34],['OM',50,38],['RA',85,34],['MS',50,15]],
+    '4-4-2':[['TW',50,91],['LV',14,72],['IV',37,76],['IV',63,76],['RV',86,72],['LM',14,46],['ZM',37,50],['ZM',63,50],['RM',86,46],['ST',37,19],['ST',63,19]],
+    '4-3-3':[['TW',50,91],['LV',14,72],['IV',37,76],['IV',63,76],['RV',86,72],['ZM',27,48],['DM',50,56],['ZM',73,48],['LA',16,22],['MS',50,16],['RA',84,22]],
+    '3-5-2':[['TW',50,91],['IV',26,75],['IV',50,78],['IV',74,75],['LM',10,46],['ZM',32,52],['DM',50,58],['ZM',68,52],['RM',90,46],['ST',37,19],['ST',63,19]],
+    '5-3-2':[['TW',50,91],['LV',9,64],['IV',29,76],['IV',50,79],['IV',71,76],['RV',91,64],['ZM',27,48],['ZM',50,52],['ZM',73,48],['ST',37,19],['ST',63,19]],
+    '4-1-4-1':[['TW',50,91],['LV',14,72],['IV',37,76],['IV',63,76],['RV',86,72],['DM',50,60],['LM',14,40],['ZM',37,44],['ZM',63,44],['RM',86,40],['MS',50,16]]};
+  const GRUPPE=r=>r==='TW'?'TW':['LV','IV','RV'].includes(r)?'AB':['LA','RA','MS','ST'].includes(r)?'ST':'MF';
+  let formation='4-2-3-1',elf=[],bank=[],auto=false,ansicht='feld',ausr=2,stil='konter',einsatz=1;
+  function besteElf(){const frei=SP.filter(x=>!x.verletzt).slice(),slots=FORM[formation];elf=slots.map(()=>null);
+    ['TW','AB','ST','MF'].forEach(g=>{slots.forEach(([r],i)=>{if(GRUPPE(r)!==g)return;let kand=frei.filter(x=>x.p===g).sort((a,b)=>(b.st+b.form*2)-(a.st+a.form*2));if(!kand.length)kand=frei.filter(x=>x.p!=='TW').sort((a,b)=>b.st-a.st);const w=kand[0];elf[i]=w.id;frei.splice(frei.indexOf(w),1);});});
+    const rest=frei.sort((a,b)=>b.st-a.st),tw2=rest.find(x=>x.p==='TW');bank=[tw2.id].concat(rest.filter(x=>x!==tw2).slice(0,8).map(x=>x.id));}
+  besteElf();
+  const feld=$('feld'),zeilen=$('zeilen');
+  const formFarbe=f=>f>0?'#2e9e57':f<0?'#e2483d':'#ffc531',formSym=f=>f>0?'▲':f<0?'▼':'▶';
+  const frFarbe=v=>v>=92?'#2e9e57':v>=85?'#ffc531':'#e2483d';
+  function zeile(id){const x=SP[id];return `<div class="zeile" draggable="true" data-id="${id}" title="${x.n}: Stärke ${x.st}, Form ${x.form>0?'gut':x.form<0?'schwach':'normal'}, Frische ${x.fr} %${x.verletzt?', verletzt ('+x.verletzt+')':''}"><span class="pos ${x.p}">${x.p}</span><span class="n">${x.n}${x.verletzt?' <span style="color:#e2483d">✚</span>':''}</span><span class="st">${x.st}</span><span style="color:${formFarbe(x.form)};font-weight:900">${formSym(x.form)}</span><span class="frische"><span style="width:${x.fr}%;background:${frFarbe(x.fr)}"></span></span></div>`;}
+  function zeichneListe(){const rest=SP.filter(x=>!elf.includes(x.id)&&!bank.includes(x.id)).map(x=>x.id);
+    zeilen.innerHTML=`<div class="abschnitt">Startelf</div>${elf.map(zeile).join('')}<div class="abschnitt">Bank (${bank.length})</div>${bank.map(zeile).join('')}<div class="abschnitt">Nicht im Kader (${rest.length})</div>${rest.map(zeile).join('')}`;}
+  const RASEN=`<svg class="rasen" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="120" fill="#3f9e4d"/>${[0,1,2,3,4,5].map(i=>`<rect y="${i*20}" width="100" height="10" fill="#4cb35a"/>`).join('')}<g fill="none" stroke="#e8f5e9" stroke-width=".7" opacity=".9"><rect x="4" y="4" width="92" height="112"/><line x1="4" y1="60" x2="96" y2="60"/><circle cx="50" cy="60" r="10"/><rect x="26" y="4" width="48" height="16"/><rect x="26" y="100" width="48" height="16"/><rect x="40" y="4" width="20" height="6"/><rect x="40" y="110" width="20" height="6"/></g></svg>`;
+  function versatz(){return (2-ausr)*2.2;} // offensiv rückt nach vorn
+  function zeichneFeld(){const slots=FORM[formation];
+    if(ansicht==='tafel'){feld.innerHTML=tafel(slots);return;}
+    feld.innerHTML=RASEN+slots.map(([r,x,y],i)=>{const s=SP[elf[i]],yy=r==='TW'?y:y+versatz();return `<div class="token" draggable="true" data-slot="${i}" style="left:${x}%;top:${yy}%" title="${s.n} · ${r} · Stärke ${s.st}"><span class="kreis">${s.st}<i style="background:${formFarbe(s.form)}"></i></span><span class="name">${s.kurz}</span><span class="rolle">${r}</span></div>`;}).join('');}
+  // Taktiktafel: Kreide-Laufwege nach Spielweise und Ausrichtung
+  function tafel(slots){const P=slots.map(([r,x,y])=>[r,x,(r==='TW'?y:y+versatz())*1.2]);const pos=r=>P.filter(p=>p[0]===r);
+    const pf=(a,b,ges)=>`<path d="M${a[1]} ${a[2]} Q ${(a[1]+b[1])/2+(ges?8:0)} ${(a[2]+b[2])/2} ${b[1]} ${b[2]}" ${ges?'stroke-dasharray="2 2"':''} marker-end="url(#spitze)"/>`;
+    const vorn=P.filter(p=>['MS','ST','LA','RA','OM'].includes(p[0])),mitte=P.filter(p=>['DM','ZM','LM','RM','OM'].includes(p[0])),hinten=P.filter(p=>['IV','LV','RV'].includes(p[0]));let pfeile='';
+    if(stil==='konter')pfeile=mitte.slice(0,2).map(m=>pf(m,[0,vorn[0]?vorn[0][1]:50,12])).join('')+vorn.map(v=>pf(v,[0,v[1]+(v[1]<50?-6:6),v[2]-14])).join('');
+    if(stil==='pressing')pfeile=vorn.concat(mitte).map(v=>pf(v,[0,v[1],v[2]-11])).join('');
+    if(stil==='fluegel')pfeile=P.filter(p=>['LV','RV','LM','RM','LA','RA'].includes(p[0])).map(v=>pf(v,[0,v[1]<50?8:92,Math.max(10,v[2]-30)])).join('')+pf([0,8,18],[0,50,14],true)+pf([0,92,18],[0,50,14],true);
+    if(stil==='ballbesitz'){const k=mitte.concat(hinten.slice(1,3));pfeile=k.map((a,i)=>pf(a,k[(i+1)%k.length],true)).join('');}
+    if(stil==='lang')pfeile=hinten.slice(1,3).map(h=>pf(h,[0,vorn[0]?vorn[0][1]:50,vorn[0]?vorn[0][2]+4:20])).join('');
+    const NOTIZ={konter:'Ball erobern, schnell nach vorn!',pressing:'Früh stören, hoch stehen!',fluegel:'Über außen, dann Flanke!',ballbesitz:'Ruhig kombinieren, Geduld!',lang:'Lange Bälle auf die Spitze!'};
+    return `<svg class="tafelbild" viewBox="0 0 100 144" preserveAspectRatio="none" aria-label="Taktiktafel"><defs><marker id="spitze" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1e6"/></marker></defs><rect width="100" height="144" fill="#2f6b3d"/><g fill="none" stroke="#e9f3ea" stroke-width=".5" opacity=".55"><rect x="4" y="4" width="92" height="136"/><line x1="4" y1="72" x2="96" y2="72"/><circle cx="50" cy="72" r="11"/><rect x="26" y="4" width="48" height="19"/><rect x="26" y="121" width="48" height="19"/></g>
+      <g fill="none" stroke="#f4f1e6" stroke-width=".9" stroke-linecap="round">${pfeile}</g>
+      <g font-family="Kalam,cursive" font-size="5" fill="#f4f1e6" text-anchor="middle">${P.map(([r,x,y],i)=>r==='TW'?`<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#f4f1e6" stroke-width=".7"/>`:`<text x="${x}" y="${y+1.8}">✕</text><text x="${x}" y="${y+7}" font-size="3.4">${SP[elf[i]].kurz}</text>`).join('')}</g>
+      <text x="50" y="136" text-anchor="middle" font-family="Kalam,cursive" font-size="5.2" fill="#ffe27a">${NOTIZ[stil]}</text></svg>`;}
+  // Ziehen und ablegen: Spieler auf dem Feld tauschen oder von der Liste aufs Feld
+  let zug=null;
+  document.addEventListener('dragstart',e=>{const t=e.target.closest('.token'),z=e.target.closest('.zeile');if(t)zug={slot:+t.dataset.slot};else if(z)zug={id:+z.dataset.id};else return;e.dataTransfer.setData('text/plain','x');});
+  document.addEventListener('dragend',()=>{zug=null;document.querySelectorAll('.ziel').forEach(x=>x.classList.remove('ziel'));});
+  feld.addEventListener('dragover',e=>{const t=e.target.closest('.token');document.querySelectorAll('.token.ziel').forEach(x=>x!==t&&x.classList.remove('ziel'));if(t&&zug){e.preventDefault();t.classList.add('ziel');}});
+  feld.addEventListener('drop',e=>{const t=e.target.closest('.token');if(!t||!zug)return;e.preventDefault();const ziel=+t.dataset.slot;
+    if(zug.slot!=null){[elf[zug.slot],elf[ziel]]=[elf[ziel],elf[zug.slot]];}
+    else{const neu=SP[zug.id];if(neu.verletzt){melde(`${neu.n} ist verletzt`);return;}const alt=elf[ziel],bi=bank.indexOf(zug.id);elf[ziel]=zug.id;if(bi>=0)bank[bi]=alt;else{const bj=bank.length;bank.push(alt);if(bj>=9)bank.shift();}}
+    autoAus();zeichneAlles();});
+  zeilen.addEventListener('dragover',e=>{const z=e.target.closest('.zeile');document.querySelectorAll('.zeile.ziel').forEach(x=>x!==z&&x.classList.remove('ziel'));if(z&&zug&&zug.slot!=null){e.preventDefault();z.classList.add('ziel');}});
+  zeilen.addEventListener('drop',e=>{const z=e.target.closest('.zeile');if(!z||!zug||zug.slot==null)return;e.preventDefault();const id=+z.dataset.id;if(elf.includes(id))return;if(SP[id].verletzt){melde(`${SP[id].n} ist verletzt`);return;}
+    const alt=elf[zug.slot],bi=bank.indexOf(id);elf[zug.slot]=id;if(bi>=0)bank[bi]=alt;autoAus();zeichneAlles();});
+  function autoAus(){if(auto){auto=false;$('autoElf').setAttribute('aria-pressed','false');melde('Du stellst selbst auf, AUTO ist aus');}}
+  $('autoElf').addEventListener('click',()=>{auto=!auto;$('autoElf').setAttribute('aria-pressed',String(auto));if(auto){besteElf();zeichneAlles();}melde(auto?'Der Co-Trainer stellt vor jedem Spiel die beste Elf auf':'Du stellst selbst auf');});
+  $('besteElf').addEventListener('click',()=>{besteElf();zeichneAlles();melde('Beste Elf nach Stärke und Form aufgestellt');});
+  // Formationen als kleine Bilder
+  $('formationen').innerHTML=Object.keys(FORM).map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===formation}"><svg viewBox="0 0 100 120" aria-hidden="true"><rect width="100" height="120" rx="6" fill="#4cb35a"/><line x1="4" y1="60" x2="96" y2="60" stroke="#e8f5e9" stroke-width="1.5"/>${FORM[f].map(([r,x,y])=>`<circle cx="${x}" cy="${y*1.2}" r="6" fill="#fff" stroke="#23314a" stroke-width="2"/>`).join('')}</svg>${f}</button>`).join('');
+  $('formationen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;formation=b.dataset.f;$('formationen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('formName').textContent=formation;besteElf();zeichneAlles();});
+  // Ausrichtung, Spielweise, Einsatz als große Schalter
+  const SCHILD='<svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2l7 3v5c0 5-3 7-7 8-4-1-7-3-7-8V5z" fill="#62adf0" stroke="#23314a" stroke-width="1.5"/></svg>',SCHWERT='<svg viewBox="0 0 20 20" width="18" height="18"><path d="M14 2l4 0 0 4-9 9-3-3z" fill="#f07a6e" stroke="#23314a" stroke-width="1.5"/><path d="M3 14l3 3M5 12l3 3" stroke="#23314a" stroke-width="2"/></svg>';
+  const AUSR=[['sehr defensiv',SCHILD+SCHILD],['defensiv',SCHILD],['ausge&shy;wogen','<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7" fill="#fff" stroke="#23314a" stroke-width="1.5"/><path d="M10 5.5l3 2-1 3.5h-4l-1-3.5z" fill="#23314a"/></svg>'],['offensiv',SCHWERT],['sehr offensiv',SCHWERT+SCHWERT]];
+  function segmente(el,liste,wert,setze){el.innerHTML=liste.map(([t,s],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===wert()}"><span>${s||''}</span>${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setze(+b.dataset.i);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));zeichneAlles();};}
+  segmente($('ausrichtung'),AUSR,()=>ausr,v=>ausr=v);
+  segmente($('einsatz'),[['fair','<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="7" fill="#5cc77f" stroke="#23314a" stroke-width="1.5"/></svg>'],['normal','<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="7" fill="#ffc531" stroke="#23314a" stroke-width="1.5"/></svg>'],['hart','<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="7" fill="#e2483d" stroke="#23314a" stroke-width="1.5"/></svg>']],()=>einsatz,v=>einsatz=v);
+  const STILE=[['konter','Konter','<svg viewBox="0 0 28 18" width="26" height="16"><path d="M2 14h18" stroke="#23314a" stroke-width="2.5"/><path d="M18 9l8 5-8 5z" fill="#e2483d" stroke="#23314a" stroke-width="1.5"/></svg>'],['pressing','Pressing','<svg viewBox="0 0 28 18" width="26" height="16"><path d="M4 16l5-12 5 12M14 16l5-12 5 12" fill="none" stroke="#e2483d" stroke-width="2.5"/></svg>'],['fluegel','Flügel','<svg viewBox="0 0 28 18" width="26" height="16"><path d="M3 16V4h22v12" fill="none" stroke="#2f86d1" stroke-width="2.5"/><path d="M3 4q11 10 22 0" fill="none" stroke="#23314a" stroke-width="1.5" stroke-dasharray="2 2"/></svg>'],['ballbesitz','Ballbesitz','<svg viewBox="0 0 28 18" width="26" height="16"><path d="M5 14L14 4L23 14z" fill="none" stroke="#2e9e57" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="14" cy="4" r="2.5" fill="#fff" stroke="#23314a"/></svg>'],['lang','Lange Bälle','<svg viewBox="0 0 28 18" width="26" height="16"><path d="M3 15Q14 -6 25 12" fill="none" stroke="#23314a" stroke-width="2.2"/><circle cx="25" cy="12" r="2.5" fill="#fff" stroke="#23314a"/></svg>'],['auto','AUTO','<svg viewBox="0 0 28 18" width="26" height="16"><rect x="5" y="2" width="18" height="12" rx="2" fill="#c9d6e3" stroke="#23314a" stroke-width="1.5"/><path d="M9 11l4-4 3 2 4-4" fill="none" stroke="#2f86d1" stroke-width="1.8"/></svg>']];
+  $('stile').innerHTML=STILE.map(([k,t,s])=>`<button type="button" data-k="${k}" aria-pressed="${k===stil}"${k==='auto'?' title="Der Co-Trainer wählt die Spielweise je nach Gegner"':''}>${s}${t}</button>`).join('');
+  $('stile').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='auto'){melde('Der Co-Trainer wählt die Spielweise je nach Gegner');}else stil=b.dataset.k;$('stile').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(b.dataset.k!=='auto'&&ansicht!=='tafel')melde('Tipp: Unter „Taktiktafel“ siehst du die Laufwege');zeichneAlles();});
+  $('ansichtFeld').addEventListener('click',()=>{ansicht='feld';$('ansichtFeld').setAttribute('aria-pressed','true');$('ansichtTafel').setAttribute('aria-pressed','false');zeichneFeld();});
+  $('ansichtTafel').addEventListener('click',()=>{ansicht='tafel';$('ansichtTafel').setAttribute('aria-pressed','true');$('ansichtFeld').setAttribute('aria-pressed','false');zeichneFeld();});
+  // Stärke im Vergleich
+  function staerke(){const mw=g=>{const l=FORM[formation].map(([r],i)=>[GRUPPE(r),SP[elf[i]].st+SP[elf[i]].form]).filter(([gg])=>g.includes(gg)).map(x=>x[1]);return l.reduce((a,b)=>a+b,0)/l.length;};
+    const bonus=(ausr-2)*1.2,wir={Angriff:mw(['ST'])+bonus,Mittelfeld:mw(['MF']),Abwehr:mw(['AB','TW'])-bonus},die={Angriff:67,Mittelfeld:66,Abwehr:65};
+    const row=k=>{const a=wir[k],b=die[k],p=Math.round(100*a/(a+b));return `<span>${k}</span><span class="b2"><span style="width:${p}%"></span><span style="width:${100-p}%"></span></span><span class="w" style="color:#3f8a1f">${Math.round(a)}</span><span class="w" style="color:#2c5aa0">${b}</span>`;};
+    $('staerke').innerHTML=['Angriff','Mittelfeld','Abwehr'].map(row).join('');
+    const ges=(wir.Angriff+wir.Mittelfeld+wir.Abwehr)/3,pa=Math.round(100*ges/(ges+66));
+    $('vergleichA').innerHTML=`<span>Wolfsburg ${Math.round(ges)}</span><span class="balken"><span style="width:${pa}%"></span><span style="width:${100-pa}%"></span></span><span>66 Magdeburg</span>`;}
+  function schuetzen(){const best=(f)=>SP.filter(x=>elf.includes(x.id)).sort((a,b)=>f(b)-f(a))[0];const e=best(x=>(x.p==='ST'?6:0)+x.st),fr=best(x=>(x.p==='MF'?4:0)+x.st);
+    $('schuetzen').innerHTML=[['Elfmeter',e.kurz],['Ecken',fr.kurz],['Freistöße',fr.kurz]].map(([t,n])=>`<div>${t}<b>${n}</b></div>`).join('');}
+  function zeichneAlles(){zeichneListe();zeichneFeld();staerke();schuetzen();}
+  zeichneAlles();
+
+  // Wechsel der Bildschirme (auch über #aufstellung und #hauptbildschirm)
+  function zeige(w){$('schirmA').hidden=w!=='A';$('schirmB').hidden=w!=='B';const ziel=w==='B'?'#aufstellung':'#hauptbildschirm';if(location.hash!==ziel)history.replaceState(null,'',ziel);}
+  $('zumBuero').addEventListener('click',()=>zeige('A'));
+  window.addEventListener('hashchange',()=>zeige(location.hash==='#aufstellung'?'B':'A'));
+  zeige(location.hash==='#aufstellung'?'B':'A');
+  let tag=17;const W=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  document.querySelectorAll('.weiter').forEach(b=>b.addEventListener('click',()=>{if(tag>=23){melde('Für die Studie endet die Woche hier');return;}tag++;$('tagZahl').textContent=tag;document.querySelector('.kal b').textContent=W[new Date(2026,7,tag).getDay()].toUpperCase();
+    document.querySelectorAll('.tag').forEach((t,i)=>t.classList.toggle('heute',i===tag-17));melde(tag===23?'Spieltag! Anpfiff gegen Magdeburg':'Training: Der Co-Trainer leitet die Einheit');}));
+})();
+</script>

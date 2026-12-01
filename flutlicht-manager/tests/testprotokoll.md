@@ -52,6 +52,21 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Look-Studie „Bildschirme“ als Vorlage für W5c13, 1.12.2026 nachts (Wunsch des Nutzers: „mach das Beste draus“)
+
+`konzepte/look-hell/bildschirme.html` (im Browser öffnen; die Kachelbilder kommen aus `bilder/kacheln`, die Schriften von Google Fonts). Zwei Bildschirme mit fester Bühne 1280×720, ohne Scrollen der Seite, mit Beispielwerten Wolfsburg 2026/27:
+- **Hauptbildschirm** (K35c §9 und §10):
+  - Leiste oben: Abreißkalender, Kasse mit Geldbündel und Eintrittsregler (mit geschätzten Fans), Meldungsfeld mit Blättern und Post-Zahl, Trainergesicht mit Lizenz, Wappen, AUTO mit Schalter „Stab hilft“, großer Knopf „Tag beenden“.
+  - Links: nächstes Spiel (Wappen, Stärkevergleich, Form als Punkte), die Woche mit Symbolen (Training, frei, Spiel) und der Ausblick auf vier Wochen mit „kein Spiel“, darunter die Lizenz als Weg mit Aufgaben.
+  - Rechts: Kachelraster 7×3 mit KI-Bildern und Zeichnungen. Gesperrte Kacheln blass, mit Schloss, ohne Bewegung. Band „Fenster offen bis 1.9.“ an Transfers, Zahl an Presse.
+  - Unten: Papierkorb und Leiste mit weiteren Funktionen. „Kachelwand anpassen“ macht die Kacheln beweglich (tauschen, in den Papierkorb, aus der Leiste holen), gemerkt im Browser.
+- **Aufstellung & Taktik** (ein Bildschirm):
+  - Links: Kader als kompakte Liste (Position, Name, Stärke, Form als Pfeil, Frische als Balken), Startelf, Bank, nicht im Kader. Die Liste scrollt in ihrem Rahmen.
+  - Mitte: Spielfeld zum Ziehen (Spieler tauschen, von der Liste aufs Feld), umschaltbar auf eine **Taktiktafel** mit Kreidepfeilen je Spielweise und einem Merksatz. Darunter Stärke im Vergleich (Angriff, Mittelfeld, Abwehr gegen den Gegner) und die Schützen.
+  - Rechts: sechs Formationen als kleine Bilder, Ausrichtung und Einsatz als große Schalter, Spielweise mit Symbolen, dazu AUTO.
+  - Kopf: „◀ Büro“, nächster Gegner, „AUTO: Co-Trainer stellt auf“, „Beste Elf“, „Tag beenden“. Wer selbst zieht, schaltet AUTO ab.
+- **Bitte:** W5c13 nach diesem Muster bauen, zuerst Aufstellung und Taktik, dann das Büro. Werte und Regeln der Studie sind nur Anzeige: Stärkevergleich und Eintrittsschätzung bitte aus dem Spiel nehmen, nicht aus der Studie.
+
 ## Runde 3 des Nutzers, 1.12.2026 spätabends: ein Bildschirm je Ansicht (K35c §9, W5c13)
 
 Der Nutzer zur Taktik: „endloses Scrollen“. Er hat fünf Bildschirmfotos aus BMH geschickt, ausdrücklich „nicht kopieren, nur als Anregung“: „Alles hat auf eine Seite gepasst.“ Dazu: AUTO-Knöpfe waren gut.
