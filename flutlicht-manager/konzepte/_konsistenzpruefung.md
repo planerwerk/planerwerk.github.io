@@ -3533,3 +3533,16 @@ Bereich 6c5fbeb..4807aec. Keine Abstürze, Pfade in der App stimmen, Regex in of
 | HL4 | Kommentar der Spielergesichter fälschlich auf W5e13 umbenannt. | ✅ behoben (W5e5) |
 | HL5 | PLAN nannte 21 statt 23 Kacheln. | ✅ behoben |
 | HL6 | K39 und Protokoll widersprachen sich beim Rauchtest. | ✅ behoben: Anmerkung des Laufs gelesen, 159 Prüfungen ohne Problem |
+
+## HM. Prüfung der echten Spielerdaten, K35c D1/D2 (1. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Commit 34ea402. Keine Namenskonflikte (`p.seit` ist richtig gemieden), kein zusätzlicher oder fehlender Zufallswurf, `echtFaktor` sicher ohne Daten, Rauchtest sollte bestehen (im Bau dann 165 Prüfungen ohne Problem).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HM1 | Mittel: Zufriedenheit (Vertrag), Gehaltsneid, Berater, Forderungen und Verlängerungen messen weiter an `salaryFor(p.str)`. Umverteilte Spieler wären sofort „unterbezahlt“, Svanberg fiele nach einer Saison aufs alte Gehalt zurück. | ✅ behoben: `marktGehalt(p)` mit dem Gehaltsfaktor vom Start (`p.gf`), der wie der Marktwert je Saison halb so stark wird; in kabine, karten, vertraege, computer, transfers und extDemand |
+| HM2 | Beidfüßige Torhüter bekamen das Merkmal beidfuessig, auch ohne freien Platz. | ✅ behoben: nur AB, MF, ST und mit freiem Platz |
+| HM3 | „Im Verein seit“ zeigte nach Verkauf und Rückkehr das alte Datum. | ✅ behoben: nur ohne Wechsel im Spiel (`p.seit` leer) |
+| HM4 | Grau wurde bei vorhandenem Aussehen ohne Wert nicht gewürfelt. | ✅ behoben |
+| HM5 | `jungeEchte` hing am echten statt am Listenalter (heute ohne Wirkung). | ✅ behoben |
+| HM6 | Die Rohdaten (CSV) kämen in den Installer. | ✅ behoben: `desktop/kopieren.js` lässt *.csv weg. Offen: Das Repository ist öffentlich, die Daten liegen damit schon im Netz (dem Nutzer gemeldet) |

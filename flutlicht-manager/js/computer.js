@@ -144,14 +144,14 @@ function kiWechsel(p,b,preis,art){const av=istAusland(p)?avVon(p.team):null,von=
   // Kauf im Ausland (K32 §7): Die Ablöse geht ins Ausland, der Spieler zieht aus dem Pool in die Ligen (ausDemAusland, wie bei deinen Käufen dort)
   if(av){const avId=av.id;if(b.id===S.my)money('Transfers',-preis);else b.cash-=preis;S.offers=S.offers.filter(o=>o.pid!==p.id);ausDemAusland(p,b.id);
     news(`Wechsel perfekt: ${p.n} kommt für ${fmt(preis)} von ${av.name} aus dem Ausland zu ${b.name}.`,'tr');
-    p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=salaryFor(p.str);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);statTransfer(p,preis,avId,b.id);return;}
+    p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);statTransfer(p,preis,avId,b.id);return;}
   if(von){if(b.id===S.my)money('Transfers',-preis);else b.cash-=preis;
     if(von.id===S.my){money('Transfers',preis);vertragEnde(p);}else von.cash+=preis;
     kabineAbgang(p,von.id);S.offers=S.offers.filter(o=>o.pid!==p.id);news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} von ${von.name} zu ${b.name}.`,'tr');
     if(art==='stern'&&b.id!==S.my&&von.id!==S.my&&S.teams[S.my]&&b.lg===myT().lg)news(`Konkurrent rüstet auf: ${b.name} holt mit ${p.n} einen Star für ${fmt(preis)}. Die Zeitungen fragen, was du dagegenhältst.`,'tr'); /* K31 §8, K31c: nur Meldung, deine Liga */
     bezAendern(von.id,b.id,RBZ.anlass.kiWechsel,`Transfer ${p.n}`);} // zum Listenpreis, also fair (K17 §12 Nr. 8, U12c)
   else if(b.id===S.my)stabMeldung(`Der Verein hat den vereinslosen ${p.n} verpflichtet.`);
-  p.team=b.id;p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=salaryFor(p.str);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);
+  p.team=b.id;p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);
   if(von)statTransfer(p,preis,von.id,b.id);} // Rekordtransfer und Vereinsrekorde (K34 §5.6, U13)
 
 // ---------- Leihen unter Computer-Vereinen (K31 §5.9, U11d1) ----------
@@ -211,7 +211,7 @@ function kiVorstandSaison(){const V=RCV.vorstand;S.teams.forEach(t=>{if(t.id===S
 function planAuffuellen(t,P,liste){const Z=RS,F=RCV.fuellen,base=grundStaerke(t.rep),neu=[];
   RCV.gruppen.forEach(g=>{const G=P.gr[g];for(let have=G.l.length;have<G.soll&&liste.length<RM.kaeufer.kaderMax;have++){
       const fa=S.pl.filter(p=>p.team===-1&&planGruppe(p)===g&&p.str<=base+F.vereinslosBis).sort((a,b)=>b.str-a.str||a.id-b.id)[0];let p;
-      if(fa&&R()<F.vereinslosChance){p=fa;p.team=t.id;p.list=0;p.ask=0;p.ct=riA(Z.vertrag.jahre);p.sal=salaryFor(p.str);p.seit=absTag(S.tag);p.abl=0;}
+      if(fa&&R()<F.vereinslosChance){p=fa;p.team=t.id;p.list=0;p.ask=0;p.ct=riA(Z.vertrag.jahre);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=0;}
       else{const grob=RCV.grob[g],w={};Object.keys(RP.positionen[grob]).forEach(k=>{if(RCV.gruppeVon[k]===g)w[k]=RP.positionen[grob][k];});
         p=addP(mkPlayer({pos:grob,fp:waehleGewichtet(w),age:riA(Z.auffuellAlter),str:Math.round(base-Z.auffuellAbschlag+riA(Z.auffuellStreuung)),team:t.id}));}
       neuzugang(p,t.id);liste.push(p);neu.push(p);}});
@@ -223,14 +223,14 @@ function vertragChance(p,P){const V=RCV.vertrag,r=P?P.rang.get(p.id):null;if(!r)
   if(V.wichtig.includes(r))return V.altAb&&p.age>=V.altAb?V.chanceAlt:V.chanceWichtig;return r==='ergaenzung'&&p.age<V.ergaenzungBis?V.ergaenzung:V.sonst;} // ab altAb seltener (T1.3)
 // Gehalt bei einer Verlängerung im Gehaltsrahmen (K23d, Lauf 22, vorläufig): Passt die Erhöhung auf das Gehalt nach Stärke in den Rahmen des Vereins (oder sinkt
 // das Gehalt), gilt das neue. Sonst bietet der Verein nur das alte, und der Spieler bleibt mit vertrag.ohneErhoehung (ein Wurf), sonst null: Er geht ablösefrei.
-function verlaengerGehalt(p){const t=S.teams[p.team],neu=salaryFor(p.str);if(!t||neu<=p.sal||rahmenErlaubt(t,neu-p.sal))return neu;return R()<RCV.vertrag.ohneErhoehung?p.sal:null;}
+function verlaengerGehalt(p){const t=S.teams[p.team],neu=marktGehalt(p);if(!t||neu<=p.sal||rahmenErlaubt(t,neu-p.sal))return neu;return R()<RCV.vertrag.ohneErhoehung?p.sal:null;}
 // Früh verlängern: Von Oktober bis Dezember bindet ein Verein jede Woche mit 15 % die Spieler mit auslaufendem Vertrag, die er braucht,
 // bevor ab dem 1. Januar andere Vereine (und du) ihnen einen Vorvertrag geben dürfen (K21 §4.3). Laufzeit und Gehalt wie beim Saisonwechsel.
 function kiVertraegeFrueh(kader){const V=RCV.vertrag,F=V.frueh,k=mmtt(S.tag);if(S.phase!=='play'||k<F.von||k>F.bis)return;
   S.teams.forEach(t=>{if(!aktiv(t)||!stabMacht(t.id,'vertraege'))return;const sq=kader.get(t.id)||[],P=kaderplan(t,sq);
     sq.forEach(p=>{if(p.ct!==1||p.wech||p.leihe||p.zwP||!V.wichtig.includes(P.rang.get(p.id))||(V.altAb&&p.age>=V.altAb)||R()>=F.chance)return; // ab altAb nicht früh (T1.3)
-      {const neu=salaryFor(p.str);if(neu>p.sal&&!rahmenErlaubt(t,neu-p.sal))return;} // über dem Gehaltsrahmen keine frühe Verlängerung, erst beim Saisonwechsel (verlaengerGehalt)
-      p.ct=1+riA(RS.vertrag.jahre);p.sal=salaryFor(p.str);delete p.lk;delete p.lkAlt; /* neuer Vertrag ersetzt den gekürzten (Prüfung GO1) */ /* vom Verein geschlossen: übliche Ligaklausel (K21 §12 Nr. 20) */if(t.id===S.my)stabMeldung(`Der Verein hat den Vertrag von ${p.n} vorzeitig verlängert (bis Juni ${S.season+p.ct}).`);});});}
+      {const neu=marktGehalt(p);if(neu>p.sal&&!rahmenErlaubt(t,neu-p.sal))return;} // über dem Gehaltsrahmen keine frühe Verlängerung, erst beim Saisonwechsel (verlaengerGehalt)
+      p.ct=1+riA(RS.vertrag.jahre);p.sal=marktGehalt(p);delete p.lk;delete p.lkAlt; /* neuer Vertrag ersetzt den gekürzten (Prüfung GO1) */ /* vom Verein geschlossen: übliche Ligaklausel (K21 §12 Nr. 20) */if(t.id===S.my)stabMeldung(`Der Verein hat den Vertrag von ${p.n} vorzeitig verlängert (bis Juni ${S.season+p.ct}).`);});});}
 
 // ---------- Woche (montags im Markt-Strom, aufgerufen aus market in js/ablauf.js) ----------
 // 1. Transferliste aller Vereine nach den Verkaufsregeln (auch außerhalb der Fenster, damit du sie siehst).

@@ -15,7 +15,7 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const A=AUSSEHEN,reg=A.regionen[gesichtRegion(p.nat)]||A.regionen.welt,u=m=>gesichtWurf(p,m),r=(m,a,b)=>+(a+(b-a)*u(m)).toFixed(1),alter=p.age||25;
   const ea=Array.isArray(p.aus)?p.aus:null,ew_=i=>ea&&ea[i]!=null?ea[i]:null; // echtes Aussehen (K35c D2)
   const hi=ew_(0)!=null?clamp(ew_(0),0,A.haut.length-1):gesichtWahl(u('haut'),reg.haut),haut=A.haut[hi],hautD=gesichtMisch(haut,0.14),linie=gesichtMisch(haut,0.38);
-  const kahlEcht=ew_(1)===-1,grau=ea?ew_(2)===1:alter>=A.grauAb&&u('grau')<(alter-A.grauAb+1)*A.grauJeJahr,haarW=gesichtWahl(u('haar'),reg.haar);
+  const kahlEcht=ew_(1)===-1,grau=ew_(2)!=null?ew_(2)===1:alter>=A.grauAb&&u('grau')<(alter-A.grauAb+1)*A.grauJeJahr,haarW=gesichtWahl(u('haar'),reg.haar);
   const haar=grau?A.grau:A.haar[ew_(1)!=null&&ew_(1)>=0?clamp(ew_(1),0,A.haar.length-1):haarW];
   const braueF=ew_(4)!=null?[A.haar[0],A.haar[2],A.haar[5],A.haar[6]][ew_(4)]||haar:haar; // Braue schwarz, braun, blond, rot
   const tm=p.team>=0&&p.team<1000&&S.teams[p.team]?S.teams[p.team].col:'#5a6b85';

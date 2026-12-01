@@ -3,7 +3,7 @@
 const fs=require('fs');const path=require('path');
 const quelle=path.resolve(__dirname,'..'),ziel=path.join(__dirname,'spiel');
 fs.rmSync(ziel,{recursive:true,force:true});fs.mkdirSync(ziel,{recursive:true});
-const nimm=['index.html','css','js','daten','schrift','bilder'],ohne=/\.(pl|md)$/;
+const nimm=['index.html','css','js','daten','schrift','bilder'],ohne=/\.(pl|md|csv)$/; // ohne Rohdaten wie daten/quellen/*.csv (Prüfung HM6)
 let n=0;
 function kopiere(von,nach){const st=fs.statSync(von);
   if(st.isDirectory()){fs.mkdirSync(nach,{recursive:true});for(const x of fs.readdirSync(von))kopiere(path.join(von,x),path.join(nach,x));return;}

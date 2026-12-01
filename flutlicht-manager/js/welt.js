@@ -2,6 +2,9 @@
 const rname=()=>pick(VORNAMEN)+' '+pick(NACHNAMEN);
 const salaryFor=s=>{const g=RP.gehalt;return Math.round(g.basis*Math.exp(g.steigung*(s-g.mitte))/g.runden)*g.runden;};
 // Echte Daten (K35c D1/D2, RW.echteDaten): Faktor echt/Modell für den Marktwert, in der Startsaison voll, danach je Saison schwächer
+// Marktgehalt (Prüfung HM1): Bezug für Zufriedenheit, Forderungen und Verlängerungen. Bei echten Spielern mit dem Gehaltsfaktor vom Start (p.gf), der wie der Marktwert je Saison schwächer wird.
+const gehaltFaktor=p=>{const E=RW.echteDaten,M=E&&E.marktwert;return p.gf&&M&&E.gehalt&&E.gehalt.an&&S?Math.pow(p.gf,Math.pow(M.halbwert,Math.max(0,S.season-(p.mwS!=null?p.mwS:S.season)))):1;};
+const marktGehalt=p=>{const f=gehaltFaktor(p),g=salaryFor(p.str);return f===1?g:Math.round(g*f/RP.gehalt.runden)*RP.gehalt.runden;};
 const echtFaktor=p=>{const M=RW.echteDaten&&RW.echteDaten.marktwert;return p.mwf&&M&&M.an&&S?Math.pow(p.mwf,Math.pow(M.halbwert,Math.max(0,S.season-(p.mwS!=null?p.mwS:S.season)))):1;};
 function value(p){const m=RP.marktwert,s=p.age<m.jungUnter?p.str*m.staerkeAnteil+Math.max(p.str,p.pot)*m.talentAnteil:p.str;let v=m.basis*Math.exp(m.steigung*(s-m.mitte));const a=p.age,f=m.alter.find(x=>a<=x[0]);v*=f?f[1]:m.alterSonst;if(p.ww>=3)v*=RKA.wechsel.abloese;if(p.ehj!=null&&S.season-p.ehj<=1)v*=1+RSTAT.ehrung.marktwert;if(p.lspZ!=null&&lsAn()&&absTag(S.tag)-p.lspZ<=RWB.laenderspiele.marktwert.tage)v*=1+RWB.laenderspiele.marktwert.plus; /* Nationalspieler (K13h, nur mit Länderspielen) */v*=echtFaktor(p); /* echter Marktwert als Start (K35c D1) */return Math.max(m.minimum,Math.round(v/m.runden)*m.runden);} // offizieller Wechselwunsch: Ablöse −10 % (K14 §5.4)
 function sternZahl(p){const d=p.pot-p.str,st=RP.sterne;return d>=st[0]?4:d>=st[1]?3:d>=st[2]?2:1;}
@@ -9,7 +12,7 @@ function sternZahl(p){const d=p.pot-p.str,st=RP.sterne;return d>=st[0]?4:d>=st[1
 function stars(p){const n=clamp(sternZahl(p)+sternFehler(p),1,4);return '★★★★'.slice(0,n)+'☆☆☆☆'.slice(n);}
 const teamLevel=tid=>{const s=squad(tid).map(p=>p.str).sort((a,b)=>b-a).slice(0,RP.niveauSpieler);return s.length?s.reduce((a,b)=>a+b,0)/s.length:RP.niveauLeer;};
 function askPrice(p){return forderung(p);} // Forderung des Vereins nach dem Vereinswert (K19 §5.1, U10a), mit dem Stand der Verhandlung
-const extDemand=p=>{const g=RM.gehalt;return Math.round(salaryFor(p.str)*(g.basis+p.seed*g.zufall)*(p.age>=g.altAb?g.altFaktor:1)/1000)*1000;};
+const extDemand=p=>{const g=RM.gehalt;return Math.round(marktGehalt(p)*(g.basis+p.seed*g.zufall)*(p.age>=g.altAb?g.altFaktor:1)/1000)*1000;};
 // Kreditrahmen, Startkonto und Werbung wachsen seit K23c mit e^(steigung × (Ansehen − mitte)), wie die Einnahmen der echten Vereine
 const kreditRahmen=t=>{const K=RF.kreditRahmen;return Math.round(K.basis*Math.exp(K.steigung*(t.rep-K.mitte))/K.runden)*K.runden*(t.id===S.my?stufe().kredit:1);};
 const startKonto=rep=>{const K=RW.konto;return Math.round(K.basis*Math.exp(K.steigung*(rep-K.mitte))/K.runden)*K.runden;};
@@ -108,14 +111,15 @@ const datumAusIso=g=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(g||'');return m?`${m
 const alterAusGeburt=(g,jahr)=>{const[y,m,t]=String(g).split('-').map(Number);return jahr-y-(m>7||(m===7&&t>1)?1:0);}; // Alter am 1. Juli der Saison
 function echteDatenSetzen(p,d,E){const[geb,cm,fuss,seit,bis,mw,aus,fp]=d;
   if(geb)p.geb=geb;if(cm)p.cm=cm;if(seit){p.imV=seit;p.imVT=p.team;} // nur Anzeige (Spielerkarte), „im Verein seit“ nur beim selben Verein. Nicht p.seit: das ist der Tag des Wechsels im Spiel (vertraege.js)
-  if(E.fuss&&(fuss==='R'||fuss==='L'))p.fuss=fuss;else if(E.fuss&&fuss==='B'&&RP.merkmaleWirksam.includes('beidfuessig')){p.mk=p.mk||{};p.mk.beidfuessig=1;}
+  const BF=RP.merkmale.beidfuessig; /* beidfüßig nur, wo es das Merkmal gibt (nicht Torwart) und ein Platz frei ist (Prüfung HM2) */
+  if(E.fuss&&(fuss==='R'||fuss==='L'))p.fuss=fuss;else if(E.fuss&&fuss==='B'&&RP.merkmaleWirksam.includes('beidfuessig')&&BF&&BF.g.includes(p.pos)&&Object.keys(p.mk||{}).length<platzStaerken(p)){p.mk=p.mk||{};p.mk.beidfuessig=1;}
   const P=E.position;if(P&&P.an&&fp){const f=RP.positionen[p.pos]&&RP.positionen[p.pos][fp]!=null?fp:(P.ersatz[p.pos]||{})[fp];if(f)p.fp=f;} // nach den Würfeln: Zufall der Welt bleibt gleich
   if(E.vertrag&&bis)p.ct=clamp(+String(bis).slice(0,4)-S.season,1,E.vertragMax); // Vertrag bis 30.6.2029 in der Saison 2026/27: noch 3 Jahre
   if(E.aussehen&&aus)p.aus=aus;
   const M=E.marktwert;if(M&&M.an&&mw){const m=value(p);if(m>0){p.mwf=+clamp(mw/m,M.min,M.max).toFixed(3);p.mwS=S.season;}}}
 // Gehälter der echten Spieler eines Vereins nach dem Marktwert gewichten, Summe wie im Modell (RW.echteDaten.gehalt)
 function echteGehaelter(l,E){const G=E.gehalt;if(!G||!G.an||!l.length)return;const vor=l.reduce((s,p)=>s+p.sal,0),roh=l.map(p=>p.sal*Math.pow(p.mwf||1,G.anteil)),nach=roh.reduce((s,x)=>s+x,0);if(!nach)return;
-  l.forEach((p,k)=>{p.sal=Math.max(RP.gehalt.runden,Math.round(roh[k]*vor/nach/RP.gehalt.runden)*RP.gehalt.runden);});}
+  l.forEach((p,k)=>{p.sal=Math.max(RP.gehalt.runden,Math.round(roh[k]*vor/nach/RP.gehalt.runden)*RP.gehalt.runden);const g=salaryFor(p.str);if(g>0&&p.sal!==g){p.gf=+(p.sal/g).toFixed(3);if(p.mwS==null)p.mwS=S.season;}});} // p.gf: Bezug fürs Marktgehalt (Prüfung HM1)
 const lgIds=lg=>S.teams.filter(t=>t.lg===lg).map(t=>t.id);
 const grundStaerke=rep=>RW.grund.basis+rep*RW.grund.jeAnsehen;
 function buildWorld(seed){const W=RW;
@@ -129,7 +133,7 @@ function buildWorld(seed){const W=RW;
     const real=KADER[c.kurz]||[], base=grundStaerke(c.ansehen), quota=real.length>=W.kaderVollAb?W.sollVoll:W.sollDuenn, st=W.stammplaetze, have={TW:0,AB:0,MF:0,ST:0};
     const E=W.echteDaten||{},tmV=E.an&&typeof TM_SPIELER!=='undefined'&&TM_SPIELER[c.kurz]||{},echte=[]; // echte Daten (K35c D1/D2), sonst wie vorher
     real.forEach(([n,pos,age,str,nat])=>{const d=tmV[n],a=E.alter&&d&&d[0]?alterAusGeburt(d[0],S.season):age; /* gleich viele Würfe wie ohne Daten, Zufall der übrigen Welt bleibt gleich */
-      const p=mkPlayer({n,pos,age:a,str,team:i,nat});if(a<=W.jungeEchte.bisAlter)p.pot=str+riA(W.jungeEchte.talent);addP(p);have[pos]++;if(d){echteDatenSetzen(p,d,E);echte.push(p);}});
+      const p=mkPlayer({n,pos,age:a,str,team:i,nat});if(age<=W.jungeEchte.bisAlter)p.pot=str+riA(W.jungeEchte.talent);addP(p);have[pos]++;if(d){echteDatenSetzen(p,d,E);echte.push(p);}});
     echteGehaelter(echte,E);
     for(const pos in quota)for(let k=have[pos];k<quota[pos];k++){const starter=k<st[pos];addP(mkPlayer({pos,age:riA(W.ersatzAlter),str:Math.round(starter?base+riA(W.stammStreuung):base-W.ersatzAbschlag+riA(W.ersatzStreuung)),team:i}));}
     const N=W.nachwuchs;if(real.length<N.wennUnter)for(let k=0;k<N.anzahl;k++){const p=mkPlayer({pos:pick(N.positionen),age:riA(N.alter),str:Math.round(base-N.abschlag+riA(N.streuung)),team:i});p.pot=Math.round(base+riA(N.talent));addP(p);}
