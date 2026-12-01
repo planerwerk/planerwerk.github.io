@@ -265,6 +265,19 @@ Der Nutzer hat den neuen Stand gespielt und zur Spielerkarte eines eigenen Stamm
 
 ### W5c11 Spielerkarte, Runde 2 (N27, N29, N30, N31), Priorität 1
 
+✅ **Gebaut am 2.12.** (popolupo, vorläufig, mit Bildschirmfotos geprüft):
+- **Schlösser statt Lizenz-Sätzen:** Ein 🔒 neben der Überschrift (Profil, Stimmung, Vertrag) oder neben „Rolle“, der Satz steht nur beim Überfahren (`lzSchloss`). Gesperrte Transferkarten bei fremden Spielern fallen ganz weg.
+- „Gerade nichts zu lernen“ ist weg, „Lernplätze 0/6“ ist eine Marke, „lernt … 40 %“ ebenso.
+- **Stimmung:**
+  - ein Gesicht in Grün, Gelb oder Rot mit „gute, gemischte oder schlechte Stimmung“;
+  - darunter „▲ steigt“, „▶ bleibt“ oder „▼ sinkt“ als Richtung zum internen Ziel;
+  - der Wechselwunsch als farbige Marke;
+  - bis zu drei Gründe als Marken mit ▲ oder ▼ (Spielzeit, Erfolg, Form, Vertrag, Trainer, Umfeld), der Satz dazu im Hinweis;
+  - kein Balken mit Ziel-Marke mehr.
+- „Rolle: Ergänzung“ und, wenn es abweicht, „sieht sich als Stammspieler“ stehen in einer Zeile. „Pflichtspiele“ steht jetzt im Profil. Freunde und Rivalen sind Marken.
+- „Gespräch führen“ zeigt die Gespräche der Woche und die Glaubwürdigkeit als Marke daneben.
+- **N30:** Häkchen (Tribüne, Bank), Kaderrolle, Umschulung und Pate zeichnen die Karte neu, ohne nach oben zu springen (`openPHalten`).
+
 - **Ein Satz höchstens, sonst Symbol.** Hinweise, wer etwas bis zu welcher Lizenz führt, erscheinen als kleines Schloss neben der Überschrift, der Satz nur beim Überfahren mit der Maus. Sätze ohne Inhalt („Gerade nichts zu lernen“, „0 von 5 belegt“) fallen weg oder werden ein Symbol mit Zahl.
 - **Stimmung neu (N31).** Der Spieler sieht ein Gesicht in der Farbe der Stimmung (rot, gelb, grün) mit Pfeil für die Richtung (steigt, bleibt, sinkt). Daneben stehen bis zu drei Gründe als Symbole mit Plus oder Minus (Einsatzzeit, Rolle, Kapitän, Urlaub, Vertrag, Umfeld), der Satz dazu nur beim Überfahren. Der Zielwert der Mechanik (`zielStimmung`) bleibt intern. Er erklärt nur, wohin sich die Stimmung bewegt, und das zeigt der Pfeil. Kein Balken mit Ziel-Marke, keine Farbbänder darunter.
 - **Ordnung der Karte:** Rolle („Stammspieler“) und „Sieht sich als“ in einer Zeile, nur wenn sie sich unterscheiden mit Hinweis. „Profi-Pflichtspiele“ gehört zu Profil oder Leistung, nicht zur Stimmung. Wechselwunsch als Stufe mit Symbol (zufrieden, grummelt, will reden, will weg).

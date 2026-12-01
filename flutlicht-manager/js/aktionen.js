@@ -29,8 +29,8 @@ function eigeneVorlageSpeichern(){if(!darf('vorlage','vorlage'))return;const w={
 // Spielverlegung beantragen (K13 §13, K13d): Lizenzbereich verlegung, Gründe und neuer Termin in wettbewerbe.js
 function spielVerlegen(){if(!darf('verlegung'))return;const g=spielVerlegenLauf();if(g){toast(g);return;}save();render();}
 function eigeneVorlageLoeschen(k){if(!darf('vorlage','vorlage'))return;eigeneVorlageLoeschenLauf(k);save();render();}
-function setUmschulung(id,pos){if(!darf('umschulung','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(!pos){p.um=null;save();openP(id);return;}
-  const grund=umschulungGrund(p,pos);if(grund){toast(grund);openP(id);return;}
+function setUmschulung(id,pos){if(!darf('umschulung','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(!pos){p.um=null;save();openPHalten(id);return;}
+  const grund=umschulungGrund(p,pos);if(grund){toast(grund);openPHalten(id);return;}
   if(!p.ls&&!p.um&&squad(S.my).filter(x=>x.ls||x.um).length>=lernPlaetze(S.my)){const frei=squad(S.my).filter(x=>x.ls&&!x.ls.selbst&&!x.um).sort((a,b)=>a.ls.f-b.ls.f)[0];
     if(!frei){toast(`Alle ${lernPlaetze(S.my)} Einzeltrainingsplätze sind mit deinen eigenen Zielen belegt.`);openP(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}
   p.um=pos;save();openP(id);}
@@ -154,11 +154,13 @@ function setKaderrolle(id,k){if(!darf('kaderrollen','kaderrolleOderVersprechen')
   if(k==='pokal'&&!imPokal(S.my)){toast('Ihr seid nicht mehr im Pokal.');return;}
   const alt=kaderRolle(p);if(k&&KR_STUFE[k])p.kr=k;else delete p.kr;
   if((alt==='pokal')!==(kaderRolle(p)==='pokal'))p.ea=erwartungEinsatz(p); // Rolle „spielt im Pokal“ misst nur Pokalspiele: Die Einsatzzeit beginnt bei der neuen Erwartung
-  save();openP(id);render();}
+  save();render();openPHalten(id);}
 // Tribüne (K14 §12): Der Spieler kommt nicht in den Spieltagskader, bis du es zurücknimmst. Etablierte nehmen das übel.
-function setTribuene(id){if(!darf('aufstellung'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(p.trib)delete p.trib;else{p.trib=1;delete p.bankF;if(S.lineup)S.lineup=S.lineup.map(x=>x===id?null:x);}save();openP(id);render();}
+// Spielerkarte neu zeichnen, ohne nach oben zu springen (K35c W5c11, N30)
+function openPHalten(id){const a=ovEl.querySelector&&ovEl.querySelector('.ov'),y=a?a.scrollTop:0;openP(id);const b=ovEl.querySelector&&ovEl.querySelector('.ov');if(b)b.scrollTop=y;}
+function setTribuene(id){if(!darf('aufstellung'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(p.trib)delete p.trib;else{p.trib=1;delete p.bankF;if(S.lineup)S.lineup=S.lineup.map(x=>x===id?null:x);}save();render();openPHalten(id);}
 // Fest auf die Bank (K05 §3.2, K05e): Steht er nicht in der Startelf, sitzt er auf der Bank (engine.js bankWaehlen), die übrigen Plätze füllt der Co-Trainer. Schließt die Tribüne aus.
-function setBankFest(id){if(!darf('aufstellung'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(p.bankF)delete p.bankF;else{p.bankF=1;delete p.trib;}save();openP(id);render();}
+function setBankFest(id){if(!darf('aufstellung'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(p.bankF)delete p.bankF;else{p.bankF=1;delete p.trib;}save();render();openPHalten(id);}
 function setKapitaen(v){if(!darf('kapitaen'))return;const t=myT(),id=+v,neu=PIX.get(id);if(!neu||neu.team!==S.my||id===t.kap)return;const alt=PIX.get(t.kap),K=RKA.kapitaen,f=S.kapFrei;
   const frei=f?(f.s===S.season&&S.tag<=f.bis):(S.season===RW.startSaison&&S.tag<=14);
   if(alt&&alt.team===S.my&&!frei){stimmungAendern(alt,K.absetzen);freundeVon(alt).forEach(q=>{if(q.team===S.my)stimmungAendern(q,K.absetzenFreunde);});news(`${alt.n} ist nicht mehr Kapitän und enttäuscht. Neuer Kapitän: ${neu.n}.`,'bad');}
@@ -196,7 +198,7 @@ function zweiteAufruecken(id){if(!darf('zweitekader'))return;const p=PIX.get(id)
   if(squad(S.my).length>=RM.kaderMax){toast(`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`);return;}zweiteHoch(p);news(`Aus der Zweiten: ${p.n} (${p.pos}, ${p.age}) rückt in den Profikader auf. Talent ${stars(p)}.`,'good');save();closeOv();render();}
 function zweiteVerkaufen(id){if(!darf('zweitekader'))return;const p=PIX.get(id);if(!istZweite(p)||!zweiteKader().includes(p)||p.age<RZ.verkauf.ab)return;if(!zweiteVerkauf(p)){toast('Kein Profiverein zahlt für ihn.');return;}save();closeOv();render();}
 function setPate(id,mid){if(!darf('pate'))return;const p=PIX.get(id),m=mid?PIX.get(+mid):null,P=RJ.pate;if(!p||p.team!==S.my||p.age>P.bisAlter)return;
-  if(!m)delete p.pate;else{if(m.team!==S.my||m===p||!hatEig(m,'mentor')||patenkinder(m).filter(q=>q!==p).length>=P.jeMentor)return;p.pate=m.id;}save();openP(id);render();}
+  if(!m)delete p.pate;else{if(m.team!==S.my||m===p||!hatEig(m,'mentor')||patenkinder(m).filter(q=>q!==p).length>=P.jeMentor)return;p.pate=m.id;}save();render();openPHalten(id);}
 // Scouting (K18): Spieler beobachten lassen, Suchauftrag starten und beenden
 function beobachten(pid){{const q=PIX.get(pid);if(!darf('beobachten')||(q&&istAusland(q)&&!darf('ausland')))return;}const sc=document.getElementById('scsel'),wo=document.getElementById('scwo');if(!sc)return;const f=beobachtenLauf(pid,+sc.value,+(wo?wo.value:2));save();if(f){toast(f);return;}openP(pid);render();}
 function sucheStarten(){if(!darf('suchauftrag'))return;const g=id=>document.getElementById(id);const f=sucheLauf(+g('su_scout').value,{pos:g('su_pos').value,alterBis:g('su_alter').value,abloeseBis:g('su_abl').value,region:(g('su_reg')||{}).value});save();if(f)toast(f);render();}

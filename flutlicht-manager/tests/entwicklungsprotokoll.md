@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c11 Spielerkarte Runde 2 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Nach der Rückmeldung des Nutzers N27 bis N31 (K35c §8): Schlösser mit Satz beim Überfahren statt Lizenz-Sätzen (`lzSchloss` in js/lizenz.js), Stimmung als Gesicht mit Richtung und bis zu drei Gründen als Marken (`stimmungGesicht`, neue `stimmungKarte`), Wechselwunsch als Marke, Rolle und Selbsteinschätzung in einer Zeile, Pflichtspiele ins Profil, Lernplätze als Marke, gesperrte Transferkarte bei fremden Spielern weg.
+- N30 behoben: `openPHalten(id)` in js/aktionen.js zeichnet die Spielerkarte neu und hält die Scrollstelle des Fensters, für Tribüne, Bank, Kaderrolle, Umschulung und Pate.
+- Angesehen mit `schau.pl spieler-lern` und einem eigenen Ablauf mit „Alles frei“. Die Tests suchen `#krsel`, `#tribchk`, `#bankchk`, „Gespräch führen“ und `#gmsg`, alles noch da.
+
 ### 1.12.2026 nachts: echte Wappen im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Auf Wunsch des Nutzers liegen die Wappen jetzt in `bilder/wappen` (Claude, 2d305c9): 56 deutsche (Kürzel), 78 aus England, Spanien, Italien, Frankreich (Transfermarkt-ID).

@@ -420,6 +420,18 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .pk-satz{font-weight:700;color:var(--warn)}
 .card.band .facts{margin-bottom:10px}
 @media (max-width:760px){.pkopf{grid-template-columns:auto minmax(0,1fr) auto}.pk-verein{grid-column:1/-1;grid-row:2;justify-content:flex-start;text-align:left}.pk-verein>div{justify-items:start}.grid.pk-oben{grid-template-columns:1fr}}
+/* Spielerkarte Runde 2 (K35c W5c11): Schloss statt Satz, Stimmung als Gesicht mit Pfeil und Gründen als Marken */
+.lz-schloss{font-size:14px;cursor:help;margin-left:4px;vertical-align:middle}
+.card.band>h3 .lz-schloss{filter:grayscale(1) brightness(3)}
+.st-kopf{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.st-kopf>div{display:grid;flex:1}
+.st-kopf b{font-family:var(--f-disp);font-size:20px}
+.st-gs{width:46px;height:46px;flex:none}
+.st-dir{font-weight:800;font-size:13px}
+.st-dir.steigt{color:var(--good)} .st-dir.sinkt{color:var(--bad)} .st-dir.bleibt{color:var(--mist)}
+.st-gruende{margin-bottom:8px}
+.st-rolle{margin:6px 0 8px;font-size:15px}
+.st-warn{color:var(--warn);font-weight:700}
 /* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
 .aufgehen{display:grid;gap:14px}
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */
