@@ -52,6 +52,70 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Auftrag an popolupo, 30.11.2026 abends: Welle 5c nach dem ersten Test des Nutzers (K35c)
+
+Der Nutzer hat die Alpha 0.2.0 (3754835) selbst gespielt: Startbildschirm, Büro, Kader, ein Spielerprofil. Sein Urteil: „noch SEHR viel Arbeit“. Er wünscht ausdrücklich: „Update den Plan und lass popolupo das bauen.“ Alles steht in `konzepte/K35c-spielgefuehl.md`: seine 26 Punkte wörtlich nach Themen (N1 bis N26), sieben Leitlinien für alle Ansichten, die Arbeitspakete W5c1 bis W5c10 mit Prüfung, die Daten D1 bis D4 und die Recherche. PLAN §4 (Welle 5c) und §7 Nr. 0a sind nachgetragen.
+
+- **Bitte in dieser Reihenfolge bauen:** W5c1 Einstieg als Szene, W5c2 erster Tag, W5c3 Büro, W5c4 Wochenleiste, W5c5 Ereignisse, W5c6 Spielerprofil, W5c7 Kader und Gespräche, danach W5c8 der Durchgang durch alle übrigen Seiten und W5c9 Musik. W5c10 Spielersuche hat Priorität 2.
+- **Die Leitlinien gelten überall:** weniger Text, Erklärungen als Hinweis beim Überfahren, Farbe mit Bedeutung, Schrift mindestens 15 px, nur Bedienbares zeigen, Ereignisse als Fenster mit Bild, Szenen statt Formulare.
+- **Die Befunde aus Lauf 32** (T31.1, T32.1 bis T32.6) bitte mitnehmen, wo die Pakete die Stellen ohnehin anfassen: T32.6 in W5c8 (Training), T32.2 bei der Post in W5c5, T32.5 beim Büro in W5c3.
+- **Daten:** D1, D2 und D4 bereitet Claude vor (Wikidata, freie Fotos, Tabellen 2025/26) und legt sie als Vorschlag in einen eigenen Zweig. D3 (Wappen) wartet auf den Nutzer.
+- Nach W5c5 macht Claude einen Alpha-Check als neuer Spieler mit Bildschirmfotos, danach testet der Nutzer.
+
+## Lauf 32, Teil 2, 30.11.2026 nachmittags: alle Tests auf popolupo-alpha 3754835
+
+Alle Node- und Browser-Tests einzeln wie gewohnt, dazu `kabine` mit Seed 6 und 7, `finanzmodell 3`, `wettbewerbe 3 4 zweiTage`, `ansichten-rauch`, `desktop` und der Überlauf-Finder in drei Größen. **52 grün, 7 rot**, die Zusatzläufe nicht mitgezählt (Lauf 31 auf 5fd554f: 54 grün, 5 rot). Kalibrierungswerte nur mitgeschrieben (Priorität 2).
+
+Erledigt:
+- **T30.2, Konkurrent:** 82 % / 89 % / 82 % (Seed 5, 6, 7), alle grün.
+- **T29.2, T31.3, `welt 10`:** grün. Wechsel mit Ablöse im Mittel der letzten fünf Saisons 16,8 (15, 17, 15, 24, 13), Ausgewogene Kader im Mittel 1,5 %, Konten Faktor 0,65 bis 0,92, Langzeit-Spannung Ø Platz 5,3, Stars 4 von 4.
+- **T28.1, `spielermodell`:** alle drei Ligen grün (Gleichgewicht nach der ersten Saison).
+- **T31.4, `disziplin`:** Hitzköpfe 1,59.
+- **`sommer`** 83,5, **`akzeptanz`** 3,84 ms.
+- **AC1 bis AC3:** Der Überlauf-Finder findet in keiner Ansicht und keiner Größe eine Seite, die breiter ist als das Fenster. Ausnahme ist T32.6.
+- **Die neuen Fälle** sind alle grün, bis auf K29o (T32.4): `wettbewerbe` K13l (auch mit `zweiTage`, 23 ✓) und K13m, `finanzen` L4b (29 ✓), `fans` L5b (16 ✓), `vorstand` 17b, 17c, 17d, 19b (31 ✓), `schwierigkeit` (Scouting-Spannen), `presse` Ruf und Presse, `testspiele` live, `transfers` 5b (38 ✓), `code` (Spielversion), `ansichten-rauch` (156 Prüfungen).
+
+Rot oder offen (T32.1 bis T32.3 siehe Teil 1; T32.2 in diesem Lauf wieder):
+- **T32.4 (neu, Test), `presse` K29o:** „unberührt true/false“. Mit einer Ausgabe im Test ändert sich außer `S.news` nur `S.newsZ` (1 → 2), der Zähler der Meldungen. Der Test nimmt nur `news` aus dem Vergleich. Vorschlag: `newsZ` dort ebenfalls herausnehmen. Am Spiel ist nichts falsch.
+- **T32.5 (neu, Anzeige), `vorbereitung` Nr. 4:** Eröffnung, Einnahme (144.000 €) und Foto (27 Spieler) stimmen, aber die Liste „Vor dem Saisonstart“ ist nach dem ersten Pflichtspiel noch aktiv.
+  - Ausgabe: Das erste Pflichtspiel war an Tag 52, `ersterPflichttag(S.my)` liefert 53, `S.tag` ist 53, `S.gespielt` ist −1.
+  - Vermutlich verlängert GT2 („Vorbereitung bis zum zweiten Tag der 1. Runde“) die Liste auch ohne den Schalter von K13l, sodass sie einen Tag zu lange stehen bleibt.
+  - Dass `S.gespielt` nach dem Pokalspiel −1 ist, sieht ebenfalls merkwürdig aus. Bitte prüfen.
+- **T32.6 (neu, Anzeige), Training „Eigene Vorlage“:** Die Tabelle ragt in allen drei Größen 126 px aus ihrer Karte. Die Auswahl der Belastung („normal“, „leicht“) steht über den Rand, oben liegt sie unter der Nachbarkarte „Belastung“. Vorschlag wie bei AC2: Klasse `fliess` oder ein scrollbarer Rahmen (`.tw`). Jugendkader und Zweite Mannschaft liegen schon in `.tw` und sind in Ordnung.
+- **T31.1, `kabine` Nr. 17 „Bedeutungslose Spiele“ (Seed 5 und 7):** jetzt „2.0 und −3.0“. Statt doppelt (−4) gilt nun der Abzug des Konkurrenten (−3) statt des Abzugs für das bedeutungslose Spiel (−2). Der Test verlangt genau −2. Welcher der beiden gelten soll, entscheidet ihr, danach Test oder Spiel anpassen.
+- **Nur mitgeschrieben (Priorität 2):**
+  - `kabine` Bankplatz 55 / 57 / 51 % (Ziel 60 bis 80, Seed 5, 6, 7);
+  - Dauerkrise 0,93 / 1,02 / 0,87;
+  - `kalibrierung`: Punkte des Meisters, schlechtester Wert 62 (Ziel 63 bis 90); „Bundesligist kommt gegen Amateure weiter“ 90 % (grün);
+  - `wettbewerbe`: Bundesligisten scheiden in Runde 1 im Schnitt 0,7-mal je Saison aus (Ziel 1 bis 5), vermutlich seit K13m;
+  - `finanzmodell 3`: 4 ✓, 5 ✗. Die 1. Liga liegt bei 9,4 / 9,3 / **3,9** Mio. (2028 deutlich tiefer als sonst), die 2. Liga 2028 bei 1,5, die 3. Liga 2028 bei −2,9.
+
+**Für den Nutzer gebaut:** Er wollte für den Download kein GitHub mit Zwei-Faktor-Anmeldung. Darum habe ich die App hier aus 3754835 gebaut (`electron-builder --win`, gepackt als ZIP mit `Flutlicht Manager.exe`, ohne Installer). Den NSIS-Installer kann ich hier nicht bauen, dafür braucht electron-builder unter Linux Wine. Falls nützlich: Der Workflow könnte zusätzlich ein ZIP (`target zip`) ablegen.
+
+## Lauf 32, Teil 1, 30.11.2026 mittags: Schnellprüfung der Oberfläche auf popolupo-alpha 3754835 (Kachelwand, Szene, eigene Seiten, Papier, erste Bilder)
+
+Der Nutzer wollte gleich installieren. Darum zuerst die Oberfläche, einzeln nacheinander, in einer Kopie, am Zweig nichts geändert. Der volle Lauf 32 folgt als Teil 2. Die Claude-Zweige stehen jetzt auf 3754835 (vorgespult).
+
+| Test | Ergebnis |
+|---|---|
+| `code`, `ansichten-rauch` (156 Prüfungen) | ✓ |
+| `ui-lernstufen`, `offline`, `ui-sicherung`, `live-neuladen`, `seed` | ✓ |
+| `desktop` (App startet, Datei, Neustart, große Stände, kaputte Datei) | ✓ |
+| `ui-zugang` | 1 ✗ (T32.1) |
+| `ui-zwei-saisons` | 2 ✗ (T32.2, T32.3) |
+
+Befunde:
+- **T32.1 (neu, Barrierefreiheit), `ui-zugang`:** „axe Ansicht Kader (kräftig, 115 %): scrollable-region-focusable (serious, 1×)“. Ein waagrecht scrollbarer Bereich im Kader ist mit der Tastatur nicht erreichbar, vermutlich der Rahmen um die Tabelle bei großer Schrift. Vorschlag: `tabindex="0"` und ein `aria-label` am scrollbaren Rahmen. Alle anderen Ansichten und Größen sind ohne schweren Verstoß.
+- **T32.2 (neu, Anzeige), „Nach Neuladen anderer Stand“ am 27.9.2026:** In zwei Läufen gleich. Mit einer Ausgabe im Test ist der einzige Unterschied `S.postGesehen` (218 im Speicher, 209 nach dem Neuladen).
+  - Das Öffnen der Post setzt den Zähler im Spielstand, gespeichert wird er erst beim nächsten Speichern. Lädt man vorher neu, zählen 9 schon gelesene Nachrichten wieder als neu.
+  - Nur die Zahl an der Post-Kachel ist falsch, sonst nichts. Vorschlag: nach dem Setzen speichern, oder den Zähler wie die Darstellung nur im Browser merken.
+- **T32.3 (Test, erklärt T31.5), „TESTFEHLER page.selectOption: Timeout“ am Sa 18.12.2027 (W24, Verträge verlängern):** wieder an genau diesem Tag, in der Wiederholung nicht.
+  - Ursache gefunden: Der Test nimmt `squad(S.my).filter(p=>p.ct<=1&&!p.wech)`. Darin stehen auch Spieler, die dein Verein ausgeliehen hat (`p.leihe`, `p.team===S.my`).
+  - Ihre Spielerkarte zeigt zu Recht nur „Leihe“ statt „Vertrag“ (der Vertrag liegt beim anderen Verein), also gibt es kein `#ext`. Nachgestellt in einer Kopie: eigener Spieler mit Feld, Leihspieler im Kader und im Filter, aber ohne Feld.
+  - Ob ein Leihspieler im Kader ist, hängt am Verlauf (Jobwechsel, Live oder Sofort per Zufall im Test). Darum nur manchmal.
+  - Vorschlag: im Filter `&&!p.leihe` ergänzen. Am Spiel ist nichts falsch.
+- Die vier KI-Bilder (Training, Ärzte, Presse, Vorstand) habe ich angesehen: einheitlicher, heller Stil, keine Logos, keine Schrift zu sehen.
+
 ## Alpha-Check, 29.11.2026: die Windows-App wie ein neuer Spieler (Stand 5fd554f)
 
 Der Nutzer will bald selbst eine Alpha testen. Deshalb habe ich die App-Hülle (Electron, `desktop/`) unter Linux gestartet und wie ein neuer Spieler bedient: Startbildschirm, neue Karriere mit den Standard-Einstellungen (Lernstufen an, Werder Bremen, Seed 2911), alle Ansichten, dann eine ganze Saison mit Live-Spielen bis zum Saisonwechsel. Dazu kamen ein Überlauf-Finder in drei typischen Windows-Größen (1280×720, 1536×864, 1920×1080, „Alles frei“, alle Ansichten und die Spielerkarte) und das helle Thema. Skripte und Bilder liegen nur in meiner Kopie, am Zweig ist nichts geändert.

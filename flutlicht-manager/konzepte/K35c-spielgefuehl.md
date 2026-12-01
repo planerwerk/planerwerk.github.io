@@ -1,0 +1,174 @@
+# K35c Spielgefühl und Übersicht (Welle 5c)
+
+Stand 30. November 2026 (Claude, vorläufig). Grundlage ist der erste eigene Test des Nutzers mit der Alpha 0.2.0 (3754835): Startbildschirm, Büro, Kader, ein Spielerprofil. Gebaut wird von popolupo, getestet von Claude. Die Spielmechanik bleibt unverändert, es geht um Einstieg, Übersicht, Bilder, Schrift und Daten.
+
+Das Urteil des Nutzers: „Bisher hab ich nur Startseite und Kader und einen Spieler angeschaut und noch SEHR viel Arbeit gesehen.“ Und: „Die Änderungen an Übersichtlichkeit, Farbe, Schrift (weniger Text!) treffen ganz sicher auch auf die anderen Kacheln zu. Das muss erstmal alles angepasst werden und zu einem stimmigen Gesamtkonzept.“
+
+## 1. Rückmeldung des Nutzers (Test 1, 30.11.)
+
+Nummeriert, damit Commits und Prüfungen darauf verweisen können (N1 bis N26).
+
+**Start und Einstieg**
+- N1: Musik fehlt auf dem Startbildschirm.
+- N2: Kein Tutorial beim ersten Start.
+- N3: Kein Formular. Stattdessen durchführen: Wie heißt du? Welcher Verein? Wie siehst du aus? Für die Alpha reichen zufällige Gesichter, mit Vor und Zurück, bis eines passt.
+- N4: Vor dem Start eine kurze Geschichte als Schlagzeile, wie man zum Verein gekommen ist. Je nach Lage ein realistisches Saisonziel, zum Beispiel Wolfsburg als Absteiger: zurück in die Bundesliga. Sonst etwa Meisterschaft, gesichertes Mittelfeld oder Klassenerhalt.
+- N5: Beim allerersten Start warten 9 Nachrichten. „Wer tut das?“
+- N6: Der Vorstand hat dich gerade geholt und ist nur zu 60 % zufrieden. „Dann hat er eine schlechte Wahl getroffen.“
+
+**Büro und Kachelwand**
+- N7: Die grauen, gesperrten Kacheln sind zu dominant. Sie sollen blasser sein und keine Animation beim Überfahren mit der Maus haben, „die Kachel ist tot“.
+- N8: Die Legende (welche Farbe für welches Thema) weglassen.
+- N9: Hat man in den nächsten 7 Tagen kein Spiel, steht für die Woche „kein Gegner“. Dazu, etwas dünner, ein Kalender für die nächsten Wochen. So sieht man gleich, dass 2 bis 3 Wochen kein Spiel kommt und wann das erste ist.
+- N10: Der Kontostand gehört nach oben.
+- N11: Zu viele Felder, alle in fast derselben Farbe, unübersichtlich. „Transferfenster offen“ braucht kein eigenes Feld, das muss anders dargestellt werden.
+- N12: Das Zielgespräch mit dem Vorstand ist ein Ereignis. Es soll auch als Ereignis auftauchen und nicht einfach unten angehängt sein.
+
+**Lizenz**
+- N13: Die Lizenz ist gut, aber farblich nicht abgestimmt. Für einen neuen Spieler ist der Weg nicht klar, die Aufgaben („Questziele“) müssen klarer werden. Dass „Teamleiter“ eine Rolle ist, die ausgebaut werden kann, ist unklar.
+
+**Kader und Spielerprofil**
+- N14: Das Spielerprofil ist unübersichtlich: Schrift zu klein, Balken im Verhältnis zu groß, zu weit auseinander, alle in derselben Farbe.
+- N15: Gelbe Karten sind extra aufgeführt, rote nicht. Warum zwei Arten von Gelben Karten? Heute steht dort „Gelbe Karten: Liga · Pokal · …“ als Zähler für Sperren.
+- N16: Im Kopf ist der Text so groß, dass er unnötig umbricht.
+- N17: „Ligatore“ als Piktogramm. Warum gibt es Ligatore, aber keine Pokaltore und keine internationalen Tore? Leistungsdaten gehören je Wettbewerb in eine Tabelle, wie auf bekannten Profilseiten im Netz. Als Beispiel hat der Nutzer eine Profilseite von Mattias Svanberg geschickt: Kopf mit Bild, Verein, Vertrag und Marktwert, darunter Leistungsdaten je Wettbewerb mit Piktogrammen, Spielerdaten, Position auf einem kleinen Spielfeld, Transferhistorie.
+- N18: Die Untertitel bei Form usw. müssen weg. Eventuell als Hinweis beim Überfahren mit der Maus, dann aber schön geschrieben und nicht wie eine Anmerkung.
+- N19: Die Felder (Profil, Stimmung …) müssen sich voneinander abheben, mehr mit Bildern arbeiten.
+- N20: „Erwartet 15 %“ geht gar nicht, und es ist nicht klar, was es bedeuten soll. Heute: „Einsatzzeit 12 % (erwartet 15 %)“ in `js/ansichten.js`.
+- N21: Bedienbare und nicht bedienbare Auswahllisten stehen nebeneinander, für einen neuen Spieler „absolut unübersichtlich“. Dazu drei Fragen: Warum hat ein absoluter Anfänger darauf Zugriff? Warum steht das unter Kader und nicht beim Co-Trainer oder einem Personalgespräch? Warum soll man das „dauerhaft einstellen“? Wenn ein Spieler reden will, überlegt man sich vorher, was man sagt, oder spricht ihn selbst an.
+
+**Daten**
+- N22: Gesichter: Yannick Gerhardt ist im Spiel schwarz. „Nicht schlimm, aber schlicht falsch.“ Vorher prüfen.
+- N23: Mattias Svanberg kam vor drei, vier Jahren und ist mit abgestiegen, sein Gehalt ist sicher zu niedrig. Prüfen, ob offene Daten die Spieler realistischer machen können.
+- N24: Der Marktwert ist offenbar auch falsch. Auf der Beispielseite steht bei Svanberg 5,00 Mio. €.
+- N25: Die Wappen sind falsch: „Bitte einfach die richtigen bei Wikipedia ziehen.“ Siehe §5, das braucht eine Entscheidung.
+
+**Neu**
+- N26: Eine allgemeine Spielersuche.
+
+## 2. Leitlinien für das Gesamtkonzept
+
+Sie gelten für jede Ansicht, nicht nur für Büro und Kader.
+
+1. **Weniger Text, mehr Bild.** Jede Zahl und jeder Satz muss sich seinen Platz verdienen. Erklärungen stehen nicht als Untertitel unter dem Wert, sondern im Hinweis beim Überfahren mit der Maus (am Handy beim Antippen), als ganzer, freundlicher Satz. Wo ein Piktogramm reicht (Tore, Karten, Spiele, Minuten, Vertrag, Verletzung), steht ein Piktogramm.
+2. **Farbe hat Bedeutung.** Grün für gut, Gelb für Achtung, Rot für schlecht, dazu je Bereich eine Grundfarbe (wie die Kachelgruppen). Benachbarte Felder unterscheiden sich in Farbe, Form oder Bild. Keine Wand aus gleich aussehenden Kästen.
+3. **Schrift groß genug, keine Umbrüche im Kopf.** Fließtext mindestens 15 px, Zahlen groß. Köpfe und Überschriften so kurz, dass sie in eine Zeile passen.
+4. **Nur zeigen, was man jetzt bedienen kann.** Was die Lernstufe noch nicht erlaubt, erscheint nicht als graues Bedienelement. Gesperrte Kacheln bleiben als Ausblick sichtbar, aber blass, ohne Bewegung beim Überfahren, und ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen.
+5. **Ereignisse sind Ereignisse.** Was eine Entscheidung braucht (Zielgespräch, Pressekonferenz, Angebot, Gesprächswunsch, Vertragsfrage), erscheint in dem Moment als eigenes Fenster mit Bild, wie die Ereigniskarten. Danach liegt es im Posteingang, bis es erledigt ist. Unter der Kachelwand steht nichts angehängt.
+6. **Vom Überblick ins Detail.** Kachel → Seite → Karte, jede Stufe zeigt mehr. Wichtiges wird nicht hinter zusätzlichen Klicks versteckt, nur Nebensächliches. (Recherche §6: So arbeitet auch FM26 mit Kacheln, die sich zu Karten öffnen.)
+7. **Ein Spiel, kein Formular.** Einstieg, Gespräche und Entscheidungen sind kleine Szenen mit Bild und wenigen Knöpfen, keine Eingabemasken.
+
+## 3. Arbeitspakete für popolupo
+
+Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jedes Paket nennt die Rückmeldungen, die es löst, und woran Claude es prüft. Die Reihenfolge ist ein Vorschlag.
+
+### W5c1 Einstieg als Szene (N1, N3, N4, N6), Priorität 1
+
+- Ablauf statt Formular, je Schritt ein Bildschirm mit großem Bild, Weiter und Zurück:
+  1. Startbild mit Musik (W5c9), „Neue Karriere“ oder „Weiterspielen“.
+  2. „Wie heißt du?“ (ein Feld).
+  3. „Wie siehst du aus?“: Trainergesicht aus dem vorhandenen Baukasten, ◀ ▶ würfelt ein neues, bis eines passt. Wird im Spielstand gemerkt und erscheint auf Trainerkarte, Pressekonferenz und Zeitung.
+  4. „Welcher Verein?“: Wappen als Raster, getrennt nach 1. und 2. Liga. Ein Klick zeigt eine kurze Karte mit Lage, Stadion, Erwartung und Schwierigkeit in einem Satz.
+  5. Schwierigkeit und Einstieg mit zwei, drei großen Bildknöpfen, Lernstufen vorausgewählt. Der Seed steht unter „Mehr“.
+  6. Die Geschichte: eine Zeitungsseite mit Schlagzeile, zum Beispiel „Alpha soll den VfL Wolfsburg sofort zurück in die Bundesliga führen“, mit Foto (Trainergesicht und Wappen) und zwei, drei Sätzen. Das Saisonziel steht in Worten, nicht als Platz.
+- Saisonziel in Worten nach der Lage des Vereins: Absteiger → Wiederaufstieg, Aufsteiger → Klassenerhalt, Spitze → Meisterschaft oder Champions League, Mitte → gesichertes Mittelfeld, Pokalsieger → Europapokal überstehen usw. Dafür braucht jeder Verein den Platz der Vorsaison 2025/26 und ob er auf- oder abgestiegen ist (Daten D4).
+- Vertrauen des Vorstands zum Start höher, zum Beispiel 75 bis 80 („er hat dich gerade geholt“), danach wie bisher. Die Zahl bitte in `regeln.js` mit Begründung.
+- **Prüfung durch Claude:** Ablauf im Browser und in der App per Klick, Bildschirmfotos jedes Schritts, Rückweg funktioniert, das Gesicht ist gespeichert.
+
+### W5c2 Erster Tag mit Führung (N2, N5, N13), Priorität 1
+
+- Kurzes Tutorial beim ersten Start, überspringbar und später im Zahnrad wieder aufrufbar. Vier bis sechs Schritte mit Hervorhebung: „Hier beendest du den Tag“, „Das ist deine Kachelwand“, „Hier stellst du die Elf auf“, „Das ist deine Lizenz mit den nächsten Aufgaben“, „Hier speicherst du“.
+- Am ersten Tag höchstens zwei Nachrichten: die Begrüßung des Vorstands (mit dem Ziel aus W5c1) und ein Hinweis des Co-Trainers. Die übrigen kommen über die ersten Tage verteilt oder gesammelt als eine Nachricht.
+- Lizenz als Weg (N13): Die Trainerkarte zeigt „Teamleiter → C → B → A → Pro“ als Leiste mit dem aktuellen Schritt. Darunter „Deine nächsten Aufgaben“ mit Haken und Fortschritt (zum Beispiel „Gewinne 3 Ligaspiele: 1 von 3“) und was die nächste Lizenz freischaltet, mit den Kachelbildern. Farben passend zu den Kachelgruppen.
+- **Prüfung:** neue Karriere, erster Tag, Zahl der Nachrichten, Tutorial durchklicken und überspringen.
+
+### W5c3 Büro entschlacken (N7, N8, N10, N11), Priorität 1
+
+- Kontostand ins Vereinsschild oben, neben Datum und Diskette.
+- Unter der Kachelwand höchstens vier Statusfelder, jedes mit eigenem Bild und eigener Farbe. „Transferfenster offen“ wird ein Band oder eine Plakette am Vereinsschild bzw. an der Kachel Transfers („Fenster offen bis 1.9.“), kein eigenes Feld.
+- Legende der Farbgruppen weg.
+- Gesperrte Kacheln: deutlich blasser, keine Bewegung beim Überfahren, kein Zeiger als Hand. Ein Klick zeigt nur kurz „Kommt mit der B-Lizenz“.
+- **Prüfung:** Bildschirmfotos in drei Größen, Überlauf-Finder, Zahl der Felder, Verhalten gesperrter Kacheln.
+
+### W5c4 Wochenleiste und Ausblick (N9), Priorität 1
+
+- Die Wochenleiste im Büro zeigt für jede der nächsten 7 Tage Spiel oder Training. Ist kein Spiel darunter, steht deutlich „Diese Woche kein Gegner“.
+- Darunter, schmaler, die nächsten 3 bis 4 Wochen als Streifen: je Woche ein Feld mit dem Gegner (Wappen) oder „kein Spiel“. So sieht man im Sommer gleich: drei Wochen Vorbereitung, dann der Pokal.
+- **Prüfung:** Sommerpause, englische Woche, Länderspielpause.
+
+### W5c5 Ereignisse als Ereignisse (N12), Priorität 1
+
+- Zielgespräch, Pressekonferenz, Angebote, Gesprächswünsche, Vertragsfragen und Sportgericht erscheinen beim Auftreten als Ereignisfenster mit Bild (Kachelbild oder eigenes) und den Antworten als Knöpfen. „Später“ legt es in den Posteingang. Die Post zeigt offene Ereignisse oben.
+- Unter der Kachelwand steht dann nichts mehr angehängt.
+- **Prüfung:** erster Tag (Zielgespräch), erste Pressekonferenz, erstes Angebot.
+
+### W5c6 Spielerprofil neu (N14 bis N20, N24), Priorität 1
+
+Vorbild für die Ordnung, nicht für das Aussehen, ist die Beispielseite des Nutzers (§1 N17). Aufbau:
+- **Kopf:** Gesicht groß, Nummer, Name, Position als Piktogramm, Flagge, Alter, Größe, Fuß. Rechts Wappen, Vertrag bis, im Verein seit, Marktwert groß. Alles einzeilig, ohne Umbruch.
+- **Leistungsdaten** als kleine Tabelle mit Piktogrammen in den Spalten (Spiele, Tore, Vorlagen, Gelb, Gelb-Rot, Rot, Minuten) und einer Zeile je Wettbewerb (Liga, Pokal, Europapokal) plus Summe. Damit entfallen „Ligatore“ als eigener Wert und die zwei Arten von Gelben Karten. Die Zähler für Sperren stehen nur, wenn eine Sperre droht, als Warnung („noch 1 Gelbe bis zur Sperre“).
+- **Fähigkeiten:** kürzere, schmalere Balken, eng beieinander, Farbe nach Höhe (rot, gelb, grün). Talent als Sterne.
+- **Zustand:** Form, Frische, Stimmung als Bild oder Gesicht mit Farbe statt Zahl mit Untertitel. Den Wert gibt es im Hinweis beim Überfahren, als Satz („In guter Form, die letzten drei Spiele über seinem Schnitt“).
+- **Einsatzzeit:** kein „erwartet 15 %“. Stattdessen, wenn es wichtig wird, ein Satz („Er erwartet mehr Spielzeit“) oder ein Gesicht in der Stimmung.
+- **Abschnitte** (Profil, Leistung, Zustand, Vertrag, Verlauf) als eigene Karten mit eigener Farbe und eigenem Kopfbild, klar voneinander abgesetzt.
+- **Verlauf:** bisherige Vereine mit Jahren und Ablöse, so weit bekannt (Daten D1).
+- **Prüfung:** Bildschirmfotos von drei Spielern (eigener Stammspieler, Leihspieler, Spieler eines anderen Vereins), Überlauf-Finder, Schriftgrößen.
+
+### W5c7 Kader und Gespräche (N21), Priorität 1
+
+- Rolle, Gespräch und ähnliche Einstellungen im Kader nur zeigen, wenn die Lernstufe sie erlaubt. Für Anfänger übernimmt sie der Co-Trainer. Es gibt keine sichtbaren gesperrten Auswahllisten.
+- Gespräche nicht „dauerhaft einstellen“. Ein Gespräch ist ein Ereignis (W5c5): Will ein Spieler reden, kommt ein Fenster mit seinem Gesicht und den Antworten. Wer selbst reden will, findet in der Spielerkarte den Knopf „Gespräch führen“.
+- Ob die Gespräche zum Co-Trainer gehören oder in ein eigenes „Personalgespräch“, entscheidet popolupo nach dem Funktionsinventar. Der Nutzer hat beides genannt.
+- **Prüfung:** Kader mit Lernstufen (Teamleiter, C, B), Gesprächswunsch auslösen.
+
+### W5c8 Gesamtdurchgang aller Ansichten (N14, N18, N19, Leitlinien), Priorität 1, nach W5c1 bis W5c7
+
+- Jede Seite hinter den Kacheln nach den Leitlinien aus §2: Schrift, weniger Text, Farben mit Bedeutung, Bilder, nur Bedienbares. Vorgehen je Seite mit dem Funktionsinventar, damit keine Bedienung verloren geht.
+- **Prüfung:** Claude macht je Seite Bildschirmfotos in drei Größen und einen Alpha-Check als neuer Spieler.
+
+### W5c9 Musik (N1), Priorität 1
+
+- Titelmusik auf dem Startbildschirm, leise und abschaltbar, später auch im Stadion (Einlauf, Abpfiff). Lizenz vorher klären: entweder frei nutzbare Musik (CC0 oder CC-BY mit Nennung) oder selbst erzeugt. Herkunft und Lizenz in `bilder/LIESMICH.md` bzw. einem eigenen `musik/LIESMICH.md`.
+
+### W5c10 Spielersuche (N26), Priorität 2
+
+- Eine Suche über alle Spieler (Name, Position, Alter, Stärke, Verein, Liga, Marktwert, Vertrag bis), aufrufbar über eine Lupe im Vereinsschild und aus den Transfers. Ein Treffer öffnet die Spielerkarte. Die Lernstufe bestimmt, ob Kaufen schon geht.
+
+## 4. Daten (N22 bis N24, N4)
+
+Hier kann Claude vorarbeiten, eingebaut wird es zusammen mit popolupo.
+
+- **D1 Spielerdaten erweitern.** Heute kennt das Spiel je Spieler nur Name, Position, Alter, Stärke und Nation (`daten/spieler.js`, zum Beispiel `["Mattias Svanberg","MF",27,65,"SWE"]`). Gehalt, Marktwert, Vertragsende und „im Verein seit“ rechnet es aus der Stärke aus. Daher die falschen Werte bei Svanberg. Vorschlag für neue Felder: Geburtsdatum, Größe, Fuß, im Verein seit, Vertrag bis, Marktwert als Bezug, bisherige Vereine.
+  - Offen und frei: **Wikidata** (CC0) hat für viele Spieler Geburtsdatum, Größe, Nationalität und die Vereine mit Jahren. Vertragsende und Marktwert fehlen dort meist.
+  - **Marktwerte:** Der Datensatz `transfermarkt-datasets` (GitHub dcaribou, Kaggle „player-scores“) steht laut Repository unter CC0 und enthält aktuelle und höchste Marktwerte, wöchentlich erneuert. Die Daten stammen aber von Transfermarkt. Ob dessen Datenbankrecht eine Weitergabe im Spiel erlaubt, ist nicht geklärt. Für eine private Alpha ist das Risiko klein, vor einer Veröffentlichung muss es geklärt sein.
+  - **Gehälter:** Dafür habe ich keine offene Quelle gefunden, in Deutschland werden sie nicht veröffentlicht. Vorschlag: Gehalt aus Marktwert, Liga, Alter und Vertragsjahr schätzen, mit einer Formel in `regeln.js`. Damit hätte Svanberg als früherer 9,5-Millionen-Einkauf ein Erstliga-Gehalt aus dem alten Vertrag.
+- **Entscheidung des Nutzers vom 30.11. zu D1 und D2:** echte Marktwerte von Transfermarkt, per Claude in Chrome auf seinem Rechner. Dabei gleicht dieselbe Sitzung das Aussehen grob ab („muss nicht gleich aussehen, aber ähnlich wäre nett“).
+  - Ablauf: eine lokale Sitzung liest die 36 Kaderseiten 2026/27 (je Verein eine Seite, erweiterte Ansicht). Sie schreibt `daten/quellen/tm-kader-2026.csv` mit Geburtsdatum, Position, Nation, Größe, Fuß, im Team seit, Vertrag bis und Marktwert, dazu Hautton (0 bis 7), Haarfarbe (0 bis 6), Glatze, grau und Bart in den Stufen von `daten/aussehen.js`. Nur für die private Alpha, vor einer Veröffentlichung ist die Rechtslage zu klären.
+  - Rückfall, falls die Seiten nicht lesbar sind: der offene Datensatz (Bewertungen bis 12.06.2026). Er deckt 739 von 1011 Spielern im Spiel ab, Lücken fast nur in der 2. Liga, und wird je Verein auf die heutigen Gesamtmarktwerte umgerechnet, die der Nutzer am 30.11. geschickt hat.
+  - Einbau: Claude macht daraus einen Vorschlag für `daten/spieler.js` (neue Felder) und gleicht Namen und Geburtsjahre ab. popolupo baut die Felder ins Spiel ein (Marktwert als Startwert, Vertrag, im Verein seit, Aussehen vor dem Würfeln, Gehalt geschätzt aus Marktwert, Liga und Alter).
+- **D2 Aussehen echter Spieler (N22).** Die Gesichter würfeln Haut- und Haarfarbe nach der Herkunftsregion (`daten/aussehen.js`). Bei echten Spielern ist das manchmal falsch, Beispiel Gerhardt. Vorschlag: ein Feld für das Aussehen je echtem Spieler (Hautton und Haarfarbe in wenigen groben Stufen), gefüllt aus freien Fotos auf Wikimedia Commons (Schritt A1 aus dem Plan) oder per Hand. Der Zufall gilt dann nur noch für erfundene Spieler. Rechtlich bleibt es wie in K39 besprochen: grobe Stufen, kein Porträt.
+- **D3 Wappen (N25):** siehe §5, zuerst die Entscheidung des Nutzers.
+- **D4 Vorsaison je Verein (für W5c1):** Platz 2025/26, auf- oder abgestiegen, Pokalsieger. Quelle: Wikipedia-Tabellen der Saison 2025/26.
+
+## 5. Wappen: Was dagegen spricht, sie mitzuliefern
+
+Der Nutzer möchte die richtigen Wappen von Wikipedia. Zur Einordnung, bevor er entscheidet:
+- Commons nimmt nur frei lizenzierte oder gemeinfreie Dateien. Viele Vereinswappen stehen dort als „keine Schöpfungshöhe“, also ohne Urheberrecht. Ob das stimmt, entscheidet im Zweifel ein Gericht, Commons löscht bei ernsten Zweifeln.
+- Unabhängig davon sind Vereinswappen Marken. Eine freie Lizenz auf Commons regelt nur das Urheberrecht, nicht das Markenrecht. Die Verantwortung liegt laut Commons beim Nutzer. Es gibt Abmahnungen wegen Vereinslogos, auf Merchandising bezogen.
+- Für eine **private Alpha**, die nur der Nutzer spielt, ist das Risiko gering. Für eine **Veröffentlichung** wäre es ein echtes Risiko.
+- **Vorschlag:** Die echten Wappen kommen nicht ins Repository und nicht in den Installer. Claude stellt ein Paket zusammen, das der Nutzer über das schon vorhandene „Eigene Wappen laden“ selbst einspielt. Es wirkt nur auf seinem Rechner. Das ist zu entscheiden.
+
+## 6. Recherche: Anregungen aus anderen Spielen (30.11., Websuche)
+
+Nur Muster, kein Nachbau:
+- **Football Manager 26:** Kacheln als Momentaufnahme, ein Klick öffnet eine Karte mit mehr Inhalt. Grundsätze: Effizienz, Vertrautheit, Vorhersagbarkeit. Die Suche findet auch Kacheln, Nachrichten und Anleitungen, dazu gibt es ein Glossar für Begriffe. FM27 bietet zwei Dichten („Detailed“ und „Condensed“). Kritik der Spieler an FM26: Im Spielerprofil fehlten wichtige Angaben (Spielzeit, Pläne), wichtige Daten also nicht verstecken.
+- **Football Club Owner:** Spielerkarten auf einen Blick lesbar, eigene Farben je Zustand (Orange für leichte Verletzung, Gelb nur für auslaufende Verträge).
+- **EA FC 26:** Beim Einstieg wird zuerst das Profil des Managers angelegt.
+
+Quellen: footballmanager.com (FM26 „Reimagined User Interface“, FM27 „Clearer Interface“), sortitoutsi.net (Kritik am FM26-Profil), Patch-Notizen von Football Club Owner (Formation Games), ea.com (FC 26 Career Mode). Wikimedia Commons (Lizenzen, Schöpfungshöhe), rosepartner.de (Abmahnung wegen Vereinslogo), GitHub dcaribou/transfermarkt-datasets.
+
+## 7. Abnahme
+
+- Nach W5c1 bis W5c5 macht Claude einen Alpha-Check als neuer Spieler mit Bildschirmfotos. Danach testet der Nutzer wieder selbst.
+- W5c6 bis W5c8 folgen. Der Nutzer will nach diesem Durchgang ein stimmiges Gesamtbild sehen, nicht einzelne Flicken.
+- Die Kalibrierung bleibt Priorität 2 (Entscheidung vom 29.11.).
