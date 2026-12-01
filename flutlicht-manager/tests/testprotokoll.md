@@ -61,6 +61,11 @@ Der Nutzer hat die Wappen aller 56 Vereine (1. bis 3. Liga) per Claude in Chrome
   - Vorschlag 2: In der App liegt der Spielstand als Datei, nicht im localStorage. Dort kann die Grenze für Wappen höher sein (zum Beispiel 2.000 KB).
   - Wunsch für die App (Priorität 2): Wappen aus einem Ordner neben dem Spielstand automatisch laden (`%APPDATA%\Flutlicht Manager\wappen\KÜRZEL.png`), dann muss der Nutzer nichts auswählen.
 - In meiner privaten Look-Studie (nur auf claude.ai, nicht im Repository) stehen zur Ansicht die echten Wappen von Wolfsburg und Magdeburg.
+- **Nachtrag, Auslandsvereine:** Der Nutzer hat auch die Wappen aller 78 Vereine der vier großen Auslandsligen geholt (England 20, Spanien 20, Italien 20, Frankreich 18, also alle, die das Spiel dort kennt). Dateiname ist die Transfermarkt-ID (5.png = AC Mailand). Ich habe alle geprüft, jedes Wappen gehört zum genannten Verein.
+- **T34.2 (neu, fehlt im Spiel):** Auslandsvereine haben kein Kürzel und kein Wappen. `wappen(id)` kennt nur `S.teams`, „Eigene Wappen“ ordnet nur Kürzel deutscher Vereine zu. Die Auslandswappen lassen sich deshalb heute nicht laden.
+  - Vorbereitet: `daten/quellen/ausland-tm-ids.csv` ordnet die 78 Vereine nach ihrem Namen im Spiel (`daten/ausland.js`) der Transfermarkt-ID zu. Sechs heißen bei Transfermarkt anders (CFC Genua, FC Venedig, Deportivo La Coruña, ES Troyes AC, Le Mans FC, SCO Angers) und sind von Hand zugeordnet. Nur Zahlen, keine Bilder.
+  - Vorschlag: Auslandsvereine bekommen die ID als Schlüssel für eigene Wappen (Dateiname `<ID>.png`). Wappen erscheinen bei Auslandsvereinen dort, wo sie vorkommen: Europapokal, Transfers, Abwanderung, Verlauf in der Spielerkarte.
+  - Speicher: 56 + 78 = 134 Wappen sind als PNG etwa 2,4 MB, als WebP knapp 1 MB. Das passt nicht in den localStorage neben dem Spielstand. Darum wird der Wunsch aus T34.1 zur Priorität 1 für die App: Wappen aus einem Ordner laden (`%APPDATA%\Flutlicht Manager\wappen\`), nicht im localStorage speichern. Im Browser bleibt „Eigene Wappen“ wie heute.
 
 ## Look-Studie „Bildschirme“ als Vorlage für W5c13, 1.12.2026 nachts (Wunsch des Nutzers: „mach das Beste draus“)
 
