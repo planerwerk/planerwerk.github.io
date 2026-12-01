@@ -9,10 +9,28 @@ function aufgehenBild(von){if(von==='vorstand'&&typeof praesidentName==='functio
   if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my},84);}
   return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
 function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();closeOv();render();}return;}
-  const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1;
-  ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von)}<div><small>Nachricht ${i} von ${n}</small><h2>${esc(m.titel)}</h2></div></div>${m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`}<div class="row ag-nav"><button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button></div></div>`);
+  const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1,nT=q.filter(x=>x.tut).length;
+  if(m.hl){const z0=document.querySelector(m.hl),r0=z0&&z0.getBoundingClientRect&&z0.getBoundingClientRect();if(r0&&(r0.top<70||r0.bottom>(window.innerHeight||900)-240))window.scrollTo(0,Math.max(0,r0.top+(window.scrollY||0)-90));} // nur rücken, wenn es nicht schon zu sehen ist, dann das Fenster
+  const zaehler=m.tut?`Führung, Schritt ${m.tut} von ${m.tut+nT-1}`:m.frage?'Führung':`Nachricht ${i} von ${n-q.filter(x=>x.tut||x.frage).length}`;
+  const knoepfe=m.frage?`<button type="button" onclick="aufgehenUeberspringen()">Überspringen</button><button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">Ja, zeig’s mir</button>`
+    :`${m.tut?'<button type="button" onclick="aufgehenUeberspringen()">Führung beenden</button>':''}<button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button>`;
+  ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von)}<div><small>${zaehler}</small><h2>${esc(m.titel)}</h2></div></div>${m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`}<div class="row ag-nav">${knoepfe}</div></div>`);
+  // Führung (K35c W5c2, N2): das gezeigte Element hell hervorheben, der Rest abgedunkelt, das Fenster unten
+  const ovd=ovEl.querySelector&&ovEl.querySelector('.ov'),z=m.hl&&document.querySelector(m.hl);
+  if(ovd&&z&&z.getBoundingClientRect){const r=z.getBoundingClientRect();ovd.classList.add('tut');
+    ovd.insertAdjacentHTML('afterbegin',`<div class="tut-spot" aria-hidden="true" style="left:${Math.round(r.left-6)}px;top:${Math.round(r.top-6)}px;width:${Math.round(r.width+12)}px;height:${Math.round(r.height+12)}px"></div>`);}
   const b=document.getElementById('ag-weiter');if(b)b.focus();}
 function aufgehenWeiter(){if(S&&S.auf)S.auf.shift();aufgehenZeigen();}
+function aufgehenUeberspringen(){if(S&&S.auf)S.auf=S.auf.filter(x=>!x.tut&&!x.frage);aufgehenZeigen();} // Führung überspringen oder beenden, Meldungen bleiben
+// Führung durchs Büro (K35c W5c2, N2): nach den Meldungen des ersten Tages als Frage, später am Zahnrad noch einmal. Fünf Schritte mit Hervorhebung.
+function fuehrungSchritte(){const lz=S.lizenz&&S.lizenz.an,s=[
+  {hl:'.wand .bks',titel:'Deine Kachelwand',t:'Jede Kachel führt zu einem Bereich deines Vereins. Blasse Kacheln kommen mit einer höheren Lizenz, bis dahin erledigt das der Stab. Kleine Zahlen an einer Kachel zeigen, dass dort etwas auf dich wartet.'},
+  {hl:'header .go',titel:'Tag beenden',t:'Hier beendest du den Tag. Das Spiel läuft dann weiter bis zum nächsten Termin, zum Beispiel einem Spiel oder einer Entscheidung.'},
+  {hl:'.bk[data-nav="aufstellung"]',titel:'Deine Elf',t:'Hier stellst du die Mannschaft auf. Das ist von Anfang an deine Aufgabe, ebenso Grundordnung und Ausrichtung.'},
+  {hl:'.trainer',titel:'Deine Trainerkarte',t:lz?'Hier stehen deine Lizenz und die Aufgaben für die nächste. Ein Klick auf die Karte zeigt den ganzen Weg und was jede Lizenz freischaltet.':'Hier steht deine Trainerkarte. Ein Klick zeigt deine Laufbahn.'},
+  {hl:'header .ecke',titel:'Speichern und Einstellungen',t:'Mit der Diskette speicherst und lädst du, am Zahnrad stellst du Schrift, Größe, Klang und die Ansicht ein. Dort kannst du diese Führung auch noch einmal starten.'}];
+  return s.map((x,k)=>Object.assign({von:'co',tut:k+1},x));}
+function fuehrungStarten(){if(!S)return;closeOv();TAB='buero';render();window.scrollTo(0,0);S.auf=fuehrungSchritte();S.aufN=S.auf.length;aufgehenZeigen();}
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector('.ovb .x')){e.preventDefault();closeOv();}});
 // Spielerprofil neu (K35c W5c6, N14 bis N20, N24): Kopf in einer Zeile, Leistungsdaten je Wettbewerb mit Symbolen, schmale farbige Balken, Zustand als farbige Marken.
@@ -178,6 +196,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
     <p style="margin:12px 0 6px"><b>Schrift der Überschriften</b></p>${einstWahl('Schrift der Überschriften',Object.entries(D.schrift.stufen),schriftLesen(),'schriftSetzen')}
     <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}
     <p class="dim" style="margin-top:12px">Kurze Animationen bei Toren und großen Momenten (aus, wenn dein Gerät „weniger Bewegung“ will):</p><div class="form">${Object.entries(D.sequenzen.stufen).map(([k,l])=>`<label class="pick"><input type="radio" name="sequenzen" ${sequenzStufe()===k?'checked':''} onchange="sequenzSetzen('${k}')"> ${esc(l)}</label>`).join('')}</div></div>
+  ${S?`<div class="card"><h3>Führung durchs Büro</h3><p class="dim">Fünf kurze Schritte: Kachelwand, Tag beenden, Aufstellung, Trainerkarte, Speichern und Einstellungen.</p><button type="button" onclick="fuehrungStarten()">Führung starten</button></div>`:''}
   ${klangKarte()}${S?eigeneWappenKarte():''}
   ${S?`<div class="card"><h3>Erinnerungen vor „Tag beenden“</h3><p class="dim">Sie erscheinen nur, wenn wirklich etwas offen ist.</p><div class="form">${Object.entries(RK.erinnerungen).map(([k,l])=>`<label class="pick"><input type="checkbox" ${erinnerungAn(k)?'checked':''} onchange="erinnerungAus('${k}',!this.checked)"> ${l}</label>`).join('')}</div></div>
   <div class="card"><h3>Meldungsdichte</h3><p class="dim">Wie oft dich Ereigniskarten mit einer Entscheidung anhalten. Was darüber hinausgeht, entscheidet der Co-Trainer, die Karten selbst kommen gleich oft (K30).</p><div class="form">${Object.entries(RKT.dichte.stufen).map(([k,o])=>`<label class="pick"><input type="radio" name="dichte" ${kartenDichteStufe()===k?'checked':''} onchange="kartenDichteSetzen('${k}')"> ${esc(o.name)}</label>`).join('')}</div></div>

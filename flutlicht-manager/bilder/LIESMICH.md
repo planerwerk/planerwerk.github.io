@@ -24,9 +24,17 @@ Einstellungen: 4 Schritte, Größe 768 × 528, Startwert (Seed) wie in der Tabel
 | medizin.webp | Ärzte | 7 | a team doctor treating a football player's knee on a treatment table in a bright physio room |
 | presse.webp | Presse | 7 | a press conference, football coach sitting at a table with many microphones, journalists with cameras in front |
 | vorstand.webp | Vorstand | 7 | a football club board meeting, three people in suits at a long table in a wood panelled office with a trophy cabinet |
+| stab.webp | Trainerstab | 21 | a football coaching staff of three people standing together on a training pitch, head coach in a plain navy tracksuit holding a clipboard, assistant coach with a whistle, goalkeeper coach in a plain grey sweater with big yellow gloves |
+| kabine.webp | Kabine | 21 | a football locker room with wooden benches, plain red jerseys hanging on hooks, boots on the floor, an empty green chalkboard on the wall |
+| kader.webp | Kader | 7 | a football squad of eleven players in plain red jerseys standing in two rows for a team photo on a green pitch |
+| aufstellung.webp | Aufstellung | 7 | a magnetic tactics board on an easel showing red and blue round magnets arranged in a football formation on a green pitch drawing |
+| taktik.webp | Taktik | 7 | a football coach drawing arrows with a marker on a small whiteboard with a green pitch, close up |
+| nachwuchs.webp | Nachwuchs | 7 | young teenage football players in red training bibs practising with balls and cones, a youth coach cheering them on |
+
+Ab „stab“ (1.12.) mit dem vollen Stiltext erzeugt. Abgelehnt am 1.12. wegen Fantasieschrift: Tabelle und Spielplan (Seed 7). Sie entstehen neu mit Seed 31 und einem Motiv ohne Schrift (`flutlicht-tools/bild-motive.txt`).
 
 Die ersten vier entstanden noch ohne den Zusatz „plain clothing without brand logos, no numbers“ und wurden auf Logos und Schrift geprüft.
 
 ## Noch offen
 
-Die übrigen 19 Kacheln, danach der Startbildschirm und Bilder für die Seiten (Kopf der Ansichten). Bis alle Kacheln ein Bild haben, steht die Einstellung „Kacheln“ auf „Zeichnungen“ (vorläufig).
+Die übrigen 13 Kacheln (Stand 1.12.), danach der Startbildschirm und Bilder für die Seiten (Kopf der Ansichten). Bis alle Kacheln ein Bild haben, steht die Einstellung „Kacheln“ auf „Zeichnungen“ (vorläufig).

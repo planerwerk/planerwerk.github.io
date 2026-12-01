@@ -432,6 +432,20 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ag-text{font-size:18px;line-height:1.5;margin:0}
 .ag-liste{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
 .ag-nav{justify-content:flex-end}
+/* Führung (W5c2, N2): Seite sichtbar, das gezeigte Element im Lichtkegel, das Fenster unten */
+.ov.tut{background:transparent;align-items:flex-end}
+.ov.tut .ovb{position:relative;z-index:1;margin:0 0 12px}
+.tut-spot{position:fixed;border:4px solid var(--signal);border-radius:14px;box-shadow:0 0 0 9999px rgba(20,30,50,.5);pointer-events:none}
+/* Lizenz als Weg auf der Trainerkarte (W5c2, N13) */
+.lz-weg{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.lz-weg span{font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;border:2px solid var(--rule);color:var(--mist);background:#fff}
+.lz-weg span.fertig{border-color:var(--good);color:var(--good)}
+.lz-weg span.jetzt{border-color:var(--kante);background:var(--signal);color:var(--kante)}
+.lz-auf{display:grid;gap:2px;text-align:left;font-size:12px;line-height:1.35;margin-top:6px;width:100%}
+.trainer .lz-auf b{font-family:var(--f-body);font-size:12px;font-weight:800}
+.lz-auf .ok{color:var(--good)}
+.lz-neu{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.trainer .lz-neu svg{width:30px;height:21px;background:#fff;border:1px solid var(--rule);border-radius:4px}
 /* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
 .start-wahl{display:flex;flex-wrap:wrap;gap:12px}
 .go.zweit{background:#fff}

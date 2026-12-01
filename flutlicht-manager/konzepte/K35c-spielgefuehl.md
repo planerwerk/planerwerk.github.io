@@ -91,7 +91,15 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
   3. „Der Stab hat schon erledigt“ als Liste der Werbeverträge und des Sponsors, ohne doppelte Sponsormeldung.
 - Danach gelten sie als gelesen.
 - Der Mechanismus (`S.auf`, `aufgehenZeigen`) ist allgemein und kann in W5c5 auch für Ereignisse dienen.
-- Offen in W5c2: Tutorial mit Hervorhebung und Lizenz als Weg mit Aufgaben (N2, N13).
+- ✅ **Teil 2 am 1.12.:** Führung durchs Büro (N2) und Lizenz als Weg (N13).
+  - **Führung:**
+    - Nach den drei Meldungen fragt der Co-Trainer „Kurze Führung?“ (Überspringen oder „Ja, zeig’s mir“).
+    - Dann fünf Schritte, jeweils mit dem gezeigten Teil im Lichtkegel und der übrigen Seite abgedunkelt: Kachelwand, Tag beenden, Aufstellung, Trainerkarte, Speichern und Einstellungen.
+    - „Führung beenden“ geht in jedem Schritt. Am Zahnrad gibt es „Führung starten“.
+  - **Lizenz als Weg:**
+    - Die Trainerkarte zeigt Teamleiter → C → B → A → Pro mit dem aktuellen Schritt.
+    - Darunter stehen die Aufgaben für die nächste Lizenz mit Haken, „x von y Aufgaben“, die fehlenden Pflichtspiele und die Bilder der Kacheln, die dann dazukommen.
+    - Ein Klick zeigt wie bisher den ganzen Weg.
 
 - Kurzes Tutorial beim ersten Start, überspringbar und später im Zahnrad wieder aufrufbar. Vier bis sechs Schritte mit Hervorhebung: „Hier beendest du den Tag“, „Das ist deine Kachelwand“, „Hier stellst du die Elf auf“, „Das ist deine Lizenz mit den nächsten Aufgaben“, „Hier speicherst du“.
 - Am ersten Tag höchstens zwei Nachrichten: die Begrüßung des Vorstands (mit dem Ziel aus W5c1) und ein Hinweis des Co-Trainers. Die übrigen kommen über die ersten Tage verteilt oder gesammelt als eine Nachricht.

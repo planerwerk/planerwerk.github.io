@@ -290,6 +290,24 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026 nachts: W5c2 Teil 2, Führung und Lizenzweg, dazu 6 Kachelbilder (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Führung durchs Büro (N2):**
+  - Nach den Meldungen des ersten Tages fragt der Co-Trainer „Kurze Führung?“. „Überspringen“ beendet sie, „Ja, zeig’s mir“ startet die fünf Schritte: Kachelwand, Tag beenden, Aufstellung, Trainerkarte, Speichern und Einstellungen.
+  - In jedem Schritt steht der Teil in einem gelben Lichtkegel (`.tut-spot`, abgedunkelte Seite, Fenster unten), „Führung beenden“ geht jederzeit.
+  - Die Seite scrollt nur, wenn der Teil nicht schon zu sehen ist.
+  - Am Zahnrad gibt es „Führung starten“ (`fuehrungStarten`).
+  - Alles läuft über `S.auf` (Einträge mit `tut` und `frage`). Die UI-Tests klicken sie mit `#ag-weiter` durch.
+- **Lizenz als Weg (N13)** auf der Trainerkarte:
+  - Teamleiter, C, B, A, Pro als Marken mit dem aktuellen Schritt.
+  - Darunter „Für die C-Lizenz: x von y Aufgaben“ mit ✓ oder ○ je Aufgabe und den fehlenden Pflichtspielen.
+  - Dazu die Bilder der Kacheln, die mit der nächsten Lizenz frei werden.
+- **Kachelbilder:**
+  - 8 neue aus dem Gratis-Kontingent, 6 eingebaut: Trainerstab, Kabine, Kader, Aufstellung, Taktik, Nachwuchs. Damit sind es 10 von 23.
+  - Tabelle und Spielplan hatten Fantasieschrift und kommen mit neuem Motiv ohne Schrift (Seed 31) noch einmal.
+- Alles mit `schau.pl fuehrung` und `fuehrung3` angesehen.
+  - Ein Hinweis zum Werkzeug: Ist die Seite gescrollt, zeichnet Edge headless feste Ebenen versetzt. Fotos mit Lichtkegel darum mit hohem Fenster machen (zum Beispiel 1280 × 1500).
+
 ### 1.12.2026 abends: W5c7 Kader und Gespräche (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **N21:** Auf der Spielerkarte stehen keine gesperrten Auswahllisten und Formulare mehr neben bedienbaren.

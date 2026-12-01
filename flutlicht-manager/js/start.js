@@ -86,7 +86,8 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   const tCo=`${S.lizenz.an?`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Um alles andere kümmert sich der Stab, bis du die nächste Lizenz hast. `:''}Schau dir Kader und Aufstellung an${S.sponsOffers?', wähl einen Trikotsponsor':''} und klick dann oben auf „Tag beenden ▶“. Das erste Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`;
   if(stabListe.length)news(`Der Stab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
   news(`Co-Trainer${co?' '+co:''}: ${tCo}`);news(tVorstand,'good');
-  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Stab hat schon erledigt',liste:stabListe}]:[])];S.aufN=S.auf.length;
+  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Stab hat schon erledigt',liste:stabListe}]:[]),
+    {von:'co',frage:1,titel:'Kurze Führung?',t:'Soll ich dir in fünf Schritten zeigen, wo im Büro was ist? Du kannst sie jederzeit beenden und am Zahnrad wieder starten.'},...fuehrungSchritte()];S.aufN=S.auf.length; // Führung (W5c2, N2)
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.
