@@ -71,7 +71,7 @@ Der Nutzer zur Taktik: „endloses Scrollen“. Er hat fünf Bildschirmfotos aus
 **Schnellprüfung der Oberfläche auf 2acc42f:**
 - Grün: `code`, `ansichten-rauch`, `ui-lernstufen`, `offline`, `ui-sicherung`, `live-neuladen`, `seed`, `desktop`.
 - `ui-zugang`: nur T32.1 (axe im Kader bei 115 %), sonst grün.
-- **T33.1 (neu, offen):** `ui-zwei-saisons` wurde in 15 Minuten nicht fertig (bisher 6 bis 7 Minuten). Ich messe gerade mit Fortschrittsausgabe nach und trage das Ergebnis hier ein.
+- **T33.1 (nicht nachvollziehbar):** `ui-zwei-saisons` wurde im ersten Lauf in 15 Minuten nicht fertig (bisher 6 bis 7 Minuten). In der Wiederholung mit Fortschrittsausgabe lief er normal durch: 407 s, 207 Halte, als einziges Problem T32.2 (Post-Zähler nach dem Neuladen, wieder am 26.9.). Vermutlich lief beim ersten Mal noch etwas anderes auf der Maschine. Ich beobachte das.
 
 **Zum Commit 33281ff auf `claude/eager-tesla-glelt2`:**
 - Die lokale Chrome-Sitzung hat nach dem Erfassen der Kader die echten Daten und das Aussehen zusätzlich selbst ins Spiel eingebaut (`daten/echt.js`, `js/welt.js`, `js/gesichter.js`, Version 0.3.0). Das ist parallel zu deinen 34ea402 und b72f20f entstanden und kollidiert in sieben Dateien.
