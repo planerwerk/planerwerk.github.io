@@ -322,3 +322,21 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 - **Sponsoren, Kabine, Büro:** bisherige Karten zu wenigen Zonen zusammenfassen, Nebensächliches in Fenster.
 - **Prüfung:** Claude misst je Ansicht die Höhe in 1280×720 und 1920×1080 (Ziel 1,0) und macht Bildschirmfotos.
 
+## 10. Anregungen aus der BMH-Rezension (Link des Nutzers, 1.12.)
+
+Quelle: produkt-rezensionen.blogspot.com, „Bundesliga Manager Hattrick (BMH)“, Februar 2014, mit 23 Bildschirmfotos. Nur Muster, kein Nachbau von Grafiken, Aufteilung oder Symbolen.
+
+- **Hauptbildschirm auf einer Seite** (Bildschirmfoto „Menü, Hauptmenü“):
+  - Oben eine Leiste mit Abreißkalender, Kontostand mit Geldbündel und dem Eintrittspreis direkt als Regler, Vereinsname, einem Meldungsfeld, Trainergesicht, Wappen und einem Computer-Symbol für die Automatik.
+  - Rechts ein großer Knopf „Anstoß“.
+  - Darunter drei Reihen mit je neun kleinen, gleich großen Bildkacheln (Bild und ein Wort).
+  - Ganz unten eine Leiste mit allen Funktionen als kleine Symbole.
+- **Selbst gestaltbar:** Laut Rezension lassen sich alle Schaltflächen frei bewegen. Funktionen kommen aus der unteren Leiste auf den Hauptbildschirm, unerwünschte wandern in den Papierkorb. Beispiel aus dem Text: Stärke und Tabellenplatz des eigenen Teams und des nächsten Gegners direkt auf den Hauptbildschirm legen.
+  - Für uns: Die Kachelwand ist anpassbar (Kacheln verschieben, ausblenden, aus einer Leiste wieder holen). Zusätzlich gibt es kleine Info-Kacheln: nächster Gegner mit Stärke und Platz, Form der letzten Spiele als Punkte, Kasse mit Eintrittspreis.
+- **Automatik überall:** Die Rezension lobt, dass es „stets die Wahl zwischen automatischen und manuellen Einstellungen“ gibt, etwa beim Training für Team und Einzelspieler, beim Auswechseln und bei der besten Elf (Computer-Symbol). Das stützt Leitlinie 9 (AUTO je Bereich).
+- **Start:** Beim Start „ertönt die nostalgische Musik“ (stützt W5c9). Bei der Vereinswahl wählt man auch Startliga und Stärke des Teams, der Schwierigkeitsgrad hat zehn Stufen mit klar beschriebenen Folgen (Entwicklung der Spieler, Sponsorengeld, Zuschauer bei Misserfolg).
+- **Umfeld als Bild:** Jugend, Arzt und Physio mit Geld fördern und die Wirkung sehen (Nachwuchsspieler, weniger Verletzungen). Bei uns: Trainerstab und Anlagen als Bildkacheln rund um das Wappen (W5c13).
+- **Stadion und Umgebung wachsen sichtbar:** Fanshops, Imbiss, Restaurant, Vereinsheim, Parkplatz und Straßenanbindung in drei Stufen. Bei uns: Stadionbild, das mit jedem Ausbau wächst (Anlagen aus K26 als Bildteile).
+- **Spiel:** Blick von der Haupttribüne auf eine große Anzeigetafel, Szene für Szene mit kurzen Texten, dazu Raunen und Jubel. Unser Live-Spiel hat Anzeigetafel und Klang schon, die Szenen sind ein späterer Schritt.
+- **Bilanz:** Prognose und tatsächliche Werte im Vergleich zur Vorperiode, auf einer Seite.
+
