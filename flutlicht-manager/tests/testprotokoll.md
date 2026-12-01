@@ -52,6 +52,17 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Wappen im Repository, 1.12.2026 nachts (Entscheidung des Nutzers: „lad sie hoch, damit popolupo weitermachen kann“)
+
+Der Nutzer will die Wappen jetzt doch im Projekt, damit du sie einbauen kannst. Ich habe auf das Markenrecht hingewiesen, die Entscheidung liegt bei ihm. Siehe `bilder/wappen/LIESMICH.md`.
+- `bilder/wappen/de/` hat 56 PNG (Kürzel), `bilder/wappen/ausland/` 78 PNG (Transfermarkt-ID), je Ordner ein `quellen.json`. Zusammen 3,8 MB.
+- **Bitte (Priorität 1, ersetzt die Vorschläge zu T34.1 und T34.2):**
+  - Das Spiel nimmt die Wappen direkt aus diesen Ordnern. Reihenfolge: eigenes Wappen des Spielers (wie heute), dann die Datei aus `bilder/wappen`, sonst das erzeugte Wappen. Damit entfällt für die App die Grenze im localStorage.
+  - Für Auslandsvereine braucht das Spiel die Transfermarkt-ID. Am einfachsten als sechstes Feld in `daten/ausland.js` aus `daten/quellen/ausland-tm-ids.csv`. Die CSV kommt nicht mit in die App (`kopieren.js` lässt `.csv` weg).
+  - Wappen bei Auslandsvereinen zeigen, wo sie vorkommen: Europapokal, Transfers, Abwanderung, Verlauf in der Spielerkarte.
+  - `desktop/kopieren.js` nimmt `bilder/` schon mit, die Wappen landen also in der App.
+- Die übrigen 130 Auslandsvereine (Belgien, Niederlande, Portugal, Türkei, Österreich, Schweiz, Skandinavien, Osteuropa) haben noch keine Datei und behalten vorerst das erzeugte Wappen.
+
 ## Echte Wappen, 1.12.2026 nachts (Entscheidung des Nutzers)
 
 Der Nutzer hat die Wappen aller 56 Vereine (1. bis 3. Liga) per Claude in Chrome von transfermarkt.de geholt: PNG, 180×180, Dateiname gleich Kürzel (FCB.png …), dazu ein Manifest mit Transfermarkt-ID und Bildadresse. Ich habe alle auf einem Kontaktbogen geprüft, jedes Kürzel zeigt das richtige Wappen.

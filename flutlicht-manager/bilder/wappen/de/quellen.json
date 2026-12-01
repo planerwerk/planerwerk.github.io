@@ -1,0 +1,226 @@
+{
+"FCB": {
+"id": 27,
+"name": "FC Bayern München"
+},
+"BVB": {
+"id": 16,
+"name": "Borussia Dortmund"
+},
+"B04": {
+"id": 15,
+"name": "Bayer 04 Leverkusen"
+},
+"RBL": {
+"id": 23826,
+"name": "RB Leipzig"
+},
+"VFB": {
+"id": 79,
+"name": "VfB Stuttgart"
+},
+"SGE": {
+"id": 24,
+"name": "Eintracht Frankfurt"
+},
+"TSG": {
+"id": 533,
+"name": "TSG Hoffenheim"
+},
+"SCF": {
+"id": 60,
+"name": "SC Freiburg"
+},
+"FCA": {
+"id": 167,
+"name": "FC Augsburg"
+},
+"M05": {
+"id": 39,
+"name": "1. FSV Mainz 05"
+},
+"KOE": {
+"id": 3,
+"name": "1. FC Köln"
+},
+"HSV": {
+"id": 41,
+"name": "Hamburger SV"
+},
+"BMG": {
+"id": 18,
+"name": "Borussia Mönchengladbach"
+},
+"SVW": {
+"id": 86,
+"name": "SV Werder Bremen"
+},
+"FCU": {
+"id": 89,
+"name": "1. FC Union Berlin"
+},
+"S04": {
+"id": 33,
+"name": "FC Schalke 04"
+},
+"SVE": {
+"id": 64,
+"name": "SV Elversberg"
+},
+"SCP": {
+"id": 127,
+"name": "SC Paderborn 07"
+},
+"WOB": {
+"id": 82,
+"name": "VfL Wolfsburg"
+},
+"FCN": {
+"id": 4,
+"name": "1. FC Nürnberg"
+},
+"STP": {
+"id": 35,
+"name": "FC St. Pauli"
+},
+"KSC": {
+"id": 48,
+"name": "Karlsruher SC"
+},
+"FCK": {
+"id": 2,
+"name": "1. FC Kaiserslautern"
+},
+"KSV": {
+"id": 269,
+"name": "Holstein Kiel"
+},
+"FCH": {
+"id": 2036,
+"name": "1. FC Heidenheim"
+},
+"BSC": {
+"id": 44,
+"name": "Hertha BSC"
+},
+"H96": {
+"id": 42,
+"name": "Hannover 96"
+},
+"FCM": {
+"id": 187,
+"name": "1. FC Magdeburg"
+},
+"BOC": {
+"id": 80,
+"name": "VfL Bochum"
+},
+"D98": {
+"id": 105,
+"name": "SV Darmstadt 98"
+},
+"SGF": {
+"id": 65,
+"name": "SpVgg Greuther Fürth"
+},
+"SGD": {
+"id": 129,
+"name": "Dynamo Dresden"
+},
+"EBS": {
+"id": 23,
+"name": "Eintracht Braunschweig"
+},
+"DSC": {
+"id": 10,
+"name": "Arminia Bielefeld"
+},
+"FCE": {
+"id": 25,
+"name": "FC Energie Cottbus"
+},
+"OSN": {
+"id": 81,
+"name": "VfL Osnabrück"
+},
+"F95": {
+"id": 38,
+"name": "Fortuna Düsseldorf"
+},
+"HRO": {
+"id": 30,
+"name": "FC Hansa Rostock"
+},
+"AAC": {
+"id": 8,
+"name": "Alemannia Aachen"
+},
+"MSV": {
+"id": 52,
+"name": "MSV Duisburg"
+},
+"RWE": {
+"id": 56,
+"name": "Rot-Weiss Essen"
+},
+"FCS": {
+"id": 1,
+"name": "1.FC Saarbrücken"
+},
+"PRM": {
+"id": 91,
+"name": "Preußen Münster"
+},
+"WMA": {
+"id": 85,
+"name": "SV Waldhof Mannheim"
+},
+"JRE": {
+"id": 109,
+"name": "SSV Jahn Regensburg"
+},
+"FCI": {
+"id": 4795,
+"name": "FC Ingolstadt 04"
+},
+"SWW": {
+"id": 108,
+"name": "SV Wehen Wiesbaden"
+},
+"VIK": {
+"id": 1622,
+"name": "FC Viktoria Köln"
+},
+"SVM": {
+"id": 247,
+"name": "SV Meppen"
+},
+"FWK": {
+"id": 1557,
+"name": "Würzburger Kickers"
+},
+"VER": {
+"id": 93,
+"name": "SC Verl"
+},
+"TS2": {
+"id": 533,
+"name": "Hauptverein TSG Hoffenheim"
+},
+"VF2": {
+"id": 79,
+"name": "Hauptverein VfB Stuttgart"
+},
+"FKO": {
+"id": 92,
+"name": "SC Fortuna Köln"
+},
+"SGS": {
+"id": 2589,
+"name": "SG Sonnenhof Großaspach"
+},
+"HAV": {
+"id": 476,
+"name": "TSV Havelse"
+}
+}

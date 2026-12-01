@@ -1,0 +1,314 @@
+{
+"5": {
+"name": "AC Mailand",
+"id": 5
+},
+"11": {
+"name": "FC Arsenal",
+"id": 11
+},
+"12": {
+"name": "AS Rom",
+"id": 12
+},
+"13": {
+"name": "Atlético Madrid",
+"id": 13
+},
+"29": {
+"name": "FC Everton",
+"id": 29
+},
+"31": {
+"name": "FC Liverpool",
+"id": 31
+},
+"46": {
+"name": "Inter Mailand",
+"id": 46
+},
+"130": {
+"name": "Parma Calcio 1913",
+"id": 130
+},
+"131": {
+"name": "FC Barcelona",
+"id": 131
+},
+"148": {
+"name": "Tottenham Hotspur",
+"id": 148
+},
+"150": {
+"name": "Real Betis Sevilla",
+"id": 150
+},
+"162": {
+"name": "AS Monaco",
+"id": 162
+},
+"244": {
+"name": "Olympique Marseille",
+"id": 244
+},
+"252": {
+"name": "Genua CFC",
+"id": 252
+},
+"273": {
+"name": "FC Stade Rennes",
+"id": 273
+},
+"281": {
+"name": "Manchester City",
+"id": 281
+},
+"289": {
+"name": "AFC Sunderland",
+"id": 289
+},
+"290": {
+"name": "AJ Auxerre",
+"id": 290
+},
+"331": {
+"name": "CA Osasuna",
+"id": 331
+},
+"367": {
+"name": "Rayo Vallecano",
+"id": 367
+},
+"368": {
+"name": "FC Sevilla",
+"id": 368
+},
+"398": {
+"name": "Lazio Rom",
+"id": 398
+},
+"399": {
+"name": "Leeds United",
+"id": 399
+},
+"405": {
+"name": "Aston Villa",
+"id": 405
+},
+"410": {
+"name": "Udinese Calcio",
+"id": 410
+},
+"415": {
+"name": "FC Toulouse",
+"id": 415
+},
+"416": {
+"name": "FC Turin",
+"id": 416
+},
+"417": {
+"name": "OGC Nizza",
+"id": 417
+},
+"418": {
+"name": "Real Madrid",
+"id": 418
+},
+"430": {
+"name": "AC Florenz",
+"id": 430
+},
+"506": {
+"name": "Juventus Turin",
+"id": 506
+},
+"583": {
+"name": "Paris Saint-Germain",
+"id": 583
+},
+"607": {
+"name": "Venezia FC",
+"id": 607
+},
+"621": {
+"name": "Athletic Bilbao",
+"id": 621
+},
+"630": {
+"name": "Racing Santander",
+"id": 630
+},
+"631": {
+"name": "FC Chelsea",
+"id": 631
+},
+"667": {
+"name": "Racing Straßburg",
+"id": 667
+},
+"677": {
+"name": "Ipswich Town",
+"id": 677
+},
+"681": {
+"name": "Real Sociedad San Sebastián",
+"id": 681
+},
+"703": {
+"name": "Nottingham Forest",
+"id": 703
+},
+"714": {
+"name": "Espanyol Barcelona",
+"id": 714
+},
+"738": {
+"name": "Le Havre AC",
+"id": 738
+},
+"762": {
+"name": "Newcastle United",
+"id": 762
+},
+"800": {
+"name": "Atalanta Bergamo",
+"id": 800
+},
+"826": {
+"name": "RC Lens",
+"id": 826
+},
+"873": {
+"name": "Crystal Palace",
+"id": 873
+},
+"897": {
+"name": "Deportivo A Coruña",
+"id": 897
+},
+"931": {
+"name": "FC Fulham",
+"id": 931
+},
+"940": {
+"name": "Celta Vigo",
+"id": 940
+},
+"985": {
+"name": "Manchester United",
+"id": 985
+},
+"989": {
+"name": "AFC Bournemouth",
+"id": 989
+},
+"990": {
+"name": "Coventry City",
+"id": 990
+},
+"1005": {
+"name": "US Lecce",
+"id": 1005
+},
+"1025": {
+"name": "FC Bologna",
+"id": 1025
+},
+"1041": {
+"name": "Olympique Lyon",
+"id": 1041
+},
+"1047": {
+"name": "Como 1907",
+"id": 1047
+},
+"1049": {
+"name": "FC Valencia",
+"id": 1049
+},
+"1050": {
+"name": "FC Villarreal",
+"id": 1050
+},
+"1082": {
+"name": "LOSC Lille",
+"id": 1082
+},
+"1084": {
+"name": "FC Málaga",
+"id": 1084
+},
+"1095": {
+"name": "ESTAC Troyes",
+"id": 1095
+},
+"1108": {
+"name": "Deportivo Alavés",
+"id": 1108
+},
+"1148": {
+"name": "FC Brentford",
+"id": 1148
+},
+"1158": {
+"name": "FC Lorient",
+"id": 1158
+},
+"1164": {
+"name": "FC Le Mans",
+"id": 1164
+},
+"1237": {
+"name": "Brighton & Hove Albion",
+"id": 1237
+},
+"1390": {
+"name": "Cagliari Calcio",
+"id": 1390
+},
+"1420": {
+"name": "Angers SCO",
+"id": 1420
+},
+"1531": {
+"name": "FC Elche",
+"id": 1531
+},
+"2919": {
+"name": "AC Monza",
+"id": 2919
+},
+"3008": {
+"name": "Hull City",
+"id": 3008
+},
+"3368": {
+"name": "UD Levante",
+"id": 3368
+},
+"3709": {
+"name": "FC Getafe",
+"id": 3709
+},
+"3911": {
+"name": "Stade Brest 29",
+"id": 3911
+},
+"6195": {
+"name": "SSC Neapel",
+"id": 6195
+},
+"6574": {
+"name": "US Sassuolo",
+"id": 6574
+},
+"8970": {
+"name": "Frosinone Calcio",
+"id": 8970
+},
+"10004": {
+"name": "Paris FC",
+"id": 10004
+}
+}
