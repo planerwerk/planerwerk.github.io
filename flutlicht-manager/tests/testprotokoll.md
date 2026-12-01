@@ -52,6 +52,16 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Echte Wappen, 1.12.2026 nachts (Entscheidung des Nutzers)
+
+Der Nutzer hat die Wappen aller 56 Vereine (1. bis 3. Liga) per Claude in Chrome von transfermarkt.de geholt: PNG, 180×180, Dateiname gleich Kürzel (FCB.png …), dazu ein Manifest mit Transfermarkt-ID und Bildadresse. Ich habe alle auf einem Kontaktbogen geprüft, jedes Kürzel zeigt das richtige Wappen.
+- **Die Wappen liegen nicht im Repository und sollen auch nicht hinein** (Marken- und Urheberrecht der Vereine; ob das Repository öffentlich ist, kann ich nicht prüfen). Sie liegen beim Nutzer und kommen über „Eigene Wappen“ ins Spiel.
+- **T34.1 (neu, stört das Laden):** Alle 56 auf einmal passen nicht in `REGELN.darstellung.wappenMaxKB` (900). Auf 96×112 als PNG verkleinert (wie `eigeneWappenLaden`) sind es nachgerechnet etwa 1.007 KB, das Spiel lehnt dann alles ab („Nichts gespeichert“). Nur 1. und 2. Liga (36) sind etwa 644 KB und passen.
+  - Vorschlag 1: in `eigeneWappenLaden` `c.toDataURL('image/webp',0.9)` statt PNG, wo der Browser es kann (Chromium und die App können es). Alle 56 sind dann nachgerechnet etwa 395 KB. Die Prüfung in `eigenesWappen` erlaubt `webp` schon.
+  - Vorschlag 2: In der App liegt der Spielstand als Datei, nicht im localStorage. Dort kann die Grenze für Wappen höher sein (zum Beispiel 2.000 KB).
+  - Wunsch für die App (Priorität 2): Wappen aus einem Ordner neben dem Spielstand automatisch laden (`%APPDATA%\Flutlicht Manager\wappen\KÜRZEL.png`), dann muss der Nutzer nichts auswählen.
+- In meiner privaten Look-Studie (nur auf claude.ai, nicht im Repository) stehen zur Ansicht die echten Wappen von Wolfsburg und Magdeburg.
+
 ## Look-Studie „Bildschirme“ als Vorlage für W5c13, 1.12.2026 nachts (Wunsch des Nutzers: „mach das Beste draus“)
 
 `konzepte/look-hell/bildschirme.html` (im Browser öffnen; die Kachelbilder kommen aus `bilder/kacheln`, die Schriften von Google Fonts). Zwei Bildschirme mit fester Bühne 1280×720, ohne Scrollen der Seite, mit Beispielwerten Wolfsburg 2026/27:
