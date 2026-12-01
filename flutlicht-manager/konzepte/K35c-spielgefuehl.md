@@ -279,3 +279,46 @@ Der Nutzer hat den neuen Stand gespielt und zur Spielerkarte eines eigenen Stamm
 - Wie genau das Barometer ist, kann vom Scouting und vom Berater abhängen (später, nicht nötig für die Alpha).
 - **Prüfung:** Karte bei einem begehrten Spieler, einem Ersatzspieler ohne Interesse und einem Spieler mit Gerücht.
 
+## 9. Rückmeldung des Nutzers, Runde 3 (1.12.): ein Bildschirm je Ansicht, AUTO-Knöpfe
+
+Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ Er hat fünf Bildschirmfotos aus BMH geschickt (Taktiktafel, Aufstellung, Training, Stadion, Mannschaftsumfeld, prognostizierte Bilanz), ausdrücklich „nicht kopieren, nur als Anregung“: „Alles hat auf eine Seite gepasst. Man kann Scrollen machen, so wie du es gebaut hast, schön ist das aber vielleicht nicht.“ Und: „Auto-Buttons waren auch gut bei BMH.“
+
+- **N32 Endloses Scrollen.** Gemessen auf 2acc42f mit „Alles frei“, Höhe der Seite in Bildschirmen:
+
+| Ansicht | 1280×720 | 1920×1080 |
+|---|---|---|
+| Transfers | 6,3 | 4,2 |
+| Trainerstab | 5,5 | 3,7 |
+| Büro | 4,6 | 3,1 |
+| Sponsoren | 4,6 | 3,1 |
+| Kabine | 3,5 | 2,3 |
+| Aufstellung, Taktik | 3,4 | 2,3 |
+| Training, Testspiele | 2,8 | 1,8 |
+| Kader, Verträge, Stadion | 2,4 | 1,6 |
+| Statistik, Spielplan, Finanzen, Nachwuchs | 2,2 bis 2,3 | 1,4 bis 1,5 |
+| Ärzte, Pokal, Europapokal, Fans, Vorstand, Presse, Post | 1,0 bis 1,1 | 1,0 |
+
+- **N33 AUTO-Knöpfe.** Je Bereich ein Knopf „AUTO“, der ihn dem Stab überlässt (Aufstellung, Taktik, Training, Verträge …). Das passt zu den Lernstufen, die schon eine Automatik über den Stab haben. Der Knopf macht sie sichtbar und schaltbar, wo die Lizenz es erlaubt.
+- **N34 Anregungen aus den Bildern** (Muster, kein Nachbau):
+  - Taktik als Tafel mit gezeichneten Laufwegen.
+  - Aufstellung: links eine kompakte Liste, rechts das Spielfeld zum Ziehen, kleine Formationsbilder zum Wählen, Wappen und Knöpfe in einer Leiste.
+  - Training: je Bereich eine Zeile mit Symbol und Stärke in Punkten, dazu AUTO.
+  - Stadion: das Stadion als Bild mit anklickbaren Blöcken, rechts die Blöcke als Liste, unten Bildkacheln für die Anlagen.
+  - Mannschaftsumfeld: das Wappen in der Mitte, rundherum Bildkacheln für Arzt, Physio, Jugend usw. mit Kosten und Sternen.
+  - Bilanz: Einnahmen und Ausgaben nebeneinander auf einer Seite.
+
+**Neue Leitlinien** (Ergänzung zu §2):
+8. **Ein Bildschirm je Ansicht.** Jede Ansicht passt bei 1280×720 ohne Scrollen der Seite auf den Bildschirm. Lange Listen (Kader, Transfermarkt, Tabelle) scrollen in ihrem eigenen Rahmen, der Rest bleibt stehen. Was nicht passt, wandert in ein Fenster, auf eine zweite Ebene (Reiter innerhalb der Ansicht) oder fällt weg. Am Handy darf gescrollt werden, die App ist aber für Windows gedacht.
+9. **AUTO je Bereich.** Ein sichtbarer Knopf übergibt den Bereich dem Stab oder holt ihn zurück. Gesperrte Bereiche zeigen statt AUTO das Schloss.
+
+### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
+
+- Jede Ansicht wird als fester Bildschirm entworfen: Kopf (Vereinsschild), darunter zwei oder drei Zonen nebeneinander (zum Beispiel Liste, Bild, Bedienung), unten höchstens eine Leiste mit Knöpfen. Ziel: bei 1280×720 keine Scrollleiste der Seite.
+- **Reihenfolge nach Schwere:** Aufstellung und Taktik (der Nutzer hat sie genannt), Büro, Transfers, Trainerstab, Sponsoren, Kabine, Training, danach die übrigen.
+- **Aufstellung und Taktik:** ein Bildschirm. Links die Elf und die Bank als kompakte Liste (Position, Name, Stärke, Form, Frische als Symbole), in der Mitte das Spielfeld zum Ziehen, rechts die Formation als kleine Bilder, Ausrichtung, Einsatz und Spielstil als große Schalter, AUTO und „Beste Elf“. Rollen, Schützen und Gegneranalyse als eigene Fenster.
+- **Training:** Zeilen je Bereich mit Symbol und Intensität in Punkten (0 bis 3) und AUTO. Die Wochenvorlage als Leiste mit sieben Tagen. Einzeltraining in der Spielerkarte.
+- **Transfers:** Suche und Liste links, die Karte des gewählten Spielers rechts, Angebote als Fenster.
+- **Trainerstab:** wie ein Mannschaftsumfeld, das Wappen in der Mitte, rundherum je Rolle eine Bildkachel mit Name, Stärke, Gehalt.
+- **Sponsoren, Kabine, Büro:** bisherige Karten zu wenigen Zonen zusammenfassen, Nebensächliches in Fenster.
+- **Prüfung:** Claude misst je Ansicht die Höhe in 1280×720 und 1920×1080 (Ziel 1,0) und macht Bildschirmfotos.
+

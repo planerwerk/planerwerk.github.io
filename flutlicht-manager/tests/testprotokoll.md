@@ -52,6 +52,12 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Runde 3 des Nutzers, 1.12.2026 spätabends: ein Bildschirm je Ansicht (K35c §9, W5c13)
+
+Der Nutzer zur Taktik: „endloses Scrollen“. Er hat fünf Bildschirmfotos aus BMH geschickt, ausdrücklich „nicht kopieren, nur als Anregung“: „Alles hat auf eine Seite gepasst.“ Dazu: AUTO-Knöpfe waren gut.
+- Steht als N32 bis N34, Leitlinien 8 (ein Bildschirm je Ansicht, bei 1280×720 ohne Scrollen der Seite) und 9 (AUTO je Bereich) und Paket **W5c13** in K35c §9, mit der gemessenen Höhe jeder Ansicht (Transfers 6,3 Bildschirme, Trainerstab 5,5, Büro und Sponsoren 4,6, Aufstellung und Taktik 3,4 …).
+- **Bitte:** W5c13 ersetzt die Vorgehensweise von W5c8. Reihenfolge Aufstellung und Taktik zuerst, dann Büro, Transfers, Trainerstab, Sponsoren, Kabine, Training. W5c11 und W5c12 (Spielerkarte, Gerüchte) bleiben davor.
+
 ## Runde 2 des Nutzers und Lauf 33, Teil 1, 1.12.2026 abends (popolupo-alpha 2acc42f)
 
 **Rückmeldung des Nutzers zur Spielerkarte** (neuer Stand, zwei Bildschirmfotos): steht als N27 bis N31 mit den Paketen **W5c11** (Spielerkarte Runde 2) und **W5c12** (Gerüchte statt „Bedarf anderer Vereine“) in K35c §8. Kurz:
