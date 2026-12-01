@@ -144,6 +144,14 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 .kal span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)} .kal span:first-child{display:block;width:100%;text-align:center;background:#c22a2f;color:#fff;padding:2px 6px}
 .kal b{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;font-variant-numeric:tabular-nums;padding:2px 8px 0}
 .woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+/* Wochenleiste mit Ausblick (K35c W5c4, N9): „kein Gegner“ als Notiz, darunter schmal die vier Wochen danach */
+.kein-gegner{margin:8px 0 0;padding:6px 10px;background:var(--notiz);border:2px dashed var(--kante);border-radius:8px;font-size:15px}
+.ausblick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+.aw{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;line-height:1.2;padding:3px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--turf2);min-height:30px;min-width:0}
+.aw span{color:var(--mist);font-weight:700;margin-right:2px;white-space:nowrap}
+.aw i{font-style:normal;font-weight:700;white-space:nowrap}
+.aw.leer i{color:var(--mist);font-weight:600}
+@media (max-width:520px){.ausblick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wt,.kt{display:grid;gap:1px;align-content:start;padding:5px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--night);font-size:12px;min-width:0;text-align:center}
 .wt span,.kt>span{color:var(--mist);font-size:11px}
 .wt b{font-family:var(--f-disp);font-size:15px}

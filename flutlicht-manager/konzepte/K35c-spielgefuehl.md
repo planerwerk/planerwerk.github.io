@@ -107,6 +107,11 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c4 Wochenleiste und Ausblick (N9), Priorität 1
 
+✅ **Gebaut am 1.12.** (popolupo, vorläufig, ohne Testlauf):
+- Ohne eigenes Spiel in den nächsten 7 Tagen steht unter der Wochenleiste als Notiz: „Diese Woche kein Gegner. Das nächste Spiel ist am …“.
+- Darunter schmal die vier Wochen danach. Je Woche stehen die eigenen Spiele mit dem Wappen des Ligagegners (Pokal, Test und Europapokal als Kürzel) oder „kein Spiel“; der Hinweis beim Überfahren nennt Tag und Spiel.
+- Der Rauchtest prüft den Ausblick am ersten Tag.
+
 - Die Wochenleiste im Büro zeigt für jede der nächsten 7 Tage Spiel oder Training. Ist kein Spiel darunter, steht deutlich „Diese Woche kein Gegner“.
 - Darunter, schmaler, die nächsten 3 bis 4 Wochen als Streifen: je Woche ein Feld mit dem Gegner (Wappen) oder „kein Spiel“. So sieht man im Sommer gleich: drei Wochen Vorbereitung, dann der Pokal.
 - **Prüfung:** Sommerpause, englische Woche, Länderspielpause.

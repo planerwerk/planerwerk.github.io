@@ -290,6 +290,22 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026: W5c4 Wochenleiste mit Ausblick und Prüfung HM (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5c4 (N9):**
+  - Steht in den nächsten 7 Tagen kein eigenes Spiel an, zeigt das Büro unter der Wochenleiste die Notiz „Diese Woche kein Gegner. Das nächste Spiel ist am …“.
+  - Darunter schmal die vier Wochen danach. Je Woche sieht man das Wappen des Ligagegners, bei Pokal, Testspiel und Europapokal das Kürzel, sonst „kein Spiel“. So sind im Sommer die Wochen Vorbereitung bis zum Pokal gleich zu sehen.
+  - Der Rauchtest prüft den Ausblick am ersten Tag.
+- **Prüfung HM (lesend, echte Spielerdaten 34ea402), alle Funde behoben:**
+  - Mittel, HM1: Vertragsstimmung, Gehaltsneid, Berater, Gehaltsforderungen und Verlängerungen maßen weiter an der alten Formel. Spieler mit umverteiltem Gehalt wären sofort „unterbezahlt“ gewesen, und Svanberg wäre nach einem Jahr aufs alte Gehalt zurückgefallen.
+    - Jetzt gilt überall `marktGehalt(p)`: das Gehalt des Modells mal dem Gehaltsfaktor vom Start (`p.gf`).
+    - Der Faktor wird wie der Marktwert je Saison halb so stark.
+    - Spieler ohne echte Daten sind unverändert.
+  - Beidfüßig nur für Feldspieler mit freiem Platz.
+  - „Im Verein seit“ nur ohne Wechsel im Spiel.
+  - Grau wird gewürfelt, wenn der Wert fehlt.
+  - Der Installer nimmt die CSV-Rohdaten nicht mehr mit.
+
 ### 1.12.2026: W5c3 Büro entschlackt (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Unter der Kachelwand stehen nur noch vier Felder (N11).** Jedes hat seinen Kopf in der Farbe seiner Gruppe:

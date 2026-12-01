@@ -35,6 +35,8 @@ const a=welt(false);rundgang('Erster Tag',a);
   pruefe('Kachelwand klein mit Bildern',()=>{const h=F.kachelwand(true);if(/<img/.test(h))melde('Kachelwand klein mit Bildern','zeigt Bilder statt Zeichnungen');return h;});
   pruefe('Einstellungen mit Bildern',()=>{F.menu('einst');return a.ov();});
   W.ev("localStorage.removeItem(REGELN.darstellung.kachelbild.schluessel)");}
+// Wochenleiste mit Ausblick (K35c W5c4): am ersten Tag (Vorbereitung) die vier Wochen danach, ohne Spiel in dieser Woche der Hinweis „kein Gegner“
+pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="ausblick"/.test(h))melde('Wochenleiste','Ausblick fehlt');if(!/class="wt[^"]*\bsp\b/.test(h)&&!/kein Gegner/.test(h))melde('Wochenleiste','weder Spiel noch „kein Gegner“');return h;});
 // Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
 {const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
   const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');

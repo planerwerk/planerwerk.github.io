@@ -70,9 +70,18 @@ function kalTermin(d){const r={kurz:'',cls:'',titel:''},l=meineLigaspiele().find
   const ts=(S.testspiele||[]).find(x=>x.tag===d&&x.stand!=='abgesagt');if(ts&&!r.kurz){r.kurz=`Test ${ts.gegner>=AV0?'Ausl.':ts.gegner>=1000?'Amat.':S.teams[ts.gegner].sh}`;r.cls='sp test';r.titel=`Testspiel ${ts.heim?'gegen':'bei'} ${tn(ts.gegner)}${ts.stand==='angefragt'?' (angefragt)':''}`;if(ts.erg)r.erg=`${ts.heim?ts.erg.hg:ts.erg.hg}:${ts.erg.ag}`;}
   const la=lagerAktiv(d);if(la&&!r.kurz){r.kurz='Lager';r.cls='ende';r.titel=`Trainingslager ${RLA.orte[la.ort].name}`;}
   return r;}
-function wochenLeiste(){let h='';for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktTag(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
-    h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}" title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;}
-  return`<div class="woche" aria-label="Die nächsten 7 Tage">${h}</div>`;}
+// Ausblick (K35c W5c4, N9): die vier Wochen nach dieser, je Woche die eigenen Spiele (Ligagegner als Wappen) oder „kein Spiel“; dazu der erste Spieltag danach
+const ligaGegnerAm=d=>{const l=meineLigaspiele().find(e=>e.tag===d);if(!l)return null;const f=S.fx[l.lg][l.md][l.i];return f[0]===S.my?f[1]:f[0];};
+function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag+35;let h='',naechster=null;
+  for(let w=1;w<=4;w++){const a=S.tag+7*w;if(a>ende)break;const sp=[];
+    for(let d=a;d<a+7&&d<=ende;d++){const k=kalTermin(d);if(/\bsp\b/.test(k.cls)){sp.push({d,k,o:ligaGegnerAm(d)});if(naechster==null)naechster=d;}}
+    const dt=datumVon(a),txt=sp.length?sp.map(x=>`${datumKurz(x.d)} ${x.k.titel||x.k.kurz}`).join(', '):'kein Spiel';
+    h+=`<div class="aw${sp.length?'':' leer'}" role="group" aria-label="Woche ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.: ${esc(txt)}" title="${esc(txt)}"><span>ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</span>${sp.length?sp.slice(0,3).map(x=>x.o!=null?wappen(x.o,20):`<i>${esc(x.k.kurz)}</i>`).join(''):'<i>kein Spiel</i>'}</div>`;}
+  return{html:h?`<div class="ausblick">${h}</div>`:'',naechster};}
+function wochenLeiste(){let h='',spiele=0;for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktTag(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
+    if(/\bsp\b/.test(k.cls))spiele++;h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}" title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;}
+  const ab=ausblickWochen(),keiner=!spiele?`<p class="kein-gegner"><b>Diese Woche kein Gegner.</b>${ab.naechster!=null?` Das nächste Spiel ist am ${datumMittel(ab.naechster)}.`:''}</p>`:''; // N9
+  return`<div class="woche" aria-label="Die nächsten 7 Tage">${h}</div>${keiner}${ab.html}`;}
 // Sportgericht (K09 §4.1): Anträge mit Frist (annehmen oder Einspruch), laufende Einsprüche, letzte Urteile gegen eigene Spieler
 function sportgerichtKarte(){const V=meineVerfahren(),A=(S.sgArchiv||[]).filter(u=>u.team===S.my).slice(0,3);if(!V.length&&!A.length)return'';const E=RD.einspruch;
   const zeile=v=>{const p=PIX.get(v.pid),kopf=`<b>${esc(p.n)}</b> · ${VERGEHEN[v.art]} am ${datumKurz(v.tag)} (${WB_NAME[v.wb]})`;
