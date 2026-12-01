@@ -92,6 +92,16 @@ const REGELN={
     ersatzStreuung:[-5,3],
     ersatzAlter:[19,32],
     jungeEchte:{bisAlter:0,talent:[0,0]}, // ersetzt durch spieler.talent (gilt jetzt für echte und erfundene Spieler)
+    // Echte Daten der Spieler (K35c D1/D2, 1.12.2026, popolupo, vorläufig): aus daten/spieler-tm.js (transfermarkt.de, nur private Alpha). Ohne die Datei oder mit an:false wie vorher.
+    // alter: Alter aus dem Geburtsdatum (am 1. Juli). vertrag: Restlaufzeit aus „Vertrag bis“ (mindestens 1, höchstens vertragMax Jahre). aussehen: Haut, Haare, Bart vor dem Würfeln.
+    // marktwert: Faktor echt/Modell beim Start (begrenzt auf min bis max). Er wirkt in der ersten Saison voll, danach je Saison mit halbwert hoch Saisons, also 1, 0,5, 0,25 …
+    //   So beginnt jeder echte Spieler mit seinem echten Marktwert, danach bestimmen Stärke und Alter den Wert wie bei allen anderen.
+    // gehalt: Gehalt des Modells × Faktor hoch anteil, danach je Verein auf die Summe des Modells umgerechnet. Die Personalkosten jedes Vereins bleiben gleich (Kalibrierung K23c),
+    //   nur die Verteilung im Kader folgt dem Marktwert (Rückmeldung N23: Svanberg verdient zu wenig).
+    // position: feine Position der Kaderseite. Passt sie nicht zur groben Position des Spiels (TW/AB/MF/ST aus daten/spieler.js), gilt die nächstliegende aus der Tabelle, sonst bleibt die gewürfelte.
+    // fuss: starker Fuß R/L wie auf der Kaderseite; „beidfüßig“ wird das Merkmal beidfuessig.
+    echteDaten:{an:true,alter:true,vertrag:true,vertragMax:5,aussehen:true,fuss:true,marktwert:{an:true,min:0.2,max:8,halbwert:0.5},gehalt:{an:true,anteil:0.5},
+      position:{an:true,ersatz:{AB:{DM:'IV',ZM:'IV',LM:'LV',RM:'RV',LA:'LV',RA:'RV'},MF:{LA:'LM',RA:'RM',HS:'OM',MS:'OM',IV:'DM',LV:'LM',RV:'RM'},ST:{LM:'LA',RM:'RA',OM:'HS',ZM:'HS',DM:'HS'}}}},
     nachwuchs:{wennUnter:22,anzahl:2,positionen:['AB','MF','ST'],alter:[17,19],abschlag:15,streuung:[-3,3],talent:[-4,8]},
     vereinslose:{anzahl:45,positionen:['TW','AB','AB','MF','MF','ST','ST'],alter:[21,33],staerke:[56,72]},
     amateurStaerke:[46,56],          // Stärke der Amateurklubs im Pokal (4. bis 6. Liga), jede Saison neu

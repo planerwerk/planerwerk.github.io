@@ -46,3 +46,13 @@ Die Aussehen-Spalten sind grobe Stufen für die Comic-Gesichter. Claude hat sie 
 
 - **Brauen:** Bei 314 Spielern mit hellbraunen, dunkelblonden, blonden, roten oder grauen Haaren oder mit Glatze wurde die Braue einzeln im Bild bewertet. Dabei kamen auch gebleichte Haare mit schwarzen Brauen heraus. Bei den übrigen 1489 Spielern ist die Braue aus der Haarfarbe abgeleitet: schwarz wird schwarz, dunkelbraun und braun werden braun. Dunkel gefärbte Haare sind damit nicht ausgeschlossen.
 - **Ausnahme:** Dani Olmo und Filip Ugrinic haben `grau` = 1, aber keinen Wert bei `haar`, obwohl ein Foto da ist. Christopher Trimmel hat `grau` = 1 und `haar` = 1.
+
+## Im Spiel (seit 1.12.2026, popolupo)
+
+- `flutlicht-tools/tm-abgleich.pl` ordnet die Zeilen der 1. und 2. Bundesliga den echten Spielern in `daten/spieler.js` zu. Grundlage sind der Name (ohne Akzente, Reihenfolge egal, ähnliche Umschrift) und das Alter.
+- Das Werkzeug schreibt `daten/spieler-tm.js` (`TM_SPIELER`). 1008 von 1011 Spielern sind zugeordnet.
+- Die Datei wird erzeugt, nicht von Hand bearbeitet. Nach einer neuen CSV-Datei das Werkzeug erneut laufen lassen.
+- Die Premier League, LaLiga, Serie A und die Ligue 1 nutzt das Spiel noch nicht. Die Auslandsvereine haben weiter erfundene Spieler.
+- Vor einer Veröffentlichung:
+  - `daten/spieler-tm.js` und den Eintrag in `index.html` entfernen, oder die Rechtslage klären.
+  - Das Spiel läuft ohne die Datei wie vorher.

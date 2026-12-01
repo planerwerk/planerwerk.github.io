@@ -885,7 +885,7 @@ const KADER={
     ["Timon Weiner","TW",27,74,"GER"],
     ["Marcel Engelhardt","TW",33,57,"GER"],
     ["Lio Rothenhagen","TW",19,48,"GER"],
-    ["SV Eintracht Trier","TW",18,48,"GER"],
+    ["Ben Schmit","TW",18,48,"GER"], // stand als Herkunftsverein „SV Eintracht Trier“ in der Liste (Abgleich mit Transfermarkt, K35c D1, 1.12.2026)
     ["Frederik Roslyng","AB",20,60,"DEN"],
     ["Niko Takahashi","AB",20,59,"JPN"],
     ["Sebastian Schonlau","AB",31,71,"GER"],
@@ -1119,7 +1119,7 @@ const KADER={
     ["Jannis Boziaris","MF",23,62,"GRE"],
     ["Axel Borgmann","MF",31,61,"GER"],
     ["Leonardo Bittencourt","MF",32,72,"GER"],
-    ["FSV Basdorf Jugend","MF",17,52,"GER"],
+    ["Aaron Reschke","MF",17,52,"GER"], // stand als Herkunftsverein „FSV Basdorf Jugend“ in der Liste (Abgleich mit Transfermarkt, K35c D1, 1.12.2026)
     ["Christian Kinsombi","ST",26,62,"GER"],
     ["Lucas Copado","ST",22,66,"GER"],
     ["Moritz Hannemann","ST",28,62,"GER"],

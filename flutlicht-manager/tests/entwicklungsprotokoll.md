@@ -290,6 +290,32 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 1.12.2026: K35c D1/D2 echte Spielerdaten im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Grundlage:** Die Kaderdaten von transfermarkt.de hat die lokale Sitzung am 30.11. abgelegt (`daten/quellen/tm-kader-2026.csv`). Der Nutzer wies am 1.12. darauf hin. Abgleich und Einbau habe ich gleich zusammen gemacht, damit Claude den Vorschlag nicht doppelt baut.
+- **Zuordnung:** `flutlicht-tools/tm-abgleich.pl` erzeugt `daten/spieler-tm.js`. Von 1011 echten Spielern im Spiel sind 1008 zugeordnet:
+  - 983 über denselben Namen;
+  - 2 mit anderer Reihenfolge;
+  - 7 über Nachname und Alter;
+  - 16 über einen ähnlichen Namen. Alle von Hand geprüft, meist andere Umschrift: Konoplja/Konoplia, Siwsiwadse/Zivzivadze, Mkrttschjan/Mkrtchyan, N’Soki/Nsoki.
+  - Ohne Zuordnung bleiben Naba Mensah, Ivan Knežević und Tristan Spranger. Sie stehen nicht mehr im Kader auf der Seite.
+- **Zwei Fehler in `daten/spieler.js` behoben:** Bei Kiel stand der Herkunftsverein „SV Eintracht Trier“ als Torwart in der Liste, das ist Ben Schmit. Bei Cottbus stand „FSV Basdorf Jugend“, das ist Aaron Reschke.
+- **Im Spiel** (`REGELN.welt.echteDaten`, jeder Teil einzeln abschaltbar, ohne `daten/spieler-tm.js` wie vorher):
+  - Das Alter kommt aus dem Geburtsdatum. 11 Spieler sind ein Jahr anders, vier deutlich: Lidberg 20 → 27, Mathisen 25 → 30, Rasmussen 26 → 29, Onyeka 22 → 19.
+  - Die Restlaufzeit kommt aus „Vertrag bis“, mindestens 1 und höchstens 5 Jahre.
+  - Feine Position und starker Fuß kommen von der Kaderseite. Passt die feine Position nicht zur groben im Spiel, gilt die nächstliegende, zum Beispiel Linksaußen als Mittelfeldspieler wird linkes Mittelfeld. „Beidfüßig“ wird das Merkmal beidfuessig.
+  - Haut, Haare, Glatze, grau, Bart und Braue gelten vor dem Würfeln (N22: Gerhardt ist jetzt hell mit hellbraunen Haaren).
+  - **Marktwert:** Beim Start gilt der echte Wert, über einen Faktor auf die Formel. Er wirkt in der ersten Saison voll und danach je Saison halb so stark, dann bestimmen Stärke und Alter den Wert. N24: Svanberg hat 5,00 Mio. € statt 0,9 Mio.
+  - **Gehalt** (N23): Das Gehalt des Modells wird mit der Wurzel des Faktors gewichtet und danach je Verein auf die Summe des Modells umgerechnet. Die Personalkosten jedes Vereins bleiben also wie kalibriert (K23c), nur die Verteilung im Kader folgt dem Marktwert.
+  - Die Spielerkarte zeigt „Geboren“, „Größe“ und „Im Verein seit“ (beim Startverein). Das ausführliche Profil kommt mit W5c6.
+  - Der Zufall der übrigen Welt bleibt gleich. Die echten Werte werden nach den üblichen Würfeln gesetzt.
+- **Für die Kalibrierung, bitte im nächsten Lauf ansehen:**
+  - In der 1. Liga sind die echten Marktwerte zusammen etwa 28 % höher als im Modell (5,1 statt 4,0 Mrd. €), in der 2. Liga etwa 9 % niedriger.
+  - Einzelne Spieler weichen stark ab: Der Faktor ist auf 0,2 bis 8 begrenzt, die Hälfte liegt zwischen 0,6 und 1,9.
+  - Das kann Ablösen und Wechsel (`welt 10`) und `finanzmodell` verschieben.
+  - Svanberg mit Stärke 65 und echten 5 Mio. € deutet an, dass manche Stärken in `daten/spieler.js` zu niedrig geschätzt sind. Die Stärken habe ich nicht angefasst.
+- **Prüfung:** Der Rauchtest prüft Svanberg (Marktwert), Gerhardt (Aussehen), Neuer (Alter, Vertrag, Geburtstag, Position), den Anteil echter Daten (mindestens 950), die Gehaltssumme je Verein (höchstens 1 % Abweichung) und die Spielerkarte. Er läuft im Installer-Bau auf GitHub. Hier ohne Node, nicht gelaufen.
+
 ### 30.11.2026: W5e13 Bilder auf den Kacheln (Zweig `mitarbeit/popolupo-w5e13-kachelbilder`)
 
 - Auf die Frage nach Modellen für Bild und Klang gab der Nutzer einen Zugang zu Hugging Face, mit der Vorgabe: nur das kostenlose Kontingent. Der bezahlte Weg über die Inference Providers ist damit aus (das Konto hat dort ohnehin kein Guthaben). Die Bilder entstehen über den öffentlichen Space von FLUX.1-schnell (Apache 2.0), etwa 8 am Tag. Der Schlüssel liegt nur im temporären Ordner der Sitzung, nie im Repo.

@@ -35,6 +35,16 @@ const a=welt(false);rundgang('Erster Tag',a);
   pruefe('Kachelwand klein mit Bildern',()=>{const h=F.kachelwand(true);if(/<img/.test(h))melde('Kachelwand klein mit Bildern','zeigt Bilder statt Zeichnungen');return h;});
   pruefe('Einstellungen mit Bildern',()=>{F.menu('einst');return a.ov();});
   W.ev("localStorage.removeItem(REGELN.darstellung.kachelbild.schluessel)");}
+// Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
+{const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
+  const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');
+  chk('Svanberg',sv&&Math.abs(F.value(sv)/5e6-1)<=0.12,`Marktwert ${sv&&F.value(sv)} statt 5 Mio.`);
+  chk('Gerhardt',ge&&Array.isArray(ge.aus)&&ge.aus[0]===1,`Aussehen ${ge&&JSON.stringify(ge.aus)}`);
+  chk('Neuer',ne&&ne.age===40&&ne.ct===1&&ne.geb==='1986-03-27'&&ne.fp==='TW',`Alter ${ne&&ne.age}, Vertrag ${ne&&ne.ct}, geboren ${ne&&ne.geb}`);
+  const echt=S.pl.filter(p=>p.team>=0&&p.mwf);chk('Anteil',echt.length>=950,`${echt.length} Spieler mit echten Daten (erwartet etwa 1000)`);
+  const abw=S.teams.filter(t=>t.lg<=2).map(t=>{const l=echt.filter(p=>p.team===t.id),vor=l.reduce((s,p)=>s+W.ev('salaryFor')(p.str),0),nach=l.reduce((s,p)=>s+p.sal,0);return[t.sh,vor?Math.abs(nach/vor-1):0];}).filter(([,x])=>x>0.01);
+  chk('Gehaltssumme',!abw.length,`weicht ab bei ${abw.map(([k,x])=>k+' '+Math.round(x*100)+' %').join(', ')}`);
+  pruefe('Spielerkarte mit echten Daten',()=>{F.openP(sv.id);const h=a.ov();if(!/Geboren/.test(h)||!/1,86 m/.test(h)||!/Im Verein seit/.test(h))melde('Echte Daten: Spielerkarte','Geburtsdatum, Größe oder „im Verein seit“ fehlt');return h;});}
 tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
 const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
 // Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie

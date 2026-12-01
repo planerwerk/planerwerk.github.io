@@ -355,6 +355,7 @@ Dein Test der Alpha 0.2.0 (Start, Büro, Kader, ein Spielerprofil): „noch SEHR
 - **Priorität 1, in dieser Reihenfolge:** W5c1 Einstieg als Szene (Name, Gesicht, Verein, Geschichte mit Saisonziel in Worten, Vorstand startet zufrieden), W5c2 erster Tag mit Tutorial und höchstens zwei Nachrichten, Lizenz als Weg mit Aufgaben, W5c3 Büro entschlacken (Kontostand oben, höchstens vier Felder, keine Legende, gesperrte Kacheln blass und tot), W5c4 Wochenleiste mit „kein Gegner“ und Ausblick, W5c5 Ereignisse als Fenster, W5c6 Spielerprofil neu, W5c7 Kader ohne gesperrte Auswahllisten und Gespräche als Ereignis, W5c8 Gesamtdurchgang aller Seiten, W5c9 Musik.
 - **Priorität 2:** W5c10 Spielersuche.
 - **Daten:** D1 Spielerdaten (im Verein seit, Vertrag, Marktwert, Gehalt geschätzt), D2 Aussehen echter Spieler statt Zufall, D4 Vorsaison je Verein. D3 Wappen wartet auf deine Entscheidung (K35c §5).
+  - ✅ **D1/D2 eingebaut am 1.12.** (popolupo, vorläufig): 1008 von 1011 echten Spielern haben jetzt Geburtsdatum, Größe, Fuß, Position, Vertrag, Marktwert als Startwert, Gehalt nach Marktwert (Summe je Verein wie bisher) und Aussehen aus den Kaderseiten von transfermarkt.de (`daten/spieler-tm.js`, nur private Alpha). Kalibrierung im nächsten Lauf.
 
 ### Welle 5b: Oberfläche noch einmal von vorn (29.11.)
 

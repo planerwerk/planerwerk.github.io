@@ -146,6 +146,19 @@ Hier kann Claude vorarbeiten, eingebaut wird es zusammen mit popolupo.
   - Ablauf: eine lokale Sitzung liest die 36 Kaderseiten 2026/27 (je Verein eine Seite, erweiterte Ansicht). Sie schreibt `daten/quellen/tm-kader-2026.csv` mit Geburtsdatum, Position, Nation, Größe, Fuß, im Team seit, Vertrag bis und Marktwert, dazu Hautton (0 bis 7), Haarfarbe (0 bis 6), Glatze, grau und Bart in den Stufen von `daten/aussehen.js`. Nur für die private Alpha, vor einer Veröffentlichung ist die Rechtslage zu klären.
   - Rückfall, falls die Seiten nicht lesbar sind: der offene Datensatz (Bewertungen bis 12.06.2026). Er deckt 739 von 1011 Spielern im Spiel ab, Lücken fast nur in der 2. Liga, und wird je Verein auf die heutigen Gesamtmarktwerte umgerechnet, die der Nutzer am 30.11. geschickt hat.
   - Einbau: Claude macht daraus einen Vorschlag für `daten/spieler.js` (neue Felder) und gleicht Namen und Geburtsjahre ab. popolupo baut die Felder ins Spiel ein (Marktwert als Startwert, Vertrag, im Verein seit, Aussehen vor dem Würfeln, Gehalt geschätzt aus Marktwert, Liga und Alter).
+  - ✅ **Eingebaut am 1.12. (popolupo, Zweig `mitarbeit/popolupo-w5c-daten`, vorläufig, ohne Testlauf):** Abgleich und Einbau hat popolupo gleich mit übernommen.
+    - Werkzeug ist `flutlicht-tools/tm-abgleich.pl`. Es erzeugt `daten/spieler-tm.js` und ordnet 1008 von 1011 echten Spielern zu, nach Name (ohne Akzente, auch mit anderer Umschrift wie Lotschoschwili/Lochoshvili) und Alter. 16 ähnliche Namen sind von Hand geprüft.
+    - Nicht zugeordnet sind Naba Mensah (B04), Ivan Knežević (FCK) und Tristan Spranger (TSG).
+    - Zwei Einträge in `daten/spieler.js` waren Herkunftsvereine statt Namen. Sie sind korrigiert: Ben Schmit (KSV) und Aaron Reschke (FCE).
+    - Im Spiel (Schalter `REGELN.welt.echteDaten`):
+      - Alter aus dem Geburtsdatum. Das korrigiert zum Beispiel Lidberg (20 → 27), Mathisen (25 → 30), Rasmussen (26 → 29) und Onyeka (22 → 19).
+      - Restlaufzeit aus „Vertrag bis“.
+      - Feine Position und starker Fuß; „beidfüßig“ wird das Merkmal beidfuessig.
+      - Aussehen vor dem Würfeln (Gerhardt jetzt hell mit hellbraunen Haaren).
+      - Echter Marktwert als Startwert. Er geht als Faktor in die Formel ein: in der ersten Saison voll, danach je Saison halb so stark. Svanberg hat damit 5,00 Mio. €.
+      - Gehalt nach dem Marktwert gewichtet und je Verein auf die Summe des Modells umgerechnet, damit die Personalkosten jedes Vereins gleich bleiben.
+      - Die Spielerkarte zeigt Geboren, Größe und „im Verein seit“.
+    - Die Kalibrierung prüft der nächste Testlauf: Echte Marktwerte der 1. Liga sind zusammen etwa 28 % höher als im Modell, die der 2. Liga 9 % niedriger.
 - **D2 Aussehen echter Spieler (N22).** Die Gesichter würfeln Haut- und Haarfarbe nach der Herkunftsregion (`daten/aussehen.js`). Bei echten Spielern ist das manchmal falsch, Beispiel Gerhardt. Vorschlag: ein Feld für das Aussehen je echtem Spieler (Hautton und Haarfarbe in wenigen groben Stufen), gefüllt aus freien Fotos auf Wikimedia Commons (Schritt A1 aus dem Plan) oder per Hand. Der Zufall gilt dann nur noch für erfundene Spieler. Rechtlich bleibt es wie in K39 besprochen: grobe Stufen, kein Porträt.
 - **D3 Wappen (N25):** siehe §5, zuerst die Entscheidung des Nutzers.
 - **D4 Vorsaison je Verein (für W5c1):** Platz 2025/26, auf- oder abgestiegen, Pokalsieger. Quelle: Wikipedia-Tabellen der Saison 2025/26.
