@@ -305,6 +305,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - „Im Verein seit“ nur ohne Wechsel im Spiel.
   - Grau wird gewürfelt, wenn der Wert fehlt.
   - Der Installer nimmt die CSV-Rohdaten nicht mehr mit.
+- **Nachtrag, Fehler aus HM1 behoben:** Der Rauchtest im Bau von d7d2cbe brach ab mit „Identifier 'gehaltFaktor' has already been declared“.
+  - Den Namen gab es schon in js/finanzen.js (Gehaltsverzicht). Im Browser hätte welt.js dadurch gar nicht geladen, das Spiel wäre auf 5c62113 und d7d2cbe nicht gestartet.
+  - Umbenannt in `echtGehaltFaktor`.
+  - Neues Werkzeug `flutlicht-tools/global-doppelt.pl` findet Namen, die in zwei Skripten von index.html auf oberster Ebene deklariert sind. Es läuft ab jetzt vor jedem Push, jetzt ohne Fund.
 
 ### 1.12.2026: W5c3 Büro entschlackt (Zweig `mitarbeit/popolupo-w5c-daten`)
 

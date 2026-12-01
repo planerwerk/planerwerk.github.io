@@ -3,8 +3,8 @@ const rname=()=>pick(VORNAMEN)+' '+pick(NACHNAMEN);
 const salaryFor=s=>{const g=RP.gehalt;return Math.round(g.basis*Math.exp(g.steigung*(s-g.mitte))/g.runden)*g.runden;};
 // Echte Daten (K35c D1/D2, RW.echteDaten): Faktor echt/Modell für den Marktwert, in der Startsaison voll, danach je Saison schwächer
 // Marktgehalt (Prüfung HM1): Bezug für Zufriedenheit, Forderungen und Verlängerungen. Bei echten Spielern mit dem Gehaltsfaktor vom Start (p.gf), der wie der Marktwert je Saison schwächer wird.
-const gehaltFaktor=p=>{const E=RW.echteDaten,M=E&&E.marktwert;return p.gf&&M&&E.gehalt&&E.gehalt.an&&S?Math.pow(p.gf,Math.pow(M.halbwert,Math.max(0,S.season-(p.mwS!=null?p.mwS:S.season)))):1;};
-const marktGehalt=p=>{const f=gehaltFaktor(p),g=salaryFor(p.str);return f===1?g:Math.round(g*f/RP.gehalt.runden)*RP.gehalt.runden;};
+const echtGehaltFaktor=p=>{const E=RW.echteDaten,M=E&&E.marktwert;return p.gf&&M&&E.gehalt&&E.gehalt.an&&S?Math.pow(p.gf,Math.pow(M.halbwert,Math.max(0,S.season-(p.mwS!=null?p.mwS:S.season)))):1;};
+const marktGehalt=p=>{const f=echtGehaltFaktor(p),g=salaryFor(p.str);return f===1?g:Math.round(g*f/RP.gehalt.runden)*RP.gehalt.runden;};
 const echtFaktor=p=>{const M=RW.echteDaten&&RW.echteDaten.marktwert;return p.mwf&&M&&M.an&&S?Math.pow(p.mwf,Math.pow(M.halbwert,Math.max(0,S.season-(p.mwS!=null?p.mwS:S.season)))):1;};
 function value(p){const m=RP.marktwert,s=p.age<m.jungUnter?p.str*m.staerkeAnteil+Math.max(p.str,p.pot)*m.talentAnteil:p.str;let v=m.basis*Math.exp(m.steigung*(s-m.mitte));const a=p.age,f=m.alter.find(x=>a<=x[0]);v*=f?f[1]:m.alterSonst;if(p.ww>=3)v*=RKA.wechsel.abloese;if(p.ehj!=null&&S.season-p.ehj<=1)v*=1+RSTAT.ehrung.marktwert;if(p.lspZ!=null&&lsAn()&&absTag(S.tag)-p.lspZ<=RWB.laenderspiele.marktwert.tage)v*=1+RWB.laenderspiele.marktwert.plus; /* Nationalspieler (K13h, nur mit Länderspielen) */v*=echtFaktor(p); /* echter Marktwert als Start (K35c D1) */return Math.max(m.minimum,Math.round(v/m.runden)*m.runden);} // offizieller Wechselwunsch: Ablöse −10 % (K14 §5.4)
 function sternZahl(p){const d=p.pot-p.str,st=RP.sterne;return d>=st[0]?4:d>=st[1]?3:d>=st[2]?2:1;}
