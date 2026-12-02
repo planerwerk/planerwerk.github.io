@@ -344,6 +344,12 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 9 gebaut am 3.12.: Finanzen** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Konto, Saldo der Saison, Prognose zum Saisonende, AUTO für Eintrittspreis und Kredit, die Monate als Fenster.
+- Links die Saisonbilanz mit Einnahmen und Ausgaben nebeneinander (Anregung aus N34), darunter die TV-Gelder.
+- Mitte der Eintrittspreis mit Regler und Vorschau, rechts Konto, Kredit, Prognose, Gehaltsrahmen und Lizenz.
+- Die Werbeverträge stehen nur noch bei den Sponsoren.
+
 ✅ **Teil 8 gebaut am 2.12.: Kader** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Wie der Transfermarkt: links die Liste mit Alter, Stärke, Frische, Stimmung, Status und Vertragsende (scrollt für sich), rechts die Karte des gewählten Spielers.
 - Kopf: Zahl der Spieler, Altersschnitt, Ausfälle, endende Verträge, Gehälter im Verhältnis zum Rahmen, Sortierung, die UEFA-Liste als Fenster.

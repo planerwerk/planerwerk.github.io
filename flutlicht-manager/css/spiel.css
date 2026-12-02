@@ -515,6 +515,15 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Finanzen auf einem Bildschirm (K35c W5c13 Teil 9): Bilanz nebeneinander, Eintrittspreis, Konto und Kredit */
+.fi-schirm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.fi-bilanz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fi-bilanz h4{margin:0 0 4px;font-size:13px}
+.fi-bilanz table{font-size:13px}
+.fi-bilanz td{white-space:normal;padding:3px 4px}
+.fi-saldo{font-size:16px;margin:8px 0}
+.fi-schirm .as-spalte .card{margin:10px 0 0;padding:10px 12px;box-shadow:none}
+@media (max-width:1000px){.fi-schirm{grid-template-columns:1fr;height:auto}}
 /* Kader auf einem Bildschirm (K35c W5c13 Teil 8): Liste links, Karte rechts wie im Transfermarkt */
 .kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .kd-liste table{font-size:13px}

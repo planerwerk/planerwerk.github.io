@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5c13 Teil 9, Finanzen auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.finanzen` neu: Kopf mit Konto, Saldo, Prognose, AUTO (Eintrittspreis, Kredit), Fenster „Monate“ (`finanzenKarte(false)` über `DLG_INHALT.finanzen`). Links die Bilanz nebeneinander (`.fi-bilanz`), Mitte Eintrittspreis (`#price` wie bisher), rechts Konto und Kredit mit denselben Knöpfen, darunter `finanzenKarte(true)` ohne Monatstabelle.
+- `finanzKacheln` und die Karte „Sponsoren & TV“ entfernt (TV-Gelder stehen unter der Bilanz). **Tests nicht gelaufen.**
+
 ### 2.12.2026: Prüfung HQ behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Ereignisse: `ereignisNeu(alt,jetzt)` vergleicht die Teile des Anlasses; nur ein neuer Teil lässt ein Ereignis wieder aufgehen, Weggefallenes wird still gemerkt. `ereignisVerdraengt` greift nicht, wenn der Fokus im Ereignisfenster lag.
