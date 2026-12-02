@@ -23,7 +23,7 @@ const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufs
 const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter');i++)await pg.click('#ev-spaeter');}; /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
 const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
-const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();await closeModal();return 'abgelehnt: '+m;}return 'OK';};
+const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();if(m){await closeModal();return 'abgelehnt: '+m;}}return 'OK';}; /* ein leeres #msg der eingebetteten Karte zählt nicht (Prüfung HP4) */
 const once=k=>{if(done.has(k))return false;done.add(k);return true;};
 
 async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
@@ -82,16 +82,16 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    const id=await pg.evaluate(()=>S.pl.find(p=>p.team>=0&&p.team!==S.my&&S.teams[p.team].lg===2).id);await pg.evaluate(i=>openP(i),id);
    const b=await pg.$('button:text-is("Beobachten lassen")');if(b){await b.click();if(!(await pg.evaluate(i=>(S.auftraege||[]).some(a=>a.pid===i),id)))note(tag,'Beobachtung nicht angelegt');}else note(tag,'Kein Knopf zum Beobachten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte fremd: '+sc);await closeModal();
-   await tabClick('Transfers');const s2=await pg.$('button:text-is("Suchauftrag starten")');if(s2){await pg.selectOption('#su_pos','ST');await s2.click();if(!(await pg.evaluate(()=>(S.auftraege||[]).some(a=>a.art==='suche'))))note(tag,'Suchauftrag nicht angelegt');}
+   await tabClick('Transfers');const sb=await pg.$('.as-kopf button:text-is("Suchauftrag")');if(sb){await sb.click();const s2=await pg.$('.ovb button:text-is("Suchauftrag starten")');if(s2){await pg.selectOption('.ovb #su_pos','ST');await s2.click();if(!(await pg.evaluate(()=>(S.auftraege||[]).some(a=>a.art==='suche'))))note(tag,'Suchauftrag nicht angelegt');if(!(await pg.$('.ovb [data-dlg]')))note(tag,'Suchauftrag: Fenster nach dem Start weg');}await closeModal();}else note(tag,'Kein Knopf „Suchauftrag“ auf dem Transfermarkt'); /* Suchauftrag als Fenster seit K35c W5c13 (Prüfung HP4) */
    actlog.push(tag+' Scouting: Beobachtung und Suchauftrag');}
  // Ausland (K32, U9b): Filter im Transfermarkt, Länderfilter, Spielerkarte mit Nationalität und Auslandsverein, Beobachtung (wenn ein Scout frei ist), Kauf
  if(yr===2026&&wk===11&&once(K+'ausland')){await tabClick('Transfers');await pg.evaluate(()=>{TF.pos='';TF.max='';TF.q='';TF.list=0;});await pg.selectOption('#tf_lg','a'); // Filter früherer Schritte zurücksetzen
-   const marktZeilen=()=>pg.evaluate(()=>[...document.querySelector('.card table').querySelectorAll('tbody tr.click')].slice(0,10).map(tr=>tr.children[5]?tr.children[5].textContent:''));
+   const marktZeilen=()=>pg.evaluate(()=>[...document.querySelector('.tr-tab table').querySelectorAll('tbody tr.click')].slice(0,10).map(tr=>tr.children[4]?tr.children[4].textContent:''));
    if(!(await marktZeilen()).length)note(tag,'Ausland: keine Spieler im Transfermarkt');
    await pg.selectOption('#tf_land','ENG');const z=await marktZeilen();if(!z.length||!z.every(t=>t.includes('England')))note(tag,'Ausland: Länderfilter greift nicht');
    let sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Transfermarkt Ausland: '+sc);
    const kand=await pg.evaluate(()=>{const t=myT();return S.ausland.pl.filter(p=>askPrice(p)<t.cash*0.4&&p.str<teamLevel(S.my)+2).sort((a,b)=>b.str-a.str).slice(0,6).map(p=>p.id);});let kauf='kein Kandidat';
-   for(const id of kand){await pg.evaluate(i=>openP(i),id);const txt=await pg.evaluate(()=>document.getElementById('ov').innerText);const nn=await pg.evaluate(i=>natName(PIX.get(i)),id);if(!txt.includes(nn))note(tag,'Spielerkarte ohne Nationalität'); /* das Land steht seit W5c6 im Kopf ohne Beschriftung (Prüfung HN5) */ // Beschriftungen stehen in Großbuchstaben
+   for(const id of kand){await pg.evaluate(i=>openP(i),id);const txt=await pg.evaluate(()=>(document.querySelector('.tr-karte .pkopf')?document.querySelector('.tr-karte'):document.getElementById('ov')).innerText); /* Karte eingebettet seit K35c W5c13 */const nn=await pg.evaluate(i=>natName(PIX.get(i)),id);if(!txt.includes(nn))note(tag,'Spielerkarte ohne Nationalität'); /* das Land steht seit W5c6 im Kopf ohne Beschriftung (Prüfung HN5) */ // Beschriftungen stehen in Großbuchstaben
      sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Ausland: '+sc);
      if(id===kand[0]){const b=await pg.$('button:text-is("Beobachten lassen")');if(b){await b.click();if(!(await pg.evaluate(i=>(S.auftraege||[]).some(a=>a.pid===i),id)))note(tag,'Ausland: Beobachtung nicht angelegt');await closeModal();continue;}}
      await pg.click('button:text-is("Angebot abgeben")');kauf=await msgOrClosed();

@@ -532,7 +532,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .sp-fl button{font-size:12px;padding:2px 8px;margin-top:4px}
 .sp-fl.leer{background:#eef2f5;border-style:dashed;box-shadow:none}
 @media (max-width:1000px){.sp-schirm{grid-template-columns:1fr;height:auto}}
-.tr-schirm{grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.tr-schirm{display:grid;grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .tr-filter{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;align-items:end}
 .tr-filter label{font-size:13px;gap:2px}
 .tr-filter select,.tr-filter input{font-size:13px;padding:3px 6px}

@@ -290,6 +290,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: Prüfung HP behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Transfermarkt: `openP` wählt dort den Spieler in der rechten Spalte (`trWahl`), keine zweite Karte mit denselben ids. Fenster über `dialogZeigen` (`trDialogInhalt`), werden nach jedem Zeichnen erneuert. `TF.sel` gilt nur für den Spielstand, in dem er gewählt wurde, und fällt beim Vereinswechsel weg.
+- `render()` behält die Scrollstelle der Spalten (`main .as-spalte`), solange die Ansicht gleich bleibt.
+- Stab: Knöpfe mit Rolle und Name, Kacheln als Gruppe, Fenster „Was die Rollen tun“.
+- CSS: `display:grid` beim Transfermarkt wieder da (fehlte seit b2d5b04).
+- Tests: `ui-zwei-saisons` (Suchauftrag im Fenster, `.tr-tab`, Spalte Verein, leeres `#msg`), Rauchtest mit eingebetteter Karte und den Fenstern. **Nicht gelaufen.**
+
 ### 2.12.2026: W5c13 Teil 6, Kabine auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.kabine` neu: Kopf mit Gesprächen der Woche, AUTO (Kapitän, Gespräche, Rollen), Fenster für Gesprächswünsche (Ereignis), Teamprämie, Zusagen, Beziehungen. Links die drei Anzeigen, Ansprache (`[data-ans]`), Teamevent, Kapitän (`#kapsel` nur, wenn frei); rechts die Spielerliste.

@@ -81,7 +81,9 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
     ${zeile('Spielpraxis',sp,100,sp>=70?'good':sp>=40?'warn':'bad','Spielpraxis kommt aus den Einsatzminuten der letzten Wochen.',sp+' %')}
     ${lq!=null?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
 // Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
-function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);ov(spielerHtml(id));}
+function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
+  if(TAB==='transfer'&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.tr-schirm')){closeOv();trWahl(id);return;} /* auf dem Transfermarkt nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
+  ov(spielerHtml(id));}
 function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
   if(p.leihe)act=leiheKarte(p); // U10d
   else if(p.wech)act=`<div class="card"><h3>Vereinbarter Wechsel</h3><p>${mine||p.wech.von===S.my?'Verkauft':'Er'} ${p.wech.nach===S.my?`kommt zu dir`:`wechselt zu ${esc(wechselZiel(p.wech))}`}, mit dem Transferfenster am ${esc(datumKurz(p.wech.ab))}${p.wech.preis?` (Ablöse ${fmt(p.wech.preis)})`:''}.</p><p class="dim">Bis dahin bleibt er bei ${esc(vereinName(p))}.</p></div>`; // K19 §5.6, U10a

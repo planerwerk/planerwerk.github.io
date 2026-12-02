@@ -3582,3 +3582,18 @@ Bereich 445a6d4..4af7704. Nichts gelaufen (kein Node.js), die Zeilen sind gegen 
 | HO9 | Niedrig: Nach jeder Entscheidung im Ereignisfenster ging der Fokus verloren; ein Ereignis, das sofort von einem anderen Fenster verdeckt wurde, galt als gesehen. | ✅ behoben: `fensterInhaltSetzen` erneuert nur bei Änderung und hält den Fokus; ein verdrängtes Ereignis geht später wieder auf |
 
 Nebenbei: `stabKacheln`, `aufstKacheln` und `transferKacheln` wurden nicht mehr aufgerufen und sind entfernt.
+
+## HP. Prüfung von W5c13 Büro, Transfers und Trainerstab (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 97f520e..f0fbfc6. Keine Laufzeitfehler, keine doppelten Namen, Anker und Bilder stimmen, `wertSicht` ist schlüssig, Gehälter und Plätze im Stab stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HP1 | Hoch: Auf dem Transfermarkt gab es die Spielerkarte zweimal (eingebettet und als Fenster) mit denselben ids. Angebot und Verlängerung lasen die Felder der eingebetteten Karte, also Ablöse und Gehalt des falschen Spielers. | ✅ behoben: `openP` wählt auf dem Transfermarkt den Spieler rechts aus (`trWahl`), es gibt nur eine Karte |
+| HP2 | Mittel: Jede Auswahl und jede Aktion setzte beide Spalten nach oben, der Fokus fiel auf die Seite. | ✅ behoben: `render()` behält die Stelle aller Spalten; ein neuer Spieler beginnt oben, der Fokus liegt auf seinem Namen |
+| HP3 | Mittel: Die Fenster Suchauftrag, Berater, Wechselwünsche und Transferliste zeigten nach einer Aktion den alten Stand. | ✅ behoben: über `dialogZeigen` mit erneuertem Inhalt |
+| HP4 | Mittel: `ui-zwei-saisons` suchte Suchauftrag und Markttabelle an alter Stelle, las die falsche Spalte und das leere `#msg` der eingebetteten Karte als Ablehnung; der Rauchtest zeigte die Karte nie. | ✅ behoben (Tests), Rauchtest mit `TF.sel` und den vier Fenstern |
+| HP5 | Niedrig: Im Stab hießen bis zu 16 Knöpfe nur „Entlassen“ oder „Besetzen“; was eine Rolle tut, stand nur im `title`. Der Auslandshinweis stand nur im `title`. | ✅ behoben: Knöpfe mit Rolle und Name, Kacheln als Gruppe, Fenster „Was die Rollen tun“, Hinweis sichtbar |
+| HP6 | Niedrig: `TF.sel` überlebte Laden, neues Spiel und Vereinswechsel. | ✅ behoben |
+
+Nebenbei: Beim Sponsoren-Bildschirm (b2d5b04) ging `display:grid` beim Transfermarkt verloren, er stand einspaltig. Behoben.
