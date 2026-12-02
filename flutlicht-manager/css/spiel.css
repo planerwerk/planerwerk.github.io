@@ -343,9 +343,9 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 /* Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name, Schnellwahl mit kleinen Bildern */
 .akopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .akopf .zurueck{background:var(--signal);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:17px;padding:6px 14px;border-width:3px;border-radius:12px;box-shadow:0 3px 0 var(--kante)}
-.akopf h1{margin:0;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:26px;line-height:1.1;flex:1;min-width:0}
-.schnell{display:flex;flex-wrap:wrap;gap:6px}
-.schnell button{width:44px;height:38px;padding:2px;border-radius:9px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center}
+.akopf h1{margin:0;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:26px;line-height:1.1;flex:1 0 auto;white-space:nowrap} /* Titel nie abgeschnitten (W5c13) */
+.schnell{display:flex;flex-wrap:wrap;gap:4px}
+.schnell button{width:40px;height:34px;padding:2px;border-radius:9px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center}
 .schnell button svg{width:100%;height:100%;display:block;background:#fff;border-radius:5px}
 .schnell button[aria-current="page"]{outline:3px solid var(--signal-dunkel);outline-offset:2px}
 @media (max-width:900px){.schnell{display:none}}
@@ -439,6 +439,35 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ib-f.an:nth-child(1){background:#f5c400;border-color:#b08a00}.ib-f.an:nth-child(2){background:#f08c00;border-color:#a65a0a}.ib-f.an:nth-child(3){background:#d23a3a;border-color:#7a1d1d}
 .ib b{margin-left:8px;font-family:var(--f-disp);font-size:19px;align-self:center}
 .ib-zeitung{font-family:Georgia,"Times New Roman",serif;font-size:15px;margin:10px 0 0}
+/* Aufstellung und Taktik auf einem Bildschirm (K35c W5c13): drei Spalten, jede scrollt für sich, die Seite nicht */
+.as-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.as-geg{flex:1;min-width:220px;display:flex;align-items:center;gap:6px;font-size:15px}
+.schalter{display:inline-flex;align-items:center;gap:8px}
+.schalter i{width:32px;height:18px;border-radius:999px;background:var(--spur2);position:relative;border:2px solid var(--kante);flex:none}
+.schalter i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid var(--kante)}
+.schalter.an i{background:var(--good)}
+.schalter.an i::after{left:16px}
+.as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
+.as-spalte h3{margin:10px 0 6px;font-size:15px}
+.as-spalte h3:first-child{margin-top:0}
+.as-slots{display:grid;gap:4px}
+.as-slot{display:grid;grid-template-columns:34px auto minmax(0,1fr);gap:4px;align-items:center;font-size:13px}
+.as-slot select{font-size:13px;padding:3px 4px;min-width:0}
+.as-slot .rollesel{font-size:12px;padding:2px}
+.as-p{display:grid;grid-template-columns:34px minmax(0,1fr) 26px 32px auto;gap:6px;align-items:center;font-size:13px;padding:3px 4px;border-radius:6px}
+.as-p:hover{background:var(--turf2)}
+.as-p.zieh{cursor:grab}
+.as-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-fit{display:block;height:6px;border-radius:3px;background:var(--good)}
+.as-hinweis{font-size:12px;margin:6px 0}
+.as-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.as-form button{display:grid;justify-items:center;gap:1px;padding:3px 2px;font-size:11px;font-weight:800;line-height:1.1}
+.as-form button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--signal);border-color:var(--kante)}
+.fb{width:46px;height:34px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{padding:4px 8px;font-size:13px;font-weight:700}
+@media (max-width:980px){.as-schirm{grid-template-columns:1fr;height:auto}.as-spalte{overflow:visible}}
 /* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
 .aufgehen{display:grid;gap:14px}
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */

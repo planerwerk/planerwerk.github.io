@@ -29,11 +29,11 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  await tabClick('Büro');
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
- if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.selectOption('#formsel','4-3-3');await pg.selectOption('#tacsel','O');await pg.selectOption('#einsel','H');
+ if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */
    const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
-   await pg.click('button:text-is("Beste Elf automatisch aufstellen")');
+   await pg.click('button:text-is("Beste Elf")');
    // Taktik (K06): Spielstil, Rolle, Einstellung, Elfmeterschütze
-   await pg.selectOption('#stilsel','pressing');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.selectOption('#einstsel','saison');
+   await pg.click('[data-stil="pressing"]');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.click('[data-einst="saison"]');
    const el=await pg.$$('.schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
@@ -131,7 +131,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
      const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Umschulung: '+sc);await closeModal();actlog.push(tag+' Umschulung gewählt: '+opt[0]);}
    if(um.tw!=null){await pg.evaluate(i=>openP(i),um.tw);const n=await pg.$$eval('.ovb select[onchange^="setUmschulung"] option',o=>o.filter(x=>x.value).length);if(n)note(tag,'Torwart hat Umschulungsziele');await closeModal();}}
  if(wk===30&&once(K+'frei')){const id=await pg.evaluate(()=>squad(S.my).sort((a,b)=>a.str-b.str)[0].id);await pg.evaluate(i=>openP(i),id);await pg.click('button:has-text("Vertrag auflösen")');actlog.push(tag+' Spieler freigestellt');}
- if(yr===2027&&wk===2&&once(K+'normal')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Co-Trainer entscheidet"))');await tabClick('Aufstellung');await pg.selectOption('#formsel','3-5-2');await pg.selectOption('#stilsel','konter');}
+ if(yr===2027&&wk===2&&once(K+'normal')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Co-Trainer entscheidet"))');await tabClick('Aufstellung');await pg.click('[data-form="3-5-2"]');await pg.click('[data-stil="konter"]');}
  // Seit U12a gibt es vor der Entlassung ein Ultimatum (K28 §5.6). Damit die Entlassung sicher kommt: Vertrauen 0 und ein abgelaufenes letztes Ultimatum.
  if(yr===2027&&wk===9&&once(K+'vertrauen')){await pg.evaluate(()=>{S.trust=0;S.ult={tid:S.my,s:S.season,ab:meineSpieltage()-2,n:2};});actlog.push(tag+' Vertrauen künstlich auf 0 und letztes Ultimatum abgelaufen (Entlassung testen)');}
  const rid=await pg.evaluate(()=>S.pl[Math.floor(Math.random()*S.pl.length)].id);await pg.evaluate(i=>openP(i),rid);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerfenster: '+sc);await closeModal();

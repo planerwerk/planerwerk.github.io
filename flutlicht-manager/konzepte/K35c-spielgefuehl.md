@@ -332,6 +332,16 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 1 gebaut am 2.12.: Aufstellung und Taktik** (popolupo, vorläufig, Bildschirmfotos bei 1280×720):
+- Kopf: nächstes Spiel mit Wappen des Gegners, „AUTO: Co-Trainer stellt auf“ als Schalter (über die vorhandene Automatik der Lernstufen, `lizenzAuto`), „Beste Elf“, dazu Fenster für Schützen, Erklärung (Umsetzung, Vertrautheit, Bank) und den Vorschlag des Co-Trainers.
+- Drei Spalten, die Seite scrollt nicht, jede Spalte für sich:
+  - links die Startelf als kompakte Liste (Platz, Rolle, Spieler), darunter Bank und „Nicht im Kader“ mit Stärke und Frische, zum Ziehen;
+  - Mitte das Spielfeld zum Ziehen und der Vergleich mit dem Gegner;
+  - rechts die zehn Formationen als kleine Bilder, Ausrichtung, Einsatz, Spielweise und Einstellung als Schalter.
+- Gesperrtes erscheint als Wert mit Schloss, ohne graue Auswahl.
+- Die vier Kacheln oben und die langen Hinweistexte sind weg. Taktiktafel mit Laufwegen und die Stärke je Mannschaftsteil folgen später.
+- Die UI-Tests nutzen jetzt `[data-form]`, `[data-tac]`, `[data-ein]`, `[data-stil]`, `[data-einst]` und „Beste Elf“.
+
 - Jede Ansicht wird als fester Bildschirm entworfen: Kopf (Vereinsschild), darunter zwei oder drei Zonen nebeneinander (zum Beispiel Liste, Bild, Bedienung), unten höchstens eine Leiste mit Knöpfen. Ziel: bei 1280×720 keine Scrollleiste der Seite.
 - **Reihenfolge nach Schwere:** Aufstellung und Taktik (der Nutzer hat sie genannt), Büro, Transfers, Trainerstab, Sponsoren, Kabine, Training, danach die übrigen.
 - **Aufstellung und Taktik:** ein Bildschirm. Links die Elf und die Bank als kompakte Liste (Position, Name, Stärke, Form, Frische als Symbole), in der Mitte das Spielfeld zum Ziehen, rechts die Formation als kleine Bilder, Ausrichtung, Einsatz und Spielstil als große Schalter, AUTO und „Beste Elf“. Rollen, Schützen und Gegneranalyse als eigene Fenster.

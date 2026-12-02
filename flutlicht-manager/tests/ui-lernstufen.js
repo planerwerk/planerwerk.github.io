@@ -20,10 +20,10 @@ let L=await pg.evaluate(()=>S.lizenz);if(!L||!L.an||L.stufe!==1)note('Start: kei
 if(!(await pg.$('.lzchip')))note('Kopfzeile ohne Lizenz');if(await pg.evaluate(()=>!!S.sponsOffers))note('Sponsor nicht vom Verein gewählt');
 // Gesperrtes ist sichtbar, aber aus
 await tabClick('Aufstellung');
-if(!(await pg.$eval('#stilsel',e=>e.disabled)))note('Spielstil ist als Teamleiter nicht gesperrt');
-if(await pg.$eval('#formsel',e=>e.disabled))note('Grundordnung ist gesperrt');
-if(!(await pg.$eval('#tacsel option[value="SO"]',e=>e.disabled)))note('„Sehr offensiv“ ist als Teamleiter wählbar');
-if(!(await pg.evaluate(()=>/frei ab der C-Lizenz/.test(document.getElementById('app').innerText))))note('Hinweis „frei ab der C-Lizenz“ fehlt in der Aufstellung');
+if(await pg.$('[data-stil]'))note('Spielstil ist als Teamleiter nicht gesperrt'); /* Schalter seit K35c W5c13 */
+if(!(await pg.$('[data-form]')))note('Grundordnung ist gesperrt');
+if(await pg.$('[data-tac="SO"]'))note('„Sehr offensiv“ ist als Teamleiter wählbar');
+if(!(await pg.$('.lz-schloss[aria-label*="C-Lizenz"]')))note('Schloss mit „C-Lizenz“ fehlt in der Aufstellung'); /* Schloss mit Satz seit K35c W5c11 */
 await scan('Aufstellung');
 for(const [t,text] of [['Training & Jugend','frei ab der C-Lizenz'],['Kabine','frei ab der C-Lizenz'],['Finanzen','frei ab der A-Lizenz'],['Stadion','frei ab der B-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
   // Seit K35c W5c3 sind gesperrte Kacheln tot: Der Klick öffnet die Seite nicht, sondern meldet kurz die Lizenz. Offene Seiten zeigen weiter ihren Hinweis.
@@ -32,7 +32,7 @@ await tabClick('Stadion');if(await pg.evaluate(()=>TAB==='stadion'&&!!document.q
 // Lizenz-Ansicht
 await pg.click('.lzchip');if(!(await pg.evaluate(()=>/Weg zur C-Lizenz/.test(document.getElementById('ov').innerText))))note('Lizenz-Ansicht zeigt den Weg zur C-Lizenz nicht');await scan('Lizenz-Ansicht');await pg.evaluate(()=>closeOv());
 // Aufgaben: Ordnung, Startelf
-await tabClick('Aufstellung');await pg.selectOption('#formsel','4-3-3');const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
+await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
 L=await pg.evaluate(()=>S.lizenz.aufgaben);if(!L.ordnung||!L.startelf)note('Aufgaben Ordnung und Startelf nicht gezählt: '+JSON.stringify(L));
 // Vier Pflichtspiele: das erste live mit Wechsel bis zum Abpfiff, die übrigen sofort berechnet
 const spieltag=async live=>{for(let i=0;i<80;i++){if(await pg.$('#kick'))break;await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');if(await pg.$('.lzkarte'))return 'karte';}
@@ -53,9 +53,9 @@ if(!(await pg.$('.lzkarte')))note('Aufstiegskarte fehlt im Büro');else{if(await
 log.push('C-Lizenz: '+JSON.stringify(L.verlauf[1]));
 // Neu frei, aber noch Automatik. Eingreifen übernimmt.
 await pg.click('.lzkarte button:text-is("Später")');if(await pg.$('.lzkarte'))note('Aufstiegskarte lässt sich nicht schließen');
-await tabClick('Aufstellung');if(await pg.$eval('#stilsel',e=>e.disabled))note('Spielstil nach der C-Lizenz noch gesperrt');
+await tabClick('Aufstellung');if(!(await pg.$('[data-stil]')))note('Spielstil nach der C-Lizenz noch gesperrt');
 if(!(await pg.evaluate(()=>autoB('stil')&&/Automatik/.test(document.getElementById('app').innerText))))note('Neu freier Bereich steht nicht in der Automatik');
-await pg.selectOption('#stilsel','pressing');if(await pg.evaluate(()=>autoB('stil')||myT().stil!=='pressing'))note('Eingreifen übernimmt den Spielstil nicht');
+await pg.click('[data-stil="pressing"]');if(await pg.evaluate(()=>autoB('stil')||myT().stil!=='pressing'))note('Eingreifen übernimmt den Spielstil nicht');
 // Weiter gesperrt: Rollen (B), Sportgericht (A)
 if(!(await pg.evaluate(()=>!frei('rollen')&&!frei('sportgericht'))))note('Rollen oder Sportgericht schon frei');
 // Überspringen
