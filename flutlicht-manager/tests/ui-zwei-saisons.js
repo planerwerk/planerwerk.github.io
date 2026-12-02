@@ -20,7 +20,8 @@ if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschi
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
 const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
-const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
+const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter');i++)await pg.click('#ev-spaeter');}; /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
+const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
 const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();await closeModal();return 'abgelehnt: '+m;}return 'OK';};
 const once=k=>{if(done.has(k))return false;done.add(k);return true;};
@@ -161,6 +162,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
     niveauBL:+(lv.reduce((a,b)=>a+b,0)/18).toFixed(1)+' ('+Math.min(...lv).toFixed(1)+'–'+Math.max(...lv).toFixed(1)+')',vereinslose:S.pl.filter(p=>p.team===-1).length,spieler:S.pl.length,kader:my.length,
     konto:fmt(me.cash),kredit:fmt(S.loan),zuschauer:avgAtt()+' / '+me.cap,bilanz:Object.fromEntries(Object.entries(S.fin).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,fmt(v)]))};}));
    const j=await pg.$('.ovb button.go:text-is("Jobangebote ansehen")');if(j){await j.click();continue;}await pg.click('.ovb button.go:text-is("Weiter in die Sommerpause")');continue;}
+   if(await pg.$('#ev-spaeter')){await pg.click('#ev-spaeter');continue;} /* Ereignis (K35c W5c5): später in der Post */
   note(tag,'Unbekanntes Fenster: '+ov.slice(0,80));await pg.evaluate(()=>closeOv());break;}
  const s=await pg.evaluate(()=>({tag:S.tag,start:S.plan.start,season:S.season,sp:sommerSprung()||S.phase==='end'||myT().urlaub>0||!!myT().urlaubFertig}));
  const wo=s.season+':'+Math.floor((s.tag-s.start)/7);proWoche[wo]=(proWoche[wo]||0)+1;

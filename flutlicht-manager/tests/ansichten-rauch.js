@@ -42,6 +42,10 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="a
   pruefe('Meldung 1 von 3',()=>{F.aufgehenZeigen();const h=a.ov();if(!/Nachricht 1 von 3/.test(h))melde('Meldungen','Zähler fehlt');return h;});
   pruefe('Meldung 3 von 3 mit Liste',()=>{F.aufgehenWeiter();F.aufgehenWeiter();const h=a.ov();if(!/Nachricht 3 von 3/.test(h)||!/<li>zwei<\/li>/.test(h))melde('Meldungen','dritte Meldung oder Liste fehlt');return h;});
   n++;F.aufgehenWeiter();if(S.auf)melde('Meldungen','nach der letzten nicht leer');}
+// Ereignisse als Fenster (K35c W5c5): Zeilen im Posteingang, Karten in der Post, jedes offene Ereignis als Fenster
+{const {W,F}=a;pruefe('Ereignisse: Zeilen und Post',()=>W.ev('ereignisZeilen()+ereignisKarten()'));
+  for(const e of W.ev('offeneEreignisse()'))pruefe(`Ereignis ${e[0]}`,()=>{F.ereignisOeffnen(e[0]);const h=a.ov();if(!/ev-dlg/.test(h))melde('Ereignis '+e[0],'kein Fenster');return h;});
+  pruefe('Ereignis nach dem Zeichnen',()=>{W.ev("TAB='buero'");F.ereignisNachRender();return a.ov();});}
 // Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
 {const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
   const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');

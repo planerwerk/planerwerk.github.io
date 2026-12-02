@@ -290,6 +290,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c5 Ereignisse als Fenster (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ereignisse.js`: Liste `EREIGNISSE` aus Schlüssel, Titel, Bild und Karte. `ereignisOeffnen` zeigt ein Fenster. `ereignisNachRender` läuft am Ende von `render`: ein offenes Fenster wird nach einer Entscheidung neu gezeichnet oder geschlossen, sonst geht ein neues Ereignis einmal auf. Das geschieht nur im Büro, nicht im Spiel, nicht über einem anderen Fenster und nicht bei offenen Meldungen.
+- Gemerkt in `S.evGes` (neues, freiwilliges Feld im Spielstand). Fällt ein Ereignis weg, wird es frei.
+- Büro: kein Kartenraster mehr. Offene Entscheidungen stehen als Zeilen im Posteingang, die Seite Post zeigt sie oben unter „Offen“, die Kachel Post zählt sie mit.
+- `sponsorWahlKarte`, `angeboteKarte` und `hinweiseKarte` sind aus `V.buero` herausgelöst. Telefon und Sponsoren-Kachel öffnen das Fenster.
+- Rauchtest: Zeilen und Post, jedes offene Ereignis als Fenster, Aufgehen nach dem Zeichnen. UI-Tests schließen die Fenster mit „Später“. Nicht gelaufen.
+
 ### 2.12.2026: W5c13 Teil 1, Aufstellung und Taktik auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Neues `V.aufst` nach der Look-Studie: Kopfleiste (Gegner, AUTO, Beste Elf, Fenster für Schützen, Erklärung und Vorschlag), drei Spalten mit eigenem Scrollen (Startelf, Bank und Nicht im Kader links; Spielfeld und Vergleich in der Mitte; Formation als Bilder, Ausrichtung, Einsatz, Spielweise, Einstellung als Schalter rechts).

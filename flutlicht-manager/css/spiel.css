@@ -468,6 +468,15 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{padding:4px 8px;font-size:13px;font-weight:700}
 @media (max-width:980px){.as-schirm{grid-template-columns:1fr;height:auto}.as-spalte{overflow:visible}}
+/* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
+.ovb:has(> .ev-dlg){width:min(820px,100%);margin-top:5vh}
+.ev-dlg{display:grid;gap:12px}
+.ev-inhalt>.card{box-shadow:none;border-width:2px}
+.ev-zeilen{display:grid;gap:4px;margin-bottom:8px}
+.ev-zeile{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:4px 10px;background:var(--notiz);border:2px solid var(--kante);border-radius:10px}
+.ev-zeile .ag-bild{width:40px;height:30px;padding:2px;border-width:2px;border-radius:6px}
+.ev-ueber{margin:0 0 8px}
+.grid.ev-post{margin-bottom:16px}
 /* Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, mit Gesicht oder Bild des Absenders */
 .aufgehen{display:grid;gap:14px}
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */

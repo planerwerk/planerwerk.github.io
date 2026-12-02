@@ -7,7 +7,7 @@
 const SZENE_ZIEL={fenster:'stadion',vitrine:'statistik',akten:'finanzen',tafel:'aufstellung',telefon:'transfers',post:'post',zeitung:'presse'};
 function szeneKlick(z){if(z==='kalender'){tab('kalender');return;}
   if(z==='tuer'){const b=document.querySelector('.wand .bk');if(b){b.focus();b.scrollIntoView({block:'center'});}return;} // Tür: zum Vereinsgelände, also zur Kachelwand darunter
-  if(z==='telefon'&&S.offers.length&&!S.fired){tab('buero','Angebote');return;}
+  if(z==='telefon'&&S.offers.length&&!S.fired){ereignisOeffnen('angebote');return;}
   if(SZENE_ZIEL[z])kachelOeffnen(SZENE_ZIEL[z]);}
 function szeneTaste(e,z){if(e.key==='Enter'||e.key===' '){e.preventDefault();szeneKlick(z);}}
 // Zettel am Kalender: Datum und Art des nächsten Spiels (heute: „Heute!“)

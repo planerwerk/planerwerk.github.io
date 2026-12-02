@@ -61,7 +61,7 @@ const KACHELWAND=[
     {id:'vertraege',name:'Verträge',tab:'kader',ber:['vertraege','leihe','pate','praemien']},
     {id:'finanzen',name:'Finanzen',tab:'finanzen'},
     {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing'], /* offene Entscheidungen stehen im Büro (Prüfung HJ7) */
-      wohin:()=>S.sponsOffers?{tab:'buero',anker:'Trikotsponsor'}:werbungAusstehend()?{tab:'buero',anker:'Werbeflächen'}:null},
+      wohin:()=>S.sponsOffers?{ev:'sponsor'}:werbungAusstehend()?{ev:'werbung'}:null},
     {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
     {id:'fans',name:'Fans',tab:'fans',ber:['fangespraech']},
     {id:'vorstand',name:'Vorstand',tab:'vorstand',ber:['zielgespraech','ruecktritt']}]], /* eigene Seiten Vorstand, Presse, Post seit W5h2 */
@@ -77,7 +77,7 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
   if(id==='medizin')return sq.filter(p=>p.inj>0).length;
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
-  if(id==='post')return postNeu(); // ungelesene Nachrichten (Prüfung HK11)
+  if(id==='post')return postNeu()+offeneEreignisse().filter(e=>e[4]).length; // ungelesene Nachrichten (Prüfung HK11) und offene Entscheidungen (W5c5)
   if(id==='vorstand')return (wahlEmpfOffen()?1:0)+(ultimatumText()?1:0); // Wahlempfehlung möglich, Ultimatum läuft (Prüfung HK2)
   if(id==='presse')return S.pk||ifrOffen()?1:0; // wartende Pressekonferenz oder Interview am Spielfeldrand
   if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
@@ -87,7 +87,7 @@ const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.po
 function postGelesen(){if(S)S.postGesehen=S.newsZ||0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 // Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Stab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Stab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['kader','aufstellung','taktik','training','kabine','stab','medizin','nachwuchs','presse','vorstand'];

@@ -135,6 +135,18 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c5 Ereignisse als Ereignisse (N12), Priorität 1
 
+✅ **Gebaut am 2.12.** (popolupo, vorläufig, Bildschirmfotos):
+- Neue Datei `js/ereignisse.js`.
+- **Was geht als Fenster auf:** 17 Entscheidungen, jeweils einmal, sobald sie anstehen und das Büro zu sehen ist.
+  - Lizenz, Ereigniskarte, Presse, Zielgespräch, Zwischenbilanz, Ultimatum, Gesprächswunsch, Trikotsponsor, Werbeangebote, Angebote, Abwerbeversuch, Transferschluss, Pokal-Los, Sportgericht, Vereinsstrafe, Trainerkarte, Spielverlegung.
+  - Das Fenster hat Bild, Titel und die bisherige Karte. „Später“ schließt es.
+  - Nach einer Entscheidung zeichnet es sich neu oder geht zu.
+- **Wo offene Entscheidungen stehen:** als Zeilen oben im Posteingang des Büros, als Karten unter „Offen“ oben auf der Seite Post und als Zahl an der Kachel Post.
+- „Vor dem Saisonstart“, „Deine Lizenz“ und Hinweise gehen nicht auf, sie stehen nur in der Post.
+- Unter der Kachelwand hängt nichts mehr.
+- Telefon in der Szene und die Kachel Sponsoren öffnen das passende Fenster.
+- Die UI-Tests schließen Ereignisfenster mit „Später“ (`evWeg` in `tabClick`, im Tagesablauf von ui-zwei-saisons).
+
 - Zielgespräch, Pressekonferenz, Angebote, Gesprächswünsche, Vertragsfragen und Sportgericht erscheinen beim Auftreten als Ereignisfenster mit Bild (Kachelbild oder eigenes) und den Antworten als Knöpfen. „Später“ legt es in den Posteingang. Die Post zeigt offene Ereignisse oben.
 - Unter der Kachelwand steht dann nichts mehr angehängt.
 - **Prüfung:** erster Tag (Zielgespräch), erste Pressekonferenz, erstes Angebot.

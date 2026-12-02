@@ -1,0 +1,36 @@
+// Ereignisse als Ereignisse (K35c W5c5, N12, 2.12.2026, popolupo, vorläufig): Was eine Entscheidung braucht, geht als Fenster mit Bild auf, sobald es ansteht,
+// einmal je Anlass. „Später“ schließt es, die Entscheidung liegt dann oben in der Post und als Zeile im Posteingang des Büros. Unter der Kachelwand hängt nichts mehr.
+// Die Karten selbst bleiben die alten Funktionen (zielgespraechKarte, presseKarte …), sie werden nur im Fenster oder in der Post gezeigt.
+// Im Spielstand: S.evGes (Schlüssel der offenen Ereignisse, die schon aufgegangen sind). Fällt ein Ereignis weg, wird der Schlüssel frei, das nächste geht wieder auf.
+// Reine Anzeige, ohne Zufall. Kein Fenster während eines Spiels (LIVE, CONF), über einem anderen Fenster oder bei offenen Meldungen (S.auf).
+function sponsorWahlKarte(){return S.sponsOffers?`<div class="card"><h3>Trikotsponsor wählen</h3><div class="opts">${S.sponsOffers.map((o,i)=>`<button class="opt" onclick="pickSponsor(${i})"${lzAus('sponsor')}><b>${esc(o.name)}</b><span>${fmt(o.base)} pro Spieltag${o.win?` + ${fmt(o.win)} pro Sieg`:''} · ${o.info}</span></button>`).join('')}</div></div>`:'';}
+function angeboteKarte(){return S.offers.length?`<div class="card"><h3>Angebote für deine Spieler</h3>${S.offers.map((o,i)=>{const p=PIX.get(o.pid),rest=o.bis-S.tag;return`<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--rule)"><span><b>${esc(tn(o.tid))}</b>${o.tid>=AV0?` <span class="dim">(${esc(gruppenName(avGruppe(avVon(o.tid))))})</span>`:''} bietet ${esc(angebotBetrag(o))} für ${esc(p.n)} (Marktwert ${fmt(value(p))}) <span class="tag ${rest<=1?'warn':''}">gilt ${rest<=0?'nur noch heute':'bis '+datumKurz(o.bis)}</span>${o.r?` <span class="dim">(nach ${o.r} von ${RTR.runden.verkauf} Runden)</span>`:''}</span><span class="row"><button onclick="acceptOffer(${i})"${lzAus('transfers')}>Annehmen</button>${o.tid<AV0&&!wvbBindet(p)?`<button onclick="acceptOffer(${i},1)"${lzAus('transfers')} title="Du bekommst ${Math.round(RTR.weiterverkauf.anteil*100)} % der Ablöse, wenn er wieder verkauft wird. Dafür zahlt der Käufer jetzt etwas weniger.">Mit ${Math.round(RTR.weiterverkauf.anteil*100)} % Weiterverkauf (${fmt(Math.round(o.amt*(1-RTR.weiterverkauf.bewertung*RTR.weiterverkauf.anteil)/1000)*1000)})</button>`:''}<button onclick="declineOffer(${i})"${lzAus('transfers')}>Ablehnen</button><input id="gf${i}" type="number" step="0.1" min="0" value="${(Math.ceil(o.amt*1.2/1e5)/10).toFixed(1)}" aria-label="Gegenforderung in Mio €" style="width:76px"${lzAus('transfers')}><button onclick="gegenAngebot(${i})"${lzAus('transfers')}>Mehr fordern</button></span></div>`;}).join('')}<p class="dim">${esc(fensterText())} Mehr fordern: Liegt deine Forderung im Rahmen des Bieters, ist der Spieler verkauft, sonst erhöht er (höchstens ${RTR.runden.verkauf} Runden).</p>${bieterKnoepfe()}</div>`:'';}
+function hinweiseKarte(){const t=myT(),sq=squad(S.my),w=[];if(sq.length<18)w.push(`Nur ${sq.length} Spieler im Kader – verpflichte Verstärkung.`);
+  const exp=sq.filter(p=>p.ct<=1);if(exp.length&&meineSpieltage()>=RK.hinweisVertraegeAbSpieltag)w.push(`Verträge enden zum Saisonende: ${exp.map(p=>esc(p.n)).join(', ')}.`);
+  if(t.cash<0)w.push('Das Konto ist im Minus. Der Vorstand verliert Vertrauen – Kredit aufnehmen oder Spieler verkaufen.');
+  return w.length?`<div class="card"><h3>Hinweise</h3>${w.map(x=>`<p>${x}</p>`).join('')}</div>`:'';}
+// [Schlüssel, Titel, Bild (Kachel-ID für bild()), Karte, geht auf]. Ohne „geht auf“ steht es nur in der Post (Listen und Hinweise, keine einzelne Entscheidung).
+const EREIGNISSE=[
+  ['lizenz','Neue Lizenz','stab',()=>lizenzKarte(),1],['karten','Ereignis','post',()=>kartenKarte(),1],['presse','Presse','presse',()=>S.pk||ifrOffen()?presseKarte():'',1],
+  ['zielgespraech','Zielgespräch','vorstand',()=>zielgespraechKarte(),1],['zwischenbilanz','Zwischenbilanz','vorstand',()=>zwischenbilanzKarte(),1],['ultimatum','Ultimatum','vorstand',()=>ultimatumKarte(),1],
+  ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],['werbung','Werbeangebote','sponsoren',()=>werbungAngebotsKarte(),1],
+  ['angebote','Angebote','transfers',()=>angeboteKarte(),1],['abwerben','Abwerbeversuch','transfers',()=>kiAbwerbenKarte(),1],['deadline','Transferschluss','transfers',()=>deadlineKarte(),1],
+  ['pokallos','DFB-Pokal','pokal',()=>pokalLosKarte(),1],['sportgericht','Sportgericht','vertraege',()=>sportgerichtKarte(),1],['vereinsstrafe','Vereinsstrafe','finanzen',()=>vereinsstrafeKarte(),1],
+  ['trainerkarten','Trainerkarte','stab',()=>trainerKartenKarte(),1],['verlegung','Spielverlegung','spielplan',()=>verlegungKarte(),1],
+  ['vorbereitung','Vor dem Saisonstart','training',()=>vorbereitungKarte(),0],['lizenzmerk','Deine Lizenz','stab',()=>lizenzMerkKarte(),0],['hinweise','Hinweise','post',()=>hinweiseKarte(),0]];
+const ereignisHtml=k=>{const e=EREIGNISSE.find(x=>x[0]===k);if(!e)return'';try{return e[3]()||'';}catch(x){return'';}};
+const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):[];
+// Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt
+function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}
+  ov(`<div class="ev-dlg" data-ev="${k}"><div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Entscheidung</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
+    <div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render()">Später</button></div></div>`);
+  const b=document.getElementById('ev-spaeter');if(b)b.focus();}
+// Nach jedem Zeichnen: offenes Ereignisfenster mitziehen (nach einer Entscheidung neu oder zu), sonst ein neues Ereignis einmal aufgehen lassen
+function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');
+  if(d){const k=d.getAttribute('data-ev'),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt');if(!h)closeOv();else if(inh&&inh.innerHTML!==h)inh.innerHTML=h;return;}
+  const g=S.evGes||(S.evGes={}),offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
+  if(TAB!=='buero'||LIVE||CONF||BUSY||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
+  const neu=offen.find(e=>e[4]&&!g[e[0]]);if(!neu)return;g[neu[0]]=1;ereignisOeffnen(neu[0]);}
+// Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
+const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');
+const ereignisKarten=()=>offeneEreignisse().map(e=>ereignisHtml(e[0])).join('');
