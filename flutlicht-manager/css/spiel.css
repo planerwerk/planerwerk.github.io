@@ -515,6 +515,20 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Training auf einem Bildschirm (K35c W5c13 Teil 7): Vorlagen, sieben Tage mit Punkten, Testspiele und Lager */
+.tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.tg-vl .opts{gap:6px}
+.tg-vl .opt{padding:6px 10px}
+.tg-vl .opt span{font-size:12px}
+.tg-woche{display:grid;gap:4px;margin-bottom:6px}
+.tg-tag{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;padding:3px 8px;border:2px solid var(--kante);border-radius:8px;background:#fff;font-size:13px}
+.tg-tag.heute{border-width:3px}
+.tg-tag.spiel{background:color-mix(in srgb,var(--amber) 18%,#fff)}
+.tg-d{color:var(--mist)}
+.tg-pk{letter-spacing:2px;color:var(--good);white-space:nowrap}
+.tg-rechts .card{margin:0 0 10px;padding:10px 12px}
+.tg-rechts .card h2{font-size:18px;margin:0 0 6px}
+@media (max-width:1000px){.tg-schirm{grid-template-columns:1fr;height:auto}}
 /* Kabine auf einem Bildschirm (K35c W5c13 Teil 6): links Stimmung und Bedienung, rechts die Spieler */
 .kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .kb-rgs{gap:2px}

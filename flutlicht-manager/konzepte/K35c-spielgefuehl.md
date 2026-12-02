@@ -344,6 +344,13 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 7 gebaut am 2.12.: Training** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Einheit von heute, Frische im Schnitt, AUTO „Co-Trainer plant“ (gesperrt mit Schloss), die eigene Vorlage als Fenster.
+- Links die Vorlagen als Liste.
+- Mitte die nächsten sieben Tage als Leiste mit Einheit und Intensität in Punkten (0 bis 3), darunter Belastung und Einzeltraining.
+- Rechts Sommerpause, Testspiele und Trainingslager als Karten, so bleiben sie Sprungziele der Kachel Testspiele.
+- Offen: Zeilen je Trainingsbereich mit eigener Intensität (N34). Das braucht ein anderes Trainingsmodell als die Vorlagen nach Abstand zum Spiel, also eine Entscheidung des Planers.
+
 ✅ **Teil 6 gebaut am 2.12.: Kabine** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Kopf: Gespräche der Woche, AUTO für Kapitän, Gespräche und Rollen (gesperrt mit Schloss), Fenster für Gesprächswünsche, Teamprämie, Zusagen und Beziehungen mit Grüppchen.
 - Links Stimmung, Zusammenhalt und Glaubwürdigkeit, darunter die Ansprache als kleine Knöpfe (Erklärung im Hinweis), Teamevent und Kapitän.

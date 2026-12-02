@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 7, Training auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.training` neu: Kopf mit Einheit von heute, Frische, AUTO für die Vorlage, Fenster „Eigene Vorlage“ (`dialogZeigen`, `trainingDialogInhalt`). Links die Vorlagen (`.opt` mit `<b>`, wie die Tests sie suchen), Mitte sieben Tage mit Punkten (`.tg-tag`, `TG_PUNKTE`), Belastung, Einzeltraining; rechts Sommerpause, Testspiele, Trainingslager als Karten.
+- `trainingKacheln` entfernt. Angesehen bei 1280×720. **Tests nicht gelaufen.**
+
 ### 2.12.2026: Prüfung HP behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Transfermarkt: `openP` wählt dort den Spieler in der rechten Spalte (`trWahl`), keine zweite Karte mit denselben ids. Fenster über `dialogZeigen` (`trDialogInhalt`), werden nach jedem Zeichnen erneuert. `TF.sel` gilt nur für den Spielstand, in dem er gewählt wurde, und fällt beim Vereinswechsel weg.
