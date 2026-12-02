@@ -61,6 +61,12 @@ Der Nutzer hat d755a57 als Windows-App getestet (neue Karriere, erster Tag): „
   - Vor dem Start nichts unterschreiben.
   - Das Zielgespräch als Gespräch mit sichtbarer Stimmung statt „Zusage etwa 54 %“ und mit einem Ergebnisfenster. „Jetzt habe ich auf Hochpokern geklickt und das Fenster geht einfach zu, kein Ack.“
 - **Danach W5d6:** Büro ohne lange linke Spalte, Kader mit vorgewähltem Spieler, Rückfrage beim Schließen der App, Zeitung als Zeitung.
+- **Nachtrag des Nutzers am selben Abend (N69 bis N74):**
+  - W5d9: Transfermarkt anders als der Kader, als Markt mit Spielerkarten und Filtern zum Anklicken.
+  - W5d10: Stadion als Bild mit Bauplan, kein Bau ohne Rückfrage (Kosten, Bauzeit, Abriss).
+  - W5d11: Nachwuchs erst mit der Freischaltung.
+  - N72: Abgeschnittene Zeile unter dem Namen in der Spielerkarte („· Link…“).
+  - Konzept in K35d §6, Bildschirme C und D in der Look-Studie.
 - **Danach W5d2, W5d1, W5d5.**
 - **Fund von Claude beim eigenen Durchgang:**
   - Hertha heißt im Einstieg „Einer der Favoriten der Liga“, die Erwartung ist „gesichertes Mittelfeld“ (`zielKurz`: in der 2. Liga ist Platz 4 bis 14 alles Mittelfeld).

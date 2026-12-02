@@ -156,12 +156,30 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
     - In der Bundesliga waren je Heimspiel etwa 300.000 € Miete fällig. 2024 hat der Senat die Miete für die Zweitligasaison gestundet, etwa 2,9 Mio. € (kicker).
     - Zuschauer 2024/25 im Schnitt 51.500, Platz 3 der 2. Liga (Lagebericht der Olympiastadion GmbH 2025). Eine Quelle nennt eine Auslastung von etwa 69 %, das zweitschlechteste der Liga trotz des größten Stadions.
     - Also beides: deutlich mehr Eintritt als die Konkurrenz, aber eine hohe feste Miete, und ein halb leeres Rund drückt die Stimmung.
-  - **Im Spiel heute:** Ein großes Stadion ist nur ein Vorteil. Es gibt keine Miete, keinen Unterhalt und keinen Nachteil bei geringer Auslastung.
+  - **Im Spiel heute** (berichtigt am 2.12., Claude hatte zuerst „kein Unterhalt“ geschrieben):
+    - Es gibt Betriebskosten je Platz: 1 € je Platz und Ligaspieltag (`RF.betrieb`), bei Hertha mit 74.475 Plätzen rund 2,5 Mio. € in der Saison.
+    - Für Neubauten kommt Instandhaltung hinzu: 1 % der Bausumme im Jahr.
+    - Es fehlen Miete oder Eigentum je Verein und ein Nachteil bei geringer Auslastung.
   - **Vorschlag:**
     - Je Verein Eigentum oder Miete.
-    - Unterhalt je Platz, Miete je Heimspiel.
+    - Betriebskosten je Platz nachmessen, Miete je Heimspiel.
     - Weniger Heimvorteil und Fan-Stimmung bei niedriger Auslastung.
   - Gehört in die Kalibrierung des Finanzmodells (Priorität 2, PLAN §7 Nr. 2).
+
+### G. Nachtrag am selben Abend: Nachwuchs, Transfermarkt, Stadion
+
+- **N69 Nachwuchs am Anfang ausblenden.** „Nachwuchs braucht man ganz am Anfang nicht.“
+  - Mit Lernstufen erscheint die Kachel erst, wenn eine Quest sie freischaltet. Sie kommt mit einem kleinen „Neu!“.
+  - Ohne Lernstufen steht sie am Ende der Wand.
+- **N70 Transfermarkt sieht anders aus als Aufstellung und Kader.** „Transfermarkt sollte etwas anders aussehen als die Aufstellung.“ Heute sind Kader und Transfermarkt dieselbe Tabelle mit Karte rechts. Neu siehe §6.1.
+- **N71 Filter zum Anklicken.** „Filter noch einfach anklickbar.“ Heute sind es drei Auswahllisten, ein Suchfeld und ein Häkchen. Neu: große Knöpfe und Bilder (§6.1).
+- **N72 Abgeschnittener Text in der Spielerkarte.** „Elvis Rexhbeçaj, zentrales Mittelfeld · Kosovo · 28 Jahre · 1,82 m · Link…“
+  - Die Zeile unter dem Namen wird abgeschnitten, sobald die Position lang ist.
+  - Lösung: Zeile umbrechen lassen oder Position als kurzes Kürzel mit Hinweis beim Überfahren. Fuß und Größe als kleine Symbole.
+- **N73 Stadion: Rückfrage vor dem Bau.** „Stadion, bevor was gebaut wird, fragen, ob man das wirklich will. Auch wenn dafür was abgerissen werden muss, Bauzeit etc.“
+  - Heute baut jeder Knopf sofort („Tribüne ausbauen +3.000 Plätze · 12,0 Mio € · 6 Wochen“).
+  - Neu: ein Bauantrag als Fenster (§6.2).
+- **N74 Kein Excel.** „Auch hier mach nochmal ein vernünftiges Konzept, sieht alles aus wie Excel.“ Gilt für Transfermarkt und Stadion (§6).
 
 ## 2. Neue Leitlinien (Ergänzung zu K35c §2 und §9)
 
@@ -181,6 +199,9 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 | W5d6 Bildschirme | N63 bis N66; Zeitung als Zeitung (N52) | popolupo | 1; Spielerporträts als Bild 2 |
 | W5d7 Texte | N67; Liste von Claude, Übernahme durch popolupo | Claude, popolupo | 1 |
 | W5d8 Stadionkosten | N68 | popolupo | 2 (Kalibrierung) |
+| W5d9 Transfermarkt neu | N70 bis N72, §6.1 | popolupo | 1 |
+| W5d10 Stadion neu mit Bauantrag | N73, N74, §6.2 | popolupo | 1 |
+| W5d11 Nachwuchs später | N69 | popolupo | 1, klein |
 
 Reihenfolge: W5d3 und W5d4 zuerst, weil der erste Tag den ersten Eindruck macht, dann W5d6 (Büro, Kader, Schließen), W5d2, W5d1, W5d5. W5d7 läuft nebenher. Die offenen Punkte aus Lauf 36 (T36.1 bis T36.4, T32.2) bitte mitnehmen, wo die Pakete die Stellen anfassen.
 
@@ -230,3 +251,63 @@ Zum Schluss setzt Claude auf den dunklen Himmel den Titel „Flutlicht Manager�
 - Video in ComfyUI:
   - [ComfyUI: Wan 2.2](https://docs.comfy.org/tutorials/video/wan/wan2_2)
   - [RunComfy: Wan 2.2, Länge 121 Bilder bei 24 fps](https://www.runcomfy.com/comfyui-workflows/wan-2-2-comfyui-leading-ai-video-generation-2025?action=run-workflow)
+
+## 6. Transfermarkt und Stadion neu (N70 bis N74)
+
+Die Look-Studie zeigt beide Bildschirme: `konzepte/look-hell/bildschirme.html`, Bildschirme C und D. Wie bisher ist sie nur ein Muster für Aufteilung und Bildsprache, die Werte sind Beispiele.
+
+### 6.1 Transfermarkt: ein Markt, keine Tabelle
+
+Der Kader zeigt deine Spieler als Liste. Der Transfermarkt soll sich anders anfühlen, wie ein Scoutingbüro mit Spielerkarten auf dem Tisch.
+
+- **Kopf:**
+  - das Transferfenster als Uhr mit „noch 62 Tage“;
+  - das Transferbudget als Geldbörse mit Balken;
+  - die Kaderplätze als Trikots (31 von 36);
+  - Knöpfe „Beobachtet“ (Zahl), „Berater“, „Suchauftrag“, „Meine Angebote“.
+- **Filter oben als Knöpfe**, ohne Auswahllisten:
+  - **Position** als kleines Spielfeld: Tor, Abwehr, Mittelfeld oder Sturm anklicken, noch einmal klicken hebt die Wahl auf.
+  - **Preis** als vier Preisschilder: bis 1 Mio., bis 5 Mio., bis 20 Mio., egal.
+  - **Alter:** jung (bis 21), beste Jahre (22 bis 29), erfahren (30+).
+  - **Herkunft:** 1. Liga, 2. Liga, 3. Liga, Ausland, vereinslos.
+  - Daneben das Suchfeld für Namen und Vereine.
+  - Jede Wahl ist sofort sichtbar (gelb), ein Knopf „Alles zurücksetzen“.
+- **Mitte:**
+  - Spielerkarten in einem Raster (vier bis fünf je Reihe, das Raster scrollt für sich). Jede Karte zeigt Gesicht, Positionsmarke, Stärke als Sterne (bei fremden Spielern als Spanne „★★★☆ bis ★★★★“), Alter, Wappen des Vereins und ein Preisschild.
+  - Stärken als kleine Symbole, zum Beispiel Kopfball, Tempo, Technik. Höchstens zwei.
+  - Sortieren über drei Knöpfe: Stärke, Preis, Alter.
+- **Rechts:**
+  - die Akte des gewählten Spielers: eine Mappe mit angeheftetem Foto, Notizen des Scouts in Handschrift (zwei Sätze), Preis, Vertrag, Interesse („Würde wechseln“ als Gesicht).
+  - Darunter groß „Angebot machen“ und „Beobachten“.
+  - Die volle Spielerkarte (Leistung, Werte) geht nur auf Wunsch als Fenster auf.
+- **Angebot machen** ist ein Gespräch wie das Zielgespräch (N58):
+  - Der andere Verein nennt eine Forderung, du bietest mit Schiebern für Ablöse und Raten.
+  - Sein Gesicht zeigt, ob er mitgeht.
+  - Am Ende kommt ein Ergebnisfenster (Leitlinie 10).
+- **Liste als Schalter:** Wer lieber eine Tabelle sieht, schaltet oben „Karten | Liste“ um. Voreinstellung: Karten.
+
+### 6.2 Stadion: ein Bild zum Ausbauen
+
+- **Oben links:** das eigene Stadion als großes Bild (gezeichnet, schräg von oben). Es wächst mit jedem Ausbau: Tribünen, Dach, Logen, Anzeigetafel, Fanshop, Imbiss.
+  - Teile im Bild lassen sich anklicken und zeigen, was dort geht.
+  - Eine laufende Baustelle sieht man im Bild: Kran, Bauzaun, Fortschritt in Prozent.
+- **Kennzahlen als Symbole:**
+  - Plätze;
+  - Zuschauerschnitt als Reihe von Figuren, die sich füllen (Auslastung);
+  - Einnahmen je Heimspiel;
+  - Stimmung der Fans.
+- **Rechts der Bauplan:** jedes Bauprojekt als Bildkarte.
+  - Inhalt der Karte: Bild, Name, Preis als Münzen, Bauzeit als Kalender, Wirkung als ein oder zwei Symbole.
+  - Gesperrtes zeigt das Schloss mit der Lizenz.
+  - Fertiges ist grün mit Haken, Laufendes zeigt den Fortschritt.
+- **Unten:** das Vereinsgelände (Trainingsplatz, Nachwuchszentrum, Reha) als zweite Ansicht hinter einem Reiter „Gelände“, ebenfalls als Bild mit Gebäuden.
+- **Bauantrag (N73):** Ein Klick auf ein Projekt baut nicht, sondern öffnet ein Fenster.
+  - **Vorher und nachher** als zwei kleine Bilder.
+  - **Kosten** im Vergleich zum Kontostand als Balken, mit Satz, ob die Stadt etwas zuschießt.
+  - **Bauzeit:** Genehmigung 2 bis 8 Wochen, Bau x Wochen, „fertig etwa im Oktober“. Ein Hinweis, dass etwa ein Drittel später fertig wird.
+  - **Was während des Baus fehlt**, zum Beispiel „Die Nordtribüne ist sechs Wochen gesperrt: 3.000 Plätze weniger“. Ob das Modell das heute kennt, prüft popolupo. Sonst bleibt der Punkt weg.
+  - **Abriss**, wenn etwas weichen muss, mit Bild und Zahl. Beispiel: „Für die Logen werden 400 Stehplätze abgerissen.“
+  - **Laufende Kosten:** Instandhaltung im Jahr, mehr Betriebskosten je Platz.
+  - **Knöpfe:** „Bauen lassen“ und „Doch nicht“.
+  - Danach kommt ein Ergebnis: Das Bild zeigt den Kran, eine Meldung nennt den Termin (Leitlinie 10).
+- **Kein Bau ohne Rückfrage**, auch nicht über andere Wege, zum Beispiel aus einer Meldung oder Karte.
