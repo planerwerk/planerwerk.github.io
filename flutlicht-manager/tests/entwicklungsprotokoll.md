@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 2, Büro auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.buero` in zwei Spalten (`.buero.bs`): links Trainerkarte, nächstes Spiel mit Woche und Ausblick, Posteingang; rechts die Kachelwand und drei schmale Felder (`bueroKacheln(d,teil)` mit „post“ und „info“). Jede Spalte scrollt für sich, die Seite nicht.
+- Kacheln im Büro kleiner (acht je Reihe bei 1280), Trainerkarte quer mit dem Gesicht links. Die alten Hilfsvariablen für Sponsor, Angebote und Hinweise sind aus `V.buero` entfernt (stehen in js/ereignisse.js).
+- Angesehen bei 1280×720 mit Lernstufen: rechte Spalte ganz sichtbar, links scrollt die Spalte zu Woche und Posteingang. `ui-zugang` findet weiter `.oben .trainer` und vier `.kacheln .kachel`.
+
 ### 2.12.2026: W5c5 Ereignisse als Fenster (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ereignisse.js`: Liste `EREIGNISSE` aus Schlüssel, Titel, Bild und Karte. `ereignisOeffnen` zeigt ein Fenster. `ereignisNachRender` läuft am Ende von `render`: ein offenes Fenster wird nach einer Entscheidung neu gezeichnet oder geschlossen, sonst geht ein neues Ereignis einmal auf. Das geschieht nur im Büro, nicht im Spiel, nicht über einem anderen Fenster und nicht bei offenen Meldungen.

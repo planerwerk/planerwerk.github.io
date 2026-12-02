@@ -344,6 +344,13 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 2 gebaut am 2.12.: Büro** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Zwei Spalten, die Seite scrollt nicht.
+  - Links Trainerkarte (Gesicht, Lizenzweg, Aufgaben), nächstes Spiel mit Woche und Ausblick, Posteingang mit offenen Entscheidungen.
+  - Rechts die Kachelwand mit acht Kacheln je Reihe (drei Reihen) und drei schmale Felder: Tabelle (Platz, Punkte), Vorstand (Vertrauen, Ziel), Mannschaft.
+- Die Entscheidungen gehen als Fenster auf (W5c5). Darum hängt unter der Wand nichts mehr.
+- Offen aus der Studie: Kasse mit Eintrittsregler im Kopf, anpassbare Kachelwand, Leiste mit weiteren Funktionen.
+
 ✅ **Teil 1 gebaut am 2.12.: Aufstellung und Taktik** (popolupo, vorläufig, Bildschirmfotos bei 1280×720):
 - Kopf: nächstes Spiel mit Wappen des Gegners, „AUTO: Co-Trainer stellt auf“ als Schalter (über die vorhandene Automatik der Lernstufen, `lizenzAuto`), „Beste Elf“, dazu Fenster für Schützen, Erklärung (Umsetzung, Vertrautheit, Bank) und den Vorschlag des Co-Trainers.
 - Drei Spalten, die Seite scrollt nicht, jede Spalte für sich:

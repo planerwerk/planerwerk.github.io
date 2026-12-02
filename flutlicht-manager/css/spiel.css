@@ -468,6 +468,32 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{padding:4px 8px;font-size:13px;font-weight:700}
 @media (max-width:980px){.as-schirm{grid-template-columns:1fr;height:auto}.as-spalte{overflow:visible}}
+/* Büro auf einem Bildschirm (K35c W5c13 Teil 2): zwei Spalten, jede scrollt für sich, die Seite nicht */
+.buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 146px);min-height:560px}
+.bs-links,.bs-rechts{display:grid;gap:10px;align-content:start;overflow:auto;min-height:0;padding:2px 4px 6px 2px}
+.bs .oben{grid-template-columns:1fr;gap:10px}
+.bs .trainer{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-content:start;text-align:left;column-gap:12px;padding:8px 12px;min-width:0}
+.bs .trainer>.gs{grid-row:span 8;width:56px;height:67px}
+.bs .lz-weg{justify-content:flex-start}
+.bs .naechstes{padding:10px 12px}
+.bs .naechstes .vs b{font-size:22px}
+.bs .vs-wp .wp{width:30px;height:auto}
+.bs .vs-wp i{font-size:18px}
+.bs .woche{gap:3px;margin-top:8px}
+.bs .woche .wt{padding:3px 1px;font-size:11px}
+.bs .woche .wt b{font-size:13px}
+.bs .ausblick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bs .wand .bks{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}
+.bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
+.bs .bk{padding:5px 5px 5px;gap:3px;border-radius:10px}
+.bs .bk .nm{font-size:13px}
+.bs .bk .bild svg{max-width:70px}
+.bs .kacheln.eins{grid-template-columns:1fr}
+.bs .kacheln.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bs .kachel{min-height:0;padding:10px 12px;gap:4px}
+.bs .kachel .k-wert{font-size:22px}
+.bs .kachel .k-sub{font-size:13px}
+@media (max-width:1000px){.buero.bs{grid-template-columns:1fr;height:auto}.bs-links,.bs-rechts{overflow:visible}.bs .kacheln.drei{grid-template-columns:1fr}}
 /* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
 .ovb:has(> .ev-dlg){width:min(820px,100%);margin-top:5vh}
 .ev-dlg{display:grid;gap:12px}
