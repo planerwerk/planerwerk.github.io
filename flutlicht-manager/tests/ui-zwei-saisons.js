@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const path=require('path');const PRUEFUNG
 const FILE='file://'+path.resolve(__dirname,'..','index.html');
 const problems=[];const note=(w,m)=>{problems.push(`[${w}] ${m}`);};
 const seasons=[];const actlog=[];const done=new Set();let rem=0,stops=0;const proWoche={};
-const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielplan','Pokal','Statistik','Transfers','Finanzen','Stadion','Training & Jugend','Vorstand','Presse','Post','Ärzte','Nachwuchs','Fans']; // eigene Seiten seit W5h2 und W5h3 (Prüfung HK3)
+const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielplan','Pokal','Statistik','Transfers','Finanzen','Sponsoren','Stadion','Training & Jugend','Vorstand','Presse','Post','Ärzte','Nachwuchs','Fans']; // eigene Seiten seit W5h2 und W5h3 (Prüfung HK3)
 (async()=>{
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:900}});const pg=await ctx.newPage();
 pg.on('pageerror',e=>note('JS','PAGEERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')));
@@ -19,22 +19,23 @@ await pg.evaluate(PRUEFUNGEN);
 if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschirm nicht übernommen');
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
-const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
-const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
+const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter');i++)await pg.click('#ev-spaeter');}; /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
+const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
-const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();await closeModal();return 'abgelehnt: '+m;}return 'OK';};
+const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();if(m){await closeModal();return 'abgelehnt: '+m;}}return 'OK';}; /* ein leeres #msg der eingebetteten Karte zählt nicht (Prüfung HP4) */
 const once=k=>{if(done.has(k))return false;done.add(k);return true;};
 
 async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
- await tabClick('Büro');
+ await tabClick('Post'); /* offene Entscheidungen stehen seit K35c W5c5 oben in der Post (Prüfung HO7) */
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
- if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.selectOption('#formsel','4-3-3');await pg.selectOption('#tacsel','O');await pg.selectOption('#einsel','H');
+ if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */
    const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
-   await pg.click('button:text-is("Beste Elf automatisch aufstellen")');
+   await pg.click('button:text-is("Beste Elf")');
    // Taktik (K06): Spielstil, Rolle, Einstellung, Elfmeterschütze
-   await pg.selectOption('#stilsel','pressing');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.selectOption('#einstsel','saison');
-   const el=await pg.$$('.schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}
+   await pg.click('[data-stil="pressing"]');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.click('[data-einst="saison"]');
+   await pg.click('button:text-is("Schützen")');const el=await pg.$$('.ovb .schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}else note(tag,'Schützen: keine Auswahl im Fenster');await closeModal(); /* Schützen als Fenster seit K35c W5c13 (Prüfung HO7) */
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
    await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
@@ -69,7 +70,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  // Kabine (K14, K15): Kapitän, Mannschaftsansprache, Teamevent, Kaderrolle und Gespräch mit einem Bankspieler
  if(yr===2026&&wk===7&&once(K+'kabine')){await tabClick('Kabine');const opts=await pg.$$eval('#kapsel option',o=>o.map(x=>x.value));if(opts.length>1)await pg.selectOption('#kapsel',opts[1]);
    const kap=await pg.evaluate(()=>myT().kap);if(String(kap)!==opts[1])note(tag,'Kapitän nicht gesetzt');
-   const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('.card:has(h3:text-is("Mannschaftsansprache")) .opt >> nth=0');if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
+   const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('[data-ans] >> nth=0'); /* Ansprache als Knöpfe seit K35c W5c13 */if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
    const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button:has-text("Teamevent")');if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Teamevent ohne Kosten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kabine: '+sc);
    const id=await pg.evaluate(()=>squad(S.my).filter(p=>p.inj<=0).sort((a,b)=>(a.ea||0)-(b.ea||0))[0].id);await pg.evaluate(i=>openP(i),id);
@@ -81,16 +82,16 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    const id=await pg.evaluate(()=>S.pl.find(p=>p.team>=0&&p.team!==S.my&&S.teams[p.team].lg===2).id);await pg.evaluate(i=>openP(i),id);
    const b=await pg.$('button:text-is("Beobachten lassen")');if(b){await b.click();if(!(await pg.evaluate(i=>(S.auftraege||[]).some(a=>a.pid===i),id)))note(tag,'Beobachtung nicht angelegt');}else note(tag,'Kein Knopf zum Beobachten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte fremd: '+sc);await closeModal();
-   await tabClick('Transfers');const s2=await pg.$('button:text-is("Suchauftrag starten")');if(s2){await pg.selectOption('#su_pos','ST');await s2.click();if(!(await pg.evaluate(()=>(S.auftraege||[]).some(a=>a.art==='suche'))))note(tag,'Suchauftrag nicht angelegt');}
+   await tabClick('Transfers');const sb=await pg.$('.as-kopf button:text-is("Suchauftrag")');if(sb){await sb.click();const s2=await pg.$('.ovb button:text-is("Suchauftrag starten")');if(s2){await pg.selectOption('.ovb #su_pos','ST');await s2.click();if(!(await pg.evaluate(()=>(S.auftraege||[]).some(a=>a.art==='suche'))))note(tag,'Suchauftrag nicht angelegt');if(!(await pg.$('.ovb [data-dlg]')))note(tag,'Suchauftrag: Fenster nach dem Start weg');}await closeModal();}else note(tag,'Kein Knopf „Suchauftrag“ auf dem Transfermarkt'); /* Suchauftrag als Fenster seit K35c W5c13 (Prüfung HP4) */
    actlog.push(tag+' Scouting: Beobachtung und Suchauftrag');}
  // Ausland (K32, U9b): Filter im Transfermarkt, Länderfilter, Spielerkarte mit Nationalität und Auslandsverein, Beobachtung (wenn ein Scout frei ist), Kauf
  if(yr===2026&&wk===11&&once(K+'ausland')){await tabClick('Transfers');await pg.evaluate(()=>{TF.pos='';TF.max='';TF.q='';TF.list=0;});await pg.selectOption('#tf_lg','a'); // Filter früherer Schritte zurücksetzen
-   const marktZeilen=()=>pg.evaluate(()=>[...document.querySelector('.card table').querySelectorAll('tbody tr.click')].slice(0,10).map(tr=>tr.children[5]?tr.children[5].textContent:''));
+   const marktZeilen=()=>pg.evaluate(()=>[...document.querySelector('.tr-tab table').querySelectorAll('tbody tr.click')].slice(0,10).map(tr=>tr.children[4]?tr.children[4].textContent:''));
    if(!(await marktZeilen()).length)note(tag,'Ausland: keine Spieler im Transfermarkt');
    await pg.selectOption('#tf_land','ENG');const z=await marktZeilen();if(!z.length||!z.every(t=>t.includes('England')))note(tag,'Ausland: Länderfilter greift nicht');
    let sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Transfermarkt Ausland: '+sc);
    const kand=await pg.evaluate(()=>{const t=myT();return S.ausland.pl.filter(p=>askPrice(p)<t.cash*0.4&&p.str<teamLevel(S.my)+2).sort((a,b)=>b.str-a.str).slice(0,6).map(p=>p.id);});let kauf='kein Kandidat';
-   for(const id of kand){await pg.evaluate(i=>openP(i),id);const txt=await pg.evaluate(()=>document.getElementById('ov').innerText);const nn=await pg.evaluate(i=>natName(PIX.get(i)),id);if(!txt.includes(nn))note(tag,'Spielerkarte ohne Nationalität'); /* das Land steht seit W5c6 im Kopf ohne Beschriftung (Prüfung HN5) */ // Beschriftungen stehen in Großbuchstaben
+   for(const id of kand){await pg.evaluate(i=>openP(i),id);const txt=await pg.evaluate(()=>(document.querySelector('.tr-karte .pkopf')?document.querySelector('.tr-karte'):document.getElementById('ov')).innerText); /* Karte eingebettet seit K35c W5c13 */const nn=await pg.evaluate(i=>natName(PIX.get(i)),id);if(!txt.includes(nn))note(tag,'Spielerkarte ohne Nationalität'); /* das Land steht seit W5c6 im Kopf ohne Beschriftung (Prüfung HN5) */ // Beschriftungen stehen in Großbuchstaben
      sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Ausland: '+sc);
      if(id===kand[0]){const b=await pg.$('button:text-is("Beobachten lassen")');if(b){await b.click();if(!(await pg.evaluate(i=>(S.auftraege||[]).some(a=>a.pid===i),id)))note(tag,'Ausland: Beobachtung nicht angelegt');await closeModal();continue;}}
      await pg.click('button:text-is("Angebot abgeben")');kauf=await msgOrClosed();
@@ -98,7 +99,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await tabClick('Transfers');await pg.selectOption('#tf_lg','');actlog.push(tag+' Ausland: Markt, Karte, Kauf: '+kauf);}
  if(yr===2026&&wk===14&&once(K+'scout2')){const n=await pg.evaluate(()=>{const a=(S.auftraege||[]).find(x=>x.art==='suche');return a?a.kand.length:-1;});if(n>=0&&n<3)note(tag,`Suchauftrag hat nach fünf Wochen nur ${n} Kandidaten`);actlog.push(tag+` Suchauftrag: ${n} Kandidaten`);}
  // Gesprächswunsch (K14 §5.4): über das Büro zum Gespräch, Einsatz versprechen
- const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
+ await tabClick('Post');const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
    const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();await closeModal();actlog.push(tag+' Gesprächswunsch: '+m.slice(0,90));}
  if(wk===10&&once(K+'logen')){await tabClick('Stadion');const l=await pg.$('.opt:has(b:text-is("10 VIP-Logen"))');if(l){await l.click();actlog.push(tag+' Logen gebaut (falls Geld)');}}
  if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('.opt:has(b:has-text("Fanshop"))');if(f){await f.click();actlog.push(tag+' Fanshop');}}
@@ -112,7 +113,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
      if(!r[0]||r[1]!==j.kader+1||r[2])note(tag,'Aufrücken aus der Jugend hat nicht geklappt');
      await pg.evaluate(i=>openP(i),j.alt);if(!(await pg.$('#patesel')))note(tag,'Spielerkarte eines jungen Profis ohne Pate');const rg=await pg.$$eval('.ovb .rg',x=>x.length),mb=await pg.$$eval('.ovb .mb',x=>x.length);if(rg<2||mb<5)note(tag,`Junger Profi: ${rg} Regler und ${mb} Balken, der Belastungsregler fehlt`); /* Balken seit W5c6 (Prüfung HN6) */const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte junger Profi: '+sc);await closeModal();actlog.push(tag+' Jugendkader geprüft, ein Spieler aufgerückt');}}
  // Bankzeit nach Grund (K14 §12, U8d): Ansprache „Rotation ankündigen“, Kaderrolle „spielt im Pokal“, Tribüne, Grund des letzten Bankplatzes auf der Spielerkarte
- if(yr===2026&&wk===9&&once(K+'bank')){await tabClick('Kabine');const an=await pg.$$eval('.card:has(h3:text-is("Mannschaftsansprache")) .opt b',o=>o.map(x=>x.textContent));if(!an.some(x=>/Rotation ankündigen/.test(x)))note(tag,'Ansprache „Rotation ankündigen“ fehlt');
+ if(yr===2026&&wk===9&&once(K+'bank')){await tabClick('Kabine');const an=await pg.$$eval('[data-ans]',o=>o.map(x=>x.textContent));if(!an.some(x=>/Rotation ankündigen/.test(x)))note(tag,'Ansprache „Rotation ankündigen“ fehlt');
    const b=await pg.evaluate(()=>{const sq=squad(S.my),r=sq.find(p=>p.pos!=='TW'&&p.krA==='rotation'&&!p.kr),g=sq.find(p=>p.bg&&BANK_GRUND[p.bg]);return{id:r?r.id:null,pokal:imPokal(S.my),gid:g?g.id:null,grund:g?BANK_GRUND[g.bg]:''};});
    if(b.gid!=null){await pg.evaluate(i=>openP(i),b.gid);const txt=await pg.$eval('.ovb',x=>x.innerText);if(!txt.toLowerCase().includes(b.grund.toLowerCase()))note(tag,'Spielerkarte ohne Grund des letzten Bankplatzes: '+b.grund);await closeModal();}else note(tag,'Kein Spieler mit Grund des Bankplatzes nach neun Wochen');
    if(b.id!=null){await pg.evaluate(i=>openP(i),b.id);const opt=await pg.$$eval('#krsel option',o=>o.map(x=>x.value));if(opt.includes('pokal')!==b.pokal)note(tag,'Rolle „spielt im Pokal“ wird falsch angeboten');
@@ -131,7 +132,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
      const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Umschulung: '+sc);await closeModal();actlog.push(tag+' Umschulung gewählt: '+opt[0]);}
    if(um.tw!=null){await pg.evaluate(i=>openP(i),um.tw);const n=await pg.$$eval('.ovb select[onchange^="setUmschulung"] option',o=>o.filter(x=>x.value).length);if(n)note(tag,'Torwart hat Umschulungsziele');await closeModal();}}
  if(wk===30&&once(K+'frei')){const id=await pg.evaluate(()=>squad(S.my).sort((a,b)=>a.str-b.str)[0].id);await pg.evaluate(i=>openP(i),id);await pg.click('button:has-text("Vertrag auflösen")');actlog.push(tag+' Spieler freigestellt');}
- if(yr===2027&&wk===2&&once(K+'normal')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Co-Trainer entscheidet"))');await tabClick('Aufstellung');await pg.selectOption('#formsel','3-5-2');await pg.selectOption('#stilsel','konter');}
+ if(yr===2027&&wk===2&&once(K+'normal')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Co-Trainer entscheidet"))');await tabClick('Aufstellung');await pg.click('[data-form="3-5-2"]');await pg.click('[data-stil="konter"]');}
  // Seit U12a gibt es vor der Entlassung ein Ultimatum (K28 §5.6). Damit die Entlassung sicher kommt: Vertrauen 0 und ein abgelaufenes letztes Ultimatum.
  if(yr===2027&&wk===9&&once(K+'vertrauen')){await pg.evaluate(()=>{S.trust=0;S.ult={tid:S.my,s:S.season,ab:meineSpieltage()-2,n:2};});actlog.push(tag+' Vertrauen künstlich auf 0 und letztes Ultimatum abgelaufen (Entlassung testen)');}
  const rid=await pg.evaluate(()=>S.pl[Math.floor(Math.random()*S.pl.length)].id);await pg.evaluate(i=>openP(i),rid);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerfenster: '+sc);await closeModal();
@@ -161,6 +162,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
     niveauBL:+(lv.reduce((a,b)=>a+b,0)/18).toFixed(1)+' ('+Math.min(...lv).toFixed(1)+'–'+Math.max(...lv).toFixed(1)+')',vereinslose:S.pl.filter(p=>p.team===-1).length,spieler:S.pl.length,kader:my.length,
     konto:fmt(me.cash),kredit:fmt(S.loan),zuschauer:avgAtt()+' / '+me.cap,bilanz:Object.fromEntries(Object.entries(S.fin).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,fmt(v)]))};}));
    const j=await pg.$('.ovb button.go:text-is("Jobangebote ansehen")');if(j){await j.click();continue;}await pg.click('.ovb button.go:text-is("Weiter in die Sommerpause")');continue;}
+   if(await pg.$('#ev-spaeter')){await pg.click('#ev-spaeter');continue;} /* Ereignis (K35c W5c5): später in der Post */
   note(tag,'Unbekanntes Fenster: '+ov.slice(0,80));await pg.evaluate(()=>closeOv());break;}
  const s=await pg.evaluate(()=>({tag:S.tag,start:S.plan.start,season:S.season,sp:sommerSprung()||S.phase==='end'||myT().urlaub>0||!!myT().urlaubFertig}));
  const wo=s.season+':'+Math.floor((s.tag-s.start)/7);proWoche[wo]=(proWoche[wo]||0)+1;
@@ -178,7 +180,7 @@ await pg.setViewportSize({width:390,height:844});const ovf=[];
 const zuBreit=()=>pg.evaluate(()=>{const W=window.innerWidth;let b=null;document.querySelectorAll('main *, .ovb *').forEach(e=>{if(e.closest('nav'))return;const r=e.getBoundingClientRect();if(r.right>W+1&&(!b||r.right>b.r))b={r:r.right,t:`${e.tagName.toLowerCase()}.${(e.className||'').toString().slice(0,20)} „${(e.textContent||'').trim().slice(0,50)}“`};});return b?b.t:'';});
 for(const t of TABS){await tabClick(t);const w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push(t+' +'+w+'px ('+await zuBreit()+')');}
 await pg.evaluate(()=>openP(squad(S.my)[0].id));let w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Spielerfenster +'+w);await closeModal();
-await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await evWeg();await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
 if(await pg.$('#kick')){await pg.click('#kick');await pg.waitForTimeout(2600);w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel +'+w);
   await pg.click('#lv-tab-elf');w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel Aufstellung +'+w);await pg.screenshot({path:require('os').tmpdir()+'/fm-mobile-conf.png'});}
 else ovf.push('kein Spiel für die Konferenz-Prüfung gefunden');

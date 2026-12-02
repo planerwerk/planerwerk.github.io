@@ -4,15 +4,16 @@
 // ACHTUNG: Dieses Skript ist noch nie gelaufen (UX1 entstand am 20.11. ohne Node.js und Playwright). Beim ersten Lauf sind Verstöße zu erwarten (K40 §10).
 const {chromium}=require('playwright');const path=require('path');
 const FILE='file://'+path.resolve(__dirname,'..','index.html');
-const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielplan','Pokal','Statistik','Transfers','Finanzen','Stadion','Training & Jugend','Vorstand','Presse','Post','Ärzte','Nachwuchs','Fans']; // Vorstand, Presse und Post als eigene Seiten seit W5h2 (30.11.)
+const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielplan','Pokal','Statistik','Transfers','Finanzen','Sponsoren','Stadion','Training & Jugend','Vorstand','Presse','Post','Ärzte','Nachwuchs','Fans']; // Vorstand, Presse und Post als eigene Seiten seit W5h2 (30.11.)
 const probleme=[],hinweise=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 let AXE=null;try{AXE=require('axe-core');}catch(e){hinweise.push('axe-core fehlt (npm i axe-core): nur die Tastatur wird geprüft.');}
 (async()=>{
 const b=await chromium.launch();const pg=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
 pg.on('pageerror',e=>probleme.push('JS: '+e.message));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
-const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
-const tabClick=async t=>{if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n)await pg.click(`.bk[data-nav="${n}"]`);};
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
+const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter');i++)await pg.click('#ev-spaeter');}; /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
+const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
 // axe-core in die Seite laden und prüfen. Rückgabe: Verstöße [{id, impact, n, help}]
 const axeLauf=async wo=>{if(!AXE)return;if(typeof AXE.source!=='string'){hinweise.push('axe-core ohne axe.source, Prüfung übersprungen');AXE=null;return;}
@@ -42,14 +43,21 @@ const arzt=await pg.evaluate(()=>{const h=document.querySelector('main .card h3'
 pruef(arzt.tab==='aerzte'&&arzt.karte.startsWith('Verletzte'),'Kachelwand: „Ärzte“ öffnet die Seite mit den Verletzten',JSON.stringify(arzt));
 // Kachel mit Sprungziel: „Taktik“ öffnet die Aufstellung bei der Taktik, der Fokus liegt auf der Karte
 await pg.click('.akopf .zurueck');await pg.click('.bk[data-nav="taktik"]');
-const tk=await pg.evaluate(()=>{const c=document.activeElement&&document.activeElement.closest('.card'),h=c&&c.querySelector('h2,h3');return{tab:TAB,karte:h?h.textContent.trim():''};});
-pruef(tk.tab==='aufst'&&tk.karte.startsWith('Taktik'),'Kachelwand: „Taktik“ springt zur Taktik in der Aufstellung',JSON.stringify(tk));
+const tk=await pg.evaluate(()=>{const c=document.activeElement&&document.activeElement.closest('.card,.as-spalte'),h=c&&c.querySelector('h2,h3');return{tab:TAB,karte:h?h.textContent.trim():''};});
+pruef(tk.tab==='aufst'&&tk.karte.startsWith('Formation'),'Kachelwand: „Taktik“ springt zur Formation in der Aufstellung (rechte Spalte, K35c W5c13)',JSON.stringify(tk));
 await pg.click('.akopf .zurueck');pruef(await pg.evaluate(()=>TAB==='buero'),'Kachelwand: „◀ Büro“ führt zurück ins Büro');
 await pg.click('header .kal');pruef(await pg.evaluate(()=>TAB==='kalender'),'Vereinsschild: Der Abreißkalender öffnet den Kalender');
 // Kacheln in Kader und Stab (W5c5), Aufstellung und Pokal (W5c6, 29.11., noch nie gelaufen): Kachelzeile oben, keine mit undefined oder NaN (im Pokal vor dem ersten Spiel zwei)
-for(const [name,mind] of [['Kader',4],['Stab',4],['Aufstellung',4],['Pokal',2]]){await tabClick(name);
+for(const [name,mind] of [['Pokal',2]]){ /* Stab und Aufstellung haben seit K35c W5c13 eigene Bildschirme, Prüfung darunter */await tabClick(name);
   const kk=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')];return{n:k.length,kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).map(x=>x.getAttribute('aria-label'))};});
   pruef(kk.n>=mind&&!kk.kaputt.length,`${name}: Kachelzeile oben, keine Kachel mit undefined oder NaN`,`${kk.n} Kacheln${kk.kaputt.length?', kaputt: '+kk.kaputt.join(', '):''}`);}
+// Stab und Aufstellung auf einem Bildschirm (K35c W5c13, Prüfung HO3): Platzkacheln um das Wappen, drei Spalten; nirgends undefined oder NaN
+await tabClick('Stab');const skn=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.stab-k')];return{n:k.length,mitte:!!document.querySelector('.stab-mitte'),kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).length};});
+pruef(skn.n>=10&&skn.mitte&&!skn.kaputt,'Stab: Platzkacheln um das Wappen, keine mit undefined oder NaN',JSON.stringify(skn));
+await tabClick('Aufstellung');const asn=await pg.evaluate(()=>({n:document.querySelectorAll('.as-schirm > .as-spalte').length,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
+pruef(asn.n===3&&!asn.kaputt,'Aufstellung: drei Spalten, nirgends undefined oder NaN',JSON.stringify(asn));
+await tabClick('Kader');await pg.click('.kd-liste tr.click');const kdn=await pg.evaluate(()=>({karte:!!document.querySelector('.kd-karte .pkopf'),fokus:!!document.activeElement&&!!document.activeElement.closest('.kd-karte'),ov:!!document.getElementById('ov').innerHTML,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
+pruef(kdn.karte&&kdn.fokus&&!kdn.ov&&!kdn.kaputt,'Kader: Klick zeigt die Karte rechts, Fokus darauf, kein Fenster (K35c W5c13)',JSON.stringify(kdn));
 // Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über die Einstellungen (Zahnrad) laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
 const mb=await pg.$('header button.einst');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
@@ -77,7 +85,7 @@ const tonAus=await pg.evaluate(()=>{try{return JSON.parse(localStorage.getItem(R
 await pg.evaluate(()=>document.body.focus());await pg.keyboard.press('m');const ton2=await tonAn();
 await pg.evaluate(()=>['klick','brief','pfiff','pfiff3','jubel','raunen'].forEach(a=>klang(a)));
 pruef(ton0===true&&ton1===false&&tonAus&&ton2===true,'Klang: Einstellungen und Taste M schalten um, Wahl nur im Browser',`${ton0} → ${ton1} → ${ton2}`);
-await tabClick('Kader');const zeile=await pg.$('tr.click');
+await tabClick('Kabine');const zeile=await pg.$('.kb-spieler tr.click'); /* im Kader steht die Karte seit K35c W5c13 rechts, die Kabine öffnet sie als Fenster */
 if(zeile){await zeile.click();await axeLauf('Spielerkarte');
   const fokus=await pg.evaluate(()=>{const a=document.activeElement;return !!a&&!!a.closest('.ovb');});pruef(fokus,'Fenster: Beim Öffnen liegt der Fokus im Fenster');
   await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt die Spielerkarte');}

@@ -290,6 +290,95 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5c13 Teil 10, Stadion auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.stadion` neu mit `stadionPlan(t)` (SVG, Name nicht `stadionBild`, das gibt es schon im Startbildschirm). Ausbau-Knöpfe `.opt` wie bisher (Texte für die Tests gleich), nur wenn der Bereich frei ist. `anlagenKarte` zeigt gesperrt das Schloss und keine Knöpfe.
+- `stadionKacheln` entfernt. **Tests nicht gelaufen.**
+
+### 3.12.2026: W5c13 Teil 9, Finanzen auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.finanzen` neu: Kopf mit Konto, Saldo, Prognose, AUTO (Eintrittspreis, Kredit), Fenster „Monate“ (`finanzenKarte(false)` über `DLG_INHALT.finanzen`). Links die Bilanz nebeneinander (`.fi-bilanz`), Mitte Eintrittspreis (`#price` wie bisher), rechts Konto und Kredit mit denselben Knöpfen, darunter `finanzenKarte(true)` ohne Monatstabelle.
+- `finanzKacheln` und die Karte „Sponsoren & TV“ entfernt (TV-Gelder stehen unter der Bilanz). **Tests nicht gelaufen.**
+
+### 2.12.2026: Prüfung HQ behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ereignisse: `ereignisNeu(alt,jetzt)` vergleicht die Teile des Anlasses; nur ein neuer Teil lässt ein Ereignis wieder aufgehen, Weggefallenes wird still gemerkt. `ereignisVerdraengt` greift nicht, wenn der Fokus im Ereignisfenster lag.
+- Post zeigt die Sportgericht-Karte, solange kein Antrag offen ist. `regeln.js`: `marketing.tab` und `sponsor.tab` sind `sponsoren`, ebenso „Hingehen“ in der Vorbereitungsliste.
+- AUTO-Schalter mit Bereich im Namen, Werbeflächen als Gruppen mit benannten Knöpfen, Fankultur-Aufschlüsselung, Hinweis zum Sponsorentag, Erklärungen in der Kabine. **Tests nicht gelaufen.**
+
+### 2.12.2026: W5c13 Teil 8, Kader auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.kader` neu: Liste links (`.kd-liste`, Zahlen statt Balken), Karte rechts (`spielerHtml(id,true)`, Auswahl `KF.sel`, `kaderWahl`). `openP` wählt im Kader rechts aus wie im Transfermarkt; das Kreuz der eingebetteten Karte hebt die Auswahl der jeweiligen Ansicht auf. UEFA-Liste als Fenster (`kaderDialogInhalt`).
+- `kaderKacheln` entfernt. Tests: `ui-zugang` prüft die Karte im Kader und öffnet das Spielerfenster für Fokus und Escape jetzt aus der Kabine; Rauchtest mit `KF.sel`. **Nicht gelaufen.**
+
+### 2.12.2026: W5c13 Teil 7, Training auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.training` neu: Kopf mit Einheit von heute, Frische, AUTO für die Vorlage, Fenster „Eigene Vorlage“ (`dialogZeigen`, `trainingDialogInhalt`). Links die Vorlagen (`.opt` mit `<b>`, wie die Tests sie suchen), Mitte sieben Tage mit Punkten (`.tg-tag`, `TG_PUNKTE`), Belastung, Einzeltraining; rechts Sommerpause, Testspiele, Trainingslager als Karten.
+- `trainingKacheln` entfernt. Angesehen bei 1280×720. **Tests nicht gelaufen.**
+
+### 2.12.2026: Prüfung HP behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Transfermarkt: `openP` wählt dort den Spieler in der rechten Spalte (`trWahl`), keine zweite Karte mit denselben ids. Fenster über `dialogZeigen` (`trDialogInhalt`), werden nach jedem Zeichnen erneuert. `TF.sel` gilt nur für den Spielstand, in dem er gewählt wurde, und fällt beim Vereinswechsel weg.
+- `render()` behält die Scrollstelle der Spalten (`main .as-spalte`), solange die Ansicht gleich bleibt.
+- Stab: Knöpfe mit Rolle und Name, Kacheln als Gruppe, Fenster „Was die Rollen tun“.
+- CSS: `display:grid` beim Transfermarkt wieder da (fehlte seit b2d5b04).
+- Tests: `ui-zwei-saisons` (Suchauftrag im Fenster, `.tr-tab`, Spalte Verein, leeres `#msg`), Rauchtest mit eingebetteter Karte und den Fenstern. **Nicht gelaufen.**
+
+### 2.12.2026: W5c13 Teil 6, Kabine auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.kabine` neu: Kopf mit Gesprächen der Woche, AUTO (Kapitän, Gespräche, Rollen), Fenster für Gesprächswünsche (Ereignis), Teamprämie, Zusagen, Beziehungen. Links die drei Anzeigen, Ansprache (`[data-ans]`), Teamevent, Kapitän (`#kapsel` nur, wenn frei); rechts die Spielerliste.
+- Fenster mit erneuertem Inhalt jetzt allgemein: `dialogZeigen(titel,art,teil)` und `dialogNachRender()` mit `DLG_INHALT` (Aufstellung, Kabine) statt `aufstDialogNachRender`.
+- `kabineKacheln` entfernt. Tests: `ui-zwei-saisons` nutzt `[data-ans]`, `lizenz` prüft Schloss statt Satz in der Kabine, `ui-lernstufen` akzeptiert ein Schloss mit der Lizenz. **Nicht gelaufen.**
+
+### 2.12.2026: W5c13 Teil 5, Sponsoren auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neue Ansicht `V.sponsoren` (Tab `sponsoren`, in `TABS`). Die Kachel Sponsoren führt dorthin, bei offenen Angeboten mit dem Ereignisfenster darüber (`kachelOeffnen` kann jetzt Seite und Fenster).
+- Kopf mit fester Summe, AUTO für Werbung und Marketing, Angebote, Nachverhandeln, Sponsorentag (`sponsorenTagDialog`). Links vier Werbeflächen als Kacheln (`.sp-fl`), Mitte Werbewert, Mitglieder, Fankultur, Trikot, Online-Shop, rechts Kampagnen.
+- `marketingKarte` ist weg, das Stadion zeigt kein Marketing mehr; die Kachel Stadion hängt nur noch am Bereich `stadion`. Folge (vorläufig): Mit Lernstufen öffnet sich die Seite Stadion erst mit der Pro-Lizenz statt mit der B-Lizenz, wie es der Grundsatz „gesperrte Seiten sind nicht zu sehen“ (HN8) verlangt. `ui-lernstufen` erwartet das jetzt.
+- UI-Tests kennen „Sponsoren“ in `NAV` und `TABS`. Angesehen bei 1280×720, passt ohne Scrollen. **Tests nicht gelaufen.**
+
+### 2.12.2026: Prüfung HO behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ereignisse: `S.evGes` merkt sich je Ereignis den Anlass (Angebot, Verfahren, Karte, Gesprächswunsch). Ein neuer Fall geht wieder auf. Sportgericht nur bei einem Antrag mit Frist, Werbung nur bei offenen Flächen, Trainerkarte als Warnung nur in der Post. Ein Fenster, das ein Ereignis verdrängt, macht es wieder „ungesehen“.
+- `tab()` schließt ein offenes Ereignisfenster; Erinnerungen vor „Tag beenden“ öffnen das Ereignis statt des Büros.
+- Aufstellung: kleine AUTO-Schalter in den Überschriften (Formation, Spielweise, Einsatz, Rollen), Schützen gesperrt mit Schloss, Fenster der Aufstellung wird nach jedem Zeichnen erneuert. Die Kachel Taktik springt zur Formation.
+- Tests `ui-lernstufen`, `ui-zwei-saisons`, `ui-zugang`, `lizenz` angepasst. **Noch nicht gelaufen** (kein Node.js hier).
+
+### 2.12.2026: W5c13 Teil 4, Trainerstab als Mannschaftsumfeld (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.stab` neu: Wappen in der Mitte (`.stab-mitte`), je Platz eine Kachel (`.stab-k`, 16 Plätze aus `RST.rollen`), freie gestrichelt mit „Besetzen“, fehlende Pflicht rot. Bild je Rolle aus den Kachelbildern (`STAB_BILD`).
+- `stabMarkt(r)`: vereinslose Mitarbeiter als Fenster, wahlweise nur einer Rolle. `stabEinstellen` schließt das Fenster danach.
+- Angesehen bei 1280×720, passt ohne Scrollen.
+
+### 2.12.2026: W5c13 Teil 3, Transfermarkt auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `openP` ist geteilt: `spielerHtml(id,inline)` baut die Karte, `openP` zeigt sie als Fenster. Auf dem Transfermarkt steht die Karte des gewählten Spielers (`TF.sel`) rechts eingebettet, mit „Auswahl aufheben“ statt „Schließen“.
+- `V.transfer`: Kopf mit Fenster, Kader und Fenstern (`trDialog`), links Filter und Liste mit denselben Kennungen wie bisher (`#tf_pos`, `#tf_lg`, `#tf_max`, `#tf_q`, `#tf_list`, `tr.click`, `td.str`), rechts die Karte. Die vier Kacheln oben sind weg.
+- **Fehler behoben:** `wertSicht` rechnete bei Spielern mit echtem Marktwert (`p.mwf`) den Faktor auf die geschätzte Stärke, Schlotterbeck kam so auf 150 Mio. €. Jetzt wird der Faktor umgerechnet, zum Start gilt der echte Wert.
+- Angesehen bei 1280×720.
+
+### 2.12.2026: W5c13 Teil 2, Büro auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.buero` in zwei Spalten (`.buero.bs`): links Trainerkarte, nächstes Spiel mit Woche und Ausblick, Posteingang; rechts die Kachelwand und drei schmale Felder (`bueroKacheln(d,teil)` mit „post“ und „info“). Jede Spalte scrollt für sich, die Seite nicht.
+- Kacheln im Büro kleiner (acht je Reihe bei 1280), Trainerkarte quer mit dem Gesicht links. Die alten Hilfsvariablen für Sponsor, Angebote und Hinweise sind aus `V.buero` entfernt (stehen in js/ereignisse.js).
+- Angesehen bei 1280×720 mit Lernstufen: rechte Spalte ganz sichtbar, links scrollt die Spalte zu Woche und Posteingang. `ui-zugang` findet weiter `.oben .trainer` und vier `.kacheln .kachel`.
+
+### 2.12.2026: W5c5 Ereignisse als Fenster (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ereignisse.js`: Liste `EREIGNISSE` aus Schlüssel, Titel, Bild und Karte. `ereignisOeffnen` zeigt ein Fenster. `ereignisNachRender` läuft am Ende von `render`: ein offenes Fenster wird nach einer Entscheidung neu gezeichnet oder geschlossen, sonst geht ein neues Ereignis einmal auf. Das geschieht nur im Büro, nicht im Spiel, nicht über einem anderen Fenster und nicht bei offenen Meldungen.
+- Gemerkt in `S.evGes` (neues, freiwilliges Feld im Spielstand). Fällt ein Ereignis weg, wird es frei.
+- Büro: kein Kartenraster mehr. Offene Entscheidungen stehen als Zeilen im Posteingang, die Seite Post zeigt sie oben unter „Offen“, die Kachel Post zählt sie mit.
+- `sponsorWahlKarte`, `angeboteKarte` und `hinweiseKarte` sind aus `V.buero` herausgelöst. Telefon und Sponsoren-Kachel öffnen das Fenster.
+- Rauchtest: Zeilen und Post, jedes offene Ereignis als Fenster, Aufgehen nach dem Zeichnen. UI-Tests schließen die Fenster mit „Später“. Nicht gelaufen.
+
+### 2.12.2026: W5c13 Teil 1, Aufstellung und Taktik auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neues `V.aufst` nach der Look-Studie: Kopfleiste (Gegner, AUTO, Beste Elf, Fenster für Schützen, Erklärung und Vorschlag), drei Spalten mit eigenem Scrollen (Startelf, Bank und Nicht im Kader links; Spielfeld und Vergleich in der Mitte; Formation als Bilder, Ausrichtung, Einsatz, Spielweise, Einstellung als Schalter rechts).
+- Neue Helfer: `formationBild`, `autoKnopf` (AUTO je Bereich über `lizenzAuto`, gesperrt als Marke mit Schloss), `aufstDialog`, `segmente`.
+- Die Schnellwahl im Kopf der Ansichten ist etwas kleiner, der Titel wird nicht mehr abgeschnitten.
+- Angesehen mit `schau.pl aufst` und `aufst-lern` bei 1280×720: Die Seite passt, nur die rechte Spalte scrollt bis zur Spielweise.
+- UI-Tests umgestellt: ui-lernstufen (Sperren über fehlende Schalter und das Schloss), ui-zwei-saisons (Klicks statt Auswahllisten). Nicht gelaufen.
+
 ### 2.12.2026: W5c12 Interesse statt „Bedarf anderer Vereine“ (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - N28: Statt der Vereinsliste mit „Lücke, zahlt mehr“, „und 40 weitere“ und „154 Vereine im Ausland“ zeigt die Spielerkarte ein Barometer in vier Stufen (`interesseStufe`, `interesseKarte` in js/transfers.js, Schwellen `REGELN.transfers.interesse`, vorläufig) und höchstens zwei Zeitungsschnipsel aus der Gerüchteküche zu diesem Spieler.

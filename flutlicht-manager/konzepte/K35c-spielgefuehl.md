@@ -135,6 +135,18 @@ Priorität 1 heißt hier: vor weiteren Funktionen und vor der Kalibrierung. Jede
 
 ### W5c5 Ereignisse als Ereignisse (N12), Priorität 1
 
+✅ **Gebaut am 2.12.** (popolupo, vorläufig, Bildschirmfotos):
+- Neue Datei `js/ereignisse.js`.
+- **Was geht als Fenster auf:** 17 Entscheidungen, jeweils einmal, sobald sie anstehen und das Büro zu sehen ist.
+  - Lizenz, Ereigniskarte, Presse, Zielgespräch, Zwischenbilanz, Ultimatum, Gesprächswunsch, Trikotsponsor, Werbeangebote, Angebote, Abwerbeversuch, Transferschluss, Pokal-Los, Sportgericht, Vereinsstrafe, Trainerkarte, Spielverlegung.
+  - Das Fenster hat Bild, Titel und die bisherige Karte. „Später“ schließt es.
+  - Nach einer Entscheidung zeichnet es sich neu oder geht zu.
+- **Wo offene Entscheidungen stehen:** als Zeilen oben im Posteingang des Büros, als Karten unter „Offen“ oben auf der Seite Post und als Zahl an der Kachel Post.
+- „Vor dem Saisonstart“, „Deine Lizenz“ und Hinweise gehen nicht auf, sie stehen nur in der Post.
+- Unter der Kachelwand hängt nichts mehr.
+- Telefon in der Szene und die Kachel Sponsoren öffnen das passende Fenster.
+- Die UI-Tests schließen Ereignisfenster mit „Später“ (`evWeg` in `tabClick`, im Tagesablauf von ui-zwei-saisons).
+
 - Zielgespräch, Pressekonferenz, Angebote, Gesprächswünsche, Vertragsfragen und Sportgericht erscheinen beim Auftreten als Ereignisfenster mit Bild (Kachelbild oder eigenes) und den Antworten als Knöpfen. „Später“ legt es in den Posteingang. Die Post zeigt offene Ereignisse oben.
 - Unter der Kachelwand steht dann nichts mehr angehängt.
 - **Prüfung:** erster Tag (Zielgespräch), erste Pressekonferenz, erstes Angebot.
@@ -331,6 +343,74 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 9. **AUTO je Bereich.** Ein sichtbarer Knopf übergibt den Bereich dem Stab oder holt ihn zurück. Gesperrte Bereiche zeigen statt AUTO das Schloss.
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
+
+✅ **Teil 10 gebaut am 3.12.: Stadion** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Plätze, Zuschauerschnitt mit Auslastung, Logen, Fanshop, Baustelle.
+- Links das Stadion als schematische Zeichnung (Anregung aus N34): Die vier Tribünen sind nach dem Ausbau blau gefüllt, Logen gelb, das Dach gestrichelt, dazu Shop und Baustelle. Darunter die Auslastung und die drei Ausbauten.
+- Rechts die Anlagen. Gesperrt: Schloss, keine Knöpfe.
+- Offen: anklickbare Blöcke im Bild statt der Knöpfe darunter.
+
+✅ **Teil 9 gebaut am 3.12.: Finanzen** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Konto, Saldo der Saison, Prognose zum Saisonende, AUTO für Eintrittspreis und Kredit, die Monate als Fenster.
+- Links die Saisonbilanz mit Einnahmen und Ausgaben nebeneinander (Anregung aus N34), darunter die TV-Gelder.
+- Mitte der Eintrittspreis mit Regler und Vorschau, rechts Konto, Kredit, Prognose, Gehaltsrahmen und Lizenz.
+- Die Werbeverträge stehen nur noch bei den Sponsoren.
+
+✅ **Teil 8 gebaut am 2.12.: Kader** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Wie der Transfermarkt: links die Liste mit Alter, Stärke, Frische, Stimmung, Status und Vertragsende (scrollt für sich), rechts die Karte des gewählten Spielers.
+- Kopf: Zahl der Spieler, Altersschnitt, Ausfälle, endende Verträge, Gehälter im Verhältnis zum Rahmen, Sortierung, die UEFA-Liste als Fenster.
+- Ein Klick auf einen Spielernamen anderswo im Kader öffnet kein zweites Fenster, sondern wählt ihn rechts aus.
+
+✅ **Teil 7 gebaut am 2.12.: Training** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Einheit von heute, Frische im Schnitt, AUTO „Co-Trainer plant“ (gesperrt mit Schloss), die eigene Vorlage als Fenster.
+- Links die Vorlagen als Liste.
+- Mitte die nächsten sieben Tage als Leiste mit Einheit und Intensität in Punkten (0 bis 3), darunter Belastung und Einzeltraining.
+- Rechts Sommerpause, Testspiele und Trainingslager als Karten, so bleiben sie Sprungziele der Kachel Testspiele.
+- Offen: Zeilen je Trainingsbereich mit eigener Intensität (N34). Das braucht ein anderes Trainingsmodell als die Vorlagen nach Abstand zum Spiel, also eine Entscheidung des Planers.
+
+✅ **Teil 6 gebaut am 2.12.: Kabine** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Gespräche der Woche, AUTO für Kapitän, Gespräche und Rollen (gesperrt mit Schloss), Fenster für Gesprächswünsche, Teamprämie, Zusagen und Beziehungen mit Grüppchen.
+- Links Stimmung, Zusammenhalt und Glaubwürdigkeit, darunter die Ansprache als kleine Knöpfe (Erklärung im Hinweis), Teamevent und Kapitän.
+- Rechts die Spieler mit Rolle, Selbstbild, Einsatz, Stimmung, Wechselwunsch und Grund, die schlechteste Stimmung zuerst; die Liste scrollt für sich.
+- Die vier Kacheln oben und die Hinweissätze zu gesperrten Bereichen sind weg.
+
+✅ **Teil 5 gebaut am 2.12.: Sponsoren** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Eigener Bildschirm statt einer Karte in den Finanzen. Die Kachel Sponsoren führt dorthin; liegen Angebote offen, geht darüber das Ereignisfenster auf.
+- Kopf: feste Summe je Spieltag, AUTO für Werbung und Marketing (gesperrt mit Schloss), Angebote, Nachverhandeln und Sponsorentag als Fenster, nur wenn Angebote offen sind.
+- Links die vier Werbeflächen als Kacheln: Partner, Betrag je Spieltag, Siegprämie, Laufzeit, Zufriedenheit, umstritten oder Skandal mit „Kostenlos kündigen“. Freie Flächen gestrichelt mit „Angebote ansehen“.
+- Mitte Werbewert, Mitglieder, Fankultur, Trikot der Saison und Online-Shop; rechts die Kampagnen. Das Marketing stand bisher im Stadion.
+
+✅ **Prüfung HO behoben am 2.12.** (siehe `_konsistenzpruefung.md`): Jedes neue Angebot, Verfahren oder jede neue Karte geht wieder als Fenster auf. Reine Hinweise wie die Trainerkarte stehen nur in der Post. In der Aufstellung hat jeder Bereich einen kleinen AUTO-Schalter in der Überschrift.
+
+✅ **Teil 4 gebaut am 2.12.: Trainerstab** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Wie ein Mannschaftsumfeld: das Wappen in der Mitte mit Gehältern und Plätzen fürs Einzeltraining.
+- Rundherum hat jeder der 16 Plätze eine Kachel: Rolle mit Bild, Name, Qualität, Gehalt und Vertrag, dazu Verlängern und Entlassen.
+- Freie Plätze sind gestrichelt und haben „Besetzen“. Eine fehlende Pflichtrolle ist rot umrandet.
+- Der Markt der vereinslosen Mitarbeiter ist ein Fenster, gefiltert nach der Rolle, wenn man über „Besetzen“ kommt. Nach dem Einstellen schließt es.
+- Was eine Rolle bewirkt, steht im Hinweis der Kachel.
+
+✅ **Teil 3 gebaut am 2.12.: Transfers** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf mit Transferfenster und Kader. Dazu Knöpfe für Angebote (Ereignisfenster), deine Transferliste, Wechselwünsche, Berater und Suchauftrag, jeweils als Fenster und nur, wenn es etwas zu zeigen gibt.
+- Links Filter und Trefferliste, die Liste scrollt für sich.
+- Rechts die Karte des gewählten Spielers, eingebettet (`spielerHtml(id,true)`): Klick auf eine Zeile wählt ihn, das Kreuz hebt die Wahl auf.
+- Dabei behoben: Der geschätzte Marktwert fremder Spieler (`wertSicht`) rechnete bei echten Spielern die Stärke-Schätzung und den echten Marktwert doppelt. Schlotterbeck zeigte 150 Mio. € statt 55 Mio. €. Zum Start gilt jetzt der echte Wert als öffentliche Schätzung.
+
+✅ **Teil 2 gebaut am 2.12.: Büro** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Zwei Spalten, die Seite scrollt nicht.
+  - Links Trainerkarte (Gesicht, Lizenzweg, Aufgaben), nächstes Spiel mit Woche und Ausblick, Posteingang mit offenen Entscheidungen.
+  - Rechts die Kachelwand mit acht Kacheln je Reihe (drei Reihen) und drei schmale Felder: Tabelle (Platz, Punkte), Vorstand (Vertrauen, Ziel), Mannschaft.
+- Die Entscheidungen gehen als Fenster auf (W5c5). Darum hängt unter der Wand nichts mehr.
+- Offen aus der Studie: Kasse mit Eintrittsregler im Kopf, anpassbare Kachelwand, Leiste mit weiteren Funktionen.
+
+✅ **Teil 1 gebaut am 2.12.: Aufstellung und Taktik** (popolupo, vorläufig, Bildschirmfotos bei 1280×720):
+- Kopf: nächstes Spiel mit Wappen des Gegners, „AUTO: Co-Trainer stellt auf“ als Schalter (über die vorhandene Automatik der Lernstufen, `lizenzAuto`), „Beste Elf“, dazu Fenster für Schützen, Erklärung (Umsetzung, Vertrautheit, Bank) und den Vorschlag des Co-Trainers.
+- Drei Spalten, die Seite scrollt nicht, jede Spalte für sich:
+  - links die Startelf als kompakte Liste (Platz, Rolle, Spieler), darunter Bank und „Nicht im Kader“ mit Stärke und Frische, zum Ziehen;
+  - Mitte das Spielfeld zum Ziehen und der Vergleich mit dem Gegner;
+  - rechts die zehn Formationen als kleine Bilder, Ausrichtung, Einsatz, Spielweise und Einstellung als Schalter.
+- Gesperrtes erscheint als Wert mit Schloss, ohne graue Auswahl.
+- Die vier Kacheln oben und die langen Hinweistexte sind weg. Taktiktafel mit Laufwegen und die Stärke je Mannschaftsteil folgen später.
+- Die UI-Tests nutzen jetzt `[data-form]`, `[data-tac]`, `[data-ein]`, `[data-stil]`, `[data-einst]` und „Beste Elf“.
 
 - Jede Ansicht wird als fester Bildschirm entworfen: Kopf (Vereinsschild), darunter zwei oder drei Zonen nebeneinander (zum Beispiel Liste, Bild, Bedienung), unten höchstens eine Leiste mit Knöpfen. Ziel: bei 1280×720 keine Scrollleiste der Seite.
 - **Reihenfolge nach Schwere:** Aufstellung und Taktik (der Nutzer hat sie genannt), Büro, Transfers, Trainerstab, Sponsoren, Kabine, Training, danach die übrigen.

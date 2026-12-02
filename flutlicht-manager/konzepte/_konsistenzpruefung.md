@@ -3564,3 +3564,49 @@ Bereich 34ea402..73e5d14. Keine Laufzeitfehler, keine doppelten Namen, `S.auf` e
 | HN9 | Die Schnellwahl zeigte gesperrte Bereiche wie offene, die Meldung war für Screenreader stumm. | ✅ behoben: blass, `aria-disabled`, Lizenz im Namen, `#toast` mit `role="status"` |
 | HN10 | Nach „Weiter“ im Einstieg lag der Fokus nirgends. | ✅ behoben: Fokus auf der Frage |
 | HN11 | Die Paten-Auswahl erschien noch gesperrt. | ✅ behoben: Satz statt Liste |
+
+## HO. Prüfung von W5c11, W5c12, W5c13 Aufstellung und W5c5 Ereignisse (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 445a6d4..4af7704. Nichts gelaufen (kein Node.js), die Zeilen sind gegen 4af7704 geprüft.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HO1 | Hoch: Die Schleifen in `ui-lernstufen` und `ui-zwei-saisons` klickten „Tag beenden“, während ein Ereignisfenster offen war. Das Fenster liegt über allem, Playwright wartet bis zum Abbruch. | ✅ behoben: vorher Ereignisse schließen, die Lizenzkarte bleibt als Halt (`evWegLz`) |
+| HO2 | Hoch: `ui-lernstufen` meldete „Keine Karte nach dem Überspringen“, weil `tabClick` das aufgegangene Lizenzfenster mit „Später“ schließt. | ✅ behoben: öffnet die Karte danach über `ereignisOeffnen('lizenz')` |
+| HO3 | Hoch: Die neue Aufstellung brach vier Prüfungen (Hinweis „gesperrt“, „Automatik“, Kachelzeile, Sprung der Kachel Taktik). | ✅ behoben: AUTO-Schalter je Bereich klein in der Überschrift (Formation, Spielweise, Einsatz, Rollen), `ankerZeigen` kennt die Spalten, Taktik springt zur Formation; Tests auf Schloss, Schalter, Spalten und Stab-Kacheln umgestellt |
+| HO4 | Mittel: Das Sportgericht blieb mit dem Archiv für immer offen, die Trainerkarte bis zur nächsten Gelben, Werbung lief doppelt mit dem Trikotsponsor. Ein neues Angebot ging nicht auf, solange ein älteres offen war. | ✅ behoben: Sportgericht nur bei Antrag mit Frist, Werbung nur bei offenen Flächen, Trainerkarte als Warnung nur in der Post. `S.evGes` merkt sich den Anlass, ein neuer Fall geht wieder auf |
+| HO5 | Mittel: „Zum Vorstand“ oder „Hingehen“ in einem Ereignisfenster wechselten die Seite, das Fenster blieb offen. | ✅ behoben: `tab()` schließt ein offenes Ereignisfenster |
+| HO6 | Mittel: Erinnerungen vor „Tag beenden“ und die Kachel „Angebote“ führten ins Büro, wo die Karten nicht mehr stehen. | ✅ behoben: Erinnerungen öffnen das Ereignis (`ev`), die alte Kachelzeile der Transfers ist weg |
+| HO7 | Niedrig: `ui-zwei-saisons` suchte Sponsorwahl, Angebote, Gesprächswunsch und Schützen dort, wo sie nicht mehr stehen. | ✅ behoben: sucht in der Post und im Fenster Schützen |
+| HO8 | Niedrig: Lernziel und Umschulung sprangen in der Spielerkarte nach oben; der Vorschlag des Co-Trainers blieb nach „Übernehmen“ alt; gesperrte Schützen erschienen als graue Auswahl. | ✅ behoben: `openPHalten`, Fenster der Aufstellung wird nach jedem Zeichnen erneuert, Schloss mit Satz |
+| HO9 | Niedrig: Nach jeder Entscheidung im Ereignisfenster ging der Fokus verloren; ein Ereignis, das sofort von einem anderen Fenster verdeckt wurde, galt als gesehen. | ✅ behoben: `fensterInhaltSetzen` erneuert nur bei Änderung und hält den Fokus; ein verdrängtes Ereignis geht später wieder auf |
+
+Nebenbei: `stabKacheln`, `aufstKacheln` und `transferKacheln` wurden nicht mehr aufgerufen und sind entfernt.
+
+## HP. Prüfung von W5c13 Büro, Transfers und Trainerstab (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 97f520e..f0fbfc6. Keine Laufzeitfehler, keine doppelten Namen, Anker und Bilder stimmen, `wertSicht` ist schlüssig, Gehälter und Plätze im Stab stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HP1 | Hoch: Auf dem Transfermarkt gab es die Spielerkarte zweimal (eingebettet und als Fenster) mit denselben ids. Angebot und Verlängerung lasen die Felder der eingebetteten Karte, also Ablöse und Gehalt des falschen Spielers. | ✅ behoben: `openP` wählt auf dem Transfermarkt den Spieler rechts aus (`trWahl`), es gibt nur eine Karte |
+| HP2 | Mittel: Jede Auswahl und jede Aktion setzte beide Spalten nach oben, der Fokus fiel auf die Seite. | ✅ behoben: `render()` behält die Stelle aller Spalten; ein neuer Spieler beginnt oben, der Fokus liegt auf seinem Namen |
+| HP3 | Mittel: Die Fenster Suchauftrag, Berater, Wechselwünsche und Transferliste zeigten nach einer Aktion den alten Stand. | ✅ behoben: über `dialogZeigen` mit erneuertem Inhalt |
+| HP4 | Mittel: `ui-zwei-saisons` suchte Suchauftrag und Markttabelle an alter Stelle, las die falsche Spalte und das leere `#msg` der eingebetteten Karte als Ablehnung; der Rauchtest zeigte die Karte nie. | ✅ behoben (Tests), Rauchtest mit `TF.sel` und den vier Fenstern |
+| HP5 | Niedrig: Im Stab hießen bis zu 16 Knöpfe nur „Entlassen“ oder „Besetzen“; was eine Rolle tut, stand nur im `title`. Der Auslandshinweis stand nur im `title`. | ✅ behoben: Knöpfe mit Rolle und Name, Kacheln als Gruppe, Fenster „Was die Rollen tun“, Hinweis sichtbar |
+| HP6 | Niedrig: `TF.sel` überlebte Laden, neues Spiel und Vereinswechsel. | ✅ behoben |
+
+Nebenbei: Beim Sponsoren-Bildschirm (b2d5b04) ging `display:grid` beim Transfermarkt verloren, er stand einspaltig. Behoben.
+
+## HQ. Prüfung von Sponsoren, Kabine und den Korrekturen HO und HP (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 00256d2^..6919185. Keine doppelten Namen, keine unbekannten Namen, Rauchtest und Testauswahl passen zum Markup, Sperren in Kabine und Sponsoren sind schlüssig.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HQ1 | Hoch: Ein Ereignis ging wieder auf, wenn einer seiner Fälle wegfiel (eine Fläche vergeben, ein Angebot abgelehnt oder abgelaufen), weil sich der Anlass änderte. | ✅ behoben: Nur ein neuer Teil im Anlass lässt es aufgehen (`ereignisNeu`); fällt etwas weg, merkt sich das Spiel den kleineren Anlass, auch bei offenem Fenster |
+| HQ2 | Mittel: Fenster, die man selbst aus einem Ereignis öffnet (Zum Gespräch, Hingehen, Nachverhandeln), machten es wieder „ungesehen“. | ✅ behoben: verdrängt gilt nur, wenn der Fokus nicht im Ereignisfenster lag |
+| HQ3 | Mittel: Laufende Verfahren, vorläufige Sperren und die letzten Urteile des Sportgerichts waren nirgends mehr zu sehen. | ✅ behoben: stehen in der Post, solange kein Antrag als Ereignis offen ist |
+| HQ4 | Mittel: „Hingehen“ zu Trikot, Marketing und Werbeverträgen führte zum Stadion oder ins Büro. | ✅ behoben: führt zu den Sponsoren (`regeln.js` `tab`, Vorbereitungsliste) |
+| HQ5 | Niedrig: Drei AUTO-Schalter hießen gleich, die Knöpfe der Werbeflächen nannten die Fläche nicht. | ✅ behoben: Bereich und Fläche im Namen, Flächen als Gruppe |
+| HQ6 | Niedrig: Aufschlüsselung der Fankultur mit dem Trikot-Hinweis, „Sponsorentag schon veranstaltet“ und die Erklärungen zu Stimmung und Glaubwürdigkeit fehlten. | ✅ behoben |

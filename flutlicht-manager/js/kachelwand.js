@@ -43,7 +43,7 @@ const KACHELWAND=[
   ['Mannschaft','g-mannschaft',[
     {id:'kader',name:'Kader',tab:'kader'},
     {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation']},
-    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Taktik',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
+    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Formation',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
     {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
     {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
@@ -60,9 +60,9 @@ const KACHELWAND=[
     {id:'transfers',name:'Transfers',tab:'transfer',ber:['transfers','beobachten','berater','ausland','suchauftrag','abwerben']},
     {id:'vertraege',name:'Verträge',tab:'kader',ber:['vertraege','leihe','pate','praemien']},
     {id:'finanzen',name:'Finanzen',tab:'finanzen'},
-    {id:'sponsoren',name:'Sponsoren',tab:'finanzen',anker:'Sponsoren',ber:['sponsor','marketing'], /* offene Entscheidungen stehen im Büro (Prüfung HJ7) */
-      wohin:()=>S.sponsOffers?{tab:'buero',anker:'Trikotsponsor'}:werbungAusstehend()?{tab:'buero',anker:'Werbeflächen'}:null},
-    {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion','marketing']},
+    {id:'sponsoren',name:'Sponsoren',tab:'sponsoren',ber:['sponsor','marketing'], /* eigener Bildschirm seit K35c W5c13; offene Angebote gehen darüber als Fenster auf */
+      wohin:()=>S.sponsOffers?{tab:'sponsoren',ev:'sponsor'}:werbungAusstehend()?{tab:'sponsoren',ev:'werbung'}:null},
+    {id:'stadion',name:'Stadion',tab:'stadion',ber:['stadion']}, /* Marketing steht seit K35c W5c13 bei den Sponsoren */
     {id:'fans',name:'Fans',tab:'fans',ber:['fangespraech']},
     {id:'vorstand',name:'Vorstand',tab:'vorstand',ber:['zielgespraech','ruecktritt']}]], /* eigene Seiten Vorstand, Presse, Post seit W5h2 */
   ['Medien','g-medien',[
@@ -77,7 +77,7 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
   if(id==='medizin')return sq.filter(p=>p.inj>0).length;
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
-  if(id==='post')return postNeu(); // ungelesene Nachrichten (Prüfung HK11)
+  if(id==='post')return postNeu()+offeneEreignisse().filter(e=>e[4]).length; // ungelesene Nachrichten (Prüfung HK11) und offene Entscheidungen (W5c5)
   if(id==='vorstand')return (wahlEmpfOffen()?1:0)+(ultimatumText()?1:0); // Wahlempfehlung möglich, Ultimatum läuft (Prüfung HK2)
   if(id==='presse')return S.pk||ifrOffen()?1:0; // wartende Pressekonferenz oder Interview am Spielfeldrand
   if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
@@ -87,7 +87,7 @@ const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.po
 function postGelesen(){if(S)S.postGesehen=S.newsZ||0;}
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 // Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Stab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};tab(w.tab,w.anker);}
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Stab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['kader','aufstellung','taktik','training','kabine','stab','medizin','nachwuchs','presse','vorstand'];
@@ -111,7 +111,7 @@ function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!==
   return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
   <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}${kwSperre(k)?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${kwSperre(k)?`, kommt mit der ${esc(lizenzName(kwSperre(k)))}`:''}"${kwSperre(k)?' aria-disabled="true"':''} title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
 // Zur Karte springen, deren Überschrift mit einem der Anfänge beginnt (in dieser Reihenfolge), als ganzes Wort: „Fans“ trifft nicht „Fanshop“. Nur Karten,
-// nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
-function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3')];let h=null;
+// nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht. Auf Bildschirmen ohne Karten (K35c W5c13) zählen die Spalten mit ihren Überschriften (Prüfung HO3).
+function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3, main .as-spalte > h3')];let h=null;
   for(const p of [].concat(a)){h=hs.find(x=>{const t=x.textContent.trim();return t.startsWith(p)&&!/^[\p{L}\p{N}]/u.test(t.slice(p.length));});if(h)break;}
-  if(!h)return;const c=h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});c.scrollIntoView({block:'start'});}catch(e){}}
+  if(!h)return;const c=h.closest('.card')||h.closest('.as-spalte'),sp=!h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});(sp?h:c).scrollIntoView({block:'start'});}catch(e){}}
