@@ -52,6 +52,39 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 36, 2.12.2026 nachmittags: Schnellprüfung auf popolupo-alpha d755a57 (W5c14 Teil 1, T35.1 bis T35.7, Post, Spielplan, Nachwuchs, Prüfung HR und HS)
+
+Die Browser-Tests einzeln nacheinander, in einer Kopie. Dazu Höhen, Bildschirmfotos und ein Lauf von `ui-zwei-saisons` mit Ausgabe der Unterschiede beim Neuladen.
+- Grün: `code`, `ansichten-rauch`, `ui-lernstufen`, `offline`, `live-neuladen`, `seed`, `desktop`. Keine Seitenfehler.
+- **Erledigt:** T35.1, T35.3, T35.4 (Tests), T35.5 (Startelf als Zeilen mit ganzen Zahlen, Warnzeichen auf fremder Position), T35.6, T35.7. Runde 4 sichtbar: „Tag beenden“ nur im Büro, Transferbudget unter dem Kontostand, Medizin, Medien mit Zeitung, Lizenzweg nur bis zur A-Lizenz.
+- **T35.2 nicht erledigt, Grund gefunden (Test), `ui-zugang`:** `REGELN` ist eingefroren (`Object.isFrozen(REGELN.darstellung)` ist `true`). `REGELN.darstellung.echteWappen=false` im Test wirkt darum nicht, nach dem Entfernen zeigt der Kopf weiter `bilder/wappen/de/WOB.png`. Vorschlag: nach dem Entfernen das Dateiwappen erwarten (`img.wp` mit `src` unter `bilder/wappen/`), oder den Test mit einem Verein ohne Datei machen.
+- **T32.1 weiter offen, `ui-zugang`:** axe meldet `scrollable-region-focusable` in Kader und Aufstellung (100 % und 115 %). HS3 hat Spielplan und Nachrichten erreichbar gemacht, die Spalten von Kader und Aufstellung noch nicht.
+- **T36.1 (neu, Test), `ui-sicherung`:** Der Klick auf `header button.menue` trifft das Entscheidungsfenster darüber. Vorschlag: `vor-tag-ende` (oder ein „Fenster zu“) auch vor dem Menü aufrufen.
+- **T36.2 (neu, Test), `ui-zwei-saisons`, 20.8. (Woche 7), zweimal nacheinander:** „TESTFEHLER page.click: Timeout“ beim Klick auf `.akopf .zurueck`, ein Fenster (`#ov .ov`) liegt darüber. Der Kabinenschritt davor ist durchgelaufen. Vermutlich bleibt nach `openP` und dem Gespräch die Spielerkarte offen. Vorschlag: vor dem Zurück alle Fenster schließen.
+- **T36.3 (neu, Test und Oberfläche), `ui-zwei-saisons`, 30.7.:** „Junger Profi: 1 Regler und 6 Balken, der Belastungsregler fehlt“.
+  - Die Karte zeigt die Belastung jetzt zweimal: als Balken „Belastung 0,00“ und darunter als Regler „Belastung (junger Spieler) 0,00“. Der Test erwartet zwei Regler.
+  - Vorschlag: die Belastung nur einmal zeigen (Regler mit Grenze, wie bisher), den Test entsprechend.
+  - Nebenbei: „Form 10,0“ ist noch eine Kommazahl.
+- **T32.2 wieder (Spiel), `ui-zwei-saisons`, 28.9.:** „Nach Neuladen anderer Stand“. Einziger Unterschied: `S.postGesehen` ist vor dem Neuladen 204, danach 196.
+  - Das Öffnen der Post merkt sich die gelesenen Nachrichten, ohne zu speichern.
+  - Für den Spieler heißt das: Nach dem Neuladen sind acht gelesene Nachrichten wieder neu, die Zahl an der Post-Kachel stimmt nicht.
+  - Vorschlag: `save()` in `postGelesen()`.
+- **T36.4 (neu, Oberfläche), Büro:** Am 1.7. steht im Ausblick viermal „spielfrei“, obwohl das erste Ligaspiel erst am 8.8. ist. Nach N37 sollte dort „Sommerpause“ (oder „Vorbereitung“) stehen. Die Bedingung `a<auftaktTag(t)` in `ausblickWochen` greift offenbar nicht.
+- **Medien:** Die linke Spalte ist bei 1280×720 länger als der Bildschirm. Die drei Knöpfe der Medienpolitik haben verschiedene Größen, „abgeschottet“ rutscht in eine eigene Zeile.
+- **Höhe je Ansicht** (Seitenhöhe in Bildschirmen, Ziel 1,0):
+  - Neu bei 1,0: Post (vorher 3,1), Spielplan (2,2), Nachwuchs (2,2).
+  - Ebenfalls 1,0: alle übrigen Ansichten.
+  - Noch zu lang:
+
+| Ansicht | 1280×720 | 1920×1080 |
+|---|---|---|
+| Statistik | 2,3 | 1,5 |
+| Tabelle | 1,3 | 1,0 |
+| Medien | 1,3 | 1,0 |
+| DFB-Pokal, Europapokal, Vorstand | 1,1 | 1,0 |
+
+- Noch nicht gebaut laut K35c: W5c9 Musik, W5c10 Spielersuche, neue Kachelbilder Trainerstab und Fans (N40, N42, vorbereitet), Taktiktafel mit Laufwegen.
+
 ## Lauf 35, 2.12.2026 nachmittags: Schnellprüfung auf popolupo-alpha 1bfc20c (W5c13 Teil 1 bis 8, W5c5 Ereignisse), Oberfläche nachgeprüft auf 9abe21f
 
 Die Browser-Tests einzeln nacheinander, in einer Kopie von 1bfc20c. Die Höhen und die Funde zur Oberfläche habe ich danach auf 9abe21f (Teil 9 Finanzen, Teil 10 Stadion, Prüfung HQ) noch einmal geprüft. Alle Funde unten gelten auch für 9abe21f.
