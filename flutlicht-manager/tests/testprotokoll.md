@@ -52,6 +52,20 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Runde 4 des Nutzers, 2.12.2026 nachmittags: Look-Studie „Bildschirme“ (K35c §11, W5c14)
+
+Der Nutzer hat Version 3 der Studie angesehen: „Sonst gefällt das schon sehr.“ Neun kleine Punkte, alle auch fürs Spiel, Einzelheiten und Zitate in K35c §11:
+- **N39:** „Tag beenden“ nur im Büro, nicht im Kopf der anderen Bildschirme.
+- **N35:** Kein Eintrittspreis im Kopf, nur in Finanzen oder Stadion. Im Kopf steht die Kasse mit dem Transferbudget.
+- **N41:** „Medizin“ statt „Ärzte“.
+- **N43:** Die Kachel „Presse“ heißt „Medien“ (Presse und Zeitung in einer Kachel).
+- **N37:** Ausblick mit dem Zeitpunkt als Kopfzeile je Feld, darunter Wappen, Gegner und Ort.
+- **N38:** Lizenzweg ab der Pro-Lizenz ausblenden.
+- **N36:** Form ohne „(Testspiele)“.
+- **N40, N42:** neues Kachelbild Trainerstab (die Handschuhe wirken wie gelbe Boxhandschuhe) und Fans (mehr als ein Schal).
+
+Die Studie ist nachgezogen (Version 4, `konzepte/look-hell/bildschirme.html`, Bauskript nicht im Repository). Bitte W5c14 nach W5c13 Teil 10 bauen.
+
 ## Lauf 34, Teil 1, 2.12.2026 mittags: Schnellprüfung auf popolupo-alpha 74ab1b6 (W5c11, W5c12, echte Wappen)
 
 Die Oberfläche einzeln nacheinander, in einer Kopie. Danach habe ich dem Nutzer die App aus diesem Stand gebaut (ZIP, 134 Wappen im Paket), für einen kurzen Test des Neuen.
