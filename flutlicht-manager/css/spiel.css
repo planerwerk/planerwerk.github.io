@@ -515,6 +515,13 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Kabine auf einem Bildschirm (K35c W5c13 Teil 6): links Stimmung und Bedienung, rechts die Spieler */
+.kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.kb-rgs{gap:2px}
+.kb-ans{display:flex;flex-wrap:wrap;gap:6px}
+.kb-ans button{font-size:13px;padding:4px 10px}
+.kb-spieler td{padding-top:3px;padding-bottom:3px}
+@media (max-width:1000px){.kb-schirm{grid-template-columns:1fr;height:auto}}
 /* Sponsoren auf einem Bildschirm (K35c W5c13 Teil 5): drei Spalten, links die Werbeflächen als Kacheln */
 .sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .sp-feld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

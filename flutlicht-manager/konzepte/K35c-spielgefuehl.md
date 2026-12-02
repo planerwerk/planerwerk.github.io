@@ -344,6 +344,12 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 6 gebaut am 2.12.: Kabine** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Gespräche der Woche, AUTO für Kapitän, Gespräche und Rollen (gesperrt mit Schloss), Fenster für Gesprächswünsche, Teamprämie, Zusagen und Beziehungen mit Grüppchen.
+- Links Stimmung, Zusammenhalt und Glaubwürdigkeit, darunter die Ansprache als kleine Knöpfe (Erklärung im Hinweis), Teamevent und Kapitän.
+- Rechts die Spieler mit Rolle, Selbstbild, Einsatz, Stimmung, Wechselwunsch und Grund, die schlechteste Stimmung zuerst; die Liste scrollt für sich.
+- Die vier Kacheln oben und die Hinweissätze zu gesperrten Bereichen sind weg.
+
 ✅ **Teil 5 gebaut am 2.12.: Sponsoren** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Eigener Bildschirm statt einer Karte in den Finanzen. Die Kachel Sponsoren führt dorthin; liegen Angebote offen, geht darüber das Ereignisfenster auf.
 - Kopf: feste Summe je Spieltag, AUTO für Werbung und Marketing (gesperrt mit Schloss), Angebote, Nachverhandeln und Sponsorentag als Fenster, nur wenn Angebote offen sind.

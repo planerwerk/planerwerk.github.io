@@ -70,7 +70,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  // Kabine (K14, K15): Kapitän, Mannschaftsansprache, Teamevent, Kaderrolle und Gespräch mit einem Bankspieler
  if(yr===2026&&wk===7&&once(K+'kabine')){await tabClick('Kabine');const opts=await pg.$$eval('#kapsel option',o=>o.map(x=>x.value));if(opts.length>1)await pg.selectOption('#kapsel',opts[1]);
    const kap=await pg.evaluate(()=>myT().kap);if(String(kap)!==opts[1])note(tag,'Kapitän nicht gesetzt');
-   const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('.card:has(h3:text-is("Mannschaftsansprache")) .opt >> nth=0');if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
+   const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('[data-ans] >> nth=0'); /* Ansprache als Knöpfe seit K35c W5c13 */if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
    const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button:has-text("Teamevent")');if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Teamevent ohne Kosten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kabine: '+sc);
    const id=await pg.evaluate(()=>squad(S.my).filter(p=>p.inj<=0).sort((a,b)=>(a.ea||0)-(b.ea||0))[0].id);await pg.evaluate(i=>openP(i),id);
@@ -113,7 +113,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
      if(!r[0]||r[1]!==j.kader+1||r[2])note(tag,'Aufrücken aus der Jugend hat nicht geklappt');
      await pg.evaluate(i=>openP(i),j.alt);if(!(await pg.$('#patesel')))note(tag,'Spielerkarte eines jungen Profis ohne Pate');const rg=await pg.$$eval('.ovb .rg',x=>x.length),mb=await pg.$$eval('.ovb .mb',x=>x.length);if(rg<2||mb<5)note(tag,`Junger Profi: ${rg} Regler und ${mb} Balken, der Belastungsregler fehlt`); /* Balken seit W5c6 (Prüfung HN6) */const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte junger Profi: '+sc);await closeModal();actlog.push(tag+' Jugendkader geprüft, ein Spieler aufgerückt');}}
  // Bankzeit nach Grund (K14 §12, U8d): Ansprache „Rotation ankündigen“, Kaderrolle „spielt im Pokal“, Tribüne, Grund des letzten Bankplatzes auf der Spielerkarte
- if(yr===2026&&wk===9&&once(K+'bank')){await tabClick('Kabine');const an=await pg.$$eval('.card:has(h3:text-is("Mannschaftsansprache")) .opt b',o=>o.map(x=>x.textContent));if(!an.some(x=>/Rotation ankündigen/.test(x)))note(tag,'Ansprache „Rotation ankündigen“ fehlt');
+ if(yr===2026&&wk===9&&once(K+'bank')){await tabClick('Kabine');const an=await pg.$$eval('[data-ans]',o=>o.map(x=>x.textContent));if(!an.some(x=>/Rotation ankündigen/.test(x)))note(tag,'Ansprache „Rotation ankündigen“ fehlt');
    const b=await pg.evaluate(()=>{const sq=squad(S.my),r=sq.find(p=>p.pos!=='TW'&&p.krA==='rotation'&&!p.kr),g=sq.find(p=>p.bg&&BANK_GRUND[p.bg]);return{id:r?r.id:null,pokal:imPokal(S.my),gid:g?g.id:null,grund:g?BANK_GRUND[g.bg]:''};});
    if(b.gid!=null){await pg.evaluate(i=>openP(i),b.gid);const txt=await pg.$eval('.ovb',x=>x.innerText);if(!txt.toLowerCase().includes(b.grund.toLowerCase()))note(tag,'Spielerkarte ohne Grund des letzten Bankplatzes: '+b.grund);await closeModal();}else note(tag,'Kein Spieler mit Grund des Bankplatzes nach neun Wochen');
    if(b.id!=null){await pg.evaluate(i=>openP(i),b.id);const opt=await pg.$$eval('#krsel option',o=>o.map(x=>x.value));if(opt.includes('pokal')!==b.pokal)note(tag,'Rolle „spielt im Pokal“ wird falsch angeboten');

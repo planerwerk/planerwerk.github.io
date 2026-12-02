@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 6, Kabine auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.kabine` neu: Kopf mit Gesprächen der Woche, AUTO (Kapitän, Gespräche, Rollen), Fenster für Gesprächswünsche (Ereignis), Teamprämie, Zusagen, Beziehungen. Links die drei Anzeigen, Ansprache (`[data-ans]`), Teamevent, Kapitän (`#kapsel` nur, wenn frei); rechts die Spielerliste.
+- Fenster mit erneuertem Inhalt jetzt allgemein: `dialogZeigen(titel,art,teil)` und `dialogNachRender()` mit `DLG_INHALT` (Aufstellung, Kabine) statt `aufstDialogNachRender`.
+- `kabineKacheln` entfernt. Tests: `ui-zwei-saisons` nutzt `[data-ans]`, `lizenz` prüft Schloss statt Satz in der Kabine, `ui-lernstufen` akzeptiert ein Schloss mit der Lizenz. **Nicht gelaufen.**
+
 ### 2.12.2026: W5c13 Teil 5, Sponsoren auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Neue Ansicht `V.sponsoren` (Tab `sponsoren`, in `TABS`). Die Kachel Sponsoren führt dorthin, bei offenen Angeboten mit dem Ereignisfenster darüber (`kachelOeffnen` kann jetzt Seite und Fenster).

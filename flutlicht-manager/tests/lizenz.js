@@ -38,7 +38,7 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
   pruef(!S.sponsOffers&&S.spons&&S.news.some(n=>n.t.includes('Sponsorvertrag')),'Sponsor: Der Verein nimmt sofort das höchste feste Angebot',S.spons&&S.spons.name);
   const frei=ev('frei'),autoB=ev('autoB');
   pruef(frei('aufstellung')&&!autoB('aufstellung')&&!frei('stil')&&autoB('stil')&&!frei('stadion')&&!autoB('stadion')&&autoB('sportgericht'),'Teamleiter: Aufstellung bei dir, Stil und Sportgericht beim Stab, Stadion ruht');
-  const h=ev('V').aufst(),hk=ev('V').kabine();pruef(/lz-schloss[^>]*C-Lizenz/.test(h)&&!/data-stil=/.test(h)&&/frei ab der C-Lizenz/.test(hk),'Gesperrtes steht mit Schloss da (bis zur C-Lizenz), ohne Schalter; die Kabine nennt „frei ab der …“'); /* Aufstellung auf einem Bildschirm seit K35c W5c13 (Prüfung HO3) */
+  const h=ev('V').aufst(),hk=ev('V').kabine();pruef(/lz-schloss[^>]*C-Lizenz/.test(h)&&!/data-stil=/.test(h)&&/lz-schloss[^>]*C-Lizenz/.test(hk)&&!/id="kapsel"/.test(hk),'Gesperrtes steht mit Schloss da (bis zur C-Lizenz), ohne Schalter oder Auswahl, in Aufstellung und Kabine'); /* Aufstellung auf einem Bildschirm seit K35c W5c13 (Prüfung HO3) */
   // Überspringen
   F.lizenzHolen();pruef(S.lizenz.stufe===2&&S.lizenz.karte&&S.lizenz.karte.stufe===2&&S.lizenz.verlauf[1].wie==='geholt'&&frei('stil')&&autoB('stil'),'Überspringen: C-Lizenz sofort, Karte da, neu freie Bereiche bleiben zuerst in der Automatik');
   F.setStil('pressing');pruef(t.stil==='pressing'&&!autoB('stil')&&S.lizenz.aufgaben.stil===1,'Wer eingreift, übernimmt den Bereich: Stil gesetzt, Automatik aus, Aufgabe gezählt');
