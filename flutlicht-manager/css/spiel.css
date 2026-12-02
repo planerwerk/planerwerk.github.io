@@ -515,6 +515,10 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
+.zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
+.zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
+@media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card{overflow:visible}}
 /* Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11): drei Spalten aus Karten, jede scrollt für sich */
 .nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
 .nw-sp{overflow:auto;min-height:0;display:grid;gap:10px;align-content:start}

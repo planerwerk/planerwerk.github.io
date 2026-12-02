@@ -344,6 +344,8 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 12 gebaut am 3.12.: Spielplan** (popolupo, vorläufig): Die eigenen Spiele und der gewählte Spieltag stehen als zwei Spalten nebeneinander, jede scrollt für sich (`.zwei-schirm`). Noch nicht umgebaut: die Statistik (Unterseiten mit langen Listen) und die Seiten, die schon etwa einen Bildschirm hoch sind.
+
 ✅ **Teil 11 gebaut am 3.12.: Nachwuchs** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Drei Spalten, die für sich scrollen: Jugendarbeit, Jugendkader mit Aufrücken und Verkauf, zweite Mannschaft und Talente bis 21. Die Karten selbst sind unverändert.
 
