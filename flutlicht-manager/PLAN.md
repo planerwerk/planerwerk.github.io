@@ -351,11 +351,13 @@ Deine Vorgabe vom 18.11.: Artwork und GUI- beziehungsweise Usability-Tests komme
 
 ### Welle 5d: Start, erster Tag, Zielgespräch, Karriere als Quests (2.12., nach deinem zweiten Test)
 
-Dein zweiter Test (Stand d755a57, neue Karriere mit Holstein Kiel, erster Tag): „Das ist alles sehr verwirrend!“ Ausgearbeitet in **K35d**: 31 Rückmeldungen N44 bis N74 mit Claudes eigenem Durchgang, drei neue Leitlinien (10 jede Entscheidung bekommt eine Antwort, 11 Lernen durch Tun, 12 Text ist die Ausnahme), Pakete W5d1 bis W5d11, Prompts für das Intro-Video, Konzept für Transfermarkt und Stadion (§6, mit Look-Studie), Recherche zu Olympiastadion und Privatleben in Managerspielen.
+Dein zweiter Test (Stand d755a57, neue Karriere mit Holstein Kiel, erster Tag): „Das ist alles sehr verwirrend!“ Ausgearbeitet in **K35d**: 38 Rückmeldungen N44 bis N81 mit Claudes eigenem Durchgang, drei neue Leitlinien (10 jede Entscheidung bekommt eine Antwort, 11 Lernen durch Tun, 12 Text ist die Ausnahme), Pakete W5d1 bis W5d11, Prompts für das Intro-Video, Konzept für Transfermarkt und Stadion (§6, mit Look-Studie), Recherche zu Olympiastadion und Privatleben in Managerspielen.
+- **Vor allem anderen, verbindlich für jede Ansicht und jedes Fenster: W5d12 „Text weg“.** Höchstens zwei erklärende Sätze, alles andere als Bild, Symbol oder Hinweis. Der Nutzer: „Dass der ganze Text weg muss, steht ja da schon zehnmal.“ Claude misst die Sätze je Ansicht bei jedem Lauf (K35d §3).
 - **Priorität 1, in dieser Reihenfolge:**
   - W5d3 erster Tag: Co-Trainer und Präsident mit Gesicht und Stimmung, Tutorial zum Mitmachen, nichts vorab unterschreiben;
   - W5d4 Zielgespräch als Gespräch mit Stimmung statt Prozent, mit Ergebnis;
   - W5d6 Bildschirme: Büro ohne lange linke Spalte, Kader wählt den ersten Spieler, Rückfrage beim Schließen, Zeitung als Zeitung;
+  - W5d13 Live-Spiel: läuft nach 3 Sekunden von selbst weiter, Schnellvorlauf sichtbar, Wechsel-Knopf immer da, Halbzeit als Kabinen-Szene mit Bildkarten, „Zum Abpfiff“ klein am Rand, Ereignisse als Piktogramme;
   - W5d9 Transfermarkt als Markt mit Spielerkarten, Filtern zum Anklicken und Angebot als Gespräch; W5d10 Stadion als Bild mit Bauplan und Bauantrag (Rückfrage mit Kosten, Bauzeit, Abriss); W5d11 Nachwuchs erst mit der Freischaltung;
   - W5d2 Einstieg: Vor- und Nachname, Alter und Haare wählbar, Vereinstexte mit Varianten, Bilder bei der Spielweise, Ziel-Sätze mit „führen“;
   - W5d1 Startbildschirm und Intro-Video;

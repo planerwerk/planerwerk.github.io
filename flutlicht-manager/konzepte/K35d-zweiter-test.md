@@ -181,6 +181,26 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
   - Neu: ein Bauantrag als Fenster (§6.2).
 - **N74 Kein Excel.** „Auch hier mach nochmal ein vernünftiges Konzept, sieht alles aus wie Excel.“ Gilt für Transfermarkt und Stadion (§6).
 
+### H. Nachtrag: Live-Spiel, und der Text muss überall weg
+
+- **N75 Spiel läuft von selbst weiter.** „Wenn das Spiel läuft, nicht immer weiter drücken müssen, 3 s warten, dann weiter.“
+  - Heute hält das Spiel bei Chancen, Toren und Karten an und wartet auf einen Klick (`RL.anhalten`).
+  - Neu: Es zeigt die Szene etwa 3 Sekunden und läuft dann allein weiter. Anhalten nur bei Dingen, die eine Entscheidung brauchen: Verletzung, Halbzeit, Elfmeterschießen.
+- **N76 Wann kann man wechseln?**
+  - Heute stecken die Wechsel im Reiter „Aufstellung & Wechsel“.
+  - Neu: Ein immer sichtbarer Wechsel-Knopf mit Pfeilen und der Zahl der übrigen Wechsel (zum Beispiel „3“). Ein Klick hält das Spiel an und zeigt Bank und Elf als Bilder.
+  - Verletzte und müde Spieler blinken mit einem Symbol.
+- **N77 Schnellvorlauf.** „Schnell-Vorlaufknopf, damit das Spiel schneller läuft.“
+  - Tempo als Symbole sichtbar statt in „Tempo und automatisches Anhalten“ versteckt: ▶ normal, ▶▶ schnell, ▶▶▶ sehr schnell.
+- **N78 Halbzeit in der Kabine.** „In der Halbzeit-Szene in der Kabine weg von der 08/15-Ansicht.“
+  - Die Kabine als Bild: Spieler auf der Bank, Taktiktafel, du in der Mitte. Die Ansprache wählst du über drei, vier Bildkarten (loben, aufrütteln, ruhig bleiben, Taktik ändern).
+  - Die Reaktion zeigen die Gesichter der Spieler.
+- **N79 „Zur Halbzeit“ und „Zum Abpfiff“ an den Rand.** Klein in eine Ecke, nicht so prominent.
+- **N80 Bilder statt Text im Spiel.** „Auch hier, warum ist das immer Text?! Piktogramme for the win!“
+  - Ereignisse als Symbole im Zeitstrahl: Tor, Karte, Wechsel, Verletzung, Chance.
+  - Statistik als Balken mit Symbol, der Ticker nur noch eine Zeile.
+- **N81 Für alle Seiten.** „Alle diese Infos müssen auf alle Seiten übertragen werden. Dass der ganze Text weg muss, steht ja da schon zehnmal.“ Siehe W5d12.
+
 ## 2. Neue Leitlinien (Ergänzung zu K35c §2 und §9)
 
 10. **Jede Entscheidung bekommt eine Antwort.** Nach jedem Klick, der etwas entscheidet, zeigt ein kurzes Ergebnis mit Bild, was passiert ist (oder dass es sich erst später zeigt). Nie schließt sich ein Fenster kommentarlos.
@@ -202,6 +222,30 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 | W5d9 Transfermarkt neu | N70 bis N72, §6.1 | popolupo | 1 |
 | W5d10 Stadion neu mit Bauantrag | N73, N74, §6.2 | popolupo | 1 |
 | W5d11 Nachwuchs später | N69 | popolupo | 1, klein |
+| W5d12 Text weg auf allen Bildschirmen | N66, N74, N80, N81, Leitlinie 12; verbindlich für jede Ansicht und jedes Fenster, siehe unten | popolupo; Claude misst bei jedem Lauf | 1, vor jedem neuen Bildschirm |
+| W5d13 Live-Spiel | N75 bis N80 | popolupo | 1 |
+
+**W5d12 im Einzelnen (verbindlich).** Der Nutzer hat es nach eigener Zählung zehnmal geschrieben. Darum gilt ab jetzt:
+- Jede Ansicht und jedes Fenster wird vor dem Commit gegen Leitlinie 12 geprüft: höchstens zwei erklärende Sätze sichtbar, alles andere als Bild, Symbol, Zahl oder Hinweis beim Überfahren.
+- Erklärungen, die heute als Absatz unter einer Karte stehen, kommen in den Hinweis (ⓘ) oder weg.
+- Claude misst bei jedem Lauf die Sätze je Ansicht (Skript `textdichte.js`, Hauptbereich bei 1280×720) und trägt sie im Testprotokoll ein. Nachrichten in der Post zählen nicht als Erklärung.
+- Stand d755a57 (Sätze, wie gemessen; bei Post und Spielplan sind es Nachrichten und Spielzeilen):
+
+| Sätze | Ansichten |
+|---|---|
+| 31 | Training, Testspiele |
+| 26 | Post |
+| 21 | Spielplan |
+| 17 | Nachwuchs |
+| 12 | Finanzen |
+| 10 | Vorstand, DFB-Pokal, Europapokal |
+| 9 | Kabine, Sponsoren |
+| 8 | Statistik |
+| 7 | Medien |
+| 3 bis 5 | Transfers, Kader, Verträge, Stadion, Büro, Fans, Medizin |
+| 0 bis 2 | Trainerstab, Aufstellung, Taktik, Tabelle |
+
+  Ziel: höchstens 2 je Ansicht, ausgenommen Post und Spielplan.
 
 Reihenfolge: W5d3 und W5d4 zuerst, weil der erste Tag den ersten Eindruck macht, dann W5d6 (Büro, Kader, Schließen), W5d2, W5d1, W5d5. W5d7 läuft nebenher. Die offenen Punkte aus Lauf 36 (T36.1 bis T36.4, T32.2) bitte mitnehmen, wo die Pakete die Stellen anfassen.
 

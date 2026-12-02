@@ -67,6 +67,9 @@ Der Nutzer hat d755a57 als Windows-App getestet (neue Karriere, erster Tag): „
   - W5d11: Nachwuchs erst mit der Freischaltung.
   - N72: Abgeschnittene Zeile unter dem Namen in der Spielerkarte („· Link…“).
   - Konzept in K35d §6, Bildschirme C und D in der Look-Studie.
+- **Zweiter Nachtrag (N75 bis N81), Live-Spiel und Text:**
+  - W5d13 Live-Spiel: weiter nach 3 Sekunden, Schnellvorlauf, sichtbarer Wechsel-Knopf, Halbzeit als Kabinen-Szene, Piktogramme.
+  - **W5d12 „Text weg“ gilt verbindlich für jede Ansicht und jedes Fenster, vor jedem weiteren Bildschirm.** Höchstens zwei erklärende Sätze. Ich messe das ab jetzt bei jedem Lauf (Sätze je Ansicht, Ausgangsstand in K35d §3: Training 31, Nachwuchs 17, Finanzen 12, Vorstand 10 …).
 - **Danach W5d2, W5d1, W5d5.**
 - **Fund von Claude beim eigenen Durchgang:**
   - Hertha heißt im Einstieg „Einer der Favoriten der Liga“, die Erwartung ist „gesichertes Mittelfeld“ (`zielKurz`: in der 2. Liga ist Platz 4 bis 14 alles Mittelfeld).
