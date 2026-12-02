@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 34, Teil 1, 2.12.2026 mittags: Schnellprüfung auf popolupo-alpha 74ab1b6 (W5c11, W5c12, echte Wappen)
+
+Die Oberfläche einzeln nacheinander, in einer Kopie. Danach habe ich dem Nutzer die App aus diesem Stand gebaut (ZIP, 134 Wappen im Paket), für einen kurzen Test des Neuen.
+- Grün: `code`, `ansichten-rauch`, `offline`, `ui-sicherung`, `live-neuladen`, `seed`, `desktop`.
+- **Echte Wappen geprüft:** In der Tabelle der 2. Liga laden alle 19 Bilder, Auslandsvereine zeichnen ihr Wappen über `wappen(id)` (zum Beispiel `bilder/wappen/ausland/11.png`, Arsenal). Keine fehlende Datei.
+- **T35.1 (neu, Test):** `tests/pruefungen.js` Zeile 6 meldet bei jedem Verein mit Dateiwappen „Wappen XXX unvollständig“, weil die Prüfung ein erzeugtes Wappen mit Farbe und Kürzel erwartet. Ausgenommen sind nur eigene Wappen (`eigenesWappen`). Dadurch rot: `ui-lernstufen` (12 Meldungen), `ui-zwei-saisons` (10.418 Meldungen, sonst keine). Vorschlag: Vereine mit Datei (`wappenDatei` bzw. `WAPPEN_ECHT`) ebenso überspringen, oder prüfen, dass das `<img>` auf die richtige Datei zeigt.
+- **T35.2 (neu, Test), `ui-zugang`:** „Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her“ ist rot, weil nach dem Entfernen jetzt das Dateiwappen erscheint, wie gewollt. Vorschlag: im Test `REGELN.darstellung.echteWappen=false` setzen oder das Dateiwappen erwarten. Sonst nur T32.1 (axe im Kader bei 115 %).
+- Noch nicht gebaut laut K35c: W5c13 (ein Bildschirm je Ansicht, Look-Studie `konzepte/look-hell/bildschirme.html`), W5c9 Musik, W5c5 vollständig, W5c10 Spielersuche.
+
 ## Wappen im Repository, 1.12.2026 nachts (Entscheidung des Nutzers: „lad sie hoch, damit popolupo weitermachen kann“)
 
 Der Nutzer will die Wappen jetzt doch im Projekt, damit du sie einbauen kannst. Ich habe auf das Markenrecht hingewiesen, die Entscheidung liegt bei ihm. Siehe `bilder/wappen/LIESMICH.md`.
