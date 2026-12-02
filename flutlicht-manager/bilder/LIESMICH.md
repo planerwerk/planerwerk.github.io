@@ -33,6 +33,8 @@ Einstellungen: 4 Schritte, Größe 768 × 528, Startwert (Seed) wie in der Tabel
 
 Ab „stab“ (1.12.) mit dem vollen Stiltext erzeugt. Abgelehnt am 1.12. wegen Fantasieschrift: Tabelle und Spielplan (Seed 7). Sie entstehen neu mit Seed 31 und einem Motiv ohne Schrift (`flutlicht-tools/bild-motive.txt`).
 
+Abgelehnt am 2.12. nach dem Test des Nutzers (K35c N40): stab.webp, die Trainer wirkten wie mit gelben Boxhandschuhen (das Motiv nannte „big yellow gloves“). Die Datei ist entfernt, die Kachel zeigt die Zeichnung. Neues Motiv mit Seed 23 ohne Handschuhe, dazu fans.webp (N42) als Kurve mit mehreren Schals, Fahne und Konfetti, Seed 11. Beide entstehen beim nächsten Lauf von `bild-stapel.pl` (Kontingent am 3.12. aufgebraucht).
+
 Die ersten vier entstanden noch ohne den Zusatz „plain clothing without brand logos, no numbers“ und wurden auf Logos und Schrift geprüft.
 
 ## Noch offen
