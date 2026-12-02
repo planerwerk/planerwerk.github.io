@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HR behoben, W5c13 Teil 12 Spielplan (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Kader: `KF.sel` gilt nur für Spieler im Kader; `openP` für einen fremden Spieler auf dem Kader öffnet den Transfermarkt mit ihm. Nach Marktwert sortiert steht der Marktwert statt der Stimmung.
+- `ereignisVerdraengt` fragt `window.event` statt des Fokus. `render()` gibt den Fokus zurück (id, sonst Name in der eingebetteten Karte).
+- Finanzen: Monatssatz nur im Fenster, Einlage auch ohne Buchungen. Training: Urlaubstage im Streifen, Satz in der Sommerpause.
+- Spielplan: zwei Karten als Spalten (`.zwei-schirm`). **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5c13 Teil 11, Nachwuchs auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.nachwuchs`: drei Spalten `.nw-sp` (scrollen für sich) mit den bisherigen Karten; Überschriften und Knöpfe unverändert, also auch die Tests (`Stufe 4`, `Zweite Mannschaft`). **Tests nicht gelaufen.**

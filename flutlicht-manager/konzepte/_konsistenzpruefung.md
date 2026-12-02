@@ -3610,3 +3610,16 @@ Bereich 00256d2^..6919185. Keine doppelten Namen, keine unbekannten Namen, Rauch
 | HQ4 | Mittel: „Hingehen“ zu Trikot, Marketing und Werbeverträgen führte zum Stadion oder ins Büro. | ✅ behoben: führt zu den Sponsoren (`regeln.js` `tab`, Vorbereitungsliste) |
 | HQ5 | Niedrig: Drei AUTO-Schalter hießen gleich, die Knöpfe der Werbeflächen nannten die Fläche nicht. | ✅ behoben: Bereich und Fläche im Namen, Flächen als Gruppe |
 | HQ6 | Niedrig: Aufschlüsselung der Fankultur mit dem Trikot-Hinweis, „Sponsorentag schon veranstaltet“ und die Erklärungen zu Stimmung und Glaubwürdigkeit fehlten. | ✅ behoben |
+
+## HR. Prüfung von Training, Kader, Finanzen und den Korrekturen HQ (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 6919185..c75fa63. Keine zweite Spielerkarte mehr möglich, Sperren schlüssig, die Testauswahl passt, `ereignisNeu` geht auch mit alten Ständen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HR1 | Hoch: Die Karte im Kader zeigte einen abgegebenen Spieler weiter, nach „In die Zweite“ sogar mit „Verpflichten“, das ihn in keinen Kader zurückholte. | ✅ behoben: Auswahl nur für Spieler im Kader; ein fremder Spieler aus dem Kader öffnet sich auf dem Transfermarkt |
+| HR2 | Mittel: Ein Ereignis, das sofort von der Saisonbilanz, dem Vereinswechsel oder der Führung verdrängt wurde, galt als gesehen, weil der Fokus schon im Fenster lag. | ✅ behoben: entscheidet der Klick (`window.event`), nicht der Fokus |
+| HR3 | Mittel: Die Finanzen sagten immer „Der erste Monatsbericht kommt …“. | ✅ behoben |
+| HR4 | Mittel: Der Trainingsstreifen zeigte im Urlaub nach dem letzten Spiel Einheiten, in der Sommerpause stand er leer da. | ✅ behoben: Urlaubstage als „Urlaub“, in der Sommerpause ein Satz |
+| HR5 | Niedrig: Jede Aktion in der eingebetteten Karte warf den Tastaturfokus an den Seitenanfang. | ✅ behoben: `render()` gibt den Fokus an dasselbe Element zurück, sonst an den Namen in der Karte |
+| HR6 | Niedrig: Nach Marktwert sortiert, ohne ihn zu sehen; die Einlage fehlte, wenn sie die einzige Buchung war. | ✅ behoben: Marktwert statt Stimmung bei dieser Sortierung, Einlage außerhalb der Bilanz |

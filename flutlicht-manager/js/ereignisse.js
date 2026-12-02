@@ -39,7 +39,7 @@ function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(
   const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const b=document.getElementById('ev-spaeter');if(b)b.focus();}
 // Verdrängt ein anderes Fenster das Ereignis (Saisonbilanz, Vorbericht, Führung), gilt es als nicht gesehen und geht später wieder auf (Prüfung HO9). Aufruf aus ov().
 function ereignisVerdraengt(h){const d=S&&S.evGes&&typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(!d)return;
-  if(typeof document!=='undefined'&&document.activeElement&&d.contains(document.activeElement))return; /* selbst aus dem Ereignis geöffnet (Zum Gespräch, Hingehen): gilt als gesehen (Prüfung HQ2) */const k=d.getAttribute('data-ev');if(!String(h).includes(`data-ev="${k}"`))delete S.evGes[k];}
+  const ev=typeof window!=='undefined'?window.event:null;if(ev&&ev.target&&ev.target.nodeType&&d.contains(ev.target))return; /* selbst aus dem Ereignis geöffnet (Zum Gespräch, Hingehen): gilt als gesehen (HQ2); nach dem Klick, nicht nach dem Fokus, sonst zählte auch Verdrängtes (HR2) */const k=d.getAttribute('data-ev');if(!String(h).includes(`data-ev="${k}"`))delete S.evGes[k];}
 // Nach jedem Zeichnen: offenes Ereignisfenster mitziehen (nach einer Entscheidung neu, der Fokus bleibt, oder zu), sonst ein neues Ereignis einmal je Anlass aufgehen lassen
 function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');
   const g=S.evGes||(S.evGes={});

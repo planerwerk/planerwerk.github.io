@@ -82,6 +82,7 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
     ${lq!=null?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
 // Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
+  if(TAB==='kader'&&p.team!==S.my&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.kd-schirm')){closeOv();tab('transfer');trWahl(id);return;} /* fremder Spieler aus dem Kader: auf dem Transfermarkt zeigen (Prüfung HR1) */
   const sch=TAB==='transfer'?'.tr-schirm':TAB==='kader'?'.kd-schirm':'';
   if(sch&&typeof document!=='undefined'&&document.querySelector&&document.querySelector(sch)){closeOv();(TAB==='kader'?kaderWahl:trWahl)(id);return;} /* auf Transfermarkt und Kader nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
   ov(spielerHtml(id));}
