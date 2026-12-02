@@ -349,6 +349,20 @@ Deine Vorgabe vom 18.11.: Artwork und GUI- beziehungsweise Usability-Tests komme
 - **Zeitpunkte:** automatische Prüfungen nach U12 als kleiner Schritt UX1 (danach immer). Erste Runde mit Menschen kurz vor der Alpha (Einstieg mit Lernstufen und Grundablauf), zweite nach Welle 5 (Look und Artwork). Du selbst spielst weiter erst die fertige Alpha (§1 Nr. 10), die Testpersonen wären andere.
 - **Befunde** kommen wie bisher in die Konsistenzprüfung, Ergebnisse der Runden in `konzepte/_usability.md`.
 
+### Welle 5d: Start, erster Tag, Zielgespräch, Karriere als Quests (2.12., nach deinem zweiten Test)
+
+Dein zweiter Test (Stand d755a57, neue Karriere mit Holstein Kiel, erster Tag): „Das ist alles sehr verwirrend!“ Ausgearbeitet in **K35d**: 25 Rückmeldungen N44 bis N68 mit Claudes eigenem Durchgang, drei neue Leitlinien (10 jede Entscheidung bekommt eine Antwort, 11 Lernen durch Tun, 12 Text ist die Ausnahme), Pakete W5d1 bis W5d8, Prompts für das Intro-Video, Recherche zu Olympiastadion und Privatleben in Managerspielen.
+- **Priorität 1, in dieser Reihenfolge:**
+  - W5d3 erster Tag: Co-Trainer und Präsident mit Gesicht und Stimmung, Tutorial zum Mitmachen, nichts vorab unterschreiben;
+  - W5d4 Zielgespräch als Gespräch mit Stimmung statt Prozent, mit Ergebnis;
+  - W5d6 Bildschirme: Büro ohne lange linke Spalte, Kader wählt den ersten Spieler, Rückfrage beim Schließen, Zeitung als Zeitung;
+  - W5d2 Einstieg: Vor- und Nachname, Alter und Haare wählbar, Vereinstexte mit Varianten, Bilder bei der Spielweise, Ziel-Sätze mit „führen“;
+  - W5d1 Startbildschirm und Intro-Video;
+  - W5d5 Karriere als Quests (Hauptquest je Lizenz, Nebenquests, Belohnung Gehalt), Knopf „Nächste Lizenz jetzt holen“ entfällt.
+- **Nebenher:** W5d7 Durchgang aller Texte (Claude schreibt die Liste, popolupo übernimmt).
+- **Nach einem kurzen Konzept von Claude:** Gehalt und Privatleben des Trainers (W5d5).
+- **Priorität 2:** W5d8 Stadionkosten (Miete oder Eigentum, Unterhalt, Auslastung), Spielerporträts als Bild.
+
 ### Welle 5c: Spielgefühl und Übersicht (30.11., nach deinem ersten Test)
 
 Dein Test der Alpha 0.2.0 (Start, Büro, Kader, ein Spielerprofil): „noch SEHR viel Arbeit“, die Punkte gelten für alle Kacheln, erst ein stimmiges Gesamtkonzept. Ausgearbeitet in **K35c** (26 Rückmeldungen N1 bis N26, sieben Leitlinien, Arbeitspakete W5c1 bis W5c10, Daten D1 bis D4, Recherche). Gebaut wird von popolupo, Claude testet.
@@ -407,6 +421,13 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 
 Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
+00. **Neu seit dem 2.12. abends: Welle 5d (K35d) nach deinem zweiten Test, Priorität 1 vor allem anderen** (§4 Welle 5d).
+   - Offene Teile von Welle 5c laufen danach weiter: W5c9 Musik, W5c10 Spielersuche, Taktiktafel, neue Kachelbilder Trainerstab und Fans.
+   - Von Claude als Nächstes:
+     - die Textliste (W5d7, `konzepte/K35d-texte.md`);
+     - das Kurzkonzept Quests, Gehalt und Privatleben (W5d5);
+     - das Intro-Video aus deinen Szenen schneiden, sobald sie da sind (K35d §4);
+     - U1 Baunummer (Nr. 0b), wenn du willst.
 0a. **Als Nächstes: Welle 5c (K35c), Priorität 1 vor allem anderen.** Nach deinem ersten Test am 30.11. baut popolupo Einstieg, ersten Tag, Büro, Wochenleiste, Ereignisse, Spielerprofil und Kader neu, danach alle übrigen Seiten nach denselben Leitlinien. Claude testet nach W5c5 als neuer Spieler, dann du.
    - ✅ W5c1 Einstieg als Szene (1.12.): Name, Gesicht würfeln, Verein aus dem Wappenraster, Spielweise mit großen Knöpfen, dann eine Zeitungsseite mit dem Saisonziel in Worten; der Vorstand startet mit 78 %.
    - ✅ W5c3 Büro entschlackt (1.12.): vier Felder in Gruppenfarben, Transferfenster als Band an der Kachel, keine Legende, gesperrte Kacheln blass und tot (Klick nennt nur die Lizenz).

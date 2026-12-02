@@ -1,0 +1,232 @@
+# K35d – Zweiter Test des Nutzers (2.12.2026): Start, erster Tag, Zielgespräch, Karriere als Quests
+
+Stand: popolupo-alpha d755a57 (Windows-App). Der Nutzer hat eine neue Karriere mit Holstein Kiel begonnen und den ersten Tag gespielt. Seine Rückmeldung steht unten Punkt für Punkt (N44 bis N68), dazu, was Claude beim eigenen Durchgang am selben Stand gefunden hat (mit „Claude“ markiert). Fortsetzung von K35c (N1 bis N43).
+
+Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg: „Das hab ich jetzt schon mehrfach geschrieben. Wann passiert das? Keine Seite kann aufgehen und dann muss man einen Roman lesen! Die Seiten müssen selbsterklärend sein, viele Bildchen, und nicht jede Entscheidung muss klar positiv oder negativ sein, der Ausgang kann auch versteckt sein.“
+
+## 1. Rückmeldung
+
+### A. Start und Einstieg
+
+- **N44 Text auf dem Startbildschirm.** „Was soll der ganze Text?“ Gemeint ist der Absatz über die Datenquellen („Kader aller 36 Vereine: deutsche Wikipedia …“, `renderStart` in `js/start.js`). Er wandert nach „Über das Spiel“ am Zahnrad.
+- **N45 Startbildschirm und Intro-Video.** „Start-Bildschirm sieht wirklich schlimm langweilig aus, da muss noch Arbeit rein.“ Ein Intro-Video muss her.
+  - Der Nutzer erzeugt die Szenen selbst mit ComfyUI, je höchstens 15 Sekunden. Claude schreibt die Prompts (§4) und fügt die Szenen zusammen.
+  - Das Video läuft beim Start einmal, lässt sich mit Klick oder Taste überspringen und ist am Zahnrad abschaltbar.
+  - Danach steht ein lebendiger Startbildschirm: das Stadion als Bild oder als kurze Schleife aus dem Video, Logo, drei große Knöpfe (Weiterspielen, Neue Karriere, Laden).
+- **N46 Name.** „Beispielname ist Trainer. Wenn ich da reinklicke und schreibe, muss der verschwinden, ich möchte den nicht erst löschen.“
+  - Das Feld ist leer, das Beispiel steht nur als Platzhalter (`placeholder`).
+  - Zwei Felder, Vorname und Nachname. „Das liest sich dann vermutlich besser in den Medien.“ Die Zeitung nennt meist den Nachnamen („Brandt soll Kiel …“).
+  - Claude: Ohne Eingabe heißt der Trainer heute „Trainer“, die Zeitung schreibt dann „Holstein Kiel: Trainer soll …“. Leere Eingabe darf nicht weitergehen, oder es gibt einen zufälligen Namen mit Würfel.
+- **N47 Aussehen.** „Alle Trainer sind grauhaarig? Oder haben eine Glatze?“
+  - Claude: Grund gefunden. Der Einstieg zeichnet jedes Gesicht mit Alter 45 (`gesicht({…age:45…})` in `einstiegZeigen`), ab dem Alter werden Haare grau oder fallen aus.
+  - Lösung: Alter wählbar (etwa 30 bis 60), dazu Haarfarbe, Frisur und Bart einzeln (Pfeile je Merkmal statt nur „nächstes Gesicht“).
+- **N48 Vereinstexte.** „Die Texte bei den Mannschaften sind super. Sie sollten sich aber nicht gleichen.“
+  - Heute gibt es vier Sätze für alle 36 Vereine („Solide Mitte: Mit Geduld geht mehr.“).
+  - Lösung: je Lage mehrere Varianten, dazu ein Satz aus den Daten des Vereins (Tradition, Region, Stadion, gerade auf- oder abgestiegen, Rivale).
+  - Claude: Hertha BSC heißt „Einer der Favoriten der Liga: viel Geld, hohe Erwartungen“, die Erwartung darunter ist aber „gesichertes Mittelfeld“. In der 2. Liga gilt jedes Ziel von Platz 4 bis 14 als „gesichertes Mittelfeld“ (`zielKurz`). Die Stufen müssen feiner werden (Platz 3 bis 6 etwa „oben mitspielen“), und Lage und Erwartung dürfen sich nicht widersprechen.
+- **N49 „Wie willst du spielen?“ mit Bildern.**
+  - Der Nutzer hat ein Bild aus BMH geschickt: Schwierigkeit als Reihe von Bällen, Spieldauer als Symbol, Mitspieler als Figur, Plus und Minus daneben. Nur als Anregung, nichts nachbauen.
+  - Für uns: Schwierigkeit als Bildkarte (zum Beispiel ein bis drei Bälle oder ein Wetter-Bild), dazu ein Satz. Die Liste der Folgen steht im Hinweis beim Überfahren.
+  - „Mit Lernstufen“ und „Alles frei“ ebenfalls mit Bild.
+- **N50 Startknopf.** „‚Anpfiff zur Karriere‘, da reicht ‚Anpfiff‘. Oder auch ein Bild? Ein pfeifender Fußball?“ Knopf „Anpfiff!“ mit Pfeife.
+- **N51 Satzbau der Ziele.** „X soll ins gesicherte Mittelfeld: schlecht geschrieben. Der Trainer soll da nicht hin, sondern er soll die Mannschaft dahin führen.“
+  - `ZIEL_SATZ` neu mit Verb, zum Beispiel:
+    - „Brandt soll Kiel ins gesicherte Mittelfeld führen“
+    - „Brandt soll den Klassenerhalt schaffen“
+    - „Brandt soll Kiel in die Bundesliga führen“
+  - Gleiches gilt für alle Stellen, die `ZIEL_SATZ` oder `targetText` in Sätze setzen.
+- **N52 Zeitung sieht nach Zeitung aus.** „Die Zeitung darf ruhig nach Zeitung aussehen, muss keine Vektorgrafik sein, das ist etwas langweilig.“
+  - Papier mit Struktur, Spalten, Zeitungsschrift, ein Foto statt Zeichnung (Bild des Trainers und des Stadions, erzeugt wie die Kachelbilder).
+  - Das gilt auch für die Spielerporträts. „Ist aber hier kein Muss, das können wir noch aufschieben.“ Porträts darum Priorität 2.
+
+### B. Erster Tag
+
+- **N53 Vorstand.** „Vorstandsnachricht ist super, muss aber auch etwas hübscher werden, nicht nur eine Mitteilung, vielleicht auch direkt noch eine kleine Diskussion?“
+  - Die Begrüßung wird ein kurzes Gespräch: zwei, drei Wortwechsel mit Antworten zum Anklicken, die leicht auf das Vertrauen wirken.
+  - Bild: „Vorstand ist auch nur ‚einer‘, also auf dem Bild ist nur eine grimmig schauende Person?!“ Der Präsident bekommt ein eigenes Gesicht mit Namen. Augenbrauen und Mund folgen dem Vertrauen. Beim ersten Start schaut er mindestens leicht freundlich.
+- **N54 Co-Trainer stellt sich vor.** „Wenn eine Nachricht vom Co-Trainer kommt, sollte was über ihn drinstehen: was er gut und schlecht kann, ‚Stats‘ sozusagen, aber nur, wenn es nicht gleich zu viel ist. Eine Nachricht direkt nach dem Start ist einfach: ‚Hey Boss, schön, dass du da bist, ich hab mich schon um XY gekümmert.‘“
+  - Erste Nachricht: Gesicht, Name, zwei Stärken, eine Schwäche (aus seinen Werten im Trainerstab), ein Satz im Ton von oben.
+  - Keine Erklärung der Lizenz in der Begrüßung. Die kommt im Tutorial (N57).
+- **N55 „Trainerstab“ statt „Stab“.** „‚Stab‘ klingt auch komisch.“ Überall in Texten und Meldungen „Trainerstab“ oder die konkrete Person („Dein Co-Trainer hat …“).
+  - Zur Frage „Haben wir TW-Trainer?“: Ja, der Trainerstab hat einen Platz für den Torwarttrainer (`REGELN.stab`).
+- **N56 Zu viel schon erledigt.** Zum Start meldet das Spiel:
+  - der Trikotsponsor ist unterschrieben;
+  - drei Werbeverträge (Ausrüster, Ärmel, Stadionname) sind unterschrieben;
+  - „Das Stadion heißt jetzt Lindenhof-Arena. Viele Fans hängen am alten Namen.“
+
+  Der Nutzer: „Warum macht das der Stab schon vorher? Sollte auch das ins Tutorial?“
+  - Vor dem Start wird nichts unterschrieben.
+  - Der Trikotsponsor ist die erste kleine Aufgabe im Tutorial, der Co-Trainer zeigt die Angebote.
+  - Die übrigen Werbeflächen kommen in der Vorbereitung als eigene Entscheidung. Mit Lernstufen erledigt sie der Trainerstab, aber erst kurz vor dem ersten Pflichtspiel und als eine Meldung.
+  - Der Stadionname wird nie automatisch verkauft.
+- **N57 Tutorial durch den Co-Trainer, zum Mitmachen.** „Der Co-Trainer zeigt dir alles, er redet auch mit dir auf die Art: ‚Hey Boss, soll ich dir eine Tour geben?‘ Nicht passiv.“ Heute ist die Führung fünf Lesefenster, „ohne dass man etwas klicken MUSS (was doof ist)“.
+  - Jeder Schritt zeigt mit Pfeil und Hervorhebung auf eine Stelle und wartet, bis du dort klickst.
+  - Vorschlag für die Schritte, jeder in einem Satz des Co-Trainers:
+    1. „Komm, wir schauen uns die Jungs an.“ Kachel Kader anklicken.
+    2. „Klick mal auf unseren Kapitän.“ Einen Spieler anklicken, die Karte geht rechts auf.
+    3. „Jetzt die Aufstellung. Wer spielt am Samstag?“ Zur Aufstellung, einen Spieler tauschen.
+    4. „Der Verein braucht einen Trikotsponsor. Such dir einen aus.“ Ein Angebot wählen (N56).
+    5. „Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. So kommst du hin.“ Die erste Hauptquest erscheint (N60).
+    6. „Alles erledigt? Dann ab zum Vorstand, der will mit dir über das Ziel reden.“ Zielgespräch (N58).
+    7. „Und jetzt: Tag beenden.“ Auf den Knopf zeigen.
+  - Überspringen geht jederzeit, am Zahnrad lässt sich die Tour wiederholen.
+- **N58 Zielgespräch komplett neu.** Was der Nutzer beschreibt:
+  - eine Textwand, schlecht formatiert;
+  - man weiß nicht, was die Knöpfe bewirken;
+  - man sieht nicht, ob der Vorstand noch zufrieden ist oder gleich abbricht;
+  - man weiß nicht, warum man das jetzt verhandeln muss: „Ich bin doch schon Trainer, ich dachte, das Ziel steht schon vorher fest“;
+  - „Zusage etwa 54 %, was soll das?“;
+  - „Wo kommt das extra Budget her? Ich dachte, ich muss das einnehmen?“;
+  - „Jetzt habe ich auf Hochpokern geklickt und das Fenster geht einfach zu, kein Ack, keine Info, was passiert ist.“
+
+  Neu:
+  - **Reihenfolge:** Zeitung und Vorstand sagen vorher nur, was der Vorstand ungefähr erwartet und dass er darüber reden will, keine feste Platzzahl.
+    - Claude: Heute nennen Zeitung („Saisonziel: Platz 13 oder besser“) und die Begrüßung des Vorstands schon das feste Ziel, danach kommt die Verhandlung darüber. Daher die Verwirrung.
+  - **Als Gespräch am Tisch:**
+    - Der Präsident (Gesicht mit Stimmung, N53) macht ein Angebot in einem Satz.
+    - Du antwortest mit drei Knöpfen: „Einverstanden“, „Ich will mehr erreichen“, „Das ist zu viel“.
+    - Er reagiert mit einem Satz und neuem Gesicht. Höchstens drei Runden.
+  - **Stimmung statt Prozent:** Eine Leiste „Geduld des Vorstands“ oder sein Gesicht zeigt, ob er noch mitgeht. Keine Prozentzahlen.
+  - **Folgen als Symbole** am Knopf (Budget, Druck, Ruf), nicht jede genau beziffert. Der Ausgang darf teils versteckt bleiben.
+  - **Budget erklärt:** Mehr Transferbudget gibt der Vorstand aus den Rücklagen frei, weil er an den Erfolg glaubt. Bei Misserfolg fehlt es im nächsten Jahr. Ein Satz im Gespräch reicht.
+  - **Ergebnis:** Nach der Einigung ein Abschlussbild mit Handschlag, dem vereinbarten Ziel, Budget vorher und nachher und dem Vertrauen (hoch, gleich, runter).
+- **N59 Jede Entscheidung bekommt eine Antwort.** Kein Fenster schließt nach einer Entscheidung ohne Rückmeldung (siehe Leitlinie 10).
+
+### C. Lizenz, Quests, Gehalt
+
+- **N60 Karriere als Quests.** „‚Deine Lizenz: Teamleiter‘, wieder sehr lange Liste, wie Excel, Dinge zum Abhaken. Das ist einfach nicht spielelike, da muss der Spieler durchgeführt werden und der ganze Text muss weg. Die Seite sieht aus wie das, was ich unter ‚Optionen‘ erwarten würde. Mach das wie eine Quest: Main Quest, Side Quests. Wenn abgeschlossen, mehr Gehalt.“
+  - **Hauptquest** je Lizenz, zum Beispiel „Werde C-Trainer“, mit drei Schritten als Bildkarten (Stell deine Elf selbst auf, Sieh ein Spiel live bis zum Abpfiff, Wechsle im Spiel). Ein Haken mit kleiner Feier, wenn ein Schritt erfüllt ist.
+  - **Nebenquests** kommen im Laufe der Saison, höchstens zwei gleichzeitig. Beispiele:
+    - Gewinne das Derby.
+    - Bring einen Jugendspieler in fünf Spielen.
+    - Bleib drei Spiele ohne Gegentor.
+    - Verkaufe einen Spieler mit Gewinn.
+  - **Belohnung:** mehr Gehalt (N62), Ruf und bei der Hauptquest die nächste Lizenz mit dem, was sie freischaltet (als Bilder).
+  - **Was der Trainerstab übernimmt**, zeigt jede Kachel selbst mit dem Schloss (gibt es schon). Die Tabelle aller Bereiche fällt weg. Wer sie sucht, findet sie unter „Über das Spiel“.
+  - Die Trainerkarte im Büro zeigt nur die aktive Hauptquest (Titel, drei Symbole mit Haken), keine Liste.
+- **N61 „Nächste Lizenz jetzt holen“.** „Ich hab jetzt fünfmal auf ‚Nächste Lizenz holen‘ geklickt und bin jetzt A-Trainer. Ist ein Bug vermutlich.“
+  - Claude: Kein Bug. Der Knopf (`lizenzHolen` in `js/lizenz.js`) gibt die nächste Lizenz sofort und ohne Gegenleistung, beliebig oft.
+  - Neu: Der Knopf fällt weg. Wer alles frei haben will, schaltet am Zahnrad die Lernstufen ab, mit einer Rückfrage.
+- **N62 Gehalt und Privatleben.** „Ja, ich möchte Gehalt und mir privat auch was gönnen. Google mal, bei anderen Spielen gab es das auch.“
+  - **Recherche (2.12.):**
+    - Anstoss 3 hatte einen Privat-Kontostand des Managers, getrennt vom Vereinskonto (GameStar, Cheat-Seite).
+    - Im Forum der Anstoss-Jünger wünschen sich Spieler ein Privatleben mit Villa, Autos oder Aktien für mehr Gefühl, Manager zu sein.
+    - Wie weit Anstoss das Privatleben ausgebaut hatte (Haus, Auto, Familie), war in den Treffern nicht belegt.
+  - **Vorschlag:**
+    - Der Trainer hat einen Vertrag mit Gehalt (nach Liga, Lizenz und Ruf) und ein Privatkonto.
+    - Quests und Erfolge bringen Prämien, eine Entlassung bringt eine Abfindung.
+    - Ausgaben in wenigen Stufen, als Bilder: Wohnung, Haus, Villa; Auto; Urlaub in der Sommer- oder Winterpause; ein Hobby.
+    - Kleine Wirkung: Ruf in den Medien (Protz kann auch schaden), Erholung des Trainers, Laune.
+    - Kein Einfluss auf das Vereinsgeld.
+  - Braucht ein eigenes kurzes Konzept, bevor gebaut wird (W5d5).
+
+### D. Bildschirme
+
+- **N63 Büro-Aufteilung.** Bild 3 des Nutzers (etwa 1440×1100): Links steht eine lange Spalte mit eigenem Scrollbalken (Trainerkarte, Woche, Ausblick, Posteingang), rechts ist unter der Kachelwand viel frei. „Sehr unschön! Passt auch nicht zu der Studie.“
+  - Wie in der Studie: links nur nächstes Spiel mit Woche und Ausblick, darüber eine schmale Trainerkarte mit der Hauptquest (N60).
+  - Der Posteingang wandert in den Kopf (Umschlag mit Zahl wie in der Studie).
+  - Die Kachelwand füllt die freie Fläche (größere Kacheln oder mehr Reihen je nach Fensterhöhe).
+  - Ziel: keine Scrollleiste im Büro ab 1280×720, die Fläche ist bei jeder Fenstergröße gefüllt.
+- **N64 Kader: ersten Spieler wählen.** „Rechte Seite leer, ‚Wähle einen Spieler‘. Ja, dann selektiere doch einfach den ersten, wenn das Fenster neu aufgeht. Und wenn ich schon einen hatte, geht der beim Wiederöffnen wieder auf.“
+  - Claude hatte das in Lauf 35 als „genügt“ eingetragen, das war falsch.
+  - Gleiches gilt für den Transfermarkt.
+- **N65 Fragen vor dem Schließen.** „Hab gerade das X verfehlt und scheinbar das Spiel direkt beendet. Auch hier: fragen, bevor man das Spiel schließt.“
+  - In der Windows-App (`desktop/main.js`, Ereignis `close`) eine Rückfrage „Spiel beenden?“.
+  - Vorher speichern, dann schließen. Das Spiel speichert zwar oft von selbst, die Frage verhindert aber das versehentliche Ende.
+- **N66 Keine Seite mit Roman.** Siehe Leitlinie 12. Betrifft besonders Lizenz, Zielgespräch, Medien (Medienpolitik mit drei Absätzen), Spielerkarte und alle Fenster.
+
+### E. Texte
+
+- **N67 Zeitungstexte ordentlich und für Kinder verständlich.** „Schau mal über alle Zeitungstexte drüber, ob das ‚ordentlich‘ klingt, aber auch für Kinder verständlich.“
+  - Claude geht alle Textvorlagen durch: `daten/presse.js`, `daten/texte.js`, `daten/karten.js` und die Meldungen in `js/*.js`.
+  - Ergebnis ist eine Liste mit alt und neu in `konzepte/K35d-texte.md`, popolupo übernimmt sie.
+  - Maßstab:
+    - richtiges Deutsch und vollständige Sätze;
+    - keine Mundart und kein Fachjargon ohne Not (zum Beispiel „watscht ab“, „Dünnhäutig“);
+    - kurze Sätze;
+    - Boulevard darf laut sein, aber nicht gemein;
+    - jede Meldung sagt, was passiert ist und was es für dich heißt.
+
+### F. Stadion (Frage des Nutzers zu Hertha)
+
+- **N68** „Mir ist das Stadion von Hertha aufgefallen. Wie ist das in der realen Welt, nehmen die durch das riesige Stadion deutlich mehr Geld ein, oder ist der Unterhalt auch ein Problem?“
+  - **Recherche (2.12.):**
+    - Hertha ist Mieter im Olympiastadion, das dem Land Berlin gehört und von der Olympiastadion Berlin GmbH betrieben wird.
+    - Die Miete lag vor 2016 bei drei bis vier Mio. € im Jahr und sollte mit dem neuen Vertrag auf fünf bis sechs Mio. € steigen (Tagesspiegel 2016).
+    - In der Bundesliga waren je Heimspiel etwa 300.000 € Miete fällig. 2024 hat der Senat die Miete für die Zweitligasaison gestundet, etwa 2,9 Mio. € (kicker).
+    - Zuschauer 2024/25 im Schnitt 51.500, Platz 3 der 2. Liga (Lagebericht der Olympiastadion GmbH 2025). Eine Quelle nennt eine Auslastung von etwa 69 %, das zweitschlechteste der Liga trotz des größten Stadions.
+    - Also beides: deutlich mehr Eintritt als die Konkurrenz, aber eine hohe feste Miete, und ein halb leeres Rund drückt die Stimmung.
+  - **Im Spiel heute:** Ein großes Stadion ist nur ein Vorteil. Es gibt keine Miete, keinen Unterhalt und keinen Nachteil bei geringer Auslastung.
+  - **Vorschlag:**
+    - Je Verein Eigentum oder Miete.
+    - Unterhalt je Platz, Miete je Heimspiel.
+    - Weniger Heimvorteil und Fan-Stimmung bei niedriger Auslastung.
+  - Gehört in die Kalibrierung des Finanzmodells (Priorität 2, PLAN §7 Nr. 2).
+
+## 2. Neue Leitlinien (Ergänzung zu K35c §2 und §9)
+
+10. **Jede Entscheidung bekommt eine Antwort.** Nach jedem Klick, der etwas entscheidet, zeigt ein kurzes Ergebnis mit Bild, was passiert ist (oder dass es sich erst später zeigt). Nie schließt sich ein Fenster kommentarlos.
+11. **Lernen durch Tun.** Das Tutorial und die Quests verlangen Klicks im Spiel, nicht nur Lesen.
+12. **Text ist die Ausnahme.** Eine Ansicht oder ein Fenster zeigt höchstens zwei kurze Sätze. Der Rest steckt in Bildern, Symbolen, Gesichtern und im Hinweis beim Überfahren. Nicht jede Folge wird verraten.
+
+## 3. Pakete (Welle 5d)
+
+| Paket | Inhalt | Wer | Priorität |
+|---|---|---|---|
+| W5d1 Start und Intro | N44, N45, N50; Startbildschirm neu, Video einbinden (überspringbar, abschaltbar) | popolupo; Video: Nutzer erzeugt, Claude schneidet | 1 |
+| W5d2 Einstieg | N46 bis N49, N51 | popolupo | 1 |
+| W5d3 Erster Tag und Tutorial | N53 bis N57, N59; Co-Trainer und Präsident mit Gesicht und Stimmung | popolupo | 1 |
+| W5d4 Zielgespräch neu | N58 | popolupo | 1 |
+| W5d5 Karriere als Quests, Gehalt, Privatleben | N60 bis N62; erst ein kurzes Konzept von Claude (Quests, Belohnungen, Gehalt, Privatkonto, Ausgaben), dann der Bau | Claude (Konzept), popolupo (Bau) | 1 (Quests, Knopf weg), Privatleben nach dem Konzept |
+| W5d6 Bildschirme | N63 bis N66; Zeitung als Zeitung (N52) | popolupo | 1; Spielerporträts als Bild 2 |
+| W5d7 Texte | N67; Liste von Claude, Übernahme durch popolupo | Claude, popolupo | 1 |
+| W5d8 Stadionkosten | N68 | popolupo | 2 (Kalibrierung) |
+
+Reihenfolge: W5d3 und W5d4 zuerst, weil der erste Tag den ersten Eindruck macht, dann W5d6 (Büro, Kader, Schließen), W5d2, W5d1, W5d5. W5d7 läuft nebenher. Die offenen Punkte aus Lauf 36 (T36.1 bis T36.4, T32.2) bitte mitnehmen, wo die Pakete die Stellen anfassen.
+
+## 4. Intro-Video: Prompts für ComfyUI
+
+Annahmen: ein Text-zu-Video-Modell in ComfyUI, zum Beispiel Wan 2.2. Die offiziellen Beispiele rechnen in Bildern, etwa 121 Bilder bei 24 Bildern je Sekunde, also rund 5 Sekunden je Durchgang. Darum ist jede Szene in drei Einstellungen zu je etwa 5 Sekunden geteilt. Wer 15 Sekunden am Stück erzeugen kann, nimmt die drei Prompts einer Szene als Ablauf in einem Prompt. Claude fügt die Teile mit ffmpeg zusammen (Überblendungen, Titel, Musik aus W5c9) und liefert ein WebM für die App.
+
+Regeln für alle Prompts:
+- Keine echten Wappen, Marken, Stadien oder Gesichter bekannter Personen.
+- Keine Schrift im Bild. Modelle verunstalten Text, den Titel „Flutlicht Manager“ setzt Claude beim Schnitt.
+- Gleicher Stil-Zusatz an jedem Prompt, damit die Teile zusammenpassen.
+
+**Stil-Zusatz** (zwei Varianten, eine wählen):
+- A, gezeichnet passend zu den Kachelbildern: `bright stylized 3D animation, painterly textures, warm floodlight orange and deep night blue, soft haze, friendly cartoon proportions, cinematic lighting`
+- B, wie ein Film: `cinematic, 35mm film look, warm floodlight orange and cool night blue, light haze, shallow depth of field, anamorphic lens flares`
+
+**Negativ-Prompt:** `text, letters, words, logo, watermark, brand names, club crest, real stadium, deformed hands, extra limbs, distorted faces, blurry, low quality, flicker`
+
+**Szene 1 „Das Licht geht an“ (0 bis 15 s)**
+1. `Night, an empty football stadium seen from high above, the camera slowly glides down toward the pitch. One by one the four floodlight masts switch on with a heavy click, beams of light cut through light fog.`
+2. `Close-up of a large floodlight panel flickering on to full brightness, glowing bulbs, dust and fog particles drifting through the light beams, lens flare.`
+3. `Low camera gliding over a freshly mown football pitch with light and dark green stripes, glowing under floodlights, the camera moves slowly toward the center circle, mist over the grass.`
+
+**Szene 2 „Der Trainer kommt“ (15 bis 30 s)**
+1. `A football coach in a dark coat seen from behind walks slowly through a concrete players' tunnel toward the bright light of the pitch, silhouette, echoing footsteps, the camera follows at shoulder height.`
+2. `Dressing room before a match, plain jerseys without logos hanging on hooks, a tactics board with magnets, a hand draws a bold arrow on the board with a marker, warm light.`
+3. `Fans in the stands at night raise scarves and wave large flags in green and white, confetti in the air, singing and clapping, the camera moves along the front row at pitch level.`
+
+**Szene 3 „Anpfiff“ (30 bis 45 s)**
+1. `Close-up of a referee's whistle at the lips, breath visible in the cold night air, he blows hard, background softly blurred stadium lights.`
+2. `A football on the center spot, a boot kicks it off in slow motion, small pieces of grass fly up, floodlights in the background.`
+3. `The camera rises from the pitch straight up into the night sky above the stadium, the floodlights form a glowing ring of light, the stadium becomes small, ending on dark sky.`
+
+Zum Schluss setzt Claude auf den dunklen Himmel den Titel „Flutlicht Manager“ und den Leitspruch. Bitte die Szenen als MP4 oder WebM schicken (gleiche Auflösung, gleiche Bildrate). Länge des fertigen Intros: etwa 30 bis 45 Sekunden, mit Überspringen nach einer Sekunde.
+
+## 5. Quellen der Recherche (2.12.2026)
+
+- Olympiastadion und Hertha:
+  - [Tagesspiegel 2016: Mitgliederversammlung, Mietvertrag](https://tagesspiegel.de/sport/mitgliederversammlung-bei-hertha-bsc-ein-kompromiss-viel-geld-und-eine-klare-wahl/13631898.html)
+  - [kicker: Senat stundet Hertha die Miete](https://www.kicker.de/senat-stundet-hertha-die-miete-fuers-olympiastadion-957555/artikel)
+  - [kicker: Hertha bleibt mindestens bis 2030 im Olympiastadion](https://www.kicker.de/hertha-bleibt-mindestens-bis-2030-im-olympiastadion-925681/artikel)
+  - [Olympiastadion Berlin, Lagebericht 2025](https://olympiastadion.berlin/wp-content/uploads/2026/06/2025-lagebericht.pdf)
+  - [Berliner Zeitung: Zuschauerschwund](https://www.berliner-zeitung.de/article/hertha-leidet-an-zuschauerschwund-und-heimschwaeche-10035702)
+- Privatleben in Managerspielen:
+  - [GameStar: Anstoss 3, Privat-Kontostand](https://www.gamestar.de/spieletipps/geld-cheat,6949.html)
+  - [Anstoss-Jünger: „Mehr Privatleben“, warum eigentlich?](https://www.anstoss-juenger.de/index.php?topic=5081.0)
+- Video in ComfyUI:
+  - [ComfyUI: Wan 2.2](https://docs.comfy.org/tutorials/video/wan/wan2_2)
+  - [RunComfy: Wan 2.2, Länge 121 Bilder bei 24 fps](https://www.runcomfy.com/comfyui-workflows/wan-2-2-comfyui-leading-ai-video-generation-2025?action=run-workflow)

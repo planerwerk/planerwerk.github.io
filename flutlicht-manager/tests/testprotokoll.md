@@ -52,6 +52,23 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Auftrag an popolupo, 2.12.2026 abends: Welle 5d nach dem zweiten Test des Nutzers (K35d)
+
+Der Nutzer hat d755a57 als Windows-App getestet (neue Karriere, erster Tag): „Das ist alles sehr verwirrend!“ Alle Punkte stehen in `konzepte/K35d-zweiter-test.md` (N44 bis N68, Leitlinien 10 bis 12, Pakete W5d1 bis W5d8). Die Reihenfolge steht in PLAN §4 (Welle 5d) und §7 Nr. 00.
+- **Zuerst W5d3 und W5d4:**
+  - Erster Tag mit Co-Trainer und Präsident als Personen mit Gesicht und Stimmung.
+  - Ein Tutorial, bei dem man klicken muss.
+  - Vor dem Start nichts unterschreiben.
+  - Das Zielgespräch als Gespräch mit sichtbarer Stimmung statt „Zusage etwa 54 %“ und mit einem Ergebnisfenster. „Jetzt habe ich auf Hochpokern geklickt und das Fenster geht einfach zu, kein Ack.“
+- **Danach W5d6:** Büro ohne lange linke Spalte, Kader mit vorgewähltem Spieler, Rückfrage beim Schließen der App, Zeitung als Zeitung.
+- **Danach W5d2, W5d1, W5d5.**
+- **Fund von Claude beim eigenen Durchgang:**
+  - Hertha heißt im Einstieg „Einer der Favoriten der Liga“, die Erwartung ist „gesichertes Mittelfeld“ (`zielKurz`: in der 2. Liga ist Platz 4 bis 14 alles Mittelfeld).
+  - Alle Trainergesichter sind 45 Jahre alt, darum grau oder kahl.
+  - „Nächste Lizenz jetzt holen“ gibt beliebig oft die nächste Lizenz ohne Gegenleistung, der Nutzer hielt das für einen Bug. Der Knopf soll weg.
+- **Korrektur zu Lauf 35:** Ich hatte den Hinweis „Wähle links einen Spieler.“ im Kader als ausreichend eingetragen. Der Nutzer will den ersten Spieler vorgewählt und beim Wiederöffnen den zuletzt gewählten (N64).
+- Die offenen Punkte aus Lauf 36 (T36.1 bis T36.4, T32.2, T35.2) bitte mitnehmen.
+
 ## Lauf 36, 2.12.2026 nachmittags: Schnellprüfung auf popolupo-alpha d755a57 (W5c14 Teil 1, T35.1 bis T35.7, Post, Spielplan, Nachwuchs, Prüfung HR und HS)
 
 Die Browser-Tests einzeln nacheinander, in einer Kopie. Dazu Höhen, Bildschirmfotos und ein Lauf von `ui-zwei-saisons` mit Ausgabe der Unterschiede beim Neuladen.
