@@ -37,7 +37,7 @@ await pg.click('.lzchip');if(!(await pg.evaluate(()=>/Weg zur C-Lizenz/.test(doc
 await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
 L=await pg.evaluate(()=>S.lizenz.aufgaben);if(!L.ordnung||!L.startelf)note('Aufgaben Ordnung und Startelf nicht gezählt: '+JSON.stringify(L));
 // Vier Pflichtspiele: das erste live mit Wechsel bis zum Abpfiff, die übrigen sofort berechnet
-const spieltag=async live=>{for(let i=0;i<80;i++){if(await pg.$('#kick'))break;await evWegLz();if(await pg.$('.lzkarte'))return 'karte';await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');if(await pg.$('.lzkarte'))return 'karte';}
+const spieltag=async live=>{for(let i=0;i<80;i++){if(await pg.$('#kick'))break;await require('./vor-tag-ende')(pg,1);if(await pg.$('.lzkarte'))return 'karte';await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');if(await pg.$('.lzkarte'))return 'karte';}
   if(!(await pg.$('#kick')))return 'kein Spiel';
   if(live){await pg.click('#kick');await pg.evaluate(()=>{liveStop();for(let i=0;i<30&&!LIVE.G.ende;i++)LIVE.G.minute();const x=LIVE.G.Ss[LIVE.s].xp.find(y=>y.pos!=='TW').p.id;liveRaus(x);liveRein(LIVE.G.bank[LIVE.s][1]);
       liveZuruf('druck');while(!LIVE.G.ende){if(LIVE.G.m===45&&!LIVE.hz){LIVE.hz=1;}LIVE.G.minute();}liveAbpfiff();});
@@ -48,7 +48,7 @@ let r=await spieltag(true);log.push('Spiel 1 live: '+r);
 L=await pg.evaluate(()=>S.lizenz);if(!L.aufgaben.wechsel||!L.aufgaben.liveBisEnde)note('Aufgaben Wechsel und „live bis zum Abpfiff“ nicht gezählt: '+JSON.stringify(L.aufgaben));
 for(let k=2;k<=4;k++){r=await spieltag(false);log.push(`Spiel ${k}: ${r}`);}
 // Nach dem vierten Pflichtspiel kommt die C-Lizenz am nächsten Tag ohne eigenes Spiel, mit Karte als Halt
-for(let i=0;i<12&&!(await pg.$('.lzkarte'));i++){await evWegLz();if(await pg.$('.lzkarte'))break;if(await pg.$('#kick')){await pg.click('#sofort');await pg.waitForTimeout(50);await pg.evaluate(()=>{if(CONF){confEnd();closeConf();}});}else await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+for(let i=0;i<12&&!(await pg.$('.lzkarte'));i++){await require('./vor-tag-ende')(pg,1);if(await pg.$('.lzkarte'))break;if(await pg.$('#kick')){await pg.click('#sofort');await pg.waitForTimeout(50);await pg.evaluate(()=>{if(CONF){confEnd();closeConf();}});}else await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
 L=await pg.evaluate(()=>S.lizenz);
 if(L.stufe!==2||L.verlauf[1].wie!=='nutzung')note('C-Lizenz nicht durch Nutzung nach vier Pflichtspielen: '+JSON.stringify(L.verlauf));
 if(!(await pg.$('.lzkarte')))note('Aufstiegskarte fehlt im Büro');else{if(await pg.$('#kick'))note('Aufstiegskarte an einem Spieltag vor dem Anpfiff');await scan('Aufstiegskarte');}
@@ -71,7 +71,7 @@ if(await pg.$('.lzchip'))note('Lizenz steht nach dem Abschalten noch in der Kopf
 await pg.evaluate(()=>closeOv());await tabClick('Stadion');if(!(await pg.$('button.opt:not([disabled])')))note('Stadion nach dem Abschalten nicht bedienbar');
 // Speichern und Laden behält die Lizenz, danach noch drei Wochen weiter
 await pg.reload();await pg.click('button:text-is("Weiterspielen")');await pg.evaluate(PRUEFUNGEN);L=await pg.evaluate(()=>S.lizenz);if(!L||L.an||L.stufe!==3)note('Lizenz nach dem Laden verloren');
-for(let i=0;i<10;i++){await evWeg();if(await pg.$('#kick')){await pg.click('#sofort');await pg.waitForTimeout(50);await pg.evaluate(()=>{if(CONF){confEnd();closeConf();}});}else await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+for(let i=0;i<10;i++){await require('./vor-tag-ende')(pg);if(await pg.$('#kick')){await pg.click('#sofort');await pg.waitForTimeout(50);await pg.evaluate(()=>{if(CONF){confEnd();closeConf();}});}else await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
 await scan('nach drei Wochen');
 // Handy-Breite: Lizenz-Ansicht ohne Überlauf
 await pg.setViewportSize({width:390,height:800});await pg.evaluate(()=>showLizenz());const w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)note('Lizenz-Ansicht läuft auf dem Handy über: +'+w);

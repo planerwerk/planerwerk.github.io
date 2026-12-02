@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5c14 Teil 1 (Runde 4 des Nutzers) und Funde aus Lauf 34 und 35 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Stand des Planers bis 6952eab übernommen (K35c §11, Studie Version 4, Testprotokoll Lauf 34 und 35).
+- N39 „Tag beenden“ nur im Büro (`hdr`); N35 Transferbudget unter dem Kontostand; N41 „Medizin“, N43 „Medien“ mit Zeitung (`medienSchlagzeilen`); N37 Ausblick neu (`ausblickWochen` über `meinSpiel`/`paarung`, Grund ohne Spiel aus `pauseAm`); N38 Lizenzweg bis zur A-Lizenz; N36 `formZeile()`; N40 `stab` aus `KACHELBILDER`.
+- T35.1 `pruefungen.js` prüft Dateiwappen auf ihre Datei; T35.2 `ui-zugang` prüft das eigene Wappen ohne Dateiwappen; T35.3 neuer Helfer `tests/vor-tag-ende.js` in `desktop`, `offline`, `ui-sicherung`, `live-neuladen`, `ui-lernstufen`, `ui-zwei-saisons`; T35.4 `seed` ohne `evGes`.
+- T35.6 Aufgabentext, T35.7 Überschrift „Vorstand“, Kaderstärke als ganze Zahl. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HR behoben, W5c13 Teil 12 Spielplan (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Kader: `KF.sel` gilt nur für Spieler im Kader; `openP` für einen fremden Spieler auf dem Kader öffnet den Transfermarkt mit ihm. Nach Marktwert sortiert steht der Marktwert statt der Stimmung.

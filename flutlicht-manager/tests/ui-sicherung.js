@@ -7,7 +7,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'flutlicht-sicherung-'));
   await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
   await pg.evaluate(()=>{buildWorld(4242);S.my=6;S.mgr='Sicherung';setTarget();sponsOffers();sponsorWaehlen(0);S.lineup=bestXI(6,myT().form);save();render();});
-  for(let i=0;i<5;i++){await pg.click('header .go');await pg.waitForTimeout(40);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+  for(let i=0;i<5;i++){await require('./vor-tag-ende')(pg);await pg.click('header .go');await pg.waitForTimeout(40);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
   const vorher=await pg.evaluate(()=>JSON.stringify(S));
 
   // 1. Menü zeigt die Größe und die Knöpfe

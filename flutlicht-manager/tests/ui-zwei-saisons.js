@@ -138,7 +138,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  const rid=await pg.evaluate(()=>S.pl[Math.floor(Math.random()*S.pl.length)].id);await pg.evaluate(i=>openP(i),rid);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerfenster: '+sc);await closeModal();
  if(wk%5===0&&once(K+'plan')){await tabClick('Spielplan');await pg.selectOption('#daysel',String(wk%34));await tabClick('Tabelle');await pg.click('button:text-is("2. Liga")');await pg.click('button:text-is("3. Liga")');const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Tabelle 3. Liga: '+sc);}
 }
-async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate(()=>S.tag);await pg.click('header .go');
+async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate(()=>S.tag);await require('./vor-tag-ende')(pg);await pg.click('header .go');
  for(let k=0;k<10;k++){await pg.waitForTimeout(30);const ov=(await pg.evaluate(()=>document.getElementById('ov').innerText)).trim();if(!ov)break;
   if(ov.startsWith('Sicher?')){rem++;const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Erinnerung: '+sc);await pg.click('#trotzdem');continue;}
   if(await pg.$('#kick')){const unav=await pg.evaluate(()=>S.pl.filter(p=>p.inj>0||sperreIn(p,'liga')>0||sperreIn(p,'pokal')>0||sperreIn(p,'eu')>0).map(p=>[p.id,p.inj>0,sperreIn(p,'liga')>0,sperreIn(p,'pokal')>0,sperreIn(p,'eu')>0])),z=Math.random();
@@ -180,7 +180,7 @@ await pg.setViewportSize({width:390,height:844});const ovf=[];
 const zuBreit=()=>pg.evaluate(()=>{const W=window.innerWidth;let b=null;document.querySelectorAll('main *, .ovb *').forEach(e=>{if(e.closest('nav'))return;const r=e.getBoundingClientRect();if(r.right>W+1&&(!b||r.right>b.r))b={r:r.right,t:`${e.tagName.toLowerCase()}.${(e.className||'').toString().slice(0,20)} „${(e.textContent||'').trim().slice(0,50)}“`};});return b?b.t:'';});
 for(const t of TABS){await tabClick(t);const w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push(t+' +'+w+'px ('+await zuBreit()+')');}
 await pg.evaluate(()=>openP(squad(S.my)[0].id));let w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Spielerfenster +'+w);await closeModal();
-await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await evWeg();await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await require('./vor-tag-ende')(pg);await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
 if(await pg.$('#kick')){await pg.click('#kick');await pg.waitForTimeout(2600);w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel +'+w);
   await pg.click('#lv-tab-elf');w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel Aufstellung +'+w);await pg.screenshot({path:require('os').tmpdir()+'/fm-mobile-conf.png'});}
 else ovf.push('kein Spiel für die Konferenz-Prüfung gefunden');

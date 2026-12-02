@@ -474,4 +474,14 @@ Der Nutzer: „Sonst gefällt das schon sehr.“ Die Studie ist nachgezogen (Ver
 
 ### W5c14 Runde 4 (N35 bis N43), Priorität 1, klein
 
+✅ **Teil 1 gebaut am 3.12.** (popolupo, vorläufig, Bildschirmfotos bei 1280×720):
+- N39: „Tag beenden“ steht nur im Büro. Die Tests wechseln vorher ins Büro und schließen offene Entscheidungen (`tests/vor-tag-ende.js`).
+- N35: Unter dem Kontostand steht das Transferbudget. Im Kopf ist kein Eintrittspreis.
+- N41, N43: Die Kacheln heißen „Medizin“ und „Medien“. Die Seite Medien hat jetzt eine Zeitung mit den Schlagzeilen über deinen Verein (Ballwoche, Tagesblitz …) neben Pressekonferenz und Gerüchten.
+- N37: Jedes Feld im Ausblick hat „in 1 Woche“ bis „in 4 Wochen“ oben, darunter Wappen (Pokal: Pokal), Gegner und Ort. Eine Woche ohne Pflichtspiel ist gestrichelt und nennt den Grund.
+- N38: Der Lizenzweg verschwindet mit der Pro-Lizenz.
+- N36: Im Feld „nächstes Spiel“ steht die Form der letzten fünf Ligaspiele als S, U, N. Testspiele zählen nicht, vor dem ersten Ligaspiel fehlt die Zeile.
+- N40: Die Kachel Trainerstab zeigt wieder die Zeichnung, bis ein neues Bild erzeugt ist. N42 (Fans) folgt mit den Bildern.
+- Dazu aus Lauf 35: T35.1 bis T35.4 (Tests), T35.6 („0 von 3 Aufgaben, frei wählbar aus 4“), T35.7 („Vorstand“ statt „Vorstand und Ziel“), Kaderstärke ohne Kommastellen.
+
 Reihenfolge: N39 (Tag beenden), N35 (Kopf), N41 und N43 (Namen), N37 (Ausblick), N38 (Lizenzweg), N36 (Form), danach die Bilder N40 und N42. Die Studie zeigt den gewünschten Stand für den Kopf, den Ausblick und die Kacheln.

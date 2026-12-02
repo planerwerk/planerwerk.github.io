@@ -12,7 +12,7 @@ const LAUF=({seed,bis,von})=>{if(!von){buildWorld(seed);S.my=6;S.mgr='Seed';setT
     if(S.fired)takeJob(S.jobs[0]);
     if(heuteMeinSpiel())tagesSpiele(S.tag);
     weiter();}
-  const c=JSON.parse(JSON.stringify(S));return JSON.stringify(c);};
+  const c=JSON.parse(JSON.stringify(S));delete c.evGes;return JSON.stringify(c);}; /* gemerkte Entscheidungsfenster sind reine Anzeige (Testprotokoll T35.4) */
 (async()=>{const b=await chromium.launch();const probleme=[];
  const lauf=async(seed,bis,neuLaden)=>{const pg=await b.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());
   let r;if(neuLaden){await pg.evaluate(LAUF,{seed,bis:neuLaden});await pg.evaluate(()=>save());await pg.reload();await pg.evaluate(()=>loadLocal());r=await pg.evaluate(LAUF,{seed,bis,von:1});}

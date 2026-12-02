@@ -46,7 +46,7 @@ const fremd=u=>/^(https?:)?\/\//i.test(String(u).trim());
     pg.on('request',r=>{const u=r.url();if(!/^(file|data|blob|about):/i.test(u))anfragen.push(u);});pg.on('pageerror',e=>fehler.push(e.message));
     await pg.goto('file://'+path.join(ROOT,'index.html'));await pg.evaluate(()=>localStorage.clear());await pg.reload();
     await pg.evaluate(()=>{buildWorld(4242);S.my=6;S.mgr='Offline';setTarget();sponsOffers();S.lineup=bestXI(6,myT().form);save();TAB='buero';render();});
-    for(let i=0;i<3;i++){await pg.click('header .go');await pg.waitForTimeout(60);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+    for(let i=0;i<3;i++){await require('./vor-tag-ende')(pg);await pg.click('header .go');await pg.waitForTimeout(60);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
     const geladen=await pg.evaluate(async()=>{await document.fonts.ready;const t=['Barlow','Saira Condensed','VT323','Nunito','Lilita One','Kalam'];
       await Promise.all(t.map(f=>document.fonts.load(`700 16px "${f}"`,'ÄÖÜß€Łş').catch(()=>null)));return t.filter(f=>document.fonts.check(`700 16px "${f}"`,'ÄÖÜß€Łş'));});
     await b.close();

@@ -147,10 +147,20 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 /* Wochenleiste mit Ausblick (K35c W5c4, N9): „kein Gegner“ als Notiz, darunter schmal die vier Wochen danach */
 .kein-gegner{margin:8px 0 0;padding:6px 10px;background:var(--notiz);border:2px dashed var(--kante);border-radius:8px;font-size:15px}
 .ausblick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
-.aw{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;line-height:1.2;padding:3px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--turf2);min-height:30px;min-width:0}
-.aw span{color:var(--mist);font-weight:700;margin-right:2px;white-space:nowrap}
-.aw i{font-style:normal;font-weight:700;white-space:nowrap}
-.aw.leer i{color:var(--mist);font-weight:600}
+/* Form der letzten fünf Ligaspiele (K35c N36) */
+.form-z{display:flex;align-items:center;gap:4px;margin:4px 0;font-size:13px;font-weight:700;color:var(--mist)}
+.form-z i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;color:#fff;font-size:12px;font-weight:800}
+.form-z i.s{background:var(--good)} .form-z i.u{background:#8a94a6} .form-z i.n{background:var(--bad)}
+/* Ausblick (K35c N37): Zeitpunkt als Kopfzeile, darunter Wappen, Gegner und Ort; ohne Spiel gestrichelt mit Grund */
+.aw{display:grid;align-content:start;gap:3px;font-size:12px;line-height:1.2;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--turf2);min-height:30px;min-width:0}
+.aw-k{color:var(--mist);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.aw-sp{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:center}
+.aw-sp>:first-child{grid-row:1/3}
+.aw-sp b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-sp small{color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-pk{font-size:18px;line-height:1}
+.aw i{font-style:normal;font-weight:600;color:var(--mist)}
+.aw.leer{border-style:dashed;background:transparent}
 @media (max-width:520px){.ausblick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wt,.kt{display:grid;gap:1px;align-content:start;padding:5px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--night);font-size:12px;min-width:0;text-align:center}
 .wt span,.kt>span{color:var(--mist);font-size:11px}
@@ -515,6 +525,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
+.stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}

@@ -19,7 +19,7 @@ const start=()=>electron.launch({executablePath:require(path.join(DESK,'node_mod
   if(node[2]==='object')ok('Brücke window.flutlichtApp vorhanden');else fehl('Brücke window.flutlichtApp fehlt');
   // 2
   await pg.evaluate(()=>{buildWorld(4242);S.my=6;S.mgr='App';setTarget();sponsOffers();sponsorWaehlen(0);S.lineup=bestXI(6,myT().form);save();render();});
-  for(let i=0;i<3;i++){await pg.click('header .go');await pg.waitForTimeout(60);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+  for(let i=0;i<3;i++){await require('./vor-tag-ende')(pg);await pg.click('header .go');await pg.waitForTimeout(60);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
   const stand=await pg.evaluate(()=>{save();return JSON.stringify(S);});
   if(fs.existsSync(datei)&&fs.readFileSync(datei,'utf8')===stand)ok(`Spielstand als Datei gespeichert (${Math.round(stand.length/1024)} KB)`);else fehl('Spielstand-Datei fehlt oder weicht ab');
   if(!(await pg.evaluate(()=>localStorage.getItem(REGELN.spielstand.schluessel))))ok('Nicht im localStorage');else fehl('Spielstand steht auch im localStorage');

@@ -2,7 +2,7 @@
 const POSO={TW:0,AB:1,MF:2,ST:3};
 const SORTS={pos:(a,b)=>POSO[a.pos]-POSO[b.pos]||b.str-a.str,str:(a,b)=>b.str-a.str,age:(a,b)=>a.age-b.age,val:(a,b)=>value(b)-value(a)};
 const SORTL={pos:'Position',str:'Stärke',age:'Alter',val:'Marktwert'};
-const TABS=[['buero','Büro'],['kalender','Kalender'],['kader','Kader'],['kabine','Kabine'],['aufst','Aufstellung'],['tabelle','Tabelle'],['spielplan','Spielplan'],['pokal','Pokal'],['statistik','Statistik'],['transfer','Transfers'],['finanzen','Finanzen'],['sponsoren','Sponsoren'],['stadion','Stadion'],['training','Training'],['stab','Stab'],['vorstand','Vorstand'],['presse','Presse'],['post','Post'],['aerzte','Ärzte'],['nachwuchs','Nachwuchs'],['fans','Fans']]; // Namen der Ansichten (Kopf jeder Ansicht in js/kachelwand.js); Reiter gibt es seit der Kachelwand (30.11.) nicht mehr
+const TABS=[['buero','Büro'],['kalender','Kalender'],['kader','Kader'],['kabine','Kabine'],['aufst','Aufstellung'],['tabelle','Tabelle'],['spielplan','Spielplan'],['pokal','Pokal'],['statistik','Statistik'],['transfer','Transfers'],['finanzen','Finanzen'],['sponsoren','Sponsoren'],['stadion','Stadion'],['training','Training'],['stab','Stab'],['vorstand','Vorstand'],['presse','Medien'],['post','Post'],['aerzte','Medizin'],['nachwuchs','Nachwuchs'],['fans','Fans']]; // Namen der Ansichten (Kopf jeder Ansicht in js/kachelwand.js); Reiter gibt es seit der Kachelwand (30.11.) nicht mehr
 const fact=(k,v)=>`<div><span class="lbl">${k}</span><b>${v}</b></div>`;
 // Wappen (K39 §3.1, W5e1): erzeugt aus Vereinsfarbe, Kürzel und einer Grundform, fest aus dem Kürzel (in jeder Karriere gleich). Keine echten Wappen.
 // Unter 28 px ohne Kürzel. Rein dekorativ (aria-hidden), der Vereinsname steht immer daneben. Ohne Zufall: hash32 auf das Kürzel. Eigene Bilder (W5e2, js/fenster.js) gehen vor.
@@ -41,8 +41,8 @@ function knopf(){if(S.phase==='end')return['Saisonbilanz ▶','die Saison ist zu
 // und Zahnrad (Einstellungen). Der Stumm-Knopf ist in die Einstellungen gewandert (Klang), stumm schalten geht weiter mit der Taste M.
 function hdr(){const t=myT(),tr=S.trust,[k1,k2]=knopf(),dt=datumVon(S.tag);return`<header class="top"><div class="club">${wappen(S.my,40)}<div><div class="cn">${esc(t.name)}</div><div class="sub">${esc(S.mgr)} · Saison ${S.season}/${(S.season+1)%100} · ${ligaName(t.lg)} · Platz ${rank(t.lg,S.my)}</div>${lizenzChip()}</div></div>
   <button type="button" class="kal" onclick="tab('kalender')" title="${datumLang(S.tag)}: zum Kalender" aria-label="Heute ${datumLang(S.tag)}, zum Kalender"><span>${WTL[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}. ${MON[dt.getUTCMonth()]}</b><span>${dt.getUTCFullYear()}</span></button>
-  <div class="stats"><div><span class="lbl">Kontostand</span><b class="${t.cash<0?'neg':''}">${fmt(t.cash)}</b></div><div title="Vertrauen des Vorstands ${Math.round(tr)} von 100"><span class="lbl">Vorstand</span>${rgMini(Math.round(tr),0,100,tr<30?'bad':tr<55?'warn':'good')}</div></div>
-  <button class="go" onclick="tagBeenden()">${k1}<small>${k2}</small></button>
+  <div class="stats"><div><span class="lbl">Kontostand</span><b class="${t.cash<0?'neg':''}">${fmt(t.cash)}</b><small class="tbud">Transferbudget ${fmt(transferBudget(t))}</small></div><div title="Vertrauen des Vorstands ${Math.round(tr)} von 100"><span class="lbl">Vorstand</span>${rgMini(Math.round(tr),0,100,tr<30?'bad':tr<55?'warn':'good')}</div></div>
+  ${TAB==='buero'?`<button class="go" onclick="tagBeenden()">${k1}<small>${k2}</small></button>`:''}
   <div class="ecke"><button type="button" class="rund menue" onclick="menu()" aria-label="Spielstand: speichern, laden, neues Spiel" title="Spielstand">${bild('speichern','9 0 46 46')}</button><button type="button" class="rund einst" onclick="menu('einst')" aria-label="Einstellungen" title="Einstellungen">${bild('einstellungen','9 0 46 46')}</button></div></header>`;}
 let RENDERING=0,RERENDER=0;
 function render(){if(RENDERING){RERENDER=1;return;}RENDERING=1;try{if(!S){renderStart();return;}
@@ -59,8 +59,8 @@ function spielKarte(e,heute){const f=paarung(e),wann=(heute?'Heute':datumKurz(e.
   if(e.art==='eu')return euSpielKarte(e,f,wann); // Europapokal (K37, U19a)
   const home=f[0]===S.my,oid=home?f[1]:f[0],o=S.teams[oid],ort=e.art==='pokal'&&e.r===5?'Finale in Berlin':home?'Heimspiel':'Auswärtsspiel';
   if(!o)return`<div class="vs"><span>${wann} · ${spielName(e)} · ${ort}</span><b>${esc(tn(oid))}</b><span>Amateurverein · K.-o.-Spiel mit Verlängerung und Elfmeterschießen</span></div>`;
-  if(e.art==='pokal'||e.art==='supercup')return`<div class="vs">${wappenPaar(f)}<span>${wann} · ${spielName(e)} · ${ort}</span><b>${esc(o.name)}</b><span>${o.lg}. Liga · Kaderstärke ${teamLevel(o.id).toFixed(1)} (deine: ${teamLevel(S.my).toFixed(1)}) · ${e.art==='supercup'?'bei Gleichstand direkt Elfmeterschießen':'K.-o.-Spiel'}</span></div>`;
-  return`<div class="vs">${wappenPaar(f)}<span>${wann} · ${spielName(e)} · ${home?'Heimspiel':'Auswärtsspiel'}</span><b>${esc(o.name)}</b><span>Tabellenplatz ${rank(o.lg,o.id)} (${o.lg}. Liga) · Kaderstärke ${teamLevel(o.id).toFixed(1)} (deine: ${teamLevel(S.my).toFixed(1)})</span></div>`;}
+  if(e.art==='pokal'||e.art==='supercup')return`<div class="vs">${wappenPaar(f)}<span>${wann} · ${spielName(e)} · ${ort}</span><b>${esc(o.name)}</b><span>${o.lg}. Liga · Kaderstärke ${Math.round(teamLevel(o.id))} (deine: ${Math.round(teamLevel(S.my))}) · ${e.art==='supercup'?'bei Gleichstand direkt Elfmeterschießen':'K.-o.-Spiel'}</span></div>`;
+  return`<div class="vs">${wappenPaar(f)}<span>${wann} · ${spielName(e)} · ${home?'Heimspiel':'Auswärtsspiel'}</span><b>${esc(o.name)}</b><span>Tabellenplatz ${rank(o.lg,o.id)} (${o.lg}. Liga) · Kaderstärke ${Math.round(teamLevel(o.id))} (deine: ${Math.round(teamLevel(S.my))})</span></div>`;}
 // Termin eines Kalendertags aus Sicht deines Vereins, auch für vergangene Tage
 function kalTermin(d){const r={kurz:'',cls:'',titel:''},l=meineLigaspiele().find(e=>e.tag===d);
   if(l){const f=S.fx[l.lg][l.md][l.i],home=f[0]===S.my,o=home?f[1]:f[0],x=S.res[l.lg].find(y=>y[4]===l.md&&y[0]===f[0]&&y[1]===f[1]);
@@ -80,12 +80,21 @@ function kalTermin(d){const r={kurz:'',cls:'',titel:''},l=meineLigaspiele().find
   return r;}
 // Ausblick (K35c W5c4, N9): die vier Wochen nach dieser, je Woche die eigenen Spiele (Ligagegner als Wappen) oder „kein Spiel“; dazu der erste Spieltag danach
 const ligaGegnerAm=d=>{const l=meineLigaspiele().find(e=>e.tag===d);if(!l)return null;const f=S.fx[l.lg][l.md][l.i];return f[0]===S.my?f[1]:f[0];};
-function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag+35;let h='',naechster=null;
+// Seit K35c N37 (Runde 4): Jedes Feld hat den Zeitpunkt oben („in 1 Woche“ bis „in 4 Wochen“), darunter Wappen (Pokal: Pokal), Gegner und klein der Ort.
+// Eine Woche ohne Pflichtspiel ist gestrichelt und nennt den Grund (Pause der Liga, Sommerpause, sonst spielfrei).
+// Form (K35c N36): die letzten fünf Ligaspiele als S, U, N, ohne Testspiele; vor dem ersten Ligaspiel keine Zeile
+function formZeile(){const r=(table(myT().lg).find(x=>x.id===S.my)||{}).last||[];if(!r.length)return'';const l=r.slice(-5),T={3:['s','S','Sieg'],1:['u','U','Unentschieden'],0:['n','N','Niederlage']};
+  return`<p class="form-z" aria-label="Form der letzten ${l.length} Ligaspiele: ${l.map(x=>T[x][2]).join(', ')}">Form ${l.map(x=>`<i class="${T[x][0]}" aria-hidden="true">${T[x][1]}</i>`).join('')}</p>`;}
+function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag+35,t=myT();let h='',naechster=null;
+  const ortVon=(e,heim)=>{const o=heim==null?'':heim?'zu Hause':'auswärts';return e.art==='liga'?o:e.art==='pokal'?(e.r===5?'Pokal, Finale in Berlin':`Pokal${o?', '+o:''}`):e.art==='eu'?`Europapokal${o?', '+o:''}`:e.art==='supercup'?'Supercup':`Relegation${o?', '+o:''}`;};
   for(let w=1;w<=4;w++){const a=S.tag+7*w;if(a>ende)break;const sp=[];
-    for(let d=a;d<a+7&&d<=ende;d++){const k=kalTermin(d);if(/\bsp\b/.test(k.cls)){sp.push({d,k,o:ligaGegnerAm(d)});if(naechster==null)naechster=d;}}
-    const dt=datumVon(a),txt=sp.length?sp.map(x=>`${datumKurz(x.d)} ${x.k.titel||x.k.kurz}`).join(', '):'kein Spiel';
-    h+=`<div class="aw${sp.length?'':' leer'}" role="group" aria-label="Woche ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.: ${esc(txt)}" title="${esc(txt)}"><span>ab ${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</span>${sp.length?sp.slice(0,3).map(x=>x.o!=null?wappen(x.o,20):`<i>${esc(x.k.kurz)}</i>`).join(''):'<i>kein Spiel</i>'}</div>`;}
-  if(naechster==null)for(let d=S.tag+35;d<=ende;d++)if(/\bsp\b/.test(kalTermin(d).cls)){naechster=d;break;} // erstes Spiel auch nach den vier Wochen nennen (Sommer)
+    for(let d=a;d<a+7&&d<=ende;d++){const e=meinSpiel(d);if(e){const f=paarung(e),heim=f?f[0]===S.my:null,o=f?(f[0]===S.my?f[1]:f[0]):null;sp.push({d,e,o,heim});if(naechster==null)naechster=d;}}
+    const kopf=`in ${w} ${w===1?'Woche':'Wochen'}`;let grund='';
+    if(!sp.length){const p=S.phase==='sommer'||a<auftaktTag(t)?{name:'Sommerpause'}:(()=>{for(let d=a;d<a+7&&d<=ende;d++){const q=pauseAm(d,t.lg);if(q)return q;}return null;})();grund=p&&p.name?p.name:'spielfrei';}
+    const zeile=x=>{const wp=x.o!=null&&(x.o<1000||x.o>=AV0)?wappen(x.o,24):'<span class="aw-pk" aria-hidden="true">🏆</span>';return`<div class="aw-sp">${wp}<b>${x.o!=null?esc(tn(x.o)):esc(spielName(x.e))}</b><small>${esc(ortVon(x.e,x.heim))} · ${datumKurz(x.d)}</small></div>`;};
+    const txt=sp.length?sp.map(x=>`${datumKurz(x.d)} ${x.o!=null?tn(x.o):spielName(x.e)}, ${ortVon(x.e,x.heim)}`).join('; '):grund;
+    h+=`<div class="aw${sp.length?'':' leer'}" role="group" aria-label="${esc(`${kopf}: ${txt}`)}"><span class="aw-k">${kopf}</span>${sp.length?sp.slice(0,2).map(zeile).join(''):`<i>${esc(grund)}</i>`}</div>`;}
+  if(naechster==null)for(let d=S.tag+35;d<=ende;d++)if(meinSpiel(d)){naechster=d;break;} // erstes Spiel auch nach den vier Wochen nennen (Sommer)
   return{html:h?`<div class="ausblick">${h}</div>`:'',naechster};}
 function wochenLeiste(){let h='',spiele=0;for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktTag(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
     if(/\bsp\b/.test(k.cls))spiele++;h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}" title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;}
@@ -118,8 +127,8 @@ function bueroKacheln(d,teil){const t=myT(),sq=squad(S.my),out=sq.filter(p=>!ava
   if(teil==='post')return`<div class="kacheln eins">${kachel({titel:'Posteingang',icon:'post',farbe:'g-medien',inhalt:post,link:{text:'Alle Nachrichten',onclick:"tab('post')"}})}</div>`;
   return`<div class="kacheln drei">
   ${kachel({titel:`Tabelle · ${t.lg}. Liga`,icon:'tabelle',farbe:'g-spiel',wert:`Platz ${rg}`,sub:`${meine.p} ${meine.p===1?'Punkt':'Punkte'} nach ${meine.sp} ${meine.sp===1?'Spiel':'Spielen'}`,link:{text:'Ganze Tabelle',onclick:"tab('tabelle')"}})}
-  ${kachel({titel:'Vorstand und Ziel',icon:'vorstand',farbe:'g-verein',wert:`${Math.round(S.trust)} von 100`,sub:`Ziel: ${targetText(t.lg,S.target)}. ${vz&&vz.text?vz.text:''}`.replace('..','.').replace(/\.\s*$/,'.'),status:vz?ART[vz.art]:undefined,link:{text:'Vorstand',onclick:"tab('vorstand')"}})}
-  ${kachel({titel:'Mannschaft',icon:'stimmung',farbe:'g-mannschaft',wert:out.length?`${out.length} ${out.length===1?'fehlt':'fehlen'}`:'Alle fit',sub:(out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':'')+'. ':'')+`Stimmung ${ms} von 100${unz?`, ${unz} unzufrieden`:''}.`,status:msArt==='kritisch'?'kritisch':msArt==='achtung'||ausArt==='achtung'?'achtung':'gut',link:{text:out.length?'Ärzte':'Kabine',onclick:out.length?"tab('aerzte')":"tab('kabine')"}})}</div>`;}
+  ${kachel({titel:'Vorstand',icon:'vorstand',farbe:'g-verein',wert:`${Math.round(S.trust)} von 100`,sub:`Ziel: ${targetText(t.lg,S.target)}. ${vz&&vz.text?vz.text:''}`.replace('..','.').replace(/\.\s*$/,'.'),status:vz?ART[vz.art]:undefined,link:{text:'Vorstand',onclick:"tab('vorstand')"}})}
+  ${kachel({titel:'Mannschaft',icon:'stimmung',farbe:'g-mannschaft',wert:out.length?`${out.length} ${out.length===1?'fehlt':'fehlen'}`:'Alle fit',sub:(out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':'')+'. ':'')+`Stimmung ${ms} von 100${unz?`, ${unz} unzufrieden`:''}.`,status:msArt==='kritisch'?'kritisch':msArt==='achtung'||ausArt==='achtung'?'achtung':'gut',link:{text:out.length?'Medizin':'Kabine',onclick:out.length?"tab('aerzte')":"tab('kabine')"}})}</div>`;}
 V.buero=()=>{const t=myT(),d=S.tag;let heute='';
   if(S.fired)heute=`<p><b>Du wurdest entlassen.</b> Oben auf „Jobangebote“ klicken.</p>`;
   else if(S.phase==='end')heute=`<p>Die Saison ist vorbei. Oben geht es zur Saisonbilanz.</p>`;
@@ -127,7 +136,7 @@ V.buero=()=>{const t=myT(),d=S.tag;let heute='';
   else if(S.phase==='sommer')heute=`<p><b>${esc(tagesText(d))}</b></p><p class="dim">Am ${datumMittel(tageDerSaison())} beginnt die neue Saison: Spielplan, Verträge, Sponsorangebote. Danach Trainingsauftakt und Vorbereitung.</p>`;
   else{const n=naechstesSpiel(d+1);heute=`<p><b>${esc(tagesText(d))}</b></p>${n?spielKarte(n,false):'<p class="dim">Keine Spiele mehr in dieser Saison.</p>'}`;}
   // Büro auf einem Bildschirm (K35c W5c13 Teil 2): links Trainer, nächstes Spiel mit Woche und Posteingang, rechts die Kachelwand und drei schmale Felder. Jede Seite scrollt für sich.
-  return`<div class="buero bs"><div class="bs-links"><div class="oben">${trainerKarte()}<section class="card naechstes" aria-label="Heute und das nächste Spiel">${heute}${S.phase!=='end'?wochenLeiste():''}</section></div>${bueroKacheln(d,'post')}</div>
+  return`<div class="buero bs"><div class="bs-links"><div class="oben">${trainerKarte()}<section class="card naechstes" aria-label="Heute und das nächste Spiel">${heute}${formZeile()}${S.phase!=='end'?wochenLeiste():''}</section></div>${bueroKacheln(d,'post')}</div>
     <div class="bs-rechts">${ansichtLesen()==='szene'?bueroSzene()+kachelwand(true):kachelwand()}${bueroKacheln(d,'info')}</div></div>`;}; /* Entscheidungen gehen seit K35c W5c5 als Fenster auf und stehen im Posteingang und in der Post (js/ereignisse.js) */
 // Eigene Seiten hinter den Kacheln (W5h2, 30.11.2026, popolupo, ohne Testlauf): Vorstand, Presse und Post. Im Büro bleiben nur Karten, die jetzt eine
 // Entscheidung brauchen (eine wartende Pressekonferenz oder ein Interview am Spielfeldrand, Zielgespräch, Zwischenbilanz, Angebote, Ereigniskarten, Hinweise).
@@ -137,9 +146,11 @@ function letztesSpielKarte(){const m=LAST&&LAST.mine;if(m&&m.grades){const g=Obj
 // Ultimatum auch im Büro, nicht nur beim Vorstand (Prüfung HK2)
 function ultimatumKarte(){const u=ultimatumText();return u?`<div class="card"><h3>Ultimatum des Vorstands</h3>${u}<div class="row"><button onclick="tab('vorstand')">Zum Vorstand</button></div></div>`:'';}
 V.vorstand=()=>`<div class="grid">${zielgespraechKarte()}${zwischenbilanzKarte()}${saisonzielKarte()}${beziehungenKarte()}</div>`;
-V.presse=()=>`<div class="grid">${presseKarte()}${gerKarte()||'<div class="card"><h3>Gerüchte</h3><p class="dim">Gerade gibt es keine Gerüchte über deinen Verein.</p></div>'}</div>`;
+// Medien (K35c N43, bis dahin „Presse“): Pressekonferenz und Interviews, die Zeitung mit den Schlagzeilen über deinen Verein und die Gerüchteküche
+const medienSchlagzeilen=()=>{const M=Object.values(PRESSE.medien).map(m=>m.name);return(S.news||[]).filter(n=>M.some(m=>n.t.includes(m+': „'))).slice(0,RPK.schlagzeilenAnzeige||8);};
+V.presse=()=>{const sz=medienSchlagzeilen();return`<div class="grid">${presseKarte()}<div class="card"><h3>Zeitung</h3>${sz.length?sz.map(n=>`<p><small class="dim">${esc(n.w)}</small> ${esc(n.t)}</p>`).join(''):'<p class="dim">Noch keine Schlagzeilen über deinen Verein.</p>'}</div>${gerKarte()||'<div class="card"><h3>Gerüchte</h3><p class="dim">Gerade gibt es keine Gerüchte über deinen Verein.</p></div>'}</div>`;};
 V.post=()=>{postGelesen();const ek=ereignisKarten(),sg=sgAntraege().length?'':sportgerichtKarte(); /* laufende Verfahren und Urteile, wenn kein Antrag als Ereignis offen ist (Prüfung HQ3) */return`${ek?`<h2 class="ev-ueber">Offen</h2><div class="grid ev-post">${ek}</div>`:''}<div class="grid">${letztesSpielKarte()}${sg}<div class="card" id="nachrichten"><h2>Nachrichten</h2><div class="news">${S.news.map(n=>`<div class="${n.c}"><small>${n.w}</small>${esc(n.t)}</div>`).join('')||'<p class="dim">Noch keine Nachrichten.</p>'}</div></div></div>`;};
-// Eigene Seiten Ärzte, Nachwuchs und Fans (W5h3, 30.11.2026, popolupo, ohne Testlauf): die Karten standen vorher in Kader, Training und Stadion.
+// Eigene Seiten Medizin (bis K35c N41 „Ärzte“), Nachwuchs und Fans (W5h3, 30.11.2026, popolupo, ohne Testlauf): die Karten standen vorher in Kader, Training und Stadion.
 V.aerzte=()=>`<div class="grid">${verletztenKarte()}</div>`;
 // Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11, 3.12.2026, popolupo, vorläufig): drei Spalten, die für sich scrollen. Links die Jugendarbeit, Mitte der
 // Jugendkader, rechts die zweite Mannschaft und die Talente bis 21. Die Karten bleiben (Sprungziele der Kacheln, Tests suchen ihre Überschriften).

@@ -61,12 +61,12 @@ pruef(kdn.karte&&kdn.fokus&&!kdn.ov&&!kdn.kaputt,'Kader: Klick zeigt die Karte r
 // Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über die Einstellungen (Zahnrad) laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
 const mb=await pg.$('header button.einst');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
-  if(fi){const kurz=await pg.evaluate(()=>myT().sh);
+  if(fi){const kurz=await pg.evaluate(()=>{REGELN.darstellung.echteWappen=false;render();return myT().sh;}); /* ohne Dateiwappen, sonst erscheint nach dem Entfernen die Datei (Testprotokoll T35.2) */
     await fi.setInputFiles({name:kurz+'.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64')});
     await pg.waitForFunction(()=>!!document.querySelector('header .club img.wp'),null,{timeout:3000}).catch(()=>{});
     pruef(await pg.evaluate(()=>!!document.querySelector('header .club img.wp')&&!JSON.stringify(S).includes('data:image')),'Eigene Wappen: Bild geladen, in der Kopfzeile, nicht im Spielstand');
     await pg.evaluate(()=>eigeneWappenLoeschen());
-    pruef(await pg.evaluate(()=>!document.querySelector('header .club img.wp')&&!!document.querySelector('header .club svg.wp')),'Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her');}
+    pruef(await pg.evaluate(()=>!document.querySelector('header .club img.wp')&&!!document.querySelector('header .club svg.wp')),'Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her');await pg.evaluate(()=>{REGELN.darstellung.echteWappen=true;render();});}
   else pruef(false,'Eigene Wappen: Die Einstellungen haben die Auswahl');
   await pg.evaluate(()=>closeOv());}
 // Sequenzen (K39 §3.4, W5e3): Torjubel mit Konfetti bei „an“, nichts bei „aus“, Konfetti verschwindet von selbst

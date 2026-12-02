@@ -6,7 +6,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[];
 async function lauf(neuladen){const b=await chromium.launch();const pg=await b.newPage();const fehler=[];pg.on('pageerror',e=>fehler.push(e.message));
   await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
   await pg.evaluate(()=>{buildWorld(4242);S.my=6;S.mgr='T';setTarget();sponsOffers();sponsorWaehlen(0);S.lineup=bestXI(6,myT().form);save();render();});
-  for(let i=0;i<60&&!(await pg.$('#kick'));i++){await pg.click('header .go');await pg.waitForTimeout(40);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+  for(let i=0;i<60&&!(await pg.$('#kick'));i++){await require('./vor-tag-ende')(pg);await pg.click('header .go');await pg.waitForTimeout(40);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
   await pg.click('#kick');await pg.evaluate(()=>liveStop());
   await pg.evaluate(()=>{for(let i=0;i<20;i++)LIVE.G.minute();liveZuruf('druck');liveTaktik('tac','O');});
   await pg.evaluate(()=>{liveSpulen('hz');liveAnsprache('motivieren');const x=LIVE.G.Ss[LIVE.s].xp.find(y=>y.pos!=='TW').p.id;liveRaus(x);liveRein(LIVE.G.bank[LIVE.s][1]);});
