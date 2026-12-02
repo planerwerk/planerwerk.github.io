@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 8, Kader auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.kader` neu: Liste links (`.kd-liste`, Zahlen statt Balken), Karte rechts (`spielerHtml(id,true)`, Auswahl `KF.sel`, `kaderWahl`). `openP` wählt im Kader rechts aus wie im Transfermarkt; das Kreuz der eingebetteten Karte hebt die Auswahl der jeweiligen Ansicht auf. UEFA-Liste als Fenster (`kaderDialogInhalt`).
+- `kaderKacheln` entfernt. Tests: `ui-zugang` prüft die Karte im Kader und öffnet das Spielerfenster für Fokus und Escape jetzt aus der Kabine; Rauchtest mit `KF.sel`. **Nicht gelaufen.**
+
 ### 2.12.2026: W5c13 Teil 7, Training auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.training` neu: Kopf mit Einheit von heute, Frische, AUTO für die Vorlage, Fenster „Eigene Vorlage“ (`dialogZeigen`, `trainingDialogInhalt`). Links die Vorlagen (`.opt` mit `<b>`, wie die Tests sie suchen), Mitte sieben Tage mit Punkten (`.tg-tag`, `TG_PUNKTE`), Belastung, Einzeltraining; rechts Sommerpause, Testspiele, Trainingslager als Karten.

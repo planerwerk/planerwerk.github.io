@@ -63,7 +63,7 @@ function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.f
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
       <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Stab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
-    ${inline?`<button class="x" onclick="TF.sel=null;render()" aria-label="Auswahl aufheben">✕</button>`:'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
+    ${inline?`<button class="x" onclick="if(TAB==='kader')KF.sel=null;else TF.sel=null;render()" aria-label="Auswahl aufheben">✕</button>`:'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
 function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=statSumme(p),z=(n,w)=>`<tr><th scope="row">${n}</th>${w.map(v=>`<td class="num">${v==null?'–':v}</td>`).join('')}</tr>`;
   const liga=[x.sp||0,x.t||0,x.v||0,x.ge!=null?x.ge:(kt.liga||0),x.ro||0,x.min||0],pok=[x.ps||0,x.pt||0,x.pv||0,kt.pokal||0,null,null],sum=[liga[0]+pok[0],liga[1]+pok[1],liga[2]+pok[2],liga[3]+pok[3],liga[4],null];
@@ -82,7 +82,8 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
     ${lq!=null?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
 // Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
-  if(TAB==='transfer'&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.tr-schirm')){closeOv();trWahl(id);return;} /* auf dem Transfermarkt nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
+  const sch=TAB==='transfer'?'.tr-schirm':TAB==='kader'?'.kd-schirm':'';
+  if(sch&&typeof document!=='undefined'&&document.querySelector&&document.querySelector(sch)){closeOv();(TAB==='kader'?kaderWahl:trWahl)(id);return;} /* auf Transfermarkt und Kader nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
   ov(spielerHtml(id));}
 function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
   if(p.leihe)act=leiheKarte(p); // U10d

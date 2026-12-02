@@ -49,7 +49,8 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="a
 // Transfermarkt mit eingebetteter Karte und seinen Fenstern (K35c W5c13, Prüfung HP4)
 {const {W,F}=a;pruefe('Transfermarkt mit Karte',()=>{W.ev("TF.sel=S.pl.find(p=>p.team>=0&&p.team!==S.my).id;TF.selW=S;TAB='transfer'");const h=W.ev('V.transfer()');if(!/pkopf/.test(h))melde('Transfermarkt','keine eingebettete Karte');W.ev('TF.sel=null');return h;});
   for(const k of ['wechsel','berater','suche','liste'])pruefe(`Transfermarkt: Fenster ${k}`,()=>W.ev(`trDialogInhalt('${k}')`));
-  pruefe('Stab: Rollen erklärt',()=>{F.stabRollenDialog();return a.ov();});}
+  pruefe('Stab: Rollen erklärt',()=>{F.stabRollenDialog();return a.ov();});
+  pruefe('Kader mit Karte',()=>{W.ev("KF.sel=squad(S.my)[0].id;KF.w=S;TAB='kader'");const h=W.ev('V.kader()');if(!/pkopf/.test(h))melde('Kader','keine eingebettete Karte');W.ev('KF.sel=null');return h;});}
 // Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
 {const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
   const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');

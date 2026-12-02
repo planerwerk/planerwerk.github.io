@@ -48,7 +48,7 @@ pruef(tk.tab==='aufst'&&tk.karte.startsWith('Formation'),'Kachelwand: „Taktik�
 await pg.click('.akopf .zurueck');pruef(await pg.evaluate(()=>TAB==='buero'),'Kachelwand: „◀ Büro“ führt zurück ins Büro');
 await pg.click('header .kal');pruef(await pg.evaluate(()=>TAB==='kalender'),'Vereinsschild: Der Abreißkalender öffnet den Kalender');
 // Kacheln in Kader und Stab (W5c5), Aufstellung und Pokal (W5c6, 29.11., noch nie gelaufen): Kachelzeile oben, keine mit undefined oder NaN (im Pokal vor dem ersten Spiel zwei)
-for(const [name,mind] of [['Kader',4],['Pokal',2]]){ /* Stab und Aufstellung haben seit K35c W5c13 eigene Bildschirme, Prüfung darunter */await tabClick(name);
+for(const [name,mind] of [['Pokal',2]]){ /* Stab und Aufstellung haben seit K35c W5c13 eigene Bildschirme, Prüfung darunter */await tabClick(name);
   const kk=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')];return{n:k.length,kaputt:k.filter(x=>/undefined|NaN/.test(x.textContent)).map(x=>x.getAttribute('aria-label'))};});
   pruef(kk.n>=mind&&!kk.kaputt.length,`${name}: Kachelzeile oben, keine Kachel mit undefined oder NaN`,`${kk.n} Kacheln${kk.kaputt.length?', kaputt: '+kk.kaputt.join(', '):''}`);}
 // Stab und Aufstellung auf einem Bildschirm (K35c W5c13, Prüfung HO3): Platzkacheln um das Wappen, drei Spalten; nirgends undefined oder NaN
@@ -56,6 +56,8 @@ await tabClick('Stab');const skn=await pg.evaluate(()=>{const k=[...document.que
 pruef(skn.n>=10&&skn.mitte&&!skn.kaputt,'Stab: Platzkacheln um das Wappen, keine mit undefined oder NaN',JSON.stringify(skn));
 await tabClick('Aufstellung');const asn=await pg.evaluate(()=>({n:document.querySelectorAll('.as-schirm > .as-spalte').length,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
 pruef(asn.n===3&&!asn.kaputt,'Aufstellung: drei Spalten, nirgends undefined oder NaN',JSON.stringify(asn));
+await tabClick('Kader');await pg.click('.kd-liste tr.click');const kdn=await pg.evaluate(()=>({karte:!!document.querySelector('.kd-karte .pkopf'),fokus:!!document.activeElement&&!!document.activeElement.closest('.kd-karte'),ov:!!document.getElementById('ov').innerHTML,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
+pruef(kdn.karte&&kdn.fokus&&!kdn.ov&&!kdn.kaputt,'Kader: Klick zeigt die Karte rechts, Fokus darauf, kein Fenster (K35c W5c13)',JSON.stringify(kdn));
 // Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über die Einstellungen (Zahnrad) laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
 const mb=await pg.$('header button.einst');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
@@ -83,7 +85,7 @@ const tonAus=await pg.evaluate(()=>{try{return JSON.parse(localStorage.getItem(R
 await pg.evaluate(()=>document.body.focus());await pg.keyboard.press('m');const ton2=await tonAn();
 await pg.evaluate(()=>['klick','brief','pfiff','pfiff3','jubel','raunen'].forEach(a=>klang(a)));
 pruef(ton0===true&&ton1===false&&tonAus&&ton2===true,'Klang: Einstellungen und Taste M schalten um, Wahl nur im Browser',`${ton0} → ${ton1} → ${ton2}`);
-await tabClick('Kader');const zeile=await pg.$('tr.click');
+await tabClick('Kabine');const zeile=await pg.$('.kb-spieler tr.click'); /* im Kader steht die Karte seit K35c W5c13 rechts, die Kabine öffnet sie als Fenster */
 if(zeile){await zeile.click();await axeLauf('Spielerkarte');
   const fokus=await pg.evaluate(()=>{const a=document.activeElement;return !!a&&!!a.closest('.ovb');});pruef(fokus,'Fenster: Beim Öffnen liegt der Fokus im Fenster');
   await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt die Spielerkarte');}

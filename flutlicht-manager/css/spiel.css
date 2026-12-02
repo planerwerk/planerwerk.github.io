@@ -515,6 +515,14 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Kader auf einem Bildschirm (K35c W5c13 Teil 8): Liste links, Karte rechts wie im Transfermarkt */
+.kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.kd-liste table{font-size:13px}
+.kd-liste th,.kd-liste td{padding:3px 5px}
+.kd-liste th{letter-spacing:0}
+.kd-bad{color:var(--bad);font-weight:700} .kd-warn{color:var(--amber);font-weight:700}
+.as-wahl{display:flex;align-items:center;gap:6px}
+@media (max-width:1000px){.kd-schirm{grid-template-columns:1fr;height:auto}}
 /* Training auf einem Bildschirm (K35c W5c13 Teil 7): Vorlagen, sieben Tage mit Punkten, Testspiele und Lager */
 .tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .tg-vl .opts{gap:6px}
@@ -554,12 +562,13 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tr-check{grid-auto-flow:column;align-items:center;gap:6px}
 .tr-tab table{font-size:13px}
 .tr-tab tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
-.tr-karte .pkopf{grid-template-columns:auto minmax(0,1fr) auto}
-.tr-karte .pkopf .x{grid-column:3;grid-row:1;align-self:start}
+.tr-karte .pkopf,.kd-karte .pkopf{grid-template-columns:auto minmax(0,1fr) auto}
+.tr-karte .pkopf .x,.kd-karte .pkopf .x{grid-column:3;grid-row:1;align-self:start}
 .tr-tab td:nth-child(5){max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tr-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
-.tr-karte .pk-verein>div{justify-items:start}
-.tr-karte .grid.pk-oben,.tr-karte .grid{grid-template-columns:1fr}
+.tr-karte .pk-verein,.kd-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
+.tr-karte .pk-verein>div,.kd-karte .pk-verein>div{justify-items:start}
+.tr-karte .grid.pk-oben,.tr-karte .grid,.kd-karte .grid.pk-oben,.kd-karte .grid{grid-template-columns:1fr}
+.kd-liste tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
 @media (max-width:1000px){.tr-schirm{grid-template-columns:1fr;height:auto}}
 /* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
