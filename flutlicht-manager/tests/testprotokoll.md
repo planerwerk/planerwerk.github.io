@@ -52,6 +52,66 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 35, 2.12.2026 nachmittags: Schnellprüfung auf popolupo-alpha 1bfc20c (W5c13 Teil 1 bis 8, W5c5 Ereignisse), Oberfläche nachgeprüft auf 9abe21f
+
+Die Browser-Tests einzeln nacheinander, in einer Kopie von 1bfc20c. Die Höhen und die Funde zur Oberfläche habe ich danach auf 9abe21f (Teil 9 Finanzen, Teil 10 Stadion, Prüfung HQ) noch einmal geprüft. Alle Funde unten gelten auch für 9abe21f.
+- Grün: `code`, `ansichten-rauch`.
+- Rot nur wegen bekannter Testfunde: `ui-lernstufen` und `ui-zwei-saisons` (T35.1, sonst nichts; zwei Saisons in 627 s), `ui-zugang` (T32.1, jetzt auch in der Aufstellung, dazu T35.2).
+- Im Spiel keine neuen Fehler gefunden. Die übrigen roten Tests kommen von den neuen Entscheidungsfenstern (T35.3, T35.4).
+- **T35.3 (neu, Test):** `offline`, `ui-sicherung`, `live-neuladen` und `desktop` brechen ab.
+  - Grund: Der Klick auf `header .go` trifft das Fenster darüber (W5c5). Am ersten Tag gehen nacheinander drei Fenster auf: Zielgespräch, Trikotsponsor, Werbeangebote. Jedes „Später“ öffnet das nächste.
+  - Vorschlag: vor jedem Klick auf „Tag beenden“ `#ev-spaeter` drücken, bis kein `.ev-dlg` mehr offen ist (kleiner Helfer in `tests/`).
+  - Mit N39 (Runde 4) gehört dazu, vorher ins Büro zu wechseln.
+- **T35.4 (neu, Test), `seed`:** „Speichern, Neuladen und Weiterspielen nach Halt 33 ergibt anderen Verlauf“.
+  - Der Vergleich der beiden Spielstände zeigt nur einen Unterschied: `S.evGes` (Lauf A `zielgespraech: "1"`, Lauf D `gespraechswunsch: "190:103:2026,…"`). Konto, Zufall und alles andere sind gleich.
+  - Grund: Nach dem Neuladen zeichnet `render()` und `ereignisNachRender` merkt sich die gezeigten Fenster. `LAUF` im Test zeichnet nie.
+  - Vorschlag: `evGes` beim Vergleich weglassen, wie `newsZ` bei T32.4. Es ist reine Anzeige ohne Zufall.
+- **T35.5 (neu, Oberfläche), Aufstellung:** Die Startelf steht links als elf Auswahllisten mit Kommazahlen, zum Beispiel „Timon Wellenreuther · TW · 71.8“ oder „Yannick Gerhardt · ZM · 52.8“.
+  - Das widerspricht W5c13 (kompakte Liste zum Ziehen) und N21 (keine Auswahllisten für Anfänger).
+  - Die Zahlen passen nicht zum Spielfeld daneben: Gerhardt hat auf dem Feld 66, in der Liste 52.8; Souza auf dem Feld 72, in der Liste 50.3. Vermutlich ist es die Stärke auf der fremden Position, das steht aber nirgends.
+  - Vorschlag: wie die Bank eine Zeile je Spieler mit ganzer Zahl. Spielt jemand auf fremder Position, ein Hinweis-Symbol mit Satz beim Überfahren.
+  - Kommazahlen stehen auch im Büro: „Kaderstärke 69.9 (deine: 72.0)“.
+- **T35.6 (neu, Oberfläche), Büro:** Die Trainerkarte sagt „Für die C-Lizenz: 0 von 3 Aufgaben“ und listet vier Aufgaben, dazu „dazu noch 4 Pflichtspiele“.
+- **T35.7 (neu, Oberfläche), Büro:** Die Überschrift „Vorstand und Ziel“ ist bei 1280×720 abgeschnitten („VORSTAND UND Z…“).
+- **Kader:** Rechts war auf 1bfc20c am Start leer. Auf 9abe21f steht dort „Wähle links einen Spieler.“, das genügt.
+- **Höhe je Ansicht auf 9abe21f** (Seitenhöhe in Bildschirmen, Ziel 1,0; mit `tab('buero')` und `kachelOeffnen`):
+  - Neu bei 1,0: Finanzen, Stadion (vorher 2,2 und 1,5).
+  - Ebenfalls 1,0: Büro, Kader, Aufstellung, Taktik, Training, Kabine, Trainerstab, Ärzte, Testspiele, Transfers, Verträge, Sponsoren, Fans, Presse.
+
+| Ansicht | 1280×720 | 1920×1080 |
+|---|---|---|
+| Post | 3,1 | 2,1 |
+| Statistik | 2,3 | 1,5 |
+| Nachwuchs (U19) | 2,2 | 1,5 |
+| Spielplan | 2,2 | 1,4 |
+| Tabelle | 1,3 | 1,0 |
+| DFB-Pokal, Europapokal, Vorstand | 1,1 | 1,0 |
+
+- **Zur Beobachtung im nächsten Test des Nutzers:** drei Fenster hintereinander am ersten Tag. Das ist so gebaut (W5c5), kann für einen neuen Spieler aber viel auf einmal sein.
+
+## Runde 4 des Nutzers, 2.12.2026 nachmittags: Look-Studie „Bildschirme“ (K35c §11, W5c14)
+
+Der Nutzer hat Version 3 der Studie angesehen: „Sonst gefällt das schon sehr.“ Neun kleine Punkte, alle auch fürs Spiel, Einzelheiten und Zitate in K35c §11:
+- **N39:** „Tag beenden“ nur im Büro, nicht im Kopf der anderen Bildschirme.
+- **N35:** Kein Eintrittspreis im Kopf, nur in Finanzen oder Stadion. Im Kopf steht die Kasse mit dem Transferbudget.
+- **N41:** „Medizin“ statt „Ärzte“.
+- **N43:** Die Kachel „Presse“ heißt „Medien“ (Presse und Zeitung in einer Kachel).
+- **N37:** Ausblick mit dem Zeitpunkt als Kopfzeile je Feld, darunter Wappen, Gegner und Ort.
+- **N38:** Lizenzweg ab der Pro-Lizenz ausblenden.
+- **N36:** Form ohne „(Testspiele)“.
+- **N40, N42:** neues Kachelbild Trainerstab (die Handschuhe wirken wie gelbe Boxhandschuhe) und Fans (mehr als ein Schal).
+
+Die Studie ist nachgezogen (Version 4, `konzepte/look-hell/bildschirme.html`, Bauskript nicht im Repository). Bitte W5c14 nach W5c13 Teil 10 bauen.
+
+## Lauf 34, Teil 1, 2.12.2026 mittags: Schnellprüfung auf popolupo-alpha 74ab1b6 (W5c11, W5c12, echte Wappen)
+
+Die Oberfläche einzeln nacheinander, in einer Kopie. Danach habe ich dem Nutzer die App aus diesem Stand gebaut (ZIP, 134 Wappen im Paket), für einen kurzen Test des Neuen.
+- Grün: `code`, `ansichten-rauch`, `offline`, `ui-sicherung`, `live-neuladen`, `seed`, `desktop`.
+- **Echte Wappen geprüft:** In der Tabelle der 2. Liga laden alle 19 Bilder, Auslandsvereine zeichnen ihr Wappen über `wappen(id)` (zum Beispiel `bilder/wappen/ausland/11.png`, Arsenal). Keine fehlende Datei.
+- **T35.1 (neu, Test):** `tests/pruefungen.js` Zeile 6 meldet bei jedem Verein mit Dateiwappen „Wappen XXX unvollständig“, weil die Prüfung ein erzeugtes Wappen mit Farbe und Kürzel erwartet. Ausgenommen sind nur eigene Wappen (`eigenesWappen`). Dadurch rot: `ui-lernstufen` (12 Meldungen), `ui-zwei-saisons` (10.418 Meldungen, sonst keine). Vorschlag: Vereine mit Datei (`wappenDatei` bzw. `WAPPEN_ECHT`) ebenso überspringen, oder prüfen, dass das `<img>` auf die richtige Datei zeigt.
+- **T35.2 (neu, Test), `ui-zugang`:** „Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her“ ist rot, weil nach dem Entfernen jetzt das Dateiwappen erscheint, wie gewollt. Vorschlag: im Test `REGELN.darstellung.echteWappen=false` setzen oder das Dateiwappen erwarten. Sonst nur T32.1 (axe im Kader bei 115 %).
+- Noch nicht gebaut laut K35c: W5c13 (ein Bildschirm je Ansicht, Look-Studie `konzepte/look-hell/bildschirme.html`), W5c9 Musik, W5c5 vollständig, W5c10 Spielersuche.
+
 ## Wappen im Repository, 1.12.2026 nachts (Entscheidung des Nutzers: „lad sie hoch, damit popolupo weitermachen kann“)
 
 Der Nutzer will die Wappen jetzt doch im Projekt, damit du sie einbauen kannst. Ich habe auf das Markenrecht hingewiesen, die Entscheidung liegt bei ihm. Siehe `bilder/wappen/LIESMICH.md`.

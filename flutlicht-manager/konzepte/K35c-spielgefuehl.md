@@ -444,3 +444,34 @@ Quelle: produkt-rezensionen.blogspot.com, „Bundesliga Manager Hattrick (BMH)�
 - **Spiel:** Blick von der Haupttribüne auf eine große Anzeigetafel, Szene für Szene mit kurzen Texten, dazu Raunen und Jubel. Unser Live-Spiel hat Anzeigetafel und Klang schon, die Szenen sind ein späterer Schritt.
 - **Bilanz:** Prognose und tatsächliche Werte im Vergleich zur Vorperiode, auf einer Seite.
 
+
+## 11. Rückmeldung des Nutzers, Runde 4 (2.12., Look-Studie „Bildschirme“, Version 3)
+
+Der Nutzer: „Sonst gefällt das schon sehr.“ Die Studie ist nachgezogen (Version 4, `konzepte/look-hell/bildschirme.html`). Die Punkte gelten auch für das Spiel:
+
+- **N35 Kein Eintritt im Kopf.** „Euro bei Eintritt, nett, ich weiß nicht, ob das optimal ist, das auf der Startseite ‚täglich‘ anzufassen. Dass es gleich Fans ist, ist sehr ungünstig: Wie viele Fans kommen, weiß man erst nach dem letzten Spiel. Darf gern unter Stadion oder Finanzen auftauchen, aber nicht auf der Startseite.“
+  - Der Kopf zeigt die Kasse und darunter das Transferbudget.
+  - Der Eintrittspreis steht nur in den Finanzen (Teil 9 hat ihn dort) und darf im Stadion stehen, ohne Vorschau der Zuschauerzahl als feste Zahl.
+  - Der offene Punkt „Kasse mit Eintrittsregler im Kopf“ aus Teil 2 entfällt.
+- **N36 Form ohne Zusatz.** „Form finde ich gut, Testspiele in Klammern ist verwirrend.“ Die Form zeigt die letzten fünf Pflichtspiele. Vor dem ersten Pflichtspiel fehlt die Zeile.
+- **N37 Ausblick über vier Wochen.** „Kalender mit mehreren Wochen ist super, aber die Formatierung geht noch besser: ‚in 1, 2, 3, 4 Wochen‘ steht unter den Feldern, und wer oder was steht dann im Feld.“
+  - Jedes Feld hat den Zeitpunkt oben als Kopfzeile („in 1 Woche“ bis „in 4 Wochen“).
+  - Darunter stehen das Wappen (beim Pokal das Pokalsymbol), der Gegner und klein der Ort („zu Hause“, „auswärts“, „Pokal, auswärts“).
+  - Eine Woche ohne Spiel ist gestrichelt und nennt den Grund (Länderspiele, Winterpause, Sommerpause).
+  - Im Spiel betrifft das die Zeilen „ab 8.7. kein Spiel“ unter der Woche im Büro.
+- **N38 Lizenzweg ab Pro weg.** „Das Aufstiegsfeld, also wann man welche Lizenz hat, muss dann ab Pro verschwinden.“ Mit der Pro-Lizenz (oder ohne Lernstufen) entfällt das Feld mit Stufen und Aufgaben. Der Platz geht an das nächste Feld.
+- **N39 „Tag beenden“ nur im Büro.** „Tag beenden nur auf der Startseite, nicht unter Taktik.“
+  - Auf allen anderen Bildschirmen zeigt der Kopf keinen „Tag beenden“-Knopf, nur „Büro“ (zurück) und den Titel.
+  - Folge für die Tests: Wer `header .go` klickt, muss vorher ins Büro (`tab('buero')`). Der Alpha-Check macht das schon.
+- **N40 Trainerstab-Bild.** „Die Trainer sehen aus, als würden sie gelbe Boxhandschuhe tragen.“ Gemeint ist `bilder/kacheln/stab.webp`. Bitte neu erzeugen: zwei Trainer mit Klemmbrett und Pfeife, Hände frei oder mit Stift, keine Handschuhe. Bis dahin zeigt die Kachel die Zeichnung (`stab` aus `KACHELBILDER` nehmen).
+- **N41 „Medizin“ statt „Ärzte“.** „Ärzte in medizinische Abteilung umbenennen (ist zu lang, dann anders, Ärzte klingt aber doof).“ Kachel und Titel heißen „Medizin“. Die interne Ansicht `aerzte` darf bleiben.
+- **N42 Fans mit mehr als einem Schal.** „Fans braucht mehr als einen Schal, im Zweifel ein anderes Modell nehmen.“
+  - Die Studie zeichnet jetzt eine Kurve: drei Fans vorn, zwei dahinter, ein hochgehaltener Schal, eine Fahne, eine Faust und Konfetti.
+  - Für das Spiel ein Kachelbild `bilder/kacheln/fans.webp` im Stil der anderen (Kurve mit Fahnen und Schals), sonst diese Zeichnung.
+- **N43 Presse und Zeitung in einer Kachel.** „Presse und Zeitung lieber in einer Kachel?“ Ja.
+  - Die Studie hat eine Kachel „Medien“, freigewordener Platz: Testspiele.
+  - Im Spiel gibt es schon nur die Kachel „Presse“. Sie heißt künftig „Medien“ und führt zu Pressekonferenz, Interviews und Zeitung (Schlagzeilen der Ballwoche, Gerüchteküche). Die Post bleibt eigene Kachel.
+
+### W5c14 Runde 4 (N35 bis N43), Priorität 1, klein
+
+Reihenfolge: N39 (Tag beenden), N35 (Kopf), N41 und N43 (Namen), N37 (Ausblick), N38 (Lizenzweg), N36 (Form), danach die Bilder N40 und N42. Die Studie zeigt den gewünschten Stand für den Kopf, den Ausblick und die Kacheln.
