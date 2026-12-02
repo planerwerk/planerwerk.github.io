@@ -194,6 +194,142 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinte);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:5}
 .toast.zu{opacity:1}
 @media (prefers-reduced-motion:reduce){.anpassen .kachel{animation:none}.kachel,.weiter{transition:none}}
+
+/* Bildschirme C und D (K35d §6): gemeinsamer Kopf */
+.ckopf{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;height:64px}
+.ckopf h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:28px}
+.kzs{display:flex;gap:8px;justify-content:center;min-width:0}
+.kz{display:flex;align-items:center;gap:7px;background:#fff;border:3px solid var(--tinte);border-radius:12px;padding:3px 10px;height:52px;font-size:11px;font-weight:900;color:var(--tinte2);white-space:nowrap}
+.kz svg{width:32px;height:32px;flex:0 0 auto}
+.kz>span{display:block}.kz b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px;color:var(--tinte);line-height:1}
+.kz .balken{display:block;width:84px;height:8px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff;margin-top:3px}
+.kz .balken span{display:block;height:100%;background:var(--gruen)}
+.ckopf .knoepfe{display:flex;gap:8px}
+.ckopf .knoepfe .knopf{height:52px;padding:6px 12px}
+.knopf .zahl{background:var(--rot);color:#fff;font-family:var(--f-display);font-size:13px;border:2px solid var(--tinte);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
+
+/* Bildschirm C: Transfermarkt */
+.filter{display:flex;gap:16px;align-items:end;padding:8px 12px;margin-top:10px}
+.fgr{display:grid;gap:3px}
+.fgr>span{font-size:10px;font-weight:900;color:var(--tinte2);text-transform:uppercase;letter-spacing:.08em}
+.chips{display:flex;gap:5px}
+.chips button{border:2px solid var(--tinte);border-radius:999px;background:#fff;padding:3px 10px;font-weight:900;font-size:12px;display:flex;align-items:center;gap:4px;white-space:nowrap;height:30px}
+.chips button svg{width:18px;height:14px}
+.chips button[aria-pressed="true"]{background:var(--signal)}
+.minifeld{display:grid;grid-template-columns:18% 28% 27% 27%;width:210px;height:30px;border:2px solid var(--tinte);border-radius:8px;overflow:hidden;background:var(--rasen)}
+.minifeld button{border:none;border-right:2px dashed rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:900;font-size:11px;padding:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.minifeld button:last-child{border-right:none}
+.minifeld button[aria-pressed="true"]{background:var(--signal);color:var(--tinte);text-shadow:none}
+.suche{margin-left:auto;display:flex;gap:6px;align-items:center}
+.suche input{border:2px solid var(--tinte);border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;width:150px;height:30px}
+.leer-knopf{white-space:nowrap;border:2px solid var(--tinte);border-radius:999px;background:#fff;font-weight:900;font-size:12px;padding:3px 10px;height:30px}
+.tmitte{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:10px;height:540px}
+.markt{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.markt .reiter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-bottom:2px solid var(--linie)}
+.markt .reiter b{font-family:var(--f-display);font-weight:400;font-size:17px}
+.raster-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;gap:10px;padding:10px;overflow:auto;align-content:start}
+.raster-k.liste-an{grid-template-columns:1fr;gap:4px}
+.skarte{position:relative;border:3px solid var(--tinte);border-radius:12px;background:var(--papier);box-shadow:0 3px 0 var(--tinte);padding:0 0 7px;display:grid;justify-items:center;text-align:center;gap:3px;overflow:hidden;font:inherit}
+.skarte[aria-pressed="true"]{box-shadow:0 0 0 4px var(--signal),0 3px 0 var(--tinte)}
+.skarte .band{width:100%;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#fff;font-weight:900;font-size:11px;border-bottom:2px solid var(--tinte)}
+.skarte .band.TW{background:#c98a1b}.skarte .band.AB{background:var(--blau)}.skarte .band.MF{background:var(--gruen)}.skarte .band.ST{background:var(--rot)}
+.skarte .foto{width:66px;height:66px;border:2px solid var(--tinte);border-radius:10px;overflow:hidden;margin-top:6px;background:#e8f1f8}
+.skarte .foto svg{width:100%;height:100%;display:block}
+.skarte .wpk{position:absolute;top:28px;right:6px;width:22px;height:26px;object-fit:contain}
+.skarte .name{font-family:var(--f-display);font-weight:400;font-size:14px;line-height:1.05;padding:0 4px;min-height:30px;display:grid;align-items:center}
+.skarte .kl{font-size:11px;font-weight:800;color:var(--tinte2)}
+.skarte .beob{position:absolute;top:28px;left:6px;width:20px;height:20px}
+.stern{font-size:14px;letter-spacing:-1px;line-height:1}
+.stern i{font-style:normal;color:#d5dde6}.stern i.v{color:#f0a800}.stern i.h{color:#f0a800;opacity:.4}
+.preis{display:inline-block;background:var(--orange2);border:2px solid var(--tinte);border-radius:4px 10px 10px 4px;padding:0 8px 0 13px;font-weight:900;font-size:12px;position:relative}
+.preis::before{content:"";position:absolute;left:4px;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#fff;border:1px solid var(--tinte)}
+.staerken{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:0 4px}
+.staerken span{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:900;background:#eef3f8;border:1px solid var(--linie);border-radius:6px;padding:0 4px}
+.lzeile{display:grid;grid-template-columns:34px 28px minmax(0,1fr) 46px 110px 70px 80px;gap:8px;align-items:center;border:2px solid var(--linie);border-radius:8px;background:#fff;padding:3px 8px;text-align:left;font:inherit;font-size:13px;font-weight:700}
+.lzeile[aria-pressed="true"]{border-color:var(--signal2);background:#fff6d6}
+.lzeile svg,.lzeile img{width:26px;height:26px}
+.akte{position:relative;background:#f2d79b;border:3px solid var(--tinte);border-radius:14px;box-shadow:0 4px 0 var(--tinte);padding:12px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;overflow:hidden}
+.akte .reiterchen{position:absolute;top:0;right:22px;background:#e6bf66;border:3px solid var(--tinte);border-top:none;border-radius:0 0 8px 8px;padding:1px 12px;font-weight:900;font-size:10px;letter-spacing:.14em}
+.akte .kopfteil{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.akte .bildklemme{position:relative;width:92px;height:100px;background:#fff;border:2px solid var(--tinte);padding:4px 4px 12px;transform:rotate(-3deg);box-shadow:2px 3px 0 rgba(35,49,74,.35)}
+.akte .bildklemme svg.f{width:100%;height:100%;display:block}
+.akte .bildklemme svg.klammer{position:absolute;top:-12px;left:30px;width:16px;height:30px}
+.akte h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:21px;line-height:1.05}
+.akte .verein{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px;margin-top:3px}
+.akte .verein img,.akte .verein svg{width:22px;height:26px;object-fit:contain}
+.notiz{background:#fffdf3;border:2px solid var(--tinte);padding:8px 10px;font-family:var(--f-hand);font-size:16px;line-height:1.25;transform:rotate(1deg);background-image:repeating-linear-gradient(transparent 0 19px,#cfe0ef 19px 20px)}
+.notiz small{display:block;font-family:var(--f-text);font-size:10px;font-weight:900;color:var(--tinte2);letter-spacing:.08em}
+.fakten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start}
+.fakt{background:#fff;border:2px solid var(--tinte);border-radius:10px;display:grid;justify-items:center;gap:1px;padding:5px 2px;text-align:center;font-size:10px;font-weight:900;color:var(--tinte2)}
+.fakt svg{width:28px;height:26px}
+.fakt b{font-family:var(--f-display);font-weight:400;font-size:14px;color:var(--tinte)}
+.akte .aktion{display:grid;grid-template-columns:1fr auto;gap:8px}
+.gross{background:var(--signal);border:3px solid var(--tinte);border-radius:12px;box-shadow:0 4px 0 var(--tinte);font-family:var(--f-display);font-size:19px;padding:8px 10px}
+.akte .mehr{grid-column:1/-1;justify-self:center;background:none;border:none;font-weight:900;font-size:12px;text-decoration:underline;color:var(--tinte2)}
+
+/* Fenster über einem Bildschirm (Verhandlung, Bauantrag) */
+.decke{position:absolute;inset:0;background:rgba(35,49,74,.45);display:grid;place-items:center;z-index:5}
+.decke[hidden]{display:none}
+.fenster{width:680px;max-height:690px;background:var(--papier);border:3px solid var(--tinte);border-radius:16px;box-shadow:0 6px 0 var(--tinte);padding:14px 16px;display:grid;gap:10px}
+.fenster h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:24px;display:flex;align-items:center;gap:10px}
+.fenster .zu{margin-left:auto;border:3px solid var(--tinte);border-radius:10px;background:#fff;width:36px;height:36px;font-weight:900}
+.tisch{display:grid;grid-template-columns:120px 1fr 120px;gap:12px;align-items:center}
+.person{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:900;color:var(--tinte2);text-align:center}
+.person svg{width:96px;height:96px;border:3px solid var(--tinte);border-radius:14px;background:#e8f1f8}
+.blase{position:relative;background:#fff;border:3px solid var(--tinte);border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;min-height:64px;display:grid;align-items:center}
+.blase::before{content:"";position:absolute;left:-12px;top:22px;border:9px solid transparent;border-right-color:var(--tinte)}
+.laune{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;font-weight:900}
+.laune .balken{height:12px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff}
+.laune .balken span{display:block;height:100%;transition:width .3s,background .3s}
+.gebot{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--linie);border-radius:12px;padding:8px 12px}
+.gebot input[type=range]{width:100%;accent-color:var(--signal2)}
+.gebot output{font-family:var(--f-display);font-size:22px;min-width:110px;text-align:right}
+.fknoepfe{display:flex;gap:10px;justify-content:flex-end}
+.fknoepfe .knopf{height:46px}
+.ergebnis{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.ergebnis svg{width:120px;height:96px}
+.ergebnis b{font-family:var(--f-display);font-weight:400;font-size:22px;display:block}
+
+/* Bildschirm D: Stadion */
+.smitte{display:grid;grid-template-columns:770px minmax(0,1fr);gap:12px;margin-top:10px;height:622px}
+.stadionbild{position:relative;overflow:hidden;padding:0;background:linear-gradient(#bfe3f7,#e8f5fb 34%,#cfe8c4 35%,#b6dba5)}
+.stadionbild svg{width:100%;height:100%;display:block}
+.stadionbild .teil{cursor:pointer}
+.stadionbild .teil:hover .rand,.stadionbild .teil.an .rand{stroke:var(--signal);stroke-width:5}
+.stadionbild .reiter2{position:absolute;top:8px;left:10px;display:flex;gap:6px}
+.stadionbild .legende{position:absolute;right:10px;top:8px;background:rgba(255,253,246,.92);border:2px solid var(--tinte);border-radius:10px;padding:3px 10px;font-size:12px;font-weight:800}
+.bauplan{padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;overflow:hidden}
+.bauplan h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.projekte{display:grid;grid-template-columns:1fr;gap:9px;overflow:auto;align-content:start;padding:2px 2px 6px}
+.projekt{position:relative;border:3px solid var(--tinte);border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--tinte);padding:6px 8px;display:grid;grid-template-columns:72px 1fr;gap:3px 10px;align-items:center;text-align:left;font:inherit}
+.projekt .pb{grid-row:span 2;width:72px;height:54px;border:2px solid var(--tinte);border-radius:8px;background:#eef6fb;display:grid;place-items:center;overflow:hidden}
+.projekt .pb svg{width:64px;height:48px}
+.projekt b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05}
+.projekt .werte{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:900}
+.projekt .werte span{display:flex;align-items:center;gap:3px;background:#eef3f8;border-radius:6px;padding:1px 6px}
+.projekt .werte svg{width:14px;height:14px}
+.projekt.fertig{background:#e9f7ee}
+.projekt.fertig::after{content:"✓ fertig";position:absolute;top:6px;right:8px;font-size:11px;font-weight:900;color:var(--gruen)}
+.projekt.laeuft{background:#fff6d6}
+.projekt .fort{grid-column:2;height:8px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff}
+.projekt .fort span{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--signal) 0 6px,var(--tinte) 6px 9px)}
+.projekt.an{box-shadow:0 0 0 4px var(--signal),0 3px 0 var(--tinte)}
+.vn{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:8px;text-align:center;font-size:11px;font-weight:900;color:var(--tinte2)}
+.vn svg{width:100%;height:112px;border:2px solid var(--tinte);border-radius:10px;background:linear-gradient(#cfe9f8,#eaf6fb 45%,#cfe8c4 46%)}
+.vn .pfeil{font-family:var(--f-display);font-size:30px;color:var(--tinte)}
+.antraggitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ablock{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:7px 10px;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;font-size:12px;font-weight:700}
+.ablock svg{width:28px;height:28px;grid-row:span 2}
+.ablock b{font-size:13px;font-weight:900}
+.ablock.warn{border-color:var(--orange)}
+.geldbalken{grid-column:2;display:flex;height:12px;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;background:#fff}
+.geldbalken span:first-child{background:var(--rot)}
+.geldbalken span:last-child{background:var(--gruen)}
+.zeitstrahl{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:6px;align-items:center;font-size:12px;font-weight:900;background:#fff;border:2px solid var(--linie);border-radius:12px;padding:8px 10px}
+.zeitstrahl .p{display:grid;justify-items:center;gap:2px;text-align:center}
+.zeitstrahl .p i{width:18px;height:18px;border-radius:50%;border:3px solid var(--tinte);background:var(--signal)}
+.zeitstrahl .p small{font-size:10px;color:var(--tinte2)}
+.zeitstrahl .l{height:4px;background:repeating-linear-gradient(90deg,var(--tinte) 0 8px,transparent 8px 12px)}
 </style>
 
 <div class="huelle">
@@ -276,8 +412,58 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+
+  <!-- Bildschirm C: Transfermarkt (K35d §6.1) -->
+  <section class="schirm" id="schirmC" aria-label="Transfermarkt" hidden>
+    <div class="ckopf">
+      <button type="button" class="zurueck" data-zurueck>◀ Büro</button>
+      <h1>Transfermarkt</h1>
+      <div class="kzs">
+        <div class="kz" title="Das Sommer-Transferfenster schließt am 1. September"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="#fff" stroke="#23314a" stroke-width="3"/><path d="M16 9v8l6 4" fill="none" stroke="#e2483d" stroke-width="3" stroke-linecap="round"/><path d="M11 3h10" stroke="#23314a" stroke-width="3" stroke-linecap="round"/></svg><span>Fenster offen<b>noch 15 Tage</b></span></div>
+        <div class="kz" title="Was du für Ablösen ausgeben darfst"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#8a5a2b" stroke="#23314a" stroke-width="3"/><path d="M3 13h26" stroke="#23314a" stroke-width="2"/><rect x="20" y="15" width="9" height="7" rx="2" fill="#f7b04f" stroke="#23314a" stroke-width="2"/></svg><span>Budget<b id="tmBudget">6,0 Mio €</b><span class="balken"><span id="tmBudgetBalken" style="width:100%"></span></span></span></div>
+        <div class="kz" title="Spieler im Kader, höchstens 36"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9l6-5h2q2 3 4 0h2l6 5-3 5-3-2v16H12V12l-3 2z" fill="#2e9e57" stroke="#23314a" stroke-width="2.4"/></svg><span>Kader<b>28 / 36</b></span></div>
+      </div>
+      <div class="knoepfe"><button type="button" class="knopf" id="tmBeobKnopf">Beobachtet <span class="zahl" id="tmBeobZahl">1</span></button><button type="button" class="knopf" data-folgt="Suchauftrag">Suchauftrag</button></div>
+    </div>
+    <div class="kasten filter" role="group" aria-label="Filter">
+      <div class="fgr"><span>Position</span><div class="minifeld" id="fPos"><button type="button" data-v="TW" aria-pressed="false">TW</button><button type="button" data-v="AB" aria-pressed="false">Abwehr</button><button type="button" data-v="MF" aria-pressed="false">Mitte</button><button type="button" data-v="ST" aria-pressed="false">Sturm</button></div></div>
+      <div class="fgr"><span>Preis</span><div class="chips" id="fPreis"><button type="button" data-v="1" aria-pressed="false">bis 1 Mio</button><button type="button" data-v="3" aria-pressed="false">bis 3 Mio</button><button type="button" data-v="6" aria-pressed="false">bis 6 Mio</button></div></div>
+      <div class="fgr"><span>Alter</span><div class="chips" id="fAlter"><button type="button" data-v="jung" aria-pressed="false">jung</button><button type="button" data-v="beste" aria-pressed="false">beste Jahre</button><button type="button" data-v="alt" aria-pressed="false">erfahren</button></div></div>
+      <div class="fgr"><span>Herkunft</span><div class="chips" id="fHer"><button type="button" data-v="1" aria-pressed="false">1. Liga</button><button type="button" data-v="2" aria-pressed="false">2. Liga</button><button type="button" data-v="0" aria-pressed="false">vereinslos</button></div></div>
+      <div class="suche"><input id="tmSuche" type="search" placeholder="Name oder Verein" aria-label="Suche nach Name oder Verein"><button type="button" class="leer-knopf" id="tmLeeren">Alles zurück</button></div>
+    </div>
+    <div class="tmitte">
+      <div class="kasten markt">
+        <div class="reiter"><b id="tmTreffer">18 Spieler</b><div class="chips" id="tmSort" role="group" aria-label="Sortieren"><button type="button" data-v="st" aria-pressed="true">★ Stärke</button><button type="button" data-v="preis" aria-pressed="false">€ Preis</button><button type="button" data-v="alter" aria-pressed="false">Alter</button></div><div class="chips" role="group" aria-label="Ansicht"><button type="button" id="tmKarten" aria-pressed="true">Karten</button><button type="button" id="tmListe" aria-pressed="false">Liste</button></div></div>
+        <div class="raster-k" id="tmRaster"></div>
+      </div>
+      <div class="akte" id="tmAkte" aria-live="polite"></div>
+    </div>
+    <div class="decke" id="tmDecke" hidden><div class="fenster" id="tmFenster" role="dialog" aria-modal="true" aria-labelledby="tmFTitel"></div></div>
+  </section>
+
+  <!-- Bildschirm D: Stadion (K35d §6.2) -->
+  <section class="schirm" id="schirmD" aria-label="Stadion" hidden>
+    <div class="ckopf">
+      <button type="button" class="zurueck" data-zurueck>◀ Büro</button>
+      <h1>Stadion</h1>
+      <div class="kzs">
+        <div class="kz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M7 26V14h18v12M7 19h18" fill="none" stroke="#23314a" stroke-width="3"/><path d="M9 14v-3h4v3M19 14v-3h4v3" fill="#2e9e57" stroke="#23314a" stroke-width="2"/></svg><span>Plätze<b id="stPlaetze">30.000</b></span></div>
+        <div class="kz" title="Im Schnitt sind 82 % der Plätze belegt"><span>Auslastung<b>82 %</b><span class="balken"><span style="width:82%"></span></span></span></div>
+        <div class="kz"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="18" r="9" fill="#f7b04f" stroke="#23314a" stroke-width="2.5"/><circle cx="20" cy="13" r="9" fill="#ffd36b" stroke="#23314a" stroke-width="2.5"/><path d="M20 8v10M17 10h5" stroke="#23314a" stroke-width="2"/></svg><span>je Heimspiel<b>610 Tsd €</b></span></div>
+        <div class="kz"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#5cc77f" stroke="#23314a" stroke-width="2.5"/><circle cx="11" cy="13" r="2" fill="#23314a"/><circle cx="21" cy="13" r="2" fill="#23314a"/><path d="M10 19q6 6 12 0" fill="none" stroke="#23314a" stroke-width="2.5" stroke-linecap="round"/></svg><span>Fans<b>gute Stimmung</b></span></div>
+      </div>
+      <div class="knoepfe"><button type="button" class="knopf" aria-pressed="true">Stadion</button><button type="button" class="knopf" data-folgt="Vereinsgelände">Gelände</button></div>
+    </div>
+    <div class="smitte">
+      <div class="kasten stadionbild" id="stBild"></div>
+      <div class="kasten bauplan"><h2>Bauplan <span class="klein">Klick auf ein Projekt oder ins Bild</span></h2><div class="projekte" id="stProjekte"></div></div>
+    </div>
+    <div class="decke" id="stDecke" hidden><div class="fenster" id="stFenster" role="dialog" aria-modal="true" aria-labelledby="stFTitel"></div></div>
+  </section>
+
   </div></div>
-  <p class="fuss">Look-Studie: jede Ansicht passt auf einen Bildschirm (1280×720). Beispielwerte aus dem Spielstand VfL Wolfsburg 2026/27. Kacheln mit „Kachelwand anpassen“ verschieben oder in den Papierkorb ziehen.</p>
+  <p class="fuss">Look-Studie: jede Ansicht passt auf einen Bildschirm (1280×720). Beispielwerte aus dem Spielstand VfL Wolfsburg 2026/27. Aufstellung, Taktik, Transfers und Stadion öffnen eigene Bildschirme. Kacheln mit „Kachelwand anpassen“ verschieben oder in den Papierkorb ziehen.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -337,7 +523,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     presse:['Medien','g-medien']};
   const GESPERRT={vertraege:'B-Lizenz',sponsoren:'B-Lizenz',testspiele:'C-Lizenz'};
   const EXTRA={transfers:{band:'Fenster offen bis 1.9.'},presse:{zahl:1}};
-  const START={raster:['kader','aufstellung','taktik','training','kabine','stab','medizin','tabelle','spielplan','pokal','statistik','nachwuchs','fans','presse','transfers','finanzen','stadion','vorstand','sponsoren','vertraege','testspiele'],vorrat:['europa']};
+  const START={raster:['kader','aufstellung','taktik','training','kabine','stab','medizin','tabelle','spielplan','pokal','statistik','fans','presse','transfers','finanzen','stadion','vorstand','sponsoren','vertraege','testspiele'],vorrat:['europa','nachwuchs']};
   let lage=lies('flutlicht-bildschirme-wand')||JSON.parse(JSON.stringify(START));
   const bild=id=>BILDER[id]?`<img src="${BILDER[id]}" alt="">`:`<svg viewBox="0 0 64 44" aria-hidden="true">${I[id]||''}</svg>`;
   function kachel(id){const [n,g]=KACHELN[id],zu=GESPERRT[id],x=EXTRA[id]||{};
@@ -350,6 +536,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   raster.addEventListener('click',e=>{const k=e.target.closest('.kachel');if(!k||anpassen)return;const id=k.dataset.id;
     if(GESPERRT[id]){melde(`${KACHELN[id][0]}: macht der Stab, bis du die ${GESPERRT[id]} hast`);return;}
     if(id==='aufstellung'||id==='taktik'){zeige('B');return;}
+    if(id==='transfers'){zeige('C');return;}
+    if(id==='stadion'){zeige('D');return;}
     melde(`${KACHELN[id][0]}: dieser Bildschirm folgt in der nächsten Studie`);});
   // Anpassen: ziehen, tauschen, wegwerfen, aus dem Vorrat holen
   $('anpassen').addEventListener('click',()=>{anpassen=!anpassen;$('anpassen').setAttribute('aria-pressed',String(anpassen));raster.classList.toggle('anpassen',anpassen);zeichneWand();melde(anpassen?'Kacheln ziehen: tauschen, in den Papierkorb, aus der Leiste holen':'Kachelwand gespeichert');});
@@ -468,11 +656,206 @@ button{font:inherit;color:inherit;cursor:pointer}
   function zeichneAlles(){zeichneListe();zeichneFeld();staerke();schuetzen();}
   zeichneAlles();
 
+
+  // ---------- gemeinsame Helfer für C und D ----------
+  const tmHash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
+  const HAUT=['#f2c9a0','#e0ac7e','#c68a5e','#8d5a3b','#f6d7b8'],HAAR=['#3a2a1d','#6b4226','#d9a441','#1c1c1c','#a0522d','#7a7a7a'];
+  function kopfBild(n,hemd,klasse){const h=tmHash(n),hs=HAUT[h%5],hr=HAAR[(h>>3)%6],fr=(h>>6)%3,bart=(h>>9)%4===0;
+    const haar=fr===0?`<path d="M19 27q0-15 13-15t13 15q-3-7-13-7t-13 7z" fill="${hr}" stroke="#23314a" stroke-width="1.5"/>`:fr===1?`<path d="M18 29q-2-18 14-18t14 18l-3-8q-11 4-22 0z" fill="${hr}" stroke="#23314a" stroke-width="1.5"/>`:`<path d="M21 21q2-8 11-8t11 8q-11-3-22 0z" fill="${hr}" stroke="#23314a" stroke-width="1.5"/>`;
+    return `<svg ${klasse?`class="${klasse}"`:''} viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#e8f1f8"/><path d="M8 64q2-17 24-17t24 17z" fill="${hemd}" stroke="#23314a" stroke-width="2"/><rect x="27" y="40" width="10" height="9" fill="${hs}" stroke="#23314a" stroke-width="2"/><ellipse cx="32" cy="30" rx="13" ry="15" fill="${hs}" stroke="#23314a" stroke-width="2"/>${haar}${bart?`<path d="M21 34q11 14 22 0q-2 9-11 9t-11-9z" fill="${hr}" opacity=".85"/>`:''}<circle cx="27" cy="30" r="1.8" fill="#23314a"/><circle cx="37" cy="30" r="1.8" fill="#23314a"/><path d="M28 38q4 3 8 0" fill="none" stroke="#23314a" stroke-width="1.6" stroke-linecap="round"/></svg>`;}
+  function wpBild(sh,col,px){if(typeof WAPPEN!=='undefined'&&WAPPEN[sh])return `<img class="wpk" src="${WAPPEN[sh]}" alt="" style="width:${px}px;height:${Math.round(px*1.15)}px">`;
+    if(!sh)return `<svg class="wpk" viewBox="0 0 58 66" style="width:${px}px;height:${Math.round(px*1.15)}px" aria-hidden="true"><path d="M4 4h50v26c0 18-12 28-25 33C16 58 4 48 4 30z" fill="#fff" stroke="#23314a" stroke-width="3" stroke-dasharray="6 4"/></svg>`;
+    return `<svg class="wpk" viewBox="0 0 58 66" style="width:${px}px;height:${Math.round(px*1.15)}px" aria-hidden="true"><path d="M4 4h50v26c0 18-12 28-25 33C16 58 4 48 4 30z" fill="${col}" stroke="#23314a" stroke-width="3"/><text x="29" y="40" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="15" fill="#fff">${sh}</text></svg>`;}
+  const mio=x=>x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' Mio €';
+  const gesichtLaune=(w,gr)=>{const m=w>66?'M22 40q10 8 20 0':w>33?'M22 41h20':'M22 44q10-8 20 0',b=w>66?'M16 22l10 2M38 24l10-2':w>33?'M16 23h10M38 23h10':'M16 20l10 5M38 25l10-5',f=w>66?'#5cc77f':w>33?'#f7b04f':'#f07a6e';
+    return `<svg viewBox="0 0 64 64" width="${gr}" height="${gr}" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="${f}" stroke="#23314a" stroke-width="3"/><path d="${b}" stroke="#23314a" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="30" r="3" fill="#23314a"/><circle cx="42" cy="30" r="3" fill="#23314a"/><path d="${m}" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round"/></svg>`;};
+  document.querySelectorAll('[data-folgt]').forEach(b=>b.addEventListener('click',()=>melde(`${b.dataset.folgt}: kommt in einer späteren Studie`)));
+
+  // ---------- Bildschirm C: Transfermarkt (K35d §6.1) ----------
+  // Beispielwerte aus dem Spiel (Stand d755a57): Name, Position, Alter, Verein, Stärke, Marktwert, Vertragsjahre; die Zahlen sind nur Muster
+  const TM=[
+    ['Leopold Zingerle','TW',32,'RB Leipzig','RBL','#dd0741',1,76,0.8,2,['reflexe','ruhe']],
+    ['Dan-Axel Zagadou','AB',27,'VfB Stuttgart','VFB','#e32219',1,80,3.8,1,['zwk','kopf']],
+    ['Willi Orbán','AB',33,'RB Leipzig','RBL','#dd0741',1,78,5.0,1,['kopf','fuehrung']],
+    ['Ramy Bensebaini','AB',31,'Borussia Dortmund','BVB','#fde100',1,76,7.0,1,['zwk','pass']],
+    ['Rihito Yamamoto','MF',24,'SC Freiburg','SCF','#c8102e',1,79,7.0,2,['pass','tempo']],
+    ['Atakan Karazor','MF',29,'VfB Stuttgart','VFB','#e32219',1,77,5.0,2,['zwk','lauf']],
+    ['Sōta Kawasaki','MF',24,'1. FSV Mainz 05','M05','#ed1c24',1,76,2.1,2,['pass','lauf']],
+    ['Kevin Stöger','MF',32,'Borussia Mönchengladbach','BMG','#1c1c1c',1,75,1.8,1,['pass','standard']],
+    ['Shūto Machino','ST',26,'Borussia Mönchengladbach','BMG','#1c1c1c',1,76,3.0,3,['tempo','abschluss']],
+    ['Michael Gregoritsch','ST',32,'FC Augsburg','FCA','#ba3733',1,75,1.5,1,['kopf','abschluss']],
+    ['Marin Ljubičić','ST',24,'1. FC Union Berlin','FCU','#d4011d',1,74,2.0,3,['abschluss','zwk']],
+    ['Maxwell Gyamfi','AB',26,'1. FC Kaiserslautern','FCK','#c8102e',2,74,1.2,4,['tempo','zwk']],
+    ['Tomoya Andō','AB',27,'FC St. Pauli','STP','#6b4226',2,72,2.5,3,['pass','ruhe']],
+    ['Jonas Meffert','MF',31,'Holstein Kiel','KSV','#0b4ea2',2,73,0.7,2,['fuehrung','pass']],
+    ['Mathias Pereira Lage','MF',29,'FC St. Pauli','STP','#6b4226',2,71,2.0,2,['tempo','standard']],
+    ['Gustaf Nilsson','ST',29,'Hertha BSC','BSC','#005ca9',2,73,1.8,1,['kopf','abschluss']],
+    ['Kenta Krüger','AB',29,'vereinslos','','#98a7bd',0,72,0,0,['zwk','ruhe']],
+    ['Can Hadžić','MF',27,'vereinslos','','#98a7bd',0,72,0,0,['lauf','pass']]
+  ].map(([n,pos,alter,verein,sh,col,lg,st,preis,ct,staerken],i)=>({id:i,n,pos,alter,verein,sh,col,lg,st,preis,ct,staerken,interesse:['ja','vielleicht','nein'][tmHash(n)%3===2&&lg===1?2:tmHash(n)%3===1?1:0]}));
+  const ST_NAME={reflexe:'Reflexe',ruhe:'Ruhe',zwk:'Zweikampf',kopf:'Kopfball',fuehrung:'Führung',pass:'Passspiel',tempo:'Tempo',lauf:'Laufstark',standard:'Standards',abschluss:'Abschluss'};
+  const ST_ICON={reflexe:'<path d="M3 11q1-8 5-8t5 8z" fill="#f7b04f" stroke="#23314a" stroke-width="1.5"/>',ruhe:'<circle cx="8" cy="8" r="5" fill="none" stroke="#23314a" stroke-width="2"/>',zwk:'<path d="M3 13l4-10h2l4 10z" fill="#62adf0" stroke="#23314a" stroke-width="1.5"/>',kopf:'<circle cx="7" cy="9" r="4" fill="#f2c9a0" stroke="#23314a" stroke-width="1.5"/><circle cx="12" cy="4" r="2.5" fill="#fff" stroke="#23314a" stroke-width="1.5"/>',
+    fuehrung:'<path d="M3 13V3l10 3-10 3" fill="#e2483d" stroke="#23314a" stroke-width="1.5"/>',pass:'<path d="M2 12q6-10 12-6M10 4l4 2-2 4" fill="none" stroke="#23314a" stroke-width="2"/>',tempo:'<path d="M9 1L3 9h4l-1 6 6-9H8z" fill="#ffc531" stroke="#23314a" stroke-width="1.3"/>',lauf:'<path d="M2 12h12M5 8h9M8 4h6" stroke="#23314a" stroke-width="2"/>',standard:'<circle cx="8" cy="8" r="5" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M8 5l2 2-1 3H7L6 7z" fill="#23314a"/>',abschluss:'<circle cx="8" cy="8" r="6" fill="none" stroke="#e2483d" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#e2483d"/>'};
+  const stIcon=k=>`<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">${ST_ICON[k]}</svg>`;
+  const sterne=st=>{const lo=Math.max(1,Math.min(5,Math.round((st-3-62)/4))),hi=Math.max(lo,Math.min(5,Math.round((st+3-62)/4)));let s='';for(let i=1;i<=5;i++)s+=`<i class="${i<=lo?'v':i<=hi?'h':''}">★</i>`;return `<span class="stern" title="geschätzt ${lo===hi?lo:lo+' bis '+hi} von 5 Sternen">${s}</span>`;};
+  const preisText=p=>p.lg===0?'ablösefrei':'ca. '+mio(p.preis);
+  const tmF={pos:null,preis:null,alter:null,her:null,q:'',sort:'st',liste:false};let tmWahl=1,tmBudget=6.0;const tmBeob=new Set([1]);const tmErledigt={};
+  function tmPasst(p){if(tmF.pos&&p.pos!==tmF.pos)return false;if(tmF.preis&&p.preis>+tmF.preis)return false;
+    if(tmF.alter==='jung'&&p.alter>21||tmF.alter==='beste'&&(p.alter<22||p.alter>29)||tmF.alter==='alt'&&p.alter<30)return false;
+    if(tmF.her!=null&&String(p.lg)!==tmF.her)return false;const q=tmF.q.trim().toLowerCase();return !q||p.n.toLowerCase().includes(q)||p.verein.toLowerCase().includes(q);}
+  function tmZeichne(){const l=TM.filter(tmPasst).sort((a,b)=>tmF.sort==='preis'?a.preis-b.preis:tmF.sort==='alter'?a.alter-b.alter:b.st-a.st);
+    $('tmTreffer').textContent=`${l.length} ${l.length===1?'Spieler':'Spieler'}`;const r=$('tmRaster');r.classList.toggle('liste-an',tmF.liste);
+    r.innerHTML=!l.length?'<p class="klein" style="grid-column:1/-1;text-align:center;padding:30px">Keiner passt. Nimm einen Filter weg.</p>':l.map(p=>tmF.liste
+      ?`<button type="button" class="lzeile" data-id="${p.id}" aria-pressed="${p.id===tmWahl}"><span class="pos ${p.pos}">${p.pos}</span>${wpBild(p.sh,p.col,22)}<b>${p.n}</b><span>${p.alter} J.</span>${sterne(p.st)}<span>${p.lg?p.lg+'. Liga':'frei'}</span><span class="preis">${p.lg?mio(p.preis):'frei'}</span></button>`
+      :`<button type="button" class="skarte" data-id="${p.id}" aria-pressed="${p.id===tmWahl}" aria-label="${p.n}, ${p.pos}, ${p.alter} Jahre, ${p.verein}, ${preisText(p)}"><span class="band ${p.pos}"><span>${p.pos}</span><span>${p.alter} J.</span></span>${wpBild(p.sh,p.col,22)}${tmBeob.has(p.id)?'<svg class="beob" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10q9-9 18 0q-9 9-18 0z" fill="#fff" stroke="#23314a" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="#23314a"/></svg>':''}<span class="foto">${kopfBild(p.n,p.col)}</span><span class="name">${p.n}</span>${sterne(p.st)}<span class="staerken">${p.staerken.map(k=>`<span>${stIcon(k)}${ST_NAME[k]}</span>`).join('')}</span><span class="preis">${tmErledigt[p.id]?'✓ einig':preisText(p)}</span></button>`).join('');
+    tmAkte();}
+  const INTERESSE={ja:['würde kommen',90],vielleicht:['überlegt',50],nein:['will bleiben',15]};
+  function tmNotiz(p){const s={reflexe:'Starke Reflexe auf der Linie.',ruhe:'Bleibt ruhig, macht kaum Fehler.',zwk:'Gewinnt fast jeden Zweikampf.',kopf:'Bei hohen Bällen kaum zu stoppen.',fuehrung:'Ein Anführer, die Mitspieler hören auf ihn.',pass:'Spielt kluge Pässe in die Tiefe.',tempo:'Richtig schnell, auch mit Ball.',lauf:'Läuft unermüdlich, 90 Minuten lang.',standard:'Gefährlich bei Ecken und Freistößen.',abschluss:'Trifft, wenn er eine Chance bekommt.'}[p.staerken[0]];
+    const lage=p.lg===0?'Ohne Verein: keine Ablöse, will aber ein gutes Handgeld.':p.ct===1?'Vertrag läuft 2027 aus, darum günstiger als sonst.':p.alter>=31?'Viel Erfahrung, das Tempo lässt langsam nach.':p.interesse==='nein'?'Fühlt sich wohl, wird schwer zu holen.':'Würde den nächsten Schritt gern bei uns machen.';return s+' '+lage;}
+  function tmAkte(){const p=TM[tmWahl],a=$('tmAkte');if(!p){a.innerHTML='';return;}const [it,iw]=INTERESSE[p.interesse];
+    a.innerHTML=`<span class="reiterchen">AKTE</span>
+      <div class="kopfteil"><div class="bildklemme">${kopfBild(p.n,p.col,'f')}<svg class="klammer" viewBox="0 0 16 30" aria-hidden="true"><path d="M5 28V6q0-4 3-4t3 4v18q0 3-2 3t-2-3V8" fill="none" stroke="#6b7c96" stroke-width="2.5"/></svg></div>
+        <div><span class="pos ${p.pos}" style="display:inline-block;padding:1px 6px">${p.pos}</span><h2>${p.n}</h2><div class="verein">${wpBild(p.sh,p.col,22)}${p.verein}</div>${sterne(p.st)}</div></div>
+      <div class="notiz"><small>NOTIZ DES SCOUTS</small>${tmNotiz(p)}</div>
+      <div class="fakten">
+        <div class="fakt" title="geschätzte Ablöse"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M4 6h12l8 7-8 7H4z" fill="#f7b04f" stroke="#23314a" stroke-width="2"/><circle cx="8" cy="13" r="2" fill="#fff" stroke="#23314a"/></svg>Ablöse<b>${p.lg?mio(p.preis).replace(' Mio €',' Mio'):'frei'}</b></div>
+        <div class="fakt" title="Vertragsende"><svg viewBox="0 0 28 26" aria-hidden="true"><rect x="6" y="2" width="16" height="22" rx="2" fill="#fff" stroke="#23314a" stroke-width="2"/><path d="M10 8h8M10 12h8M10 16h5" stroke="#98a7bd" stroke-width="2"/></svg>Vertrag<b>${p.lg?'bis '+(2026+p.ct):'keiner'}</b></div>
+        <div class="fakt" title="Würde er wechseln?">${gesichtLaune(iw,26)}Wechsel<b>${it}</b></div>
+      </div>
+      <div class="aktion"><button type="button" class="gross" id="tmAngebot">${tmErledigt[p.id]?'✓ Einigung steht':p.lg?'Angebot machen':'Zum Gespräch'}</button><button type="button" class="knopf" id="tmBeob" aria-pressed="${tmBeob.has(p.id)}" title="Auf die Beobachtungsliste">${tmBeob.has(p.id)?'Beobachtet':'Beobachten'}</button>
+        <button type="button" class="mehr" id="tmMehr">ganze Spielerkarte ›</button></div>`;
+    $('tmAngebot').onclick=()=>{if(tmErledigt[p.id]){melde('Mit dem Verein bist du dir schon einig. Als Nächstes käme das Vertragsgespräch.');return;}tmVerhandeln(p);};
+    $('tmBeob').onclick=()=>{tmBeob.has(p.id)?tmBeob.delete(p.id):tmBeob.add(p.id);$('tmBeobZahl').textContent=tmBeob.size;melde(tmBeob.has(p.id)?`${p.n} steht auf deiner Beobachtungsliste. Der Scout meldet sich, wenn sich etwas tut.`:`${p.n} beobachtest du nicht mehr`);tmZeichne();};
+    $('tmMehr').onclick=()=>melde('Die volle Spielerkarte (Leistung, Werte, Verlauf) geht als Fenster auf');}
+  // Angebot als Gespräch: Forderung, Gebot mit Schieber, Laune des Vereins, höchstens drei Runden, am Ende immer ein Ergebnis (Leitlinie 10)
+  function tmVerhandeln(p){const frei=p.lg===0;let ford=frei?Math.round((p.st-60)*0.04*10)/10:Math.round(p.preis*1.15*10)/10,laune=p.interesse==='nein'?55:75,runde=1;const decke=$('tmDecke'),f=$('tmFenster');
+    const chef=frei?p.n:`Sportchef ${p.verein}`;const satz0=frei?`Ich komme gern. Ohne Ablöse, aber ich will ein Handgeld von ${mio(ford)}.`:`${p.n}? Unter ${mio(ford)} geben wir ihn nicht her.`;
+    function bild(text){const wert=Math.min(tmBudget,Math.max(0.1,Math.round(ford*0.85*10)/10));
+      f.innerHTML=`<h2 id="tmFTitel">${frei?'Gespräch':'Angebot'}: ${p.n}<button type="button" class="zu" id="tmZu" aria-label="Schließen">✕</button></h2>
+        <div class="tisch"><div class="person">${frei?kopfBild(p.n,p.col):kopfBild(p.verein+'chef','#34405a')}<span>${chef}</span></div><div class="blase">${text}</div><div class="person">${wpBild(p.sh,p.col,60)}<span>Runde ${runde} von 3</span></div></div>
+        <div class="laune"><span>Laune</span><span class="balken"><span style="width:${laune}%;background:${laune>66?'var(--gruen)':laune>33?'var(--orange2)':'var(--rot)'}"></span></span>${gesichtLaune(laune,30)}</div>
+        <div class="gebot"><span class="klein">Dein ${frei?'Handgeld':'Gebot'}</span><input type="range" id="tmGebot" min="0.1" max="${Math.max(0.2,Math.min(tmBudget,ford*1.3)).toFixed(1)}" step="0.1" value="${wert}" aria-label="Dein Gebot in Millionen Euro"><output id="tmGebotAus">${mio(wert)}</output></div>
+        <div class="laune" style="grid-template-columns:auto 1fr"><span class="klein">Budget danach</span><span id="tmRest" class="klein"></span></div>
+        <div class="fknoepfe"><button type="button" class="knopf" id="tmAbbr">Lieber nicht</button><button type="button" class="gross" id="tmBieten">${frei?'Anbieten':'Bieten'}</button></div>`;
+      const g=$('tmGebot'),aus=()=>{$('tmGebotAus').textContent=mio(+g.value);const r=tmBudget-(+g.value);$('tmRest').textContent=r<0?'reicht nicht':mio(r);};g.oninput=aus;aus();
+      $('tmZu').onclick=$('tmAbbr').onclick=()=>ergebnis('abbruch');$('tmBieten').onclick=()=>bieten(+g.value);decke.hidden=false;g.focus();}
+    function bieten(x){if(x>tmBudget){melde('So viel Budget hast du nicht');return;}const q=x/ford;
+      if(q>=0.97){ford=x;return ergebnis('einig');}
+      if(q>=0.82){laune-=18;}else{laune-=38;}
+      if(laune<=0||runde>=3)return ergebnis('aus');runde++;
+      const neu=Math.round(Math.max(x+0.1,(ford*2+x)/3)*10)/10;ford=neu;
+      bild(q>=0.82?(frei?`Da müssen Sie noch etwas drauflegen. ${mio(ford)}, dann bin ich dabei.`:`Wir kommen Ihnen entgegen: ${mio(ford)}, und er gehört Ihnen.`):(frei?'Das ist zu wenig, so wechsle ich nicht.':`${mio(x)}? Das ist kein ernstes Angebot.`));}
+    function ergebnis(art){const hand='<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 52l24-18 18 6 14-8 26 4 18 16-28 22-20-6-14 8z" fill="#f2c9a0" stroke="#23314a" stroke-width="3"/><path d="M52 40l20 18M60 34l22 18M44 46l18 16" stroke="#23314a" stroke-width="2.5"/></svg>',tuer='<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="38" y="8" width="44" height="80" rx="3" fill="#8a5a2b" stroke="#23314a" stroke-width="3"/><circle cx="72" cy="50" r="3" fill="#ffc531" stroke="#23314a"/><path d="M20 88h80" stroke="#23314a" stroke-width="3"/></svg>';
+      if(art==='einig'){tmErledigt[p.id]=1;if(!frei){tmBudget=Math.round((tmBudget-ford)*10)/10;$('tmBudget').textContent=mio(tmBudget);$('tmBudgetBalken').style.width=Math.max(0,tmBudget/6*100)+'%';}}
+      f.innerHTML=`<h2 id="tmFTitel">${art==='einig'?'Einigung!':art==='aus'?'Gespräch beendet':'Abgebrochen'}</h2>
+        <div class="ergebnis">${art==='einig'?hand:tuer}<div>${art==='einig'?`<b>${frei?p.n+' kommt':p.verein+' sagt ja'}</b>${frei?`Handgeld ${mio(ford)}. Jetzt fehlt nur noch sein Vertrag.`:`Ablöse ${mio(ford)}. Dein Budget: noch ${mio(tmBudget)}. Als Nächstes redet ${p.n.split(' ')[0]} mit dir über den Vertrag.`}`
+          :art==='aus'?`<b>${frei?p.n:p.verein} hat genug</b>Die Laune ist im Keller. In ein paar Wochen kannst du es noch einmal versuchen.`:`<b>Kein Angebot</b>Es ist nichts passiert, ${p.verein==='vereinslos'?p.n:p.verein} weiß nichts davon.`}</div></div>
+        <div class="fknoepfe"><button type="button" class="gross" id="tmOk">Alles klar</button></div>`;
+      $('tmOk').onclick=()=>{decke.hidden=true;tmZeichne();};$('tmOk').focus();}
+    bild(satz0);}
+  const tmFilter=(id,k)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;tmF[k]=tmF[k]===v?null:v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===tmF[k])));tmZeichne();});
+  tmFilter('fPos','pos');tmFilter('fPreis','preis');tmFilter('fAlter','alter');tmFilter('fHer','her');
+  $('tmSuche').addEventListener('input',e=>{tmF.q=e.target.value;tmZeichne();});
+  $('tmLeeren').addEventListener('click',()=>{Object.assign(tmF,{pos:null,preis:null,alter:null,her:null,q:''});$('tmSuche').value='';document.querySelectorAll('#fPos button,#fPreis button,#fAlter button,#fHer button').forEach(x=>x.setAttribute('aria-pressed','false'));tmZeichne();});
+  $('tmSort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tmF.sort=b.dataset.v;$('tmSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tmZeichne();});
+  $('tmKarten').addEventListener('click',()=>{tmF.liste=false;$('tmKarten').setAttribute('aria-pressed','true');$('tmListe').setAttribute('aria-pressed','false');tmZeichne();});
+  $('tmListe').addEventListener('click',()=>{tmF.liste=true;$('tmListe').setAttribute('aria-pressed','true');$('tmKarten').setAttribute('aria-pressed','false');tmZeichne();});
+  $('tmRaster').addEventListener('click',e=>{const k=e.target.closest('[data-id]');if(!k)return;tmWahl=+k.dataset.id;tmZeichne();});
+  $('tmBeobKnopf').addEventListener('click',()=>melde(`Beobachtet: ${[...tmBeob].map(i=>TM[i].n).join(', ')||'niemand'}`));
+  tmZeichne();
+
+  // ---------- Bildschirm D: Stadion (K35d §6.2) ----------
+  // Beispielwerte wie im Spiel: Tribüne +3.000 Plätze 12,0 Mio € 6 Wochen, VIP-Logen 2,5 Mio € 4 Wochen, Dach 15,0 Mio € 20 Wochen, Anzeigetafel, Fanshop, Catering
+  const KONTO=18.4,HEUTE=new Date(2026,7,17),MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const PROJ={
+    nord:{n:'Nordkurve ausbauen',kosten:12.0,wochen:6,wirk:'+3.000 Plätze',zuschuss:1.0,sperre:'Die Nordkurve ist gesperrt: 3.500 Plätze weniger, etwa 3 Heimspiele.',abriss:'Das alte Kurvendach wird abgerissen und höher neu gebaut.',laufend:'Instandhaltung 120 Tsd € im Jahr, Betrieb +3 Tsd € je Heimspiel',vorher:{},nachher:{nordAus:1}},
+    logen:{n:'10 VIP-Logen',kosten:2.5,wochen:4,wirk:'+30 Tsd € je Heimspiel',sperre:'Keine Sperre, gebaut wird unter der Woche.',abriss:'Für die Logen fallen 400 Stehplätze auf der Haupttribüne weg.',laufend:'Instandhaltung 25 Tsd € im Jahr, Betrieb +3 Tsd € je Heimspiel',vorher:{},nachher:{logen:1}},
+    dach:{n:'Dach über der Gegengerade',kosten:15.0,wochen:20,wirk:'lauter, Heimvorteil +0,5 %',zuschuss:1.5,anwohner:1,sperre:'Die Gegengerade ist halb gesperrt: 4.000 Plätze weniger, etwa 8 Heimspiele.',abriss:'Nichts muss weichen.',laufend:'Instandhaltung 150 Tsd € im Jahr',vorher:{},nachher:{dach:1}},
+    imbiss:{n:'Imbiss und Catering',kosten:1.5,wochen:6,wirk:'+5 % Zuschauereinnahmen',sperre:'Keine Sperre.',abriss:'Die alte Würstchenbude am Eingang Süd wird abgerissen.',laufend:'Instandhaltung 15 Tsd € im Jahr',vorher:{},nachher:{imbiss:1}},
+    shop:{n:'Fanshop Stufe 1',kosten:1.5,wochen:3,wirk:'mehr Umsatz je Fan',sperre:'Keine Sperre.',abriss:'Nichts muss weichen.',laufend:'Instandhaltung 15 Tsd € im Jahr',vorher:{},nachher:{}},
+    tafel:{n:'Anzeigetafel',kosten:1.0,wochen:4,wirk:'+3 % Zuschauereinnahmen',st:'fertig'}};
+  const PICT={nord:'<path d="M6 40L18 14h28l12 26z" fill="#2e9e57" stroke="#23314a" stroke-width="2.5"/><path d="M12 32h40M15 25h34M18 19h28" stroke="#fff" stroke-width="2"/><circle cx="50" cy="12" r="9" fill="#ffc531" stroke="#23314a" stroke-width="2"/><path d="M50 7v10M45 12h10" stroke="#23314a" stroke-width="2.5"/>',
+    logen:'<rect x="6" y="14" width="52" height="24" rx="3" fill="#cfe9f8" stroke="#23314a" stroke-width="2.5"/><path d="M19 14v24M32 14v24M45 14v24" stroke="#23314a" stroke-width="2"/><path d="M10 20h5M23 20h5M36 20h5M49 20h5" stroke="#fff" stroke-width="2"/>',
+    dach:'<path d="M4 18L32 6l28 12" fill="none" stroke="#23314a" stroke-width="3"/><path d="M8 18h48v4H8z" fill="#98a7bd" stroke="#23314a" stroke-width="2"/><path d="M12 22v16M52 22v16" stroke="#23314a" stroke-width="2.5"/><path d="M14 38h36" stroke="#2e9e57" stroke-width="6"/>',
+    imbiss:'<rect x="10" y="18" width="44" height="22" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M8 18l4-8h40l4 8z" fill="#e2483d" stroke="#23314a" stroke-width="2"/><path d="M18 30q14-6 28 0" stroke="#c97a3a" stroke-width="6" stroke-linecap="round"/>',
+    shop:'<rect x="10" y="16" width="44" height="24" fill="#fff" stroke="#23314a" stroke-width="2.5"/><path d="M8 16l6-8h36l6 8z" fill="#2f86d1" stroke="#23314a" stroke-width="2"/><path d="M26 22l3-3h6l3 3-2 3-1-1v9h-6v-9l-1 1z" fill="#2e9e57" stroke="#23314a" stroke-width="1.5"/>',
+    tafel:'<rect x="8" y="8" width="48" height="26" rx="3" fill="#23314a" stroke="#23314a" stroke-width="2"/><text x="32" y="28" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="17" fill="#ffc531">2:1</text><path d="M24 34v8M40 34v8" stroke="#23314a" stroke-width="3"/>'};
+  const pikto=k=>`<svg viewBox="0 0 64 48" aria-hidden="true">${PICT[k]}</svg>`;
+  let stZustand={tafel:1},stWahl=null,stBau={};
+  // Punkte im Vieleck, für die Fans auf den Rängen
+  const innen=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;};
+  function fans(P,dichte,seed){let s=seed,o='';const r=()=>(s=(s*16807)%2147483647)/2147483647;const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+    for(let y=Math.min(...ys)+5;y<Math.max(...ys)-3;y+=8)for(let x=Math.min(...xs)+4;x<Math.max(...xs);x+=8){const jx=x+(r()-.5)*3,jy=y+(r()-.5)*2;if(!innen(jx,jy,P))continue;const v=r();if(v>dichte)continue;o+=`<circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="2.6" fill="${r()<.6?'#2e9e57':r()<.5?'#ffffff':'#f2c9a0'}"/>`;}return o;}
+  const poly=P=>P.map(p=>p.join(',')).join(' ');
+  function reihen(P,n){const [a,b,c,d]=P;let o='';for(let i=1;i<n;i++){const t=i/n,x1=a[0]+(d[0]-a[0])*t,y1=a[1]+(d[1]-a[1])*t,x2=b[0]+(c[0]-b[0])*t,y2=b[1]+(c[1]-b[1])*t;o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>`;}return o;}
+  function stadionSvg(z,klein){
+    const GEG=[[185,170],[575,170],[548,246],[212,246]],HAUPT=[[148,418],[612,418],[664,520],[96,520]],NORD=[[170,172],[208,248],[146,414],[86,512]],SUED=[[590,172],[552,248],[614,414],[674,512]],NORD2=[[150,132],[170,172],[86,512],[52,548]];
+    const teil=(id,inhalt)=>klein?inhalt:`<g class="teil${stWahl===id?' an':''}" data-p="${id}" role="button" tabindex="0" aria-label="${PROJ[id].n}">${inhalt}</g>`;
+    const rang=(P,f,n,seed)=>`<polygon class="rand" points="${poly(P)}" fill="${f}" stroke="#23314a" stroke-width="3"/>${reihen(P,n)}${fans(P,.82,seed)}`;
+    let o=`<svg viewBox="${klein?'40 100 690 470':'0 0 760 600'}" ${klein?'':'role="img" aria-label="Dein Stadion"'}>`;
+    o+=`<path d="M0 205h760v395H0z" fill="#a9d39a"/><path d="M120 560h520" stroke="#c9b48a" stroke-width="22" stroke-linecap="round"/>`;
+    // Masten hinten
+    o+=[[165,168,142,70],[595,168,618,70]].map(([x1,y1,x2,y2])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5b6b85" stroke-width="5"/><rect x="${x2-16}" y="${y2-14}" width="32" height="14" rx="3" fill="#fffbe0" stroke="#23314a" stroke-width="2.5"/>`).join('');
+    if(z.dach)o+=`<polygon points="172,132 588,132 575,170 185,170" fill="#98a7bd" fill-opacity=".9" stroke="#23314a" stroke-width="3"/><path d="M200 132v38M300 132v38M400 132v38M500 132v38" stroke="#5b6b85" stroke-width="2"/>`;
+    o+=teil('dach',rang(GEG,'#1e7a43',6,11)+(z.bauDach?'<polygon points="172,132 588,132 575,170 185,170" fill="none" stroke="#ffc531" stroke-width="4" stroke-dasharray="10 6"/>':''));
+    if(z.nordAus)o+=teil('nord',rang(NORD2,'#1e7a43',5,13));
+    o+=teil(z.nordAus?'nord':'nord',rang(NORD,'#24894c',6,17));
+    o+=`<g>`+rang(SUED,'#24894c',6,19)+`</g>`;
+    // Spielfeld
+    o+=`<polygon points="212,252 548,252 610,412 150,412" fill="#4cb35a" stroke="#fff" stroke-width="3"/><path d="M380 252v160" stroke="#fff" stroke-width="2.5"/><ellipse cx="380" cy="332" rx="42" ry="18" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+    o+=`<path d="M232 252l-6 24h44l4-24M528 252l6 24h-44l-4-24" fill="none" stroke="#fff" stroke-width="2"/><path d="M178 412l8-34h56l-4 34M582 412l-8-34h-56l4 34" fill="none" stroke="#fff" stroke-width="2"/>`;
+    o+=teil('logen',rang(HAUPT,'#24894c',6,23)+(z.logen?`<polygon points="100,502 660,502 664,520 96,520" fill="#cfe9f8" stroke="#23314a" stroke-width="2"/>${[...Array(10)].map((_,i)=>`<line x1="${152+i*50}" y1="502" x2="${150+i*50}" y2="520" stroke="#23314a" stroke-width="1.5"/>`).join('')}`:''));
+    // Anzeigetafel auf der Südkurve
+    o+=teil('tafel',z.tafel?`<line x1="640" y1="190" x2="640" y2="150" stroke="#23314a" stroke-width="4"/><rect class="rand" x="604" y="112" width="74" height="40" rx="4" fill="#23314a" stroke="#23314a" stroke-width="3"/><text x="641" y="141" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ffc531">2:1</text>`:`<rect class="rand" x="604" y="112" width="74" height="40" rx="4" fill="none" stroke="#23314a" stroke-width="2" stroke-dasharray="6 4"/>`);
+    // Masten vorn
+    o+=[[86,520,52,430],[674,520,708,430]].map(([x1,y1,x2,y2])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5b6b85" stroke-width="5"/><rect x="${x2-16}" y="${y2-14}" width="32" height="14" rx="3" fill="#fffbe0" stroke="#23314a" stroke-width="2.5"/>`).join('');
+    // Fanshop und Imbiss vor dem Stadion
+    o+=teil('shop',`<g transform="translate(560 528)"><rect class="rand" x="0" y="14" width="96" height="44" fill="#fff" stroke="#23314a" stroke-width="3"/><path d="M-6 14l10-14h88l10 14z" fill="#2f86d1" stroke="#23314a" stroke-width="2.5"/><path d="M40 26l5-5h8l5 5-3 4-2-1v14h-8V29l-2 1z" fill="#2e9e57" stroke="#23314a" stroke-width="1.5"/>${z.shopBau?'<rect x="-4" y="40" width="104" height="20" fill="url(#zaun)" stroke="#23314a" stroke-width="2"/>':''}</g>`);
+    o+=teil('imbiss',z.imbiss?`<g transform="translate(110 530)"><rect class="rand" x="0" y="14" width="80" height="40" fill="#fff" stroke="#23314a" stroke-width="3"/><path d="M-4 14l6-12h72l6 12z" fill="#e2483d" stroke="#23314a" stroke-width="2.5"/><path d="M14 34q26-8 52 0" stroke="#c97a3a" stroke-width="7" stroke-linecap="round"/></g>`:`<g transform="translate(120 538)"><rect class="rand" x="0" y="10" width="44" height="34" fill="#d9c7a3" stroke="#23314a" stroke-width="2.5"/><path d="M-3 10l5-8h40l5 8z" fill="#b08a5a" stroke="#23314a" stroke-width="2"/></g>`);
+    // Kran, wenn gebaut wird
+    const kran=z.kran;if(kran){const [kx,ky,ax]=kran==='nord'?[40,560,250]:kran==='dach'?[720,560,420]:kran==='logen'?[30,590,300]:kran==='imbiss'?[60,590,170]:[730,590,600];
+      o+=`<g><path d="M${kx-8} ${ky}V90M${kx+8} ${ky}V90" stroke="#e0a400" stroke-width="5"/>${[...Array(12)].map((_,i)=>`<path d="M${kx-8} ${ky-i*38}L${kx+8} ${ky-i*38-38}" stroke="#e0a400" stroke-width="3"/>`).join('')}<path d="M${Math.min(kx,ax)-20} 92H${Math.max(kx,ax)+20}" stroke="#e0a400" stroke-width="8"/><line x1="${ax}" y1="92" x2="${ax}" y2="170" stroke="#23314a" stroke-width="2"/><rect x="${ax-14}" y="170" width="28" height="18" fill="#c98a1b" stroke="#23314a" stroke-width="2"/></g>`;}
+    o+=`<defs><pattern id="zaun" width="12" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#ffc531"/><path d="M0 20L12 0" stroke="#23314a" stroke-width="4"/></pattern></defs>`;
+    if(!klein)o+=`<g font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#23314a"><text x="380" y="198" text-anchor="middle" fill="#fff">Gegengerade · 9.000</text><text x="380" y="476" text-anchor="middle" fill="#fff">Haupttribüne · 10.000</text><text x="120" y="330" fill="#fff" transform="rotate(-62 140 330)">Nordkurve · 5.500</text><text x="600" y="300" fill="#fff" transform="rotate(62 620 330)">Südkurve · 5.500</text></g>`;
+    return o+'</svg>';}
+  function stZeichne(){const z=Object.assign({},stZustand);const kr=Object.keys(stBau)[0];if(kr){z.kran=kr;if(kr==='dach')z.bauDach=1;}
+    $('stBild').innerHTML=stadionSvg(z)+`<div class="legende">Grün gefüllt: belegte Plätze im Schnitt · Klick auf einen Teil des Stadions</div>`;
+    $('stProjekte').innerHTML=Object.entries(PROJ).map(([k,p])=>{const st=p.st==='fertig'?'fertig':p.st==='laeuft'||stBau[k]?'laeuft':'';const fort=stBau[k]?0:p.fort;
+      return `<button type="button" class="projekt ${st}${stWahl===k?' an':''}" data-p="${k}"><span class="pb">${pikto(k)}</span><b>${p.n}</b><span class="werte">${st==='fertig'?`<span>${p.wirk}</span>`:`<span title="Kosten"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ffd36b" stroke="#23314a" stroke-width="1.5"/></svg>${mio(p.kosten).replace(' Mio €',' Mio')}</span><span title="Bauzeit"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="#fff" stroke="#23314a" stroke-width="1.5"/><path d="M2 6h12" stroke="#e2483d" stroke-width="2"/></svg>${p.wochen} Wo.</span><span>${p.wirk}</span>`}</span>${st==='laeuft'?`<span class="fort" title="${stBau[k]?'Genehmigung läuft':fort+' % gebaut'}"><span style="width:${stBau[k]?6:fort}%"></span></span>`:''}</button>`;}).join('');}
+  const fertigAm=w=>{const d=new Date(HEUTE.getTime()+(5+w)*7*864e5);return `${d.getDate()<11?'Anfang':d.getDate()<21?'Mitte':'Ende'} ${MON[d.getMonth()]}`;};
+  function stAntrag(k){const p=PROJ[k];stWahl=k;stZeichne();
+    if(p.st==='fertig'){melde(`${p.n}: steht schon. ${p.wirk}.`);return;}
+    if(p.st==='laeuft'||stBau[k]){melde(`${p.n}: wird gerade gebaut.`);return;}
+    if(Object.keys(stBau).length){melde('Es läuft schon eine Baustelle. Eine zur Zeit.');return;}
+    const kost=p.kosten-(p.zuschuss||0),rest=Math.round((KONTO-kost)*10)/10,f=$('stFenster');
+    const vorher=stadionSvg(Object.assign({},stZustand,p.vorher),1),nachher=stadionSvg(Object.assign({},stZustand,p.nachher),1);
+    f.innerHTML=`<h2 id="stFTitel">${pikto(k).replace('<svg ','<svg width="54" height="40" ')}Bauantrag: ${p.n}<button type="button" class="zu" id="stZu" aria-label="Schließen">✕</button></h2>
+      <div class="vn"><div>${vorher}heute</div><span class="pfeil">➜</span><div>${nachher}danach: ${p.wirk}</div></div>
+      <div class="zeitstrahl"><span class="p"><i></i>Antrag<small>heute</small></span><span class="l"></span><span class="p"><i style="background:#fff"></i>Genehmigung<small>2 bis 8 Wochen${p.anwohner?', Anwohner können klagen':''}</small></span><span class="l"></span><span class="p"><i style="background:var(--gruen)"></i>fertig etwa<small>${fertigAm(p.wochen)} (${p.wochen} Wochen Bau)</small></span></div>
+      <div class="antraggitter">
+        <div class="ablock"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#ffd36b" stroke="#23314a" stroke-width="2.5"/><path d="M14 8v12M10 11h7" stroke="#23314a" stroke-width="2.5"/></svg><b>${mio(p.kosten)}${p.zuschuss?`, die Stadt gibt ${mio(p.zuschuss)} dazu`:''}</b><span class="geldbalken" title="Kontostand ${mio(KONTO)}"><span style="width:${kost/KONTO*100}%"></span><span style="width:${Math.max(0,rest)/KONTO*100}%"></span></span></div>
+        <div class="ablock${/gesperrt/.test(p.sperre)?' warn':''}"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="10" width="22" height="10" fill="url(#zaunA)" stroke="#23314a" stroke-width="2"/><defs><pattern id="zaunA" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#ffc531"/><path d="M0 10L8 0" stroke="#23314a" stroke-width="3"/></pattern></defs></svg><b>Während des Baus</b><span>${p.sperre}</span></div>
+        <div class="ablock${/fallen|abgerissen/.test(p.abriss)?' warn':''}"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#5b6b85" stroke="#23314a" stroke-width="2"/><path d="M13 13l10 10" stroke="#23314a" stroke-width="3"/><path d="M14 24h12" stroke="#c98a1b" stroke-width="4"/></svg><b>Abriss</b><span>${p.abriss}</span></div>
+        <div class="ablock"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22l7-7 5 4 8-10" fill="none" stroke="#e2483d" stroke-width="3"/></svg><b>Laufende Kosten</b><span>${p.laufend}</span></div>
+      </div>
+      <p class="klein" style="margin:0">Danach auf dem Konto: ${rest<0?'zu wenig Geld':mio(rest)}. Etwa jeder dritte Bau wird später fertig als geplant.</p>
+      <div class="fknoepfe"><button type="button" class="knopf" id="stNein">Doch nicht</button><button type="button" class="gross" id="stJa"${rest<0?' disabled':''}>Bauen lassen</button></div>`;
+    const zu=()=>{$('stDecke').hidden=true;stWahl=null;stZeichne();};$('stZu').onclick=$('stNein').onclick=zu;
+    $('stJa').onclick=()=>{stBau[k]=1;f.innerHTML=`<h2 id="stFTitel">Bauantrag gestellt</h2><div class="ergebnis">${pikto(k).replace('<svg ','<svg width="120" height="90" ')}<div><b>Die Stadt prüft jetzt</b>Wenn alles gut geht, ist ${p.n.replace(/^\d+ /,'')} ${fertigAm(p.wochen)} fertig. Den Kran siehst du ab sofort im Bild.</div></div><div class="fknoepfe"><button type="button" class="gross" id="stOk">Alles klar</button></div>`;$('stOk').onclick=zu;$('stOk').focus();};
+    $('stDecke').hidden=false;$('stJa').focus();}
+  $('stProjekte').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)stAntrag(b.dataset.p);});
+  $('stBild').addEventListener('click',e=>{const g=e.target.closest('.teil');if(g)stAntrag(g.dataset.p);});
+  $('stBild').addEventListener('keydown',e=>{const g=e.target.closest('.teil');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stAntrag(g.dataset.p);}});
+  stZeichne();
+  document.querySelectorAll('[data-zurueck]').forEach(b=>b.addEventListener('click',()=>zeige('A')));
+
   // Wechsel der Bildschirme (auch über #aufstellung und #hauptbildschirm)
-  function zeige(w){$('schirmA').hidden=w!=='A';$('schirmB').hidden=w!=='B';const ziel=w==='B'?'#aufstellung':'#hauptbildschirm';if(location.hash!==ziel)history.replaceState(null,'',ziel);}
+  const SCHIRME={A:'#hauptbildschirm',B:'#aufstellung',C:'#transfermarkt',D:'#stadion'};
+  function zeige(w){Object.keys(SCHIRME).forEach(k=>{$('schirm'+k).hidden=k!==w;});const ziel=SCHIRME[w]||SCHIRME.A;if(location.hash!==ziel)history.replaceState(null,'',ziel);}
+  const ausHash=()=>Object.keys(SCHIRME).find(k=>SCHIRME[k]===location.hash)||'A';
   $('zumBuero').addEventListener('click',()=>zeige('A'));
-  window.addEventListener('hashchange',()=>zeige(location.hash==='#aufstellung'?'B':'A'));
-  zeige(location.hash==='#aufstellung'?'B':'A');
+  window.addEventListener('hashchange',()=>zeige(ausHash()));
+  zeige(ausHash());
   let tag=17;const W=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
   document.querySelectorAll('.weiter').forEach(b=>b.addEventListener('click',()=>{if(tag>=23){melde('Für die Studie endet die Woche hier');return;}tag++;$('tagZahl').textContent=tag;document.querySelector('.kal b').textContent=W[new Date(2026,7,tag).getDay()].toUpperCase();
     document.querySelectorAll('.tag').forEach((t,i)=>t.classList.toggle('heute',i===tag-17));melde(tag===23?'Spieltag! Anpfiff gegen Magdeburg':'Training: Der Co-Trainer leitet die Einheit');}));

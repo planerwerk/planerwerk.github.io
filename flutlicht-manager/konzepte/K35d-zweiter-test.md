@@ -228,7 +228,7 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 **W5d12 im Einzelnen (verbindlich).** Der Nutzer hat es nach eigener Zählung zehnmal geschrieben. Darum gilt ab jetzt:
 - Jede Ansicht und jedes Fenster wird vor dem Commit gegen Leitlinie 12 geprüft: höchstens zwei erklärende Sätze sichtbar, alles andere als Bild, Symbol, Zahl oder Hinweis beim Überfahren.
 - Erklärungen, die heute als Absatz unter einer Karte stehen, kommen in den Hinweis (ⓘ) oder weg.
-- Claude misst bei jedem Lauf die Sätze je Ansicht (Skript `textdichte.js`, Hauptbereich bei 1280×720) und trägt sie im Testprotokoll ein. Nachrichten in der Post zählen nicht als Erklärung.
+- Claude misst bei jedem Lauf die Sätze je Ansicht (Skript `konzepte/_textdichte-messung.js`, Hauptbereich bei 1280×720) und trägt sie im Testprotokoll ein. Nachrichten in der Post zählen nicht als Erklärung.
 - Stand d755a57 (Sätze, wie gemessen; bei Post und Spielplan sind es Nachrichten und Spielzeilen):
 
 | Sätze | Ansichten |
