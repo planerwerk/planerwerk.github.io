@@ -3597,3 +3597,16 @@ Bereich 97f520e..f0fbfc6. Keine Laufzeitfehler, keine doppelten Namen, Anker und
 | HP6 | Niedrig: `TF.sel` überlebte Laden, neues Spiel und Vereinswechsel. | ✅ behoben |
 
 Nebenbei: Beim Sponsoren-Bildschirm (b2d5b04) ging `display:grid` beim Transfermarkt verloren, er stand einspaltig. Behoben.
+
+## HQ. Prüfung von Sponsoren, Kabine und den Korrekturen HO und HP (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 00256d2^..6919185. Keine doppelten Namen, keine unbekannten Namen, Rauchtest und Testauswahl passen zum Markup, Sperren in Kabine und Sponsoren sind schlüssig.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HQ1 | Hoch: Ein Ereignis ging wieder auf, wenn einer seiner Fälle wegfiel (eine Fläche vergeben, ein Angebot abgelehnt oder abgelaufen), weil sich der Anlass änderte. | ✅ behoben: Nur ein neuer Teil im Anlass lässt es aufgehen (`ereignisNeu`); fällt etwas weg, merkt sich das Spiel den kleineren Anlass, auch bei offenem Fenster |
+| HQ2 | Mittel: Fenster, die man selbst aus einem Ereignis öffnet (Zum Gespräch, Hingehen, Nachverhandeln), machten es wieder „ungesehen“. | ✅ behoben: verdrängt gilt nur, wenn der Fokus nicht im Ereignisfenster lag |
+| HQ3 | Mittel: Laufende Verfahren, vorläufige Sperren und die letzten Urteile des Sportgerichts waren nirgends mehr zu sehen. | ✅ behoben: stehen in der Post, solange kein Antrag als Ereignis offen ist |
+| HQ4 | Mittel: „Hingehen“ zu Trikot, Marketing und Werbeverträgen führte zum Stadion oder ins Büro. | ✅ behoben: führt zu den Sponsoren (`regeln.js` `tab`, Vorbereitungsliste) |
+| HQ5 | Niedrig: Drei AUTO-Schalter hießen gleich, die Knöpfe der Werbeflächen nannten die Fläche nicht. | ✅ behoben: Bereich und Fläche im Namen, Flächen als Gruppe |
+| HQ6 | Niedrig: Aufschlüsselung der Fankultur mit dem Trikot-Hinweis, „Sponsorentag schon veranstaltet“ und die Erklärungen zu Stimmung und Glaubwürdigkeit fehlten. | ✅ behoben |

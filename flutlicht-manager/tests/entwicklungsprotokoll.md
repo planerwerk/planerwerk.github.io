@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: Prüfung HQ behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ereignisse: `ereignisNeu(alt,jetzt)` vergleicht die Teile des Anlasses; nur ein neuer Teil lässt ein Ereignis wieder aufgehen, Weggefallenes wird still gemerkt. `ereignisVerdraengt` greift nicht, wenn der Fokus im Ereignisfenster lag.
+- Post zeigt die Sportgericht-Karte, solange kein Antrag offen ist. `regeln.js`: `marketing.tab` und `sponsor.tab` sind `sponsoren`, ebenso „Hingehen“ in der Vorbereitungsliste.
+- AUTO-Schalter mit Bereich im Namen, Werbeflächen als Gruppen mit benannten Knöpfen, Fankultur-Aufschlüsselung, Hinweis zum Sponsorentag, Erklärungen in der Kabine. **Tests nicht gelaufen.**
+
 ### 2.12.2026: W5c13 Teil 8, Kader auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.kader` neu: Liste links (`.kd-liste`, Zahlen statt Balken), Karte rechts (`spielerHtml(id,true)`, Auswahl `KF.sel`, `kaderWahl`). `openP` wählt im Kader rechts aus wie im Transfermarkt; das Kreuz der eingebetteten Karte hebt die Auswahl der jeweiligen Ansicht auf. UEFA-Liste als Fenster (`kaderDialogInhalt`).

@@ -29,6 +29,8 @@ const EREIGNISSE=[
   ['hinweise','Hinweise','post',()=>hinweiseKarte(),0]];
 const ereignisHtml=k=>{const e=EREIGNISSE.find(x=>x[0]===k);if(!e)return'';try{return e[3]()||'';}catch(x){return'';}};
 const ereignisAnlass=e=>{try{return e[5]?String(e[5]()):'1';}catch(x){return'1';}};
+// Neuer Fall: der Anlass hat ein Teil, das der gemerkte nicht hat. Fällt nur etwas weg (abgelehnt, abgelaufen, entschieden), geht nichts wieder auf (Prüfung HQ1).
+const ereignisNeu=(alt,jetzt)=>{if(alt==null)return true;const a=new Set(String(alt).split(','));return String(jetzt).split(',').some(x=>!a.has(x));};
 const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):[];
 // Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt. Mit dem Öffnen gilt der Anlass als gesehen.
 function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
@@ -36,13 +38,16 @@ function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(
     <div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render()">Später</button></div></div>`);
   const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const b=document.getElementById('ev-spaeter');if(b)b.focus();}
 // Verdrängt ein anderes Fenster das Ereignis (Saisonbilanz, Vorbericht, Führung), gilt es als nicht gesehen und geht später wieder auf (Prüfung HO9). Aufruf aus ov().
-function ereignisVerdraengt(h){const d=S&&S.evGes&&typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(!d)return;const k=d.getAttribute('data-ev');if(!String(h).includes(`data-ev="${k}"`))delete S.evGes[k];}
+function ereignisVerdraengt(h){const d=S&&S.evGes&&typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(!d)return;
+  if(typeof document!=='undefined'&&document.activeElement&&d.contains(document.activeElement))return; /* selbst aus dem Ereignis geöffnet (Zum Gespräch, Hingehen): gilt als gesehen (Prüfung HQ2) */const k=d.getAttribute('data-ev');if(!String(h).includes(`data-ev="${k}"`))delete S.evGes[k];}
 // Nach jedem Zeichnen: offenes Ereignisfenster mitziehen (nach einer Entscheidung neu, der Fokus bleibt, oder zu), sonst ein neues Ereignis einmal je Anlass aufgehen lassen
 function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');
-  if(d){const h=ereignisHtml(d.getAttribute('data-ev')),inh=d.querySelector('.ev-inhalt');if(!h)closeOv();else if(inh)fensterInhaltSetzen(inh,h);return;}
-  const g=S.evGes||(S.evGes={}),offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
+  const g=S.evGes||(S.evGes={});
+  if(d){const k=d.getAttribute('data-ev'),e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt');if(!h){closeOv();return;}if(e)g[k]=ereignisAnlass(e);if(inh)fensterInhaltSetzen(inh,h);return;}
+  const offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
+  offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */
   if(TAB!=='buero'||LIVE||CONF||BUSY||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
-  const neu=offen.find(e=>e[4]&&String(g[e[0]])!==ereignisAnlass(e));if(neu)ereignisOeffnen(neu[0]);}
+  const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e)));if(neu)ereignisOeffnen(neu[0]);}
 // Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
 const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');
 const ereignisKarten=()=>offeneEreignisse().map(e=>ereignisHtml(e[0])).join('');

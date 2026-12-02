@@ -1367,10 +1367,10 @@ const REGELN={
       verlegung:{ab:4,name:'Spielverlegung beantragen',tab:'buero'}, // K13 §13, K13d (ohne Automatik: dein Verein beantragt nie von selbst)
       fangespraech:{ab:2,name:'Fan-Gespräch',tab:'fans'}, // K27 §5.4b, U16 (ohne Automatik)
       presse:{ab:2,name:'Pressekonferenzen',tab:'presse',auto:1,wer:'der Co-Trainer',tut:'geht zu jeder Pressekonferenz und antwortet mit Floskeln'}, // K29 §5.4, U17a
-      marketing:{ab:3,name:'Marketing (Trikot und Kampagnen)',tab:'stadion',auto:1,wer:'der Verein',tut:'nimmt das klassische Trikot und startet keine Kampagnen'}, // K25 §5.4, K25a
+      marketing:{ab:3,name:'Marketing (Trikot und Kampagnen)',tab:'sponsoren',auto:1,wer:'der Verein',tut:'nimmt das klassische Trikot und startet keine Kampagnen'}, // K25 §5.4, K25a
       sportgericht:{ab:4,name:'Sportgericht',tab:'buero',auto:1,wer:'der Verein',tut:'nimmt Strafen an oder legt bei harten Anträgen Einspruch ein'},
       medizin:{ab:4,name:'Fit spritzen und früher zurückholen',tab:'aerzte',auto:1,wer:'der Mannschaftsarzt',tut:'spritzt nur in wichtigen Spielen Stammspieler mit kurzer Verletzung fit'},
-      sponsor:{ab:4,name:'Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname)',tab:'buero',auto:1,wer:'der Verein',tut:'nimmt je Fläche das Angebot mit dem höchsten festen Betrag'}, // seit K24a alle Werbeflächen
+      sponsor:{ab:4,name:'Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname)',tab:'sponsoren',auto:1,wer:'der Verein',tut:'nimmt je Fläche das Angebot mit dem höchsten festen Betrag'}, // seit K24a alle Werbeflächen
       preise:{ab:4,name:'Eintrittspreis',tab:'finanzen',auto:1,wer:'der Verein',tut:'setzt den Richtpreis nach Liga und Ansehen'},
       stadion:{ab:5,name:'Stadionausbau',tab:'stadion'},
       kredit:{ab:5,name:'Kredit',tab:'finanzen',auto:1,wer:'der Verein',tut:'nimmt keinen Kredit auf und tilgt am Saisonende aus dem Guthaben'}
