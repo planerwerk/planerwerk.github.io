@@ -411,6 +411,19 @@ Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - ✅ W5c1 Einstieg als Szene (1.12.): Name, Gesicht würfeln, Verein aus dem Wappenraster, Spielweise mit großen Knöpfen, dann eine Zeitungsseite mit dem Saisonziel in Worten; der Vorstand startet mit 78 %.
    - ✅ W5c3 Büro entschlackt (1.12.): vier Felder in Gruppenfarben, Transferfenster als Band an der Kachel, keine Legende, gesperrte Kacheln blass und tot (Klick nennt nur die Lizenz).
    - ✅ W5c4 Wochenleiste (1.12.): „Diese Woche kein Gegner“ mit dem nächsten Spieltag, darunter die vier Wochen danach mit Gegnerwappen oder „kein Spiel“.
+0b. **Installieren und Aktualisieren der Windows-App** (Frage des Nutzers am 2.12.: „Installiere ich das jedes Mal neu? Überschreibt der? Macht ein Update-Knopf im Spiel Sinn?“). Antwort von Claude, nicht auf Windows ausprobiert:
+   - **Jedes Mal den neuen Installer starten, vorher nichts deinstallieren.** Der Installer erkennt die vorhandene Installation an der festen Kennung `de.flutlicht.manager` (`desktop/package.json`, `appId`) und ersetzt das Programm. Laut Doku von electron-builder hängen Upgrades genau an dieser Kennung (electron.build/nsis), sie darf sich also nie ändern.
+   - **Die Spielstände bleiben**, denn sie liegen getrennt vom Programm im Benutzerordner (AppData). Darin stehen der automatische Spielstand und der Ordner `spielstaende` für Dateien. Der Installer löscht sie nicht (`deleteAppDataOnUninstall: false`).
+   - **Ausnahme:** Erhöht ein neuer Stand `REGELN.spielstand.version`, lehnt das Spiel alte Stände ab („Der gespeicherte Spielstand passt nicht zu dieser Version“, `loadLocal` und `start`). Bisher ist das nicht passiert.
+   - **Ein Update-Knopf lohnt sich erst später.**
+     - Die Installer liegen heute als Anhang der GitHub-Läufe. Die gibt es nur angemeldet, als ZIP und 30 Tage lang. Ein Update-Knopf (electron-updater) braucht einen Ort, den die App ohne Anmeldung lesen kann: öffentliche GitHub-Releases oder einen eigenen Server.
+     - Für ein privates Repository müsste auf jedem Rechner ein GitHub-Schlüssel liegen. Die Doku von electron-builder rät davon ab.
+     - Ein öffentlicher Download ist eine Veröffentlichung. Damit hängt der Knopf an der Wappenfrage (`bilder/wappen/LIESMICH.md`, K35c §5).
+   - Daraus ergibt sich Arbeit:
+     - **U1, Priorität 1, klein, Claude (Bau auf GitHub):** Jeder Bau bekommt eine eigene Nummer, zum Beispiel `0.2.<Laufnummer>`. Sie steht im Namen des Installers und im Spiel (Einstellungen und Startbildschirm, `REGELN.spielversion`), dazu der Commit. Heute heißt jeder Bau „0.2.0“, man sieht nicht, welchen Stand man spielt.
+     - **U2, Priorität 1, popolupo:** Vor dem ersten Erhöhen von `REGELN.spielstand.version` alte Spielstände umstellen statt sie abzulehnen (§7 Nr. 3, `_luecken.md` L1, Prüfung GK5), auch für Dateien. Bis dahin jede Erhöhung im Entwicklungsprotokoll ankündigen.
+     - **U3, Priorität 2, nach deiner Entscheidung:** Update-Knopf mit electron-updater, sobald es einen öffentlichen Download gibt (Releases oder eigener Server). Erst für die Beta mit mehreren Testern sinnvoll. Ohne Code-Signatur bleibt der Windows-Hinweis „Der Computer wurde durch Windows geschützt“.
+     - **Prüfung beim nächsten Test des Nutzers:** über die alte Version drüber installieren, dann prüfen, ob „Weiterspielen“ den letzten Stand lädt. Das kann Claude hier nicht prüfen, es gibt kein Windows.
 0. **Neu seit dem 30.11., Welle 5b nach deiner Abnahme der Look-Studie** (K35b §14, alles im Alpha-Zweig, Installer wird bei jedem Stand neu gebaut):
    - Kachelwand im Büro mit 23 Bildkacheln, Vereinsschild mit Abreißkalender, Diskette (Spielstand) und Zahnrad (Einstellungen);
    - nur noch hell; Schrift schlicht oder kräftig, Größe 100/115/130 % und die Ansicht des Büros (Kachelwand oder gezeichnete Szene) am Zahnrad;
