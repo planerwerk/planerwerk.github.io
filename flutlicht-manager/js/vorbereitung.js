@@ -52,4 +52,4 @@ function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitu
 // Erinnerung vor „Tag beenden“ (kalender.js erinnerungen): höchstens einmal je erinnerungTage, nur bei offenen Punkten
 function vorbereitungErinnerung(){if(!vorbereitungAktiv())return null;const P=vorbereitungPunkte().filter(x=>x.zust==='offen');if(!P.length)return null;
   const heute=absTag(S.tag),vb=S.vb||(S.vb={});if(vb.er!=null&&heute-vb.er<RVB.erinnerungTage)return null;vb.er=heute;
-  return{art:'vorbereitung',text:`Vor dem Saisonstart ist noch offen: ${P.map(x=>esc(x.name)).join(', ')}.`,tab:'buero',knopf:'Zur Liste im Büro'};}
+  return{art:'vorbereitung',text:`Vor dem Saisonstart ist noch offen: ${P.map(x=>esc(x.name)).join(', ')}.`,tab:'buero',ev:'vorbereitung',knopf:'Zur Liste'};}

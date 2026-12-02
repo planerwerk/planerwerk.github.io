@@ -46,7 +46,7 @@ function hdr(){const t=myT(),tr=S.trust,[k1,k2]=knopf(),dt=datumVon(S.tag);retur
   <div class="ecke"><button type="button" class="rund menue" onclick="menu()" aria-label="Spielstand: speichern, laden, neues Spiel" title="Spielstand">${bild('speichern','9 0 46 46')}</button><button type="button" class="rund einst" onclick="menu('einst')" aria-label="Einstellungen" title="Einstellungen">${bild('einstellungen','9 0 46 46')}</button></div></header>`;}
 let RENDERING=0,RERENDER=0;
 function render(){if(RENDERING){RERENDER=1;return;}RENDERING=1;try{if(!S){renderStart();return;}
-  app.innerHTML=`<div class="wrap">${hdr()}${TAB==='buero'?'':ansichtKopf()}<main>${V[TAB]()}</main></div>`;saisonSequenz();ereignisNachRender();} /* Ereignisse als Fenster (K35c W5c5) */ /* Kachelwand statt Reiter (Welle 5b, 30.11.): ins Büro und zurück */
+  app.innerHTML=`<div class="wrap">${hdr()}${TAB==='buero'?'':ansichtKopf()}<main>${V[TAB]()}</main></div>`;saisonSequenz();aufstDialogNachRender();ereignisNachRender();} /* Ereignisse als Fenster (K35c W5c5) */ /* Kachelwand statt Reiter (Welle 5b, 30.11.): ins Büro und zurück */
   finally{RENDERING=0;if(RERENDER){RERENDER=0;setTimeout(render,0);}}}
 const V={};
 // Karte für ein Spiel deines Vereins (heute oder demnächst)
@@ -141,18 +141,13 @@ V.nachwuchs=()=>{const tal=squad(S.my).filter(p=>p.age<=21).sort((a,b)=>b.pot-a.
   return`<div class="grid">${jugendArbeitKarte()}${jugendKarte()}${zweiteKarte()}
   <div class="card"><h3>Talente bis 21 Jahre</h3>${tal.length?`<table><tbody>${tal.map(p=>`<tr class="click" onclick="openP(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}</td><td class="num">${p.age}</td><td class="num str">${Math.round(p.str)}</td><td>${stars(p)}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Keine Spieler bis 21 Jahre.</p>'}</div></div>`;};
 V.fans=()=>`<div class="grid">${fansKarte()}</div>`;
-// Kacheln oben in Kader und Stab (K35b §13.2, W5c5, 29.11., popolupo, ohne Testlauf): Kennzahlen auf einen Blick, Einzelheiten in den Karten darunter. Nur Anzeige.
+// Kacheln oben im Kader (K35b §13.2, W5c5, 29.11., popolupo, ohne Testlauf; der Stab hat seit K35c W5c13 einen eigenen Bildschirm): Kennzahlen auf einen Blick, Einzelheiten in den Karten darunter. Nur Anzeige.
 // Vertragsende und Mindestkader wie in den Hinweisen im Büro (p.ct<=1, 18 Spieler), Gehälter gegen den Rahmen wie in den Finanzen (rahmenAnteil, Sperre ab sperreAb)
 function kaderKacheln(t,sq){const n=sq.length,out=sq.filter(p=>!avail(p)),exp=sq.filter(p=>p.ct<=1),ra=rahmenAnteil(t),alter=n?sq.reduce((s,p)=>s+p.age,0)/n:0;
   return`<div class="kacheln">${kachel({titel:'Kader',icon:'team',wert:`${n} Spieler`,sub:n?`Altersschnitt ${de(alter,1)} Jahre`:'keine Spieler',status:n<18?'achtung':undefined})}
   ${kachel({titel:'Ausfälle',icon:'medizin',wert:out.length,sub:out.length?out.slice(0,3).map(p=>`${p.n} (${ausfallKurz(p)})`).join(', ')+(out.length>3?' …':''):'Alle einsatzbereit',status:out.length?'achtung':'gut',link:out.length?{text:'Ärzte',onclick:"tab('aerzte')"}:undefined})}
   ${kachel({titel:'Verträge',icon:'termin',wert:exp.length,sub:exp.length?(exp.length===1?'Vertrag endet zum Saisonende':'Verträge enden zum Saisonende'):'Kein Vertrag endet zum Saisonende',status:exp.length?'info':undefined})}
   ${kachel({titel:'Gehälter',icon:'lohn',wert:`${Math.round(ra*100)} %`,sub:`Kader und Stab, Rahmen ${fmt(gehaltsRahmen(t))}`, /* gehaltsSumme zählt den Stab mit (Prüfung HD1) */status:ra>RFP.budget.sperreAb?'kritisch':ra>1?'achtung':'gut'})}</div>`;}
-function stabKacheln(eig,fehlt,frei){const ende=eig.filter(x=>x.ct<=1).length;
-  return`<div class="kacheln">${kachel({titel:'Trainerstab',icon:'team',wert:`${eig.length} Mitarbeiter`,sub:fehlt.length?`${fehlt.length} ${fehlt.length===1?'Rolle':'Rollen'} nicht besetzt`:'Alle Rollen besetzt',status:fehlt.length?'achtung':'gut'})}
-  ${kachel({titel:'Gehälter',icon:'lohn',wert:fmt(stabGehaelter(S.my)),sub:'pro Jahr, anteilig je Ligaspiel'})}
-  ${kachel({titel:'Verträge',icon:'termin',wert:ende,sub:ende?(ende===1?'Vertrag endet zum Saisonende':'Verträge enden zum Saisonende'):'Kein Vertrag endet zum Saisonende', /* wie beim Kader (Prüfung HD2) */status:ende?'info':undefined})}
-  ${kachel({titel:'Markt',icon:'transfer',wert:frei.length,sub:frei.length===1?'vereinsloser Mitarbeiter':'vereinslose Mitarbeiter',link:frei.length?{text:'Ansehen',onclick:"document.getElementById('stabmarkt').scrollIntoView()"}:undefined})}</div>`;}
 V.kader=()=>{const sq=squad(S.my).sort(SORTS[SORT]),xi=new Set(myXI()),pay=sq.reduce((s,p)=>s+p.sal,0);
   return`${kaderKacheln(myT(),sq)}<div class="card" style="margin-top:14px"><div class="row between"><h2>Kader (${sq.length} Spieler)</h2><label>Sortieren <select id="sortsel" onchange="SORT=this.value;render()">${Object.keys(SORTS).map(k=>`<option value="${k}" ${k===SORT?'selected':''}>${SORTL[k]}</option>`).join('')}</select></label></div>
   <div class="tw"><table><thead><tr><th>Pos</th><th>Name</th><th class="num">Alter</th><th>Stärke</th><th>Form</th><th>Frische</th><th>Stimmung</th><th>Status</th><th class="num">Tore</th><th class="num">Vertrag</th><th class="num">Gehalt</th><th class="num">Marktwert</th></tr></thead><tbody>
@@ -230,18 +225,7 @@ function tauziehenNaechstes(){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechste
   const home=f[0]===S.my,o=home?f[1]:f[0],neu=(e.art==='pokal'&&e.r===5)||(e.art==='eu'&&e.runde==='fin'),ro=e.art==='pokal'?{wb:'pokal',runde:e.r}:e.art==='liga'?{wb:'liga'}:null; /* K10f: im Ligaspiel die Rotation nach Saisonbelastung */ /* FP10: Pokal-Rotation der Favoriten wie im Spiel (K13j, nur mit Schalter) */
   const [me,op,rot]=mitWettbewerb(naechsterWb(),()=>mitLsTag(absTag(e.tag),()=>{const km=rotationKader(S.my,o,ro,e.tag);return[side(S.my,home,neu,km),side(o,!home,neu,rotationKader(o,S.my,ro,e.tag)),!!km];})); /* FN6: wie im Spiel mit den Sperren des Wettbewerbs */
   return`<h3 style="margin-top:14px">Vergleich mit ${esc(tn(o))}</h3><p class="dim">${esc(spielName(e))}, ${datumKurz(e.tag)}, ${neu?'auf neutralem Platz (ohne Heimvorteil, wie im Spiel)':`${home?'zu Hause':'auswärts'} (mit Heimvorteil)`}</p>${rgTauziehen('Dein Verein',tn(o),[['Dein Angriff gegen ihre Abwehr',+me.A.toFixed(1),+op.D.toFixed(1)],['Deine Abwehr gegen ihren Angriff',+me.D.toFixed(1),+op.A.toFixed(1)]])}${rot?`<p class="dim">${e.art==='pokal'?`Im Pokal schont der Co-Trainer die Müden (unter ${Math.round(RWB.pokal.rotationKI.frische)} % Frische), gerechnet mit der Frische von heute.`:'Der Co-Trainer schont Spieler mit hoher Saisonbelastung (K10f).'}</p>`:''}${gegnerBeobachtet(myT(),o)?`<p class="dim">${esc(scoutBericht(o,home,e.tag,ro))}</p>`:''}`;} /* Scoutbericht nach der Gegnerbeobachtung (K18g) */
-// Kacheln oben in Aufstellung und Pokal (K35b §13.2, W5c6, 29.11., popolupo, ohne Testlauf). Nur Anzeige.
-// Nächstes Spiel wie im Vergleich darunter (tauziehenNaechstes), Startelf mit freien Plätzen und nicht Einsatzbereiten, Werte ohne Heimvorteil wie unter dem Spielfeld
-// myXI() enthält nur Einsatzbereite. Wer in deiner gespeicherten Elf (S.lineup) fehlt, nennt die Kachel wie die Erinnerung „Aufstellung“ (kalender.js, Prüfung HE2).
-// Ort wie in der Spielkarte im Büro: Pokalfinale in Berlin, Europapokal-Finale neutral (Prüfung HE4)
-function aufstKacheln(t,sl,xi,sd,stil){const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1),f=e&&paarung(e),ps=xi.map(id=>PIX.get(id)).filter(Boolean),fehlt=Math.max(0,sl.length-ps.length),
-    weg=autoB('aufstellung')?[]:(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p)),
-    ort=!e||!f?'':(e.art==='pokal'&&e.r===5)?', Finale in Berlin':(e.art==='eu'&&e.runde==='fin')?', neutraler Platz':f[0]===S.my?', zu Hause':', auswärts';
-  const geg=!e?kachel({titel:'Nächstes Spiel',icon:'spiel',wert:'–',sub:'kein Spiel mehr in dieser Saison'}):kachel({titel:'Nächstes Spiel',icon:'spiel',wert:f?tn(f[0]===S.my?f[1]:f[0]):'Gegner wird ausgelost',sub:`${spielName(e)}, ${datumKurz(e.tag)}${ort}`});
-  return`<div class="kacheln">${geg}
-  ${kachel({titel:'Startelf',icon:'team',wert:`${ps.length} von ${sl.length}`,sub:weg.length?`${weg.length===1?'ersetzt wird':'ersetzt werden'}: ${weg.map(p=>last(p.n)).join(', ')}`:fehlt?`${fehlt} ${fehlt===1?'Platz':'Plätze'} frei`:'Alle einsatzbereit',status:fehlt||weg.length?'achtung':'gut'})}
-  ${kachel({titel:'System',icon:'tabelle',wert:t.form,sub:`Ausrichtung ${AUSRICHTUNG[t.tac]||'Ausgewogen'} · Spielstil ${STIL_NAME[stil]}`})}
-  ${kachel({titel:'Stärke',icon:'ziel',wert:`${sd.A.toFixed(1)} / ${sd.D.toFixed(1)}`,sub:'Angriff / Abwehr, ohne Heimvorteil'})}</div>`;}
+// Kacheln oben im Pokal (K35b §13.2, W5c6, 29.11., popolupo, ohne Testlauf). Nur Anzeige. Die Aufstellung hat seit K35c W5c13 einen eigenen Bildschirm.
 // Pokal: Stand deines Vereins, nächste Runde, dein letztes Pokalspiel. Der erste Tag einer geteilten Runde steht bis zum zweiten in S.cup.teil (wie imPokal, Prüfung GT).
 function pokalKacheln(done,alive){const H=S.cup.hist,T=S.cup.teil,runden=H.map((rd,i)=>[i,rd]).concat(T?[[T.r,T.z]]:[]),sieger=done?S.cup.alive[0]:null;let mein=null;
   for(let k=runden.length-1;k>=0&&!mein;k--){const z=runden[k][1].find(y=>y[0]===S.my||y[1]===S.my);if(z)mein=[runden[k][0],z];}
@@ -260,13 +244,17 @@ function formationBild(f){const bs=RE.formationen[f]||[],omR=bs.includes('OM'),r
   const r=[0,1,2,3,4].map(k=>bs.filter(p=>reihe(p)===k).length).filter(n=>n>0),h=44,y=i=>h-6-i*((h-12)/Math.max(1,r.length-1));
   return`<svg class="fb" viewBox="0 0 60 ${h}" aria-hidden="true"><rect x="1" y="1" width="58" height="${h-2}" rx="4" fill="#2f8a52"/>${r.map((n,i)=>Array.from({length:n},(_,k)=>`<circle cx="${(60/(n+1)*(k+1)).toFixed(1)}" cy="${y(i).toFixed(1)}" r="3.2" fill="#fff"/>`).join('')).join('')}</svg>`;}
 function autoKnopf(b,text){const B=bereich(b);if(!S.lizenz||!B.auto)return'';if(!frei(b))return`<span class="pk-chip">${esc(text)}${lzSchloss(b)}</span>`;const an=!!S.lizenz.auto[b];
-  return`<button type="button" class="schalter${an?' an':''}" aria-pressed="${an}" onclick="lizenzAuto('${b}',${!an});save();render()" title="${esc(an?`AUTO an: ${B.wer||'der Co-Trainer'} ${B.tut||'übernimmt'}. Klick holt es zu dir zurück.`:`AUTO: ${B.wer||'der Co-Trainer'} übernimmt das für dich.`)}"><i aria-hidden="true"></i>AUTO: ${esc(text)}</button>`;}
-function aufstDialog(art){const t=myT(),xi=myXI(),sd=side(S.my,false,true),stil=STILE.includes(t.stil)?t.stil:'ausgewogen',kopf=titel=>`<div class="phead"><h2>${titel}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>`;
-  if(art==='schuetzen')ov(kopf('Standardschützen')+schuetzenKarte(t,xi).replace(/^<hr>/,''));
-  else if(art==='erklaerung')ov(kopf(`Taktik: ${esc(t.form)}, ${esc(STIL_NAME[stil])}`)+taktikInfo(t,sd,stil)+bankAnzeige(xi));
-  else if(art==='vorschlag')ov(kopf('Vorschlag des Co-Trainers')+vorschlagAufstellungKarte());}
+  return`<button type="button" class="schalter${an?' an':''}" data-auto="${b}" aria-pressed="${an}" onclick="lizenzAuto('${b}',${!an});save();render()" title="${esc(an?`AUTO an: ${B.wer||'der Co-Trainer'} ${B.tut||'übernimmt'}. Klick holt es zu dir zurück.`:`AUTO: ${B.wer||'der Co-Trainer'} übernimmt das für dich.`)}"><i aria-hidden="true"></i>AUTO: ${esc(text)}</button>`;}
+// Fenster der Aufstellung: Inhalt eigens, damit render() ihn erneuern kann (Prüfung HO8: nach „Vorschlag übernehmen“ stand der alte Vorschlag da)
+function aufstDialogInhalt(art){const t=myT(),xi=myXI(),stil=STILE.includes(t.stil)?t.stil:'ausgewogen';
+  if(art==='schuetzen')return schuetzenKarte(t,xi).replace(/^<hr>/,'');
+  if(art==='erklaerung')return taktikInfo(t,side(S.my,false,true),stil)+bankAnzeige(xi);
+  if(art==='vorschlag')return vorschlagAufstellungKarte()||'<p class="dim">Der Co-Trainer stellt selbst auf.</p>';return'';}
+function aufstDialog(art){const t=myT(),stil=STILE.includes(t.stil)?t.stil:'ausgewogen',h=aufstDialogInhalt(art),titel=art==='erklaerung'?`Taktik: ${esc(t.form)}, ${esc(STIL_NAME[stil])}`:art==='schuetzen'?'Standardschützen':'Vorschlag des Co-Trainers';
+  ov(`<div class="phead"><h2>${titel}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="as-dlg" data-art="${art}">${h}</div>`);const d=ovEl.querySelector&&ovEl.querySelector('.as-dlg');if(d)d.__h=h;}
+function aufstDialogNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl||!ovEl.querySelector)return;const d=ovEl.querySelector('.as-dlg');if(d)fensterInhaltSetzen(d,aufstDialogInhalt(d.getAttribute('data-art')));}
 const segmente=(name,liste,akt,fn,attr,ok)=>`<div class="seg" role="group" aria-label="${esc(name)}">${liste.filter(([k])=>!ok||ok(k)).map(([k,l])=>`<button type="button" ${attr}="${k}" aria-pressed="${k===akt}" onclick="${fn}('${k}')">${esc(l)}</button>`).join('')}</div>`;
-V.aufst=()=>{const t=myT(),sl=slotsVerein(t),xi=myXI();const sq=squad(S.my).sort(SORTS.pos),stil=STILE.includes(t.stil)?t.stil:'ausgewogen';
+V.aufst=()=>{const t=myT(),sl=slotsVerein(t),xi=myXI();const sq=squad(S.my).sort(SORTS.pos),stil=STILE.includes(t.stil)?t.stil:'ausgewogen',ak=(b,x)=>frei(b)?autoKnopf(b,x):''; /* AUTO je Bereich, sobald er frei ist, klein rechts in der Überschrift (Prüfung HO3) */
   /* K35c: Plätze und Reservisten lassen sich ziehen, ein Platz nimmt sie auf (aufDrag, aufDrop in aktionen.js); nur wenn die Aufstellung frei ist */
   const zieh=frei('aufstellung'),dz=(art,v)=>zieh?` draggable="true" ondragstart="aufDrag(event,'${art}',${v})"`:'',ziel=i=>zieh?` ondragover="event.preventDefault()" ondrop="aufDrop(event,${i})"`:'';
   /* Alpha-Check AC9 (29.11.): OM in eigener Reihe, mit OM auch LA und RA (4-2-3-1), sonst sah es wie ein 4-3-3 aus. Nur Anzeige, die Engine rechnet weiter nach posGruppe */
@@ -279,15 +267,15 @@ V.aufst=()=>{const t=myT(),sl=slotsVerein(t),xi=myXI();const sq=squad(S.my).sort
   const e=heuteMeinSpiel()?meinSpiel(S.tag):naechstesSpiel(S.tag+1),f=e&&paarung(e),o=f?(f[0]===S.my?f[1]:f[0]):null;
   const kopf=`<div class="as-kopf">${e?`<span class="as-geg">${esc(spielName(e))}, ${datumKurz(e.tag)} · ${o!=null?`gegen ${wappen(o,22)} <b>${esc(tn(o))}</b>`:'Gegner wird ausgelost'}</span>`:'<span class="as-geg">kein Spiel mehr in dieser Saison</span>'}
     ${autoKnopf('aufstellung','Co-Trainer stellt auf')}${zieh?'<button type="button" onclick="autoXI()">Beste Elf</button>':''}<button type="button" onclick="aufstDialog('schuetzen')">Schützen</button><button type="button" onclick="aufstDialog('erklaerung')">Erklärung</button>${!autoB('aufstellung')?`<button type="button" onclick="aufstDialog('vorschlag')">Vorschlag des Co-Trainers</button>`:''}</div>`;
-  const links=`<div class="as-spalte as-liste"><h3>Startelf <span class="dim">${t.form}</span>${zieh?'':lzSchloss('aufstellung')}</h3><div class="as-slots">${sl.map((pos,i)=>`<label class="as-slot"><span class="pos ${posGruppe(pos)}">${pos}</span>${rolleWahl(t,i)}<select id="slot${i}" aria-label="Platz ${i+1}: ${esc(pos)}" onchange="setSlot(${i},this.value)"${zieh?'':' disabled'}>${xi[i]==null?'<option>– niemand verfügbar –</option>':''}${sq.map(p=>`<option value="${p.id}" ${xi[i]===p.id?'selected':''} ${avail(p)?'':'disabled'}>${esc(p.n)} · ${p.fp||p.pos} · ${Math.round(eff(p,pos)*10)/10}${p.inj>0?' · verletzt':p.sus>0?' · gesperrt':''}</option>`).join('')}</select></label>`).join('')}</div>
+  const links=`<div class="as-spalte as-liste"><h3>Startelf <span class="dim">${t.form}</span>${zieh?'':lzSchloss('aufstellung')}${frei('rollen')?'':lzSchloss('rollen')} ${ak('rollen','Rollen')}</h3><div class="as-slots">${sl.map((pos,i)=>`<label class="as-slot"><span class="pos ${posGruppe(pos)}">${pos}</span>${rolleWahl(t,i)}<select id="slot${i}" aria-label="Platz ${i+1}: ${esc(pos)}" onchange="setSlot(${i},this.value)"${zieh?'':' disabled'}>${xi[i]==null?'<option>– niemand verfügbar –</option>':''}${sq.map(p=>`<option value="${p.id}" ${xi[i]===p.id?'selected':''} ${avail(p)?'':'disabled'}>${esc(p.n)} · ${p.fp||p.pos} · ${Math.round(eff(p,pos)*10)/10}${p.inj>0?' · verletzt':p.sus>0?' · gesperrt':''}</option>`).join('')}</select></label>`).join('')}</div>
     ${bank.length?`<h3>Bank</h3>${bank.map(id=>PIX.get(id)).filter(Boolean).map(zeileP).join('')}`:''}${weitere.length?`<h3>Nicht im Kader</h3>${weitere.map(zeileP).join('')}`:''}</div>`;
   const mitte=`<div class="as-spalte as-mitte"><div class="pitch">${row('ST')}${omR?row('OM'):''}${row('MF')}${row('AB')}${row('TW')}</div>${zieh?'<p class="dim as-hinweis">Spieler aus der Liste auf einen Platz ziehen, zwei Plätze tauschen durch Ziehen.</p>':''}${tauziehenNaechstes()}</div>`;
   const fx=frei('formation'),a3=frei('ausrichtung3'),a5=frei('ausrichtung5'),ei=frei('einstellung'),st=frei('stil');
   const rechts=`<div class="as-spalte as-rechts">
-    <h3>Formation${fx?'':lzSchloss('formation')}</h3>${fx?`<div class="as-form">${Object.keys(RE.formationen).map(k=>`<button type="button" data-form="${k}" aria-pressed="${k===t.form}" onclick="setForm('${k}')" title="${esc(k)}">${formationBild(k)}<span>${esc(k)}</span></button>`).join('')}</div>`:`<p><b>${esc(t.form)}</b></p>`}
+    <h3>Formation${fx?'':lzSchloss('formation')} ${ak('formation','Co-Trainer')}</h3>${fx?`<div class="as-form">${Object.keys(RE.formationen).map(k=>`<button type="button" data-form="${k}" aria-pressed="${k===t.form}" onclick="setForm('${k}')" title="${esc(k)}">${formationBild(k)}<span>${esc(k)}</span></button>`).join('')}</div>`:`<p><b>${esc(t.form)}</b></p>`}
     <h3>Ausrichtung${a3?'':lzSchloss('ausrichtung3')}</h3>${a3?segmente('Ausrichtung',Object.entries(AUSRICHTUNG),t.tac,'setTac','data-tac',k=>a5||(k!=='SD'&&k!=='SO')):`<p><b>${esc(AUSRICHTUNG[t.tac]||'Ausgewogen')}</b></p>`}
-    <h3>Einsatz${ei?'':lzSchloss('einstellung','Einsatz und Einstellung')}</h3>${ei?segmente('Einsatz',Object.entries(EINSATZ),t.ein||'N','setEin','data-ein'):`<p><b>${esc(EINSATZ[t.ein||'N'])}</b></p>`}
-    <h3>Spielweise${st?'':lzSchloss('stil')}</h3>${st?segmente('Spielweise',STILE.map(k=>[k,STIL_NAME[k]]),stil,'setStil','data-stil'):`<p><b>${esc(STIL_NAME[stil])}</b></p>`}
+    <h3>Einsatz${ei?'':lzSchloss('einstellung','Einsatz und Einstellung')} ${ak('einstellung','Co-Trainer')}</h3>${ei?segmente('Einsatz',Object.entries(EINSATZ),t.ein||'N','setEin','data-ein'):`<p><b>${esc(EINSATZ[t.ein||'N'])}</b></p>`}
+    <h3>Spielweise${st?'':lzSchloss('stil')} ${ak('stil','Co-Trainer')}</h3>${st?segmente('Spielweise',STILE.map(k=>[k,STIL_NAME[k]]),stil,'setStil','data-stil'):`<p><b>${esc(STIL_NAME[stil])}</b></p>`}
     ${ei?`<h3>Einstellung zum nächsten Spiel</h3>${segmente('Einstellung',Object.entries(EINSTELLUNG_NAME),t.einstellung||'normal','setEinstellung','data-einst')}`:''}</div>`;
   return`${kopf}<div class="as-schirm">${links}${mitte}${rechts}</div>`;};
 // Umsetzung, Vertrautheit und Kreislauf (K06 §5.2–5.4)
@@ -300,12 +288,13 @@ function taktikInfo(t,sd,stil){const u=stil==='ausgewogen'?1:umsetzung(sd,stil),
 function rolleWahl(t,i){const grund=slots(t.form)[i],g=rolleWaehlbar(grund);if(!g||!frei('rollen'))return'';const akt=slotsVerein(t)[i];
   return`<select class="rollesel" aria-label="Rolle auf Platz ${i+1}" onchange="setRolle(${i},this.value)"${lzAus('rollen')}>${RTA.rollen[g].map(r=>`<option ${r===akt?'selected':''}>${r}</option>`).join('')}</select>`;}
 // Standardschützen (K06 §5.8): ohne Wahl schießt der Beste nach Merkmal und Stärke
-function schuetzenKarte(t,xi){const el=xi.map(id=>PIX.get(id)).filter(Boolean),sch=t.schuetzen||{},opt=(sel)=>`<option value="">automatisch</option>${el.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}${hatMk(p,'elfmeter')?' (Elfmeter)':''}${hatMk(p,'freistoss')?' (Freistoß)':''}${hatMk(p,'flankengeber')?' (Flanken)':''}</option>`).join('')}`;
+function schuetzenKarte(t,xi){if(!frei('schuetzen')){const B=bereich('schuetzen'),w=B.wer||'der Co-Trainer';return`<hr><h3>Standardschützen${lzSchloss('schuetzen')}</h3><p>${esc(w.charAt(0).toUpperCase()+w.slice(1))} ${esc(B.tut)}.</p>`;} /* gesperrt: Schloss statt grauer Auswahl (Prüfung HO8) */
+  const el=xi.map(id=>PIX.get(id)).filter(Boolean),sch=t.schuetzen||{},opt=(sel)=>`<option value="">automatisch</option>${el.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}${hatMk(p,'elfmeter')?' (Elfmeter)':''}${hatMk(p,'freistoss')?' (Freistoß)':''}${hatMk(p,'flankengeber')?' (Flanken)':''}</option>`).join('')}`;
   const elf=sch.elfmeter||[];
   return`<hr><h3>Standardschützen</h3>${lzHinweis('schuetzen')}<div class="form schuetzen">
-    ${[0,1,2,3,4].map(i=>`<label>Elfmeter ${i+1} <select onchange="setSchuetze('elfmeter',${i},this.value)"${lzAus('schuetzen')}>${opt(elf[i])}</select></label>`).join('')}
-    <label>Direkte Freistöße <select onchange="setSchuetze('freistoss',0,this.value)"${lzAus('schuetzen')}>${opt(sch.freistoss)}</select></label>
-    <label>Ecken <select onchange="setSchuetze('ecke',0,this.value)"${lzAus('schuetzen')}>${opt(sch.ecke)}</select></label></div>
+    ${[0,1,2,3,4].map(i=>`<label>Elfmeter ${i+1} <select id="sch-e${i}" onchange="setSchuetze('elfmeter',${i},this.value)"${lzAus('schuetzen')}>${opt(elf[i])}</select></label>`).join('')}
+    <label>Direkte Freistöße <select id="sch-f" onchange="setSchuetze('freistoss',0,this.value)"${lzAus('schuetzen')}>${opt(sch.freistoss)}</select></label>
+    <label>Ecken <select id="sch-k" onchange="setSchuetze('ecke',0,this.value)"${lzAus('schuetzen')}>${opt(sch.ecke)}</select></label></div>
     <p class="dim">Wer Standards schießt, sammelt dort Erfahrung (Lernen im Spiel). Fällt ein Schütze aus, übernimmt der nächste der Liste, sonst der Beste auf dem Platz.</p>`;}
 V.tabelle=()=>{const lg=TLG||myT().lg,tb=table(lg),ts=topScorers(lg),reihe=lg===3?aufstiegsReihe3():[];
   const z=(i,id)=>lg===1?(i<4?'z1':i<6?'z2':i===15?'z3':i>=16?'z4':''):lg===2?(i<2?'z1':i===2||i===15?'z3':i>=16?'z4':''):(id===reihe[0]||id===reihe[1]?'z1':id===reihe[2]?'z3':i>=tb.length-RS.abstieg3?'z4':'');
@@ -338,12 +327,6 @@ V.pokal=()=>{const done=S.cup.hist.length>=6,alive=imPokal(S.my); /* imPokal ken
   return`${pokalKacheln(done,alive)}<div class="card" style="margin-top:14px"><h2>DFB-Pokal ${S.season}/${(S.season+1)%100}</h2><p>${done?`Pokalsieger: <b>${esc(tn(S.cup.alive[0]))}</b>`:alive?'Dein Verein ist noch im Wettbewerb.':'Dein Verein ist ausgeschieden.'} <span class="dim">64 Teams: 36 aus der 1. und 2. Liga, ${RF.pokal.drittligisten} aus der 3. Liga und ${RF.pokal.amateure} Amateurklubs. K.-o.-Modus mit Verlängerung und Elfmeterschießen.</span></p>
   <p class="dim">Termine: ${POKAL_RUNDEN.map((n,i)=>`${n} ${pokalDatum(i)}`).join(' · ')}</p>
   ${S.cup.hist.map((rd,i)=>`<h3 style="margin-top:14px">${POKAL_RUNDEN[i]} · ${pokalDatum(i)}</h3><div class="tw"><table><tbody>${rd.map(([h,a,hg,ag,pen])=>`<tr class="${h===S.my||a===S.my?'me':''}"><td>${esc(tn(h))}</td><td class="num"><b>${hg}:${ag}</b>${pen?` <span class="dim">(${pen[0]}:${pen[1]} i.E.)</span>`:''}</td><td>${esc(tn(a))}</td></tr>`).join('')}</tbody></table></div>`).reverse().join('')||`<p class="dim">Die 1. Runde wird am ${datumMittel(S.plan.pokal[0][0])} gespielt.</p>`}</div>${europaKarte()}`;}; // Europapokal (K37, U19a)
-function transferKacheln(t){const sq=squad(S.my),n=sq.length,ang=S.offers.length,liste=sq.filter(p=>p.list).length,offen=fensterOffen(S.tag);
-  return`<div class="kacheln">${kachel({titel:'Transferfenster',icon:'transfer',wert:offen?'offen':'zu',sub:fensterText(),status:offen?'info':undefined})}
-  ${kachel({titel:'Kontostand',icon:'geld',wert:fmt(t.cash),sub:'für Ablösen und Handgelder',status:t.cash<0?'kritisch':undefined})}
-  ${kachel({titel:'Kader',icon:'team',wert:`${n} von ${RM.kaderMax}`,sub:n<18?'zu wenige Spieler':n>=RM.kaderMax?'Kader voll':'Spieler im Profikader',status:n<18||n>=RM.kaderMax?'achtung':undefined})}
-  ${kachel({titel:'Angebote',icon:'post',wert:ang,sub:ang?(ang===1?'Angebot für einen deiner Spieler':'Angebote für deine Spieler'):'kein Angebot für deine Spieler',status:ang?'info':undefined,link:ang?{text:'Im Büro ansehen',onclick:"tab('buero')"}:undefined})}
-  ${kachel({titel:'Transferliste',icon:'tabelle',wert:liste,sub:liste===1?'Spieler von dir steht zum Verkauf':'Spieler von dir stehen zum Verkauf'})}</div>`;}
 function trainingKacheln(t,tal,akt){const sq=squad(S.my),fit=sq.length?Math.round(sq.reduce((s,p)=>s+p.fit,0)/sq.length):0,a=spielAbstand(S.tag).get(S.my)||{},
     urlaub=imUrlaub(),e=urlaub?null:einheitVerein(t,a,S.tag),heute=a.heute?'Spieltag':urlaub?'Urlaub':e?`${EINHEIT_NAME[e[0]]}${e[0]!=='frei'?' · '+INTENSITAET_NAME[e[1]]:''}`:'frei',vl=vorlageDef(akt,t),
     stab=akt==='auto'||!vl||autoB('vorlage'),Z=RU.zonenFitness,schwach=sq.filter(p=>{const s=zonenStatus(p.fit,Z);return s==='kritisch'||s==='achtung';}).length; // Urlaub als Ganzes, Stab plant unter der Automatik, Zonen wie der Regler (Prüfung FZ4, FZ6)
@@ -459,7 +442,6 @@ V.training=()=>{const t=myT(),tal=squad(S.my).filter(p=>p.age<=21).sort((a,b)=>b
     <h3 style="margin-top:12px">Einzeltraining</h3>${lzHinweis('lernziel')}${lzHinweis('umschulung')}<p class="dim">${einzel.length} von ${lernPlaetze(S.my)} Plätzen belegt (Lernziele und Umschulungen). Ändern in der Spielerkarte.</p>${einzel.length?`<table><tbody>${einzel.map(p=>`<tr class="click" onclick="openP(${p.id})"><td>${esc(p.n)}</td><td>${p.ls?`lernt ${esc(RP.merkmale[p.ls.k].name)} (${Math.round(p.ls.f)} %)`:''}${p.um?`${p.ls?' · ':''}Umschulung ${esc(p.um)} (${Math.round((p.ue&&p.ue[p.um])||eignung(Object.assign({},p,{ue:null}),p.um)*100)} %)`:''}</td></tr>`).join('')}</tbody></table>`:''}</div>
   ${sommerKarte()}${testspielKarte()}${lagerKarte()}
   </div>`;};
-// Trainerstab (K16): eigene Mitarbeiter, vereinslose zum Einstellen, Wirkung der Rollen
 // Trainerstab auf einem Bildschirm (K35c W5c13, N34 „Mannschaftsumfeld“): das Wappen in der Mitte, rundherum je Platz eine Bildkachel mit Rolle, Name, Qualität,
 // Gehalt und Vertrag. Freie Plätze zeigen „Besetzen“, der Markt der vereinslosen Mitarbeiter ist ein Fenster (stabMarkt). Was eine Rolle bewirkt, steht im Hinweis.
 const STAB_BILD={co:'stab',torwart:'kader',athletik:'training',arzt:'medizin',physio:'medizin',video:'statistik',standard:'taktik',psycho:'kabine',jugend:'nachwuchs',scout:'transfers'};

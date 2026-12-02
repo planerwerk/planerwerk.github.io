@@ -114,11 +114,11 @@ function weiter(){let n=0;spielfeldrandWeiter();tagEnde(S.tag);
 // Nach der Saisonbilanz: weiter in die Sommerpause (Urlaub bis zum Trainingsauftakt der neuen Saison)
 function sommerpause(){if(S.phase==='end'&&!S.fired){S.phase='sommer';save();}}
 
-// Erinnerungen vor „Tag beenden“: nur, wenn wirklich etwas offen ist. Jede Art ist im Menü abschaltbar.
+// Erinnerungen vor „Tag beenden“: nur, wenn wirklich etwas offen ist. Jede Art ist im Menü abschaltbar. ev: öffnet das Ereignisfenster statt einer Seite (Prüfung HO6).
 const erinnerungAn=k=>!(S.einst&&S.einst.aus&&S.einst.aus[k]);
 function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
-  if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot von ${esc(tn(o.tid))} für ${esc(p.n)} (${esc(angebotBetrag(o))}) gilt nur noch heute.`,tab:'buero',knopf:'Zum Angebot'});});
-  if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',knopf:'Zum Sportgericht'});});
+  if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot von ${esc(tn(o.tid))} für ${esc(p.n)} (${esc(angebotBetrag(o))}) gilt nur noch heute.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
+  if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});
   if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
     if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}. Ohne Änderung stellt das Spiel automatisch Ersatz auf.`,tab:'aufst',knopf:'Zur Aufstellung'});}
   if(m&&m.art==='liga'&&erinnerungAn('gelbsperre')&&!autoB('aufstellung')){const g=gelbsperreDroht(S.tag);if(g)E.push(g);} /* Gelbsperre vor Derby oder Spitzenspiel (K09, K09b) */
@@ -126,7 +126,7 @@ function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('spielfrei')){const sf=spielfreiOhneTestspiel(S.tag);if(sf)E.push(sf);} /* spielfreie Woche ohne Testspiel (K01 H9, K11d), höchstens einmal je Woche */
   if(erinnerungAn('lernplatz')){const lp=lernplatzFrei(S.tag);if(lp)E.push(lp);} /* Lernplatz frei (K07 §8, K07d), höchstens einmal je Woche */
   if(m&&erinnerungAn('versprechen'))versprechenKippen().forEach(v=>{const p=PIX.get(v.pid);if(p&&!myXI().includes(p.id))E.push({art:'versprechen',text:`Du hast ${esc(p.n)} Einsatzzeit versprochen (${versprechenText(v)}), aber er steht nicht in der Startelf. Das Versprechen droht zu kippen.`,tab:'aufst',knopf:'Zur Aufstellung'});});
-  if(m&&erinnerungAn('sponsor')&&(S.sponsOffers||werbungAusstehend()))E.push({art:'sponsor',text:S.sponsOffers?'Du hast noch keinen Trikotsponsor gewählt. Sonst nimmt der Vorstand das erste Angebot.':'Für Ausrüster oder Ärmel ist noch kein Werbevertrag gewählt. Sonst nimmt der Vorstand das erste Angebot.',tab:'buero',knopf:'Zu den Angeboten'});
+  if(m&&erinnerungAn('sponsor')&&(S.sponsOffers||werbungAusstehend()))E.push({art:'sponsor',text:S.sponsOffers?'Du hast noch keinen Trikotsponsor gewählt. Sonst nimmt der Vorstand das erste Angebot.':'Für Ausrüster oder Ärmel ist noch kein Werbevertrag gewählt. Sonst nimmt der Vorstand das erste Angebot.',tab:'buero',ev:S.sponsOffers?'sponsor':'werbung',knopf:'Zu den Angeboten'});
   if(erinnerungAn('vertrag')&&!autoB('vertraege')&&tageDerSaison()-d<=RK.erinnerungVertragTage){const xi=new Set(myXI()),e=squad(S.my).filter(p=>p.ct<=1&&xi.has(p.id));
     if(e.length)E.push({art:'vertrag',text:`Die Verträge von ${e.map(p=>esc(p.n)).join(', ')} enden am 30. Juni. Danach sind sie weg.`,tab:'kader',knopf:'Zum Kader'});}
   if(erinnerungAn('vorbereitung')){const v=vorbereitungErinnerung();if(v)E.push(v);} // offene Punkte vor dem Saisonstart, höchstens einmal je Woche (K12b §5.1, U14)

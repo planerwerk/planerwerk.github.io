@@ -3564,3 +3564,21 @@ Bereich 34ea402..73e5d14. Keine Laufzeitfehler, keine doppelten Namen, `S.auf` e
 | HN9 | Die Schnellwahl zeigte gesperrte Bereiche wie offene, die Meldung war für Screenreader stumm. | ✅ behoben: blass, `aria-disabled`, Lizenz im Namen, `#toast` mit `role="status"` |
 | HN10 | Nach „Weiter“ im Einstieg lag der Fokus nirgends. | ✅ behoben: Fokus auf der Frage |
 | HN11 | Die Paten-Auswahl erschien noch gesperrt. | ✅ behoben: Satz statt Liste |
+
+## HO. Prüfung von W5c11, W5c12, W5c13 Aufstellung und W5c5 Ereignisse (2. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 445a6d4..4af7704. Nichts gelaufen (kein Node.js), die Zeilen sind gegen 4af7704 geprüft.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HO1 | Hoch: Die Schleifen in `ui-lernstufen` und `ui-zwei-saisons` klickten „Tag beenden“, während ein Ereignisfenster offen war. Das Fenster liegt über allem, Playwright wartet bis zum Abbruch. | ✅ behoben: vorher Ereignisse schließen, die Lizenzkarte bleibt als Halt (`evWegLz`) |
+| HO2 | Hoch: `ui-lernstufen` meldete „Keine Karte nach dem Überspringen“, weil `tabClick` das aufgegangene Lizenzfenster mit „Später“ schließt. | ✅ behoben: öffnet die Karte danach über `ereignisOeffnen('lizenz')` |
+| HO3 | Hoch: Die neue Aufstellung brach vier Prüfungen (Hinweis „gesperrt“, „Automatik“, Kachelzeile, Sprung der Kachel Taktik). | ✅ behoben: AUTO-Schalter je Bereich klein in der Überschrift (Formation, Spielweise, Einsatz, Rollen), `ankerZeigen` kennt die Spalten, Taktik springt zur Formation; Tests auf Schloss, Schalter, Spalten und Stab-Kacheln umgestellt |
+| HO4 | Mittel: Das Sportgericht blieb mit dem Archiv für immer offen, die Trainerkarte bis zur nächsten Gelben, Werbung lief doppelt mit dem Trikotsponsor. Ein neues Angebot ging nicht auf, solange ein älteres offen war. | ✅ behoben: Sportgericht nur bei Antrag mit Frist, Werbung nur bei offenen Flächen, Trainerkarte als Warnung nur in der Post. `S.evGes` merkt sich den Anlass, ein neuer Fall geht wieder auf |
+| HO5 | Mittel: „Zum Vorstand“ oder „Hingehen“ in einem Ereignisfenster wechselten die Seite, das Fenster blieb offen. | ✅ behoben: `tab()` schließt ein offenes Ereignisfenster |
+| HO6 | Mittel: Erinnerungen vor „Tag beenden“ und die Kachel „Angebote“ führten ins Büro, wo die Karten nicht mehr stehen. | ✅ behoben: Erinnerungen öffnen das Ereignis (`ev`), die alte Kachelzeile der Transfers ist weg |
+| HO7 | Niedrig: `ui-zwei-saisons` suchte Sponsorwahl, Angebote, Gesprächswunsch und Schützen dort, wo sie nicht mehr stehen. | ✅ behoben: sucht in der Post und im Fenster Schützen |
+| HO8 | Niedrig: Lernziel und Umschulung sprangen in der Spielerkarte nach oben; der Vorschlag des Co-Trainers blieb nach „Übernehmen“ alt; gesperrte Schützen erschienen als graue Auswahl. | ✅ behoben: `openPHalten`, Fenster der Aufstellung wird nach jedem Zeichnen erneuert, Schloss mit Satz |
+| HO9 | Niedrig: Nach jeder Entscheidung im Ereignisfenster ging der Fokus verloren; ein Ereignis, das sofort von einem anderen Fenster verdeckt wurde, galt als gesehen. | ✅ behoben: `fensterInhaltSetzen` erneuert nur bei Änderung und hält den Fokus; ein verdrängtes Ereignis geht später wieder auf |
+
+Nebenbei: `stabKacheln`, `aufstKacheln` und `transferKacheln` wurden nicht mehr aufgerufen und sind entfernt.

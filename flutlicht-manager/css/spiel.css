@@ -449,7 +449,11 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .schalter.an i::after{left:16px}
 .as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
-.as-spalte h3{margin:10px 0 6px;font-size:15px}
+.as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px}
+.as-spalte h3 .schalter i{width:26px;height:15px}
+.as-spalte h3 .schalter i::after{width:7px;height:7px}
+.as-spalte h3 .schalter.an i::after{left:13px}
 .as-spalte h3:first-child{margin-top:0}
 .as-slots{display:grid;gap:4px}
 .as-slot{display:grid;grid-template-columns:34px auto minmax(0,1fr);gap:4px;align-items:center;font-size:13px}

@@ -27,7 +27,7 @@ const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#
 const once=k=>{if(done.has(k))return false;done.add(k);return true;};
 
 async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
- await tabClick('Büro');
+ await tabClick('Post'); /* offene Entscheidungen stehen seit K35c W5c5 oben in der Post (Prüfung HO7) */
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
  if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */
@@ -35,7 +35,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await pg.click('button:text-is("Beste Elf")');
    // Taktik (K06): Spielstil, Rolle, Einstellung, Elfmeterschütze
    await pg.click('[data-stil="pressing"]');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.click('[data-einst="saison"]');
-   const el=await pg.$$('.schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}
+   await pg.click('button:text-is("Schützen")');const el=await pg.$$('.ovb .schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}else note(tag,'Schützen: keine Auswahl im Fenster');await closeModal(); /* Schützen als Fenster seit K35c W5c13 (Prüfung HO7) */
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
    await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
@@ -99,7 +99,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await tabClick('Transfers');await pg.selectOption('#tf_lg','');actlog.push(tag+' Ausland: Markt, Karte, Kauf: '+kauf);}
  if(yr===2026&&wk===14&&once(K+'scout2')){const n=await pg.evaluate(()=>{const a=(S.auftraege||[]).find(x=>x.art==='suche');return a?a.kand.length:-1;});if(n>=0&&n<3)note(tag,`Suchauftrag hat nach fünf Wochen nur ${n} Kandidaten`);actlog.push(tag+` Suchauftrag: ${n} Kandidaten`);}
  // Gesprächswunsch (K14 §5.4): über das Büro zum Gespräch, Einsatz versprechen
- const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
+ await tabClick('Post');const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
    const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();await closeModal();actlog.push(tag+' Gesprächswunsch: '+m.slice(0,90));}
  if(wk===10&&once(K+'logen')){await tabClick('Stadion');const l=await pg.$('.opt:has(b:text-is("10 VIP-Logen"))');if(l){await l.click();actlog.push(tag+' Logen gebaut (falls Geld)');}}
  if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('.opt:has(b:has-text("Fanshop"))');if(f){await f.click();actlog.push(tag+' Fanshop');}}
@@ -180,7 +180,7 @@ await pg.setViewportSize({width:390,height:844});const ovf=[];
 const zuBreit=()=>pg.evaluate(()=>{const W=window.innerWidth;let b=null;document.querySelectorAll('main *, .ovb *').forEach(e=>{if(e.closest('nav'))return;const r=e.getBoundingClientRect();if(r.right>W+1&&(!b||r.right>b.r))b={r:r.right,t:`${e.tagName.toLowerCase()}.${(e.className||'').toString().slice(0,20)} „${(e.textContent||'').trim().slice(0,50)}“`};});return b?b.t:'';});
 for(const t of TABS){await tabClick(t);const w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push(t+' +'+w+'px ('+await zuBreit()+')');}
 await pg.evaluate(()=>openP(squad(S.my)[0].id));let w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Spielerfenster +'+w);await closeModal();
-await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
+await tabClick('Büro');for(let i=0;i<10&&!(await pg.$('#kick'));i++){await evWeg();await pg.click('header .go');await pg.waitForTimeout(50);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');}
 if(await pg.$('#kick')){await pg.click('#kick');await pg.waitForTimeout(2600);w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel +'+w);
   await pg.click('#lv-tab-elf');w=await pg.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);if(w>1)ovf.push('Live-Spiel Aufstellung +'+w);await pg.screenshot({path:require('os').tmpdir()+'/fm-mobile-conf.png'});}
 else ovf.push('kein Spiel für die Konferenz-Prüfung gefunden');

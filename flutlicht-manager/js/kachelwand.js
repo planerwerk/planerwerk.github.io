@@ -43,7 +43,7 @@ const KACHELWAND=[
   ['Mannschaft','g-mannschaft',[
     {id:'kader',name:'Kader',tab:'kader'},
     {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation']},
-    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Taktik',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
+    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Formation',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
     {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
     {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
@@ -111,7 +111,7 @@ function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!==
   return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
   <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}${kwSperre(k)?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${kwSperre(k)?`, kommt mit der ${esc(lizenzName(kwSperre(k)))}`:''}"${kwSperre(k)?' aria-disabled="true"':''} title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
 // Zur Karte springen, deren Überschrift mit einem der Anfänge beginnt (in dieser Reihenfolge), als ganzes Wort: „Fans“ trifft nicht „Fanshop“. Nur Karten,
-// nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht.
-function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3')];let h=null;
+// nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht. Auf Bildschirmen ohne Karten (K35c W5c13) zählen die Spalten mit ihren Überschriften (Prüfung HO3).
+function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3, main .as-spalte > h3')];let h=null;
   for(const p of [].concat(a)){h=hs.find(x=>{const t=x.textContent.trim();return t.startsWith(p)&&!/^[\p{L}\p{N}]/u.test(t.slice(p.length));});if(h)break;}
-  if(!h)return;const c=h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});c.scrollIntoView({block:'start'});}catch(e){}}
+  if(!h)return;const c=h.closest('.card')||h.closest('.as-spalte'),sp=!h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});(sp?h:c).scrollIntoView({block:'start'});}catch(e){}}

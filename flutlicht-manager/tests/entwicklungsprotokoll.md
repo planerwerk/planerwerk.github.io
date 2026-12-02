@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: Prüfung HO behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ereignisse: `S.evGes` merkt sich je Ereignis den Anlass (Angebot, Verfahren, Karte, Gesprächswunsch). Ein neuer Fall geht wieder auf. Sportgericht nur bei einem Antrag mit Frist, Werbung nur bei offenen Flächen, Trainerkarte als Warnung nur in der Post. Ein Fenster, das ein Ereignis verdrängt, macht es wieder „ungesehen“.
+- `tab()` schließt ein offenes Ereignisfenster; Erinnerungen vor „Tag beenden“ öffnen das Ereignis statt des Büros.
+- Aufstellung: kleine AUTO-Schalter in den Überschriften (Formation, Spielweise, Einsatz, Rollen), Schützen gesperrt mit Schloss, Fenster der Aufstellung wird nach jedem Zeichnen erneuert. Die Kachel Taktik springt zur Formation.
+- Tests `ui-lernstufen`, `ui-zwei-saisons`, `ui-zugang`, `lizenz` angepasst. **Noch nicht gelaufen** (kein Node.js hier).
+
 ### 2.12.2026: W5c13 Teil 4, Trainerstab als Mannschaftsumfeld (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.stab` neu: Wappen in der Mitte (`.stab-mitte`), je Platz eine Kachel (`.stab-k`, 16 Plätze aus `RST.rollen`), freie gestrichelt mit „Besetzen“, fehlende Pflicht rot. Bild je Rolle aus den Kachelbildern (`STAB_BILD`).
