@@ -494,6 +494,22 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bs .kachel .k-wert{font-size:22px}
 .bs .kachel .k-sub{font-size:13px}
 @media (max-width:1000px){.buero.bs{grid-template-columns:1fr;height:auto}.bs-links,.bs-rechts{overflow:visible}.bs .kacheln.drei{grid-template-columns:1fr}}
+/* Trainerstab als Mannschaftsumfeld (K35c W5c13): Wappen in der Mitte, rundherum je Platz eine Kachel */
+.stab-feld{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;grid-auto-flow:row dense}
+.stab-k{display:grid;gap:1px;align-content:start;justify-items:start;background:var(--turf);border:3px solid var(--kante);border-radius:12px;padding:5px 8px;box-shadow:0 3px 0 var(--kante);font-size:13px;min-width:0}
+.stab-k .ag-bild{width:34px;height:24px;padding:1px;border-width:2px;border-radius:5px;float:right;position:absolute;top:6px;right:8px}
+.stab-k{position:relative}
+.stab-k b{font-size:13px}
+.stab-n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stab-q{font-family:var(--f-disp);font-size:16px;font-weight:800}
+.stab-k small{color:var(--mist)}
+.stab-kn{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.stab-k button{font-size:12px;padding:2px 8px}
+.stab-k.leer{background:#eef2f5;border-style:dashed;box-shadow:none}
+.stab-k.fehlt{border-color:var(--bad)}
+.stab-mitte{grid-column:3/5;grid-row:2;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;background:linear-gradient(#e9f7ff,#fff);border:3px solid var(--kante);border-radius:16px;padding:10px}
+.stab-mitte b{font-family:var(--f-disp);font-size:20px}
+@media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
 .tr-schirm{display:grid;grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .tr-filter{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;align-items:end}

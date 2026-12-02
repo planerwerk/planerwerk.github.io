@@ -344,6 +344,13 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 4 gebaut am 2.12.: Trainerstab** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Wie ein Mannschaftsumfeld: das Wappen in der Mitte mit Gehältern und Plätzen fürs Einzeltraining.
+- Rundherum hat jeder der 16 Plätze eine Kachel: Rolle mit Bild, Name, Qualität, Gehalt und Vertrag, dazu Verlängern und Entlassen.
+- Freie Plätze sind gestrichelt und haben „Besetzen“. Eine fehlende Pflichtrolle ist rot umrandet.
+- Der Markt der vereinslosen Mitarbeiter ist ein Fenster, gefiltert nach der Rolle, wenn man über „Besetzen“ kommt. Nach dem Einstellen schließt es.
+- Was eine Rolle bewirkt, steht im Hinweis der Kachel.
+
 ✅ **Teil 3 gebaut am 2.12.: Transfers** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Kopf mit Transferfenster und Kader. Dazu Knöpfe für Angebote (Ereignisfenster), deine Transferliste, Wechselwünsche, Berater und Suchauftrag, jeweils als Fenster und nur, wenn es etwas zu zeigen gibt.
 - Links Filter und Trefferliste, die Liste scrollt für sich.
