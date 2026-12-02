@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5c13 Teil 10, Stadion auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.stadion` neu mit `stadionPlan(t)` (SVG, Name nicht `stadionBild`, das gibt es schon im Startbildschirm). Ausbau-Knöpfe `.opt` wie bisher (Texte für die Tests gleich), nur wenn der Bereich frei ist. `anlagenKarte` zeigt gesperrt das Schloss und keine Knöpfe.
+- `stadionKacheln` entfernt. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5c13 Teil 9, Finanzen auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.finanzen` neu: Kopf mit Konto, Saldo, Prognose, AUTO (Eintrittspreis, Kredit), Fenster „Monate“ (`finanzenKarte(false)` über `DLG_INHALT.finanzen`). Links die Bilanz nebeneinander (`.fi-bilanz`), Mitte Eintrittspreis (`#price` wie bisher), rechts Konto und Kredit mit denselben Knöpfen, darunter `finanzenKarte(true)` ohne Monatstabelle.

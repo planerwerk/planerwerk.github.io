@@ -344,6 +344,12 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 10 gebaut am 3.12.: Stadion** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf: Plätze, Zuschauerschnitt mit Auslastung, Logen, Fanshop, Baustelle.
+- Links das Stadion als schematische Zeichnung (Anregung aus N34): Die vier Tribünen sind nach dem Ausbau blau gefüllt, Logen gelb, das Dach gestrichelt, dazu Shop und Baustelle. Darunter die Auslastung und die drei Ausbauten.
+- Rechts die Anlagen. Gesperrt: Schloss, keine Knöpfe.
+- Offen: anklickbare Blöcke im Bild statt der Knöpfe darunter.
+
 ✅ **Teil 9 gebaut am 3.12.: Finanzen** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Kopf: Konto, Saldo der Saison, Prognose zum Saisonende, AUTO für Eintrittspreis und Kredit, die Monate als Fenster.
 - Links die Saisonbilanz mit Einnahmen und Ausgaben nebeneinander (Anregung aus N34), darunter die TV-Gelder.
