@@ -67,7 +67,7 @@ const KARTEN=[
       {text:'Kein Bedarf',wirkung:[],folge:'Du lässt die Sache laufen.'}],auto:1},
   {id:'englandRuft',titel:'England ruft',bereich:'K32',art:'entscheidung',gross:true,stufe:'selten',ausloeser:'englandRuft',sperrTage:730,
     texte:['{verein} meldet sich: Man will {spieler} und würde deutlich über Marktwert zahlen.','Ein Anruf aus England: {verein} hat {spieler} lange beobachtet und bietet ernsthaft.'],
-    optionen:[{text:'Gespräche zulassen',wirkung:[{art:'angebot',wert:1.3}],folge:'Das Angebot liegt im Büro. Annehmen, ablehnen oder mehr fordern kannst du wie bei jedem Angebot.'},
+    optionen:[{text:'Gespräche zulassen',wirkung:[{art:'angebot',wert:1.3}],folge:'Das Angebot liegt in der Post. Annehmen, ablehnen oder mehr fordern kannst du wie bei jedem Angebot.'},
       {text:'Er ist unverkäuflich',wirkung:[{art:'fans',wert:2},{art:'stimmung',wert:-2}],folge:'Die Fans feiern das klare Wort. {spieler} hätte es sich wenigstens anhören wollen.'}],auto:1},
   // Finanzen (K23 §8, K23e). Neue Wirkung maezen: Der Präsident mischt sich bis Saisonende auch ohne Ehrgeiz ein (Auslöser praesidentSerie).
   {id:'maezen',titel:'Ein Mäzen bietet Geld an',bereich:'K23',art:'entscheidung',gross:true,stufe:'gelegentlich',ausloeser:'maezen',sperrTage:365,

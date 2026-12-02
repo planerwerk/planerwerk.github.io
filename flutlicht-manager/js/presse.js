@@ -53,7 +53,7 @@ function presseAnlass(art,o={}){if(S.phase!=='play'||S.pk||S.fired)return false;
     P.id=(P.id||0)+1;S.pk={id:P.id,art,tag:tg,s:S.season,medium:o.medium||null,gegner:o.gegner!=null?o.gegner:null,pid:o.pid!=null?o.pid:null,serie:o.serie!=null?o.serie:null,i:0,
       fragen:fr.map(f=>({t:f.t,o:f.o,sp:f.sp?1:0,j:pkJournalist(R())})),antw:[]};pkStichelei(S.pk);
     P.n[S.season]=(P.n[S.season]||0)+1;P.letzte=absTag(tg);P.sperre[art]=absTag(tg); /* Abstand ab dem Tag der Pressekonferenz (DS4) */
-    if(autoB('presse'))presseDelegieren(true);else news(`Pressekonferenz ${tg>S.tag?'morgen':'heute'}: ${A.name}. Im Büro hingehen oder den Co-Trainer schicken.`);return true;});}
+    if(autoB('presse'))presseDelegieren(true);else news(`Pressekonferenz ${tg>S.tag?'morgen':'heute'}: ${A.name}. In der Post hingehen oder den Co-Trainer schicken.`);return true;});}
 // Co-Trainer schicken (oder automatisch): Floskeln, Medienklima −2
 function presseDelegieren(auto){const pk=S.pk;if(!pk)return;const P=presseS(),A=PRESSE.anlaesse[pk.art];S.pk=null;P.klima=clamp(P.klima+RPK.delegieren,0,100);
   news(`${A.name}: ${auto?'Der Co-Trainer geht hin':'Du schickst den Co-Trainer'}. ${pkSchlagzeile('delegiert',pk)}`);stichelOffen(pk);if(!auto){save();closeOv();render();}}

@@ -73,7 +73,7 @@ function kiAbwerbenKandidaten(){const K=RAW.ki,t=myT(),lvl=teamLevel(S.my);
 function kiAbwerbenWoche(d){const K=RAW.ki;if(S.phase!=='play'||S.fired||autoB('transfers')||R()>=K.chance*(1+REGELN.schwierigkeit.mitwachsend.wirkung.abwerben*Math.max(0,mitwachsWert())))return; /* Mitwachsend: nach Erfolg öfter (K43 §5) */const {sp,vs}=kiAbwerbenKandidaten();
   const paare=[];sp.forEach(p=>vs.forEach(b=>{if(b.cash>value(p)&&hatBedarf(b,p))paare.push([p,b]);}));if(!paare.length)return;
   const [p,b]=paare[Math.floor(R()*paare.length)];kiAbwUnruhig(p);
-  if(R()<K.aufflieg&&!kiAbwOffen()){S.kiAbw={pid:p.id,tid:b.id,bis:d+K.frist,s:S.season};news(`Aufgeflogen: ${b.name} hat heimlich mit ${p.n} gesprochen. Deine Entscheidung steht im Büro.`,'bad');}}
+  if(R()<K.aufflieg&&!kiAbwOffen()){S.kiAbw={pid:p.id,tid:b.id,bis:d+K.frist,s:S.season};news(`Aufgeflogen: ${b.name} hat heimlich mit ${p.n} gesprochen. Deine Entscheidung steht in der Post.`,'bad');}}
 const kiAbwOffen=()=>{const a=S.kiAbw,p=a&&PIX.get(a.pid);return a&&a.s===S.season&&a.bis>=S.tag&&p&&p.team===S.my&&S.teams[a.tid]?a:null;};
 // Wechselwunsch eine Stufe höher wie wwHoeher, aber bei Stufe 2 wie im Wochenlauf (kabine.js): Gesprächswunsch nur ohne Automatik der Gespräche, sonst spricht der
 // Co-Trainer (Prüfung EB1). Stufe 3 erreicht ein Abwerbeversuch nie (Kandidaten nur bis Stufe 1).

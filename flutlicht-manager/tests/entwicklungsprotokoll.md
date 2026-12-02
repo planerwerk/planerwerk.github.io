@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Post auf einem Bildschirm, Prüfung HS behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Post (Lauf 35: 3,1 Bildschirme): links Offenes, letztes Spiel und Sportgericht, rechts die Nachrichten, jede Spalte scrollt für sich.
+- Meldungen, die auf das Büro verwiesen („Deine Entscheidung steht im Büro“, „Im Büro hingehen …“), nennen jetzt die Post.
+- HS1 `SPALTEN` für das Merken der Scrollstelle, HS2 Transfermarkt nur bei offener Kachel, HS3 `tabindex` und `role="region"` an Spielplan und Nachrichten, HS4 Laufplan im Trainingsstreifen, HS5 `lzSchloss` für Bereiche ohne Automatik. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5c14 Teil 1 (Runde 4 des Nutzers) und Funde aus Lauf 34 und 35 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Stand des Planers bis 6952eab übernommen (K35c §11, Studie Version 4, Testprotokoll Lauf 34 und 35).

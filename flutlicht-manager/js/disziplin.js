@@ -71,7 +71,7 @@ function sgUrteil(v,n,ausgang,d){const p=PIX.get(v.pid);if(p){const s=sperren(p)
 // das Spiel an („Frist“, kalender.js haltGrund, Prüfung EA1). S.vstrafe = [{pid, betrag, bis, s}], mehrere zugleich möglich (EA2; alte Spielstände: ein Objekt).
 const vstrafeListe=()=>{let l=S.vstrafe;if(l&&!Array.isArray(l))l=S.vstrafe=[l];return l||[];};
 function vereinsstrafeAnbieten(p,n){const V=RD.vereinsstrafe,neu={pid:p.id,betrag:n*(V.jeSpiel[myT().lg]||V.jeSpiel[3]),bis:S.tag+V.tage,s:S.season};
-  S.vstrafe=vstrafeListe().filter(v=>v.pid!==p.id&&v.s===S.season&&v.bis>=S.tag).concat([neu]);news(`Im Büro: Verhängst du gegen ${p.n} eine Vereinsstrafe? Antwort bis ${datumKurz(neu.bis)}.`,'');}
+  S.vstrafe=vstrafeListe().filter(v=>v.pid!==p.id&&v.s===S.season&&v.bis>=S.tag).concat([neu]);news(`In der Post: Verhängst du gegen ${p.n} eine Vereinsstrafe? Antwort bis ${datumKurz(neu.bis)}.`,'');}
 const vereinsstrafeOffen=()=>vstrafeListe().filter(v=>{const p=PIX.get(v.pid);return v.s===S.season&&v.bis>=S.tag&&p&&p.team===S.my;});
 const vereinsstrafeFrist=d=>!autoB('sportgericht')&&vereinsstrafeOffen().some(v=>v.bis===d);
 function vereinsstrafe(pid,ja){if(!darf('sportgericht'))return;const v=vereinsstrafeOffen().find(x=>x.pid===pid);if(!v)return;const p=PIX.get(v.pid),V=RD.vereinsstrafe;S.vstrafe=vstrafeListe().filter(x=>x!==v);
@@ -94,7 +94,7 @@ function kiEinspruch(v,p){if(v.antrag<2)return false;const t=S.teams[p.team],xi=
 function sportgerichtTag(d){if(!S.verfahren||!S.verfahren.length)return;
   S.verfahren.forEach(v=>{const p=PIX.get(v.pid);if(!p){v.stand='erledigt';return;}const mein=p.team===S.my&&!autoB('sportgericht'); // mein: du entscheidest selbst (K36)
     if(v.stand==='offen'&&d>=v.antragAm){v.antrag=antragFuer(v);v.frist=d+RD.verfahren.frist;v.stand='antrag';
-      if(mein)news(`Sportgericht: Der Kontrollausschuss beantragt ${v.antrag} ${WB_SPIEL[v.wb]}${v.antrag===1?'':'e'} Sperre für ${p.n} (${VERGEHEN[v.art]}${v.vor?`, ${v.vor}. Rote Karte in zwölf Monaten`:''}). Annehmen oder Einspruch bis ${datumKurz(v.frist)}, im Büro.`,'bad');
+      if(mein)news(`Sportgericht: Der Kontrollausschuss beantragt ${v.antrag} ${WB_SPIEL[v.wb]}${v.antrag===1?'':'e'} Sperre für ${p.n} (${VERGEHEN[v.art]}${v.vor?`, ${v.vor}. Rote Karte in zwölf Monaten`:''}). Annehmen oder Einspruch bis ${datumKurz(v.frist)}, in der Post.`,'bad');
       else{const ein=kiEinspruch(v,p);if(ein)sgEinspruchLauf(v,d);if(p.team===S.my)stabMeldung(ein?`Sportgericht: Antrag ${v.antrag} ${WB_SPIEL[v.wb]}e Sperre für ${p.n}. Der Verein hat Einspruch eingelegt.`:`Sportgericht: Der Verein nimmt die Strafe an (${v.antrag} ${WB_SPIEL[v.wb]}${v.antrag===1?'':'e'} Sperre für ${p.n}).`,'bad');}
       if(mein&&S.lizenz)S.lizenz.gel.sportgericht=1;}
     else if(v.stand==='antrag'&&d>v.frist)sgAnnehmenLauf(v,d); // ohne Antwort gilt Zustimmung

@@ -93,7 +93,7 @@ function lzHinweis(b){if(!S.lizenz)return'';const B=bereich(b);
 // Attribut für Bedienelemente gesperrter Bereiche
 const lzAus=b=>frei(b)?'':' disabled title="frei ab der '+lizenzName(bereich(b).ab)+'"';
 // Schloss mit Satz nur beim Überfahren (K35c W5c11, N29): wer den Bereich bis zu welcher Lizenz übernimmt, statt eines Satzes auf der Karte
-const lzSchloss=(b,was)=>{const B=bereich(b),t=`${was||B.name} übernimmt ${B.wer||'der Co-Trainer'} bis zur ${lizenzName(B.ab)}.`;return` <span class="lz-schloss" role="img" aria-label="${esc(t)}" title="${esc(t)}">🔒</span>`;};
+const lzSchloss=(b,was)=>{const B=bereich(b),t=B.auto?`${was||B.name} übernimmt ${B.wer||'der Co-Trainer'} bis zur ${lizenzName(B.ab)}.`:`${B.name} kommt mit der ${lizenzName(B.ab)}.`; /* ohne Automatik (Prüfung HS5) */return` <span class="lz-schloss" role="img" aria-label="${esc(t)}" title="${esc(t)}">🔒</span>`;};
 const lzAusAlle=(...bs)=>{for(const b of bs){const x=lzAus(b);if(x)return x;}return'';};
 const lzHinweisAlle=(...bs)=>{for(const b of bs){const x=lzHinweis(b);if(x)return x;}return'';};
 const lizenzChip=()=>S.lizenz&&S.lizenz.an?`<button class="lzchip" onclick="showLizenz()" title="Deine Lizenz: was frei ist und was der Stab macht">${lizenzName(S.lizenz.stufe)}</button>`:'';

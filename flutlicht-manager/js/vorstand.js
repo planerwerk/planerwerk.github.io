@@ -164,7 +164,7 @@ function zwischenbilanz(pos,sp){const t=myT(),Z=RV.zwischenbilanz,z=meinZg();S.z
   if(pos>=S.target+Z.vonSichAus&&praesident(t).geduld>=RV.ruf.geduldig&&!(z&&z.stufe<0)){ /* nicht nach Hochpokern, dann bleibt der Antrag (Prüfung DT3) */ const neu=zgZielGrenze(t.lg,S.target+Z.senken);if(neu>S.target){const d=neu-S.target;S.target=neu;if(z)z.vorschlag+=d;S.zb.art='gesenkt';
       news(`Zwischenbilanz: Platz ${pos}. Der Präsident bleibt geduldig und senkt das Ziel von sich aus: ${targetText(t.lg,neu)}.`,'');return;}}
   if(pos>=S.target+Z.abstand&&zgZielGrenze(t.lg,S.target+Z.senken)>S.target){S.zb.art='antrag';
-    news(`Zwischenbilanz: Platz ${pos} liegt weit hinter dem Ziel (${targetText(t.lg,S.target)}). Bis zum nächsten Ligaspiel kannst du im Büro beantragen, das Ziel zu senken.`,'bad');return;}
+    news(`Zwischenbilanz: Platz ${pos} liegt weit hinter dem Ziel (${targetText(t.lg,S.target)}). Bis zum nächsten Ligaspiel kannst du in der Post beantragen, das Ziel zu senken.`,'bad');return;}
   news(`Zwischenbilanz: Der Vorstand hält am Ziel fest (${targetText(t.lg,S.target)}, aktuell Platz ${pos}).`,'');}
 // Nebenziele im Winter (K28 §5.9 „Nebenziele werden nicht angepasst“, U12q, 25.11., popolupo, vorläufig): Ist ein Nebenziel bei der Zwischenbilanz schon verfehlt
 // (etwa das Pokal-Aus), rechnet der Vorstand es ab (Vertrauen zwischenbilanz.nebenzielNeu) und setzt dafür ein anderes mögliches (eigener Strom). Gibt es keins, bleibt es verfehlt.

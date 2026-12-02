@@ -3623,3 +3623,15 @@ Bereich 6919185..c75fa63. Keine zweite Spielerkarte mehr möglich, Sperren schl�
 | HR4 | Mittel: Der Trainingsstreifen zeigte im Urlaub nach dem letzten Spiel Einheiten, in der Sommerpause stand er leer da. | ✅ behoben: Urlaubstage als „Urlaub“, in der Sommerpause ein Satz |
 | HR5 | Niedrig: Jede Aktion in der eingebetteten Karte warf den Tastaturfokus an den Seitenanfang. | ✅ behoben: `render()` gibt den Fokus an dasselbe Element zurück, sonst an den Namen in der Karte |
 | HR6 | Niedrig: Nach Marktwert sortiert, ohne ihn zu sehen; die Einlage fehlte, wenn sie die einzige Buchung war. | ✅ behoben: Marktwert statt Stimmung bei dieser Sortierung, Einlage außerhalb der Bilanz |
+
+## HS. Prüfung von Stadion, Nachwuchs, Spielplan und den Korrekturen HR (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich c75fa63..93e5163. Keine Laufzeitfehler, das Stadionbild hält auch Grenzfälle aus, die Urlaubslogik stimmt, keine neuen Namen doppelt, Testauswahl passt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HS1 | Mittel: Nachwuchs und Spielplan sprangen bei jeder Aktion an den Anfang ihrer Spalten. | ✅ behoben: `render()` merkt sich alle Spalten (`SPALTEN`), auch Post |
+| HS2 | Niedrig: Ein fremder Spieler aus dem Kader öffnete den gesperrten Transfermarkt. | ✅ behoben: nur bei offener Kachel, sonst als Fenster |
+| HS3 | Niedrig: Die eigene Spielplan-Karte scrollte, ohne mit der Tastatur erreichbar zu sein (axe `scrollable-region-focusable`). | ✅ behoben, ebenso die Nachrichten der Post |
+| HS4 | Niedrig: Am Saisonende zeigte der Trainingsstreifen nach dem Urlaub Einheiten statt Laufplan. | ✅ behoben |
+| HS5 | Niedrig: Das Schloss im Stadion sagte „übernimmt der Co-Trainer“ für einen Bereich ohne Automatik. | ✅ behoben: „… kommt mit der Pro-Lizenz“ |

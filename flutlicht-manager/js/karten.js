@@ -334,7 +334,7 @@ function kartenZeigen(c,b,d,halt,stumm){const K=karten(),i=K.v[c.id]||0,text=kar
   if(c.art==='info'){const z=c.wirkung?mitStrom(strom('ereignisse',S.season,d,c.id),()=>c.wirkung.map(w=>kartenWirkung(w,b,c)).filter(Boolean)):[]; /* Info-Karten mit Wirkung (K30e) */
     if(!stumm)news(`${c.titel}: ${text}${z.length?' '+z.map(t=>kartenText(t,b)).join(' '):''}`,'');kartenLog(c,d,null,false,stumm);return;} /* stumm: über der Info-Grenze nur die Wirkung (EH3) */
   const k={id:c.id,tag:d,s:S.season,b,text};
-  if(halt){K.offen.push(k);news(`${c.titel}: ${text} Deine Entscheidung steht im Büro.`,'offer');return;}
+  if(halt){K.offen.push(k);news(`${c.titel}: ${text} Deine Entscheidung steht in der Post.`,'offer');return;}
   kartenEntscheiden(k,c.auto,true);}
 
 // ---------- Entscheiden ----------
