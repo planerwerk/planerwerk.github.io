@@ -37,7 +37,9 @@ function staerkeSicht(p){if(p.team===S.my)return{genau:true,mitte:p.str,lo:Math.
 const staerkeText=p=>{const s=staerkeSicht(p);return s.lo===s.hi?String(s.lo):`${s.lo}–${s.hi}`;};
 // Öffentliche Mitte (nur Grundkenntnis): Grundlage für den Marktwert fremder Spieler, damit er nichts verrät
 const publikMitte=p=>p.str+hashNormal('k',p.id)*sichtBreite(grundKenntnis(p))/RSC.z;
-const wertSicht=p=>p.team===S.my?value(p):value(Object.assign({},p,{str:clamp(publikMitte(p),1,99)}));
+// Bei echten Spielern (p.mwf, K35c D1) ist der echte Marktwert die öffentliche Schätzung: Der Faktor wird auf die geschätzte Stärke umgerechnet, damit er nicht doppelt wirkt
+const wertSicht=p=>{if(p.team===S.my)return value(p);const k=Object.assign({},p,{str:clamp(publikMitte(p),1,99)});
+  if(p.mwf){const m0=value(Object.assign({},p,{mwf:null})),m1=value(Object.assign({},k,{mwf:null}));if(m1>0)k.mwf=p.mwf*m0/m1;}return value(k);};
 // Merkmale je Kenntnis (K18 §3.2): unter 20 nichts, bis 39 das Auffälligste, bis 59 die Stärken, ab 60 alles
 function merkmaleSicht(p){const alle=sichtbareMerkmale(p);if(p.team===S.my)return{liste:alle,hinweis:''};const k=kenntnis(p),st=alle.filter(m=>!RP.merkmale[m].schwaeche);
   if(k<20)return{liste:[],hinweis:'unbekannt (Kenntnis unter 20)'};if(k<40)return{liste:st.slice(0,1),hinweis:'nur das Auffälligste (Kenntnis unter 40)'};

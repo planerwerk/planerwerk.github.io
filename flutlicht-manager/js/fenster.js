@@ -51,7 +51,7 @@ function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${ar
   l.push(c(`Berater: ${beraterText(p)}`));if(p.lastG)l.push(c(`Letzte Note ${p.lastG.toFixed(1).replace('.',',')}`));
   if((p.vh||[]).length){const n=p.vh.filter(x=>x.art!=='krankheit').length;if(n)l.push(c(`${n} ${n===1?'Verletzung':'Verletzungen'} in 2 Jahren`,n>=3?'warn':''));}
   return l.join('');}
-function spielerKopf(p,mine,aus,t,v,jung){const pos=RP.positionsNamen[p.fp]||p.pos,fuss=hatMk(p,'beidfuessig')&&RP.merkmaleWirksam.includes('beidfuessig')?'beidfüßig':p.fuss==='L'?'Linksfuß':'Rechtsfuß';
+function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.fp]||p.pos,fuss=hatMk(p,'beidfuessig')&&RP.merkmaleWirksam.includes('beidfuessig')?'beidfüßig':p.fuss==='L'?'Linksfuß':'Rechtsfuß';
   const zeile=[esc(natName(p)),`${p.age} Jahre`,p.cm?(p.cm/100).toFixed(2).replace('.',',')+' m':'',fuss].filter(Boolean).join(' · '),seit=p.imV&&p.team>=0&&p.team===p.imVT&&p.seit==null?` · seit ${String(p.imV).slice(0,4)}`:'';
   return`<div class="pkopf"><div class="pk-bild">${gesicht(p,96)}</div>
     <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2></div>
@@ -59,7 +59,7 @@ function spielerKopf(p,mine,aus,t,v,jung){const pos=RP.positionsNamen[p.fp]||p.p
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
       <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Stab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
-    <button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>`;}
+    ${inline?`<button class="x" onclick="TF.sel=null;render()" aria-label="Auswahl aufheben">✕</button>`:'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
 function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=statSumme(p),z=(n,w)=>`<tr><th scope="row">${n}</th>${w.map(v=>`<td class="num">${v==null?'–':v}</td>`).join('')}</tr>`;
   const liga=[x.sp||0,x.t||0,x.v||0,x.ge!=null?x.ge:(kt.liga||0),x.ro||0,x.min||0],pok=[x.ps||0,x.pt||0,x.pv||0,kt.pokal||0,null,null],sum=[liga[0]+pok[0],liga[1]+pok[1],liga[2]+pok[2],liga[3]+pok[3],liga[4],null];
@@ -76,7 +76,9 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
     ${zeile('Kondition',ko,100,ko>=75?'good':ko>=55?'warn':'bad','Kondition ist der Trainingszustand: wie schnell die Frische sinkt und wiederkommt.',ko)}
     ${zeile('Spielpraxis',sp,100,sp>=70?'good':sp>=40?'warn':'bad','Spielpraxis kommt aus den Einsatzminuten der letzten Wochen.',sp+' %')}
     ${lq!=null?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
-function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
+// Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
+function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);ov(spielerHtml(id));}
+function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
   if(p.leihe)act=leiheKarte(p); // U10d
   else if(p.wech)act=`<div class="card"><h3>Vereinbarter Wechsel</h3><p>${mine||p.wech.von===S.my?'Verkauft':'Er'} ${p.wech.nach===S.my?`kommt zu dir`:`wechselt zu ${esc(wechselZiel(p.wech))}`}, mit dem Transferfenster am ${esc(datumKurz(p.wech.ab))}${p.wech.preis?` (Ablöse ${fmt(p.wech.preis)})`:''}.</p><p class="dim">Bis dahin bleibt er bei ${esc(vereinName(p))}.</p></div>`; // K19 §5.6, U10a
   else if(mine)act=(frei('transfers')?`<div class="card band g-verein"><h3>Transferliste</h3>${lzHinweis('transfers')}${p.list?`<p>Steht für ${fmt(p.ask)} auf der Liste.</p><button onclick="setListed(${id},0)"${lzAus('transfers')}>Von der Liste nehmen</button>`:`<div class="form"><label>Ablöseforderung (Mio €) <input id="ask" type="number" step="0.1" min="0" value="${(v/1e6).toFixed(1)}"></label><button onclick="setListed(${id},1)"${lzAus('transfers')}>Auf die Transferliste setzen</button></div>`}${unverkaeuflichDu(p)?`<p>Unverkäuflich: Angebote gibt es nur noch zum Höchstpreis.</p><button onclick="setUnverkaeuflich(${id},0)"${lzAus('transfers')}>Nicht mehr unverkäuflich</button>`:`<button onclick="setUnverkaeuflich(${id},1)"${lzAus('transfers')}>Unverkäuflich</button>`}</div>`:'')+`
@@ -101,8 +103,8 @@ function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ
       ${frei('umschulung')?`<label>Umschulung <select onchange="setUmschulung(${id},this.value)"><option value="">keine</option>${Object.keys(RP.positionsNamen).filter(x=>p.um===x||!umschulungGrund(p,x)).map(x=>`<option value="${x}" ${p.um===x?'selected':''}>${esc(RP.positionsNamen[x])} (jetzt ${Math.round(eignung(p,x)*100)} %, bis ${umschulungMax(p,x)} %)</option>`).join('')}</select></label>
       <p class="dim">${esc(umschulungHinweis(p))}</p>`:''}
       <div class="pk-chips">${p.ls?`<span class="pk-chip good" title="Er lernt gerade ${esc(RPm[p.ls.k].name)}.">lernt ${esc(RPm[p.ls.k].name)} ${Math.round(p.ls.f)} %</span>`:''}<span class="pk-chip" title="So viele Spieler deines Vereins lernen gleichzeitig etwas, mehr Plätze gibt es mit besseren Trainern.">Lernplätze ${squad(S.my).filter(x=>x.ls).length}/${lernPlaetze(S.my)}</span></div>`:''}</div>`;
-  ov(`${spielerKopf(p,mine,aus,t,v,jung)}
-  <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`);} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
+  return`${spielerKopf(p,mine,aus,t,v,jung,inline)}
+  <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
 function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.phase==='end'){showSummary();return;}if(S.fired){showFired();return;}

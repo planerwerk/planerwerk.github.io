@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 3, Transfermarkt auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `openP` ist geteilt: `spielerHtml(id,inline)` baut die Karte, `openP` zeigt sie als Fenster. Auf dem Transfermarkt steht die Karte des gewählten Spielers (`TF.sel`) rechts eingebettet, mit „Auswahl aufheben“ statt „Schließen“.
+- `V.transfer`: Kopf mit Fenster, Kader und Fenstern (`trDialog`), links Filter und Liste mit denselben Kennungen wie bisher (`#tf_pos`, `#tf_lg`, `#tf_max`, `#tf_q`, `#tf_list`, `tr.click`, `td.str`), rechts die Karte. Die vier Kacheln oben sind weg.
+- **Fehler behoben:** `wertSicht` rechnete bei Spielern mit echtem Marktwert (`p.mwf`) den Faktor auf die geschätzte Stärke, Schlotterbeck kam so auf 150 Mio. €. Jetzt wird der Faktor umgerechnet, zum Start gilt der echte Wert.
+- Angesehen bei 1280×720.
+
 ### 2.12.2026: W5c13 Teil 2, Büro auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.buero` in zwei Spalten (`.buero.bs`): links Trainerkarte, nächstes Spiel mit Woche und Ausblick, Posteingang; rechts die Kachelwand und drei schmale Felder (`bueroKacheln(d,teil)` mit „post“ und „info“). Jede Spalte scrollt für sich, die Seite nicht.

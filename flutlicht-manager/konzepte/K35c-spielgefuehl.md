@@ -344,6 +344,12 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 3 gebaut am 2.12.: Transfers** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Kopf mit Transferfenster und Kader. Dazu Knöpfe für Angebote (Ereignisfenster), deine Transferliste, Wechselwünsche, Berater und Suchauftrag, jeweils als Fenster und nur, wenn es etwas zu zeigen gibt.
+- Links Filter und Trefferliste, die Liste scrollt für sich.
+- Rechts die Karte des gewählten Spielers, eingebettet (`spielerHtml(id,true)`): Klick auf eine Zeile wählt ihn, das Kreuz hebt die Wahl auf.
+- Dabei behoben: Der geschätzte Marktwert fremder Spieler (`wertSicht`) rechnete bei echten Spielern die Stärke-Schätzung und den echten Marktwert doppelt. Schlotterbeck zeigte 150 Mio. € statt 55 Mio. €. Zum Start gilt jetzt der echte Wert als öffentliche Schätzung.
+
 ✅ **Teil 2 gebaut am 2.12.: Büro** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Zwei Spalten, die Seite scrollt nicht.
   - Links Trainerkarte (Gesicht, Lizenzweg, Aufgaben), nächstes Spiel mit Woche und Ausblick, Posteingang mit offenen Entscheidungen.

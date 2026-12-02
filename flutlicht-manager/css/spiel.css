@@ -494,6 +494,23 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bs .kachel .k-wert{font-size:22px}
 .bs .kachel .k-sub{font-size:13px}
 @media (max-width:1000px){.buero.bs{grid-template-columns:1fr;height:auto}.bs-links,.bs-rechts{overflow:visible}.bs .kacheln.drei{grid-template-columns:1fr}}
+/* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+.tr-schirm{display:grid;grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.tr-filter{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;align-items:end}
+.tr-filter label{font-size:13px;gap:2px}
+.tr-filter select,.tr-filter input{font-size:13px;padding:3px 6px}
+.tr-filter #tf_q{width:140px}
+.tr-check{grid-auto-flow:column;align-items:center;gap:6px}
+.tr-tab table{font-size:13px}
+.tr-tab tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
+.tr-karte .pkopf{grid-template-columns:auto minmax(0,1fr) auto}
+.tr-karte .pkopf .x{grid-column:3;grid-row:1;align-self:start}
+.tr-tab td:nth-child(5){max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
+.tr-karte .pk-verein>div{justify-items:start}
+.tr-karte .grid.pk-oben,.tr-karte .grid{grid-template-columns:1fr}
+.tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
+@media (max-width:1000px){.tr-schirm{grid-template-columns:1fr;height:auto}}
 /* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
 .ovb:has(> .ev-dlg){width:min(820px,100%);margin-top:5vh}
 .ev-dlg{display:grid;gap:12px}
