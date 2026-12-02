@@ -515,7 +515,17 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
-.tr-schirm{display:grid;grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+/* Sponsoren auf einem Bildschirm (K35c W5c13 Teil 5): drei Spalten, links die Werbeflächen als Kacheln */
+.sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
+.sp-feld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp-fl{position:relative;display:grid;gap:2px;align-content:start;justify-items:start;background:#fff;border:3px solid var(--kante);border-radius:12px;padding:6px 10px;box-shadow:0 3px 0 var(--kante);font-size:13px;min-width:0;min-height:112px}
+.sp-fl .ag-bild{position:absolute;top:6px;right:8px;width:38px;height:28px;padding:1px;border-width:2px;border-radius:6px}
+.sp-fl b{font-size:14px;padding-right:44px}
+.sp-fl small{color:var(--mist)}
+.sp-fl button{font-size:12px;padding:2px 8px;margin-top:4px}
+.sp-fl.leer{background:#eef2f5;border-style:dashed;box-shadow:none}
+@media (max-width:1000px){.sp-schirm{grid-template-columns:1fr;height:auto}}
+.tr-schirm{grid-template-columns:minmax(430px,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 250px);min-height:470px}
 .tr-filter{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;align-items:end}
 .tr-filter label{font-size:13px;gap:2px}
 .tr-filter select,.tr-filter input{font-size:13px;padding:3px 6px}

@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 2.12.2026: W5c13 Teil 5, Sponsoren auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neue Ansicht `V.sponsoren` (Tab `sponsoren`, in `TABS`). Die Kachel Sponsoren führt dorthin, bei offenen Angeboten mit dem Ereignisfenster darüber (`kachelOeffnen` kann jetzt Seite und Fenster).
+- Kopf mit fester Summe, AUTO für Werbung und Marketing, Angebote, Nachverhandeln, Sponsorentag (`sponsorenTagDialog`). Links vier Werbeflächen als Kacheln (`.sp-fl`), Mitte Werbewert, Mitglieder, Fankultur, Trikot, Online-Shop, rechts Kampagnen.
+- `marketingKarte` ist weg, das Stadion zeigt kein Marketing mehr; die Kachel Stadion hängt nur noch am Bereich `stadion`. Folge (vorläufig): Mit Lernstufen öffnet sich die Seite Stadion erst mit der Pro-Lizenz statt mit der B-Lizenz, wie es der Grundsatz „gesperrte Seiten sind nicht zu sehen“ (HN8) verlangt. `ui-lernstufen` erwartet das jetzt.
+- UI-Tests kennen „Sponsoren“ in `NAV` und `TABS`. Angesehen bei 1280×720, passt ohne Scrollen. **Tests nicht gelaufen.**
+
 ### 2.12.2026: Prüfung HO behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Ereignisse: `S.evGes` merkt sich je Ereignis den Anlass (Angebot, Verfahren, Karte, Gesprächswunsch). Ein neuer Fall geht wieder auf. Sportgericht nur bei einem Antrag mit Frist, Werbung nur bei offenen Flächen, Trainerkarte als Warnung nur in der Post. Ein Fenster, das ein Ereignis verdrängt, macht es wieder „ungesehen“.

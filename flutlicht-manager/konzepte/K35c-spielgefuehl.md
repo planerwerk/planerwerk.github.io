@@ -344,6 +344,14 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 5 gebaut am 2.12.: Sponsoren** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Eigener Bildschirm statt einer Karte in den Finanzen. Die Kachel Sponsoren führt dorthin; liegen Angebote offen, geht darüber das Ereignisfenster auf.
+- Kopf: feste Summe je Spieltag, AUTO für Werbung und Marketing (gesperrt mit Schloss), Angebote, Nachverhandeln und Sponsorentag als Fenster, nur wenn Angebote offen sind.
+- Links die vier Werbeflächen als Kacheln: Partner, Betrag je Spieltag, Siegprämie, Laufzeit, Zufriedenheit, umstritten oder Skandal mit „Kostenlos kündigen“. Freie Flächen gestrichelt mit „Angebote ansehen“.
+- Mitte Werbewert, Mitglieder, Fankultur, Trikot der Saison und Online-Shop; rechts die Kampagnen. Das Marketing stand bisher im Stadion.
+
+✅ **Prüfung HO behoben am 2.12.** (siehe `_konsistenzpruefung.md`): Jedes neue Angebot, Verfahren oder jede neue Karte geht wieder als Fenster auf. Reine Hinweise wie die Trainerkarte stehen nur in der Post. In der Aufstellung hat jeder Bereich einen kleinen AUTO-Schalter in der Überschrift.
+
 ✅ **Teil 4 gebaut am 2.12.: Trainerstab** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Wie ein Mannschaftsumfeld: das Wappen in der Mitte mit Gehältern und Plätzen fürs Einzeltraining.
 - Rundherum hat jeder der 16 Plätze eine Kachel: Rolle mit Bild, Name, Qualität, Gehalt und Vertrag, dazu Verlängern und Entlassen.
