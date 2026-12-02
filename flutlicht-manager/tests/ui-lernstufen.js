@@ -34,7 +34,7 @@ await tabClick('Stadion');if(await pg.evaluate(()=>TAB==='stadion'&&!!document.q
 // Lizenz-Ansicht
 await pg.click('.lzchip');if(!(await pg.evaluate(()=>/Weg zur C-Lizenz/.test(document.getElementById('ov').innerText))))note('Lizenz-Ansicht zeigt den Weg zur C-Lizenz nicht');await scan('Lizenz-Ansicht');await pg.evaluate(()=>closeOv());
 // Aufgaben: Ordnung, Startelf
-await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
+await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-slot="5"]');const opts=await pg.$$('.as-liste button.as-p:not([disabled])');if(opts.length)await opts[0].click(); /* Platz, dann Spieler statt Auswahlliste (T35.5) */
 L=await pg.evaluate(()=>S.lizenz.aufgaben);if(!L.ordnung||!L.startelf)note('Aufgaben Ordnung und Startelf nicht gezählt: '+JSON.stringify(L));
 // Vier Pflichtspiele: das erste live mit Wechsel bis zum Abpfiff, die übrigen sofort berechnet
 const spieltag=async live=>{for(let i=0;i<80;i++){if(await pg.$('#kick'))break;await require('./vor-tag-ende')(pg,1);if(await pg.$('.lzkarte'))return 'karte';await pg.click('header .go');await pg.waitForTimeout(30);if(await pg.$('#trotzdem'))await pg.click('#trotzdem');if(await pg.$('.lzkarte'))return 'karte';}

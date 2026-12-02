@@ -482,6 +482,7 @@ Der Nutzer: „Sonst gefällt das schon sehr.“ Die Studie ist nachgezogen (Ver
 - N38: Der Lizenzweg verschwindet mit der Pro-Lizenz.
 - N36: Im Feld „nächstes Spiel“ steht die Form der letzten fünf Ligaspiele als S, U, N. Testspiele zählen nicht, vor dem ersten Ligaspiel fehlt die Zeile.
 - N40: Die Kachel Trainerstab zeigt wieder die Zeichnung, bis ein neues Bild erzeugt ist. N42 (Fans) folgt mit den Bildern.
+- T35.5: Die Startelf ist eine Liste von Zeilen wie die Bank, mit ganzer Stärke wie auf dem Spielfeld. Platz anklicken, dann einen Spieler (oder umgekehrt, oder ziehen); zwei Plätze nacheinander tauschen. Auf fremder Position steht ⚠ mit der Stärke dort im Hinweis.
 - Dazu aus Lauf 35: T35.1 bis T35.4 (Tests), T35.6 („0 von 3 Aufgaben, frei wählbar aus 4“), T35.7 („Vorstand“ statt „Vorstand und Ziel“), Kaderstärke ohne Kommastellen.
 
 Reihenfolge: N39 (Tag beenden), N35 (Kopf), N41 und N43 (Namen), N37 (Ausblick), N38 (Lizenzweg), N36 (Form), danach die Bilder N40 und N42. Die Studie zeigt den gewünschten Stand für den Kopf, den Ausblick und die Kacheln.

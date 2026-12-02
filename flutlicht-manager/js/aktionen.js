@@ -1,6 +1,10 @@
 // Aktionen des Spielers.
 // Beim Öffnen der Aufstellung wird die Startelf mit den Ausfällen abgeglichen und gespeichert (Erinnerung „Aufstellung“ erledigt)
 function tab(k,anker){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg'))closeOv(); /* „Zum Vorstand“, „Hingehen“ aus einem Ereignis (Prüfung HO5) */TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);if(anker)ankerZeigen(anker);} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
+// Aufstellung ohne Auswahllisten (Testprotokoll T35.5): erst einen Platz, dann einen Spieler wählen oder umgekehrt; zwei Plätze nacheinander tauschen sie
+let AS_WAHL=null;
+function aufstWahl(i){const w=AS_WAHL;AS_WAHL=null;if(w&&w.p!=null){setSlot(i,w.p);return;}if(w&&w.s!=null&&w.s!==i){const x=myXI()[w.s];if(x!=null){setSlot(i,x);return;}}if(!w||w.s!==i)AS_WAHL={s:i};render();}
+function aufstSpieler(id){const w=AS_WAHL;AS_WAHL=null;if(w&&w.s!=null){setSlot(w.s,id);return;}if(!w||w.p!==id)AS_WAHL={p:id};render();}
 function setSlot(i,id){const xi=myXI().slice();if(!darf('aufstellung','startelf'))return;id=+id;const j=xi.indexOf(id);if(j>=0)xi[j]=xi[i];xi[i]=id;S.lineup=xi;save();render();} /* Prüfung FT1: die angezeigte Elf (auch die des Co-Trainers) vor darf sichern, darf schaltet dessen Automatik ab */
 // Aufstellung per Ziehen und Ablegen (K35 §5, K06 §2, K35c, 25.11., popolupo, vorläufig): Ein Platz im Spielfeld oder ein Reservist wird auf einen Platz gezogen,
 // das wirkt wie die Auswahl im Platz (setSlot, tauscht bei Bedarf). Daten im Ziehen: „s:Platz“ oder „p:Spieler“. Ohne Touch-Unterstützung, die Auswahllisten bleiben.

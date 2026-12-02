@@ -466,8 +466,15 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-spalte h3 .schalter.an i::after{left:13px}
 .as-spalte h3:first-child{margin-top:0}
 .as-slots{display:grid;gap:4px}
-.as-slot{display:grid;grid-template-columns:34px auto minmax(0,1fr);gap:4px;align-items:center;font-size:13px}
+.as-slot:has(select){grid-template-columns:34px auto minmax(0,1fr)}
+.as-slot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;align-items:center;font-size:13px}
 .as-slot select{font-size:13px;padding:3px 4px;min-width:0}
+/* Startelf und Bank als Zeilen statt Auswahllisten (Testprotokoll T35.5) */
+.as-liste button.as-sp,.as-liste button.as-p{border:1px solid transparent;box-shadow:none;background:transparent;padding:3px 4px;text-align:left;width:100%;font-weight:400;border-radius:6px;min-width:0}
+.as-liste button.as-sp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:#fff;border-color:var(--rule)}
+.as-liste button.as-p:disabled{opacity:1;cursor:default}
+.as-liste .wahl>button.as-sp,.as-liste button.as-p.wahl{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,#fff)}
+.as-fremd{color:var(--amber);font-weight:800}
 .as-slot .rollesel{font-size:12px;padding:2px}
 .as-p{display:grid;grid-template-columns:34px minmax(0,1fr) 26px 32px auto;gap:6px;align-items:center;font-size:13px;padding:3px 4px;border-radius:6px}
 .as-p:hover{background:var(--turf2)}

@@ -31,7 +31,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
  if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */
-   const opts=await pg.$$eval('#slot5 option:not([disabled])',o=>o.map(x=>x.value));if(opts.length>3)await pg.selectOption('#slot5',opts[3]);
+   await pg.click('[data-slot="5"]');const opts=await pg.$$('.as-liste button.as-p:not([disabled])');if(opts.length)await opts[0].click(); /* Platz, dann Spieler statt Auswahlliste (T35.5) */
    await pg.click('button:text-is("Beste Elf")');
    // Taktik (K06): Spielstil, Rolle, Einstellung, Elfmeterschütze
    await pg.click('[data-stil="pressing"]');const rs=await pg.$$('.rollesel');if(rs.length)await rs[0].selectOption({index:1});await pg.click('[data-einst="saison"]');
