@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5c13 Teil 11, Nachwuchs auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `V.nachwuchs`: drei Spalten `.nw-sp` (scrollen für sich) mit den bisherigen Karten; Überschriften und Knöpfe unverändert, also auch die Tests (`Stufe 4`, `Zweite Mannschaft`). **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5c13 Teil 10, Stadion auf einem Bildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `V.stadion` neu mit `stadionPlan(t)` (SVG, Name nicht `stadionBild`, das gibt es schon im Startbildschirm). Ausbau-Knöpfe `.opt` wie bisher (Texte für die Tests gleich), nur wenn der Bereich frei ist. `anlagenKarte` zeigt gesperrt das Schloss und keine Knöpfe.

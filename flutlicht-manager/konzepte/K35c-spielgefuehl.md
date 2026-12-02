@@ -344,6 +344,9 @@ Der Nutzer zur Taktik: „endloses Scrollen? Auch das ist schlecht gelöst.“ E
 
 ### W5c13 Bildschirme statt Seiten (N32 bis N34), Priorität 1, ersetzt die Vorgehensweise von W5c8
 
+✅ **Teil 11 gebaut am 3.12.: Nachwuchs** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
+- Drei Spalten, die für sich scrollen: Jugendarbeit, Jugendkader mit Aufrücken und Verkauf, zweite Mannschaft und Talente bis 21. Die Karten selbst sind unverändert.
+
 ✅ **Teil 10 gebaut am 3.12.: Stadion** (popolupo, vorläufig, Bildschirmfoto bei 1280×720):
 - Kopf: Plätze, Zuschauerschnitt mit Auslastung, Logen, Fanshop, Baustelle.
 - Links das Stadion als schematische Zeichnung (Anregung aus N34): Die vier Tribünen sind nach dem Ausbau blau gefüllt, Logen gelb, das Dach gestrichelt, dazu Shop und Baustelle. Darunter die Auslastung und die drei Ausbauten.

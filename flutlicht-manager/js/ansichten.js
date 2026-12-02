@@ -138,9 +138,11 @@ V.presse=()=>`<div class="grid">${presseKarte()}${gerKarte()||'<div class="card"
 V.post=()=>{postGelesen();const ek=ereignisKarten(),sg=sgAntraege().length?'':sportgerichtKarte(); /* laufende Verfahren und Urteile, wenn kein Antrag als Ereignis offen ist (Prüfung HQ3) */return`${ek?`<h2 class="ev-ueber">Offen</h2><div class="grid ev-post">${ek}</div>`:''}<div class="grid">${letztesSpielKarte()}${sg}<div class="card" id="nachrichten"><h2>Nachrichten</h2><div class="news">${S.news.map(n=>`<div class="${n.c}"><small>${n.w}</small>${esc(n.t)}</div>`).join('')||'<p class="dim">Noch keine Nachrichten.</p>'}</div></div></div>`;};
 // Eigene Seiten Ärzte, Nachwuchs und Fans (W5h3, 30.11.2026, popolupo, ohne Testlauf): die Karten standen vorher in Kader, Training und Stadion.
 V.aerzte=()=>`<div class="grid">${verletztenKarte()}</div>`;
+// Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11, 3.12.2026, popolupo, vorläufig): drei Spalten, die für sich scrollen. Links die Jugendarbeit, Mitte der
+// Jugendkader, rechts die zweite Mannschaft und die Talente bis 21. Die Karten bleiben (Sprungziele der Kacheln, Tests suchen ihre Überschriften).
 V.nachwuchs=()=>{const tal=squad(S.my).filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot);
-  return`<div class="grid">${jugendArbeitKarte()}${jugendKarte()}${zweiteKarte()}
-  <div class="card"><h3>Talente bis 21 Jahre</h3>${tal.length?`<table><tbody>${tal.map(p=>`<tr class="click" onclick="openP(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}</td><td class="num">${p.age}</td><td class="num str">${Math.round(p.str)}</td><td>${stars(p)}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Keine Spieler bis 21 Jahre.</p>'}</div></div>`;};
+  return`<div class="nw-schirm"><div class="nw-sp">${jugendArbeitKarte()}</div><div class="nw-sp">${jugendKarte()}</div><div class="nw-sp">${zweiteKarte()}
+  <div class="card"><h3>Talente bis 21 Jahre</h3>${tal.length?`<table><tbody>${tal.map(p=>`<tr class="click" onclick="openP(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}</td><td class="num">${p.age}</td><td class="num str">${Math.round(p.str)}</td><td>${stars(p)}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Keine Spieler bis 21 Jahre.</p>'}</div></div></div>`;};
 V.fans=()=>`<div class="grid">${fansKarte()}</div>`;
 // Kader auf einem Bildschirm (K35c W5c13 Teil 8, N32, 2.12.2026, popolupo, vorläufig): Kopf mit Kennzahlen, Sortierung und der UEFA-Liste als Fenster;
 // links die Liste (scrollt für sich), rechts die Karte des gewählten Spielers wie im Transfermarkt (spielerHtml eingebettet, openP wählt hier aus).
