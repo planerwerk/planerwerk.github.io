@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d12 Teil 3, Text in Fenstern (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Einstellungen (`js/fenster.js`: Datenquellen in `details`, zwei Erklärungen mit `data-falten`), „Vor dem Saisonstart“ (`js/vorbereitung.js`: Stand sichtbar, Rest im ⓘ), fremde Spielerkarte (`js/beziehungen.js`, Reisekosten in `js/ansichten.js`), `js/statistik.js`. Messung mit `flutlicht-tools/fensterdichte.pl`. **Tests nicht gelaufen.**
+
 ### 3.12.2026: N59 Antwort auf jede Entscheidung (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ereignisse.js`: `ereignisOeffnen` merkt `newsZ` am Fenster (`__n0`), `ereignisNachRender` zeigt nach einer Entscheidung `ereignisErgebnis` (Fenster `.ev-erg` mit `#ev-ok` und ✕) oder eine Einblendung. Tests: `evWeg`, `evWegLz` und `tests/vor-tag-ende.js` schließen auch `#ev-ok`. **Tests nicht gelaufen.**
