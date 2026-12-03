@@ -52,6 +52,31 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 38, 3.12.2026 nachts (Nachtwecker): popolupo-alpha ebf06a9 (W5d14 Gesichter, W5d15 Szenen, Intro, Karriere)
+
+Kopie aus `git archive`, Browser-Tests einzeln, danach eigener Durchgang (neue Karriere Holstein Kiel, Transfers, Angebot, Live bis zur Halbzeit), Textdichte und Höhen. 50 Commits seit f3da51a.
+
+- **Tests (einzeln):** grün sind code, karriere, karriereende, seed (Node und Browser), regeln-fest, ansichten-rauch, offline, ui-sicherung, live-neuladen, desktop. Rot:
+  - **T38.1 `gesichter-bild`, ein Punkt:** „Ohne Bilder: gezeichnetes Gesicht“. Der Test lädt die echte `daten/gesichter.js`, die jetzt befüllt ist, darum gibt es auch „vorher“ schon ein Bild. Fehler im Test, nicht im Spiel: die Liste für diesen Fall leeren.
+  - **T38.2 `ui-zugang`:** axe in Transfers „color-contrast“ (4×) und in Kader bei 115 % „scrollable-region-focusable“ (1×). Neu seit den Spielerkarten im Markt.
+  - **T37.2 `ui-lernstufen`, weiter offen:** „Lizenz-Ansicht läuft auf dem Handy über: +362“.
+  - **T38.3 `ui-zwei-saisons`:** läuft durch (Nebenquest, Kleinwagen), meldet aber 65-mal „Text in Statistik“. Die neue Statistik zeigt bei leeren Listen Sätze wie „Noch keine Tore“ und „Dein Kader in die…“. Entweder die Sätze durch ein Symbol ersetzen oder die Prüfung im Test für leere Listen lockern.
+  - T37.1 (erster Tag blockiert die Tests) ist behoben.
+- **Gesichter und Szenen (W5d14, W5d15):**
+  - Listen und Dateien stimmen genau: 430 Gesichter, 506 Szenen, 9 Videos in `daten/szenen.js`, nichts fehlt, nichts überzählig.
+  - `gesichter-bild`: 1532 Spieler, jeder mit Bild oder Rückfall, kein Gesicht doppelt im Kader. Frauen im Stab, Ostasien aus dem Nachtrag.
+  - Im Durchgang: Einstieg mit Wahl Mann oder Frau und Bild, Kader und Spielerkarte mit Bildern im Trikot in Vereinsfarbe (Kiel blau), Halbzeit als Kabinen-Szene mit umgefärbten Trikots und Bildknöpfen.
+- **Punkte aus Lauf 37:**
+  - T37.7 Spielerkarte ✅ keine Auswahllisten mehr, Lernziel, Umschulung und Kaderrolle als Knöpfe.
+  - Statistik ✅ eine Bildschirmhöhe (vorher 2,2).
+  - Halbzeit als Szene ✅.
+  - T37.6 Angebot: Runde 2 schlägt jetzt das letzte Gebot vor (1,15 Mio €), nicht mehr weniger. Teilweise: der Verein kam auf 1,23 Mio € entgegen, der Vorschlag könnte dazwischen liegen.
+  - T37.3 Tour Schritt 5: im Durchgang zweimal „Schritt 5 von 7“ nacheinander. Nicht abschließend geklärt, ob das die gewollte Rückkehr nach der Hauptquest ist.
+  - T37.4 und T37.5 in diesem Lauf nicht geprüft.
+  - Mein Skript `t3_rest2` brach beim Bauantrag ab, weil „Bauen lassen“ gesperrt war (12 Mio € bei 6,8 Mio € Kontostand). Das ist richtiges Verhalten, kein Fehler.
+- **Text je Ansicht** (1280×720, Sätze): Post 6 und Spielplan 20 (Nachrichten und Spielzeilen); Transfers, Büro, Fans, DFB-Pokal und Europapokal je 3; alle übrigen 0 bis 2. Vorher (Lauf 36) Training 31, Testspiele 31, Nachwuchs 17, Finanzen 12, Vorstand 10. Ziel „höchstens 2“ fast überall erreicht.
+- **Höhen:** bei 1280×720 alles in einer Bildschirmhöhe außer der Ansicht „1“ (1,3) und Fans (1,1); bei 1920×1080 alles 1,0.
+
 ## Auftrag an popolupo, 3.12.2026 mittags: Textliste und Karriere-Konzept (W5d7, W5d5 Teil 2)
 
 Der Nutzer: „Wenn alle meine Punkte gemacht sind, dann mach die Konzepte noch fertig.“ Die beiden offenen Punkte auf meiner Seite sind fertig:
