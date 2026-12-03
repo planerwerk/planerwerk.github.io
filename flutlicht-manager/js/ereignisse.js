@@ -35,22 +35,25 @@ const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):
 // Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt. Mit dem Öffnen gilt der Anlass als gesehen.
 function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
   ov(`<div class="ev-dlg" data-ev="${k}"><div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Entscheidung</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
-    <div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render()">Später</button></div></div>`);
+    <div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render();ereignisFokus()">Später</button></div></div>`);
   const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(d)d.__n0=S.newsZ||0;const b=document.getElementById('ev-spaeter');if(b)b.focus();}
 // Antwort auf eine Entscheidung (K35d N59, Leitlinie 10, 3.12.2026, popolupo, vorläufig): Verschwindet ein Ereignis nach deinem Klick, zeigt ein kurzes Ergebnis mit dem Bild
 // des Ereignisses, was daraus geworden ist: die Meldungen, die die Entscheidung erzeugt hat (höchstens drei). Ohne Meldung: „Erledigt“ als kurze Einblendung.
 // Bleibt das Ereignis offen (etwa eines von mehreren Angeboten entschieden), kommt die neueste Meldung als Einblendung. Fenster mit eigenem Ergebnis (Zielgespräch) überdecken dieses.
+// Nach dem Schließen: Fokus auf den Posteingang oder die Überschrift, damit die Tastatur nicht im Leeren steht (Prüfung HZ4); nicht, wenn schon das nächste Fenster offen ist
+function ereignisFokus(){if(typeof document==='undefined'||!document.querySelector||(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
+  const z=document.querySelector('.ev-zeile')||document.querySelector('main h1, main h2, main h3');if(!z)return;if(z.tagName!=='BUTTON'&&!z.hasAttribute('tabindex'))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(x){}}
 function ereignisErgebnis(e,n0){const neu=Math.max(0,Math.min(3,(S.newsZ||0)-n0)),l=(S.news||[]).slice(0,neu);if(!l.length){toast(`Erledigt: ${e[1]}`);return;}
-  ov(`<div class="ev-erg"><div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Ergebnis</small><h2>${esc(e[1])}</h2></div><button class="x" onclick="closeOv();render()" aria-label="Schließen">✕</button></div>
+  ov(`<div class="ev-erg"><div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Ergebnis</small><h2>${esc(e[1])}</h2></div><button class="x" onclick="closeOv();render();ereignisFokus()" aria-label="Schließen">✕</button></div>
     <ul class="ev-erg-l">${l.map(n=>`<li class="${n.c||''}"><span aria-hidden="true">${n.c==='good'?'✅':n.c==='bad'?'⚠️':'📌'}</span>${esc(n.t)}</li>`).join('')}</ul>
-    <div class="row ag-nav"><button type="button" class="go" id="ev-ok" onclick="closeOv();render()">Alles klar</button></div></div>`);const b=document.getElementById('ev-ok');if(b&&b.focus)b.focus();}
+    <div class="row ag-nav"><button type="button" class="go" id="ev-ok" onclick="closeOv();render();ereignisFokus()">Alles klar</button></div></div>`);const b=document.getElementById('ev-ok');if(b&&b.focus)b.focus();}
 // Verdrängt ein anderes Fenster das Ereignis (Saisonbilanz, Vorbericht, Führung), gilt es als nicht gesehen und geht später wieder auf (Prüfung HO9). Aufruf aus ov().
 function ereignisVerdraengt(h){const d=S&&S.evGes&&typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(!d)return;
   const ev=typeof window!=='undefined'?window.event:null;if(ev&&ev.target&&ev.target.nodeType&&d.contains(ev.target))return; /* selbst aus dem Ereignis geöffnet (Zum Gespräch, Hingehen): gilt als gesehen (HQ2); nach dem Klick, nicht nach dem Fokus, sonst zählte auch Verdrängtes (HR2) */const k=d.getAttribute('data-ev');if(!String(h).includes(`data-ev="${k}"`))delete S.evGes[k];}
 // Nach jedem Zeichnen: offenes Ereignisfenster mitziehen (nach einer Entscheidung neu, der Fokus bleibt, oder zu), sonst ein neues Ereignis einmal je Anlass aufgehen lassen
 function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');
   const g=S.evGes||(S.evGes={});
-  if(d){const k=d.getAttribute('data-ev'),e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt'),n0=d.__n0;if(!h){closeOv();if(e&&n0!=null)ereignisErgebnis(e,n0);return;}if(e)g[k]=ereignisAnlass(e);
+  if(d){const k=d.getAttribute('data-ev'),e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt'),n0=d.__n0;if(!h){closeOv();if(e&&n0!=null&&e[0]!=='lizenz')ereignisErgebnis(e,n0);return;} /* die Lizenzkarte ist keine Entscheidung (Prüfung HZ2) */if(e)g[k]=ereignisAnlass(e);
     if(n0!=null&&(S.newsZ||0)>n0&&inh&&inh.__h!==h&&S.news&&S.news[0]){toast(S.news[0].t);d.__n0=S.newsZ;} /* teilweise entschieden: kurze Antwort (N59) */if(inh)fensterInhaltSetzen(inh,h);return;}
   const offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
   offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */

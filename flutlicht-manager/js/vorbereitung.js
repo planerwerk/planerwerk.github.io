@@ -47,7 +47,7 @@ function vorbereitungPunkte(){const t=myT(),P=[],Z=(k,name,zust,text,tab,b)=>P.p
 const VB_ZUST={ja:'erledigt',auto:'',offen:'offen'};
 function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitungPunkte(),offen=P.filter(x=>x.zust==='offen').length,d=ersterPflichttag(S.my);
   const wer=x=>{if(!x.b)return'läuft von selbst';const B=RLZ.bereiche[x.b];return B&&B.auto?`erledigt ${B.wer}`:'Standard';};
-  const teil=s=>{const m=/^(.*?[^\s.])\.(?:\s+([\s\S]+))?$/.exec(s||'');return m?[m[1],m[2]||'']:[s||'',''];}; /* Status sichtbar, Erklärung im ⓘ (K35d W5d12) */
+  const teil=s=>{s=s||'';const m=/^(.*?[a-zäöüß)“])\.\s+(?=[A-ZÄÖÜ„])([\s\S]+)$/.exec(s);return m?[m[1],m[2]]:[s.replace(/([a-zäöüß)“])\.$/,'$1'),''];}; /* Status sichtbar, Erklärung im ⓘ (K35d W5d12); geteilt nur nach einem Satzende vor einem Großbuchstaben, Daten wie „6. Juli“ oder „Aug.“ bleiben ganz (Prüfung HZ1) */
   const ti=s=>s?` <span class="erkl-i" tabindex="0" role="note" data-tip="${esc(s)}" aria-label="${esc(s)}">ⓘ</span>`:'';
   return`<div class="card"><h3>Vor dem Saisonstart</h3><p class="dim" data-bleibt>Erstes Pflichtspiel ${datumMittel(d)} · ${offen?`${offen} offen, nichts davon ist Pflicht`:'alles erledigt'}</p>
     <table class="fliess"><tbody>${P.map(x=>{const[a,b]=teil(x.text);return`<tr><td><b>${esc(x.name)}</b><br><span class="dim">${esc(a)}</span>${ti(b)}</td><td>${x.zust==='auto'?`<span class="dim">${esc(wer(x))}</span>`:x.zust==='ja'?'✓ erledigt':'<b>offen</b>'}</td><td>${x.zust==='offen'?`<button onclick="tab('${x.tab}')">Hingehen</button>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;}

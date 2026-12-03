@@ -62,7 +62,7 @@ function lizenzAbschalten(){const L=S.lizenz;if(!L||!L.an)return;Object.keys(RLZ
   L.an=false;L.karte=null;L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie:'aus'});news('Lernstufen abgeschaltet: Alles ist frei. Was bisher der Trainerstab gemacht hat, läuft weiter in der Automatik, bis du eingreifst.');save();render();showLizenz();}
 function lizenzAuto(b,an){const L=S.lizenz;if(!L||!bereich(b).auto||!frei(b))return;if(an)L.auto[b]=1;else delete L.auto[b];
   if(b==='aufstellung'&&!an)S.lineup=myXI();save();render();if(document.getElementById('lz-ansicht'))showLizenz();else if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-'+b);}} /* Schalter in den Einstellungen (Prüfung HY1) */
-function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-alle');}else showLizenz();}
+function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-tabelle');}else showLizenz();}
 function lizenzKarteZu(ansehen){if(S.lizenz)S.lizenz.karte=null;save();render();if(ansehen)showLizenz();}
 // Kleine Aufgabe (K36 §8, K36d): Die Aufstiegskarte schlägt die erste offene Aufgabe der nächsten Lizenz vor, mit Ort und einem Satz, wie es geht (RLZ.aufgabenOrt).
 // „Merken“ legt sie als kleine Karte ins Büro (S.lizenz.merk), bis sie erledigt ist, du sie wegklickst oder die nächste Lizenz kommt. Kein Halt, keine Wirkung auf den Aufstieg.

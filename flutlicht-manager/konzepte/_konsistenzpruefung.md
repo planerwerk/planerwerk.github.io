@@ -3723,3 +3723,14 @@ Bereich e952c3a..d28cd9e. Startbildschirm ohne Spielstand stabil, Hauptquest bei
 | HY3 | Niedrig bis Mittel: Der Hinweis, dass Abschalten nicht zurückgeht, fehlte. | ✅ behoben: steht wieder unter dem Knopf |
 | HY4 | Niedrig: Die Feier der Hauptquest wurde von der Einblendung der Aktion überschrieben; Testspiel, Trainingslager, Stab und Vertrag zählten schon den Versuch. | ✅ behoben: Feier kommt nach der Einblendung; die vier Aufgaben zählen erst nach dem Erfolg (Vertrag: wenn verhandelt wird) |
 | HY5 | Niedrig: Mehrere gleiche „Hingehen ›“ ohne Ziel im Namen. | ✅ behoben |
+
+## HZ. Prüfung von Text weg (W5d12 Teil 2 und 3), N59 und den Korrekturen HY (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich d28cd9e..87070c4. Alle geänderten Zeilen bleiben gültiges JS, kein Test sucht die alten Texte, das Ergebnisfenster kommt nicht bei Tageswechsel oder Spiel, kein doppeltes Ergebnis mit dem Zielgespräch, die Tests schließen es, keine doppelten Namen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HZ1 | Mittel: „Vor dem Saisonstart“ teilte den Text am Punkt nach der Tageszahl („Trainingsauftakt am Mo 6“, ⓘ „Juli 2026.“). | ✅ behoben: geteilt nur nach einem Satzende vor einem Großbuchstaben |
+| HZ2 | Niedrig: Die Knöpfe der Lizenzkarte („Später“, „Ansehen“) zeigten „Erledigt: Neue Lizenz“. | ✅ behoben: die Lizenzkarte ist keine Entscheidung |
+| HZ3 | Niedrig: „Alles Freie selbst machen“ verlor den Fokus (der Knopf verschwindet). | ✅ behoben: Fokus auf der Tabelle |
+| HZ4 | Niedrig: Nach „Alles klar“, ✕ und „Später“ stand der Tastaturfokus im Leeren. | ✅ behoben: Fokus auf dem Posteingang oder der Überschrift |
