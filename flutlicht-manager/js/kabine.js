@@ -325,7 +325,7 @@ function teameventMoeglich(){const t=myT(),k=RKA.teamevent.kosten[t.lg]||RKA.tea
 function abnutzungTeamevent(){const T=RKA.teamevent,A=RGS.abnutzung,n=(myT().tev||[]).filter(x=>x>absTag(S.tag)-T.wochen*7).length;return n===0?1:n===1?A.zweites:A.danach;}
 function teameventLauf(){const T=RKA.teamevent,t=myT(),{kosten,abn}=teameventMoeglich();money('Teamevent',-kosten);
   squad(S.my).forEach(p=>stimmungAendern(p,T.stimmung*abn));zusammenhaltAendern(t,T.zh*abn);t.tev=[...(t.tev||[]).filter(x=>x>absTag(S.tag)-T.wochen*7),absTag(S.tag)];
-  news(`Teamevent: Die Mannschaft verbringt einen Tag zusammen (${fmt(kosten)}).${abn<1?' Die Spieler kennen das schon, es wirkt schwächer.':''}`,'good');return abn;}
+  news(`Mannschaftsausflug: Die Mannschaft verbringt einen Tag zusammen (${fmt(kosten)}).${abn<1?' Die Spieler kennen das schon, es wirkt schwächer.':''}`,'good');return abn;}
 // Neuer Verein (Transfer, K14): Neuanfang beim Wechselwunsch, Einsatzzeit neu, alte Rolle und Gespräche vergessen. Zählt als neuer Stammspieler für den Zusammenhalt, sobald er in der Startelf steht.
 function neuAnfang(p,tid){kabineInit(p);S.gw=(S.gw||[]).filter(g=>g.pid!==p.id);p.ww=0;p.wws=0;p.wu=0;p.wv=0;p.st=Math.max(p.st,stimmungStart(p));['ea','tb','kr','gs','streit','trib','bankF','pate','prO','vz','krOk',...BANK_ZAEHLER].forEach(k=>delete p[k]);p.zhNeu=tid;} /* bankF: fest auf der Bank (K05e) */
 // Beim Aufbau der Welt: Rollen, Kapitän, Startstimmung und Einsatzzeit nach der erwarteten Rolle, damit die ersten Spiele keinen Sprung machen

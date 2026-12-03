@@ -37,7 +37,7 @@ function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,
     const k=kreditNetto()-(M.k||0),prog=finPrognose(false),R0=-kreditRahmen(t),bald=t.cash+saldoJeSpiel()*restSpiele(S.tag+RFP.warnMonate*RFP.monatTage)+tvOffen(t,S.tag+RFP.warnMonate*RFP.monatTage)-festeZahlungen(RFP.warnMonate);
     (S.finV=S.finV||[]).push(Object.assign({mo:M.mo,ein,aus,saldo:ein+aus,k,cash:t.cash,prog},inv?{inv}:{})); // inv: Einlage des Investors im Monat (Prüfung GS4), sonst fehlt das Feld
     const warn=bald<R0?` Achtung: Voraussichtlich fällt der Kontostand in den nächsten drei Monaten unter den Kreditrahmen (${fmt(R0)}). Dann droht die Pleite.`:'';
-    news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Saldo ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
+    news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Bilanz ${ein+aus<0?'▼':'▲'} ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
   S.finM={s:S.season,mo,fin:Object.assign({},fin),cash:t.cash,k:kreditNetto()};if(!ohneZahlungen){monatsRaten();instandhaltung();}} // Instandhaltung der Bauten (K26 §5.1)
 // Saisonwechsel (saison.js newSeasonLauf, nach S.fin={}): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
 function finanzenSaisonstart(){S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash,k:0};monatsRaten();instandhaltung();}
@@ -61,8 +61,8 @@ function lizenzPruefung(){const L=lzpS(),p=finPrognose(true),liq=liquiditaet(p);
   news(`Die Liga prüft das Geld für ${stSaison(S.season+1)}: Am Ende der nächsten Saison fehlen voraussichtlich ${fmt(L.fehlt)}. Bis 31. Mai musst du Spieler verkaufen oder sparen, sonst darfst du nächste Saison niemanden kaufen.`,'bad');}
 // Nachweis (31. Mai, sonst spätestens beim Saisonwechsel): Fehlt noch Geld, Transfersperre für die nächste Saison
 function lizenzNachweis(){const L=S.lzp;if(!L||L.s!==S.season||!L.fehlt||L.geprueft)return;L.geprueft=1;const liq=liquiditaet(finPrognose(true));
-  if(liq>=0){L.fehlt=0;news('Lizenz: Die Auflagen sind erfüllt.','good');return;}
-  L.sperre=S.season+1;news(`Lizenz: Die Auflagen sind nicht erfüllt. Transfersperre in der Saison ${stSaison(S.season+1)}: keine Käufe, keine Leihen, keine Vereinslosen. Verkaufen geht.`,'bad');}
+  if(liq>=0){L.fehlt=0;news('Die Liga ist zufrieden: Es ist genug Geld da.','good');return;}
+  L.sperre=S.season+1;news(`Die Liga ist nicht zufrieden: Es fehlt Geld. Transfersperre in der Saison ${stSaison(S.season+1)}: keine Käufe, keine Leihen, keine Vereinslosen. Verkaufen geht.`,'bad');}
 // Saisonende (saison.js seasonEndLauf): Schnitt je Ligaspiel für die Prognose zu Beginn der nächsten Saison
 function finanzenSaisonende(){const n=finSpiele();if(n>=RFP.minSpiele)S.finSchnitt=Math.round(finLaufend()/n);}
 // Karte auf der Finanzseite; kurz: ohne die Monate (die stehen seit K35c W5c13 im Fenster „Monate“)

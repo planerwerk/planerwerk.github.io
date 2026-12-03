@@ -657,7 +657,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const mitFa=kc(kv('wurf')),platz1=kc(kv('platzsturm'));S.mk.k={};const fa=Math.abs(mitFa-ohne*ev('RMK').kampagnen.fanarbeit.vergehen)<1e-9&&mitFa<ohne&&platz1===platz0;
   S.zv=[{tid:S.my,a:heute()-Z.tage-1},{tid:geg,a:heute()-5}];S.ausschluss=null;const f0=S.fin['Strafen']||0,kg=ev('kartenGeld');
   F.zuschauerVorfall(12000);const eins=(S.fin['Strafen']||0)===f0&&S.zv.length===1&&!S.ausschluss;
-  F.zuschauerVorfall(12000);const z1=kg(12000*Z.zuschlag),zwei=(S.fin['Strafen']||0)===f0-z1&&S.news[0].t.includes('Wiederholungstäter')&&!S.ausschluss;
+  F.zuschauerVorfall(12000);const z1=kg(12000*Z.zuschlag),zwei=(S.fin['Strafen']||0)===f0-z1&&S.news[0].t.includes('Mal in zwölf Monaten')&&!S.ausschluss;
   F.zuschauerVorfall(5000);const drei=!!S.ausschluss&&S.ausschluss.tid===S.my&&S.ausschluss.anteil===Z.block&&S.zv.length===3&&(S.fin['Strafen']||0)===f0-z1-kg(5000*Z.zuschlag);
   const o=S.teams.find(x=>x.id!==S.my&&x.lg===t.lg).id;t.fans=t.cap*100;const heim=x=>{const r=Object.assign({h:S.my,a:o,hg:0,ag:0},x||{});F.heimspielEinnahmen(r,true);return r.att;};
   const eu=heim({eu:'cl'}),euBleibt=!!S.ausschluss,teil=heim(),danach=heim();S.ausschluss={tid:geg,anteil:Z.block};const nachJob=heim(),jobWeg=S.ausschluss===null;

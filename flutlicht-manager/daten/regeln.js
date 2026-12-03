@@ -1361,7 +1361,7 @@ const REGELN={
       leihe:{ab:3,name:'Leihen (abgeben, holen, zurückholen)',tab:'kader',auto:1,wer:'der Verein',tut:'leiht bei einem lange verletzten Stammspieler oder einer offenen Planstelle aus und gibt Überzählige bis 23 Jahre ab'}, // Automatik seit T1.1 (vorläufig, K36 Grundsatz 1)
       ausland:{ab:3,name:'Im Ausland beobachten und kaufen',tab:'transfer'},
       kaderrollen:{ab:3,name:'Kaderrollen',tab:'kabine',auto:1,wer:'der Co-Trainer',tut:'verteilt die Rollen nach der besten Elf'},
-      versprechen:{ab:3,name:'Zusagen und Teamevent',tab:'kabine'},
+      versprechen:{ab:3,name:'Zusagen und Mannschaftsausflug',tab:'kabine'},
       suchauftrag:{ab:4,name:'Suchauftrag für Scouts',tab:'transfer'},
       abwerben:{ab:4,name:'Spieler heimlich abwerben',tab:'transfer'}, // K20 §5.4, U15 (ohne Automatik: dein Verein wirbt nie von selbst ab)
       verlegung:{ab:4,name:'Spielverlegung beantragen',tab:'buero'}, // K13 §13, K13d (ohne Automatik: dein Verein beantragt nie von selbst)

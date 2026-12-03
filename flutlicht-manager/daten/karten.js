@@ -256,7 +256,7 @@ const KARTEN=[
   {id:'grueppchen',titel:'Grüppchenbildung',bereich:'K14',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'kabinenGruppe',sperrTage:120,
     texte:['In der Kabine hat sich eine Gruppe um {spieler} gebildet. Sie sitzt beim Essen für sich und lästert über die Aufstellung.','Der Kapitän warnt dich: Um {spieler} hat sich ein Grüppchen gebildet, das gegen den Rest der Mannschaft arbeitet.'],
     optionen:[{text:'Aussprache mit der Gruppe',wirkung:[{art:'gruppeStimmung',wert:4,chance:0.6,schlecht:-2,gut:'Die Gruppe fühlt sich ernst genommen.',schlechtText:'Die Aussprache bringt nichts, die Fronten bleiben.'}]},
-      {text:'Teamevent für alle',wirkung:[{art:'geld',wert:-8000},{art:'zusammenhalt',wert:3},{art:'gruppeStimmung',wert:2}],folge:'Ein Tag im Kletterpark. Die Grenzen verschwimmen ein wenig.'},
+      {text:'Mannschaftsausflug für alle',wirkung:[{art:'geld',wert:-8000},{art:'zusammenhalt',wert:3},{art:'gruppeStimmung',wert:2}],folge:'Ein Tag im Kletterpark. Die Grenzen verschwimmen ein wenig.'},
       {text:'Den Anführer auf die Transferliste setzen',wirkung:[{art:'transferliste',wert:1,dann:[{art:'stimmung',wert:-8},{art:'zusammenhalt',wert:2},{art:'glaub',wert:1}],gut:'Die Botschaft ist angekommen.'}],folge:''}],auto:0},
   // Presse (K29 §8, K29l, 22.11., popolupo): Anlasskarten (K30d). Neue Wirkung zurueckrudern. Werte vorläufig.
   {id:'spruchViral',titel:'Dein Spruch geht viral',bereich:'K29',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.4,ausloeser:'spruchViral',sperrTage:90,

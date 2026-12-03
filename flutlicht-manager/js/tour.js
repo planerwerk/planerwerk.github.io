@@ -8,13 +8,13 @@ function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&
   {t:'Jetzt die Aufstellung. Wer spielt am Samstag? Tausch einen aus: erst den Platz anklicken, dann den Spieler.',ziel:()=>TAB==='aufst'?'.as-liste':'.schnell [data-nav="aufstellung"]',fertig:e=>e==='aufstellung'},
   {t:'Der Verein braucht einen Trikotsponsor. Such dir einen aus.',ziel:'.ev-dlg .opts',vorher:()=>{if(S.sponsOffers)ereignisOeffnen('sponsor');},fertig:()=>!S.sponsOffers},
   {t:lz?'Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. Auf deiner Trainerkarte siehst du, wie du hinkommst.':'Auf deiner Trainerkarte siehst du deine Laufbahn.',
-    ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:e=>e==='lizenz'} /* ein Klick auf die Karte öffnet die Hauptquest und zählt (Lauf 37, T37.3) */,
+    ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');if(S.tour)S.tour.lz=0;},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
   {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
   {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}
 function tourEnde(gut){tourEntfernen();if(!S||!S.tour)return;delete S.tour;save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
 function tourEntfernen(){if(typeof document==='undefined'||!document.querySelectorAll)return;const b=document.getElementById('tour');if(b&&b.remove)b.remove();document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));}
-function tourSchrittBeginn(){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(!s){tourEnde(true);return;}if(s.fertig&&!s.knopf&&s.fertig()){tourWeiter();return;}save();if(s.vorher)s.vorher();render();tourZeichnen();}
+function tourSchrittBeginn(){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(!s){tourEnde(true);return;}if(s.fertig&&s.fertig()){tourWeiter();return;}save();if(s.vorher)s.vorher();render();tourZeichnen();}
 function tourWeiter(){if(!S||!S.tour)return;S.tour.i++;tourSchrittBeginn();}
 const tourBald=()=>{const i=S.tour.i;setTimeout(()=>{if(S&&S.tour&&S.tour.i===i)tourWeiter();},0);}; /* nur einmal je Schritt, auch wenn Meldung und Zeichnen zusammenfallen (Prüfung HT1) */
 function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(s&&s.fertig&&s.fertig(e))tourBald();}
@@ -22,7 +22,7 @@ function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];i
 function tourTag(){if(!S||!S.tour)return;const fertig=S.tour.i>=tourSchritte().length-1;tourEnde(fertig);if(!fertig)toast('Tour beendet. In den Einstellungen startest du sie neu.');}
 // Nach jedem Zeichnen und jedem Fenster (render, ov): Rahmen um das Ziel, Sprechblase daneben. Gilt die Bedingung schon, geht es weiter.
 function tourZeichnen(){if(typeof document==='undefined'||!document.body||!document.querySelectorAll)return;if(!S||!S.tour){tourEntfernen();return;}const s=tourSchritte()[S.tour.i];if(!s)return;
-  if(s.fertig&&!s.knopf&&s.fertig()){tourBald();return;}
+  if(s.fertig&&s.fertig()){tourBald();return;}
   document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));
   const sel=typeof s.ziel==='function'?s.ziel():s.ziel,z=sel&&document.querySelector(sel);if(z&&z.classList)z.classList.add('tour-ziel');
   {const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!(z&&ovEl.contains&&ovEl.contains(z)),b0=document.getElementById('tour');if(fremd){if(b0)b0.style.display='none';return;}if(b0)b0.style.display='';} /* über einem fremden Fenster weicht die Blase (T37.3) */

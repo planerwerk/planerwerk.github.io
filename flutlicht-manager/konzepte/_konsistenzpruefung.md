@@ -3734,3 +3734,17 @@ Bereich d28cd9e..87070c4. Alle geänderten Zeilen bleiben gültiges JS, kein Tes
 | HZ2 | Niedrig: Die Knöpfe der Lizenzkarte („Später“, „Ansehen“) zeigten „Erledigt: Neue Lizenz“. | ✅ behoben: die Lizenzkarte ist keine Entscheidung |
 | HZ3 | Niedrig: „Alles Freie selbst machen“ verlor den Fokus (der Knopf verschwindet). | ✅ behoben: Fokus auf der Tabelle |
 | HZ4 | Niedrig: Nach „Alles klar“, ✕ und „Später“ stand der Tastaturfokus im Leeren. | ✅ behoben: Fokus auf dem Posteingang oder der Überschrift |
+
+## IA. Prüfung von Lauf 37 (T37.1 bis T37.7) und den Texten W5d7 (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich f3da51a..3aef173. Keine Backslashes verloren (die einzige Zeile mit Backslashes ist korrekt), alle Template-Strings vollständig, `begriffeMarkieren` mit Umlauten, „50+1-Regel“ und Ausschlüssen sauber, keine doppelten Namen, `TF.bez` lässt die Tests Karten finden.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IA1 | Hoch: `ui-zwei-saisons` suchte noch „Teamevent“, `#krsel` als Auswahlliste, `#tribchk` als Häkchen und die Umschulung als Auswahlliste. | ✅ behoben: Knöpfe `#pk-kr-*`, `#pk-um-*`, `#tribchk` per Klick, „Mannschaftsausflug“ |
+| IA2 | Hoch: `tests/karten.js` suchte „Wiederholungstäter“, der Text heißt jetzt „Schon zum N. Mal“. | ✅ behoben |
+| IA3 | Mittel: Die Tour schaltete schon beim Öffnen der Hauptquest weiter, das Zielgespräch ersetzte sie sofort. | ✅ behoben: Schritt 5 zählt, wenn die Hauptquest gesehen und wieder zu ist |
+| IA4 | Niedrig: Nach dem Schließen eines Fensters blieb die Sprechblase versteckt bis zum nächsten Zeichnen. | ✅ behoben: `closeOv` zeichnet die Blase |
+| IA5 | Niedrig: War das Lernziel nicht mehr wählbar, stand „Co-Trainer“ als gewählt da, ein Klick löschte den Fortschritt. | ✅ behoben: aktuelles Lernziel als eigener Knopf, ein gewählter Knopf tut nichts |
+| IA6 | Niedrig: Das ⓘ der Begriffe stand im Text, den der UI-Test vergleicht. | ✅ behoben im Test |
+| IA7 | Niedrig: Reste aus K35d-texte (Saldo im Monatsbericht, „Teamevent“ in Meldung, Lizenztabelle und Karte, „Auflagen“ beim Nachweis). | ✅ behoben |
