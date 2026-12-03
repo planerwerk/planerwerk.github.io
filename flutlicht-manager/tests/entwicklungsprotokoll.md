@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d9 Teil 2 Angebot als Gespräch (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ansichten.js`: `trAngebot` öffnet das Gespräch (`TG`, `trGespraechZeigen`, `trGebotAnzeigen`, `trBieten`, `trGespraechAbbruch`, `trKaufHindernis`, `trSportchef`); `trBieten` geht dieselben Schritte wie `offer` Schritt 1 ohne Bonus und Tausch (`kaufRunde`, `konkurrenzKauf`, `verhandlung(p).einig` mit `raten`). `trVertragZeigen` öffnet die Karte beim Vertrag.
+- `js/fenster.js`: Nach der Einigung steht in der Karte wieder „Ablöse in Raten“ (`#raten`, vorbelegt aus dem Gespräch); vorher zahlte `offer` nach einer früheren Einigung immer sofort.
+- Rauchtest „Angebot als Gespräch“. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HV behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/live.js`: `liveHalte` lässt eine Verletzung gewinnen; `liveHalten` (aus `liveTab` und `liveRaus`) beendet das Warten, die Leiste zeigt dabei „Pause“; der Wechselknopf prüft `G.wechselFrei` und die Bank; `liveSichern` merkt `L.gesichert`, das Sichern im Takt höchstens alle zehn Sekunden; `details.lv-alle` mit `LIVE.alleOffen` und Fokus; Statistikbalken mit Klasse `gast`.

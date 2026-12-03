@@ -606,6 +606,13 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .zg-neben small{color:var(--mist);font-weight:700}
 .zg-neben button{font-size:12px;padding:3px 8px}
 .zg-erg{text-align:center}
+.tg-gebot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;font-weight:800}
+.tg-gebot input{width:100%;accent-color:var(--signal-dunkel)}
+.tg-gebot output{font-size:18px;font-weight:900;min-width:110px;text-align:right}
+.tg-rest{font-size:13px;font-weight:700;margin:4px 0 0;color:var(--mist)}
+.tg-rest.bad{color:var(--bad)}
+.tg-runde{margin-left:10px;font-weight:800}
+.zg-erg .zg-knoepfe{justify-content:center}
 .zg-erg .facts{justify-content:center;justify-items:center}
 .zg-bild{display:flex;justify-content:center;align-items:center;gap:12px}
 .zg-hand{font-size:56px}
