@@ -271,6 +271,8 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 
 ✅ **3.12. spät, W5d12 Teil 2** (vorläufig): Seit Prüfung HU faltet das Spiel nur echte Erklärungen (zwei Sätze oder ab 80 Zeichen); kurze Statuszeilen bleiben stehen. Damit sie nicht als Sätze zählen, stehen Leerstand und Status ohne Satzpunkt („Noch keine Tore“, „Noch kein Pflichtspiel“, „Forderung: etwa … pro Jahr“, „Keine Umschulung für Torhüter“); die Leihen-Regel steht im ⓘ. Neu gemessen mit `flutlicht-tools/textdichte.pl` bei 1280×720: alle Ansichten höchstens 3 Sätze (Büro, Fans, Pokal 3; Kader, Transfers, Training, Finanzen 2; die übrigen 0 bis 1), ausgenommen wie vorgesehen Spielplan (20) und Post (14).
 
+✅ **3.12. abends, N78 Halbzeit als Szene** (Lauf 37, vorläufig): Die Kabine ist ein Bild: Spinde mit Trikots in der Vereinsfarbe, Taktiktafel mit Spielzug, Holzbank. Darauf steht der Co-Trainer mit Sprechblase (seine Einschätzung), deine Spieler sitzen mit Gesicht auf der Bank, ihr Gesicht folgt der Ansprache. Die Ansprachen bleiben Bildkarten darunter.
+
 ✅ **3.12. abends, N74 Stadion als Zeichnung** (Lauf 37, vorläufig): Das Stadion ist jetzt nach der Look-Studie (Bildschirm D) schräg von oben gezeichnet, mit Rängen voller Fans in der Vereinsfarbe (so dicht wie die Auslastung), Masten, Dach über der Gegengerade, Logen, Anzeigetafel, Fanshop und Imbiss; fehlende Teile stehen als „+ Tafel“, „+ Shop“, „+ Imbiss“ da. Ab 20.000 und 35.000 Plätzen kommen äußere Ränge dazu, die Sitzreihen wachsen mit den Plätzen. Bei einer Baustelle steht ein großer Kran mit Fortschritt im Bild. Die Teile öffnen den Bauantrag; vorher und nachher zeigen dieselbe Zeichnung.
 
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):

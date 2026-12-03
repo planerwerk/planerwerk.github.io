@@ -989,3 +989,9 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .nq-liste .qs-k small{color:var(--mist)}
 .lz-gehalt{font-size:16px}
 .zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px} /* Zuhause (K35d-karriere §5) */
+/* Halbzeit als Kabinen-Szene (K35d N78, Lauf 37): Bild der Kabine, darüber Co-Trainer und Spieler auf der Bank */
+.lv-kab-raum{position:relative;margin:4px 0 10px}
+.lv-kab-svg{width:100%;height:auto;display:block;border:2px solid var(--kante);border-radius:12px}
+.lv-kab-raum .lv-kab-co{position:absolute;left:3%;top:5%;max-width:66%;display:flex;gap:8px;align-items:flex-start}
+.lv-kab-raum .lv-kab-co .ag-sagt{margin:0;background:#fff;border:2px solid var(--kante);border-radius:12px;padding:6px 10px;font-size:14px}
+.lv-kab-raum .lv-kab-spieler{position:absolute;left:4%;right:4%;bottom:17%;margin:0;display:flex;justify-content:center;gap:4px}
