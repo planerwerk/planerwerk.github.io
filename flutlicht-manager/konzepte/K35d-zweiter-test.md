@@ -207,6 +207,17 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 11. **Lernen durch Tun.** Das Tutorial und die Quests verlangen Klicks im Spiel, nicht nur Lesen.
 12. **Text ist die Ausnahme.** Eine Ansicht oder ein Fenster zeigt höchstens zwei kurze Sätze. Der Rest steckt in Bildern, Symbolen, Gesichtern und im Hinweis beim Überfahren. Nicht jede Folge wird verraten.
 
+## Stand der Umsetzung (popolupo)
+
+✅ **3.12., kleine Punkte:** N55 („Trainerstab“ in allen Texten), N61 (Knopf weg), N64 (Kader und Transfermarkt mit gewähltem Spieler), N65 (Rückfrage beim Schließen, vorher speichern), N72 (Zeile und Name brechen um), dazu aus Lauf 36 T32.1, T32.2, T35.2, T36.1 bis T36.4.
+
+✅ **3.12., W5d3 Teil 1, erster Tag** (vorläufig, Bildschirmfotos bei 1280×720):
+- N56: Beim Start ist nichts unterschrieben. Den Trikotsponsor wählst du selbst, auch mit Lernstufen. Ohne Wahl unterschreibt vor dem ersten Pflichtspiel der Trainerstab (Automatik) oder der Vorstand alles zusammen in einer Meldung. Den Stadionnamen verkauft niemand automatisch.
+- N53: Der Präsident begrüßt dich mit Gesicht und Namen in einem kurzen Gespräch: zwei Wortwechsel mit drei Antworten zum Anklicken, je ±1 Vertrauen. Sein Mund und seine Brauen folgen der Laune. Er nennt nur ungefähr, was er erwartet, das genaue Ziel kommt im Zielgespräch.
+- N54: Der Co-Trainer stellt sich vor: Gesicht, Name, zwei Stärken, eine Schwäche, Qualität, ein Satz „Hey Boss …“. Keine Erklärung der Lizenz.
+- N57: Tour zum Mitmachen (`js/tour.js`), sieben Schritte wie vorgeschlagen. Jeder zeigt mit einem pulsierenden Rahmen und einer Sprechblase auf die Stelle und geht weiter, wenn du dort geklickt hast. Am Zahnrad startet sie neu.
+- Offen in W5d3: N59 für alle Entscheidungen (Leitlinie 10), Zeitung ohne feste Platzzahl (kommt mit W5d4).
+
 ## 3. Pakete (Welle 5d)
 
 | Paket | Inhalt | Wer | Priorität |

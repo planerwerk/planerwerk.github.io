@@ -35,7 +35,7 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
   F.setStil('pressing');F.setVorlage('schonen');F.setPrice(99);F.startBuild('cap');F.loan(5);F.setEinstellung('saison');F.setTac('SO');
   pruef(t.stil===stil&&t.vorlage===vorlage&&t.price===preis&&!S.constr&&S.loan===0&&(t.einstellung||'normal')==='normal'&&t.tac!=='SO','Gesperrte Aktionen ändern nichts (Stil, Vorlage, Preis, Ausbau, Kredit, Einstellung, sehr offensiv)');
   F.setTac('O');F.setForm('4-3-3');pruef(t.tac==='O'&&t.form==='4-3-3'&&S.lizenz.aufgaben.ordnung===1,'Als Teamleiter frei: Grundordnung und Ausrichtung in drei Stufen, die Aufgabe zählt');
-  pruef(!S.sponsOffers&&S.spons&&S.news.some(n=>n.t.includes('Sponsorvertrag')),'Sponsor: Der Verein nimmt sofort das höchste feste Angebot',S.spons&&S.spons.name);
+  pruef(!!S.sponsOffers&&!S.spons,'Sponsor: Beim Start ist nichts unterschrieben, den Trikotsponsor wählst du (K35d N56)',S.spons&&S.spons.name);
   const frei=ev('frei'),autoB=ev('autoB');
   pruef(frei('aufstellung')&&!autoB('aufstellung')&&!frei('stil')&&autoB('stil')&&!frei('stadion')&&!autoB('stadion')&&autoB('sportgericht'),'Teamleiter: Aufstellung bei dir, Stil und Sportgericht beim Stab, Stadion ruht');
   const h=ev('V').aufst(),hk=ev('V').kabine();pruef(/lz-schloss[^>]*C-Lizenz/.test(h)&&!/data-stil=/.test(h)&&/lz-schloss[^>]*C-Lizenz/.test(hk)&&!/id="kapsel"/.test(hk),'Gesperrtes steht mit Schloss da (bis zur C-Lizenz), ohne Schalter oder Auswahl, in Aufstellung und Kabine'); /* Aufstellung auf einem Bildschirm seit K35c W5c13 (Prüfung HO3) */

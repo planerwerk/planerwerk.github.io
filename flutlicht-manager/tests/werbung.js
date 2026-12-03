@@ -63,7 +63,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   pruef(ok,'Umstritten: je Fläche (Brust, Ausrüster, Ärmel) ein viertes Angebot, 30 % über dem besten festen, zwei Jahre, ohne Siegprämie',Object.entries(listen).map(([f,l])=>`${f} ${l[A.length]&&l[A.length].base} gegen ${best(l)}`).join(', '));}
 
 // 12. Die Automatik meidet umstrittene Geldgeber (K24 §7), der Vorstand nimmt ohne Wahl das erste Angebot (nie das umstrittene)
-{const {S}=welt(true),{S:S2,F:F2}=welt(false);F2.sponsorWaehlen(0);F2.werbungVorSpiel();
+{const {S,F:F1}=welt(true),{S:S2,F:F2}=welt(false);F1.sponsorAuto();F1.werbungAuto();F2.sponsorWaehlen(0);F2.werbungVorSpiel(); /* die Automatik wählt seit K35d N56 erst vor dem Spiel */
   pruef(S.spons&&S.spons.im!=='umstritten'&&Object.values(S.werbung).every(w=>w.im!=='umstritten')&&S2.spons.im!=='umstritten'&&Object.values(S2.werbung).every(w=>w.im!=='umstritten'),'Automatik und Vorstand nehmen nie den umstrittenen Geldgeber');}
 
 // 13. Unterschrift beim umstrittenen Geldgeber: Fans −5 (Baustein Entscheidungen), an jedem Monatsersten −1 je laufendem umstrittenen Vertrag
@@ -157,10 +157,10 @@ const sm0=(S,pos,target,ab)=>({pos,target,down:ab?[S.my]:[],down2:[],down3:[],re
   const s0=S.fin['Stadionname']||0,w0=S.fin['Weitere Sponsoren']||0;F.finanzenLiga(m);const s=(S.fin['Stadionname']||0)-s0,w=(S.fin['Weitere Sponsoren']||0)-w0,b=ev('sponsorBasis')(t);
   pruef(s===S.werbung.stadion.base&&w===Math.round(b*0.25)&&ev('RFP').laufend.includes('Stadionname'),'Geld: Stadionname als eigener Posten je Ligaspiel, weitere Sponsoren 25 %, in der Prognose enthalten',`Stadionname ${s}, weitere Sponsoren ${w}`);}
 
-// 26. Ältere Stände ohne Stadionname: Am nächsten Tag kommen Angebote, am nächsten eigenen Spieltag nimmt der Vorstand das erste
+// 26. Ältere Stände ohne Stadionname: Am nächsten Tag kommen Angebote; ohne Wahl verkauft niemand den Namen, vor dem nächsten eigenen Spiel bleibt der Traditionsname (K35d N56)
 {const {S,F,W,ev}=welt(false);F.sponsorWaehlen(0);['ausruester','aermel'].forEach(f=>F.werbungWaehlen(f,0));delete S.werbOffers.stadion;delete S.werbung.stadion;delete S.stadionBehalten;
-  ev('werbungTag')(S.tag+1);const da=(S.werbOffers.stadion||[]).length>0;let k=0;while(k<120&&!S.werbung.stadion){k++;if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}
-  pruef(da&&!!S.werbung.stadion,'Ältere Stände: Stadionname wird nachgereicht und vor dem nächsten eigenen Spiel vergeben',`Angebote ${da}, Vertrag ${S.werbung.stadion?S.werbung.stadion.name:'keiner'} nach ${k} Tagen`);}
+  ev('werbungTag')(S.tag+1);const da=(S.werbOffers.stadion||[]).length>0;let k=0;while(k<120&&(S.werbOffers.stadion||[]).length){k++;if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}
+  pruef(da&&!S.werbung.stadion&&S.stadionBehalten===S.season,'Ältere Stände: Angebote für den Stadionnamen kommen nach, ohne Wahl bleibt der Traditionsname',`Angebote ${da}, Vertrag ${S.werbung.stadion?S.werbung.stadion.name:'keiner'} nach ${k} Tagen`);}
 
 // ---------- K24e (26.11.): Nachverhandeln ----------
 // 27. Forderung im Spielraum: sofort unterschrieben, Fixum und Siegprämie um die Stufe höher; der Spielraum liegt in REGELN (3–22 % seit GM2) und hängt nur an Saison, Fläche und Firma

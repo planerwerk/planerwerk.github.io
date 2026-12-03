@@ -27,7 +27,7 @@ function werbAngebote(f){const b=werbBasis(f)*werbFaktor()*(stufe().sponsor||1),
   return mitStrom(strom('werbung',S.season,f),()=>{const weg=(S.werbWeg||{})[f],ns=shuffle(RF.werbung.namen[f].slice()).filter(n=>n!==weg); /* GM4: wer ausstieg, bietet nicht gleich wieder an; mischt wie vorher, kein Zufall mehr */return [...RF.sponsor.angebote.map((a,i)=>{const y=J&&J[i]?J[i]:a.jahre;
     return{name:ns[i%ns.length],base:r(b*a.fix),win:a.sieg?r(b*a.sieg):0,yrs:y,info:y===a.jahre?a.info:a.info.replace(/\d+ Saisons?/,`${y} Saisons`)};}),werbUmstritten(f,b)];});}
 // Für jede freie Fläche Angebote bereitstellen (aufgerufen aus sponsOffers, also beim Start, nach einem Jobwechsel und wenn ein Vertrag ausläuft)
-function werbungOffen(){S.werbung=S.werbung||{};S.werbOffers=S.werbOffers||{};werbFlaechen().forEach(f=>{if(f==='stadion'&&S.stadionBehalten===S.season)return; /* Traditionsname in dieser Saison (K24d) */if(!S.werbung[f]&&!S.werbOffers[f]){S.werbOffers[f]=werbAngebote(f);werbVerlaengerung(f,S.werbOffers[f]);}});werbungAuto();}
+function werbungOffen(){S.werbung=S.werbung||{};S.werbOffers=S.werbOffers||{};werbFlaechen().forEach(f=>{if(f==='stadion'&&S.stadionBehalten===S.season)return; /* Traditionsname in dieser Saison (K24d) */if(!S.werbung[f]&&!S.werbOffers[f]){S.werbOffers[f]=werbAngebote(f);werbVerlaengerung(f,S.werbOffers[f]);}});} /* kein sofortiges Unterschreiben mehr (K35d N56) */
 // Verlängerungsangebot (K24c): Ein zufriedener Partner (ab verlaengernAb), dessen Vertrag gerade ausgelaufen ist, steht mit 10 % mehr in der Liste (aus S.werbAlt, siehe werbungSaison)
 function werbVerlaengerung(f,l){const a=(S.werbAlt||{})[f];if(!a||!l)return;const Z=RF.werbung.zufriedenheit,r=v=>Math.round(v*(1+Z.plus)/1000)*1000;
   l.push({name:a.name,base:r(a.base),win:a.win?r(a.win):0,yrs:Z.jahre,info:`Verlängerung: ${a.name} ist zufrieden und bietet 10 % mehr, ${Z.jahre} Jahre`,ver:1,im:a.im});delete S.werbAlt[f];}
@@ -50,9 +50,16 @@ const stadionVerl=(f,l)=>f==='stadion'?l.findIndex(o=>o.ver&&!istUmstritten(o)):
 // Der Vorstand nimmt nie den umstrittenen Geldgeber (K24 §7, Prüfung GM1): das erste Angebot, das nicht umstritten ist. Nach dem Nachverhandeln kann
 // der umstrittene vorne stehen, wenn nur er und eine Verlängerung übrig sind. Auch für die Brust (ablauf.js).
 const ersteNormale=l=>{const k=(l||[]).findIndex(o=>!istUmstritten(o));return k>=0?k:0;};
-function werbungAuto(){if(!autoB('sponsor'))return;Object.keys(S.werbOffers||{}).forEach(f=>{const l=S.werbOffers[f],v=stadionVerl(f,l);if(v>=0){werbungWaehlen(f,v);return;}let k=l.findIndex(o=>!istUmstritten(o));l.forEach((o,j)=>{if(!istUmstritten(o)&&o.base>l[k].base)k=j;});werbungWaehlen(f,k);});} // umstrittene meidet der Verein (K24 §7)
+function werbungAuto(){if(!autoB('sponsor'))return;werbungVorSpiel();} // Automatik wie vor dem ersten Spiel (K35d N56)
 // Vor dem ersten Pflichtspiel: Was noch frei ist, bekommt das erste Angebot (wie die Brust, ablauf.js)
-function werbungVorSpiel(){Object.keys(S.werbOffers||{}).forEach(f=>{const v=stadionVerl(f,S.werbOffers[f]);werbungWaehlen(f,v>=0?v:ersteNormale(S.werbOffers[f]));});}
+// Vor dem ersten eigenen Spiel ohne Wahl (K24a, K35d N56): der Trainerstab nimmt je Fläche das höchste feste Angebot, sonst der Vorstand das erste, nie den umstrittenen.
+// Den Stadionnamen verkauft niemand automatisch: Ohne Verlängerung bleibt der Traditionsname. Alles zusammen als eine Meldung.
+function stadionNameBleibt(){if(S.werbOffers)delete S.werbOffers.stadion;S.stadionBehalten=S.season;S.stadionZuletzt=null;}
+function werbungVorSpiel(){const n0=S.news.length,auto=autoB('sponsor');let trad=false;
+  Object.keys(S.werbOffers||{}).forEach(f=>{const l=S.werbOffers[f],v=stadionVerl(f,l);if(v>=0){werbungWaehlen(f,v);return;}if(f==='stadion'){stadionNameBleibt();trad=true;return;}
+    let k=ersteNormale(l);if(auto)l.forEach((o,j)=>{if(!istUmstritten(o)&&o.base>l[k].base)k=j;});werbungWaehlen(f,k);});
+  const neu=S.news.length-n0;if(neu>1||(trad&&neu)){const l=S.news.splice(0,neu).map(x=>x.t).reverse();S.newsZ=Math.max(0,(S.newsZ||0)-neu);news(`${auto?'Der Trainerstab':'Der Vorstand'} hat vor dem Spiel die Werbeverträge unterschrieben. ${l.join(' ')}${trad?' Das Stadion behält seinen Namen.':''}`,'good');}
+  else if(trad&&!neu)news('Das Stadion behält seinen Namen. Ein Namenssponsor kommt nur mit deiner Unterschrift.','good');}
 // Saisonwechsel: Laufzeiten zählen herunter, ausgelaufene Flächen bekommen neue Angebote
 // Seit K24c zählt hier auch die Brust herunter (vorher saison.js). Ausgelaufene Verträge zufriedener Partner merkt sich S.werbAlt für das Verlängerungsangebot.
 // Offene Angebote der alten Saison verfallen (Prüfung GM5): Spielraum und Absprung hängen an der Saison, Preise an der Liga (GL3). Wer über die Ausstiegsklausel

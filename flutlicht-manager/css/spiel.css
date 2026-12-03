@@ -532,6 +532,20 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Tour mit dem Co-Trainer (K35d N57): Sprechblase neben dem Ziel, das Ziel pulsiert; Gespräch mit dem Präsidenten, Werte des Co-Trainers */
+#tour{display:block;position:fixed;z-index:60;width:330px;max-width:calc(100vw - 24px);background:#fffdf3;border:3px solid var(--kante);border-radius:14px;box-shadow:0 6px 0 var(--kante);padding:10px 12px;font-size:14px}
+#tour .tour-kopf{display:flex;align-items:center;gap:8px}
+#tour .tour-kopf small{color:var(--mist);font-weight:700}
+#tour p{margin:6px 0 8px;font-weight:700}
+#tour .row{display:flex;gap:6px;justify-content:flex-end}
+.tour-ziel{outline:4px solid var(--amber)!important;outline-offset:3px;animation:tourPuls 1.2s ease-in-out infinite}
+@keyframes tourPuls{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.tour-ziel{animation:none}}
+.ag-sagt{font-style:italic}
+.ag-du{margin:6px 0;color:var(--mist);font-weight:700}
+.ag-antw{display:grid;gap:6px;margin:8px 0}
+.ag-antw button{text-align:left}
+.ag-werte{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */

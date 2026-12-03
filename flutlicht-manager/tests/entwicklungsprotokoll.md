@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d3 Teil 1, erster Tag (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- N56: `sponsOffers` und `werbungOffen` unterschreiben nicht mehr sofort; `pickSponsor` geht auch mit Lernstufen; vor dem Spiel `sponsorAuto` (Automatik) oder das erste Angebot; `werbungVorSpiel` fasst alles in eine Meldung, der Stadionname bleibt ohne Verlängerung (`stadionNameBleibt`). Tests `lizenz` und `werbung` (12, 26) angepasst.
+- N53: Gespräch mit dem Präsidenten als `S.auf`-Eintrag mit `dialog` (`begruessungAntwort`, `begruessungWeiter`), `gesicht` kennt `laune` (Brauen, Mund), `vorstandLaune()`.
+- N54: Vorstellung des Co-Trainers (`coWerte`). N57: neue Datei `js/tour.js` (in `index.html`), Tour mit `tourStarten`, `tourMeldung` aus `kaderWahl`, `setSlot`, `pickSponsor`, `tagBeenden`; `tourZeichnen` nach `render()` und `ov()`. UI-Tests beenden die Tour nach den Meldungen. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Welle 5d, kleine Punkte und Lauf 36 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Stand des Planers bis a03da28 übernommen (K35d, PLAN Welle 5d, Lauf 36, Studie Version 5).

@@ -53,14 +53,14 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const ey=+(cy-1+r('ey',-2,2)).toFixed(1),ex=+(w*r('ex',0.36,0.44)).toFixed(1),es=r('es',3.4,4.6),ef=r('ef',0.55,0.95),ew=+(es+1.6).toFixed(1);
   const pup=E&&E.augen===2?(u('aug2')<0.6?'#3d6e9c':'#4f7a4f'):E&&E.augen===1?'#2b1d14':hi<=2&&u('aug')<0.35?(u('aug2')<0.6?'#3d6e9c':'#4f7a4f'):'#2b1d14',pr=+Math.min(2.4,ew*ef*0.85).toFixed(1);
   const auge=x=>`<ellipse cx="${x}" cy="${ey}" rx="${ew}" ry="${+(ew*ef).toFixed(1)}" fill="#ffffff"/><circle cx="${x}" cy="${ey}" r="${pr}" fill="${pup}"/>`;
-  const by=+(ey-r('bd',6,9)).toFixed(1),bl=r('bl',5,7),bt=r('bt',-2.5,2.5),bw=E&&E.braueD!=null?[1.8,2.6,3.4][E.braueD]||2.6:r('bw',1.8,3.4);
+  const by=+(ey-r('bd',6,9)).toFixed(1),bl=r('bl',5,7),bt=p.laune!=null?clamp(p.laune,-1,1)*2.2:r('bt',-2.5,2.5),bw=E&&E.braueD!=null?[1.8,2.6,3.4][E.braueD]||2.6:r('bw',1.8,3.4);
   const braue=s=>`<path d="M${+(50+s*(ex+bl)).toFixed(1)} ${+(by+bt*0.3).toFixed(1)}L${+(50+s*(ex-bl)).toFixed(1)} ${+(by-bt).toFixed(1)}" stroke="${braueF}" stroke-width="${bw}" stroke-linecap="round"/>`;
   const ny=+(cy+r('nl',8,13)).toFixed(1),nw=r('nw',2.5,5),nt=Math.floor(u('nt')*4);
   const nase=nt===0?`<path d="M50 ${ey+3}L${+(50-nw).toFixed(1)} ${ny}L50 ${+(ny+1).toFixed(1)}" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linejoin="round"/>`
     :nt===1?`<path d="M${+(50-nw).toFixed(1)} ${ny}Q50 ${+(ny+3).toFixed(1)} ${+(50+nw).toFixed(1)} ${ny}" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linecap="round"/>`
     :nt===2?`<path d="M50 ${ey+3}L50 ${ny}M${+(50-nw).toFixed(1)} ${+(ny+1).toFixed(1)}h1.5M${+(50+nw-1.5).toFixed(1)} ${+(ny+1).toFixed(1)}h1.5" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linecap="round"/>`
     :`<circle cx="50" cy="${ny}" r="${+(nw*0.6).toFixed(1)}" fill="${linie}" fill-opacity=".55"/>`;
-  const my=+(cy+h*0.55+r('my',-1,2)).toFixed(1),mw=r('mw',5,9),ms=r('ms',-1.5,4);
+  const my=+(cy+h*0.55+r('my',-1,2)).toFixed(1),mw=r('mw',5,9),ms=p.laune!=null?clamp(p.laune,-1,1)*4.5:r('ms',-1.5,4); /* Laune (K35d N53): Mund und Brauen */
   const mund=`<path d="M${+(50-mw).toFixed(1)} ${my}Q50 ${+(my+ms).toFixed(1)} ${+(50+mw).toFixed(1)} ${my}" fill="none" stroke="#7a3b32" stroke-width="${r('mt',1.8,3)}" stroke-linecap="round"/>`;
   // Bart: echt (0 kein, 1 Stoppeln, 2 Schnauzer, 3 Ziegenbart, 4 Schnauzer und Ziegenbart, 5 Ring, 6 Vollbart) oder gewürfelt
   const kinnBart=`M${+(50-w*0.95).toFixed(1)} ${cy+4}C${+(50-w*0.9).toFixed(1)} ${+(cy+h*0.7).toFixed(1)} ${+(50-w*0.5).toFixed(1)} ${unten} 50 ${unten+1}C${+(50+w*0.5).toFixed(1)} ${unten} ${+(50+w*0.9).toFixed(1)} ${+(cy+h*0.7).toFixed(1)} ${+(50+w*0.95).toFixed(1)} ${cy+4}C${+(50+w*0.6).toFixed(1)} ${+(cy+h*0.55).toFixed(1)} ${+(50-w*0.6).toFixed(1)} ${+(cy+h*0.55).toFixed(1)} ${+(50-w*0.95).toFixed(1)} ${cy+4}Z`;

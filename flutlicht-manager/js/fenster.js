@@ -1,7 +1,7 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
 function ov(h){if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
-  const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();}
+  const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){ovEl.innerHTML='';}
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
 // el.__h hält den zuletzt gesetzten Quelltext, denn innerHTML liest sich anders zurück (aus disabled wird disabled="").
@@ -9,16 +9,22 @@ function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeE
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
-function aufgehenBild(von){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my},84);
-  if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my},84);}
+const vorstandLaune=()=>clamp((S.trust-50)/35,-1,1);
+function aufgehenBild(von,laune){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my,laune:laune!=null?laune:vorstandLaune()},84);
+  if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,laune:0.6},84);}
   return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
 function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();save();closeOv();render();}return;}
   const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1,nT=q.filter(x=>x.tut).length;
   if(m.hl){const z0=document.querySelector(m.hl),r0=z0&&z0.getBoundingClientRect&&z0.getBoundingClientRect();if(r0&&(r0.top<70||r0.bottom>(window.innerHeight||900)-240))window.scrollTo(0,Math.max(0,r0.top+(window.scrollY||0)-90));} // nur rücken, wenn es nicht schon zu sehen ist, dann das Fenster
   const zaehler=m.tut?`Führung, Schritt ${m.tut} von ${m.tut+nT-1}`:m.frage?'Führung':`Nachricht ${i} von ${n-q.filter(x=>x.tut||x.frage).length}`;
-  const knoepfe=m.frage?`<button type="button" onclick="aufgehenUeberspringen()">Überspringen</button><button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">Ja, zeig’s mir</button>`
+  let knoepfe=m.frage?`<button type="button" onclick="aufgehenUeberspringen()">Nein danke</button><button type="button" class="go" id="ag-weiter" onclick="aufgehenTour()">Ja, zeig’s mir</button>`
     :`${m.tut?'<button type="button" onclick="aufgehenUeberspringen()">Führung beenden</button>':''}<button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button>`;
-  ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von)}<div><small>${zaehler}</small><h2>${esc(m.titel)}</h2></div></div>${m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`}<div class="row ag-nav">${knoepfe}</div></div>`);
+  let inhalt=m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`;
+  if(m.dialog){const st=m.dialog[m.s||0],a=m.antw!=null?st.antworten[m.antw]:null; /* Gespräch mit dem Präsidenten (K35d N53) */
+    inhalt=`<p class="ag-text ag-sagt">„${esc(st.sagt)}“</p>${a?`<p class="ag-du">Du: „${esc(a[0])}“</p><p class="ag-text ag-sagt">„${esc(a[2])}“</p>`:`<div class="ag-antw">${st.antworten.map((x,k)=>`<button type="button" onclick="begruessungAntwort(${k})">${esc(x[0])}</button>`).join('')}</div>`}`;
+    knoepfe=`<button type="button" class="${a?'go':''}" id="ag-weiter" onclick="begruessungWeiter()">${a?((m.s||0)+1<m.dialog.length?'Weiter ▶':'Auf gute Zusammenarbeit'):'Später reden'}</button>`;}
+  if(m.co){const x=stabVon(S.my,'co')[0];inhalt=`<p class="ag-text">${esc(m.t||'')}</p>${x?coWerte(x):''}`;} /* Co-Trainer stellt sich vor (K35d N54) */
+  ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von,m.laune)}<div><small>${zaehler}</small><h2>${esc(m.titel)}</h2></div></div>${inhalt}<div class="row ag-nav">${knoepfe}</div></div>`);
   // Führung (K35c W5c2, N2): das gezeigte Element hell hervorheben, der Rest abgedunkelt, das Fenster unten
   const ovd=ovEl.querySelector&&ovEl.querySelector('.ov'),z=m.hl&&document.querySelector(m.hl);
   if(ovd&&z&&z.getBoundingClientRect){const r=z.getBoundingClientRect();ovd.classList.add('tut');
@@ -114,7 +120,7 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
   return`${spielerKopf(p,mine,aus,t,v,jung,inline)}
   <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
-function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
+function tagBeenden(ohneErinnerung){if(typeof tourMeldung==='function')tourMeldung('tag');if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.phase==='end'){showSummary();return;}if(S.fired){showFired();return;}
   if(!ohneErinnerung){const e=erinnerungen();if(e.length){zeigeErinnerungen(e);return;}}
   if(heuteMeinSpiel()){showPre(meinSpiel(S.tag));return;}
@@ -206,7 +212,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
     <p style="margin:12px 0 6px"><b>Schrift der Überschriften</b></p>${einstWahl('Schrift der Überschriften',Object.entries(D.schrift.stufen),schriftLesen(),'schriftSetzen')}
     <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}
     <p class="dim" style="margin-top:12px">Kurze Animationen bei Toren und großen Momenten (aus, wenn dein Gerät „weniger Bewegung“ will):</p><div class="form">${Object.entries(D.sequenzen.stufen).map(([k,l])=>`<label class="pick"><input type="radio" name="sequenzen" ${sequenzStufe()===k?'checked':''} onchange="sequenzSetzen('${k}')"> ${esc(l)}</label>`).join('')}</div></div>
-  ${S?`<div class="card"><h3>Führung durchs Büro</h3><p class="dim">Fünf kurze Schritte: Kachelwand, Tag beenden, Aufstellung, Trainerkarte, Speichern und Einstellungen.</p><button type="button" onclick="fuehrungStarten()">Führung starten</button></div>`:''}
+  ${S?`<div class="card"><h3>Tour mit dem Co-Trainer</h3><p class="dim">Er zeigt dir Kader, Aufstellung, Sponsor und Tag beenden. Du klickst selbst.</p><button type="button" onclick="tourStarten()">Tour starten</button></div>`:''}
   ${klangKarte()}${S?eigeneWappenKarte():''}
   ${S?`<div class="card"><h3>Erinnerungen vor „Tag beenden“</h3><p class="dim">Sie erscheinen nur, wenn wirklich etwas offen ist.</p><div class="form">${Object.entries(RK.erinnerungen).map(([k,l])=>`<label class="pick"><input type="checkbox" ${erinnerungAn(k)?'checked':''} onchange="erinnerungAus('${k}',!this.checked)"> ${l}</label>`).join('')}</div></div>
   <div class="card"><h3>Meldungsdichte</h3><p class="dim">Wie oft dich Ereigniskarten mit einer Entscheidung anhalten. Was darüber hinausgeht, entscheidet der Co-Trainer, die Karten selbst kommen gleich oft (K30).</p><div class="form">${Object.entries(RKT.dichte.stufen).map(([k,o])=>`<label class="pick"><input type="radio" name="dichte" ${kartenDichteStufe()===k?'checked':''} onchange="kartenDichteSetzen('${k}')"> ${esc(o.name)}</label>`).join('')}</div></div>

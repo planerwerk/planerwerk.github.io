@@ -28,6 +28,9 @@ function einstiegWeiter(){const s=EIN.s;
 // Saisonziel in Worten (K35c W5c1): nach Liga, Ziel des Vorstands und Vorsaison (vor: auf/ab in daten/vereine.js)
 function zielKurz(lg,t,vor){const sl=RV.ziel.schlechtester[lg];if(lg===1){if(vor==='auf'||t>=sl)return'Klassenerhalt';return t===1?'Meisterschaft':t<=4?'Champions League':t<=7?'Europapokal':t<=12?'gesichertes Mittelfeld':'Klassenerhalt';}
   if(vor==='ab')return t<=3?'sofortiger Wiederaufstieg':'oben mitspielen';return t<=2?'Aufstieg':t===3?'oben mitspielen':vor==='auf'||t>=sl?'Klassenerhalt':'gesichertes Mittelfeld';}
+// Was der Vorstand vor dem Zielgespräch ungefähr erwartet (K35d N58): ohne feste Platzzahl
+const ERWARTUNG_GROB={'Klassenerhalt':'dass wir die Klasse halten','Meisterschaft':'dass wir um die Meisterschaft spielen','Champions League':'dass wir ganz oben dabei sind','Europapokal':'dass wir um Europa mitspielen',
+  'gesichertes Mittelfeld':'eine ruhige Saison ohne Abstiegssorgen','sofortiger Wiederaufstieg':'dass wir schnell zurück nach oben kommen','oben mitspielen':'dass wir oben mitspielen','Aufstieg':'dass wir um den Aufstieg spielen'};
 const ZIEL_SATZ={'Klassenerhalt':'den Klassenerhalt schaffen','Meisterschaft':'Deutscher Meister werden','Champions League':'in die Champions League','Europapokal':'nach Europa',
   'gesichertes Mittelfeld':'ins gesicherte Mittelfeld','sofortiger Wiederaufstieg':'sofort zurück in die Bundesliga','oben mitspielen':'oben mitspielen','Aufstieg':'in die Bundesliga aufsteigen'};
 // Platz nach Ansehen in der Liga und Ziel wie setTarget, aber ohne Spielstand (für die Karte beim Verein)
@@ -82,12 +85,16 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   const stabL=S.news.splice(0).map(x=>x.t).reverse(),firma=t=>(/:\s*([^:(]+?)\.?$/.exec(t)||[])[1];
   const stabListe=stabL.filter((t,i)=>{const f=firma(t);return!f||!stabL.some((u,j)=>j!==i&&u.length>t.length&&u.includes(f));});
   S.newsZ=0;const co=(stabVon(id,'co')[0]||{}).n;
-  const tVorstand=`Willkommen, ${name}! Der Vorstand von ${myT().name} erwartet: ${targetText(myT().lg,S.target)}.`;
-  const tCo=`${S.lizenz.an?`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Um alles andere kümmert sich der Trainerstab, bis du die nächste Lizenz hast. `:''}Schau dir Kader und Aufstellung an${S.sponsOffers?', wähl einen Trikotsponsor':''} und klick dann oben auf „Tag beenden ▶“. Das erste Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`;
+  // Seit K35d (N53, N54, N57): Der Präsident begrüßt dich im Gespräch und nennt nur ungefähr, was er erwartet; das Ziel kommt im Zielgespräch. Der Co-Trainer stellt sich vor.
+  // Danach die Frage nach der Tour zum Mitmachen (js/tour.js). Vor dem Start ist nichts unterschrieben (N56).
+  const pn=praesidentName(myT()),grob=ERWARTUNG_GROB[zielKurz(myT().lg,S.target,(VEREINE[id]||{}).vor)]||'eine ordentliche Saison';
+  const dialog=[{sagt:`Willkommen bei ${myT().name}, ${name}! Schön, dass Sie da sind.`,antworten:[['Danke, ich freue mich riesig.',1,'Das hört man gern. Die Fans auch.'],['Lassen Sie uns gleich anfangen.',0,'Tatkräftig, so mag ich das.'],['Mal sehen, was hier geht.',-1,'Etwas mehr Feuer hätte ich mir schon gewünscht.']]},
+    {sagt:`Wir erwarten ${grob}. Über das genaue Ziel reden wir in den nächsten Tagen.`,antworten:[['Das bekommen wir hin.',1,'Genau das will ich hören.'],['Ich will mehr erreichen.',0,'Ehrgeiz! Darüber reden wir beim Zielgespräch.'],['Das wird schwer.',-1,'Dafür haben wir Sie geholt.']]}];
   if(stabListe.length)news(`Der Trainerstab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
-  news(`Co-Trainer${co?' '+co:''}: ${tCo}`);news(tVorstand,'good');
-  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Trainerstab hat schon erledigt',liste:stabListe}]:[]),
-    {von:'co',frage:1,titel:'Kurze Führung?',t:'Soll ich dir in fünf Schritten zeigen, wo im Büro was ist? Du kannst sie jederzeit beenden und am Zahnrad wieder starten.'},...fuehrungSchritte()];S.aufN=S.auf.length; // Führung (W5c2, N2)
+  news(`Co-Trainer${co?' '+co:''}: Schön, dass du da bist, Boss!`);news(`Präsident ${pn} begrüßt dich. Über das genaue Saisonziel will er in den nächsten Tagen reden.`,'good');
+  S.auf=[{von:'vorstand',titel:`Präsident ${pn}`,dialog,laune:0.4},{von:'co',co:1,titel:`Dein Co-Trainer${co?' '+co:''}`,t:'Hey Boss, schön, dass du da bist! Ich hab mich schon um die Trainingspläne für die Vorbereitung gekümmert.'},
+    ...(stabListe.length?[{von:'stab',titel:'Der Trainerstab hat schon erledigt',liste:stabListe}]:[]),
+    {von:'co',frage:1,titel:'Kurze Tour?',t:'Soll ich dir alles zeigen? Du klickst selbst, ich sag dir wohin. Du kannst jederzeit aufhören.'}];S.aufN=S.auf.length;
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.
