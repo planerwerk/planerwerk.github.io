@@ -362,7 +362,7 @@ V.pokal=()=>{const done=S.cup.hist.length>=6,alive=imPokal(S.my); /* imPokal ken
 const TR_ALTER={jung:[0,21],beste:[22,29],alt:[30,99]};
 const trMerk=()=>(S.merk||[]).filter(id=>{const p=PIX.get(id);return!!p&&p.team!==S.my;}); /* Beobachtungsliste: alte Spielstände ohne S.merk, Gekaufte fallen heraus */
 function trTreffer(){const aus=TF.lg==='a';
-  if(TF.merk){const L=trMerk().map(id=>PIX.get(id)),PR=new Map(L.map(p=>[p.id,p.team>=0?askPrice(p):0])),SM=new Map(L.map(p=>[p.id,staerkeSicht(p)]));L.sort((a,b)=>SM.get(b.id).mitte-SM.get(a.id).mitte);return{L,SM,PR};} /* ohne Filter (Prüfung HW4) */
+  if(TF.merk){const L=trMerk().map(id=>PIX.get(id)),PR=new Map(L.map(p=>[p.id,p.team>=0?askPrice(p):0])),SM=new Map(L.map(p=>[p.id,staerkeSicht(p)])),st=(a,b)=>SM.get(b.id).mitte-SM.get(a.id).mitte;L.sort(TF.sort==='preis'?(a,b)=>PR.get(a.id)-PR.get(b.id)||st(a,b):TF.sort==='alter'?(a,b)=>a.age-b.age||st(a,b):st);return{L,SM,PR};} /* ohne Filter (Prüfung HW4), sortiert wie gewählt (HX7) */
   let L=aus?auslandSpieler().filter(p=>!TF.land||avGruppe(avVon(p.team))===TF.land):S.pl.filter(p=>p.team!==S.my&&p.team>=-1);
   if(TF.lg==='f')L=L.filter(p=>p.team===-1);else if(TF.lg&&!aus)L=L.filter(p=>p.team>=0&&S.teams[p.team].lg===+TF.lg);
   if(TF.pos)L=L.filter(p=>p.pos===TF.pos);if(TF.alt&&TR_ALTER[TF.alt]){const[a,b]=TR_ALTER[TF.alt];L=L.filter(p=>p.age>=a&&p.age<=b);}
@@ -451,7 +451,7 @@ function trKaufHindernis(p){const t=myT();if(transferSperre())return'Transferspe
   if(p.wech)return`${p.n} wechselt schon zu ${wechselZiel(p.wech)}.`;if(istLeihe(p))return`${p.n} ist gerade ausgeliehen.`;
   const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null)return`${p.n} hat kein Interesse an einem Wechsel zu ${t.name}.`;
   if(!rahmenErlaubt(t,vtPaket(p,F,3,!trVon(p)).sal))return`Der Vorstand gibt sein Gehalt nicht frei, die Gehälter lägen zu weit über dem Rahmen. Erst verkaufen.`;return'';}
-function trAngebot(id){const p=PIX.get(id);if(!p||p.team===S.my)return;if(!darf('transfers')||(istAusland(p)&&!darf('ausland')))return; /* die Lizenzaufgabe zählt erst beim Bieten (Prüfung HW6) */
+function trAngebot(id){const p=PIX.get(id);if(!p||p.team===S.my)return;if(!frei('transfers')){darf('transfers');return;}if(istAusland(p)&&!frei('ausland')){darf('ausland');return;} /* nur prüfen: Automatik und Lizenzaufgabe erst beim Bieten (Prüfung HW6) */
   const from=trVon(p),v=verhandlungVon(p),ein=v&&v.einig&&v.einig.bis>=S.tag;if(!from||ein||(p.ct===1&&vorvertragZeit())){trVertragZeigen(id);return;}
   const h=trKaufHindernis(p);if(h){toast(h);return;}TG={pid:id,satz:null,laune:0.35,erg:null};trGespraechZeigen();}
 function trSportchef(from,laune,px){return gesicht({n:'Sportchef '+(from?from.name:''),nat:'GER',age:52,team:from&&from.id<1000?from.id:-1,laune},px);}
@@ -478,11 +478,11 @@ function trGebotAnzeigen(){if(typeof document==='undefined'||!document.getElemen
   r.textContent=t.cash<jetzt?'Dafür reicht dein Kontostand nicht.':rest<0?`${fmt(-rest)} über deinem Transferbudget, das gefällt dem Vorstand nicht.`:`Vom Transferbudget bleiben ${fmt(rest)}.`;if(r.classList)r.classList.toggle('bad',t.cash<jetzt||rest<0);}
 function trGespraechAbbruch(){const p=TG&&PIX.get(TG.pid),v=p&&verhandlungVon(p);TG=null;closeOv();toast(v&&v.r>0?'Du bietest erst einmal nicht weiter.':'Kein Angebot. Der Verein weiß von nichts.');}
 // Bieten: dieselben Schritte wie „Angebot abgeben“ in der Karte (offer, Schritt 1) ohne Bonus und Tausch
-function trBieten(){const p=TG&&PIX.get(TG.pid);if(!p||typeof document==='undefined'||!document.getElementById)return;if(!darf('transfers','gespraechOderTransfer'))return;const t=myT(),aus=istAusland(p),from=trVon(p);if(!from)return;
+function trBieten(){const p=TG&&PIX.get(TG.pid);if(!p||typeof document==='undefined'||!document.getElementById)return;if(!darf('transfers'))return;const t=myT(),aus=istAusland(p),from=trVon(p);if(!from)return;
   const h=trKaufHindernis(p);if(h){TG.erg={art:'aus',titel:'Geht nicht',text:h};trGespraechZeigen();return;}
   const g=document.getElementById('tg-fee'),fee=Math.round(+(g&&g.value)||0),raten=ratenGewaehlt(),F0=forderung(p),Fg=gehaltMitInteresse(p,wechselInteresse(p)),o=vtPaket(p,Fg,3,!from);
   if(t.cash<feeJetzt(fee)+o.hg){toast('Dafür reicht dein Kontostand nicht.');return;}
-  const r=kaufRunde(p,fee),v=verhandlung(p);
+  const r=kaufRunde(p,fee),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
   if(!r.ok){if(v.pause>S.tag){TG.erg={art:'aus',titel:`${from.name} hat genug`,text:r.text};save();render();trGespraechZeigen();return;}
     if(!r.gegen){TG.erg={art:'aus',titel:'Kein Gespräch',text:r.text};save();render();trGespraechZeigen();return;}
     const spott=fee<F0*RTR.spott;TG.laune=clamp(TG.laune-(spott?0.6:fee>=F0*RTR.anstaendig?0.15:0.35),-1,1);
@@ -563,17 +563,18 @@ function bauWirkungText(k){const A=RB.anlagen[k],pz=x=>de(x*100,1).replace(/,0$/
     training:[`📈 Entwicklung +${pz(RB.anlagen.training.entwicklung)}`,`🩹 Verletzungen −${pz(-RB.anlagen.training.risiko)}`],nlz:[`⭐ Jugend bis +${RB.anlagen.nlz.deckelJe}`],reha:[`⏱ Ausfallzeit −${pz(RB.anlagen.reha.je)}`]})[k]||[];}
 const bauStufe=(k,t)=>ANLAGEN.includes(k)?[anlage(t,k),RB.anlagen[k].max]:k==='logen'?[Math.round(t.logen/RB.logen.anzahl),Math.round(RB.logen.max/RB.logen.anzahl)]:k==='shop'?[t.shop,RB.fanshop.max]:null;
 // Fortschritt der Baustelle in Prozent (Genehmigung zählt als 0)
-const bauFortschritt=c=>{if(!c||c.phase!=='bau')return 0;const h=absTag(S.tag);return clamp(Math.round(100*(h-c.ab)/Math.max(1,c.bis-c.ab)),0,99);};
+const bauFortschritt=c=>{if(!c||c.phase!=='bau')return 0;const h=absTag(S.tag),ab=c.ab+(c.klage||0)*7;return clamp(Math.round(100*(h-ab)/Math.max(1,c.bis-ab)),0,99);}; /* ab dem Baubeginn nach einer Klage (Prüfung HX4) */
+const bauPhaseText=c=>c.phase==='bau'?`im Bau, ${bauFortschritt(c)} %`:c.phase==='genehmigung'?'Genehmigung läuft':'im Bau';
 // Ein Teil des Bildes als Knopf zum Bauantrag
-const stTeil=(k,inhalt,klick)=>klick?`<g class="st-teil" role="button" tabindex="0" aria-label="${esc(bauKurz(k))}: Bauantrag" onclick="bauAntrag('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bauAntrag('${k}')}">${inhalt}</g>`:inhalt;
+const stTeil=(k,inhalt,klick)=>klick&&!bauFertigAusgebaut(k,myT())?`<g class="st-teil" role="button" tabindex="0" aria-label="${esc(bauKurz(k))}: Bauantrag" onclick="bauAntrag('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bauAntrag('${k}')}">${inhalt}</g>`:inhalt;
 // Kran, Zaun und Fortschritt über dem Teil, an dem gebaut wird
 function stKran(x,y,c){const p=bauFortschritt(c);return`<g class="st-kran" aria-hidden="true"><path d="M${x} ${y}v-58h44M${x} ${y-58}l-14 10M${x+44} ${y-58}v14" fill="none" stroke="#e0a400" stroke-width="4" stroke-linecap="round"/><rect x="${x+38}" y="${y-44}" width="12" height="9" fill="#23314a"/>
-  <rect x="${x-26}" y="${y}" width="66" height="12" rx="2" fill="#fff" stroke="#c22a2f" stroke-width="2" stroke-dasharray="6 4"/><rect x="${x-26}" y="${y+16}" width="66" height="14" rx="7" fill="#23314a"/><text x="${x+7}" y="${y+27}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${c.phase==='bau'?p+' %':'Genehmigung'}</text></g>`;}
+  <rect x="${x-26}" y="${y}" width="66" height="12" rx="2" fill="#fff" stroke="#c22a2f" stroke-width="2" stroke-dasharray="6 4"/><rect x="${x-26}" y="${y+16}" width="66" height="14" rx="7" fill="#23314a"/><text x="${x+7}" y="${y+27}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${c.phase==='bau'?p+' %':c.phase==='genehmigung'?'Genehmigung':'im Bau'}</text></g>`;}
 function stadionPlan(t,klick,ohneBau){const T=RB.tribuene,L=RB.logen,F=RB.fanshop,q=Math.max(0.05,Math.min(1,t.cap/T.max)),dach=anlage(t,'dach')>0,c=ohneBau?null:S.constr,
     tri=(x,y,w,h,quer)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#d7dde4" stroke="#23314a" stroke-width="2"/>${quer?`<rect x="${x+3}" y="${y+3}" width="${((w-6)*q).toFixed(1)}" height="${h-6}" rx="4" fill="#5b8fc7"/>`:`<rect x="${x+3}" y="${(y+3+(h-6)*(1-q)).toFixed(1)}" width="${w-6}" height="${((h-6)*q).toFixed(1)}" rx="4" fill="#5b8fc7"/>`}`,
     nl=Math.min(12,Math.ceil(t.logen/Math.max(1,L.anzahl))),logen=Array.from({length:nl},(_,i)=>`<rect x="${118+i*14}" y="190" width="10" height="8" rx="2" fill="#f2c14e" stroke="#23314a"/>`).join(''),
-    tafel=anlage(t,'tafel')>0,cat=anlage(t,'catering')>0,pos={cap:[80,74],logen:[200,186],shop:[350,196],dach:[200,20],tafel:[60,190],catering:[30,62]};
-  return`<svg class="st-bild" viewBox="0 0 400 260" role="img" aria-label="${esc(`Stadion mit ${t.cap.toLocaleString('de-DE')} von höchstens ${T.max.toLocaleString('de-DE')} Plätzen, ${t.logen} Logen, Fanshop Stufe ${t.shop} von ${F.max}${dach?', mit Dach':''}${tafel?', Anzeigetafel':''}${cat?', Catering':''}${c?', Baustelle: '+(c.label||''):''}`)}">
+    tafel=anlage(t,'tafel')>0,cat=anlage(t,'catering')>0,pos={cap:[80,74],logen:[200,186],shop:[350,196],dach:[330,70],tafel:[60,190],catering:[30,62]};
+  return`<svg class="st-bild" viewBox="0 0 400 260" role="${klick?'group':'img'}" aria-label="${esc(`Stadion mit ${t.cap.toLocaleString('de-DE')} von höchstens ${T.max.toLocaleString('de-DE')} Plätzen, ${t.logen} Logen, Fanshop Stufe ${t.shop} von ${F.max}${dach?', mit Dach':''}${tafel?', Anzeigetafel':''}${cat?', Catering':''}${c?', Baustelle: '+(c.label||''):''}`)}">
     ${stTeil('dach',dach?'<rect x="14" y="8" width="372" height="244" rx="26" fill="rgba(98,173,240,.08)" stroke="#23314a" stroke-width="3" stroke-dasharray="8 6"/>':'<rect x="14" y="8" width="372" height="244" rx="26" fill="none" stroke="transparent" stroke-width="10"/>',klick)}
     ${stTeil('cap',`${tri(110,20,180,54,1)}${tri(110,186,180,54,1)}${tri(34,80,68,100,0)}${tri(298,80,68,100,0)}`,klick)}
     <rect x="110" y="80" width="180" height="100" fill="#2f8a52" stroke="#fff" stroke-width="2"/><line x1="200" y1="80" x2="200" y2="180" stroke="#fff" stroke-width="2"/><circle cx="200" cy="130" r="16" fill="none" stroke="#fff" stroke-width="2"/>
@@ -587,22 +588,22 @@ function gelaendePlan(t,klick,ohneBau){const c=ohneBau?null:S.constr,tr=anlage(t
     plaetze=Array.from({length:A.training.max},(_,i)=>{const x=20+(i%3)*62,y=24+Math.floor(i/3)*70,da=i<tr;return`<rect x="${x}" y="${y}" width="56" height="60" rx="4" fill="${da?'#2f8a52':'transparent'}" stroke="${da?'#fff':'#4f5f78'}" stroke-width="2" ${da?'':'stroke-dasharray="4 3"'}/>${da?`<line x1="${x}" y1="${y+30}" x2="${x+56}" y2="${y+30}" stroke="#fff"/>`:''}`;}).join(''),
     haus=(x,n,m,farbe,txt)=>{const h=Math.max(20,n*16);return`<rect x="${x}" y="${150-h}" width="70" height="${h}" rx="4" fill="${n?farbe:'transparent'}" stroke="#23314a" stroke-width="2" ${n?'':'stroke-dasharray="5 4"'}/>${n?Array.from({length:n},(_,i)=>`<rect x="${x+10}" y="${150-h+6+i*16}" width="50" height="6" rx="2" fill="#fff" opacity=".7"/>`).join(''):''}<text x="${x+35}" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#23314a">${txt}</text>${stufen(n,m,x+35-(m-1)*6,182)}`;},
     feld=i=>[20+(i%3)*62+21,24+Math.floor(i/3)*70+44],pos={training:feld(Math.min(tr,A.training.max-1)),nlz:[258,110],reha:[348,110]};
-  return`<svg class="st-bild" viewBox="0 0 400 260" role="img" aria-label="${esc(`Vereinsgelände: ${tr} von ${A.training.max} Trainingsplätzen, Nachwuchsleistungszentrum Stufe ${nlz} von ${A.nlz.max}, Reha-Zentrum Stufe ${rh} von ${A.reha.max}${c&&BAU_GELAENDE.includes(c.k)?', Baustelle':''}`)}">
+  return`<svg class="st-bild" viewBox="0 0 400 260" role="${klick?'group':'img'}" aria-label="${esc(`Vereinsgelände: ${tr} von ${A.training.max} Trainingsplätzen, Nachwuchsleistungszentrum Stufe ${nlz} von ${A.nlz.max}, Reha-Zentrum Stufe ${rh} von ${A.reha.max}${c&&BAU_GELAENDE.includes(c.k)?', Baustelle':''}`)}">
     <rect x="4" y="4" width="392" height="252" rx="18" fill="#e6f1e3" stroke="#23314a" stroke-width="2"/>
     ${stTeil('training',`${plaetze}<text x="102" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#23314a">Trainingsplätze</text>${stufen(tr,A.training.max,78,188)}`,klick)}
     ${stTeil('nlz',haus(226,nlz,A.nlz.max,'#62adf0','Nachwuchs'),klick)}${stTeil('reha',haus(316,rh,A.reha.max,'#f2b8b8','Reha'),klick)}
     ${c&&pos[c.k]?stKran(pos[c.k][0],pos[c.k][1],c):''}</svg>`;}
 // Kopie des Vereins nach dem Bau (für das Bild „nachher“)
 const bauKennzahl=(k,t)=>k==='cap'?`${t.cap.toLocaleString('de-DE')} Plätze`:k==='logen'?`${t.logen} Logen`:k==='shop'?`Fanshop Stufe ${t.shop}`:`Stufe ${anlage(t,k)} von ${RB.anlagen[k].max}`;
-function bauNachher(k,t){const n=Object.assign({},t,{anl:Object.assign({},t.anl||{})});if(k==='cap')n.cap=Math.min(RB.tribuene.max,t.cap+RB.tribuene.plaetze);else if(k==='logen')n.logen=t.logen+RB.logen.anzahl;else if(k==='shop')n.shop=t.shop+1;else n.anl[k]=anlage(t,k)+1;return n;}
+function bauNachher(k,t){const n=Object.assign({},t,{anl:Object.assign({},t.anl||{})});if(k==='cap')n.cap=t.cap+RB.tribuene.plaetze;else if(k==='logen')n.logen=t.logen+RB.logen.anzahl;else if(k==='shop')n.shop=t.shop+1;else n.anl[k]=anlage(t,k)+1;return n;}
 function bauKarte(k,t){const c=S.constr,voll=bauFertigAusgebaut(k,t),lauf=c&&c.k===k,fs=frei('stadion'),st=bauStufe(k,t),w=bauWirkungText(k).slice(0,2);
   const kopf=`<span class="ba-sym" aria-hidden="true">${BAU_SYM[k]||'🏗️'}</span><b>${esc(bauKurz(k))}</b>${st?`<span class="ba-stufe" aria-label="Stufe ${st[0]} von ${st[1]}">${Array.from({length:st[1]},(_,i)=>`<i class="${i<st[0]?'an':''}"></i>`).join('')}</span>`:''}`;
   if(voll)return`<div class="ba-k fertig" data-bau="${k}">${kopf}<span class="ba-ok">✓ ganz ausgebaut</span></div>`;
-  if(lauf){const p=bauFortschritt(c);return`<div class="ba-k laeuft" data-bau="${k}">${kopf}<span class="ba-lauf">${c.phase==='bau'?`im Bau, ${p} %`:'Genehmigung läuft'}</span><i class="ba-balken"><i style="width:${p}%"></i></i></div>`;}
+  if(lauf){const p=bauFortschritt(c);return`<div class="ba-k laeuft" data-bau="${k}">${kopf}<span class="ba-lauf">${bauPhaseText(c)}</span><i class="ba-balken"><i style="width:${p}%"></i></i></div>`;}
   const inhalt=`${kopf}<span class="ba-preis">🪙 ${fmt(bauPreis(k,t))}</span><span class="ba-zeit">📅 ${bauDauer(k)} Wochen</span>${w.map(x=>`<span class="ba-w">${esc(x)}</span>`).join('')}`;
   return fs?`<button type="button" class="opt ba-k" id="ba-${k}" data-bau="${k}" onclick="bauAntrag('${k}')">${inhalt}</button>`:`<div class="ba-k gesperrt" data-bau="${k}">${inhalt}${lzSchloss('stadion','Der Ausbau')}</div>`;}
 V.stadion=()=>{const t=myT(),c=S.constr,fs=frei('stadion'),schnitt=S.att[1]?S.att[0]/S.att[1]:0,erw=schnitt||Math.min(t.cap,zuschauerErwartung(t,null,false,false,true)*preisFaktor(t,t.price)),ausl=t.cap?clamp(Math.round(100*erw/t.cap),0,100):0;
-  const ein=Math.round(erw*t.price*zuschauerFaktor(t)+(t.shop?erw*RF.fanartikel[t.shop]:0)+t.logen*RF.loge),fv=fanst(t),fg=fv>=70?'😀':fv>=50?'🙂':fv>=35?'😐':'😠',gel=STF.r==='gelaende';
+  const ein=Math.round(erw*t.price*zuschauerFaktor(t)+(t.shop?erw*RF.fanartikel[t.shop]*merchFaktor(t):0)+t.logen*RF.loge),fv=fanst(t),fg=fv>=70?'😀':fv>=50?'🙂':fv>=35?'😐':'😠',gel=STF.r==='gelaende';
   const kz=(sym,wort,wert,titel,extra='')=>`<span class="tm-kz" title="${esc(titel)}"><span class="tm-sym" aria-hidden="true">${sym}</span><span class="tm-kw"><small>${wort}</small><b>${wert}</b>${extra}</span></span>`;
   const figuren=`<span class="st-fig" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<Math.round(ausl/10)?'an':''}"></i>`).join('')}</span>`;
   const kopf=`<div class="as-kopf tm-kopf">${kz('🏟️','Plätze',t.cap.toLocaleString('de-DE'),`Plätze im Stadion, höchstens ${RB.tribuene.max.toLocaleString('de-DE')}`)}${kz('👥','Zuschauer',`${Math.round(erw).toLocaleString('de-DE')} · ${ausl} %`,schnitt?'Zuschauerschnitt und Auslastung':'Erwartete Zuschauer, noch kein Heimspiel',figuren)}
@@ -619,6 +620,7 @@ const baFakt=(sym,wort,wert,extra='')=>`<div><span class="ba-fs" aria-hidden="tr
 const BA_MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function bauAntrag(k){const t=myT();if(!t||!(BAU_STADION.includes(k)||BAU_GELAENDE.includes(k)))return;if(!darf('stadion'))return;const c=S.constr,voll=bauFertigAusgebaut(k,t);
   const kosten=bauPreis(k,t),w=bauDauer(k),P=RB.prozess.genehmigung,mitte=Math.round((P[0]+P[1])/2),fertig=datumVon(S.tag+(mitte+w)*7),gel=BAU_GELAENDE.includes(k),bild=(x,n)=>gel?gelaendePlan(x,false,true):stadionPlan(x,false,true);
+  if(voll){ov(`<div class="phead"><h2>${esc(bauKurz(k))}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg"><div class="ba-ergbild">${bild(t)}</div><p class="zg-ziel">✓ Ganz ausgebaut</p><p>${esc(bauKennzahl(k,t))}</p></div>`);return;} /* sonst Preis einer Stufe, die es nicht gibt (Prüfung HX2) */
   const reicht=t.cash>=kosten,anteil=t.cash>0?Math.min(100,Math.round(100*kosten/t.cash)):100,zus=kosten>=RKT.stadion.zuschussAb?'Die Stadt kann während des Baus etwas zuschießen.':'Bei so kleinen Bauten schießt die Stadt nichts zu.';
   const fehlt=k==='cap'?baFakt('🚧','Während des Baus',`${RB.tribuene.plaetze.toLocaleString('de-DE')} Plätze weniger`):'';
   const block=c?`<p class="ba-block">🏗️ Es wird schon gebaut: ${esc(c.label||'')}. Ein Bau zur Zeit.</p>`:voll?'<p class="ba-block">✓ Ganz ausgebaut.</p>':'';

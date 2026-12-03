@@ -3696,3 +3696,18 @@ Bereich ee46508..5592ee4. Das Gespräch mit dem Verein folgt denselben Regeln wi
 | HW5 | Niedrig: Nach dem Kauf konnte die Akte den eigenen Spieler mit wirkungslosen Knöpfen zeigen. | ✅ behoben |
 | HW6 | Niedrig: Schon das Öffnen des Gesprächs zählte als Lizenzaufgabe „Gespräch oder Transfer“. | ✅ behoben: zählt erst beim Bieten |
 | HW7 | Niedrig: Bei normalem Tempo fiel das Sichern alle zehn Minuten oft aus. | ✅ behoben: wird nachgeholt, sobald zehn Sekunden um sind |
+
+## HX. Prüfung von Stadion (W5d10), Nachwuchs später (W5d11), Zeitung (N52), Einstieg (W5d2) und den Korrekturen HW (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 5592ee4..e952c3a. Kein Bau ohne Bauantrag auf keinem Weg, alle zehn Frisuren und fünf Bärte zeichnen sich wie benannt, keine doppelten Namen, die Tests kommen mit der versteckten Kachel und dem Nachnamenfeld zurecht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HX1 | Hoch: `trainerGesicht` und `ueberDasSpiel` standen in `js/start.js`, das der Rauchtest nicht lädt; Büro, Trainerkarte und Einstellungen brachen dort ab (CI cc5c53a: 10 Probleme). | ✅ behoben: `trainerGesicht` in `js/gesichter.js`, `ueberDasSpiel` in `js/fenster.js` |
+| HX2 | Mittel: Ganz ausgebaute Teile im Stadionbild ließen sich anklicken; der Bauantrag zeigte beim vollen Fanshop „NaN €“ und eine Stufe, die es nicht gibt. | ✅ behoben: nicht mehr klickbar, der Antrag zeigt nur „Ganz ausgebaut“ |
+| HX3 | Mittel: Die klickbaren Teile steckten in einer Grafik (`role="img"`), Screenreader sahen die Knöpfe nicht. | ✅ behoben: mit klickbaren Teilen ist das Bild eine Gruppe |
+| HX4 | Niedrig: Nach einer Klage der Anwohner zeigte der Fortschritt schon am ersten Bautag 40 %. | ✅ behoben: gezählt ab dem echten Baubeginn; alte Baustellen ohne Phase zeigen „im Bau“ |
+| HX5 | Niedrig: Lange Namen wurden im Einstieg und im Spiel verschieden gekürzt (Gesicht und Schlagzeile passten nicht). | ✅ behoben: eine Grenze von 40 Zeichen, Felder 18 und 21 |
+| HX6 | Niedrig: Im ersten Schritt stand der Fokus im Nachnamen. | ✅ behoben: im Vornamen |
+| HX7 | Niedrig: Die Beobachtungsliste blieb nach Stärke sortiert; die Lizenzaufgabe zählte schon ein Gebot, das am Kontostand scheiterte. | ✅ behoben: sortiert wie gewählt; die Aufgabe zählt nach dem Gebot, die Automatik geht erst beim Bieten aus |
+| HX8 | Niedrig: „Nachher“ der Tribüne kappte bei 90.000, die Einnahmen je Heimspiel ließen den Fanartikel-Faktor weg, der Kran über dem Dach lag außerhalb des Bildes. | ✅ behoben |

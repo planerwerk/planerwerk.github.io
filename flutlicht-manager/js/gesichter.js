@@ -74,3 +74,5 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const sy=unten+4,trikot=`<path d="M8 120C10 102 30 ${sy} 50 ${sy}C70 ${sy} 90 102 92 120Z" fill="${tm}"/><path d="M42 ${sy}L50 ${sy+8}L58 ${sy}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>`;
   const ohren=`<ellipse cx="${+(50-w+1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/><ellipse cx="${+(50+w-1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/>`;
   return`<svg class="gs" viewBox="0 0 100 120" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false">${trikot}${hals}${hinten}${ohren}<path d="${kopf}" fill="${haut}"/>${bart}${mund}${nase}${auge(+(50-ex).toFixed(1))}${auge(+(50+ex).toFixed(1))}${braue(-1)}${braue(1)}${vorne}</svg>`;}
+// Gesicht des Trainers überall gleich (Büro, Zeitung, K35d N47); alte Spielstände ohne S.mgrAus wie bisher aus dem Würfel. Hier, weil der Rauchtest start.js nicht lädt (Prüfung HX1)
+const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus},px);

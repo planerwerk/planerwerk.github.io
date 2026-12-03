@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HX behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `trainerGesicht` nach `js/gesichter.js`, `ueberDasSpiel` nach `js/fenster.js` (der Rauchtest lädt `js/start.js` nicht; CI cc5c53a hatte deshalb 10 Probleme).
+- `js/ansichten.js`: Stadionbild ohne Klick auf Ausgebautes, `role="group"`, `bauFortschritt` ab Baubeginn, `bauPhaseText`, `bauAntrag` bei vollem Ausbau nur mit Haken, Fanartikel mit `merchFaktor`; Markt: Beobachtungsliste sortiert, `trAngebot` nur mit `frei`, `aufgabe` nach `kaufRunde`. `js/start.js`: Namensgrenze 40, Fokus im Vornamen. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d1 Teil 1 Startbildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/start.js`: `renderStart` neu (`.start-held`, `.start-k`, `details.start-laden` mit „Spielstand laden“ wie bisher für `ui-sicherung`), `ueberDasSpiel` in den Einstellungen (`js/fenster.js`). **Tests nicht gelaufen.**

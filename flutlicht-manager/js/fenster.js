@@ -226,6 +226,9 @@ function menu(teil){if(teil==='einst'){einstellungen();return;}let j='',size='';
 // Einstellungen (Zahnrad oben rechts): Schrift, Größe und Animationen gelten je Gerät; Erinnerungen, Meldungsdichte und neue Regeln gehören zum Spielstand
 const einstWahl=(name,stufen,an,setzen)=>`<div class="wahlreihe" role="group" aria-label="${esc(name)}">${stufen.map(([k,l])=>`<button type="button" aria-pressed="${an===k}" data-f="${setzen}:${k}" onclick="${setzen}('${k}');einstellungen('${setzen}:${k}')">${esc(l)}</button>`).join('')}</div>`;
 // fokus: nach einer Wahl liegt der Fokus wieder auf demselben Knopf, nicht auf dem Schließen-Knopf (Prüfung HJ9)
+// Über das Spiel (N44): Datenquellen, vorher auf dem Startbildschirm
+function ueberDasSpiel(){return`<div class="card"><h3>Über das Spiel</h3><p>Fußballmanager für die Saison 2026/27: 1. bis 3. Liga, DFB-Pokal, Transfers, Stadion, Finanzen, Vorstand.</p>
+  <p class="dim" data-bleibt>Kader aller 36 Vereine: deutsche Wikipedia, Stand Ende August bis Ende Oktober 2026. Die Stärkewerte sind geschätzt. Korrekturen gehören in die Datei daten/spieler.js, nicht ins Spiel. Nachwuchsspieler, Vereinslose, die Kader der 3. Liga und die Amateurklubs im Pokal sind erfunden. Die 208 Auslandsvereine tragen echte Namen (höchste Ligen 2026/27), ihre Spieler sind erfunden. Die 3. Liga erreichst du per Abstieg oder Jobwechsel.</p></div>`;}
 function einstellungen(fokus){const D=REGELN.darstellung;
   ov(`<div class="phead"><h2>Einstellungen</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
   <div class="card"><h3>Darstellung</h3><p class="dim">Gilt für dieses Gerät, nicht für den Spielstand.</p>
