@@ -93,5 +93,5 @@ const privatS=()=>S.privat||(S.privat={konto:RKR.privat.start,buch:[]});
 const monatNetto=()=>S.tvt&&!S.fired?Math.round(S.tvt.geh/12*RKR.privat.netto/100)*100:0;
 function privatBuchen(b,text){if(!b)return;const P=privatS();P.konto+=b;P.buch.unshift([S.tag,S.season,b,text]);if(P.buch.length>RKR.privat.buchMax)P.buch.length=RKR.privat.buchMax;}
 // Am Monatsersten (finanzen.js finanzenTag): Nettogehalt aufs Privatkonto
-function privatMonat(){if(!S||S.fired)return;const b=monatNetto();if(b>0)privatBuchen(b,'Gehalt');}
+function privatMonat(){if(!S||S.fired)return;const b=monatNetto();if(b>0)privatBuchen(b,'Gehalt');const l=typeof zhLaufend==='function'?zhLaufend():0;if(l>0)privatBuchen(-l,'Wohnen und Auto');} /* laufende Kosten von Zuhause (§5) */
 const privatMini=()=>S&&S.privat?`<small class="tk-privat" title="Dein Privatkonto (getrennt vom Vereinskonto)">🐷 ${fmt(S.privat.konto)}</small>`:'';

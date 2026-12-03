@@ -1444,7 +1444,14 @@ const REGELN={
     quests:{max:2,abstand:14,erstAb:7,angebotTage:7,voll:0.9,
       lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000}},
       aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
-    privat:{start:50000,netto:0.55,lizenzPlus:0.1,buchMax:30}
+    // zuhause (§5): Stufen je Bereich mit Preis und laufenden Kosten je Monat, Spende, kleine Wirkungen; wiederverkauf: Anteil beim Wechsel, pauseTage: Urlaub nur ohne eigenes Spiel in so vielen Tagen
+    privat:{start:50000,netto:0.55,lizenzPlus:0.1,buchMax:30,wiederverkauf:0.5,pauseTage:10,
+      zuhause:{wohnen:[{n:'Wohnung',preis:0,monat:1500},{n:'Reihenhaus',preis:350000,monat:1200},{n:'Haus mit Garten',preis:750000,monat:2000},{n:'Villa',preis:2500000,monat:5000}],
+        auto:[{n:'Kleinwagen',preis:18000,monat:300},{n:'Kombi',preis:35000,monat:450},{n:'Elektroauto',k:'e',preis:55000,monat:400},{n:'Sportwagen',preis:180000,monat:1500}],
+        urlaub:[{n:'Ostsee',preis:3000},{n:'Berge',preis:6000},{n:'Mallorca',preis:9000},{n:'Karibik',preis:25000}],
+        hobby:[{n:'Angeln',k:'angeln',s:'🎣',preis:2000},{n:'Kochkurs',k:'kochen',s:'🍳',preis:3000},{n:'Golf',k:'golf',s:'⛳',preis:15000},{n:'Oldtimer schrauben',k:'oldtimer',s:'🔧',preis:60000}],
+        spende:{betrag:10000,fans:2,ruf:0.5},
+        wirkung:{hausFans:2,eAutoFans:1,urlaubGlaub:2,hobby:{golf:{vertrauen:2},kochen:{zh:2},angeln:{glaub:1},oldtimer:{fans:1}}}}}
   }
 };
 

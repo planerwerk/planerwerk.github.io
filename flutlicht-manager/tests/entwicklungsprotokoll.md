@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d5 Teil 2b, Zuhause (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neu `js/zuhause.js` (`ZH`, `zuhauseAnsicht`, `zuhauseBild`, `zhWahl`, `zhKaufen`, `zhSpende`, `zhLaufend`, `zhPause`), Ansicht `V.zuhause`, Tab `zuhause`, Kachel mit Bild, Regeln `RKR.privat.zuhause`; `privatMonat` zieht die laufenden Kosten ab. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d5 Teil 2a, Nebenquests und Privatkonto (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Neu:** `js/karriere.js` (`NQ`, `nqS`, `questSpiel`, `questWoche`, `questEreignis`, `nqAnnehmen`, `nqAblehnen`, `nqAngebotKarte`, `nqMini`, `nqListe`, `privatS`, `privatBuchen`, `privatMonat`, `monatNetto`, `privatMini`), in `index.html` nach `js/lizenz.js`. Regeln `REGELN.karriere` (`RKR`).

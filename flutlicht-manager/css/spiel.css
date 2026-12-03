@@ -988,3 +988,4 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .nq-zeile{margin:6px 0 0;font-size:14px}
 .nq-liste .qs-k small{color:var(--mist)}
 .lz-gehalt{font-size:16px}
+.zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px} /* Zuhause (K35d-karriere §5) */

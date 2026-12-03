@@ -8,6 +8,7 @@
 // Bilder der Kacheln (viewBox 0 0 64 44), aus der Look-Studie; Trainerstab neu gezeichnet (30.11., das alte Bild war für den Nutzer nicht zu erkennen)
 const BILD_TRIKOT=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6l6-5h4q2 3 4 0h4l6 5-3 5-3-2v14H6V9l-3 2z" fill="${f}" stroke="#23314a" stroke-width="${2/s}"/>`;
 const BILD={
+  zuhause:`<rect x="2" y="36" width="60" height="7" fill="#7cc46a"/><path d="M14 22l18-14 18 14v15H14z" fill="#f2d79b" stroke="#23314a" stroke-width="2.5"/><rect x="28" y="26" width="9" height="11" fill="#8a5a2b" stroke="#23314a" stroke-width="2"/><rect x="40" y="25" width="7" height="6" fill="#ffe7a3" stroke="#23314a" stroke-width="1.5"/><circle cx="54" cy="12" r="5" fill="#ffc531"/>`,
   kader:BILD_TRIKOT(10,8,1.25,'#9fd9b3')+BILD_TRIKOT(24,12,1.25,'#1e9b57'),
   aufstellung:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#4cb35a" stroke="#23314a" stroke-width="2"/><g stroke="#fff" stroke-width="1.5" fill="none"><line x1="32" y1="4" x2="32" y2="40"/><circle cx="32" cy="22" r="6"/></g><g fill="#fff" stroke="#23314a"><circle cx="12" cy="22" r="3"/><circle cx="22" cy="12" r="3"/><circle cx="22" cy="32" r="3"/><circle cx="40" cy="14" r="3"/><circle cx="40" cy="30" r="3"/><circle cx="52" cy="22" r="3"/></g>`,
   taktik:`<rect x="6" y="4" width="52" height="36" rx="3" fill="#2f7d3d" stroke="#8e5a2e" stroke-width="3"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M14 12l8 8M22 12l-8 8"/></g><circle cx="44" cy="30" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 26q10 10 14 2" fill="none" stroke="#ffc531" stroke-width="2.5" stroke-dasharray="3 3"/>`,
@@ -67,7 +68,8 @@ const KACHELWAND=[
     {id:'vorstand',name:'Vorstand',tab:'vorstand',ber:['zielgespraech','ruecktritt']}]], /* eigene Seiten Vorstand, Presse, Post seit W5h2 */
   ['Medien','g-medien',[
     {id:'presse',name:'Medien',tab:'presse',ber:['presse']}, /* Presse und Zeitung in einer Kachel (K35c N43) */
-    {id:'post',name:'Post',tab:'post'}]]
+    {id:'post',name:'Post',tab:'post'},
+    {id:'zuhause',name:'Zuhause',tab:'zuhause'}]] /* Privatleben am Ende der Wand (K35d-karriere §5) */
 ];
 const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)));
 // Kacheln, die man am Anfang nicht braucht (spaet, K35d W5d11, N69, 3.12.2026, popolupo, vorläufig): Mit Lernstufen erscheinen sie erst, wenn ihr Bereich frei ist
