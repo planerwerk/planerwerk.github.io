@@ -477,7 +477,7 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
   - Frauen und Männer je zur Hälfte (N83: „gern mehr Frauen“).
   - Alter 35, 45, 55 und 65, mit grauen Haaren und Glatze.
   - Kleidung: Trainingsjacke in Magenta (wird Vereinsfarbe) oder dunkler Anzug.
-- **Das Bauskript** (`konzepte/comfy/gesichter_bauen.js`, popolupo) liest die Daten und schreibt:
+- **Das Bauskript** (`konzepte/comfy/gesichter_bauen.py`, von Claude fertig am 3.12., 350 Bilder: 190 Spieler, 160 Trainer und Stab) liest die Daten und schreibt:
   - `konzepte/comfy/gesichter.jsonl` für den Stapel. Sie ersetzt die heutige Datei mit 420 Gesichtern nach Raster.
   - die Liste der vorhandenen Schlüssel und Fassungen für das Spiel (`daten/gesichter.js`).
 - **Danach:** Der Nutzer startet einen Befehl (`python comfy_stapel.py bild gesichter.jsonl`), das Skript holt die Bilder nach `export`. Ein zweites kleines Skript macht daraus WebP, 256×256, unter 20 KB je Bild, nach `bilder/gesichter/`. Pillow ist bei ComfyUI dabei, Python von dort reicht.
