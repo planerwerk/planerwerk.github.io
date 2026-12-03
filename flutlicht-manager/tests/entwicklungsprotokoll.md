@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d5 Teil 1 Hauptquest (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/lizenz.js`: `showLizenz` als Hauptquest (Titel enthält weiter „Weg zur …“ für `ui-lernstufen`), `lizenzHingehen`, `lizenzTabelle` (unter „Über das Spiel“), `questFeier` aus `aufgabe`. „Lernstufen abschalten“ bleibt im Fenster. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HX behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `trainerGesicht` nach `js/gesichter.js`, `ueberDasSpiel` nach `js/fenster.js` (der Rauchtest lädt `js/start.js` nicht; CI cc5c53a hatte deshalb 10 Probleme).

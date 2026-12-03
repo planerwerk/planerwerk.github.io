@@ -961,3 +961,14 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .start-laden[open]{grid-column:1/-1}
 .start-laden .card{margin-top:10px}
 .start-neu .tagline{text-align:center}
+/* Hauptquest (K35d W5d5 Teil 1, N60): Schritte als Bildkarten mit Haken */
+.qs-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 12px}
+.qs-k{display:grid;justify-items:center;text-align:center;gap:6px;align-content:start;border:3px solid var(--kante);border-radius:14px;background:var(--papier);box-shadow:0 3px 0 var(--kante);padding:12px 10px}
+.qs-k.ok{background:#e3f4e8;border-color:var(--good)}
+.qs-sym{font-size:36px;line-height:1}
+.qs-haken{font-weight:900;color:var(--good)}
+.qs-zahl{margin:0;font-size:15px}
+.qs-spiele{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800;margin-bottom:8px}
+.qs-lohn{display:flex;flex-wrap:wrap;gap:8px}
+.qs-frei{background:var(--signal);border:2px solid var(--kante);border-radius:999px;padding:3px 12px;font-weight:800}
+.lz-tabelle summary{cursor:pointer;font-weight:800;margin-top:10px}
