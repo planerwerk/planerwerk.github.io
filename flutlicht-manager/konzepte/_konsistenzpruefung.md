@@ -3682,3 +3682,17 @@ Bereich 7b81dfe..ee46508. Zeitgeber werden bei Laden, Weiter, Vorspulen, Verlän
 | HV6 | Niedrig: Bei „sehr schnell“ sicherte das Spiel etwa jede Sekunde den ganzen Spielstand. | ✅ behoben: das Sichern alle zehn Minuten höchstens alle zehn Sekunden |
 | HV7 | Niedrig: In den Statistikbalken war Grün immer die Heimmannschaft, auch wenn du auswärts spielst. | ✅ behoben: Grün ist deine Seite |
 | HV8 | Niedrig: Verschob die Zwischenbilanz Ziel und Vorschlag, während nach einem Vereinswechsel das Zielgespräch offen war, galt beim Handschlag das alte Angebot (`z.ziel`), ein „gesenkt“ zählte dann als Hochpokern. | ✅ behoben: Das Angebot wandert mit; kein Senken von sich aus, solange am Tisch mehr versprochen ist |
+
+## HW. Prüfung des Transfermarkts (W5d9 Teil 1 und 2) und der Korrekturen HV (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich ee46508..5592ee4. Das Gespräch mit dem Verein folgt denselben Regeln wie „Angebot abgeben“ (Prüfungen, Kontostand, Gegenangebot, Bieterwettstreit, Einigung mit Raten), alte Spielstände laufen, keine doppelten Namen, die Tests finden ihre Knöpfe.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HW1 | Mittel: Die Wächter für das Angebot am Tisch (`z.ziel`) galten auch nach dem Ablauf des Zielgesprächs; ein nie angenommenes „mehr“ verhinderte später das Senken durch den Präsidenten. Verschoben wurde ohne Grenze (Ziel 16 bei schlechtestem 15). | ✅ behoben: nur solange das Gespräch offen ist (`zgOffen`), verschoben mit `zgZielGrenze` |
+| HW2 | Mittel: Filterknöpfe, Sortierung, Ansicht, „Beobachtet“ und „Alles zurücksetzen“ verloren mit der Tastatur nach jedem Klick den Fokus (ohne `id`). | ✅ behoben: feste `id`s, ebenso Reiter und Bauplan im Stadion |
+| HW3 | Niedrig: In der Listenansicht ließ sich mit der Tastatur weder scrollen noch ein Spieler wählen. | ✅ behoben: Liste als Bereich mit `tabindex`, Namen als Knöpfe |
+| HW4 | Niedrig: „Beobachtet“ wandte nur einen Teil der Filter an; die Zahl am Knopf passte nicht zur Liste. | ✅ behoben: die Beobachtungsliste zeigt alle Beobachteten ohne Filter (Filter blass), ein Filter oder die Suche beendet sie |
+| HW5 | Niedrig: Nach dem Kauf konnte die Akte den eigenen Spieler mit wirkungslosen Knöpfen zeigen. | ✅ behoben |
+| HW6 | Niedrig: Schon das Öffnen des Gesprächs zählte als Lizenzaufgabe „Gespräch oder Transfer“. | ✅ behoben: zählt erst beim Bieten |
+| HW7 | Niedrig: Bei normalem Tempo fiel das Sichern alle zehn Minuten oft aus. | ✅ behoben: wird nachgeholt, sobald zehn Sekunden um sind |

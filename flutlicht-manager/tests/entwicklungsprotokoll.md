@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HW behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/vorstand.js`: `z.ziel` nur bei offenem Gespräch verschieben, mit Grenze. `js/ansichten.js`: feste `id`s an allen Knöpfen des Markts und des Stadions, Beobachtungsliste ohne Filter, Liste mit Namensknöpfen, keine eigene Akte, `darf` mit Aufgabe erst in `trBieten`. `js/live.js`: Sichern nachholen (`L.sichernOffen`). **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d2 Einstieg (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/start.js`: `EIN` mit `vor`, `nach`, `aus`; `einNameGeaendert`, `einNameWurf`, `einMerkmal`, `einMerkmalWurf`, `einAus`, `trainerGesicht` (auch `js/kachelwand.js`), `EIN_LAGE`, `zielKurz` 2. Liga feiner, Bildkarten, „Anpfiff!“. Das Feld `#mgr` ist jetzt der Nachname, die UI-Tests füllen es wie bisher. **Tests nicht gelaufen.**

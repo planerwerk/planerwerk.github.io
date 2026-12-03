@@ -50,7 +50,7 @@ function liveStop(){const L=LIVE;if(!L)return;L.lauf=false;clearInterval(L.timer
 function liveTick(){const L=LIVE;if(!L)return;const G=L.G;if(G.ende){liveAbpfiff();return;}
   G.minute();const halt=liveHalte();liveRender();
   if(G.ende){liveAbpfiff();return;}
-  if(G.m%10===0&&!G.elf&&Date.now()-(L.gesichert||0)>=10000)liveSichern(); /* bei „sehr schnell“ höchstens alle zehn Sekunden, save() schreibt in der Windows-App die ganze Datei (Prüfung HV6) */
+  if((G.m%10===0||L.sichernOffen)&&!G.elf){if(Date.now()-(L.gesichert||0)>=10000){liveSichern();L.sichernOffen=false;}else L.sichernOffen=true;} /* sonst ging bei normalem Tempo jedes zweite Sichern verloren (Prüfung HW7) */ /* bei „sehr schnell“ höchstens alle zehn Sekunden, save() schreibt in der Windows-App die ganze Datei (Prüfung HV6) */
   const p=G.pause();
   if(p==='elfmeter'){liveStop();L.meldung='Auch nach 120 Minuten unentschieden: Elfmeterschießen! Lege die Reihenfolge deiner Schützen fest.';liveRender();return;}if(p==='halbzeit'&&!L.hz){L.hz=true;liveStop();L.meldung='Halbzeit. Ansprache, Wechsel und Umstellungen sind jetzt möglich.';if(liveTribuene())liveCoAnsprache();liveRender();return;}
   if(p==='verlaengerung'&&!L.verl){L.verl=true;liveStop();L.meldung='Unentschieden nach 90 Minuten: Es gibt Verlängerung. In der Verlängerung ist ein weiterer Wechsel erlaubt.';liveRender();return;}
