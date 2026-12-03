@@ -1023,3 +1023,5 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 @media (max-width:1000px){.st-seite .sa-schirm{grid-template-columns:1fr}} /* Prüfung IC8 */
 @media (max-width:700px){.lv-kab-raum .lv-kab-co,.lv-kab-raum .lv-kab-spieler{position:static;max-width:none;margin:8px 0}} /* Prüfung IC12: nichts überlappt auf schmalen Fenstern */
 .ein-w{margin-bottom:10px}
+.sz-pk{position:relative;height:150px}
+.sz-pk-gesicht{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)}

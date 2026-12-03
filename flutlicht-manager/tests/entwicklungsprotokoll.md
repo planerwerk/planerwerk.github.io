@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d15 Szenen Teil 2 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`szeneAnpfiff`, `szeneNeuzugang`, `pkKopfbild`), Hooks in `js/live.js` (Anpfiff, eigenes Tor), `js/aktionen.js` (Unterschrift), `js/presse.js` (Kopfbild). Im Browser geprüft: Anpfiff nur bei Heimspielen, nicht im Testspiel, Wochenregel, Schalter aus. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung IC behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/gesichter.js` (Merker je Liste, gleiche Haarfarbe zuerst, `GS_TR_HAAR`, Stimmung, eindeutige ids), `js/stab.js` (Frauen im Stab, `stabRolle`), `daten/namen.js` (`VORNAMEN_W`), `daten/regeln.js` (`RST.frauen`, `nameW`), `js/start.js` (Mann oder Frau), `js/karriere.js` (Einer von uns, Bleib cool), `js/saison.js` (Quests nach der Entlassungsprüfung), `js/ansichten.js` (Stadion), `js/szenen.js`, CSS. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**

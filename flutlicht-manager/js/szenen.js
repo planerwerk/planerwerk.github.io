@@ -41,3 +41,11 @@ function szeneSaison(sm){if(!sm||!S||S.fired)return;const me=S.my;
   const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me));
   const k=sm.champ===me?['szene_meisterschale','Meister!']:sm.cup===me?['szene_pokal','Pokalsieger!']:auf?['szene_aufstieg','Aufstieg!']:ab?['szene_abstieg','Abgestiegen']:null;
   if(k)szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true});}
+// Anpfiff im eigenen Stadion (Live-Spiel, kein Testspiel, nur Heimspiele): Stadion bei Tag oder Nacht nach der Anstoßzeit, sonst der Mannschaftsbus
+function szeneAnpfiff(G){if(!G||!S||(G.o&&G.o.test))return false;if(G.hid!==S.my)return false;
+  const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null,nacht=!!(e&&e.min!=null&&e.min>=17*60+30);
+  return szeneZeigen(nacht?'szene_stadion_nacht':'szene_stadion_tag',{text:'Heimspiel'})||szeneZeigen('szene_mannschaftsbus',{text:'Heimspiel'});}
+// Neuzugang: einmal je Woche, mit Namen
+function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
+// Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)
+function pkKopfbild(){const k=szeneKopf('szene_presse_pk','sz-kopf');return k?`<div class="sz-kopf-rahmen sz-pk">${k}<span class="sz-pk-gesicht">${typeof trainerGesicht==='function'?trainerGesicht(64):''}</span></div>`:'';}
