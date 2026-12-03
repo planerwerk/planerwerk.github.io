@@ -10,6 +10,8 @@
 #   python comfy_stapel.py workflow_api.json video.jsonl --dauer 15     (Video-Knoten mit „duration“, etwa Pika oder MiniMax)
 #   python comfy_stapel.py workflow_api.json bilder.jsonl --probe      (zeigt nur, was geändert würde, schickt nichts)
 #   python comfy_stapel.py --info      (schreibt comfy_info.json: welche Knoten und Modelle dein ComfyUI hat, zum Hochladen für Claude)
+#   python comfy_stapel.py --holen     (holt alle Bilder und Videos, die ComfyUI bisher gemacht hat, in den Ordner export)
+# Fertige Dateien holt das Skript selbst ab und legt sie in den Ordner „export“ neben dem Skript (oder --ziel). Wo ComfyUI selbst speichert, ist egal.
 #
 # Was das Skript im Workflow ändert (es sucht die Knoten selbst):
 #   - positiver Prompt: der Textknoten, der am Eingang „positive“ (oder „conditioning“) des Samplers hängt;
@@ -19,7 +21,7 @@
 #   - Größe: width/height in leeren Latent-Knoten (Bild und Video), „length“ bei Video mit --laenge
 #   - Startbild (Bild zu Video): LoadImage.image, wenn die Zeile „bild“ hat (die Datei muss in ComfyUI/input liegen)
 #   - Dateiname: filename_prefix der Speicher-Knoten = „flutlicht/<id>“
-import json,sys,argparse,urllib.request,uuid,copy
+import json,sys,argparse,urllib.request,urllib.parse,uuid,copy,os,time
 
 def lade_jsonl(pfad):
     zeilen=[]
@@ -106,11 +108,61 @@ def info(server,ziel='comfy_info.json'):
     with open(ziel,'w',encoding='utf-8') as f:json.dump({'geraete':geraete,'knoten':kurz},f,ensure_ascii=False)
     print(f'{len(kurz)} Knoten gespeichert in {ziel}. Diese Datei bitte hochladen.')
 
+def hole_json(server,pfad):
+    with urllib.request.urlopen(server.rstrip('/')+pfad,timeout=60) as r:return json.loads(r.read().decode('utf-8'))
+
+def dateien(eintrag):
+    # alle Ausgaben eines fertigen Auftrags: Bilder, Videos, Animationen (jede Liste mit filename)
+    for knoten in (eintrag.get('outputs') or {}).values():
+        for liste in knoten.values():
+            if isinstance(liste,list):
+                for d in liste:
+                    if isinstance(d,dict) and d.get('filename'):yield d
+
+def speichere(server,d,ziel,name):
+    q=urllib.parse.urlencode({'filename':d['filename'],'subfolder':d.get('subfolder',''),'type':d.get('type','output')})
+    endung=os.path.splitext(d['filename'])[1] or '.png'
+    pfad=os.path.join(ziel,name+endung);n=2
+    while os.path.exists(pfad):pfad=os.path.join(ziel,f'{name}_{n}{endung}');n+=1
+    with urllib.request.urlopen(server.rstrip('/')+'/view?'+q,timeout=600) as r,open(pfad,'wb') as f:f.write(r.read())
+    return pfad
+
+def abholen(server,auftraege,ziel):
+    # wartet auf jeden Auftrag und legt die Dateien unter der id in den Zielordner
+    os.makedirs(ziel,exist_ok=True);offen=dict(auftraege);start=time.time()
+    print(f'Warte auf {len(offen)} Aufträge, die Dateien kommen nach {os.path.abspath(ziel)}')
+    while offen:
+        for pid,name in list(offen.items()):
+            try:h=hole_json(server,f'/history/{pid}')
+            except Exception:continue
+            e=h.get(pid)
+            if not e:continue
+            st=(e.get('status') or {}).get('status_str')
+            if st=='error':print(f'{name}: Fehler in ComfyUI, übersprungen');offen.pop(pid);continue
+            l=list(dateien(e))
+            if not l and not (e.get('status') or {}).get('completed'):continue
+            for d in l:print(f'{name} fertig → {speichere(server,d,ziel,name)}')
+            if not l:print(f'{name}: fertig, aber ohne Datei (fehlt ein Speichern-Knoten?)')
+            offen.pop(pid)
+        if offen:time.sleep(3)
+    print(f'Alles abgeholt nach {round((time.time()-start)/60,1)} Minuten.')
+
+def holen(server,ziel):
+    h=hole_json(server,'/history');os.makedirs(ziel,exist_ok=True);n=0
+    for pid,e in h.items():
+        for d in dateien(e):
+            if d.get('type','output')!='output':continue
+            speichere(server,d,ziel,os.path.splitext(d['filename'])[0]);n+=1
+    print(f'{n} Dateien nach {os.path.abspath(ziel)} geholt.')
+
 def main():
     a=argparse.ArgumentParser(description='Prompts aus einer .jsonl-Datei als Stapel an ComfyUI schicken')
     a.add_argument('workflow',nargs='?',help='Workflow im API-Format (in ComfyUI: Workflow → Export (API))')
     a.add_argument('prompts',nargs='?',help='bilder.jsonl, video.jsonl oder stadien.jsonl')
     a.add_argument('--info',action='store_true',help='nur comfy_info.json schreiben (Knoten und Modelle deines ComfyUI)')
+    a.add_argument('--holen',action='store_true',help='alle bisherigen Ausgaben von ComfyUI in den Zielordner holen')
+    a.add_argument('--ziel',default=os.path.join(os.path.dirname(os.path.abspath(__file__)),'export'),help='Zielordner (Standard: export neben dem Skript)')
+    a.add_argument('--nicht-abholen',action='store_true',help='nur in die Warteschlange stellen, nicht warten und nicht abholen')
     a.add_argument('--server',default='http://127.0.0.1:8188')
     a.add_argument('--nur',default='',help='nur diese ids, mit Komma getrennt')
     a.add_argument('--laenge',type=int,default=0,help='Bilder je Video (zum Beispiel 121 bei 24 fps = 5 s), nur für Video')
@@ -118,8 +170,9 @@ def main():
     a.add_argument('--probe',action='store_true',help='nichts schicken, nur zeigen, was geändert würde')
     x=a.parse_args()
     if x.info:info(x.server);return
+    if x.holen:holen(x.server,x.ziel);return
     if not x.workflow or not x.prompts:a.error('Workflow und Prompt-Datei fehlen (oder --info)')
-    import os
+
     eigen=os.path.join(os.path.dirname(os.path.abspath(__file__)),f'wf_{x.workflow}.json')
     if not os.path.exists(x.workflow) and os.path.exists(eigen):x.workflow=eigen  # Kurzname: „bild“ nimmt wf_bild.json neben dem Skript
     if not os.path.exists(x.prompts) and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),x.prompts)):x.prompts=os.path.join(os.path.dirname(os.path.abspath(__file__)),x.prompts)
@@ -127,14 +180,16 @@ def main():
     if 'nodes' in wf and 'links' in wf:sys.exit('Das ist das normale Workflow-Format. Bitte in ComfyUI „Workflow → Export (API)“ speichern.')
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
     zeilen=[z for z in lade_jsonl(x.prompts) if not nur or z['id'] in nur]
-    print(f'{len(zeilen)} Aufträge an {x.server}')
+    print(f'{len(zeilen)} Aufträge an {x.server}');auftraege={}
     for z in zeilen:
         neu,g=anpassen(wf,z,x.laenge,x.dauer)
         if not any(s.startswith('positive') for s in g):sys.exit(f'{z["id"]}: Keinen Prompt-Knoten am Sampler gefunden. Ist das ein Text-zu-Bild- oder Text-zu-Video-Workflow?')
         if not any(s.startswith('datei') for s in g):print(f'  Achtung: kein Speicher-Knoten mit filename_prefix gefunden, {z["id"]} wird eventuell nicht gespeichert.')
         if x.probe:print(z['id'],', '.join(g));continue
-        try:r=schicke(x.server,neu);print(z['id'],'in der Warteschlange',r.get('prompt_id',''))
+        try:r=schicke(x.server,neu);print(z['id'],'in der Warteschlange');auftraege[r.get('prompt_id','')]=z['id']
         except Exception as e:sys.exit(f'{z["id"]}: ComfyUI antwortet nicht ({e}). Läuft es unter {x.server}?')
-    print('Fertig. Die Dateien landen in ComfyUI/output/flutlicht/.')
+    if x.probe:return
+    if x.nicht_abholen or not auftraege:print('In der Warteschlange. Abholen später mit --holen.');return
+    abholen(x.server,auftraege,x.ziel)
 
 if __name__=='__main__':main()
