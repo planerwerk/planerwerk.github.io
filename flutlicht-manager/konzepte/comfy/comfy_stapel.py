@@ -3,6 +3,7 @@
 # Kein Klicken je Bild: Workflow einmal als API-Datei speichern, dann dieses Skript starten. Nur Python-Standardbibliothek.
 #
 # Aufruf (ComfyUI läuft, Standard http://127.0.0.1:8188):
+#   python comfy_stapel.py bild stadien.jsonl          (eingebauter Workflow wf_bild.json: Z-Image Turbo, lokal)
 #   python comfy_stapel.py workflow_api.json bilder.jsonl
 #   python comfy_stapel.py workflow_api.json bilder.jsonl --nur kachel_fans,kachel_stab
 #   python comfy_stapel.py workflow_api.json video.jsonl --laenge 121
@@ -118,6 +119,10 @@ def main():
     x=a.parse_args()
     if x.info:info(x.server);return
     if not x.workflow or not x.prompts:a.error('Workflow und Prompt-Datei fehlen (oder --info)')
+    import os
+    eigen=os.path.join(os.path.dirname(os.path.abspath(__file__)),f'wf_{x.workflow}.json')
+    if not os.path.exists(x.workflow) and os.path.exists(eigen):x.workflow=eigen  # Kurzname: „bild“ nimmt wf_bild.json neben dem Skript
+    if not os.path.exists(x.prompts) and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),x.prompts)):x.prompts=os.path.join(os.path.dirname(os.path.abspath(__file__)),x.prompts)
     with open(x.workflow,encoding='utf-8') as f:wf=json.load(f)
     if 'nodes' in wf and 'links' in wf:sys.exit('Das ist das normale Workflow-Format. Bitte in ComfyUI „Workflow → Export (API)“ speichern.')
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
