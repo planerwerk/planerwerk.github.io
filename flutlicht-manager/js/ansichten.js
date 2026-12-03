@@ -352,32 +352,96 @@ V.pokal=()=>{const done=S.cup.hist.length>=6,alive=imPokal(S.my); /* imPokal ken
   return`${pokalKacheln(done,alive)}<div class="card" style="margin-top:14px"><h2>DFB-Pokal ${S.season}/${(S.season+1)%100}</h2><p>${done?`Pokalsieger: <b>${esc(tn(S.cup.alive[0]))}</b>`:alive?'Dein Verein ist noch im Wettbewerb.':'Dein Verein ist ausgeschieden.'}</p><p class="dim">64 Teams: 36 aus der 1. und 2. Liga, ${RF.pokal.drittligisten} aus der 3. Liga und ${RF.pokal.amateure} Amateurklubs. K.-o.-Modus mit Verlängerung und Elfmeterschießen.</p>
   <p class="dim" data-bleibt>Termine: ${POKAL_RUNDEN.map((n,i)=>`${n} ${pokalDatum(i)}`).join(' · ')}</p>
   ${S.cup.hist.map((rd,i)=>`<h3 style="margin-top:14px">${POKAL_RUNDEN[i]} · ${pokalDatum(i)}</h3><div class="tw"><table><tbody>${rd.map(([h,a,hg,ag,pen])=>`<tr class="${h===S.my||a===S.my?'me':''}"><td>${esc(tn(h))}</td><td class="num"><b>${hg}:${ag}</b>${pen?` <span class="dim">(${pen[0]}:${pen[1]} i.E.)</span>`:''}</td><td>${esc(tn(a))}</td></tr>`).join('')}</tbody></table></div>`).reverse().join('')||`<p class="dim">Die 1. Runde wird am ${datumMittel(S.plan.pokal[0][0])} gespielt.</p>`}</div>${europaKarte()}`;}; // Europapokal (K37, U19a)
-V.transfer=()=>{if(TF.selW!==S)TF.sel=null; /* anderer Spielstand: keine alte Auswahl (Prüfung HP6) */const t=myT(),XI=new Set();S.teams.forEach(x=>bestXI(x.id,x.form).forEach(id=>XI.add(id)));
-  const aus=TF.lg==='a'; // Ausland ist ein eigener Filter (K32): Der Pool ist groß und kaum bekannt, er würde die Liste sonst überschwemmen
-  let L=aus?auslandSpieler().filter(p=>!TF.land||avGruppe(avVon(p.team))===TF.land):S.pl.filter(p=>p.team!==S.my&&p.team>=-1);
-  if(TF.pos)L=L.filter(p=>p.pos===TF.pos);if(TF.lg==='f')L=L.filter(p=>p.team===-1);else if(TF.lg&&!aus)L=L.filter(p=>p.team>=0&&S.teams[p.team].lg===+TF.lg);
+// Transfermarkt als Markt, keine Tabelle (K35d W5d9, N70, N71, §6.1, 3.12.2026, popolupo, vorläufig). Kopf: Fenster als Uhr, Budget als Geldbörse mit Balken
+// (Anteil am Kontostand, den du für Ablösen ausgeben darfst), Kaderplätze als Trikot, Knöpfe. Filter als Knöpfe: Position als kleines Spielfeld, Preis, Alter, Herkunft,
+// im Ausland das Land, nur Transferliste, Suche; noch einmal klicken hebt die Wahl auf. Mitte: Spielerkarten im Raster (scrollt für sich), sortiert nach Stärke, Preis
+// oder Alter; „Karten | Liste“ schaltet auf die Tabelle. Rechts die Akte des gewählten Spielers (trAkte). Die ganze Spielerkarte geht als Fenster auf (trKarteGanz).
+// Sterne im Vergleich zu deiner Stammelf: ★★★ so gut wie sie, je 4 Punkte Stärke ein Stern mehr oder weniger; bei fremden Spielern die Spanne aus staerkeSicht.
+const TR_ALTER={jung:[0,21],beste:[22,29],alt:[30,99]};
+const trMerk=()=>(S.merk||[]).filter(id=>{const p=PIX.get(id);return!!p&&p.team!==S.my;}); /* Beobachtungsliste: alte Spielstände ohne S.merk, Gekaufte fallen heraus */
+function trTreffer(){const aus=TF.lg==='a';
+  let L=TF.merk?trMerk().map(id=>PIX.get(id)):aus?auslandSpieler().filter(p=>!TF.land||avGruppe(avVon(p.team))===TF.land):S.pl.filter(p=>p.team!==S.my&&p.team>=-1);
+  if(!TF.merk){if(TF.lg==='f')L=L.filter(p=>p.team===-1);else if(TF.lg&&!aus)L=L.filter(p=>p.team>=0&&S.teams[p.team].lg===+TF.lg);}
+  if(TF.pos)L=L.filter(p=>p.pos===TF.pos);if(TF.alt&&TR_ALTER[TF.alt]){const[a,b]=TR_ALTER[TF.alt];L=L.filter(p=>p.age>=a&&p.age<=b);}
   if(TF.list)L=L.filter(p=>p.list||p.team===-1);
   if(TF.q){const q=TF.q.toLowerCase();L=L.filter(p=>p.n.toLowerCase().includes(q)||vereinName(p).toLowerCase().includes(q));}
-  if(TF.max)L=L.filter(p=>askPrice(p,XI)<=TF.max*1e6);
-  const SM=new Map(L.map(p=>[p.id,staerkeSicht(p)]));L.sort((a,b)=>SM.get(b.id).mitte-SM.get(a.id).mitte);const n=L.length,lim=RU.transferTreffer;L=L.slice(0,lim); // nach Einschätzung (K18), nicht nach dem wahren Wert
-  const mine=squad(S.my).filter(p=>p.list);
-  // Transfermarkt auf einem Bildschirm (K35c W5c13, N32): Kopf mit Fenster, Kader und Fenstern für Wechselwünsche, Berater, Suchauftrag, eigene Liste und Angebote;
-  // links Filter und Trefferliste (scrollt für sich), rechts die Karte des gewählten Spielers (TF.sel, spielerHtml eingebettet). Filter und Zeilen wie bisher (Tests).
-  const wk=wechselKarte(),bk=beraterKarte(),sk=suchKarte(),ang=S.offers.length;
-  const kopf=`<div class="as-kopf"><span class="as-geg"><b>${esc(fensterText())}</b>&nbsp;· Kader ${squad(S.my).length}/${RM.kaderMax}${frei('transfers')?'':lzSchloss('transfers','Transfers')}${aus&&!frei('ausland')?lzSchloss('ausland','Transfers im Ausland'):''}</span>${ang?`<button type="button" onclick="ereignisOeffnen('angebote')">Angebote (${ang})</button>`:''}${mine.length?`<button type="button" onclick="trDialog('liste')">Deine Transferliste (${mine.length})</button>`:''}${wk?`<button type="button" onclick="trDialog('wechsel')">Wechselwünsche</button>`:''}${bk?`<button type="button" onclick="trDialog('berater')">Berater</button>`:''}${sk?`<button type="button" onclick="trDialog('suche')">Suchauftrag</button>`:''}</div>`;
-  const filter=`<div class="tr-filter">
-  <label>Position <select id="tf_pos" onchange="TF.pos=this.value;render()"><option value="">alle</option>${['TW','AB','MF','ST'].map(x=>`<option ${TF.pos===x?'selected':''}>${x}</option>`).join('')}</select></label>
-  <label>Liga <select id="tf_lg" onchange="TF.lg=this.value;render()"><option value="">alle</option><option value="1" ${TF.lg==='1'?'selected':''}>1. Liga</option><option value="2" ${TF.lg==='2'?'selected':''}>2. Liga</option><option value="3" ${TF.lg==='3'?'selected':''}>3. Liga</option><option value="f" ${TF.lg==='f'?'selected':''}>vereinslos</option><option value="a" ${TF.lg==='a'?'selected':''}>Ausland</option></select></label>
-  ${aus?`<label>Land <select id="tf_land" onchange="TF.land=this.value;render()"><option value="">alle</option>${auslandGruppen().map(g=>`<option value="${g}" ${TF.land===g?'selected':''}>${esc(gruppenName(g))}</option>`).join('')}</select></label>`:''}
-  <label>Max. Ablöse <select id="tf_max" onchange="TF.max=+this.value||'';render()"><option value="">egal</option>${[1,2,5,10,20,40].map(v=>`<option value="${v}" ${TF.max===v?'selected':''}>${v} Mio €</option>`).join('')}</select></label>
-  <label>Name / Verein <input id="tf_q" value="${esc(TF.q)}" onchange="TF.q=this.value;render()" placeholder="Enter zum Suchen"></label>
-  <label class="tr-check"><input id="tf_list" type="checkbox" ${TF.list?'checked':''} onchange="TF.list=this.checked?1:0;render()"> nur Liste und vereinslos</label></div>`;
-  if((TF.sel==null||!PIX.get(TF.sel))&&L.length){TF.sel=L[0].id;TF.selW=S;} /* nie leer (K35d N64) */
-  const tabelle=`<div class="tw tr-tab"><table><thead><tr><th>Pos</th><th>Name</th><th class="num">Alter</th><th class="num" title="Stärke als Spanne: Was du über fremde Spieler weißt, hängt von deinen Scouts ab.">Stärke</th><th>Verein</th><th class="num" title="Ablöse etwa, nach seinem Wert für den Verein">Ablöse</th></tr></thead><tbody>
-  ${L.map(p=>`<tr class="click${TF.sel===p.id?' me':''}" onclick="trWahl(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}${p.list?' <span class="tag offer">Liste</span>':''}</td><td class="num">${p.age}</td><td class="num str">${staerkeText(p)}</td><td>${istAusland(p)?`${esc(vereinName(p))} <span class="dim">${esc(gruppenName(avGruppe(avVon(p.team))))}</span>`:p.team>=0?esc(S.teams[p.team].name):'<span class="dim">vereinslos</span>'}</td><td class="num">${p.team>=0?fmt(askPrice(p,XI)):'frei'}</td></tr>`).join('')}</tbody></table></div>
-  <p class="dim" data-bleibt>${n>lim?`${lim} von ${n} Treffern`:`${n} Treffer`}</p><p class="dim" data-falten>${n>lim?'Die stärksten nach deiner Einschätzung stehen oben. ':''}${esc(aus?`Im Ausland kennst du Spieler kaum (Kenntnis ${RSC.grund.ausland} von 100): Spannen und Marktwerte sind grob, bis ein Scout hinsieht.`:'Spieler aus dem Ausland findest du über den Filter Liga: Ausland.')}</p>`;
-  const sel=TF.sel!=null&&PIX.get(TF.sel)?spielerHtml(TF.sel,true):`<div class="tr-leer"><p><b>Wähle links einen Spieler.</b></p><p class="dim">Seine Karte erscheint hier: Stärke, Vertrag, Ablöse und dein Angebot.</p></div>`;
-  return`${kopf}<div class="tr-schirm"><div class="as-spalte">${filter}${tabelle}</div><div class="as-spalte tr-karte">${sel}</div></div>`;};
+  const PR=new Map(L.map(p=>[p.id,p.team>=0?askPrice(p):0]));if(TF.max)L=L.filter(p=>PR.get(p.id)<=TF.max*1e6);
+  const SM=new Map(L.map(p=>[p.id,staerkeSicht(p)])),st=(a,b)=>SM.get(b.id).mitte-SM.get(a.id).mitte; // nach Einschätzung (K18), nicht nach dem wahren Wert
+  L.sort(TF.sort==='preis'?(a,b)=>PR.get(a.id)-PR.get(b.id)||st(a,b):TF.sort==='alter'?(a,b)=>a.age-b.age||st(a,b):st);return{L,SM,PR};}
+const trRef=()=>{const xi=bestXI(S.my,myT().form).map(id=>PIX.get(id)).filter(Boolean);return xi.length?xi.reduce((s,p)=>s+p.str,0)/xi.length:60;};
+const trStern=(x,ref)=>clamp(3+Math.round((x-ref)/4),1,5);
+function trSterne(s,ref){const lo=trStern(s.lo,ref),hi=Math.max(lo,trStern(s.hi,ref)),sp=s.lo===s.hi?String(s.lo):`${s.lo}–${s.hi}`;let h='';for(let i=1;i<=5;i++)h+=`<i class="${i<=lo?'v':i<=hi?'h':''}">★</i>`;
+  return`<span class="tm-stern" role="img" aria-label="${lo===hi?lo:lo+' bis '+hi} von 5 Sternen, Stärke ${sp}" title="Stärke ${sp}. Drei Sterne: so gut wie deine Stammelf.">${h}</span>`;}
+// Stärken als Symbol und Kurzwort (höchstens zwei je Karte), Notiz des Scouts in zwei Sätzen
+const MK_SYM={kopfballstark:['⬆','Kopfball'],schnell:['⚡','Tempo'],ausdauernd:['🔋','Ausdauer'],zweikampfstark:['💪','Zweikampf'],stellungssicher:['🧭','Stellung'],ballsicher:['🧲','Ballsicher'],
+  flankengeber:['↗','Flanken'],dribbler:['🌀','Dribbling'],torjaeger:['🎯','Torjäger'],weitschuetze:['🚀','Fernschuss'],freistoss:['🎯','Freistoß'],elfmeter:['⚽','Elfmeter'],beidfuessig:['👣','Beidfüßig'],
+  vielseitig:['🔄','Vielseitig'],joker:['🃏','Joker'],reflexe:['🧤','Reflexe'],strafraum:['✋','Strafraum'],elfmetertoeter:['🧤','Elfmeter'],mitspielend:['👟','Mitspielend']};
+const MK_NOTIZ={kopfballstark:'Bei hohen Bällen kaum zu stoppen.',schnell:'Richtig schnell, auch über außen.',ausdauernd:'Läuft bis zur letzten Minute.',zweikampfstark:'Gewinnt fast jeden Zweikampf.',
+  stellungssicher:'Steht fast immer richtig.',ballsicher:'Verliert kaum einen Ball.',flankengeber:'Schlägt gefährliche Flanken.',dribbler:'Geht gern ins Eins gegen Eins.',torjaeger:'Hat den Riecher vor dem Tor.',
+  weitschuetze:'Zieht gern aus der Ferne ab.',freistoss:'Gefährlich bei Freistößen.',elfmeter:'Sicher vom Punkt.',beidfuessig:'Mit beiden Füßen gleich gut.',vielseitig:'Kann mehrere Positionen spielen.',
+  joker:'Ein Joker für die Schlussphase.',reflexe:'Starke Reflexe auf der Linie.',strafraum:'Beherrscht seinen Strafraum.',elfmetertoeter:'Hält auch mal einen Elfmeter.',mitspielend:'Spielt gut mit dem Fuß mit.'};
+const trStaerken=p=>merkmaleSicht(p).liste.filter(m=>RP.merkmale[m]&&!RP.merkmale[m].schwaeche);
+function trNotiz(p,x){const mk=trStaerken(p),k=kenntnis(p),e=k<40?'':empfehlung(p); /* wenig Kenntnis: keine Empfehlung, erst hinsehen */
+  const a=mk.length&&MK_NOTIZ[mk[0]]?MK_NOTIZ[mk[0]]:k<20?'Viel weiß ich noch nicht über ihn.':'Solide, aber nichts Auffälliges.';
+  const b=p.team===-1?'Ohne Verein: keine Ablöse, aber er will ein Handgeld.':x<RVT.interesse.geldAb?'Er fühlt sich wohl, den holen wir schwer.':p.list?'Sein Verein will ihn abgeben.':
+    p.ct===1?'Sein Vertrag läuft aus, darum ist er günstiger.':e==='verpflichten'?'Bei uns wäre er sofort Stammspieler.':e==='kein Bedarf'?'Besser als unsere Leute ist er nicht.':!e?'Ich sollte ihn mir genauer ansehen.':p.age<=21?'Jung, da steckt noch mehr drin.':'Er könnte uns helfen.';
+  return a+' '+b;}
+const trVerein=p=>istAusland(p)?`${vereinName(p)} · ${gruppenName(avGruppe(avVon(p.team)))}`:p.team>=0?S.teams[p.team].name:'vereinslos';
+function trKarte(p,s,preis,ref,merk){const mk=trStaerken(p).slice(0,2),an=TF.sel===p.id;
+  return`<button type="button" class="tm-k" data-pid="${p.id}" data-spanne="${s.lo===s.hi?s.lo:s.lo+'–'+s.hi}" aria-pressed="${an}" onclick="trWahl(${p.id})">
+    <span class="tm-band ${p.pos}"><span>${p.pos}</span><span>${p.age} J.</span></span>${p.team>=0&&!istAusland(p)?`<span class="tm-wp">${wappen(p.team,22)}</span>`:''}${merk?'<span class="tm-merk" title="auf deiner Beobachtungsliste" aria-label="beobachtet">👁</span>':''}
+    <span class="tm-foto">${gesicht(p,62)}</span><b class="tm-name">${esc(p.n)}</b><small class="tm-verein">${esc(trVerein(p))}</small>${trSterne(s,ref)}
+    <span class="tm-preis">${p.team>=0?fmt(preis):'ablösefrei'}</span>${mk.length?`<span class="tm-st">${mk.map(m=>`<span>${MK_SYM[m]?MK_SYM[m][0]+' '+esc(MK_SYM[m][1]):esc(RP.merkmale[m].name)}</span>`).join('')}</span>`:''}${p.list?'<small class="tm-lt">auf der Liste</small>':''}</button>`;}
+// Akte (K35d §6.1 rechts): Foto mit Klammer, Notiz des Scouts, Ablöse, Vertrag, Gehalt, ob er wechseln würde (Gesicht); Angebot, Beobachten, ganze Karte
+function trAkte(p,ref){if(!p)return`<div class="tm-akte tr-leer"><p><b>Wähle links einen Spieler.</b></p></div>`;
+  const s=staerkeSicht(p),aus=istAusland(p),ohne=p.team===-1,x=wechselInteresse(p),wl=x>=0?['würde kommen',0.7]:x>=RVT.interesse.geldAb?['überlegt',0]:['will nicht',-0.7];
+  const geh=gehaltMitInteresse(p,x)||gehaltForderung(p,true),merk=(S.merk||[]).includes(p.id);
+  return`<div class="tm-akte"><span class="tm-reiter" aria-hidden="true">AKTE</span>
+    <div class="tm-akopf"><div class="tm-klemme">${gesicht(p,72)}</div><div><span class="pos ${p.pos}">${p.pos}</span><h2>${esc(p.n)}</h2><div class="tm-av">${p.team>=0&&!aus?wappen(p.team,20):''}<span>${esc(trVerein(p))}</span></div>${trSterne(s,ref)} <small>${p.age} Jahre · ${esc(natName(p))}</small></div></div>
+    <div class="tm-notiz"><small>Notiz des Scouts</small>${esc(trNotiz(p,x))}</div>
+    <div class="tm-fakten"><div title="Ablöse etwa, nach seinem Wert für den Verein"><span aria-hidden="true">🏷️</span>Ablöse<b>${ohne?'keine':fmt(p.team>=0?askPrice(p):0)}</b></div>
+      <div title="Vertragsende"><span aria-hidden="true">📄</span>Vertrag<b>${ohne?'keiner':'bis '+(S.season+(p.ct||1))}</b></div>
+      <div title="Gehalt, das er etwa verlangt, pro Jahr"><span aria-hidden="true">💶</span>Gehalt<b>${fmt(geh)}</b></div>
+      <div title="Würde er zu dir wechseln?">${gesicht(Object.assign({},p,{laune:wl[1]}),30)}Wechsel<b>${wl[0]}</b></div></div>
+    <div class="tm-aktion"><button type="button" class="go tm-gross" onclick="trAngebot(${p.id})"${aus?lzAusAlle('transfers','ausland'):lzAus('transfers')}>${ohne?'Zum Gespräch':'Angebot machen'}</button>
+      <button type="button" class="tm-beob" onclick="trMerken(${p.id})" aria-pressed="${merk}">👁 ${merk?'Beobachtet':'Beobachten'}</button>
+      <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">ganze Spielerkarte ›</button></div>
+    ${auftragFuer(p.id)?'<p class="dim" data-bleibt>Ein Scout sieht ihn sich gerade an.</p>':''}</div>`;}
+V.transfer=()=>{if(TF.selW!==S)TF.sel=null; /* anderer Spielstand: keine alte Auswahl (Prüfung HP6) */const t=myT(),aus=TF.lg==='a',karten=(TF.ans||'karten')==='karten';
+  const{L:L0,SM,PR}=trTreffer(),n=L0.length,lim=karten?RU.transferKarten:RU.transferTreffer,L=L0.slice(0,lim),ref=trRef(),merk=new Set(trMerk());
+  const mine=squad(S.my).filter(p=>p.list),wk=wechselKarte(),bk=beraterKarte(),sk=suchKarte(),ang=S.offers.length,tb=transferBudget(t),tage=fensterOffen()?fensterEnde()-S.tag+1:0,nf=fensterOffen()?null:naechstesFenster();
+  const kz=(sym,wort,wert,titel,extra='')=>`<span class="tm-kz" title="${esc(titel)}"><span class="tm-sym" aria-hidden="true">${sym}</span><span class="tm-kw"><small>${wort}</small><b>${wert}</b>${extra}</span></span>`;
+  const kopf=`<div class="as-kopf tm-kopf">${kz('⏱','Fenster',fensterOffen()?`noch ${tage} Tag${tage===1?'':'e'}`:nf!=null?`zu, ab ${datumKurz(nf)}`:'zu',fensterText())}
+    ${kz('👛','Budget',fmt(tb),`Vom Kontostand ${fmt(t.cash)} darfst du ${fmt(tb)} für Ablösen ausgeben.`,`<i class="tm-balken" aria-hidden="true"><i style="width:${t.cash>0?Math.round(clamp(tb/t.cash,0,1)*100):0}%"></i></i>`)}
+    ${kz('👕','Kader',`${squad(S.my).length} / ${RM.kaderMax}`,`Spieler im Kader, höchstens ${RM.kaderMax}`)}${frei('transfers')?'':lzSchloss('transfers','Transfers')}${aus&&!frei('ausland')?lzSchloss('ausland','Transfers im Ausland'):''}
+    <span class="tm-knoepfe"><button type="button" onclick="TF.merk=TF.merk?0:1;render()" aria-pressed="${!!TF.merk}">👁 Beobachtet <span class="tm-zahl">${merk.size}</span></button>${ang?`<button type="button" onclick="ereignisOeffnen('angebote')">Angebote <span class="tm-zahl">${ang}</span></button>`:''}${mine.length?`<button type="button" onclick="trDialog('liste')">Deine Transferliste (${mine.length})</button>`:''}${wk?`<button type="button" onclick="trDialog('wechsel')">Wechselwünsche</button>`:''}${bk?`<button type="button" onclick="trDialog('berater')">Berater</button>`:''}${sk?`<button type="button" onclick="trDialog('suche')">Suchauftrag</button>`:''}</span></div>`;
+  const chip=(k,v,txt)=>`<button type="button" class="tm-chip" data-tf-${k}="${v}" aria-pressed="${String(TF[k])===String(v)}" onclick="trFilter('${k}','${v}')">${txt}</button>`,fg=(wort,inhalt,kl='tm-chips')=>`<div class="tm-fg"><small>${wort}</small><div class="${kl}" role="group" aria-label="${wort}">${inhalt}</div></div>`;
+  const filter=`<div class="tm-filter">${fg('Position',[['TW','Tor'],['AB','Abwehr'],['MF','Mitte'],['ST','Sturm']].map(([v,x])=>chip('pos',v,x)).join(''),'tm-feld')}
+    ${fg('Preis',[[1,'bis 1 Mio'],[5,'bis 5 Mio'],[20,'bis 20 Mio']].map(([v,x])=>chip('max',v,x)).join(''))}${fg('Alter',[['jung','jung'],['beste','beste Jahre'],['alt','erfahren']].map(([v,x])=>chip('alt',v,x)).join(''))}
+    ${fg('Herkunft',[['1','1. Liga'],['2','2. Liga'],['3','3. Liga'],['a','Ausland'],['f','vereinslos']].map(([v,x])=>chip('lg',v,x)).join('')+`<button type="button" class="tm-chip" id="tf_list" aria-pressed="${!!TF.list}" onclick="TF.list=TF.list?0:1;render()">nur Transferliste</button>`)}
+    ${aus?fg('Land',auslandGruppen().map(g=>chip('land',g,esc(gruppenName(g)))).join('')):''}</div>`;
+  if((TF.sel==null||!PIX.get(TF.sel)||PIX.get(TF.sel).team===S.my)&&L.length){TF.sel=L[0].id;TF.selW=S;} /* nie leer (K35d N64) */
+  const sortK=[['st','★ Stärke'],['preis','€ Preis'],['alter','Alter']].map(([v,x])=>`<button type="button" class="tm-chip" data-tf-sort="${v}" aria-pressed="${(TF.sort||'st')===v}" onclick="TF.sort='${v}';render()">${x}</button>`).join('');
+  const ansK=[['karten','Karten'],['liste','Liste']].map(([v,x])=>`<button type="button" class="tm-chip" data-tf-ans="${v}" aria-pressed="${(TF.ans||'karten')===v}" onclick="TF.ans='${v}';render()">${x}</button>`).join('');
+  const leer='<p class="tm-leer">Keiner passt. Nimm einen Filter weg.</p>';
+  const inhalt=karten?`<div class="tm-raster tr-markt">${L.length?L.map(p=>trKarte(p,SM.get(p.id),PR.get(p.id),ref,merk.has(p.id))).join(''):leer}</div>`
+    :`<div class="tm-liste tw tr-tab">${L.length?`<table><thead><tr><th>Pos</th><th>Name</th><th class="num">Alter</th><th class="num" title="Stärke als Spanne: Was du über fremde Spieler weißt, hängt von deinen Scouts ab.">Stärke</th><th>Verein</th><th class="num" title="Ablöse etwa, nach seinem Wert für den Verein">Ablöse</th></tr></thead><tbody>
+    ${L.map(p=>`<tr class="click${TF.sel===p.id?' me':''}" data-pid="${p.id}" onclick="trWahl(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}${p.list?' <span class="tag offer">Liste</span>':''}${merk.has(p.id)?' <span aria-label="beobachtet">👁</span>':''}</td><td class="num">${p.age}</td><td class="num str">${staerkeText(p)}</td><td>${istAusland(p)?`${esc(vereinName(p))} <span class="dim">${esc(gruppenName(avGruppe(avVon(p.team))))}</span>`:p.team>=0?esc(S.teams[p.team].name):'<span class="dim">vereinslos</span>'}</td><td class="num">${p.team>=0?fmt(PR.get(p.id)):'frei'}</td></tr>`).join('')}</tbody></table>`:leer}</div>`;
+  const markt=`<div class="as-spalte tm-markt-sp"><div class="tm-reihe"><b>${n>lim?`${lim} von ${n} Spielern`:`${n} Spieler`}</b><span class="tm-suche"><input id="tf_q" type="search" value="${esc(TF.q)}" placeholder="Name oder Verein" aria-label="Suche nach Name oder Verein" onchange="TF.q=this.value;render()"><button type="button" class="tm-chip" onclick="trReset()">Alles zurücksetzen</button></span><span class="tm-chips" role="group" aria-label="Sortieren">${sortK}</span><span class="tm-chips" role="group" aria-label="Ansicht">${ansK}</span></div>${inhalt}
+    ${aus?`<p class="dim">Im Ausland kennst du Spieler kaum (Kenntnis ${RSC.grund.ausland} von 100). Spannen und Preise sind grob, bis ein Scout hinsieht.</p>`:''}</div>`;
+  return`<div class="tm-seite">${kopf}${filter}<div class="tm-schirm">${markt}<div class="tr-karte tm-akte-sp">${trAkte(TF.sel!=null?PIX.get(TF.sel):null,ref)}</div></div></div>`;};
+// Filter als Knöpfe: noch einmal klicken hebt die Wahl auf; ohne Ausland kein Land
+function trFilter(k,v){TF[k]=String(TF[k])===String(v)?'':k==='max'?+v:v;if(k==='lg'&&TF.lg!=='a')TF.land='';render();}
+function trReset(){Object.assign(TF,{pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',merk:0});render();}
+// Angebot: die ganze Spielerkarte als Fenster, beim Angebot (W5d9 Teil 2 macht daraus ein Gespräch)
+function trKarteGanz(id){if(PIX.get(id))ov(spielerHtml(id));}
+function trAngebot(id){if(!PIX.get(id))return;ov(spielerHtml(id));if(typeof document==='undefined'||!document.getElementById)return;const y=document.getElementById('yrs'),c=y&&y.closest?y.closest('.card'):null;
+  if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'});if(y&&y.focus)try{y.focus({preventScroll:true});}catch(e){}}
+// Beobachten: auf die Beobachtungsliste (S.merk); ist ein Scout frei und der Bereich offen, sieht er ihn sich zwei Wochen an (K18). Noch einmal: von der Liste
+function trMerken(id){const p=PIX.get(id);if(!p||p.team===S.my)return;const l=S.merk||(S.merk=[]),i=l.indexOf(id);if(i>=0){l.splice(i,1);save();render();return;}
+  l.push(id);let txt=`${p.n} steht auf deiner Beobachtungsliste.`;
+  if(frei('beobachten')&&(!istAusland(p)||frei('ausland'))&&!auftragFuer(id)){const x=meineScouts().filter(scoutFrei).sort((a,b)=>b.q-a.q)[0];if(x&&!beobachtenLauf(id,x.id,2))txt+=` ${x.n} sieht ihn sich zwei Wochen an.`;}
+  toast(txt);save();render();}
 // Fenster auf dem Transfermarkt: Wechselwünsche, Berater, Suchauftrag, deine Transferliste. Der Inhalt wird nach jedem Zeichnen erneuert (Prüfung HP3).
 const TR_TITEL={wechsel:'Wechselwünsche',berater:'Berater',suche:'Suchauftrag',liste:'Deine Transferliste'};
 function trDialogInhalt(art){const mine=squad(S.my).filter(p=>p.list),h=art==='wechsel'?wechselKarte():art==='berater'?beraterKarte():art==='suche'?suchKarte():art==='liste'?`<div class="card">${mine.map(p=>`<p><a href="#" onclick="openP(${p.id});return false" style="color:var(--chalk)">${esc(p.n)}</a> – Forderung ${fmt(p.ask)} (Marktwert ${fmt(value(p))})</p>`).join('')||'<p class="dim">Niemand steht auf der Liste.</p>'}</div>`:'';

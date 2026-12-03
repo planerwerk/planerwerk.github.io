@@ -7,7 +7,7 @@ function fmt(n){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toLocaleString('de-
 const de=(n,d=0)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 // S = Spielstand (wird gespeichert). Alles andere hier ist Zustand der Oberfläche.
 let S=null,PIX=new Map(),TAB='buero',CONF=null,LAST=null,SORT='pos',TLG=0,TDAY=null,BUSY=false;
-const TF={pos:'',lg:'',max:'',q:'',list:0,land:''};
+const TF={pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',sort:'st',ans:'karten',merk:0}; // Transfermarkt (K35d W5d9): Filter, Sortierung, Karten oder Liste, nur Beobachtete
 const app=document.getElementById('app'), ovEl=document.getElementById('ov');
 function reindex(){PIX=new Map(S.pl.map(p=>[p.id,p]));if(S.ausland)S.ausland.pl.forEach(p=>PIX.set(p.id,p));if(S.jg)S.jg.forEach(p=>PIX.set(p.id,p));if(S.zw)S.zw.forEach(p=>PIX.set(p.id,p));} // Ligaspieler, Auslandspool (K32), Jugend (K08) und Zweite (K08 §5.6)
 function addP(p){S.pl.push(p);PIX.set(p.id,p);return p;}

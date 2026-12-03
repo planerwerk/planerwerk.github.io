@@ -47,7 +47,8 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="a
   for(const e of W.ev('offeneEreignisse()'))pruefe(`Ereignis ${e[0]}`,()=>{F.ereignisOeffnen(e[0]);const h=a.ov();if(!/ev-dlg/.test(h))melde('Ereignis '+e[0],'kein Fenster');return h;});
   pruefe('Ereignis nach dem Zeichnen',()=>{W.ev("TAB='buero'");F.ereignisNachRender();return a.ov();});}
 // Transfermarkt mit eingebetteter Karte und seinen Fenstern (K35c W5c13, Prüfung HP4)
-{const {W,F}=a;pruefe('Transfermarkt mit Karte',()=>{W.ev("TF.sel=S.pl.find(p=>p.team>=0&&p.team!==S.my).id;TF.selW=S;TAB='transfer'");const h=W.ev('V.transfer()');if(!/pkopf/.test(h))melde('Transfermarkt','keine eingebettete Karte');W.ev('TF.sel=null');return h;});
+{const {W,F}=a;pruefe('Transfermarkt mit Karten und Akte',()=>{W.ev("TF.sel=S.pl.find(p=>p.team>=0&&p.team!==S.my).id;TF.selW=S;TAB='transfer'");const h=W.ev('V.transfer()');if(!/tm-akte/.test(h)||!/class="tm-k"/.test(h))melde('Transfermarkt','keine Akte oder keine Spielerkarten');
+  W.ev("TF.ans='liste';TF.lg='a'");const l=W.ev('V.transfer()');if(!/tr-tab/.test(l))melde('Transfermarkt','Liste fehlt');W.ev("TF.ans='karten';TF.lg='';TF.sel=null");return h;}); /* Markt seit K35d W5d9 */
   for(const k of ['wechsel','berater','suche','liste'])pruefe(`Transfermarkt: Fenster ${k}`,()=>W.ev(`trDialogInhalt('${k}')`));
   pruefe('Stab: Rollen erklärt',()=>{F.stabRollenDialog();return a.ov();});
   pruefe('Kader mit Karte',()=>{W.ev("KF.sel=squad(S.my)[0].id;KF.w=S;TAB='kader'");const h=W.ev('V.kader()');if(!/pkopf/.test(h))melde('Kader','keine eingebettete Karte');W.ev('KF.sel=null');return h;});}

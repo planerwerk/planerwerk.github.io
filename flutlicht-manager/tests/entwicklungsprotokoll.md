@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d9 Teil 1 Transfermarkt als Markt (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ansichten.js`: `V.transfer` neu mit `trTreffer`, `trKarte`, `trAkte`, `trSterne`, `trNotiz`, `trFilter`, `trReset`, `trMerken`, `trAngebot`, `trKarteGanz`; `TF` (`js/hilfen.js`) mit `alt`, `sort`, `ans`, `merk`; `RU.transferKarten`. `openP` leitet auf dem Transfermarkt nicht mehr um, die Karte geht als Fenster auf. `askPrice` braucht keine Stammelf-Menge, die Berechnung für alle Vereine ist weg.
+- `js/fenster.js`: `erklKopf` setzt Überschrift und ⓘ in eine Zeile, wenn die Überschrift in einem Raster steht; ⓘ an Band-Überschriften oben rechts.
+- Tests: `ui-zwei-saisons` klickt die Filterknöpfe (`[data-tf-lg]`, `[data-tf-pos]`, `[data-tf-max]`, `[data-tf-alt]`, `[data-tf-sort]`, `[data-tf-ans]`, `[data-tf-land]`), Karten `.tm-k[data-pid]` mit `data-spanne`, Akte `.tm-akte button.tm-gross`; `ansichten-rauch` prüft Karten, Akte und Liste. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HU behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/fenster.js`: `erklaerungenFalten` faltet nur echte Erklärungen (zwei Sätze oder ab 80 Zeichen, `data-falten` erzwingt), das ⓘ heißt `.erkl-i` und steht neben der Überschrift. `weiterUI` ruft `tourTag` (`js/tour.js`), die Tour endet mit dem nächsten Tag; „Schritt überspringen“ an jedem Schritt ohne eigenen Knopf.

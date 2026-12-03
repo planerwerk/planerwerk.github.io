@@ -1424,6 +1424,7 @@ const REGELN={
 
   ui:{
     transferTreffer:80,              // so viele Treffer zeigt die Transfersuche
+    transferKarten:40,               // so viele Spielerkarten zeigt der Transfermarkt (K35d W5d9), die Liste zeigt transferTreffer
     // Zonen der Regler (K35a). Texte beschreiben nur, was das Spiel wirklich rechnet.
     zonenStimmung:[{von:0,bis:40,art:'bad',text:'unzufrieden'},{von:40,bis:50,art:'warn',text:'grummelt'},{von:65,bis:100,art:'good',text:'zufrieden'}], // K14
     zonenZusammenhalt:[{von:0,bis:35,art:'bad',text:'Teamstärke spürbar schwächer'},{von:65,bis:100,art:'good',text:'Teamstärke etwas stärker'}],

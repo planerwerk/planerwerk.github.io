@@ -239,6 +239,14 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - N79: „Bis zur Halbzeit“ und „Zum Abpfiff“ klein am rechten Rand.
 - N80: Ereignisse als Symbole auf einem Zeitstrahl (oben deine, unten die des Gegners), eine Zeile Ticker, alle Ereignisse aufklappbar, Statistik als Balken mit Symbol.
 
+✅ **3.12., W5d9 Teil 1, Transfermarkt als Markt (N70, N71)** (vorläufig, Bildschirmfotos bei 1280×720):
+- Kopf: Fenster als Uhr („noch 63 Tage“), Budget als Geldbörse mit Balken (Anteil am Kontostand, den du für Ablösen ausgeben darfst), Kader als Trikot („27 / 36“), Knöpfe „Beobachtet“ mit Zahl, Angebote, Transferliste, Wechselwünsche, Berater, Suchauftrag.
+- Filter als Knöpfe ohne Auswahllisten: Position als kleines Spielfeld, Preis (bis 1, 5, 20 Mio), Alter (jung, beste Jahre, erfahren), Herkunft (1. bis 3. Liga, Ausland, vereinslos), „nur Transferliste“, im Ausland die Länder. Gewählt ist gelb, noch einmal klicken hebt auf, „Alles zurücksetzen“ neben der Suche.
+- Mitte: Spielerkarten im Raster (höchstens `RU.transferKarten` = 40, das Raster scrollt für sich) mit Gesicht, Position und Alter im Band, Wappen, Sternen, Preisschild und bis zu zwei Stärken als Symbol. Sterne im Vergleich zu deiner Stammelf: ★★★ so gut wie sie, je 4 Punkte ein Stern; bei fremden Spielern blass die Spanne. Sortieren nach Stärke, Preis oder Alter; „Karten | Liste“ schaltet auf die bisherige Tabelle.
+- Rechts die Akte: Foto mit Klammer, Notiz des Scouts in Handschrift (zwei Sätze aus seiner auffälligsten Stärke und seiner Lage), Ablöse, Vertrag, Gehalt und ob er wechseln würde (Gesicht). Darunter „Angebot machen“ (bei Vereinslosen „Zum Gespräch“), „Beobachten“ und „ganze Spielerkarte“.
+- Beobachten setzt ihn auf die Beobachtungsliste (`S.merk`); ist ein Scout frei, sieht er ihn sich zwei Wochen an. „Beobachtet“ im Kopf zeigt nur diese Spieler.
+- „Angebot machen“ öffnet vorerst die ganze Spielerkarte beim Angebot. Teil 2 macht daraus ein Gespräch wie das Zielgespräch.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).

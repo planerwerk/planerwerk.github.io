@@ -14,8 +14,11 @@ function erklaerungenFalten(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof
     const imBox=!!box&&box!==wurzel,hs=imBox?[...box.querySelectorAll('h2,h3,h4')].filter(e=>e.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING):[],h=hs.pop()||(imBox&&box.querySelector('h2,h3,h4'));
     const neu=()=>{const s=document.createElement('span');s.className='erkl-i';s.tabIndex=0;s.setAttribute('role','note');s.textContent='ⓘ';return s;}; /* eigene Klasse, .info ist schon ein Chip (Prüfung HU6) */
     if(!h){const s=neu();s.setAttribute('data-tip',x);s.setAttribute('aria-label',x);const q=document.createElement('p');q.className='erkl-zeile';q.appendChild(s);p.replaceWith(q);return;} /* ohne Überschrift: das ⓘ an Ort und Stelle */
-    let i=h.nextElementSibling;if(!i||!i.classList||!i.classList.contains('erkl-i')){i=neu();h.after(i);} /* neben der Überschrift, nicht darin: ihr Name bleibt (Prüfung HU7) */
+    let i=h.nextElementSibling;if(!i||!i.classList||!i.classList.contains('erkl-i')){i=neu();h.after(i);erklKopf(h);} /* neben der Überschrift, nicht darin: ihr Name bleibt (Prüfung HU7) */
     const alt=i.getAttribute('data-tip');i.setAttribute('data-tip',alt?alt+' '+x:x);i.setAttribute('aria-label',i.getAttribute('data-tip'));p.remove();});}
+// Steht die Überschrift in einem Raster oder einer Spalte (grid, flex nach unten), käme das ⓘ in eine eigene Zeile: dann beide in eine Kopfzeile (div.erkl-kopf)
+function erklKopf(h){const par=h.parentElement;if(!par||typeof getComputedStyle!=='function'||par.classList.contains('erkl-kopf'))return;const cs=getComputedStyle(par),d=cs.display||'';
+  if(!(/grid/.test(d)||(/flex/.test(d)&&/column/.test(cs.flexDirection||''))))return;const w=document.createElement('div');w.className='erkl-kopf';const i=h.nextElementSibling;h.before(w);w.appendChild(h);if(i)w.appendChild(i);}
 // Hinweis des ⓘ als schwebendes Feld über allem (Spalten mit eigenem Scrollen würden ein ::after abschneiden), beim Überfahren und mit der Tastatur
 (function(){if(typeof document==='undefined'||!document.addEventListener||!document.createElement)return;let tip=null;
   const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.erkl-i');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
@@ -107,7 +110,8 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
 // Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
   if(TAB==='kader'&&p.team!==S.my&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.kd-schirm')){const kt=kwKacheln().find(k=>k.id==='transfers');if(!kt||!kwSperre(kt)){closeOv();tab('transfer');trWahl(id);return;}} /* fremder Spieler aus dem Kader: auf dem Transfermarkt zeigen (Prüfung HR1) */
-  const sch=TAB==='transfer'?'.tr-schirm':TAB==='kader'?'.kd-schirm':'';
+  const sch=TAB==='kader'?'.kd-schirm':''; /* der Transfermarkt zeigt seit K35d W5d9 eine Akte ohne Felder, die Karte geht dort als Fenster auf */
+  if(TAB==='transfer'&&p.team!==S.my){TF.sel=id;TF.selW=S;}
   if(sch&&typeof document!=='undefined'&&document.querySelector&&document.querySelector(sch)){closeOv();(TAB==='kader'?kaderWahl:trWahl)(id);return;} /* auf Transfermarkt und Kader nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
   ov(spielerHtml(id));}
 function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
