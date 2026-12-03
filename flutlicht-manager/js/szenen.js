@@ -43,12 +43,25 @@ function szeneZeigen(name,o={}){try{return szeneZeigenLauf(name,o);}catch(e){if(
 function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLElement==='undefined'||!document.body||!document.body.appendChild)return false;const id=szeneId(name,o.wahl);if(!id||!S)return false;
   if(!o.immer){const W=S.szW||(S.szW={}),heute=absTag(S.tag);if(W[name]!=null&&heute-W[name]<RSZ().proWoche)return false;W[name]=heute;}
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
-  el.className=`sz sz-${o.art||'zoom'}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
-  el.innerHTML=`${szeneSvg(name,id,o.farbe||szeneFarbe(),'sz-bild')}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
+  const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o),still=szeneSvg(name,id,farbe,'sz-bild');
+  el.className=`sz sz-${o.art||'zoom'}${vid?' sz-mit-video':''}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
+  el.innerHTML=`${vid?szeneVideoHtml(name,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
   const vorher=SZ_DANACH;SZ_DANACH=null;if(vorher)vorher(); /* eine noch offene Szene ist damit zu Ende */
   if(!SZ_FOKUS||!SZ_FOKUS.isConnected)SZ_FOKUS=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
-  el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;
+  el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,vid?RSZ().videoMax:o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;
+  /* Clip: Szene endet mit dem Clip; lädt er nicht, kommt das Standbild mit der üblichen Dauer */
+  const v=vid&&el.querySelector('video');if(v){v.onended=()=>{if(v.isConnected)szeneWeg();};v.onerror=()=>{if(!v.isConnected)return;const r=v.closest('.sz-bild');if(r)r.outerHTML=still;el.classList.remove('sz-mit-video');clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,o.dauer||RSZ().dauer);};
+    const p=v.play&&v.play();if(p&&p.catch)p.catch(()=>{if(v.onerror)v.onerror();});}
   const b=document.getElementById('sz-weiter');if(b&&b.focus)b.focus();return true;}
+// Clip statt Standbild (REGELN.darstellung.szenen.videos): nur wenn der Clip da ist, zum Wetter des Tages passt, an diesem Tag dran ist (hash32, Anteil),
+// nicht bei kurzen Szenen (Blitz) und nicht bei „weniger Bewegung“. Ton aus: Das Spiel hat eigene Klänge.
+function szeneVideo(name,o){try{const C=(RSZ().videos||{})[name];if(!C||!SZENEN.vid||!SZENEN.vid[name]||o.art==='blitz'||!S)return false;
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+  if(C.wetter&&!C.wetter.includes(szeneWetter()))return false;
+  return hash32(['szvid',S.seed,S.season,S.tag,name].join('|'))%100<C.anteil;}catch(e){return false;}}
+// Vereinsfarbe auf dem Clip: derselbe SVG-Filter wie bei den Bildern, als CSS-Filter auf dem Video
+function szeneVideoHtml(name,farbe){const mid='szv-'+name+'-'+(++SZ_NR);
+  return`<div class="sz-bild sz-video"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${gesichtFilter(mid,farbe)}</defs></svg><video src="bilder/videos/${name}.webm" muted autoplay playsinline preload="auto" style="filter:url(#${mid})" aria-hidden="true"></video></div>`;}
 function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='undefined'&&document.getElementById('szene');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}
   const f=SZ_FOKUS;SZ_FOKUS=null;if(f&&f.isConnected&&f.focus)try{f.focus();}catch(e){}
   const d=SZ_DANACH;SZ_DANACH=null;if(d)try{d();}catch(e){if(typeof console!=='undefined')console.error(e);}}
@@ -82,3 +95,28 @@ function szeneStudio(bildHtml,titel){const w=hash32(['studio',S?S.seed:0,S?S.tag
 // Winterpause: einmal, wenn der Tag über den Beginn der Winterpause springt (fenster.js weiterUI)
 function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});
   else{const A=typeof auftaktTag==='function'?auftaktTag(myT()):null;if(A!=null&&t0<A&&S.tag>=A)szeneZeigen('szene_training',{text:'Trainingsauftakt',immer:true});}} /* Training als kurze Überblendung zum Auftakt, die Trainingsseite hat keinen Platz für ein Kopfbild */
+// Intro-Video (K35d W5d1, N45; 3.12.2026, popolupo, vorläufig): einmal je Programmstart vor dem Startbildschirm, 46 Sekunden aus ComfyUI (bilder/videos/intro.webm).
+// Ton nach den Klang-Einstellungen (sonst stumm), überspringbar nach einer Sekunde (Klick, Leertaste, Esc, Enter, Knopf), am Zahnrad abschaltbar und dort noch einmal
+// anzusehen. Nicht bei „weniger Bewegung“, nicht unter Testautomatik, nicht ohne Datei; lädt es nicht, geht es sofort weiter zum Startbildschirm.
+const RIN=()=>REGELN.darstellung.intro;
+function introLesen(){const D=RIN();return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
+function introSetzen(v){const D=RIN();if(!D.stufen[v])return;try{localStorage.setItem(D.schluessel,v);}catch(e){}}
+let IN_TASTE=null,IN_T=null;
+function introZeigen(jetzt){try{if(typeof document==='undefined'||typeof HTMLElement==='undefined'||!document.body||!document.body.appendChild)return false;
+  if(typeof navigator!=='undefined'&&navigator.webdriver)return false;
+  if(!jetzt&&(introLesen()!=='an'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)))return false;
+  if(typeof SZENEN==='undefined'||!SZENEN||!SZENEN.vid||!SZENEN.vid.intro)return false;
+  const D=RIN(),t0=Date.now(),fokus=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
+  let el=document.getElementById('intro');if(!el||!el.appendChild){el=document.createElement('div');el.id='intro';document.body.appendChild(el);}
+  el.setAttribute('role','dialog');el.setAttribute('aria-label','Intro');
+  el.innerHTML=`<video src="${D.datei}" playsinline preload="auto"></video><button type="button" class="intro-weiter" hidden>Überspringen ▸</button>`;el.hidden=false;
+  const v=el.querySelector('video'),b=el.querySelector('button'),darf=()=>Date.now()-t0>=D.ueberspringenAb;
+  const weg=()=>{if(IN_TASTE){document.removeEventListener('keydown',IN_TASTE,true);IN_TASTE=null;}clearTimeout(IN_T);IN_T=null;try{v.pause();}catch(e){}el.hidden=true;el.innerHTML='';
+    const z=fokus&&fokus.isConnected?fokus:document.querySelector('.start-k');if(z&&z.focus)try{z.focus();}catch(e){}};
+  const e=typeof klangEinst==='function'?klangEinst():{an:false,laut:0};v.muted=!e.an||!(e.laut>0);v.volume=Math.max(0,Math.min(1,+e.laut||0));
+  v.onended=weg;v.onerror=weg;el.onclick=()=>{if(darf())weg();};
+  if(IN_TASTE)document.removeEventListener('keydown',IN_TASTE,true);
+  IN_TASTE=k=>{if(k.key===' '||k.key==='Escape'||k.key==='Enter'){k.preventDefault();k.stopPropagation();if(darf())weg();}};document.addEventListener('keydown',IN_TASTE,true);
+  setTimeout(()=>{if(b.isConnected){b.hidden=false;if(b.focus)b.focus();}},D.ueberspringenAb);clearTimeout(IN_T);IN_T=setTimeout(weg,D.max);
+  const p=v.play();if(p&&p.catch)p.catch(()=>{if(!v.isConnected)return;v.muted=true;const q=v.play();if(q&&q.catch)q.catch(weg);}); /* Ton ohne Bedienung verboten: dann stumm */
+  return true;}catch(x){return false;}}

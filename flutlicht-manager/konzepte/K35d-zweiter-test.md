@@ -589,3 +589,33 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
 - **Trainingsauftakt:** `szene_training` als kurze Überblendung, einmal je Saison.
 - **Geprüft** im Browser über eine ganze Saison: 217 Tage Sonne, 18 Flutlicht, 58 Regen, 40 Schnee, 4 Dämmerung. Abendspiele im Winter mit Flutlicht. Sieg-Szene in Dortmund-Gelb.
 - **Gesehen:** Manche Fassungen zeigen das Wetter nicht. Beispiel: `szene_sieg_jubel_44` soll Schnee zeigen, ist aber sonnig. ComfyUI hat den Wetterteil des Prompts überhört. Bei einer Runde 3 hilft das Wetter vorn im Prompt oder ein höheres Gewicht, etwa `(light snow falling:1.3)`.
+
+### 8.4 Intro-Video und Clips (3.12.2026 abends, popolupo)
+
+- **Da** (Commit 7badb4c):
+  - `bilder/videos/intro.webm`, 46 s: Flutlicht, Tunnel, Schiri, Titel.
+  - 11 Clips zu je 5 s. Die Szenen-Clips haben Trikots in Magenta, die Intro-Clips nicht.
+- **Intro** (N45, W5d1), `introZeigen` in `js/szenen.js`:
+  - Läuft einmal je Programmstart vor dem Startbildschirm.
+  - Ton nach den Klang-Einstellungen, sonst stumm.
+  - Überspringen nach einer Sekunde mit Klick, Leertaste, Esc, Enter oder dem Knopf. Danach liegt der Fokus auf dem ersten Startknopf.
+  - Am Zahnrad: „Intro beim Start“ oder „Kein Intro“, dazu der Knopf „Intro ansehen“.
+  - Kein Intro bei „weniger Bewegung“, unter Testautomatik oder ohne Datei. Lädt das Video nicht, geht es sofort weiter.
+- **Clips statt Standbild** (`REGELN.darstellung.szenen.videos`):
+  - Sieg: nur bei Sonne, an 60 % der Tage.
+  - Anpfiff bei Nacht: an 60 % der Tage.
+  - Meisterschale: immer.
+  - Die Vereinsfarbe kommt über denselben SVG-Filter wie bei den Bildern, hier als CSS-Filter auf dem Video.
+  - Die Szene endet mit dem Clip. Lädt er nicht, kommt das Standbild.
+  - Stumm, nicht beim Tor (die Szene dauert nur 1,1 s) und nicht bei „weniger Bewegung“.
+- **Nicht genommen:**
+  - Studio: Publikum in Magenta, auf dem Bildschirm der Sprecherin Fantasieschrift.
+  - Kabine: 16:9 statt Panorama, und die Halbzeit zeichnet ständig neu.
+  - Fans: nur als Kopfbild, das bei jedem Zeichnen neu starten würde.
+  - Der Clip zum Entlassungsgespräch fehlt noch (LIESMICH).
+- **Geprüft** im Browser:
+  - Intro: läuft, ein Klick in der ersten Sekunde bleibt ohne Wirkung, Esc danach überspringt.
+  - Sieg-Clip: läuft 5,2 s und schließt dann.
+  - Standbild aus dem Clip mit Filter in Dortmund-Gelb.
+  - Zeile am Zahnrad.
+- **Offen:** Startbildschirm als Schleife aus dem Video. Der Startbildschirm bleibt vorerst die Zeichnung mit Nebel.

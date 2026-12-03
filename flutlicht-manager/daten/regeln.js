@@ -26,7 +26,11 @@ const REGELN={
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
     gesichtBilder:true,              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
     szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,dauer:3200,
-      wetter:{flutlichtAb:18*60,flutlichtSommerAb:20*60,daemmerungAb:15*60,daemmerungWinterAb:13*60,schnee:30,regen:12,regenWinter:25}}, // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar); Wetter der Szenen aus Runde 2: Anstoß in Minuten, Schnee und Regen in Prozent der Tage (js/szenen.js szeneWetter)
+      wetter:{flutlichtAb:18*60,flutlichtSommerAb:20*60,daemmerungAb:15*60,daemmerungWinterAb:13*60,schnee:30,regen:12,regenWinter:25},
+      // Clips aus ComfyUI (bilder/videos, 5 s) statt des Standbilds: je Szene das Wetter, zu dem der Clip passt (null: jedes), und der Anteil der Tage in Prozent.
+      // Nicht dabei: Studio (Publikum magenta, Fantasieschrift), Kabine (kein Panorama, Halbzeit zeichnet ständig neu), Tor (Szene dauert nur 1,1 s), Fans (nur Kopfbild).
+      videos:{szene_sieg_jubel:{wetter:[1],anteil:60},szene_stadion_nacht:{wetter:null,anteil:60},szene_meisterschale:{wetter:null,anteil:100}},videoMax:9000},
+    intro:{schluessel:'flutlicht-intro',standard:'an',stufen:{an:'Intro beim Start',aus:'Kein Intro'},datei:'bilder/videos/intro.webm',ueberspringenAb:1000,max:60000}, // W5d1, N45: Intro-Video einmal je Programmstart, Zahnrad schaltet es ab // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar); Wetter der Szenen aus Runde 2: Anstoß in Minuten, Schnee und Regen in Prozent der Tage (js/szenen.js szeneWetter)
     kachelbild:{schluessel:'flutlicht-kachelbild',standard:'zeichnung',stufen:{zeichnung:'Zeichnungen',bild:'Bilder'}}, // W5e13: Bilder auf den Kacheln (bilder/LIESMICH.md); Standard Zeichnung, bis alle Kacheln ein Bild haben (vorläufig)
     echteWappen:true,                // echte Vereinswappen aus bilder/wappen (daten/wappen.js), Wunsch des Nutzers 1.12.2026, nur private Alpha; false: erzeugte Wappen
     wappenSchluessel:'flutlicht-wappen', // eigene Wappen (K39 §3.1, W5e2): nur im Browser, nie im Spielstand

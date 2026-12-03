@@ -95,11 +95,16 @@ def main():
                 if (w,h)!=(1280,720):gr[name]=[w,h]
         except Exception:pass
     import json
+    # Clips und Intro (bilder/videos), sonst fielen sie beim Schreiben der Liste weg
+    vd=os.path.join(SPIEL,'bilder','videos');vid={}
+    for n in sorted(os.listdir(vd)) if os.path.isdir(vd) else []:
+        m=re.match(r'^(szene_[a-z_]+|intro)\.webm$',n)
+        if m:vid[m.group(1)]=1
     kopf=('// Szenen als Bild (W5d15, K35d §8): welche Bilder in bilder/szenen liegen. Erzeugt von konzepte/comfy/szenen_webp.py, nicht von Hand bearbeiten.\n'
           "// v: je Szene die vorhandenen Fassungen ('' für die Grundfassung aus szenen.jsonl, sonst Wetter und Blickwinkel aus szenen2.jsonl wie '11').\n"
           '// gr: Größe je Szene, wenn sie nicht 1280×720 ist (Kabine als Panorama). Leer: Das Spiel zeigt keine Szenen.\n')
     with open(x.liste,'w',encoding='utf-8',newline='\n') as f:
-        f.write(kopf+'const SZENEN='+json.dumps({'v':v,'gr':gr,'st':st},ensure_ascii=False,separators=(',',':'))+';\n')
+        f.write(kopf+'const SZENEN='+json.dumps({'v':v,'gr':gr,'st':st,'vid':vid},ensure_ascii=False,separators=(',',':'))+';\n')
     print(f'Fertig: {sum(len(l) for l in v.values())} Bilder zu {len(v)} Szenen in {x.ziel}, Liste in {x.liste}.')
 
 if __name__=='__main__':main()

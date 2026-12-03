@@ -100,7 +100,7 @@ function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.
   const b=document.getElementById('losgehts');if(b)b.focus();}
 // Startbildschirm (K35d W5d1, N44, N45, 3.12.2026, popolupo, vorläufig): das Stadion bei Nacht groß mit Logo darüber, leichter Nebel im Flutlicht,
 // drei große Knöpfe (Weiterspielen, Neue Karriere, Spielstand laden). Der Text über die Datenquellen steht jetzt unter „Über das Spiel“ am Zahnrad.
-// Das Intro-Video (Szenen aus ComfyUI, §4) kommt davor, sobald es da ist.
+// Davor läuft einmal je Programmstart das Intro-Video (js/szenen.js introZeigen).
 function renderStart(){if(EIN.s>0)return einstiegZeigen();
   app.innerHTML=`<div class="start start-neu"><button type="button" class="rund einst" style="justify-self:end" onclick="menu('einst')" aria-label="Einstellungen, Schrift, Größe, Klang und Über das Spiel" title="Einstellungen">${bild('einstellungen','9 0 46 46')}</button>
   <div class="start-held">${stadionBild()}<span class="start-nebel" aria-hidden="true"></span><div class="start-titel"><h1 class="logo">Flutlicht<span>Manager</span></h1><p class="leitspruch">${esc(REGELN.darstellung.leitspruch)}</p></div></div>
@@ -140,5 +140,5 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
 window.FM={get S(){return S;},buildWorld,weiter,sommerpause,tagesSpiele,meinSpiel,heuteMeinSpiel,seasonEnd,newSeason,takeJob,render,V,tab,table};
 // Start, mit Erhalt des Spielstands bei Live-Updates
 try{window.claude?.hot?.snapshot?.(()=>({S,TAB}));}catch(e){}
-function start(d){if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();}
+function start(d){if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();else if(!S&&typeof introZeigen==='function')introZeigen();} /* Intro-Video vor dem Startbildschirm (W5d1, N45) */
 try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}catch(e){start({});}

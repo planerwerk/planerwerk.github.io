@@ -290,6 +290,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Intro-Video und Clips (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge der Videos vom Planer (7badb4c).
+- `js/szenen.js`:
+  - `introZeigen`: Intro beim Programmstart, überspringbar, Ton nach Klang.
+  - `szeneVideo` und `szeneVideoHtml`: Clips mit Vereinsfarbe als CSS-Filter.
+- `js/start.js` (Aufruf), `js/fenster.js` (Zahnrad: Intro), `css/spiel.css`, `daten/regeln.js` (`intro`, `szenen.videos`).
+- `daten/szenen.js` mit `vid`. Dazu `flutlicht-tools/bilderliste.pl` und `szenen_webp.py`.
+- Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Szenen Runde 2 mit Wetter (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Merge der 475 Szenenbilder vom Planer (d5a16e4). `daten/szenen.js` neu aus dem Ordner (31 Szenen, 506 Bilder).
