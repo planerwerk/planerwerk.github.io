@@ -305,6 +305,7 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 | W5d11 Nachwuchs später | N69 | popolupo | 1, klein |
 | W5d12 Text weg auf allen Bildschirmen | N66, N74, N80, N81, Leitlinie 12; verbindlich für jede Ansicht und jedes Fenster, siehe unten | popolupo; Claude misst bei jedem Lauf | 1, vor jedem neuen Bildschirm |
 | W5d13 Live-Spiel | N75 bis N80 | popolupo | 1 |
+| W5d14 Gesichter als Bild | N82 bis N84, §7; ganze Gesichter aus ComfyUI, Trikotfarbe, Kragen und Wappen setzt das Spiel; Zuordnung per Skript aus den Aussehenswerten; Trainer- und Stab-Vorrat mit Frauen | popolupo (Skript und Spiel), Nutzer (ComfyUI), Claude (Test) | 1 |
 
 **W5d12 im Einzelnen (verbindlich).** Der Nutzer hat es nach eigener Zählung zehnmal geschrieben. Darum gilt ab jetzt:
 - Jede Ansicht und jedes Fenster wird vor dem Commit gegen Leitlinie 12 geprüft: höchstens zwei erklärende Sätze sichtbar, alles andere als Bild, Symbol, Zahl oder Hinweis beim Überfahren.
@@ -436,3 +437,63 @@ Der Kader zeigt deine Spieler als Liste. Der Transfermarkt soll sich anders anf�
   - **Knöpfe:** „Bauen lassen“ und „Doch nicht“.
   - Danach kommt ein Ergebnis: Das Bild zeigt den Kran, eine Meldung nennt den Termin (Leitlinie 10).
 - **Kein Bau ohne Rückfrage**, auch nicht über andere Wege, zum Beispiel aus einer Meldung oder Karte.
+
+## 7. Gesichter aus ComfyUI (W5d14, N82 bis N84)
+
+Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Claude.
+
+### 7.1 Rückmeldung
+
+- **N82:** Die gezeichneten Gesichter sehen seltsam aus. Graue Haare und Geheimratsecken liegen wie eine Haube auf dem Kopf, der Stoppelbart ist eine einfarbige Fläche.
+- **N83, zum Test mit 12 Bildern aus ComfyUI** (`konzepte/comfy/gesichter.jsonl`, Z-Image Turbo, 512×512):
+  - Der Stil passt.
+  - Bild 6 (rote Haare mit Dutt) wirkt wie eine Frau. Gemeint war ein Mann.
+  - Trikots in anderen Farben sollen gehen.
+  - Spieler dürfen nicht zu alt aussehen. Bild 2 (graue Haare, grauer Vollbart) ist als Spieler zu alt, als Trainer passt es.
+  - Bei Trainern gern mehr Frauen.
+- **N84:** Frage des Nutzers, ob ComfyUI nur Teile macht (Haare, Augen) und das Spiel den Kopf mit Trikotfarbe und Wappen zusammensetzt. Und: Zuordnung per Skript aus der Tabelle, „wenn 1 0 3 4 5, dann dieses Gesicht“.
+
+### 7.2 Entscheidung
+
+- **Das Gesicht kommt ganz aus ComfyUI, nicht in Teilen.** Einzeln erzeugte Haare, Augen und Bärte passen nicht zusammen (Lage, Strichstärke, Perspektive). Genau das ist der heutige Baukasten in `js/gesichter.js`, und daher kommt die Haube.
+- **Das Spiel setzt zusammen, was zum Verein gehört:**
+  - Trikotfarbe: Das Trikot ist im Bild magenta, das Spiel färbt es in die Vereinsfarbe um und behält die Schatten.
+  - Kragen in der zweiten Farbe (weiß bei dunkler, dunkel bei heller Vereinsfarbe).
+  - Wappen auf der Brust: echtes Wappen (`bilder/wappen/de`) oder das erzeugte.
+  - Hintergrund: freigestellt, das Spiel legt seinen eigenen dahinter.
+- **Gemessen an den 12 Testbildern:** Das Trikot liegt in allen zwölf im Farbton 296° bis 352°, hell (Helligkeit 0,84 bis 0,94). Haut und rote Haare liegen deutlich daneben. Das Umfärben über den Farbton geht also. Am sichersten ist es, nur Flächen zu nehmen, die am unteren Bildrand hängen.
+
+### 7.3 Zuordnung per Skript (N84)
+
+- **Die Tabelle gibt es schon:** `daten/spieler-tm.js` hat für alle 1008 echten Spieler 13 Aussehenswerte (Haut, Haarfarbe, Länge, Struktur, Extra, Bart …). Erfundene Spieler würfelt das Spiel nach `daten/aussehen.js`.
+- **Schlüssel je Gesicht:** Haut (5 Stufen) | Haarfarbe | Frisur | Bart (kein, Stoppeln, Schnauzer oder Ziegenbart, Vollbart).
+  - Eine Probe von Claude mit dieser Einteilung ergab 139 verschiedene Schlüssel für die 1008 Spieler.
+  - Der häufigste Schlüssel (helle Haut, dunkelbraun, kurz, kein Bart) trifft 114 Spieler. Darum gibt es je Schlüssel mehrere Fassungen (andere Seeds), je mehr Spieler, desto mehr, zum Beispiel eine je 15 Spieler, höchstens 8.
+  - Im selben Kader bekommt kein Gesicht zwei Spieler, solange es Fassungen gibt.
+- **Eine Funktion für beides:** `gesichtMerkmale(p)` in `js/gesichter.js` liefert den Schlüssel, für echte Spieler aus `p.aus`, für erfundene aus dem Würfel. Das Bauskript und das Spiel nutzen dieselbe Funktion, damit sie nie auseinanderlaufen.
+- **Rückfall, wenn ein Schlüssel fehlt:** erst den Bart weglassen, dann die Frisur vergröbern, dann die Haarfarbe. Ohne Bild bleibt das gezeichnete Gesicht.
+- Weiter kein Porträt echter Personen: Die Merkmale sind dieselben groben Stufen wie heute.
+
+### 7.4 Bilder
+
+- **Spieler:** Männer, Alter im Prompt „about 22 years old, youthful face“. Grau nur ab 33 Jahren und dann ebenfalls jugendlich. Dutt und lange Haare mit „masculine face“, damit sie nicht wie Frauen wirken (N83).
+- **Trainer und Stab (neu):** ein eigener Vorrat für das eigene Gesicht beim Einstieg, die Trainer der anderen Vereine und den Stab (Co-Trainer, Präsident, Jugendtrainer).
+  - Frauen und Männer je zur Hälfte (N83: „gern mehr Frauen“).
+  - Alter 35, 45, 55 und 65, mit grauen Haaren und Glatze.
+  - Kleidung: Trainingsjacke in Magenta (wird Vereinsfarbe) oder dunkler Anzug.
+- **Das Bauskript** (`konzepte/comfy/gesichter_bauen.js`, popolupo) liest die Daten und schreibt:
+  - `konzepte/comfy/gesichter.jsonl` für den Stapel. Sie ersetzt die heutige Datei mit 420 Gesichtern nach Raster.
+  - die Liste der vorhandenen Schlüssel und Fassungen für das Spiel (`daten/gesichter.js`).
+- **Danach:** Der Nutzer startet einen Befehl (`python comfy_stapel.py bild gesichter.jsonl`), das Skript holt die Bilder nach `export`. Ein zweites kleines Skript macht daraus WebP, 256×256, unter 20 KB je Bild, nach `bilder/gesichter/`. Pillow ist bei ComfyUI dabei, Python von dort reicht.
+
+### 7.5 Im Spiel
+
+- Umfärben und Wappen einmal je Spieler und Verein auf einem Canvas, dann zwischenspeichern. Wechselt der Spieler den Verein, neu färben.
+- Wo heute `gesicht(p)` steht, kommt das Bild. Fehlt es, bleibt das SVG.
+- Kein Einfluss auf den Zufall des Spiels (der Test `seed` bleibt grün).
+
+### 7.6 Tests (Claude)
+
+- Jeder Spieler aller Kader bekommt ein Bild oder den Rückfall, und kein Kader hat ein Gesicht doppelt, solange Fassungen da sind.
+- Trikot in fünf Vereinsfarben (hell, dunkel, gelb, weiß, schwarz) ohne magentafarbene Ränder.
+- Spielerkarte, Kader, Aufstellung und Einstieg mit Bildschirmfoto, dazu die Ladezeit.
