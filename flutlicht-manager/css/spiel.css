@@ -542,6 +542,43 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Live-Spiel (K35d W5d13): Tempo als Symbole, Wechsel-Knopf, kleine Sprünge am Rand, Zeitstrahl, eine Zeile Ticker, Statistik als Balken, Kabinen-Szene */
+.lv-steuer{align-items:center;flex-wrap:wrap;gap:6px}
+.lv-tempo{display:inline-flex;gap:2px}
+.lv-tempo button{padding:4px 8px;font-size:13px;letter-spacing:-2px}
+.lv-tempo button[aria-pressed=true]{background:var(--signal)}
+.lv-wechsel{font-size:16px}
+.lv-wechsel b{font-size:16px}
+.lv-klein{margin-left:auto;display:inline-flex;gap:4px}
+.lv-klein button{font-size:12px;padding:3px 8px;box-shadow:none;opacity:.85}
+.lv-zeit{position:relative;height:56px;margin:8px 0}
+.lv-zeit-bahn{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:#e3e7ec}
+.lv-zeit-bahn i{display:block;height:100%;border-radius:3px;background:var(--good)}
+.lv-zeit-bahn span{position:absolute;left:50%;top:8px;font-size:10px;color:var(--mist);transform:translateX(-50%)}
+.lv-ev{position:absolute;font-size:16px;line-height:1;transform:translateX(-50%)}
+.lv-ev.wir{top:2px}
+.lv-ev.die{top:36px}
+.lv-letzt{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:700;margin:4px 0}
+.lv-letzt span:first-child{color:var(--mist)}
+.lv-alle summary{cursor:pointer;color:var(--mist);font-size:13px}
+.lv-st2{display:grid;grid-template-columns:48px minmax(0,1fr) 48px 140px;gap:8px;align-items:center;margin:4px 0}
+.lv-sv{font-weight:800;text-align:center}
+.lv-sb{height:10px;border-radius:5px;background:#f2b8b8;overflow:hidden}
+.lv-sb i{display:block;height:100%;background:var(--good)}
+.lv-si{font-size:13px;color:var(--mist);font-weight:700}
+.lv-si b{margin-right:4px}
+.lv-sp .gs{width:26px;height:31px;flex:none}
+.lv-sp.blink .lv-warn{animation:lvBlink 1s steps(2) infinite}
+@keyframes lvBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lv-sp.blink .lv-warn{animation:none}}
+.lv-kab-szene{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.lv-kab-bild{display:block;border:2px solid var(--kante);border-radius:10px;overflow:hidden;background:#fff}
+.lv-kab-bild svg,.lv-kab-bild img{width:100%;height:auto;display:block}
+.lv-kab-co{display:flex;gap:8px;align-items:center}
+.lv-kab-spieler{display:flex;gap:4px;justify-content:center;margin:10px 0}
+.lv-ansp-k{display:grid;justify-items:center;gap:2px;min-width:96px}
+.lv-ansp-k b{font-size:26px}
+.lv-kab-ok{font-size:16px;font-weight:700;text-align:center}
 /* Erklärungen als ⓘ an der Überschrift (K35d Leitlinie 12, W5d12): der Satz erscheint beim Überfahren oder mit der Tastatur */
 .info{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#eef2f5;border:1px solid var(--rule);color:var(--kante);font-size:13px;font-weight:800;cursor:help;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:var(--f-body)}
 .info-zeile{margin:4px 0}

@@ -1184,7 +1184,7 @@ const REGELN={
     mannschaft:{proWoche:1,rueckendeckung:{sv:0.3,stimmung:3},weckruf:{note:1.2,spiele:2,kaempfer:2,diva:-2},ziel:{stimmung:2},endspiel:{wirkung:0.02,nervenschwach:-0.02},rotation:{tage:7,unpassend:-1}},
     halbzeit:{passend:1,unpassend:-2}}, // Glaubwürdigkeit nach einer passenden oder unpassenden Halbzeitansprache
   // Live-Spiel (K05 §11): Tempo, Halte, Wechsel, Umstellungszeit, Zurufe, Halbzeitansprache, Computer-Trainer, Druckleiste
-  live:{tempo:{langsam:2000,normal:1000,schnell:300},
+  live:{tempo:{langsam:2000,normal:1000,schnell:300,sehrschnell:110},weiterNach:3000, // weiterNach: Ereignis zeigen, dann allein weiter (K35d N75)
     anhalten:{tor:true,rot:true,verletzung:true,elfmeter:true,gelbRotGefahr:true,frischeUnter:55},
     wechsel:{anzahl:5,gelegenheiten:3,verlaengerung:1,bank:9},
     umstellung:{ordnung:5,ausrichtung:2},

@@ -231,6 +231,14 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - Die Kachelwand passt Spaltenzahl und Kachelgröße an die freie Fläche an (`wandAnpassen`, auch beim Ändern der Fenstergröße). Das Spiel nutzt bis 1600 Pixel Breite.
 - Offen in W5d6: N52 Zeitung als Zeitung.
 
+✅ **3.12., W5d13 Live-Spiel** (vorläufig, Bildschirmfotos):
+- N75: Tor, Karte, Elfmeter und Gelb-Rot-Gefahr zeigt das Spiel drei Sekunden (`RL.weiterNach`), dann läuft es allein weiter. Anhalten zum Entscheiden nur bei Verletzung, Halbzeit, Verlängerung und Elfmeterschießen. Müde Spieler halten das Spiel nicht mehr an, sie blinken.
+- N76: Wechsel-Knopf „⇄ 5“ immer in der Steuerleiste, er hält an und öffnet den Reiter Wechsel. Dort Gesichter, verletzte (✚) und müde (🔋) Spieler blinken.
+- N77: Tempo als ▶, ▶▶, ▶▶▶ (neu „sehr schnell“) direkt in der Leiste.
+- N78: Halbzeit als Kabinen-Szene: Bild der Kabine, Co-Trainer mit Einschätzung, Gesichter der Spieler (nach der Ansprache zufrieden oder unzufrieden), Ansprachen als Bildkarten.
+- N79: „Bis zur Halbzeit“ und „Zum Abpfiff“ klein am rechten Rand.
+- N80: Ereignisse als Symbole auf einem Zeitstrahl (oben deine, unten die des Gegners), eine Zeile Ticker, alle Ereignisse aufklappbar, Statistik als Balken mit Symbol.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).

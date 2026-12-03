@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d13 Live-Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/live.js`: `liveHalte` setzt `L.haltArt`; `liveTick` hält nur kurz an (`L.weiterT`, `RL.weiterNach`), außer bei Verletzung; `liveStop` löscht den Zeitgeber. `liveSteuer` mit `TEMPO_SYM`, `liveTempo`, `liveWechselOeffnen`, `liveWechselRest`. `liveTicker` mit `liveZeitstrahl` (`EV_SYM`), `liveStat` als Balken, `liveHalbzeit` als Kabinen-Szene (`ANSP_BILD`), Gesichter und Blinken im Wechsel-Reiter. `regeln.js`: `live.tempo.sehrschnell`, `live.weiterNach`.
+- Texte der Knöpfe „Bis zur Halbzeit“, „Zum Abpfiff“, „rein“, „raus“ und die Klasse `.lv-ansp` bleiben, die UI-Tests finden sie wie bisher. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d6 Teil 1 Büro und W5d12 Teil 1 Text weg (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Büro (N63): `postKnopf()` im Kopf, links nur Trainerkarte (Lizenz als Symbole, `AUFGABE_ICON`) und nächstes Spiel, `wandAnpassen()` nach `render` und bei `resize`, `.wrap` bis 1600 Pixel. `ui-zugang` erwartet drei Felder und den Umschlag.
