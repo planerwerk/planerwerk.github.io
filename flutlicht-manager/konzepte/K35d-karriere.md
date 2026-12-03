@@ -134,3 +134,8 @@ Stand: 3.12.2026, Claude, Kurzkonzept. Wunsch des Nutzers aus dem zweiten Test:
   - Prämien zum Saisonende (`privatSaison`): Saisonziel 2, Aufstieg 3, Meister oder Pokal je 4 Monatsgehälter netto. Die Saisonbilanz zeigt das Privatkonto. Noch offen: die Abschlussseite der Karriere (§6 Nr. 4, Priorität 2).
 - **§6 Nr. 3 Zuhause** (`js/zuhause.js`, Kachel „Zuhause“ am Ende der Wand): gezeichnetes Haus mit anklickbaren Stellen (Haustür, Garage, Koffer, Hobbyecke), das mit der Wohnstufe wächst; rechts je Bereich die Stufen als Bildkarten mit Preis und laufenden Kosten; Kauf mit Rückfrage und Ergebnis; Wechsel verkauft das Alte zur Hälfte; Urlaub nur in einer Pause; Spende an die Jugend. Wirkungen klein (`RKR.privat.zuhause.wirkung`): erstes Haus in der Stadt Fans +2, Elektroauto Fans +1, Urlaub Glaubwürdigkeit +2, Golf Vertrauen +2, Kochkurs Zusammenhalt +2, Angeln Glaubwürdigkeit +1, Oldtimer Fans +1. Noch nicht: Villa- und Sportwagen-Geschichten in der Presse bei Misserfolg.
 - **Test** `tests/karriere.js`, Nr. 1 bis 5 (Privatkonto, eigener Strom, Annahme und Fortschritt, verpasst, Gehalt mit Lizenz). **Nicht gelaufen.**
+- **Nachtrag 3.12.2026 (popolupo):** Die drei fehlenden Quests aus dem Pool sind gebaut, damit sind es vierzehn.
+  - „Einer von uns“ (Fans): ein Spieler aus der eigenen Jugend (`p.ej`) spielt. Kommt erst, wenn einer im Kader ist.
+  - „Bleib cool“ (Lokalzeitung): drei Pressekonferenzen ohne Ausraster und ohne Angriff auf die Medien; Belohnung 📰 Medienklima +5.
+  - „Verkauf mit Gewinn“ (Präsident): ein Verkauf über dem Marktwert, nur bei offenem Transferfenster und freiem Bereich Transfers; Belohnung 💰 ein Monatsgehalt.
+  - Dazu nach der Prüfung IB: Quests kommen nur, wenn sie noch zu schaffen sind, und zum Saisonende ist Schluss.

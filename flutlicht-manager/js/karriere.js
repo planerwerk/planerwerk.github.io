@@ -13,12 +13,12 @@ const nqSaisonEnde=()=>absTag(typeof tageDerSaison==='function'?tageDerSaison():
 const nqRest=()=>typeof meineLigaspiele==='function'?meineLigaspiele().filter(e=>e.tag>S.tag).map(e=>{const f=S.fx[e.lg][e.md][e.i];return{h:f[0],a:f[1],tag:e.tag};}):[];
 const nqHeimBis=tage=>nqRest().filter(f=>f.h===S.my&&f.tag<=S.tag+tage).length;
 // Wer eine Quest stellt: Name und Bild (Gesicht, wo es eins gibt)
-const NQ_SYM={praesident:'🎩',co:'🧢',kapitaen:'©️',fans:'📣',sponsor:'🤝',jugend:'🌱'};
+const NQ_SYM={praesident:'🎩',co:'🧢',kapitaen:'©️',fans:'📣',sponsor:'🤝',jugend:'🌱',presse:'📰'};
 function nqPerson(von){const t=myT();
   if(von==='praesident')return{name:`Präsident ${praesidentName(t)}`,bild:px=>gesicht({n:praesidentName(t),nat:'GER',age:58,team:S.my,anzug:1,laune:0.4},px)};
   if(von==='co'||von==='jugend'){const x=stabVon(S.my,von==='co'?'co':'jugend')[0];return{name:x?`${von==='co'?'Co-Trainer':'Jugendtrainer'} ${x.n}`:(von==='co'?'Dein Co-Trainer':'Dein Jugendtrainer'),bild:px=>x?gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,laune:0.5},px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]}</span>`};}
   if(von==='kapitaen'){const k=PIX.get(t.kap);return{name:k&&k.team===S.my?`Kapitän ${k.n}`:'Dein Kapitän',bild:px=>k&&k.team===S.my?gesicht(Object.assign({},k,{laune:0.5}),px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">©️</span>`};}
-  const n={fans:'Der Fanvertreter',sponsor:S.spons?`Sponsor ${S.spons.name}`:'Der Sponsor'}[von]||'Jemand aus dem Verein';
+  const n={fans:'Der Fanvertreter',presse:'Die Lokalzeitung',sponsor:S.spons?`Sponsor ${S.spons.name}`:'Der Sponsor'}[von]||'Jemand aus dem Verein';
   return{name:n,bild:px=>`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]||'⭐'}</span>`};}
 // Der Pool (§3.2). geht: kann jetzt kommen; start: Stand merken; spiel/woche/ereignis: 1 geschafft, −1 verpasst, 0 weiter (q.n ist der Fortschritt bis ziel).
 // tage: Frist in Tagen ab Annahme, 0 bis zum Saisonende; bis: eigene Frist (Tag der Saison). ber: nur, wenn der Bereich frei ist.
@@ -47,11 +47,19 @@ const NQ={
   hoch:{von:'jugend',titel:'Hol einen hoch',satz:'Einer aus der Jugend ist so weit. Hol ihn zu den Profis!',ziel:1,tage:0,ber:'jugendkader',nein:'Der Junge wartet weiter.',
     geht:()=>typeof jugendKader==='function'&&jugendKader().some(p=>p.age>=RJ.aufruecken.ab),ereignis:(q,was)=>was==='jugendHoch'?1:0},
   sponsortag:{von:'sponsor',titel:'Komm zum Sponsorentag',satz:'Richte einen Sponsorentag aus. Wir sind dabei!',ziel:1,tage:28,ber:'sponsor',nein:'Ohne Sponsorentag sind wir enttäuscht.',
-    geht:()=>S.sponsorTag!==S.season&&(!!S.sponsOffers||(typeof werbungAusstehend==='function'&&werbungAusstehend())),ereignis:(q,was)=>was==='sponsortag'?1:0}};
+    geht:()=>S.sponsorTag!==S.season&&(!!S.sponsOffers||(typeof werbungAusstehend==='function'&&werbungAusstehend())),ereignis:(q,was)=>was==='sponsortag'?1:0},
+  // Nachtrag 3.12. (§3.2): Einer von uns, Bleib cool, Verkauf mit Gewinn
+  einer:{von:'fans',titel:'Einer von uns',satz:'Stell einen aus der eigenen Jugend auf. Das wollen wir sehen!',ziel:1,tage:42,ber:'aufstellung',nein:'Keiner von uns auf dem Platz. Schade.',
+    geht:()=>squad(S.my).some(p=>p.ej===S.my&&p.pos&&!(typeof istJugend==='function'&&istJugend(p))),start:q=>{q.st={};squad(S.my).forEach(p=>{if(p.ej===S.my)q.st[p.id]=p.ppk||0;});},
+    spiel:q=>Object.entries(q.st||{}).some(([id,a])=>{const p=PIX.get(+id);return p&&p.team===S.my&&(p.ppk||0)>a;})?1:0},
+  cool:{von:'presse',titel:'Bleib cool',satz:'Drei Pressekonferenzen ohne Ausraster und ohne Angriff auf uns. Schaffen Sie das?',ziel:3,tage:56,ber:'presse',nein:'Das war nicht cool, Trainer.',
+    ereignis:(q,was,x)=>{if(was!=='pk')return 0;if(!x||!x.cool)return -1;q.n++;return q.n>=3?1:0;}},
+  verkauf:{von:'praesident',titel:'Verkauf mit Gewinn',satz:'Verkauf einen Spieler über seinem Marktwert. Wir können das Geld brauchen.',ziel:1,tage:42,ber:'transfers',nein:'Kein guter Verkauf dabei.',
+    geht:()=>typeof fensterOffen==='function'&&fensterOffen()&&squad(S.my).length>RKR.quests.verkaufMinKader,ereignis:(q,was,x)=>was==='verkauf'&&x&&x.amt>x.wert?1:0}};
 // Belohnung als Symbole (Leitlinie 12): 💰 Prämie aufs Privatkonto (in Monatsgehältern netto), 🤝 Vertrauen, ⭐ Ruf, 📣 Fans, 💪 Zusammenhalt, 🏦 Geld für den Verein
-const NQ_LOHN_SYM={geld:'💰',vertrauen:'🤝',ruf:'⭐',fans:'📣',zh:'💪',verein:'🏦'};
+const NQ_LOHN_SYM={geld:'💰',vertrauen:'🤝',ruf:'⭐',fans:'📣',zh:'💪',verein:'🏦',medien:'📰'};
 const nqLohn=k=>RKR.quests.lohn[k]||{};
-const nqLohnSym=k=>Object.keys(nqLohn(k)).map(x=>`<span title="${esc({geld:'Prämie für dich',vertrauen:'Vertrauen des Vorstands',ruf:'Ruf',fans:'Fans',zh:'Zusammenhalt',verein:'Geld für den Verein'}[x]||x)}">${NQ_LOHN_SYM[x]||'⭐'}</span>`).join(' ');
+const nqLohnSym=k=>Object.keys(nqLohn(k)).map(x=>`<span title="${esc({geld:'Prämie für dich',vertrauen:'Vertrauen des Vorstands',ruf:'Ruf',fans:'Fans',zh:'Zusammenhalt',verein:'Geld für den Verein',medien:'Medienklima'}[x]||x)}">${NQ_LOHN_SYM[x]||'⭐'}</span>`).join(' ');
 function nqWirkung(w,titel){const t=myT();if(!w)return'';const teile=[];
   if(w.geld){const b=Math.round(monatNetto()*w.geld/100)*100;if(b>0){privatBuchen(b,`Prämie: ${titel}`);teile.push(`💰 ${fmt(b)}`);}}
   if(w.vertrauen){S.trust=clamp(S.trust+w.vertrauen,0,100);if(w.vertrauen>0)teile.push('🤝 Vertrauen');}
@@ -59,6 +67,7 @@ function nqWirkung(w,titel){const t=myT();if(!w)return'';const teile=[];
   if(w.fans){fanAnlass(t,'fanU',w.fans);if(w.fans>0)teile.push('📣 Fans');}
   if(w.zh){zusammenhaltAendern(t,w.zh);if(w.zh>0)teile.push('💪 Zusammenhalt');}
   if(w.verein){money('Sponsoren',w.verein);teile.push(`🏦 ${fmt(w.verein)} für den Verein`);}
+  if(w.medien&&typeof presseS==='function'){const P=presseS();P.klima=clamp((P.klima!=null?P.klima:50)+w.medien,0,100);if(w.medien>0)teile.push('📰 Medienklima');}
   return teile.join(' · ');}
 // Ende einer Quest
 function nqEnde(q,ok){const N=nqS(),d=NQ[q.k];N.aktiv=N.aktiv.filter(x=>x!==q);if(!d)return;const P=nqPerson(d.von);
@@ -69,7 +78,7 @@ function nqPruefen(q,r){if(r===1)nqEnde(q,true);else if(r===-1)nqEnde(q,false);}
 function questSpiel(m,art){if(!S||!m)return;const N=nqS();if(nqGewonnen(m))N.sieg=absTag(S.tag);
   N.aktiv.slice().forEach(q=>{const d=NQ[q.k];if(d&&d.spiel)nqPruefen(q,d.spiel(q,m,art));});}
 // Nach einer Handlung (Mannschaftsausflug, Aufrücken, Sponsorentag)
-function questEreignis(was){if(!S||!S.nq)return;S.nq.aktiv.slice().forEach(q=>{const d=NQ[q.k];if(d&&d.ereignis)nqPruefen(q,d.ereignis(q,was));});}
+function questEreignis(was,x){if(!S||!S.nq)return;S.nq.aktiv.slice().forEach(q=>{const d=NQ[q.k];if(d&&d.ereignis)nqPruefen(q,d.ereignis(q,was,x));});}
 // Wöchentlich (ablauf.js woechentlichLauf): Fristen, Wochenquests, Angebot verfallen lassen, neues Angebot im eigenen Strom
 function questWoche(d){if(!S||S.fired||S.phase!=='play')return;const N=nqS(),heute=absTag(S.tag),Q=RKR.quests;
   N.aktiv.slice().forEach(q=>{const def=NQ[q.k];let r=def&&def.woche?def.woche(q):0;if(!r&&heute>q.bis)r=-1;nqPruefen(q,r);});

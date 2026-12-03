@@ -102,7 +102,7 @@ function pkAntwort(art){const pk=S.pk;if(!pk)return;const o=pkOptionen(pk).find(
   if(pk.i<pk.fragen.length){save();pkZeigen();return;}pkAbschluss();save();closeOv();render();}
 // Wirkung (K29 §5.1 bis §5.3): Streuung im Grundstrom, Abnutzung, Deckel je Pressekonferenz
 const PK_ECHO=['ausraster','kritikSpieler','kritikSchiri','provokation','kritikTeam','angriffMedien','ankuendigung','humor','rueckendeckung','floskel'];
-function pkAbschluss(){const pk=S.pk;if(!pk)return;S.pk=null;const P=presseS(),Q=RPK,W=Q.wirkung,D=Q.deckel,t=myT(),krise=pk.art==='krise'||pk.art==='ultimatum',sum={team:0,spieler:0,fans:0,vorstand:0,medien:0};
+function pkAbschluss(){const pk=S.pk;if(!pk)return;S.pk=null;if(typeof questEreignis==='function')questEreignis('pk',{cool:!pk.antw.some(a=>a.art==='ausraster'||a.art==='angriffMedien')}); /* Nebenquest „Bleib cool“ */const P=presseS(),Q=RPK,W=Q.wirkung,D=Q.deckel,t=myT(),krise=pk.art==='krise'||pk.art==='ultimatum',sum={team:0,spieler:0,fans:0,vorstand:0,medien:0};
   let kritik=0,bez=0,schiri=null,chronik=null,trotz=0;const st=()=>Q.streuung[0]+R()*(Q.streuung[1]-Q.streuung[0]),X=Q.ausraster;
   const mws=pk.fragen.map(f=>medienWirkung(jMedium(f.j))); /* K29d: Faktor je Frage vor den Antworten, so hängt er nicht an der Reihenfolge (Prüfung DM2) */
   pk.antw.forEach((a,i)=>{const l=P.arten,ab=l[l.length-1]===a.art?(l[l.length-2]===a.art?Q.abnutzung[1]:Q.abnutzung[0]):1;P.arten=[...l,a.art].slice(-2);

@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Drei weitere Nebenquests (K35d-karriere §3.2; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js`: „Einer von uns“, „Bleib cool“, „Verkauf mit Gewinn“, Belohnung Medienklima, `questEreignis(was,x)`. Hooks in `js/presse.js` (`pkAbschluss`) und `js/transfers.js` (`verkaufAbschluss`, Inland und Ausland). Regeln `RKR.quests.lohn`, `verkaufMinKader`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung IB behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/karriere.js` (Quests nur, wenn machbar: `nqRest`, `nqHeimBis`, Frist in der Saison, `questSaisonEnde`; Feiern erst nach Annahme; Warnung bei Minus), `js/zuhause.js` (Urlaub einmal je Saison, Spende und Elektroauto einmal, Anzeige danach, ids), `js/vorstand.js` (`lizenzGehaltFaktor`), `js/lizenz.js`, `js/finanzen.js` und `js/start.js` (Juli-Gehalt), `js/saison.js` (Quests beim Vereinswechsel und Saisonende), `js/tour.js`, `js/kachelwand.js`, `tests/karriere.js`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
