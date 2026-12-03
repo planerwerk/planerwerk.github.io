@@ -923,3 +923,19 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ba-ergbild .st-bild{width:100%;max-height:240px}
 @media (max-width:1000px){.st-seite{height:auto}.st-seite .st-schirm{grid-template-columns:1fr}.ba-vn{grid-template-columns:1fr}}
 .kneu{position:absolute;top:-8px;left:-6px;background:var(--bad);color:#fff;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:2px solid var(--kante);transform:rotate(-8deg);box-shadow:0 2px 0 var(--kante)} /* Kachel neu auf der Wand (K35d N69) */
+/* Einstieg (K35d W5d2): zwei Namensfelder mit Würfel, Aussehen mit Merkmalen, Bildkarten, Anpfiff mit Pfeife */
+.ein-namen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.ein-namen .ein-name{width:100%}
+.ein-aussehen{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;justify-content:center}
+.ein-bild{line-height:0}
+.ein-merkmale{display:grid;gap:6px}
+.ein-mk{display:grid;grid-template-columns:90px auto 160px auto;justify-content:start;gap:8px;align-items:center}
+.ein-mk>span{font-size:13px;font-weight:800;color:var(--mist)}
+.ein-mk>b{display:flex;align-items:center;gap:6px;justify-content:center}
+.rund.klein{width:32px;height:32px;font-size:13px;padding:0}
+.ein-farbe{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--kante)}
+#gs-wurf{justify-self:start;margin-top:4px}
+.ein-bildk{display:grid;justify-items:center;text-align:center;gap:2px}
+.ein-bk{font-size:28px;line-height:1.1;letter-spacing:-4px}
+.pfeife{width:34px;height:22px;vertical-align:-4px;margin-right:4px}
+@media (max-width:640px){.ein-namen{grid-template-columns:1fr auto}.ein-aussehen{grid-template-columns:1fr;justify-items:center}}

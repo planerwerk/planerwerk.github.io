@@ -256,6 +256,13 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 
 ✅ **3.12., W5d11 Nachwuchs später (N69)** (vorläufig): Mit Lernstufen fehlt die Kachel Nachwuchs auf der Wand und in der Schnellwahl, bis ihr Bereich frei ist. Dann erscheint sie mit „Neu!“, bis du sie öffnest (`S.kwNeu`). Sobald es Quests gibt (W5d5), schaltet eine Quest sie frei. Ohne Lernstufen steht sie am Ende der Wand.
 
+✅ **3.12., W5d2 Einstieg (N46 bis N50)** (vorläufig, Bildschirmfotos):
+- N46: Vorname und Nachname in zwei leeren Feldern, das Beispiel steht nur als Platzhalter. Ohne Nachnamen bleibt „Weiter“ gesperrt, der Würfel schlägt einen Namen vor.
+- N47: Alter (30 bis 60), Hautton, Haarfarbe (auch grau), Frisur (zehn) und Bart (fünf) einzeln mit Pfeilen, dazu „Zufall“. Gespeichert als festes Aussehen (`S.mgrAus`, `S.mgrAlter`), gilt im Büro und in der Zeitung; graue Haare nur, wenn du sie wählst.
+- N48: Lage des Vereins in drei Varianten je Stufe, fest je Verein; statt der Regionalliga-Staffel Gründungsjahr und Mitglieder. In der 2. Liga heißt ein Ziel von Platz 3 bis 6 jetzt „oben mitspielen“, damit Lage und Erwartung zusammenpassen (Hertha).
+- N49: Schwierigkeit als Bildkarten mit Bällen (Mitwachsend mit Kurve), Einstieg mit Leiter und offenem Schloss, je ein kurzer Satz; die Folgen stehen im Hinweis.
+- N50: Der letzte Knopf heißt „Anpfiff!“, mit Pfeife.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).
