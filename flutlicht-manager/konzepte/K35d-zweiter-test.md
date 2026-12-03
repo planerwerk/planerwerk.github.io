@@ -517,8 +517,7 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
   - Trainerwahl: Mann 44 → `tr_m_h3_a45_jacke`, Präsident → `…_anzug`, Japan → `tr_m_ostasien_a45_jacke`, Senegal (Frau) → `tr_w_schwarz_a45_jacke`.
   - Bildschirmfoto mit Testbild in fünf Vereinsfarben, in Kader und Spielerkarte.
 - **Noch offen:**
-  - Frauen im Stab brauchen Namen (heute heißen alle Stabsleute wie Männer). Eingebaut wird das, sobald die Bilder da sind.
-  - Die Wahl „Frau oder Mann“ beim Einstieg (`S.mgrW` ist im Code vorgesehen).
+  - Erledigt nach Prüfung IC: Frauen im Stab (30 %, eigene Vornamen, „Co-Trainerin“), Wahl „Mann oder Frau“ beim Einstieg, Trainerbilder nach Haaren und Bart, Stimmung als kleines Gesicht. Präsidentinnen fehlen noch (alle Texte sagen „der Präsident“).
   - Tests: `tests/gesichter-bild.js` (Node, nicht gelaufen).
 
 ## 8. Szenen und Überblendungen (W5d15, N85)

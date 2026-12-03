@@ -28,7 +28,7 @@ function tourZeichnen(){if(typeof document==='undefined'||!document.body||!docum
   {const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!(z&&ovEl.contains&&ovEl.contains(z)),b0=document.getElementById('tour');if(fremd){if(b0)b0.style.display='none';return;}if(b0)b0.style.display='';} /* über einem fremden Fenster weicht die Blase (T37.3) */
   let b=document.getElementById('tour');if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}
   const co=stabVon(S.my,'co')[0],n=tourSchritte().length;
-  b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small></div><p aria-live="polite">${esc(s.t)}</p>
+  b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,w:co.w,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small></div><p aria-live="polite">${esc(s.t)}</p>
     <div class="row"><button type="button" onclick="tourEnde()">Tour beenden</button>${s.knopf?`<button type="button" class="go" onclick="tourWeiter()">${esc(s.knopf)}</button>`:`<button type="button" onclick="tourWeiter()">Schritt überspringen</button>`}</div>`;
   const r=z&&z.getBoundingClientRect?z.getBoundingClientRect():null,W=window.innerWidth||1280,H=window.innerHeight||720,bw=330,bh=b.offsetHeight||170,unten=!!r&&r.bottom+bh+16<H;
   b.style.left=Math.round(r?Math.min(Math.max(12,r.left),W-bw-12):W-bw-24)+'px';b.style.top=Math.round(r?(unten?r.bottom+12:Math.max(12,r.top-bh-12)):H-bh-24)+'px';b.classList.toggle('oben',!!r&&!unten);}

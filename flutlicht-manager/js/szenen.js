@@ -5,6 +5,7 @@
 // Regeln (K35d §8): höchstens eine Szene je Klick, immer überspringbar (Klick, Leertaste, Esc, Enter), jede Szene höchstens einmal je Woche als Vollbild
 // (sonst nur als Kopfbild), Schalter „Szenen zeigen“ in den Einstellungen. Ohne Bilder passiert nichts. Kein Spielzufall: die Fassung kommt aus hash32.
 const RSZ=()=>REGELN.darstellung.szenen;
+let SZ_NR=0; // eindeutige ids der Masken (wie Prüfung IC9)
 function szenenLesen(){const D=RSZ();return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
 function szenenSetzen(v){const D=RSZ();if(!D.stufen[v])return;try{localStorage.setItem(D.schluessel,v);}catch(e){}if(v==='aus')szeneWeg();if(S)render();}
 const szenenDa=()=>typeof SZENEN!=='undefined'&&!!SZENEN&&!!SZENEN.v&&szenenLesen()==='an';
@@ -12,7 +13,7 @@ const szenenDa=()=>typeof SZENEN!=='undefined'&&!!SZENEN&&!!SZENEN.v&&szenenLese
 function szeneId(name,wahl){if(!szenenDa())return null;const v=SZENEN.v[name];if(!v||!v.length)return null;
   const i=hash32(['szene',S?S.seed:0,S?S.season:0,S?S.tag:0,name,wahl||''].join('|'))%v.length;return v[i]?`${name}_${v[i]}`:name;}
 // Das Bild als SVG: Vereinsfarbe unter der Maske, darüber Schatten und Bild
-function szeneSvg(name,id,farbe,klasse){const[w,h]=(SZENEN.gr&&SZENEN.gr[name])||[1280,720],src=`${SZENEN.pfad||'bilder/szenen/'}${id}.webp`,mid='szm-'+id,
+function szeneSvg(name,id,farbe,klasse){const[w,h]=(SZENEN.gr&&SZENEN.gr[name])||[1280,720],src=`${SZENEN.pfad||'bilder/szenen/'}${id}.webp`,mid='szm-'+id+'-'+(++SZ_NR),
     bild=y=>`<image href="${src}" x="0" y="${y}" width="${w}" height="${h*3}" preserveAspectRatio="none"/>`;
   return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="${mid}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${bild(-2*h)}</mask></defs><rect width="${w}" height="${h}" fill="${farbe}" mask="url(#${mid})"/>${bild(-h)}${bild(0)}</svg>`;}
 const szeneFarbe=()=>S&&S.my!=null&&S.teams&&S.teams[S.my]?S.teams[S.my].col:'#2e9e57';

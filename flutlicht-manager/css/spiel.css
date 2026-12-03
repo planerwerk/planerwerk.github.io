@@ -1020,3 +1020,6 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lv-kab-raum svg.lv-kab-pan{width:auto;height:230px;max-width:none;animation:szSchwenkK 9s ease-in-out both}
 @keyframes szSchwenkK{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100cqw))}}
 @media (prefers-reduced-motion:reduce){#szene,#szene .sz-bild,.lv-kab-raum svg.lv-kab-pan{animation:none}}
+@media (max-width:1000px){.st-seite .sa-schirm{grid-template-columns:1fr}} /* Prüfung IC8 */
+@media (max-width:700px){.lv-kab-raum .lv-kab-co,.lv-kab-raum .lv-kab-spieler{position:static;max-width:none;margin:8px 0}} /* Prüfung IC12: nichts überlappt auf schmalen Fenstern */
+.ein-w{margin-bottom:10px}

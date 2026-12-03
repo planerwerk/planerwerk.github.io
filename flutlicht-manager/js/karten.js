@@ -322,7 +322,7 @@ function verfahrenTag(d){const l=S.verfK;if(!l||!l.length)return;const h=absTag(
 // Text mit Platzhaltern, Varianten reihum
 function kartenText(t,b){const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
   return t.replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/\{verein\}/g,v?v.name:'ein Verein').replace(/\{praesident\}/g,'der Präsident')
-    .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${RST.rollen[x.r].name})`:'ein Mitarbeiter';}) /* K16c */
+    .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${stabRolle(x)})`:'ein Mitarbeiter';}) /* K16c */
     .replace(/\{geld:(-?\d+)\}/g,(m,x)=>fmt(Math.abs(kartenGeld(+x))))  // Betrag nach Liga (K23f)
     .replace(/\{anteil:(\d+)\}/g,(m,x)=>fmt(investorPreis(b,x/100)));} // Investor (L4): Preis für diesen Anteil aus der Bewertung b.wert
 // Investor (L4): Preis eines Anteils a (0 bis 1) aus der Bewertung beim Auslösen, auf 100.000 € gerundet. Redet mit ab RF.investor.mitspracheAb der Anteile.
@@ -403,7 +403,7 @@ function kartenWirkung(w,b,c){let wert=w.wert,txt='',erfolg=true;if(w.chance!=nu
   else if(w.art==='stabHolen'){const x=(S.stab||[]).find(y=>y.id===b.stab);if(x){if(!(wert>0))x.gefragt=1;else{ /* Lernstufe wie beim Einstellen von Hand (Prüfung EP1, EQ1: wie darf, ein freier Bereich in der Automatik gehört danach dir) */
     if(!frei('stab')){erfolg=false;txt='Den Trainerstab führt noch der Verein.';}else if(x.team>=0){x.gefragt=1;erfolg=false;txt=x.team===S.my?`${x.n} ist schon in deinem Trainerstab.`:`${x.n} hat inzwischen anderswo zugesagt.`;} /* ER6 */
     else if(stabVon(S.my,x.r).length>=RST.rollen[x.r].plaetze){erfolg=false;txt=`Der Platz als ${RST.rollen[x.r].name} ist inzwischen besetzt.`;}
-    else{if(S.lizenz&&S.lizenz.auto&&S.lizenz.auto.stab)delete S.lizenz.auto.stab;aufgabe('vertragOderStab');x.gefragt=1;stabAnstellen(x); /* Lizenz-Aufgabe zählt wie beim Einstellen von Hand (ER5) */txt=`${x.n} ist jetzt ${RST.rollen[x.r].name} (${fmt(x.sal)} pro Jahr).`;}}}} /* gefragt nur nach einer Antwort, die ihn nicht mehr betrifft (EQ1) */ /* K16e: wert 1 holt den Ex-Spieler in deinen Trainerstab wie stabEinstellen (zwei Jahre), wert 0 fragt nur; beides merkt x.gefragt */
+    else{if(S.lizenz&&S.lizenz.auto&&S.lizenz.auto.stab)delete S.lizenz.auto.stab;aufgabe('vertragOderStab');x.gefragt=1;stabAnstellen(x); /* Lizenz-Aufgabe zählt wie beim Einstellen von Hand (ER5) */txt=`${x.n} ist jetzt ${stabRolle(x)} (${fmt(x.sal)} pro Jahr).`;}}}} /* gefragt nur nach einer Antwort, die ihn nicht mehr betrifft (EQ1) */ /* K16e: wert 1 holt den Ex-Spieler in deinen Trainerstab wie stabEinstellen (zwei Jahre), wert 0 fragt nur; beides merkt x.gefragt */
   else if(w.art==='stabStreit'){if(wert>0)[b.stab,b.stab2].forEach(id=>{const x=(S.stab||[]).find(y=>y.id===id);if(x&&x.team===S.my)x.streitBis=absTag(S.tag)+wert;});} /* K16f: beide wert Tage schwächer (stabStreitFaktor) */
   else if(w.art==='fanGespraech'){if(!frei('fangespraech')){erfolg=false;txt='Das Gespräch mit den Fans führt noch der Verein.';}else if(!fanGespraechFrei()){erfolg=false;txt='Du warst erst vor kurzem bei den Fans.';}else txt=fanGespraechText(fanGespraechWirkung(myT()));} /* K27h: wie der Knopf im Stadion, Lernstufe wie dort */
   else if(w.art==='chefWeg'||w.art==='chefHalten'){const x=(S.stab||[]).find(y=>y.id===b.stab),v=b.verein!=null?S.teams[b.verein]:null;if(x&&x.team===S.my)karteChef(x,v,w.art==='chefWeg',wert);} /* K16g */
@@ -458,7 +458,7 @@ function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=R0.na
   x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');}
 // Co-Trainer wird Cheftrainer (K16g): weg = ziehen lassen (Ablöse wie K16c, er übernimmt den Verein, dessen Nachfolger geht zurück in den Pool),
 // sonst halten mit Gehalt + wert (Gehaltsrahmen; gibt der Vorstand es nicht frei, geht er doch). Ohne zweiten Co-Trainer oder ohne gültiges Angebot bleibt er.
-function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=RST.rollen[x.r].name;
+function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=stabRolle(x);
   if(!weg){const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(rahmenErlaubt(myT(),neu-x.sal)){x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');return;}
     news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');}
   if(stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ihn hättest du keinen ${rolle} mehr.`,'');return;}

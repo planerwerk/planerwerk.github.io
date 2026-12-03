@@ -41,7 +41,7 @@ function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeE
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
 const vorstandLaune=()=>clamp((S.trust-50)/35,-1,1);
 function aufgehenBild(von,laune){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my,anzug:1,laune:laune!=null?laune:vorstandLaune()},84);
-  if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,laune:0.6},84);}
+  if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,w:x.w,laune:0.6},84);}
   return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
 function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete S.auf;delete S.aufN;postGelesen();save();closeOv();render();}return;}
   const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1,nT=q.filter(x=>x.tut).length;

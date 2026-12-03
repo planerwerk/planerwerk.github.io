@@ -16,7 +16,7 @@ const nqHeimBis=tage=>nqRest().filter(f=>f.h===S.my&&f.tag<=S.tag+tage).length;
 const NQ_SYM={praesident:'🎩',co:'🧢',kapitaen:'©️',fans:'📣',sponsor:'🤝',jugend:'🌱',presse:'📰'};
 function nqPerson(von){const t=myT();
   if(von==='praesident')return{name:`Präsident ${praesidentName(t)}`,bild:px=>gesicht({n:praesidentName(t),nat:'GER',age:58,team:S.my,anzug:1,laune:0.4},px)};
-  if(von==='co'||von==='jugend'){const x=stabVon(S.my,von==='co'?'co':'jugend')[0];return{name:x?`${von==='co'?'Co-Trainer':'Jugendtrainer'} ${x.n}`:(von==='co'?'Dein Co-Trainer':'Dein Jugendtrainer'),bild:px=>x?gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,laune:0.5},px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]}</span>`};}
+  if(von==='co'||von==='jugend'){const x=stabVon(S.my,von==='co'?'co':'jugend')[0];return{name:x?`${stabRolle(x)} ${x.n}`:(von==='co'?'Dein Co-Trainer':'Dein Jugendtrainer'),bild:px=>x?gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,w:x.w,laune:0.5},px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]}</span>`};}
   if(von==='kapitaen'){const k=PIX.get(t.kap);return{name:k&&k.team===S.my?`Kapitän ${k.n}`:'Dein Kapitän',bild:px=>k&&k.team===S.my?gesicht(Object.assign({},k,{laune:0.5}),px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">©️</span>`};}
   const n={fans:'Der Fanvertreter',presse:'Die Lokalzeitung',sponsor:S.spons?`Sponsor ${S.spons.name}`:'Der Sponsor'}[von]||'Jemand aus dem Verein';
   return{name:n,bild:px=>`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]||'⭐'}</span>`};}
@@ -51,9 +51,9 @@ const NQ={
   // Nachtrag 3.12. (§3.2): Einer von uns, Bleib cool, Verkauf mit Gewinn
   einer:{von:'fans',titel:'Einer von uns',satz:'Stell einen aus der eigenen Jugend auf. Das wollen wir sehen!',ziel:1,tage:42,ber:'aufstellung',nein:'Keiner von uns auf dem Platz. Schade.',
     geht:()=>squad(S.my).some(p=>p.ej===S.my&&p.pos&&!(typeof istJugend==='function'&&istJugend(p))),start:q=>{q.st={};squad(S.my).forEach(p=>{if(p.ej===S.my)q.st[p.id]=p.ppk||0;});},
-    spiel:q=>Object.entries(q.st||{}).some(([id,a])=>{const p=PIX.get(+id);return p&&p.team===S.my&&(p.ppk||0)>a;})?1:0},
+    spiel:q=>squad(S.my).some(p=>p.ej===S.my&&(p.ppk||0)>((q.st||{})[p.id]!=null?q.st[p.id]:0))?1:0}, /* auch später Hochgeholte (Prüfung IC5) */
   cool:{von:'presse',titel:'Bleib cool',satz:'Drei Pressekonferenzen ohne Ausraster und ohne Angriff auf uns. Schaffen Sie das?',ziel:3,tage:56,ber:'presse',nein:'Das war nicht cool, Trainer.',
-    ereignis:(q,was,x)=>{if(was!=='pk')return 0;if(!x||!x.cool)return -1;q.n++;return q.n>=3?1:0;}},
+    geht:()=>typeof presseS==='function'&&RPK.budget-((presseS().n||{})[S.season]||0)>=3, /* genug Pressekonferenzen übrig (Prüfung IC6) */ereignis:(q,was,x)=>{if(was!=='pk')return 0;if(!x||!x.cool)return -1;q.n++;return q.n>=3?1:0;}},
   verkauf:{von:'praesident',titel:'Verkauf mit Gewinn',satz:'Verkauf einen Spieler über seinem Marktwert. Wir können das Geld brauchen.',ziel:1,tage:42,ber:'transfers',nein:'Kein guter Verkauf dabei.',
     geht:()=>typeof fensterOffen==='function'&&fensterOffen()&&squad(S.my).length>RKR.quests.verkaufMinKader,ereignis:(q,was,x)=>was==='verkauf'&&x&&x.amt>x.wert?1:0}};
 // Belohnung als Symbole (Leitlinie 12): 💰 Prämie aufs Privatkonto (in Monatsgehältern netto), 🤝 Vertrauen, ⭐ Ruf, 📣 Fans, 💪 Zusammenhalt, 🏦 Geld für den Verein

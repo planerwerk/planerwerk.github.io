@@ -109,8 +109,11 @@ function gesichtKandidaten(m){const L=[],add=x=>{const k=gesichtSchluessel(x);if
   return L;}
 const gesichtBilderDa=()=>typeof GESICHTER!=='undefined'&&GESICHTER&&REGELN.darstellung.gesichtBilder!==false;
 const GS_MEMO=new WeakMap();
-function gesichtSpielerSchl(p){const m=GS_MEMO.get(p);if(m&&m.a===p.age&&m.t===p.team)return m.k;
-  const k=gesichtKandidaten(gesichtMerkmale(p)).find(x=>GESICHTER.sp[x]&&GESICHTER.sp[x].length)||null;GS_MEMO.set(p,{a:p.age,t:p.team,k});return k;}
+function gesichtSpielerSchl(p){const m=GS_MEMO.get(p);if(m&&m.a===p.age&&m.t===p.team&&m.l===GESICHTER.sp)return m.k; /* m.l: neue Liste, neuer Schlüssel (Prüfung IC1) */
+  const M=gesichtMerkmale(p),L=gesichtKandidaten(M),da=x=>!!(GESICHTER.sp[x]&&GESICHTER.sp[x].length),vor=`h${M.h}_f${M.f}_`;
+  // erst mit derselben Haarfarbe (auch eine andere Frisur), dann erst eine andere Farbe, damit Grau grau bleibt (Prüfung IC11)
+  const k=L.find(x=>da(x)&&x.startsWith(vor))||Object.keys(GESICHTER.sp).filter(x=>da(x)&&x.startsWith(vor)).sort((a,b)=>(a.endsWith('_b0')?0:1)-(b.endsWith('_b0')?0:1)||(a<b?-1:a>b?1:0))[0]||L.find(da)||null;
+  GS_MEMO.set(p,{a:p.age,t:p.team,l:GESICHTER.sp,k});return k;}
 // Fassung je Spieler: fest über den Namen; im selben Kader bekommt kein Gesicht zwei Spieler, solange es Fassungen gibt (§7.3)
 function gesichtFassung(p,k){const n=GESICHTER.sp[k],vor=q=>hash32('gf|'+q.n+'|'+(q.nat||''))%n.length;
   if(n.length<2||p.team==null||p.team<0||typeof squad!=='function')return n[vor(p)];
@@ -119,11 +122,21 @@ function gesichtFassung(p,k){const n=GESICHTER.sp[k],vor=q=>hash32('gf|'+q.n+'|'
   return n[vor(p)];}
 // Trainer, Stab, Präsident: gleiches Geschlecht, dann Haut, Alter und Kleidung (Präsident im Anzug, sonst Jacke). Die Bilder aus dem Nachtrag
 // (Phänotyp statt Hautstufe) passen zur Herkunft: dunkle Haut nimmt gern „schwarz“, Ostasien „ostasien“ und so weiter (N86).
+// Haarfarbe, Frisur und Bart je Trainerbild, abgelesen aus den Prompts in gesichter_bauen.py (haar_m, haar_w, PHAENO); 'tuch' ist das Kopftuch
+const GS_TR_HAAR={m35v1:'1,kurz,0',m35v2:'0,kurz,1',m45v1:'1,kurz,0',m45v2:'0,glatze,3',m55v1:'6,kurz,0',m55v2:'6,kurz,0',m65v1:'6,kurz,0',m65v2:'0,glatze,0',
+  w35v1:'1,lang,0',w35v2:'4,dutt,0',w45v1:'0,mittel,0',w45v2:'5,mittel,0',w55v1:'6,kurz,0',w55v2:'4,mittel,0',w65v1:'6,kurz,0',w65v2:'6,dutt,0',
+  schwarz_m35:'0,lockenkurz,3',schwarz_m45:'0,zoepfe,0',schwarz_m55:'6,afro,3',schwarz_m65:'0,glatze,3',schwarz_w35:'0,zoepfe,0',schwarz_w45:'0,afro,0',schwarz_w55:'0,dutt,0',schwarz_w65:'6,lockenkurz,0',
+  schwarz2_m35:'0,zoepfe,0',schwarz2_m45:'0,afro,0',schwarz2_m55:'0,kurz,2',schwarz2_m65:'6,lockenkurz,0',schwarz2_w35:'0,dutt,0',schwarz2_w45:'0,lockenkurz,0',schwarz2_w55:'0,zoepfe,0',schwarz2_w65:'6,afro,0',
+  ostasien_m35:'0,kurz,0',ostasien_m45:'0,mittel,0',ostasien_m55:'6,kurz,0',ostasien_m65:'6,kurz,0',ostasien_w35:'0,lang,0',ostasien_w45:'0,mittel,0',ostasien_w55:'0,kurz,0',ostasien_w65:'6,kurz,0',
+  suedasien_m35:'0,kurz,3',suedasien_m45:'0,mittel,0',suedasien_m55:'6,kurz,2',suedasien_m65:'6,kurz,0',suedasien_w35:'0,lang,0',suedasien_w45:'0,dutt,0',suedasien_w55:'0,mittel,0',suedasien_w65:'6,dutt,0',
+  nahost_m35:'0,kurz,3',nahost_m45:'0,kurz,3',nahost_m55:'6,kurz,0',nahost_m65:'6,kurz,3',nahost_w35:'0,lang,0',nahost_w45:'0,tuch,0',nahost_w55:'0,mittel,0',nahost_w65:'0,tuch,0'};
+function gesichtTrHaar(id){const m=/^tr_([mw])_(?:h\d|([a-z0-9]+))_a(\d\d)_[a-z]+(?:_v(\d+))?$/.exec(id);if(!m)return null;const s=GS_TR_HAAR[m[2]?`${m[2]}_${m[1]}${m[3]}`:`${m[1]}${m[3]}v${m[4]}`];if(!s)return null;const[f,fr,b]=s.split(',');return{f:+f,s:fr,b:+b};}
 function gesichtTrainerId(p){const L=GESICHTER.tr;if(!L||!L.length)return null;const m=gesichtMerkmale(p),g=p.w?'w':'m',a=p.age||45,kl=p.anzug?'anzug':'jacke',reg=typeof gesichtRegion==='function'?gesichtRegion(p.nat):'welt';
   let best=null,bs=-1e9;
   for(const e of L){const[id,eg,ea,eh,ph,ek]=e;if(eg!==g)continue;const dh=Math.abs(eh-m.h);if(dh>1)continue;
     const passt=!ph?0:ph==='ostasien'?(reg==='ostasien'?5:-9):ph==='suedasien'?(reg==='welt'&&m.h>=3?2:-6):ph==='nahost'?(reg==='nordafrika_nahost'?5:-6):(m.h>=4&&(reg==='subsahara'||reg==='mittelamerika_karibik'||m.s==='afro'||m.s==='locken'||m.s==='zoepfe'||m.h===5)?3:-6);
-    const sc=(dh?0:4)-Math.abs(ea-a)/5+(ek===kl?3:0)+passt+(hash32('gt|'+p.n+'|'+id)%100)/1000;if(sc>bs){bs=sc;best=id;}}
+    const H=gesichtTrHaar(id),haar=H?(H.f===m.f?2:(H.f===6)!==(m.f===6)?-2:0)+(H.s===m.s?2:0)+(H.b===m.b?1:0):0;
+    const sc=(dh?0:4)-Math.abs(ea-a)/5+(ek===kl?3:0)+passt+haar+(hash32('gt|'+p.n+'|'+(p.gs||0)+'|'+id)%100)/1000;if(sc>bs){bs=sc;best=id;}}
   return best;}
 const gesichtFarbe=t=>t>=2000&&typeof avVon==='function'?((avVon(t)||{}).farbe||'#5a6b85'):S&&S.teams&&S.teams[t]?S.teams[t].col:'#5a6b85';
 // Wappen als SVG-Teil auf der Brust: echtes Bild oder die Form aus ansichten.js, ohne Kürzel
@@ -134,10 +147,13 @@ function gesichtWappen(t){if(t==null||t<0||!S||!S.teams)return'';const T=t<2000?
   return`<path d="${d}" fill="${col}" stroke="#23314a" stroke-width="2"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="2.6" transform="translate(3.84 4.48) scale(.84)"/>`;}
 // Das Bild: ein Streifen aus vier Feldern zu 256×256 (gesichter_webp.py): Gesicht | Schatten des Trikots | Trikot als Maske | Kragen als Maske.
 // Das Spiel legt die Vereinsfarbe unter die Trikot-Maske, den Kragen in der zweiten Farbe darüber, dann Schatten, Gesicht und Wappen. Ohne Canvas, ohne Zwischenspeicher.
-function gesichtBild(id,px,farbe,team){const src=`${GESICHTER.pfad||'bilder/gesichter/'}${id}.webp`,an=(GESICHTER.an&&GESICHTER.an[id])||[168,226],
+let GS_NR=0; // Zähler für eindeutige ids der Masken (Prüfung IC9), nur Oberfläche
+function gesichtBild(id,px,farbe,team,laune){const nr=++GS_NR,src=`${GESICHTER.pfad||'bilder/gesichter/'}${id}.webp`,an=(GESICHTER.an&&GESICHTER.an[id])||[168,226],
     kr=typeof farbHell==='function'&&farbHell(farbe)>0.35?'#23314a':'#ffffff',bild=x=>`<image href="${src}" x="${x}" y="0" width="1024" height="256"/>`,
-    maske=(k,x)=>`<mask id="${k}-${id}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">${bild(x)}</mask>`,wp=gesichtWappen(team);
-  return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${maske('gm',-512)}${maske('gk',-768)}</defs><rect width="256" height="256" fill="${farbe}" mask="url(#gm-${id})"/><rect width="256" height="256" fill="${kr}" mask="url(#gk-${id})"/>${bild(-256)}${bild(0)}${wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:''}</svg>`;}
+    maske=(k,x)=>`<mask id="${k}-${id}-${nr}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">${bild(x)}</mask>`,wp=gesichtWappen(team);
+  return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${maske('gm',-512)}${maske('gk',-768)}</defs><rect width="256" height="256" fill="${farbe}" mask="url(#gm-${id}-${nr})"/><rect width="256" height="256" fill="${kr}" mask="url(#gk-${id}-${nr})"/>${bild(-256)}${bild(0)}${wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:''}${laune!=null?gesichtLaune(laune):''}</svg>`;}
+// Stimmung (K35d N53) auf dem Bild: kleines Gesicht unten links, grün froh, gelb neutral, rot unzufrieden (Prüfung IC4)
+function gesichtLaune(l){const x=clamp(+l||0,-1,1);return`<g transform="translate(52 216)"><circle r="19" fill="${x>0.3?'#5cbf68':x<-0.2?'#e2483d':'#ffc531'}" stroke="#23314a" stroke-width="3"/><circle cx="-6" cy="-4" r="2.6" fill="#23314a"/><circle cx="6" cy="-4" r="2.6" fill="#23314a"/><path d="M-8 6Q0 ${+(6+x*9).toFixed(1)} 8 6" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round"/></g>`;}
 function gesichtAlsBild(p,px){if(!gesichtBilderDa())return'';
   const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_v${gesichtFassung(p,k)}`:null):gesichtTrainerId(p);
-  if(!id)return'';const t=p.team!=null&&p.team>=0?p.team:null;return gesichtBild(id,px,t!=null?gesichtFarbe(t):'#2e9e57',t);}
+  if(!id)return'';const t=p.team!=null&&p.team>=0?p.team:null;return gesichtBild(id,px,t!=null?gesichtFarbe(t):'#2e9e57',t,p.laune);}

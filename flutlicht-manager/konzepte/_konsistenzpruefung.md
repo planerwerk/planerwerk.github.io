@@ -3765,3 +3765,22 @@ Bereich 3aef173..791d8b7. Ohne Befund: Zufall (eigener Strom), keine doppelten N
 | IB8 | Niedrig: „Privatkonto danach“ falsch beim Wechsel nach unten; kein Hinweis bei Minus. | ✅ behoben: Konto plus Erlös minus Preis, Meldung bei Minus |
 | IB9 | Niedrig: Tour-Schritt 5 ließ sich überspringen, wenn die Trainerkarte schon offen war. | ✅ behoben: Merker zuerst zurücksetzen |
 | IB10 | Niedrig: Stellen im Haus ohne id, Trainerkarte verschwieg Quests und Privatkonto. | ✅ behoben |
+
+## IC. Prüfung von Stadion, Halbzeit, Statistik, Gesichtern als Bild und den IB-Korrekturen (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 791d8b7..0923414, dazu b04fc1b und die Gesichter in fbd7a84. Ohne Befund: das gezeichnete Gesicht ist nach dem Umbau gleich, der Schlüssel für echte Spieler stimmt mit `schluessel()` in `gesichter_bauen.py` überein (alle 1008 Datensätze geprüft), der Rückfall endet immer im Grundraster, ids und Dateinamen passen zu `comfy_stapel.py`, kein Spielzufall, keine doppelten Namen, IB-Korrekturen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IC1 | Mittel: Der Merker für den Schlüssel hielt `null` fest, wenn die Liste später kam (der neue Test schlug fehl). | ✅ behoben: Merker gilt nur für dieselbe Liste |
+| IC2 | Mittel: Frauenbilder für Trainer und Stab konnten nie erscheinen, es gab kein Geschlecht im Spiel. | ✅ behoben: 30 % der neuen Stabsleute sind Frauen (fest über hash32, Vorname aus `VORNAMEN_W`, „Co-Trainerin“ und so weiter über `stabRolle`), Wahl „Mann oder Frau“ beim Einstieg (`S.mgrW`). Präsidenten bleiben vorläufig Männer |
+| IC3 | Mittel: Mit Bildern reagierte das eigene Gesicht nur auf Haut und Alter, „Zufall“ änderte nichts. | ✅ behoben: Haarfarbe, Frisur und Bart je Trainerbild (`GS_TR_HAAR`, aus den Prompts) zählen mit, `gs` im Hash |
+| IC4 | Mittel: Bilder zeigten keine Stimmung (`p.laune`). | ✅ behoben: kleines Stimmungsgesicht unten links |
+| IC5 | Mittel: „Einer von uns“ zählte später Hochgeholte nicht. | ✅ behoben |
+| IC6 | Niedrig: „Bleib cool“ kam auch ohne genug Pressekonferenzen. | ✅ behoben: `geht` mit `RPK.budget` |
+| IC7 | Niedrig: Verpasste Quests kamen vor der Prüfung auf Entlassung. | ✅ behoben: danach |
+| IC8 | Niedrig: Statistik blieb auf schmalen Fenstern zweispaltig. | ✅ behoben |
+| IC9 | Niedrig: Masken-ids doppelt, wenn dasselbe Bild zweimal da ist. | ✅ behoben: Zähler je Bild, auch bei Szenen |
+| IC10 | Niedrig: Stadion-Beschriftung mit angenommener Auslastung. | ✅ behoben: nur mit echtem Schnitt |
+| IC11 | Niedrig: Grau fiel auf Hellbraun zurück. | ✅ behoben im Spiel: erst jede Frisur mit derselben Haarfarbe. Vorschlag an Claude: in `gesichter_bauen.py` das Grundraster mit `range(7)`, dann gibt es auch „grau, kurz“ |
+| IC12 | Niedrig: ungenutztes Muster, viele Fan-Kreise bei jedem Zeichnen, Halbzeit überlappt auf schmalen Fenstern. | ✅ behoben: Muster weg, Fans zwischengespeichert, Halbzeit untereinander unter 700 px |
