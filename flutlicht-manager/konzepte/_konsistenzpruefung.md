@@ -3635,3 +3635,20 @@ Bereich c75fa63..93e5163. Keine Laufzeitfehler, das Stadionbild hält auch Grenz
 | HS3 | Niedrig: Die eigene Spielplan-Karte scrollte, ohne mit der Tastatur erreichbar zu sein (axe `scrollable-region-focusable`). | ✅ behoben, ebenso die Nachrichten der Post |
 | HS4 | Niedrig: Am Saisonende zeigte der Trainingsstreifen nach dem Urlaub Einheiten statt Laufplan. | ✅ behoben |
 | HS5 | Niedrig: Das Schloss im Stadion sagte „übernimmt der Co-Trainer“ für einen Bereich ohne Automatik. | ✅ behoben: „… kommt mit der Pro-Lizenz“ |
+
+## HT. Prüfung des ersten Tages (W5d3), der Tour und der kleinen Punkte aus K35d (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich a03da28..1af5a41. N55 hat nur Texte geändert, keine neuen Namen doppelt, alte Spielstände laufen, das Vertrauen im Begrüßungsgespräch lässt sich nicht hochtreiben, der Stadionname wird nie verkauft, kein Saisonstart ohne Trikotsponsor.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HT1 | Hoch: Nach dem Sponsor und nach dem Zielgespräch übersprang die Tour einen Schritt, weil Meldung und Zeichnen beide weiterschalteten. | ✅ behoben: `tourBald` schaltet je Schritt nur einmal |
+| HT2 | Hoch: Entscheidungsfenster gingen über der Tour auf und verdeckten die Kachel, auf die sie zeigte. | ✅ behoben: Während der Tour öffnen sie sich nicht von selbst |
+| HT3 | Mittel: Mit Lernstufen ging „Werbeangebote“ auf, obwohl alle Knöpfe gesperrt waren; Karte und Text des Trainerstabs stimmten nicht mehr. | ✅ behoben: nur, wenn der Bereich frei ist; Texte neu |
+| HT4 | Mittel: Nach „Neues Spiel“ oder Laden konnte die Sprechblase der Tour stehen bleiben. | ✅ behoben |
+| HT5 | Mittel: Ab einer vollen Nachrichtenliste fasste `werbungVorSpiel` nichts mehr zusammen; der Trikotsponsor kam extra. | ✅ behoben: Zählung über `newsZ`, Trikot und Flächen in einer Meldung (`werbungVorDemSpiel`) |
+| HT6 | Niedrig: `ui-lernstufen` meldete den offenen Sponsor beim Start als Fehler. | ✅ behoben |
+| HT7 | Niedrig: Die Tour endete schon, wenn „Tag beenden“ nur die Erinnerungen zeigte. | ✅ behoben: Meldung erst in `weiterUI` |
+| HT8 | Niedrig: Die Rückfrage beim Schließen konnte doppelt kommen oder hängen. | ✅ behoben: nur einmal, Speichern höchstens drei Sekunden |
+| HT9 | Niedrig: Im Transfermarkt war beim ersten Öffnen die gewählte Zeile nicht markiert; das ✕ der eingebetteten Karte wählte nur wieder den ersten. | ✅ behoben, ✕ weg |
+| HT10 | Niedrig: „Wir erwarten dass …“ ohne Komma. | ✅ behoben |

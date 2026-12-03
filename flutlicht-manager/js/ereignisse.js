@@ -20,7 +20,7 @@ const EREIGNISSE=[
   ['presse','Presse','presse',()=>S.pk||ifrOffen()?presseKarte():'',1,()=>S.pk?evSig([S.pk]):'ifr'],
   ['zielgespraech','Zielgespräch','vorstand',()=>zielgespraechKarte(),1],['zwischenbilanz','Zwischenbilanz','vorstand',()=>zwischenbilanzKarte(),1],['ultimatum','Ultimatum','vorstand',()=>ultimatumKarte(),1],
   ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1,()=>evSig(S.gw)],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],
-  ['werbung','Werbeangebote','sponsoren',()=>werbungAusstehend()?werbungAngebotsKarte():'',1,()=>Object.keys(S.werbOffers).sort().join(',')],
+  ['werbung','Werbeangebote','sponsoren',()=>werbungAusstehend()&&frei('sponsor')?werbungAngebotsKarte():'',1,()=>Object.keys(S.werbOffers).sort().join(',')],
   ['angebote','Angebote','transfers',()=>angeboteKarte(),1,()=>evSig(S.offers)],['abwerben','Abwerbeversuch','transfers',()=>kiAbwerbenKarte(),1,()=>evSig([kiAbwOffen()])],
   ['deadline','Transferschluss','transfers',()=>deadlineKarte(),1],['pokallos','DFB-Pokal','pokal',()=>pokalLosKarte(),1],
   ['sportgericht','Sportgericht','vertraege',()=>sgAntraege().length?sportgerichtKarte():'',1,()=>evSig(sgAntraege())],['vereinsstrafe','Vereinsstrafe','finanzen',()=>vereinsstrafeKarte(),1,()=>evSig(vereinsstrafeOffen())],
@@ -46,7 +46,7 @@ function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;con
   if(d){const k=d.getAttribute('data-ev'),e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt');if(!h){closeOv();return;}if(e)g[k]=ereignisAnlass(e);if(inh)fensterInhaltSetzen(inh,h);return;}
   const offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
   offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */
-  if(TAB!=='buero'||LIVE||CONF||BUSY||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
+  if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
   const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e)));if(neu)ereignisOeffnen(neu[0]);}
 // Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
 const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');

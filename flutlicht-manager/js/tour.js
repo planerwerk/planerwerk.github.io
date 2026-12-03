@@ -12,14 +12,15 @@ function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&
   {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
   {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}
-function tourEnde(gut){if(!S||!S.tour)return;delete S.tour;tourEntfernen();save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
+function tourEnde(gut){tourEntfernen();if(!S||!S.tour)return;delete S.tour;save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
 function tourEntfernen(){if(typeof document==='undefined'||!document.querySelectorAll)return;const b=document.getElementById('tour');if(b&&b.remove)b.remove();document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));}
 function tourSchrittBeginn(){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(!s){tourEnde(true);return;}if(s.fertig&&!s.knopf&&s.fertig()){tourWeiter();return;}save();if(s.vorher)s.vorher();render();tourZeichnen();}
 function tourWeiter(){if(!S||!S.tour)return;S.tour.i++;tourSchrittBeginn();}
-function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(s&&s.fertig&&s.fertig(e))setTimeout(tourWeiter,0);}
+const tourBald=()=>{const i=S.tour.i;setTimeout(()=>{if(S&&S.tour&&S.tour.i===i)tourWeiter();},0);}; /* nur einmal je Schritt, auch wenn Meldung und Zeichnen zusammenfallen (Prüfung HT1) */
+function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(s&&s.fertig&&s.fertig(e))tourBald();}
 // Nach jedem Zeichnen und jedem Fenster (render, ov): Rahmen um das Ziel, Sprechblase daneben. Gilt die Bedingung schon, geht es weiter.
-function tourZeichnen(){if(!S||!S.tour||typeof document==='undefined'||!document.body||!document.querySelectorAll)return;const s=tourSchritte()[S.tour.i];if(!s)return;
-  if(s.fertig&&!s.knopf&&s.fertig()){setTimeout(tourWeiter,0);return;}
+function tourZeichnen(){if(typeof document==='undefined'||!document.body||!document.querySelectorAll)return;if(!S||!S.tour){tourEntfernen();return;}const s=tourSchritte()[S.tour.i];if(!s)return;
+  if(s.fertig&&!s.knopf&&s.fertig()){tourBald();return;}
   document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));
   const sel=typeof s.ziel==='function'?s.ziel():s.ziel,z=sel&&document.querySelector(sel);if(z&&z.classList)z.classList.add('tour-ziel');
   let b=document.getElementById('tour');if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}

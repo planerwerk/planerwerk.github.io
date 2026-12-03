@@ -86,7 +86,7 @@ function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.f
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
       <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Trainerstab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
-    ${inline?`<button class="x" onclick="if(TAB==='kader')KF.sel=null;else TF.sel=null;render()" aria-label="Auswahl aufheben">✕</button>`:'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
+    ${inline?'':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
 function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=statSumme(p),z=(n,w)=>`<tr><th scope="row">${n}</th>${w.map(v=>`<td class="num">${v==null?'–':v}</td>`).join('')}</tr>`;
   const liga=[x.sp||0,x.t||0,x.v||0,x.ge!=null?x.ge:(kt.liga||0),x.ro||0,x.min||0],pok=[x.ps||0,x.pt||0,x.pv||0,kt.pokal||0,null,null],sum=[liga[0]+pok[0],liga[1]+pok[1],liga[2]+pok[2],liga[3]+pok[3],liga[4],null];
@@ -137,7 +137,7 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
   return`${spielerKopf(p,mine,aus,t,v,jung,inline)}
   <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
-function tagBeenden(ohneErinnerung){if(typeof tourMeldung==='function')tourMeldung('tag');if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
+function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.phase==='end'){showSummary();return;}if(S.fired){showFired();return;}
   if(!ohneErinnerung){const e=erinnerungen();if(e.length){zeigeErinnerungen(e);return;}}
   if(heuteMeinSpiel()){showPre(meinSpiel(S.tag));return;}
@@ -146,7 +146,7 @@ function tagBeenden(ohneErinnerung){if(typeof tourMeldung==='function')tourMeldu
 // Brief-Ton (K41, W5f3): nach „Weiter“ ein kurzer Ton, wenn eine neue Ereigniskarte oder ein neues Angebot für einen deiner Spieler wartet. Nur Klang.
 // Verglichen werden die Objekte, nicht die Anzahl: fällt eine alte Karte weg und kommt eine neue dazu, klingt er trotzdem (Prüfung GE4).
 const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[])];
-function weiterUI(){const vor=new Set(briefStand());BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+function weiterUI(){if(typeof tourMeldung==='function')tourMeldung('tag'); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7) */const vor=new Set(briefStand());BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
   closeOv();TAB='buero';render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   if(!S.fired&&S.phase!=='end'&&briefStand().some(x=>!vor.has(x)))klang('brief');}
 function zeigeErinnerungen(E){ov(`<h2>Sicher? Du kannst noch …</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>

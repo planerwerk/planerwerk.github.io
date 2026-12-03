@@ -30,10 +30,11 @@ function fenster(){
   const eigen=u=>/^file:/i.test(u)&&/\/spiel\/index\.html(?:[?#].*)?$/i.test(u);
   w.webContents.on('will-navigate',(ev,url)=>{if(!eigen(url)){ev.preventDefault();if(/^https:\/\//.test(url))shell.openExternal(url);}});
   // Rückfrage vor dem Schließen (K35d N65), vorher speichern. Die Tests schalten sie mit FLUTLICHT_OHNE_RUECKFRAGE ab.
-  let zu=false;
-  w.on('close',ev=>{if(zu||process.env.FLUTLICHT_OHNE_RUECKFRAGE)return;ev.preventDefault();
+  let zu=false,fragt=false;
+  w.on('close',ev=>{if(zu||process.env.FLUTLICHT_OHNE_RUECKFRAGE)return;ev.preventDefault();if(fragt)return;fragt=true;
     const r=dialog.showMessageBoxSync(w,{type:'question',buttons:['Speichern und beenden','Weiterspielen'],defaultId:1,cancelId:1,title:'Flutlicht Manager',message:'Spiel beenden?',detail:'Dein Spielstand wird vorher gespeichert.'});
-    if(r!==0)return;w.webContents.executeJavaScript('try{if(typeof save==="function"&&typeof S!=="undefined"&&S)save();}catch(e){}').catch(()=>{}).finally(()=>{zu=true;w.close();});});
+    if(r!==0){fragt=false;return;}
+    Promise.race([w.webContents.executeJavaScript('try{if(typeof save==="function"&&typeof S!=="undefined"&&S)save();}catch(e){}').catch(()=>{}),new Promise(ok=>setTimeout(ok,3000))]).finally(()=>{zu=true;w.close();});});
   return w;}
 
 if(!app.requestSingleInstanceLock())app.quit();          // nur ein Fenster: zwei gleichzeitig würden sich den Spielstand überschreiben

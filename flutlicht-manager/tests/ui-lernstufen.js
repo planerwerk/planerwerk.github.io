@@ -19,7 +19,7 @@ const evWegLz=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter')&&!(await pg.
 const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);await pg.evaluate(()=>{if(document.querySelector('#ov .ovb .x'))closeOv();});if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();}; /* gesperrte Kacheln tragen aria-disabled und melden nur die Lizenz (K35c W5c3, Prüfung HN2) */
 const scan=async wo=>{const s=await pg.evaluate(()=>__scan());if(s)note(wo+': '+s);const e=await pg.evaluate(()=>__check());if(e.length)note(wo+' Daten: '+e.slice(0,3).join(' | '));};
 let L=await pg.evaluate(()=>S.lizenz);if(!L||!L.an||L.stufe!==1)note('Start: keine Lizenz Teamleiter');
-if(!(await pg.$('.lzchip')))note('Kopfzeile ohne Lizenz');if(await pg.evaluate(()=>!!S.sponsOffers))note('Sponsor nicht vom Verein gewählt');
+if(!(await pg.$('.lzchip')))note('Kopfzeile ohne Lizenz');if(!(await pg.evaluate(()=>!!S.sponsOffers&&!S.spons)))note('Beim Start ist schon ein Sponsor unterschrieben (K35d N56)');
 // Gesperrtes ist sichtbar, aber aus
 await tabClick('Aufstellung');
 if(await pg.$('[data-stil]'))note('Spielstil ist als Teamleiter nicht gesperrt'); /* Schalter seit K35c W5c13 */
