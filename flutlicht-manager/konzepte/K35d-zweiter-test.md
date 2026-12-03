@@ -216,7 +216,7 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - N53: Der Präsident begrüßt dich mit Gesicht und Namen in einem kurzen Gespräch: zwei Wortwechsel mit drei Antworten zum Anklicken, je ±1 Vertrauen. Sein Mund und seine Brauen folgen der Laune. Er nennt nur ungefähr, was er erwartet, das genaue Ziel kommt im Zielgespräch.
 - N54: Der Co-Trainer stellt sich vor: Gesicht, Name, zwei Stärken, eine Schwäche, Qualität, ein Satz „Hey Boss …“. Keine Erklärung der Lizenz.
 - N57: Tour zum Mitmachen (`js/tour.js`), sieben Schritte wie vorgeschlagen. Jeder zeigt mit einem pulsierenden Rahmen und einer Sprechblase auf die Stelle und geht weiter, wenn du dort geklickt hast. Am Zahnrad startet sie neu.
-- Offen in W5d3: N59 für alle übrigen Entscheidungen (Leitlinie 10).
+- ✅ 3.12. spät, N59 für alle übrigen Entscheidungen (vorläufig): Verschwindet ein Ereignis nach deinem Klick (Sponsor, Werbung, Angebote, Abwerben, Karten, Sportgericht, Verlegung …), zeigt ein kurzes Ergebnis mit dem Bild des Ereignisses die Meldungen, die daraus entstanden sind (höchstens drei, ✅ gut, ⚠️ schlecht). Ohne Meldung kommt „Erledigt“ als Einblendung. Bleibt das Ereignis offen (eines von mehreren Angeboten entschieden), erscheint die neueste Meldung als Einblendung. Fenster mit eigenem Ergebnis (Zielgespräch, Angebot als Gespräch, Bauantrag) überdecken es. „Später“ schließt ohne Ergebnis.
 
 ✅ **3.12., W5d4 Zielgespräch neu** (vorläufig, Bildschirmfotos bei 1280×720):
 - Zeitung und Präsident nennen vorher nur ungefähr, was erwartet wird. Die Schlagzeile hat ein Verb (N51: „Brandt soll Holstein Kiel ins gesicherte Mittelfeld führen“). Das Büro zeigt „Ziel: kommt im Zielgespräch“.
