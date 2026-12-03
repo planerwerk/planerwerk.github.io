@@ -9,8 +9,23 @@ let SZ_NR=0; // eindeutige ids der Masken (wie Prüfung IC9)
 function szenenLesen(){const D=RSZ();return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
 function szenenSetzen(v){const D=RSZ();if(!D.stufen[v])return;try{localStorage.setItem(D.schluessel,v);}catch(e){}if(v==='aus')szeneWeg();if(S)render();}
 const szenenDa=()=>typeof SZENEN!=='undefined'&&!!SZENEN&&!!SZENEN.v&&szenenLesen()==='an'&&!(typeof navigator!=='undefined'&&navigator.webdriver); /* unter Testautomatik (Playwright) keine Vollbilder, die Klicks abfangen (Prüfung ID10) */
-// Welche Fassung: fest je Tag und Anlass (Wetter und Blickwinkel aus szenen2), ohne Spielzufall
-function szeneId(name,wahl){if(!szenenDa())return null;const v=SZENEN.v[name];if(!v||!v.length)return null;
+// Wetter des Tages für die Fassungen aus Runde 2 (szenen_bauen.py: erste Ziffer 1 Sonne, 2 Flutlicht, 3 Regen, 4 Schnee, 5 Dämmerung; zweite Ziffer der Blickwinkel).
+// Flutlicht bei Anstoß am Abend (Pokal, Relegation und Supercup ohne Uhrzeit gelten als Abendspiel; von April bis September erst ab 20 Uhr, davor Abendsonne),
+// Schnee nur von November bis Februar, Regen im Herbst und Winter öfter, Dämmerung am späten Nachmittag im Winterhalbjahr.
+// Fest je Tag, damit Anpfiff, Tor und Abpfiff zusammenpassen; kein Spielzufall (hash32).
+function szeneWetter(){try{if(!S)return 1;const W=RSZ().wetter||{},mo=datumVon(S.tag).getUTCMonth()+1,winter=mo>=11||mo<=2,halb=mo>=10||mo<=3,
+    e=typeof meinSpiel==='function'?meinSpiel(S.tag):null,min=e?(e.min!=null?e.min:e.art==='liga'?null:20*60+45):null,r=hash32(['wetter',S.seed,S.season,S.tag].join('|'))%100;
+  if(min!=null&&min>=(halb?W.flutlichtAb:W.flutlichtSommerAb))return 2;
+  if(min!=null&&!halb&&min>=W.flutlichtAb)return 5; /* Sommerabend: Abendsonne statt Flutlicht */
+  if(winter&&r<W.schnee)return 4;
+  if(r>=100-(halb?W.regenWinter:W.regen))return 3;
+  if(min!=null&&halb&&(min>=W.daemmerungAb||(winter&&min>=W.daemmerungWinterAb&&r%2)))return 5;
+  return 1;}catch(e){return 1;}}
+// Welche Fassung: fest je Tag und Anlass, ohne Spielzufall. Gibt es Runde 2, fällt die Grundfassung aus Runde 1 weg (dort trugen Vorstand, Presse, Kiosk und Abschied
+// fälschlich magenta). Szenen mit Wetter (draußen) nehmen eine Fassung zum Wetter des Tages, der Blickwinkel wechselt.
+function szeneId(name,wahl){if(!szenenDa())return null;let v=SZENEN.v[name];if(!v||!v.length)return null;
+  const r2=v.filter(x=>x);if(r2.length)v=r2;
+  if(v.some(x=>+x[0]>=3)){const w=String(szeneWetter()),m=v.filter(x=>x[0]===w);if(m.length)v=m;}
   const i=hash32(['szene',S?S.seed:0,S?S.season:0,S?S.tag:0,name,wahl||''].join('|'))%v.length;return v[i]?`${name}_${v[i]}`:name;}
 // Das Bild als SVG: Vereinsfarbe unter der Maske, darüber Schatten und Bild
 function szeneSvg(name,id,farbe,klasse){const[w,h]=(SZENEN.gr&&SZENEN.gr[name])||[1280,720],src=`${SZENEN.pfad||'bilder/szenen/'}${id}.webp`,mid='szm-'+id+'-'+(++SZ_NR),
@@ -55,8 +70,8 @@ function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
 // danach startet das Spiel erst, wenn die Szene zu ist (ID1).
 function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
   if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach});
-  const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null,nacht=!!(e&&e.min!=null&&e.min>=17*60+30);
-  return szeneZeigen(nacht?'szene_stadion_nacht':'szene_stadion_tag',{text:'Heimspiel',danach});}
+  const w=szeneWetter(); /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
+  return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':'szene_stadion_tag',{text:'Heimspiel',danach});}
 // Neuzugang: einmal je Woche, mit Namen
 function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
 // Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)
@@ -65,4 +80,5 @@ function pkKopfbild(){const k=szeneKopf('szene_presse_pk','sz-kopf');return k?`<
 function szeneStudio(bildHtml,titel){const w=hash32(['studio',S?S.seed:0,S?S.tag:0].join('|'))%2?'szene_news_studio_w':'szene_news_studio_m',k=szeneKopf(w,'sz-kopf');
   return k?`<div class="sz-kopf-rahmen sz-studio">${k}<div class="sz-schirm"><span class="sz-schirm-bild" aria-hidden="true">${bildHtml||''}</span><b>${esc(titel||'')}</b></div></div>`:'';}
 // Winterpause: einmal, wenn der Tag über den Beginn der Winterpause springt (fenster.js weiterUI)
-function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});}
+function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});
+  else{const A=typeof auftaktTag==='function'?auftaktTag(myT()):null;if(A!=null&&t0<A&&S.tag>=A)szeneZeigen('szene_training',{text:'Trainingsauftakt',immer:true});}} /* Training als kurze Überblendung zum Auftakt, die Trainingsseite hat keinen Platz für ein Kopfbild */

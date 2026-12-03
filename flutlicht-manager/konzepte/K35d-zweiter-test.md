@@ -562,7 +562,7 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
 - **Teil 2 (3.12., popolupo):** Tor im Live-Spiel (1,1 Sekunden, nur eigene Tore), Anpfiff eines Heimspiels im Live-Spiel (Stadion bei Tag oder Nacht nach der Anstoßzeit, sonst der Bus), Neuzugang mit Namen, Pressekonferenz mit Saal als Kopfbild und deinem Gesicht am Pult.
 - **Teil 3 (3.12. abends):** Ereigniskarte im Fenster mit dem Nachrichtenstudio als Kopfbild (Sprecherin oder Sprecher fest je Tag), Bild und Titel der Karte auf dem Bildschirm rechts; Winterpause (`szene_stadion_winter`, wenn der Tag über den Beginn springt) und Sommerpause (`szene_sommerpause` beim Knopf) als Vollbild.
 - **Noch offen:**
-  - Training als Kopfbild (die Trainingsseite ist schon voll, vorläufig weggelassen).
+  - ~~Training als Kopfbild~~: Die Trainingsseite ist voll, darum kommt `szene_training` als kurze Überblendung zum Trainingsauftakt (siehe 8.3).
   - Videos (`szenen_video.jsonl`), wenn sie da sind.
 
 ### 8.2 Die Bilder des Nutzers sind im Spiel (3.12.2026 abends, popolupo)
@@ -573,3 +573,19 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
 - **Die Listen** `daten/gesichter.js` und `daten/szenen.js` schreibt `flutlicht-tools/bilderliste.pl` aus den Ordnern: 152 Schlüssel, 190 Spielerbilder, 240 Trainerbilder, 31 Szenen. Neue Bilder: in den Ordner legen, Skript laufen lassen.
 - **Geprüft:** Kader von Dortmund (gelbe Trikots mit Wappen, jeder Spieler mit eigenem Gesicht), Sieg-Szene in Freiburg-Rot.
 - **Gesehen:** Der Hintergrund der Gesichter bleibt hellblau (nicht freigestellt), das passt zur Karte. Runde 1 der Szenen färbt auch die versehentlich magentafarbenen Dinge (Vorstand, Presse) in die Vereinsfarbe, das ersetzt Runde 2.
+
+### 8.3 Szenen Runde 2 mit Wetter (3.12.2026 abends, popolupo)
+
+- **Da:** 475 Fassungen (Commit d5a16e4), zusammen 506 Szenenbilder. Endung `_{Wetter}{Winkel}`:
+  - Draußen (Sieg, Niederlage, Unentschieden, Tor, Fans, Training, Aufstieg, Bus, Reporter): Wetter 1 Sonne, 2 Flutlicht, 3 Regen, 4 Schnee, 5 Dämmerung, je fünf Blickwinkel.
+  - Drinnen: 1 und 2 sind nur zwei Fassungen je Blickwinkel.
+- **Runde 1 fällt weg**, sobald es Runde 2 gibt. Dort trugen Vorstand, Presse, Kiosk und Abschied fälschlich magenta.
+- **Wetter des Tages** (`szeneWetter`, fest je Tag, kein Spielzufall), damit Anpfiff, Tor und Abpfiff zusammenpassen:
+  - Flutlicht bei Anstoß ab 18 Uhr, von April bis September erst ab 20 Uhr (davor Abendsonne). Pokal, Relegation und Supercup ohne Uhrzeit gelten als Abendspiel.
+  - Schnee nur von November bis Februar (30 % der Tage), Regen im Winterhalbjahr 25 %, sonst 12 %.
+  - Dämmerung am späten Nachmittag im Winterhalbjahr.
+  - Werte in `REGELN.darstellung.szenen.wetter`.
+- **Anpfiff zu Hause:** bei Flutlicht das Stadion bei Nacht, bei Schnee das Stadion im Winter, sonst bei Tag.
+- **Trainingsauftakt:** `szene_training` als kurze Überblendung, einmal je Saison.
+- **Geprüft** im Browser über eine ganze Saison: 217 Tage Sonne, 18 Flutlicht, 58 Regen, 40 Schnee, 4 Dämmerung. Abendspiele im Winter mit Flutlicht. Sieg-Szene in Dortmund-Gelb.
+- **Gesehen:** Manche Fassungen zeigen das Wetter nicht. Beispiel: `szene_sieg_jubel_44` soll Schnee zeigen, ist aber sonnig. ComfyUI hat den Wetterteil des Prompts überhört. Bei einer Runde 3 hilft das Wetter vorn im Prompt oder ein höheres Gewicht, etwa `(light snow falling:1.3)`.

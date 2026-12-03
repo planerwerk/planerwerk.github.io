@@ -290,6 +290,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Szenen Runde 2 mit Wetter (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge der 475 Szenenbilder vom Planer (d5a16e4). `daten/szenen.js` neu aus dem Ordner (31 Szenen, 506 Bilder).
+- `js/szenen.js`:
+  - `szeneWetter`: Wetter des Tages aus Anstoßzeit, Monat und hash32.
+  - `szeneId`: Runde 2 statt Runde 1, Fassung passend zum Wetter.
+  - Anpfiff zu Hause bei Schnee im Winterstadion.
+  - Trainingsauftakt als Szene.
+- `daten/regeln.js`: `darstellung.szenen.wetter`.
+- Im Browser über eine Saison geprüft, **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Prüfung ID behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/szenen.js` (`danach`, Fokus, Fehler abfangen, nur Browser ohne Automatik, Live mit Gesamtergebnis, Relegation, Auswärtsbus), `js/live.js`, `js/fenster.js` (Entlassung einmal je Tag, Konfetti und Lampe danach, `htmlOhneNr`), `js/ereignisse.js`, `js/saison.js`, `js/gesichter.js` (Maske aus zwei Kanälen, `st` wie Streifen bei alten Listen, `gesichtNaehe`, Frauen ohne Bart und Glatze), `js/stab.js`, `js/karten.js`, `js/start.js`, `daten/regeln.js`, `konzepte/comfy/gesichter_webp.py` und `szenen_webp.py` (`st`, Magenta enger), `tests/gesichter-bild.js`. Im Browser geprüft, **Node-Tests nicht gelaufen.**
