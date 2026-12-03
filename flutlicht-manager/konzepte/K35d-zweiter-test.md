@@ -263,6 +263,8 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - N49: Schwierigkeit als Bildkarten mit Bällen (Mitwachsend mit Kurve), Einstieg mit Leiter und offenem Schloss, je ein kurzer Satz; die Folgen stehen im Hinweis.
 - N50: Der letzte Knopf heißt „Anpfiff!“, mit Pfeife.
 
+✅ **3.12., W5d1 Teil 1, Startbildschirm (N44, N45 ohne Video, N50)** (vorläufig, Bildschirmfoto bei 1280×720): Das Stadion bei Nacht steht groß mit dem Logo darüber, leichter Nebel zieht durchs Flutlicht (aus bei „weniger Bewegung“). Darunter drei große Knöpfe: Weiterspielen (mit Spielstand), Neue Karriere, Spielstand laden (klappt Datei und Code auf). Der Text über die Datenquellen steht unter „Über das Spiel“ am Zahnrad. **Offen:** das Intro-Video. Es kommt, sobald die Szenen aus ComfyUI da sind (Prompts §4); dann läuft es einmal vor dem Startbildschirm, ist überspringbar und am Zahnrad abschaltbar.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).

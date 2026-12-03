@@ -942,3 +942,22 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-bk{font-size:28px;line-height:1.1;letter-spacing:-4px}
 .pfeife{width:34px;height:22px;vertical-align:-4px;margin-right:4px}
 @media (max-width:640px){.ein-namen{grid-template-columns:1fr auto}.ein-aussehen{grid-template-columns:1fr;justify-items:center}}
+/* Startbildschirm (K35d W5d1): Stadion groß mit Logo, Nebel im Flutlicht, drei große Knöpfe */
+.start-neu{max-width:980px;margin-top:3vh;gap:14px}
+.start-held{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--kante);box-shadow:0 6px 0 var(--kante)}
+.start-held .stadion{border:none;border-radius:0}
+.start-nebel{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 30% at 30% 55%,rgba(255,231,163,.10),transparent 70%),radial-gradient(ellipse 35% 25% at 70% 60%,rgba(255,231,163,.08),transparent 70%);animation:startNebel 18s ease-in-out infinite alternate}
+@keyframes startNebel{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@media (prefers-reduced-motion:reduce){.start-nebel{animation:none}}
+.start-titel{position:absolute;left:28px;bottom:22px;right:28px;pointer-events:none}
+.start-titel .logo{color:#fff;font-size:clamp(40px,7.5vw,84px);text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.start-titel .logo span{color:#ffc83d}
+.start-titel .leitspruch{color:#eef2f8;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.start-neu .start-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.start-k{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:900;min-height:64px;padding:10px 18px;border-radius:14px}
+.start-k>span{font-size:26px}
+.start-laden>summary.start-k{list-style:none;cursor:pointer;background:var(--turf);border:3px solid var(--kante);box-shadow:0 4px 0 var(--kante);color:var(--chalk)}
+.start-laden>summary::-webkit-details-marker{display:none}
+.start-laden[open]{grid-column:1/-1}
+.start-laden .card{margin-top:10px}
+.start-neu .tagline{text-align:center}

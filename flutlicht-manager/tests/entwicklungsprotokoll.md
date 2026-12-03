@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d1 Teil 1 Startbildschirm (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/start.js`: `renderStart` neu (`.start-held`, `.start-k`, `details.start-laden` mit „Spielstand laden“ wie bisher für `ui-sicherung`), `ueberDasSpiel` in den Einstellungen (`js/fenster.js`). **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HW behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/vorstand.js`: `z.ziel` nur bei offenem Gespräch verschieben, mit Grenze. `js/ansichten.js`: feste `id`s an allen Knöpfen des Markts und des Stadions, Beobachtungsliste ohne Filter, Liste mit Namensknöpfen, keine eigene Akte, `darf` mit Aufgabe erst in `trBieten`. `js/live.js`: Sichern nachholen (`L.sichernOffen`). **Tests nicht gelaufen.**
