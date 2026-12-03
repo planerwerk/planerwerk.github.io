@@ -103,7 +103,7 @@ function dkMitglieder(t){const D=RFS.dauerkarten,k=t?kapOhneBau(t):0;return k>0?
 // Dauerkarten-Aktion (K25c): in dieser Saison gestartet, mit der Abnutzung aus K25a
 const dkKampagne=()=>{const M=S.mk,e=M&&M.s===S.season&&M.k&&M.k.dauerkarten,C=RMK.kampagnen.dauerkarten;return e&&e.n&&C?C.dauerkarten*(e.w||1):0;};
 function dkVerkauf(t){const r=dkRabatt(),n=Math.round(t.cap*dkAnteil(t,r));S.dk={s:S.season,tid:S.my,r,n,p:t.price};
-  news(`Dauerkarten: ${n.toLocaleString('de-DE')} verkauft (${Math.round(r*100)} % Rabatt). Die Inhaber zahlen in jedem Ligaheimspiel, auch wenn weniger kommen.`,'');return S.dk;}
+  news(`Dauerkarten: ${n.toLocaleString('de-DE')} verkauft (${Math.round(r*100)} % Rabatt). Das Geld kommt verteilt auf die Heimspiele, egal wie viele dann wirklich da sind.`,'');return S.dk;}
 // Fanstimmung, Baustein Preise (fans.js fanBausteine): mehr Rabatt als der Standard freut die Fans, weniger ärgert sie. Nur dein Verein.
 function dkFans(t){if(!t||t.id!==S.my)return 0;const D=RFS.dauerkarten;return D.fans*(dkRabatt()-D.rabatt)*10;}
 function dkRabattSetzen(r){const D=RFS.dauerkarten;if(!darf('preise')||!D.stufen.includes(r)||dkAktuell())return;S.dk={s:S.season,tid:S.my,r};save();render();}
@@ -118,5 +118,5 @@ function dauerkartenText(t){const D=RFS.dauerkarten,d=dkAktuell(),pct=x=>Math.ro
 // Ab dem zweiten Vorfall ein Zuschlag in Höhe der Strafe × zuschlag (basis: Grundwert der 3. Liga, nach Liga wie das Kartengeld), ab dem ausschlussAb-ten
 // ein Teilausschluss beim nächsten Heimspiel in Liga oder Pokal (S.ausschluss, in heimspielEinnahmen). Ohne Zufall, ohne Halt.
 function zuschauerVorfall(basis){const Z=RD.zuschauer,heute=absTag(S.tag),l=(S.zv||[]).filter(x=>x&&x.tid===S.my&&heute-x.a<Z.tage);l.push({tid:S.my,a:heute});S.zv=l;const n=l.length;if(n<2)return;
-  const b=kartenGeld((basis||0)*Z.zuschlag);if(b>0){money('Strafen',-b);news(`Wiederholungstäter: das ${n}. Zuschauer-Vergehen in zwölf Monaten. Das Sportgericht erhöht die Strafe um ${fmt(b)}.`,'bad');}
-  if(n>=Z.ausschlussAb){S.ausschluss={tid:S.my,anteil:Z.block};news(`Teilausschluss: Beim nächsten Heimspiel in Liga oder Pokal bleibt ein Block leer (${Math.round(Z.block*100)} % der Plätze).`,'bad');}}
+  const b=kartenGeld((basis||0)*Z.zuschlag);if(b>0){money('Strafen',-b);news(`Schon zum ${n}. Mal in zwölf Monaten haben Fans Ärger gemacht. Das Sportgericht erhöht die Strafe um ${fmt(b)}.`,'bad');}
+  if(n>=Z.ausschlussAb){S.ausschluss={tid:S.my,anteil:Z.block};news(`Strafe für die Fans: Beim nächsten Heimspiel in Liga oder Pokal bleibt ein Block leer (${Math.round(Z.block*100)} % der Plätze).`,'bad');}}

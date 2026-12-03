@@ -1,7 +1,7 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
 function ov(h){if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
-  erklaerungenFalten(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
+  erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){ovEl.innerHTML='';}
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
 // el.__h hält den zuletzt gesetzten Quelltext, denn innerHTML liest sich anders zurück (aus disabled wird disabled="").
@@ -19,6 +19,13 @@ function erklaerungenFalten(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof
 // Steht die Überschrift in einem Raster oder einer Spalte (grid, flex nach unten), käme das ⓘ in eine eigene Zeile: dann beide in eine Kopfzeile (div.erkl-kopf)
 function erklKopf(h){const par=h.parentElement;if(!par||typeof getComputedStyle!=='function'||par.classList.contains('erkl-kopf'))return;const cs=getComputedStyle(par),d=cs.display||'';
   if(!(/grid/.test(d)||(/flex/.test(d)&&/column/.test(cs.flexDirection||''))))return;const w=document.createElement('div');w.className='erkl-kopf';const i=h.nextElementSibling;h.before(w);w.appendChild(h);if(i)w.appendChild(i);}
+// Fachwörter (daten/begriffe.js): beim ersten Auftreten im Bereich ein ⓘ dahinter, als ganzes Wort; nicht in Überschriften, Knöpfen, Feldern, Bildern oder schon gesetzten Hinweisen
+function begriffeMarkieren(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof BEGRIFFE==='undefined'||typeof document==='undefined'||!document.createTreeWalker||typeof NodeFilter==='undefined')return;
+  const aus='h1,h2,h3,h4,button,a,label,select,option,textarea,input,svg,script,style,.erkl-i,#tip,[data-keinbegriff]';
+  BEGRIFFE.forEach(([w,satz])=>{const re=new RegExp('(^|[^0-9A-Za-zÄÖÜäöüß])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![0-9A-Za-zÄÖÜäöüß-])');
+    const tw=document.createTreeWalker(wurzel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue&&n.nodeValue.includes(w)&&!(n.parentElement&&n.parentElement.closest(aus))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+    let n;while((n=tw.nextNode())){const m=re.exec(n.nodeValue);if(!m)continue;const ende=m.index+m[1].length+m[2].length,rest=n.splitText(ende),s=document.createElement('span');
+      s.className='erkl-i begriff';s.tabIndex=0;s.setAttribute('role','note');s.setAttribute('data-tip',`${w}: ${satz}`);s.setAttribute('aria-label',`${w}: ${satz}`);s.textContent='ⓘ';rest.parentNode.insertBefore(s,rest);break;}});}
 // Hinweis des ⓘ als schwebendes Feld über allem (Spalten mit eigenem Scrollen würden ein ::after abschneiden), beim Überfahren und mit der Tastatur
 (function(){if(typeof document==='undefined'||!document.addEventListener||!document.createElement)return;let tip=null;
   const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.erkl-i');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
@@ -28,7 +35,7 @@ function erklKopf(h){const par=h.parentElement;if(!par||typeof getComputedStyle!
   document.addEventListener('mouseover',zeigen);document.addEventListener('focusin',zeigen);document.addEventListener('mouseout',weg);document.addEventListener('focusout',weg);})();
 // Wahl als Knöpfe statt Auswahlliste (Lauf 37, T37.7, K35c N21): [Wert, Text, gewählt, Hinweis]; gewählt ist gelb
 const kartenWahl=(label,kz,items,klick)=>`<div class="pk-wahl"><small>${esc(label)}</small><div class="tm-chips" role="group" aria-label="${esc(label)}">${items.map(([v,txt,an,tip])=>`<button type="button" class="tm-chip" id="pk-${kz}-${v||'x'}" aria-pressed="${!!an}" onclick="${klick(v)}"${tip?` title="${esc(tip)}"`:''}>${esc(txt)}</button>`).join('')}</div></div>`;
-function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);if(!drin)return;
+function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);begriffeMarkieren(el);if(!drin)return;
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
@@ -292,7 +299,7 @@ function saveDatei(){if(!S)return;let j;try{j=JSON.stringify(S);}catch(e){toast(
 // (REGELN.spielstand.sicherungSchluessel), nicht im Spielstand, mit Seed und Trainername, damit eine alte Karriere eine neue nicht stumm schaltet (Prüfung GK4).
 // Wirft der Browser-Speicher einen Fehler, kommt die Erinnerung erst recht (GK7). In der Simulation (Ersatz-Speicher, leer) kommt sie jede Saison, ohne Zufall.
 function sicherungErinnern(){if(APP_SPEICHER())return; /* in der Windows-App liegt der Spielstand ohnehin als Datei */let z=null;try{z=JSON.parse(localStorage.getItem(REGELN.spielstand.sicherungSchluessel)||'null');}catch(e){z=null;}
-  if(z&&z.s>=S.season&&z.seed===S.seed&&z.mgr===S.mgr)return;news('Saisonende: Sichere deinen Spielstand als Datei (Diskette oben rechts, „Als Datei sichern“). Im Browser kann er verloren gehen, die Windows-App speichert ihn ohnehin als Datei.');}
+  if(z&&z.s>=S.season&&z.seed===S.seed&&z.mgr===S.mgr)return;news(`Saisonende: Sichere deinen Spielstand als Datei (Diskette oben rechts, „Als Datei sichern“).${typeof APP_SPEICHER==='function'&&APP_SPEICHER()?'':' Im Browser kann er verloren gehen.'}`); /* in der Windows-App ohne den Browser-Satz (K35d-texte §4) */}
 function sicherungMerken(){try{localStorage.setItem(REGELN.spielstand.sicherungSchluessel,JSON.stringify({s:S.season,tag:S.tag,seed:S.seed,mgr:S.mgr}));}catch(e){}}
 function ladeDatei(f){if(!f)return;const r=new FileReader();r.onerror=()=>toast('Die Datei ließ sich nicht lesen.');r.onload=()=>importSave(String(r.result||''));r.readAsText(f);}
 // ---------- Darstellung (K35b §13.3, Welle 5b): je Gerät im Browser, nicht im Spielstand ----------

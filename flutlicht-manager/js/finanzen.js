@@ -36,7 +36,7 @@ function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,
   if(M){let ein=0,aus=0,inv=0;for(const k of new Set([...Object.keys(fin),...Object.keys(M.fin)])){const v=(fin[k]||0)-(M.fin[k]||0);if(FIN_EINLAGE.includes(k))inv+=v;else if(v>0)ein+=v;else aus+=v;} /* Einlage getrennt (GR2) */
     const k=kreditNetto()-(M.k||0),prog=finPrognose(false),R0=-kreditRahmen(t),bald=t.cash+saldoJeSpiel()*restSpiele(S.tag+RFP.warnMonate*RFP.monatTage)+tvOffen(t,S.tag+RFP.warnMonate*RFP.monatTage)-festeZahlungen(RFP.warnMonate);
     (S.finV=S.finV||[]).push(Object.assign({mo:M.mo,ein,aus,saldo:ein+aus,k,cash:t.cash,prog},inv?{inv}:{})); // inv: Einlage des Investors im Monat (Prüfung GS4), sonst fehlt das Feld
-    const warn=bald<R0?` Achtung: Nach der Prognose fällt der Kontostand in den nächsten drei Monaten unter den Kreditrahmen (${fmt(R0)}). Dann droht die Insolvenz.`:'';
+    const warn=bald<R0?` Achtung: Voraussichtlich fällt der Kontostand in den nächsten drei Monaten unter den Kreditrahmen (${fmt(R0)}). Dann droht die Pleite.`:'';
     news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Saldo ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
   S.finM={s:S.season,mo,fin:Object.assign({},fin),cash:t.cash,k:kreditNetto()};if(!ohneZahlungen){monatsRaten();instandhaltung();}} // Instandhaltung der Bauten (K26 §5.1)
 // Saisonwechsel (saison.js newSeasonLauf, nach S.fin={}): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
@@ -50,15 +50,15 @@ function insolvenzPruefen(){const t=myT(),L=lzpS(),I=RFP.insolvenz;if(L.unter!=n
   if(stufe().goenner){S.trust=clamp(S.trust+(stufe().goennerVertrauen||0),0,100);money('Schuldenschnitt',-t.cash);
     news(`Ein Gönner rettet ${t.name}: Er übernimmt die Schulden, bevor es zur Insolvenz kommt. Kein Punktabzug, aber der Vorstand erwartet, dass das nicht wieder vorkommt.`,'bad');return;}
   const A=S.abzug||(S.abzug={}),a=A[s]||(A[s]={});a[S.my]=(a[S.my]||0)+I.punkte;S.trust=clamp(S.trust+I.vertrauen,0,100);money('Schuldenschnitt',-t.cash);
-  news(`Insolvenz: ${t.name} ist zahlungsunfähig. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}, die Gläubiger verzichten auf die Schulden, der Kredit bleibt. Der Vorstand ist entsetzt.`,'bad');}
+  news(`Pleite: ${t.name} kann seine Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf, der Kredit bleibt. Der Vorstand ist entsetzt.`,'bad');}
 // Saison des Punktabzugs: die laufende, nach dem letzten Spieltag der eigenen Liga die nächste (ER1, ES1)
 const insolvenzSaison=t=>ligaFertig(t.lg)?S.season+1:S.season;
 // Lizenzprüfung (1. März): Liquidität am Ende der nächsten Saison nach der Prognose. Liquidität = Kontostand + nicht genutzter Kreditrahmen.
 const liquiditaet=c=>c+Math.max(0,kreditRahmen(myT())-(S.loan||0));
 function lizenzPruefung(){const L=lzpS(),p=finPrognose(true),liq=liquiditaet(p);L.s=S.season;L.geprueft=0;
-  if(liq>=0){L.fehlt=0;news(`Lizenzprüfung für ${stSaison(S.season+1)}: ohne Auflagen. Prognose zum Ende der nächsten Saison ${fmt(p)}.`,'good');return;}
+  if(liq>=0){L.fehlt=0;news(`Die Liga prüft das Geld für ${stSaison(S.season+1)}: alles in Ordnung. Am Ende der nächsten Saison voraussichtlich ${fmt(p)}.`,'good');return;}
   L.fehlt=Math.round(-liq);S.trust=clamp(S.trust+RFP.auflage,0,100);
-  news(`Lizenzprüfung für ${stSaison(S.season+1)}: Auflagen. Nach der Prognose fehlen am Ende der nächsten Saison ${fmt(L.fehlt)}. Nachweis bis 31. Mai: Spieler verkaufen oder Kosten senken. Sonst gibt es in der nächsten Saison eine Transfersperre.`,'bad');}
+  news(`Die Liga prüft das Geld für ${stSaison(S.season+1)}: Am Ende der nächsten Saison fehlen voraussichtlich ${fmt(L.fehlt)}. Bis 31. Mai musst du Spieler verkaufen oder sparen, sonst darfst du nächste Saison niemanden kaufen.`,'bad');}
 // Nachweis (31. Mai, sonst spätestens beim Saisonwechsel): Fehlt noch Geld, Transfersperre für die nächste Saison
 function lizenzNachweis(){const L=S.lzp;if(!L||L.s!==S.season||!L.fehlt||L.geprueft)return;L.geprueft=1;const liq=liquiditaet(finPrognose(true));
   if(liq>=0){L.fehlt=0;news('Lizenz: Die Auflagen sind erfüllt.','good');return;}
@@ -106,7 +106,7 @@ function kiPokalSpiel(r,runde){[r.h,r.a].forEach(id=>{if(id===S.my||id>=1000)ret
 function kiInsolvenzPruefen(){if(S.phase!=='play')return;const I=RFP.insolvenz;
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;if(t.cash+tvHeute(t)>=-kreditRahmen(t)){if(t.fu)t.fu=0;return;}t.fu=(t.fu||0)+1;if(t.fu<I.monate||t.fins===S.season)return;
     const s=insolvenzSaison(t);t.fu=0;t.fins=s;const A=S.abzug||(S.abzug={}),a=A[s]||(A[s]={});a[t.id]=(a[t.id]||0)+I.punkte;t.cash=0; /* nach dem letzten Spieltag Abzug in der neuen Saison (ER1, ES1) */
-    news(`Insolvenz: ${t.name} ist zahlungsunfähig. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}, die Gläubiger verzichten auf die Schulden.`,'');});}
+    news(`Pleite: ${t.name} kann seine Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf.`,'');});}
 // Jahresabschluss der Computer-Vereine (K31 §3.3, Lauf 26, vorläufig): Was nach dem Bauen im Sommer über der Rücklage liegt (ueberschuss.ruecklage × erwartete Jahreseinnahmen),
 // steckt der Vorstand zum Anteil ueberschuss.anteil in Dinge außerhalb des Kaders: Schulden, Gelände, Nachwuchszentrum, andere Abteilungen. Das Geld verlässt die Ligen.
 // Grund: Verkäufe ins Ausland, Europapokal und Pokal bringen Geld, das kein Bedarf ausgibt. Auch mit den Käufen im Ausland (K32 §7) wuchsen die Konten in zehn Saisons
@@ -122,7 +122,7 @@ function kiInvestorSaison(){const I=RF.investor,K=I&&I.ki;if(!I||!I.an||!K)retur
     if(mix32(hash32(['investorKI',S.seed,S.season,t.id].join('|')),1)/4294967296>=K.chance)return; /* nachgemischt, sonst kamen die Angebote gebündelt (Prüfung GU1, wie FX1) */
     const e=erwarteteEinnahmen(t),a=t.cash<e*K.knapp?I.max:t.cash<e*K.mittel?K.klein:0;if(!a){t.invSp=S.season+K.sperre+1;return;} /* invSp: erste Saison mit neuem Angebot, also sperre Saisons Ruhe (GU3) */
     const geld=investorPreis({wert:I.bewertung*e},a);t.cash+=geld;t.invA=a;t.invS=S.season;fanAnlass(t,'fanD',I.fans*a/I.max);
-    if(t.lg<=2)news(`Investor bei ${t.name}: ${Math.round(a*100)} % der Anteile für ${fmt(geld)}. Die Mehrheit bleibt nach 50+1 beim Verein.`,'');});}
+    if(t.lg<=2)news(`Investor bei ${t.name}: ${Math.round(a*100)} % der Anteile für ${fmt(geld)}. Die Mehrheit bleibt beim Verein (50+1-Regel).`,'');});}
 // Anspruch eines Computer-Vereins mit mitredendem Investor an Neuzugänge (L4b)
 const investorNiveau=t=>t&&t.id!==S.my&&investorRedetMit(t)&&RF.investor.ki?RF.investor.ki.niveau:0;
 
@@ -139,7 +139,7 @@ function kiLiquiditaet(t,tab){const n=(S.fx[t.lg]||[]).length||34,r=(tab&&tab[t.
 // Ohne Gespräch und ohne Zufall. Gilt nicht für deinen Verein, der hat seine eigene Prüfung (lizenzPruefung).
 function kiLizenzPruefen(nachweis){const tab={},me=S.teams[S.my];LIGEN.forEach(lg=>tab[lg]=table(lg));
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const neg=kiLiquiditaet(t,tab)<0;if(!nachweis){t.lzA=neg?S.season:null;return;}
-    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${t.name} bekommt eine Transfersperre für die nächste Saison (Liquidität nicht nachgewiesen).`,'');}});}
+    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${t.name} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
 // Gesperrt in dieser Saison: kein Kauf, keine Leihe, keine Angebote für deine Spieler, kein Mitbieter (computer.js kiMarkt, ablauf.js market, transfers.js konkurrenzKauf)
 const kiTransferSperre=t=>!!t&&t.id!==S.my&&t.lzSperre!=null&&t.lzSperre>=S.season; // schon ab dem 31. Mai (Prüfung DF2), sonst kamen im Juni noch Angebote
 

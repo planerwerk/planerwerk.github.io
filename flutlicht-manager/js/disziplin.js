@@ -48,7 +48,7 @@ function disziplinNachSpiel(r){const wb=wbVon(r),D=RD,G=D.gelbsperre[wb],mein=id
     p.vg=[...(p.vg||[]).filter(t=>absTag(tag)-t<=D.rot.wiederholungTage),absTag(tag)];
     const o=e.opfer!=null?PIX.get(e.opfer):null,folge=!!(o&&o.vl&&o.vl.t>=D.rot.verletzungAbTagen); // Verletzungsfolge beim Gegner (K09 §5.2, K10)
     S.verfahrenId=(S.verfahrenId||0)+1;(S.verfahren=S.verfahren||[]).push({id:S.verfahrenId,pid:p.id,team:p.team,wb,art:e.art||'grob',tag,antragAm:tag+riA(D.verfahren.antragTage),stand:'offen',gesessen:0,vor,folge});
-    if(mein(e.p))news(`Rote Karte für ${p.n} (${VERGEHEN[e.art||'grob']}): vorläufig gesperrt. Der Kontrollausschuss beantragt in ein bis zwei Tagen eine Strafe.`,'bad');});}
+    if(mein(e.p))news(`Rote Karte für ${p.n} (${VERGEHEN[e.art||'grob']}): vorläufig gesperrt. In ein bis zwei Tagen sagt der DFB, wie lange er gesperrt ist.`,'bad');});}
 const schwerer=(a,b)=>{const o=['notbremse','grob','unsportlich','taetlichkeit','schwer'];return o.indexOf(b)>o.indexOf(a)?b:a;};
 
 // Sperren absitzen: wbs enthält "Verein:Wettbewerb" für jedes heutige Spiel. Während eines Verfahrens bleibt die vorläufige Sperre stehen.

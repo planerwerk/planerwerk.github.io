@@ -24,7 +24,7 @@ function mannschaftsfoto(t,d){const st=statS(),l=st.foto||(st.foto=[]),sq=squad(
   l.push({s:S.season,tid:t.id,tag:d,ids:sq.map(p=>p.id),n:sq.map(p=>p.n)});if(l.length>RVB.fotos)l.splice(0,l.length-RVB.fotos);}
 // Neuzugang nach dem Foto (taktik.js neuzugang): kleine Meldung, einmal je Spieler (K12b §8)
 function fotoNachzuegler(p){const l=S.stat&&S.stat.foto,f=l&&l[l.length-1];if(!f||f.s!==S.season||f.tid!==S.my||S.tag<f.tag||S.tag-f.tag>RVB.fotoNachTage||f.ids.includes(p.id)||(f.nach||[]).includes(p.id))return;
-  (f.nach=f.nach||[]).push(p.id);news(`${p.n} fehlt auf dem Mannschaftsfoto. Für die Autogrammkarten wird er nachträglich hineinretuschiert.`);}
+  (f.nach=f.nach||[]).push(p.id);news(`${p.n} fehlt auf dem Mannschaftsfoto. Für die Autogrammkarten wird er nachträglich ins Foto gesetzt.`);}
 
 // ---------- Liste „Vor dem Saisonstart“ (K12b §5.1) ----------
 function vorbereitungAktiv(){if(S.phase!=='play'||!S.plan)return false;const d=ersterPflichttag(S.my);return d!=null&&S.tag<=d&&(S.gespielt==null||S.gespielt<d);}

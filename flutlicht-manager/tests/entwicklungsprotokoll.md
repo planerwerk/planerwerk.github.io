@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d7 Texte nach K35d-texte (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ersetzungen aus §3 bis §6 in `daten/presse.js`, `daten/karten.js`, `daten/regeln.js` und 13 Dateien unter `js/`; Stand in `konzepte/K35d-texte.md` §9. `tests/abwerben.js` Nr. 6 vergleicht mit „Letzter Transfertag“.
+- Neu `daten/begriffe.js` (in `index.html` nach `daten/texte.js`), `begriffeMarkieren` in `js/fenster.js`, aufgerufen nach `erklaerungenFalten` in `render`, `ov` und `fensterInhaltSetzen`. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Lauf 37, T37.1 bis T37.6 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **T37.1:** „Nein danke“ hat die id `ag-nein`. `ui-zugang`, `ui-zwei-saisons` und `ui-lernstufen` wählen es, beenden die Tour, leeren `S.auf`; `tabClick` schließt auch Fenster mit `.ag-kopf` (Meldungen, Ereignisse, Ergebnis).

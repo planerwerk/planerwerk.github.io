@@ -79,7 +79,7 @@ function werbungSaisonende(sm){const Z=RF.werbung.zufriedenheit,t=myT(),me=S.my;
 // Skandal (K24 §5.4, K24b): zum Saisonwechsel je umstrittenem Vertrag mit 5 %, eigener Strom. Fans −10, danach darfst du kostenlos kündigen.
 function werbSkandale(){const U=RF.werbung.umstritten;werbFlaechenAlle().forEach(f=>{const c=werbVertrag(f);if(!istUmstritten(c)||c.skandal)return;
   if(!mitStrom(strom('werbSkandal',S.season,f),()=>R()<U.skandal))return;c.skandal=1;fanAnlass(myT(),'fanD',U.skandalFans);
-  news(`Skandal um ${c.name}: Die Presse berichtet über dubiose Geschäfte deines Geldgebers (${werbTitel(f)}). Du darfst den Vertrag ohne Kosten kündigen (Finanzen).`,'bad');});}
+  news(`Skandal um ${c.name}: Die Presse berichtet, dass dein Geldgeber unehrliche Geschäfte macht (${werbTitel(f)}). Du darfst den Vertrag ohne Kosten kündigen (Finanzen).`,'bad');});}
 // Kündigung nach einem Skandal (Aktion): Die Fläche wird frei und bekommt neue Angebote
 function werbungKuendigen(f){if(!darf('sponsor','sponsorOderPreis'))return;const c=werbVertrag(f);if(!c||!c.skandal)return;news(`Vertrag mit ${c.name} (${werbTitel(f)}) nach dem Skandal gekündigt.`);
   if(f==='brust'){S.spons=null;sponsOffers();}else{delete S.werbung[f];werbungOffen();}save();render();}
