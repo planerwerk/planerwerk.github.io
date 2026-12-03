@@ -478,7 +478,7 @@ function sammlungAnsicht(){const m=sammlungLaden(),N=RKT.sammlung.stufen,st=c=>c
   const zeilen=Object.keys(N).map(k=>{const l=alle.filter(c=>st(c)===k),e=l.filter(c=>m[c.id]).length;return l.length?`<tr><td>${esc(N[k])}</td><td class="num">${e} von ${l.length}</td></tr>`:'';}).join('');
   const liste=da.slice().sort((a,b)=>Object.keys(N).indexOf(st(b))-Object.keys(N).indexOf(st(a))||a.titel.localeCompare(b.titel,'de')).map(c=>`<tr><td>${esc(c.titel)}</td><td class="dim">${esc(N[st(c)])}${c.bereich?`, ${esc(c.bereich)}`:''}</td><td class="num">${m[c.id]}×</td></tr>`).join('');
   return`<div class="grid"><div class="card"><h3>Sammlung: ${da.length} von ${alle.length} Ereignissen erlebt</h3><p class="dim">Über alle Karrieren in diesem Browser, getrennt vom Spielstand. Gelegentliche kommen etwa alle ${RKT.seltenheit.gelegentlich} Saisons, seltene alle ${RKT.seltenheit.selten}, sehr seltene alle ${RKT.seltenheit.sehrSelten}.</p>
-    <table><tbody>${zeilen}</tbody></table></div><div class="card"><h3>Schon erlebt</h3>${liste?`<div class="tw"><table><tbody>${liste}</tbody></table></div>`:'<p class="dim">Noch keine Ereigniskarte.</p>'}</div></div>`;}
+    <table><tbody>${zeilen}</tbody></table></div><div class="card"><h3>Schon erlebt</h3>${liste?`<div class="tw"><table><tbody>${liste}</tbody></table></div>`:'<p class="dim">Noch keine Ereigniskarte</p>'}</div></div>`;}
 
 // ---------- Anzeige im Büro ----------
 function kartenKarte(){const K=S.karten;if(!K||!K.offen.length||S.fired)return'';
