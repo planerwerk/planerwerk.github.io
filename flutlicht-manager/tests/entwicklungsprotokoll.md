@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d14 Gesichter als Bild aus ComfyUI (K35d §7; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/gesichter.js`: `gesichtZuege`, `gesichtMerkmale`, `gesichtKandidaten` (Rückfall), `gesichtFassung` (kein Gesicht doppelt im Kader), `gesichtTrainerId` (Trainer und Stab), `gesichtBild` (SVG mit vier Feldern, Vereinsfarbe, Kragen, Wappen); `gesicht()` nimmt das Bild, wenn es eins gibt. Schalter `REGELN.darstellung.gesichtBilder`.
+- Neu: `daten/gesichter.js` (leer, bis Bilder da sind), `konzepte/comfy/gesichter_bauen.js`, `konzepte/comfy/gesichter.jsonl` (374 Zeilen, ersetzt den Vorrat nach Raster), `konzepte/comfy/gesichter_webp.py` (nicht gelaufen), `tests/gesichter-bild.js` (nicht gelaufen). Anleitung in `konzepte/comfy/prompts.md` §5.
+- Im Browser geprüft (Seed 4711): alle 1532 Spieler mit Bild, kein Gesicht doppelt, 200 Gesichter in 5 ms. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: Statistik einer Saison auf einem Bildschirm (Lauf 37, offener Teil; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/statistik.js` `stSaisonSchirm`: links die Bestenliste mit Knöpfen (Tore, Vorlagen, Scorer, Noten, Zu null) und den Europa-Torjägern, rechts der eigene Kader; beide Spalten scrollen für sich, die Seite nicht. Knöpfe für Saison und Liga im Kopf. Bild bei 1280×720 geprüft. **Tests nicht gelaufen.**

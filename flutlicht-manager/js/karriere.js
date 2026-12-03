@@ -12,7 +12,7 @@ const nqSaisonEnde=()=>absTag(typeof tageDerSaison==='function'?tageDerSaison():
 // Wer eine Quest stellt: Name und Bild (Gesicht, wo es eins gibt)
 const NQ_SYM={praesident:'🎩',co:'🧢',kapitaen:'©️',fans:'📣',sponsor:'🤝',jugend:'🌱'};
 function nqPerson(von){const t=myT();
-  if(von==='praesident')return{name:`Präsident ${praesidentName(t)}`,bild:px=>gesicht({n:praesidentName(t),nat:'GER',age:58,team:S.my,laune:0.4},px)};
+  if(von==='praesident')return{name:`Präsident ${praesidentName(t)}`,bild:px=>gesicht({n:praesidentName(t),nat:'GER',age:58,team:S.my,anzug:1,laune:0.4},px)};
   if(von==='co'||von==='jugend'){const x=stabVon(S.my,von==='co'?'co':'jugend')[0];return{name:x?`${von==='co'?'Co-Trainer':'Jugendtrainer'} ${x.n}`:(von==='co'?'Dein Co-Trainer':'Dein Jugendtrainer'),bild:px=>x?gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my,laune:0.5},px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">${NQ_SYM[von]}</span>`};}
   if(von==='kapitaen'){const k=PIX.get(t.kap);return{name:k&&k.team===S.my?`Kapitän ${k.n}`:'Dein Kapitän',bild:px=>k&&k.team===S.my?gesicht(Object.assign({},k,{laune:0.5}),px):`<span class="nq-sym" style="font-size:${Math.round(px*0.6)}px">©️</span>`};}
   const n={fans:'Der Fanvertreter',sponsor:S.spons?`Sponsor ${S.spons.name}`:'Der Sponsor'}[von]||'Jemand aus dem Verein';

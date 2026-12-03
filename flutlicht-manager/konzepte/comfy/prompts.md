@@ -100,3 +100,25 @@ Was das Skript `comfy_stapel.py` macht:
 - Dann stellt es den Auftrag in die Warteschlange von ComfyUI (`/prompt`).
 - Es braucht nur Python, keine Zusatzpakete.
 - Getestet habe ich es hier mit nachgebauten Workflows (FLUX, klassisch mit KSampler, Wan Bild zu Video), nicht mit einem echten ComfyUI. Meldet es einen Fehler, schick mir die Ausgabe.
+
+## 5. Gesichter (W5d14, K35d §7): 374 Bilder in zwei Befehlen
+
+Stand 3.12.2026, popolupo. Die Liste `gesichter.jsonl` kommt aus `gesichter_bauen.js` und ersetzt den Vorrat nach Raster: 254 Spielergesichter nach den Merkmalen der echten und erfundenen Spieler, 120 Gesichter für Trainer und Stab, halb Frauen, halb Männer.
+
+1. **Bilder machen** (ComfyUI läuft, im Ordner `konzepte/comfy`):
+   ```bash
+   python comfy_stapel.py bild gesichter.jsonl
+   ```
+   Die Bilder kommen nach `export/`, zum Beispiel `sp_h2f2s2b0_1.png`.
+2. **Fürs Spiel aufbereiten** (Pillow ist bei ComfyUI dabei, also dasselbe Python nehmen):
+   ```bash
+   python gesichter_webp.py
+   ```
+   Das Skript stellt jedes Gesicht frei, nimmt das magentafarbene Trikot heraus und schreibt je Gesicht eine WebP-Datei unter 20 KB nach `bilder/gesichter/`. Dazu schreibt es die Liste `daten/gesichter.js`. Ab dann zeigt das Spiel die Bilder, das Trikot in der Vereinsfarbe, mit Kragen und Wappen.
+3. **Hochladen:** den Ordner `bilder/gesichter` und die Datei `daten/gesichter.js`.
+
+Gut zu wissen:
+- **Nur einige zum Probieren:** `python comfy_stapel.py bild gesichter.jsonl --nur sp_h2f2s2b0_1,tr_w45_h3f2s3b0_j1`, dann `python gesichter_webp.py`. Das Spiel nimmt, was da ist, und zeichnet den Rest wie bisher.
+- **Ein Bild gefällt nicht:** neu erzeugen (anderer Seed in der Zeile) und Schritt 2 noch einmal. Meldet Schritt 2 „kaum Trikot gefunden“, war das Trikot nicht magenta, dann ebenfalls neu erzeugen.
+- **Namen:** `sp_` Spieler mit h Haut (1 bis 5), f Haarfarbe (0 keine, 1 schwarz, 2 dunkelbraun, 3 hellbraun, 4 blond, 5 rot, 6 grau), s Frisur, b Bart und der Fassung; `tr_` Trainer und Stab mit Geschlecht und Alter, j Trainingsjacke, a Anzug.
+- `gesichter_webp.py` ist auf meinem Rechner nicht gelaufen (dort gibt es kein Python). Meldet es einen Fehler, schick mir die Ausgabe. Die Anzeige im Spiel habe ich mit einem selbst gebauten Testbild geprüft.

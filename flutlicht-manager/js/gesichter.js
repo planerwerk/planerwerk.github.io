@@ -23,19 +23,28 @@ function frisurEcht(E,u){if(!E)return null;const L=E.laenge,St=E.struktur;
   if(L===2)return E.geheim?'geheimrats':St===2?'locken':St===3?'kurz':St===1?(u('fr2')<0.5?'tolle':'kurz'):(u('fr2')<0.5?'scheitel':'kurz');
   if(L===3)return St===3?'afro':St===2?'locken':St===1?'tolle':(u('fr2')<0.5?'scheitel':'tolle');
   return St===3?'afro':'lang';}
+// Die Merkmale eines Gesichts (Haut, Haarfarbe, Frisur, Bart) an einer Stelle, für das gezeichnete Gesicht und für die Bilder aus ComfyUI (W5d14, K35d §7.3).
+// Jeder Wurf hängt nur an hash32 (Name, Nation, Merkmal), darum ist die Reihenfolge egal und das Spiel bleibt unberührt.
+function gesichtZuege(p){const A=AUSSEHEN,reg=A.regionen[gesichtRegion(p.nat)]||A.regionen.welt,u=m=>gesichtWurf(p,m),alter=p.age||25,E=echtesAussehen(p);
+  const hi=E&&E.haut!=null?clamp(E.haut,0,A.haut.length-1):gesichtWahl(u('haut'),reg.haut);
+  const grau=E&&E.haar!=null?E.haar===7:!E&&alter>=A.grauAb&&u('grau')<(alter-A.grauAb+1)*A.grauJeJahr; // mit echten Daten nur grau, wenn es dort steht
+  const hf=grau?7:E&&E.haar!=null?clamp(E.haar,0,A.haar.length-1):gesichtWahl(u('haar'),reg.haar); // 0 schwarz … 6 rot, 7 grau
+  const fw=FRISUREN.map(([k,g])=>g+(alter>=30&&(k==='kahl'||k==='geheimrats')?8:0)),frW=FRISUREN[gesichtWahl(u('frisur'),fw)][0];
+  const fr=frisurEcht(E,u)||(E&&E.haar!=null&&frW==='kahl'?'kurz':frW); // echte Frisur zuerst, echte Haare nie kahl
+  const bt=E&&E.bart!=null?[0,1,2,2,2,2,3][E.bart]||0:alter>=19&&u('bart')<0.38?[1,3,2][Math.floor(u('bartart')*3)]:0; // 0 kein, 1 Stoppeln, 2 Schnauzer oder Ziegenbart, 3 Vollbart
+  return{A,reg,u,E,alter,hi,hf,fr,bt};}
 function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
-  const A=AUSSEHEN,reg=A.regionen[gesichtRegion(p.nat)]||A.regionen.welt,u=m=>gesichtWurf(p,m),r=(m,a,b)=>+(a+(b-a)*u(m)).toFixed(1),alter=p.age||25;
-  const E=echtesAussehen(p),farbe=i=>i===7?A.grau:A.haar[clamp(i,0,A.haar.length-1)];
-  const hi=E&&E.haut!=null?clamp(E.haut,0,A.haut.length-1):gesichtWahl(u('haut'),reg.haut),haut=A.haut[hi],hautD=gesichtMisch(haut,0.14),linie=gesichtMisch(haut,0.38);
-  const grau=E&&E.haar!=null?E.haar===7:!E&&alter>=A.grauAb&&u('grau')<(alter-A.grauAb+1)*A.grauJeJahr,haarW=gesichtWahl(u('haar'),reg.haar); // mit echten Daten nur grau, wenn es dort steht
-  const haar=grau?A.grau:E&&E.haar!=null?farbe(E.haar):A.haar[haarW];
+  const bild=gesichtAlsBild(p,px);if(bild)return bild; // Bild aus ComfyUI, wenn es eins gibt (W5d14), sonst gezeichnet wie bisher
+  const Z=gesichtZuege(p),A=Z.A,u=Z.u,r=(m,a,b)=>+(a+(b-a)*u(m)).toFixed(1),alter=Z.alter;
+  const E=Z.E,farbe=i=>i===7?A.grau:A.haar[clamp(i,0,A.haar.length-1)];
+  const hi=Z.hi,haut=A.haut[hi],hautD=gesichtMisch(haut,0.14),linie=gesichtMisch(haut,0.38);
+  const haar=farbe(Z.hf);
   const braueF=E&&E.braueF!=null?farbe(E.braueF):haar,bartF=E&&E.bartF!=null?farbe(E.bartF):haar;
   const tm=p.team>=0&&p.team<1000&&S.teams[p.team]?S.teams[p.team].col:'#5a6b85';
   const w=E&&E.form!=null?r('w',[26,27.6,29.4][E.form]||26,[27.6,29.4,31][E.form]||31):r('w',26,31),h=r('h',33,38),cy=58,top=cy-h,unten=cy+h,kn=0.62-0.22*u('kinn'); // Gesichtsform schmal, normal, breit
   const kopf=`M50 ${top}C${50+w*1.1} ${top} ${50+w} ${cy+h*0.35} ${+(50+w*kn).toFixed(1)} ${+(cy+h*0.82).toFixed(1)}Q50 ${unten+3} ${+(50-w*kn).toFixed(1)} ${+(cy+h*0.82).toFixed(1)}C${50-w} ${cy+h*0.35} ${50-w*1.1} ${top} 50 ${top}Z`;
   // Frisur
-  const fw=FRISUREN.map(([k,g])=>g+(alter>=30&&(k==='kahl'||k==='geheimrats')?8:0)),frW=FRISUREN[gesichtWahl(u('frisur'),fw)][0];
-  const fr=frisurEcht(E,u)||(E&&E.haar!=null&&frW==='kahl'?'kurz':frW); // echte Frisur zuerst, echte Haare nie kahl
+  const fr=Z.fr;
   const kappe=(yf,schlaefe,deck)=>`<path d="M${+(50-w*1.02).toFixed(1)} ${+(cy-h*schlaefe).toFixed(1)}C${+(50-w*1.08).toFixed(1)} ${+(top-h*0.25).toFixed(1)} ${+(50+w*1.08).toFixed(1)} ${+(top-h*0.25).toFixed(1)} ${+(50+w*1.02).toFixed(1)} ${+(cy-h*schlaefe).toFixed(1)}C${+(50+w*0.75).toFixed(1)} ${yf} ${+(50-w*0.75).toFixed(1)} ${yf} ${+(50-w*1.02).toFixed(1)} ${+(cy-h*schlaefe).toFixed(1)}Z" fill="${haar}"${deck<1?` fill-opacity="${deck}"`:''}/>`;
   const yf=+(cy-h*0.45).toFixed(1);let hinten='',vorne='';
   if(fr==='stoppel')vorne=kappe(yf,0.2,0.45);
@@ -75,4 +84,50 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const ohren=`<ellipse cx="${+(50-w+1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/><ellipse cx="${+(50+w-1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/>`;
   return`<svg class="gs" viewBox="0 0 100 120" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false">${trikot}${hals}${hinten}${ohren}<path d="${kopf}" fill="${haut}"/>${bart}${mund}${nase}${auge(+(50-ex).toFixed(1))}${auge(+(50+ex).toFixed(1))}${braue(-1)}${braue(1)}${vorne}</svg>`;}
 // Gesicht des Trainers überall gleich (Büro, Zeitung, K35d N47); alte Spielstände ohne S.mgrAus wie bisher aus dem Würfel. Hier, weil der Rauchtest start.js nicht lädt (Prüfung HX1)
-const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus},px);
+const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus,w:S.mgrW?1:0},px);
+
+// ---------- Gesichter als Bild aus ComfyUI (W5d14, K35d §7; 3.12.2026, popolupo, vorläufig) ----------
+// Schlüssel je Gesicht: Haut h1–h5 | Haarfarbe f0 (keine) f1 schwarz f2 braun f3 hellbraun f4 blond f5 rot f6 grau | Frisur s0–s8 | Bart b0–b3.
+// Das Bauskript konzepte/comfy/gesichter_bauen.js nutzt dieselben Funktionen, damit Spiel und Bilder nie auseinanderlaufen.
+const GS_HAUT=[1,2,2,3,4,4,5,5],GS_FARBE=[1,2,2,3,3,4,5,6];
+const GS_FRISUR={kahl:0,stoppel:1,kurz:2,undercut:2,geheimrats:2,scheitel:3,tolle:3,locken:4,afro:5,dutt:6,lang:7,irokese:8};
+const GS_GROEBER={1:2,3:2,4:2,5:4,6:7,7:3,8:1},GS_FARBE_GROEBER={1:2,3:2,4:3,5:2,6:2}; // Rückfall: Frisur, dann Haarfarbe vergröbern
+function gesichtMerkmale(p){const z=gesichtZuege(p),s=GS_FRISUR[z.fr]!=null?GS_FRISUR[z.fr]:2;return{h:GS_HAUT[z.hi]||3,f:s===0?0:GS_FARBE[z.hf]||2,s,b:z.bt};}
+const gesichtSchluessel=m=>`h${m.h}f${m.f}s${m.s}b${m.b}`;
+// Reihenfolge der Schlüssel, wenn einer fehlt (§7.3): erst ohne Bart, dann die Frisur gröber, dann die Haarfarbe. Die Haut bleibt immer.
+function gesichtKandidaten(m){const L=[],add=x=>{const k=gesichtSchluessel(x);if(!L.includes(k))L.push(k);};add(m);let x=Object.assign({},m,{b:0});add(x);
+  while(GS_GROEBER[x.s]!=null){x=Object.assign({},x,{s:GS_GROEBER[x.s]});add(x);}
+  while(x.f&&GS_FARBE_GROEBER[x.f]!=null){x=Object.assign({},x,{f:GS_FARBE_GROEBER[x.f]});add(x);}
+  return L;}
+const gesichtBilderDa=()=>typeof GESICHTER!=='undefined'&&GESICHTER&&REGELN.darstellung.gesichtBilder!==false;
+const GS_MEMO=new WeakMap();
+function gesichtSpielerSchl(p){const m=GS_MEMO.get(p);if(m&&m.a===p.age&&m.t===p.team)return m.k;
+  const k=gesichtKandidaten(gesichtMerkmale(p)).find(x=>GESICHTER.sp[x]&&GESICHTER.sp[x].length)||null;GS_MEMO.set(p,{a:p.age,t:p.team,k});return k;}
+// Fassung je Spieler: fest über den Namen; im selben Kader bekommt kein Gesicht zwei Spieler, solange es Fassungen gibt (§7.3)
+function gesichtFassung(p,k){const n=GESICHTER.sp[k],vor=q=>hash32('gf|'+q.n+'|'+(q.nat||''))%n.length;
+  if(n.length<2||p.team==null||p.team<0||typeof squad!=='function')return n[vor(p)];
+  const mit=squad(p.team).filter(q=>q.pos&&gesichtSpielerSchl(q)===k).sort((a,b)=>a.id-b.id),belegt=new Set();
+  for(const q of mit){let v=vor(q);for(let i=0;i<n.length&&belegt.has(v);i++)v=(v+1)%n.length;if(q.id===p.id)return n[v];belegt.add(v);}
+  return n[vor(p)];}
+// Trainer, Stab, Präsident: aus dem eigenen Vorrat, gleiche Haut und gleiches Geschlecht, sonst am ähnlichsten (Alter, Haare, Bart, Kleidung)
+function gesichtTrainerId(p){const L=GESICHTER.tr;if(!L||!L.length)return null;const m=gesichtMerkmale(p),g=p.w?'w':'m',a=p.age||45,anzug=p.anzug?'a':'j';let best=null,bs=-1e9;
+  for(const e of L){const[id,eg,ea,eh,ef,es,eb,kl]=e;if(eg!==g||eh!==m.h)continue;
+    const sc=-Math.abs(ea-a)/5+(ef===m.f?3:ef===6||m.f===6?-2:0)+(es===m.s?2:0)+(eb===m.b?1:0)+(kl===anzug?3:0)+(hash32('gt|'+p.n+'|'+id)%100)/1000;
+    if(sc>bs){bs=sc;best=id;}}
+  return best;}
+const gesichtFarbe=t=>t>=2000&&typeof avVon==='function'?((avVon(t)||{}).farbe||'#5a6b85'):S&&S.teams&&S.teams[t]?S.teams[t].col:'#5a6b85';
+// Wappen als SVG-Teil auf der Brust: echtes Bild oder die Form aus ansichten.js, ohne Kürzel
+function gesichtWappen(t){if(t==null||t<0||!S||!S.teams)return'';const T=t<2000?S.teams[t]:null,v=t>=2000&&typeof avVon==='function'?avVon(t):null,sh=T?T.sh:'',col=T?T.col:v&&v.farbe||'#7a8699';
+  const eig=(sh&&typeof eigenesWappen==='function'&&eigenesWappen(sh))||(typeof wappenDatei==='function'?wappenDatei(sh,v&&v.name):null);
+  if(eig)return`<image href="${eig}" width="48" height="56" preserveAspectRatio="xMidYMid meet"/>`;
+  if(typeof WAPPEN_FORM==='undefined')return'';const d=WAPPEN_FORM[hash32('wappen|'+(sh||t))%WAPPEN_FORM.length],ink=typeof farbHell==='function'&&farbHell(col)>0.2?'#141b26':'#ffffff';
+  return`<path d="${d}" fill="${col}" stroke="#23314a" stroke-width="2"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="2.6" transform="translate(3.84 4.48) scale(.84)"/>`;}
+// Das Bild: ein Streifen aus vier Feldern zu 256×256 (gesichter_webp.py): Gesicht | Schatten des Trikots | Trikot als Maske | Kragen als Maske.
+// Das Spiel legt die Vereinsfarbe unter die Trikot-Maske, den Kragen in der zweiten Farbe darüber, dann Schatten, Gesicht und Wappen. Ohne Canvas, ohne Zwischenspeicher.
+function gesichtBild(id,px,farbe,team){const src=`${GESICHTER.pfad||'bilder/gesichter/'}${id}.webp`,an=(GESICHTER.an&&GESICHTER.an[id])||[168,226],
+    kr=typeof farbHell==='function'&&farbHell(farbe)>0.35?'#23314a':'#ffffff',bild=x=>`<image href="${src}" x="${x}" y="0" width="1024" height="256"/>`,
+    maske=(k,x)=>`<mask id="${k}-${id}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">${bild(x)}</mask>`,wp=gesichtWappen(team);
+  return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${maske('gm',-512)}${maske('gk',-768)}</defs><rect width="256" height="256" fill="${farbe}" mask="url(#gm-${id})"/><rect width="256" height="256" fill="${kr}" mask="url(#gk-${id})"/>${bild(-256)}${bild(0)}${wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:''}</svg>`;}
+function gesichtAlsBild(p,px){if(!gesichtBilderDa())return'';
+  const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_${gesichtFassung(p,k)}`:null):gesichtTrainerId(p);
+  if(!id)return'';const t=p.team!=null&&p.team>=0?p.team:null;return gesichtBild(id,px,t!=null?gesichtFarbe(t):'#2e9e57',t);}

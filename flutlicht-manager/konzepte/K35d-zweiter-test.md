@@ -497,3 +497,26 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
 - Jeder Spieler aller Kader bekommt ein Bild oder den Rückfall, und kein Kader hat ein Gesicht doppelt, solange Fassungen da sind.
 - Trikot in fünf Vereinsfarben (hell, dunkel, gelb, weiß, schwarz) ohne magentafarbene Ränder.
 - Spielerkarte, Kader, Aufstellung und Einstieg mit Bildschirmfoto, dazu die Ladezeit.
+
+### 7.7 Stand des Baus (3.12.2026, popolupo, vorläufig)
+
+- **Gebaut:**
+  - `gesichtZuege` und `gesichtMerkmale` in `js/gesichter.js`: eine Stelle für das gezeichnete Gesicht und für die Bilder. Schlüssel `h|f|s|b`: Haut 5 Stufen, Haarfarbe 6 und keine, Frisur 9 (Glatze, rasiert, kurz, mittel, Locken, Afro, Dutt, lang, Irokese), Bart 4.
+  - Rückfall wie §7.3: ohne Bart, dann Frisur gröber, dann Haarfarbe gröber; die Haut bleibt.
+  - Fassung fest über den Namen; im selben Kader weicht ein Spieler auf die nächste freie Fassung aus.
+  - Trainer und Stab: gleiche Haut und gleiches Geschlecht, dann am ähnlichsten nach Alter, Haaren, Bart und Kleidung; der Präsident im Anzug.
+- **Bauskript** `konzepte/comfy/gesichter_bauen.js` (Node oder Browser): zählt die Schlüssel in drei Welten. Ergebnis: 203 Schlüssel, 254 Spielerbilder, 120 Trainerbilder.
+  - Seltene Schlüssel (im Mittel unter einem Spieler je Welt) bekommen kein eigenes Bild.
+  - Je Haut und Haarfarbe gibt es immer „kurz, ohne Bart“, damit der Rückfall nie die Haarfarbe verliert.
+- **Abweichung von §7.4 und §7.5 (vorläufig):**
+  - Die Liste fürs Spiel (`daten/gesichter.js`) schreibt nicht das Bauskript, sondern `gesichter_webp.py` aus den Bildern, die es wirklich gibt. So zeigt das Spiel nie ein fehlendes Bild.
+  - Umfärben ohne Canvas: `gesichter_webp.py` legt je Gesicht vier Felder in eine Datei (Gesicht, Schatten, Trikot-Maske, Kragen-Maske). Das Spiel legt sie als SVG übereinander, Vereinsfarbe unter die Maske, Wappen auf die Brust (Punkt je Bild aus dem Skript).
+  - Grund: Canvas kann Bilder aus `file://` je nach Electron-Einstellung nicht auslesen. SVG-Masken gehen immer und brauchen keinen Zwischenspeicher.
+- **Geprüft im Browser** (`flutlicht-tools/jslauf.pl`, Seed 4711):
+  - 1532 Spieler, alle mit Bild, 96 davon im Rückfall, kein Gesicht doppelt im Kader, solange Fassungen frei sind.
+  - 200 Gesichter in 5 ms.
+  - Bildschirmfoto mit einem Testbild in Weiß, Schwarz, Gelb, Rot und Blau: Kragen dunkel bei heller Farbe, sonst weiß, echte Wappen.
+- **Noch offen:**
+  - Frauen im Stab haben noch keine Namen: Bisher heißen alle Stabsleute wie Männer. Der Vorrat ist da, eingebaut wird das, wenn die Bilder da sind.
+  - Die Wahl „Frau oder Mann“ beim Einstieg (`S.mgrW`, im Code schon vorgesehen).
+  - Tests: `tests/gesichter-bild.js` (Node, nicht gelaufen).
