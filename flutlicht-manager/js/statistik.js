@@ -167,7 +167,20 @@ let STV='saison',STLG=0,STARCH=null,VGL=[];
 const ST_SEITEN=[['saison','Saison'],['ehrungen','Ehrungen'],['rekorde','Rekorde'],['archiv','Archiv'],['karriere','Karriere'],['sammlung','Sammlung']]; /* Sammlung der Ereigniskarten (K30h) */
 const stLigaWahl=lg=>`<div class="row">${LIGEN.map(l=>`<button class="${l===lg?'go':''}" aria-pressed="${l===lg}" onclick="STLG=${l};render()">${l}. Liga</button>`).join('')}</div>`;
 const stLink=e=>e?`<a href="#" onclick="openP(${e[0]});return false">${esc(e[1])}</a> <span class="dim">(${esc(stVerein(e[2]))})</span>`:'–';
-function statistikAnsicht(){const st=statS(),f={saison:stAnsichtSaison,ehrungen:stAnsichtEhrungen,rekorde:stAnsichtRekorde,archiv:stAnsichtArchiv,karriere:stAnsichtKarriere,sammlung:sammlungAnsicht}[STV]||stAnsichtSaison;
+// Saison auf einem Bildschirm (Lauf 37, „Statistik auf einen Bildschirm“, vorher 2,2 Bildschirme bei 1280×720): Kopf mit den Seiten und der Liga, links eine Bestenliste mit
+// Umschalter (Tore, Vorlagen, Scorer, Noten, Zu null) und der Europapokal, rechts dein Kader; beide Spalten scrollen für sich. Die übrigen Seiten bleiben, wie sie waren.
+let STLI='tore';
+function stSaisonSchirm(st){const lg=STLG||myT().lg,l=[...saisonSammeln(S.season)[lg].values()],maxNz=l.reduce((m,a)=>Math.max(m,a.nz),0),nMin=Math.max(3,Math.ceil(maxNz/2));
+  const L={tore:['⚽ Tore',l.filter(a=>a.t>0).sort((a,b)=>b.t-a.t||a.min-b.min),a=>a.t,'Noch keine Tore'],vorl:['🅰️ Vorlagen',l.filter(a=>a.v>0).sort((a,b)=>b.v-a.v||a.min-b.min),a=>a.v,'Noch keine Vorlagen'],
+    sc:['⭐ Scorer',l.filter(a=>a.t+a.v>0).sort((a,b)=>(b.t+b.v)-(a.t+a.v)||b.t-a.t),a=>`${a.t+a.v} <span class="dim">(${a.t}+${a.v})</span>`,'Noch keine Scorer'],
+    noten:[`📝 Noten (ab ${nMin})`,l.filter(a=>a.nz>=nMin).sort((a,b)=>statSchnitt(a)-statSchnitt(b)),a=>stNote(Math.round(statSchnitt(a)*100)),'Noch zu wenige Noten'],
+    tw:['🧤 Zu null',l.filter(a=>a.p.pos==='TW'&&a.sp>0).sort((a,b)=>b.zn-a.zn||b.pa-a.pa),a=>`${a.zn} <span class="dim">· ${a.pa} Paraden</span>`,'Noch keine Spiele']},cur=L[STLI]||L.tore;
+  const chip=(id,an,klick,txt)=>`<button type="button" class="tm-chip" id="${id}" aria-pressed="${an}" onclick="${klick};render()">${txt}</button>`;
+  const kopf=`<div class="as-kopf tm-kopf"><b class="sa-titel">Statistik ${stSaison(S.season)}</b><span class="tm-chips" role="group" aria-label="Seiten">${ST_SEITEN.map(([k,x])=>chip('st-s-'+k,STV===k,`STV='${k}'`,x)).join('')}</span><span class="tm-chips" role="group" aria-label="Liga">${LIGEN.map(x=>chip('st-lg-'+x,x===lg,`STLG=${x}`,x+'. Liga')).join('')}</span></div>`;
+  const links=`<div class="as-spalte"><div class="tm-chips" role="group" aria-label="Bestenliste">${Object.entries(L).map(([k,[n]])=>chip('st-li-'+k,(L[STLI]?STLI:'tore')===k,`STLI='${k}'`,n)).join('')}</div>
+    ${cur[1].length?`<table><tbody>${cur[1].slice(0,20).map((a,i)=>`<tr class="click ${a.p.team===S.my?'me':''}" onclick="openP(${a.p.id})"><td class="num">${i+1}.</td><td>${esc(a.p.n)}<br><span class="dim">${esc(stVerein(a.tid))}</span></td><td class="num"><b>${cur[2](a)}</b></td></tr>`).join('')}</tbody></table>`:`<p class="dim">${cur[3]}</p>`}${stEuropaTorjaeger()}</div>`;
+  return`<div class="st-seite">${kopf}${stVergleich()}<div class="st-schirm sa-schirm">${links}<div class="as-spalte">${stKaderTabelle()}</div></div></div>`;}
+function statistikAnsicht(){const st=statS();if(!STV||STV==='saison')return stSaisonSchirm(st);const f={saison:stAnsichtSaison,ehrungen:stAnsichtEhrungen,rekorde:stAnsichtRekorde,archiv:stAnsichtArchiv,karriere:stAnsichtKarriere,sammlung:sammlungAnsicht}[STV]||stAnsichtSaison;
   return`<div class="card"><div class="row between"><h2>Statistik</h2><div class="row">${ST_SEITEN.map(([k,l])=>`<button class="${STV===k?'go':''}" aria-pressed="${STV===k}" onclick="STV='${k}';render()">${l}</button>`).join('')}</div></div>
     ${STV==='sammlung'?'':`<p class="dim">Alle Zahlen seit Beginn deines Spielstands (Saison ${stSaison(st.ab)}). Frühere Spiele zählen nicht.</p>`}</div>${stVergleich()}${f(st)}`;} /* die Sammlung gilt über alle Karrieren (Prüfung FM8) */
 // Europapokal in der Saisonstatistik (K37 „Noch nicht“, K34c): Torjäger der deutschen Vereine im Europapokal dieser Saison (p.eg, am Saisonwechsel auf 0)

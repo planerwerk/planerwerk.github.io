@@ -995,3 +995,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lv-kab-raum .lv-kab-co{position:absolute;left:3%;top:5%;max-width:66%;display:flex;gap:8px;align-items:flex-start}
 .lv-kab-raum .lv-kab-co .ag-sagt{margin:0;background:#fff;border:2px solid var(--kante);border-radius:12px;padding:6px 10px;font-size:14px}
 .lv-kab-raum .lv-kab-spieler{position:absolute;left:4%;right:4%;bottom:17%;margin:0;display:flex;justify-content:center;gap:4px}
+/* Statistik einer Saison auf einem Bildschirm (Lauf 37) */
+.st-seite .sa-schirm{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.sa-titel{font-size:18px;margin-right:6px}
+.sa-schirm .as-spalte>.tm-chips{margin-bottom:8px}
+.sa-schirm .as-spalte .card{border:none;box-shadow:none;padding:0;background:transparent}

@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Statistik einer Saison auf einem Bildschirm (Lauf 37, offener Teil; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/statistik.js` `stSaisonSchirm`: links die Bestenliste mit Knöpfen (Tore, Vorlagen, Scorer, Noten, Zu null) und den Europa-Torjägern, rechts der eigene Kader; beide Spalten scrollen für sich, die Seite nicht. Knöpfe für Saison und Liga im Kopf. Bild bei 1280×720 geprüft. **Tests nicht gelaufen.**
+
 ### 3.12.2026: N74 Stadion als Zeichnung (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ansichten.js`: `stadionPlan` neu nach der Look-Studie (`stInnen`, `stFans`, `stPoly`, `stReihen`, `stKranGross`), Teile als `stTeil` wie bisher. **Tests nicht gelaufen.**
