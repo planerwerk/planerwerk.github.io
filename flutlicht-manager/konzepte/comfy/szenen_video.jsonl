@@ -1,4 +1,4 @@
-# Bild zu Video aus den Szenenbildern (K35d §8). Erst die Bilder aus export nach ComfyUI/input kopieren. python comfy_stapel.py <video-workflow> szenen_video.jsonl
+# Bild zu Video aus den Szenenbildern (K35d §8). Startbilder holt das Skript aus export. python comfy_stapel.py videobild szenen_video.jsonl --dauer 5
 {"id": "szene_stadion_nacht_video", "seed": 69989, "bild": "szene_stadion_nacht.png", "prompt": "the camera slowly pushes in, flags wave, floodlights flicker softly, fans move, smooth gentle motion, flat 2D cartoon animation, thick dark navy outlines, no text, no logos"}
 {"id": "szene_fans_jubel_video", "seed": 61560, "bild": "szene_fans_jubel.png", "prompt": "the fans jump and cheer, scarves and flags wave, confetti falls, smooth gentle motion, flat 2D cartoon animation, thick dark navy outlines, no text, no logos"}
 {"id": "szene_news_studio_m_video", "seed": 26867, "bild": "szene_news_studio_m.png", "prompt": "the presenter talks calmly and gestures with one hand, the camera slowly pushes in, smooth gentle motion, flat 2D cartoon animation, thick dark navy outlines, no text, no logos"}
