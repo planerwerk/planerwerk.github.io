@@ -231,6 +231,19 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - Die Kachelwand passt Spaltenzahl und Kachelgröße an die freie Fläche an (`wandAnpassen`, auch beim Ändern der Fenstergröße). Das Spiel nutzt bis 1600 Pixel Breite.
 - Offen in W5d6: N52 Zeitung als Zeitung.
 
+✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
+- Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
+- Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).
+- Messung wie `konzepte/_textdichte-messung.js`, hier mit Edge ohne Node (`flutlicht-tools/textdichte.pl`), Sätze je Ansicht bei 1280×720:
+
+| Sätze | Ansichten |
+|---|---|
+| 20, 15 | Spielplan, Post (Spielzeilen und Nachrichten, ausgenommen) |
+| 3 | Büro (davon „Aug.“), Fans (Forum) |
+| 2 | Transfers, Finanzen, DFB-Pokal, Europapokal (gezählt werden auch „Max.“ und „ca.“) |
+| 1 | Kader, Verträge, Training, Testspiele, Vorstand, Medien, Medizin |
+| 0 | Kabine, Nachwuchs, Aufstellung, Taktik, Statistik, Stadion, Trainerstab, Sponsoren |
+
 ## 3. Pakete (Welle 5d)
 
 | Paket | Inhalt | Wer | Priorität |

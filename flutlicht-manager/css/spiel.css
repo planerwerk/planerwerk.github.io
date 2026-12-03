@@ -542,6 +542,10 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Erklärungen als ⓘ an der Überschrift (K35d Leitlinie 12, W5d12): der Satz erscheint beim Überfahren oder mit der Tastatur */
+.info{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#eef2f5;border:1px solid var(--rule);color:var(--kante);font-size:13px;font-weight:800;cursor:help;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:var(--f-body)}
+.info-zeile{margin:4px 0}
+#tip{position:fixed;z-index:90;display:none;max-width:320px;background:#23314a;color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none}
 /* Zielgespräch am Tisch (K35d N58): Gesicht, Satz, Geduld, drei Antworten mit Symbolen, Ergebnis mit Handschlag */
 .zg-tisch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
 .zg-sagt{font-size:17px;font-style:italic;margin:4px 0 8px}

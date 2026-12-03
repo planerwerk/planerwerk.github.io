@@ -1,11 +1,28 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
 function ov(h){if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
-  const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
+  erklaerungenFalten(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){ovEl.innerHTML='';}
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
 // el.__h hält den zuletzt gesetzten Quelltext, denn innerHTML liest sich anders zurück (aus disabled wird disabled="").
-function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;if(!drin)return;
+// Text ist die Ausnahme (K35d Leitlinie 12, W5d12): Erklärende Absätze (p.dim mit ganzen Sätzen) wandern in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters.
+// Der Text steht dann im Hinweis beim Überfahren oder mit der Tastatur (data-tip, aria-label). Ausgenommen: Nachrichten, Tabellen, Zeitung, Absätze mit Bedienelementen oder data-bleibt.
+function erklaerungenFalten(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof Node==='undefined')return;
+  wurzel.querySelectorAll('p.dim').forEach(p=>{if(p.closest('.news,[data-bleibt],td,.zeitung'))return;const x=(p.textContent||'').trim().replace(/\s+/g,' ');if(!/[a-zäöüß0-9)][.!?](\s|$)/.test(x)||p.querySelector('button,select,input,a,label'))return;
+    let box=p.parentElement;while(box&&box!==wurzel&&!(box.querySelector('h2,h3,h4')&&box.closest('.card,.as-spalte,.kachel,.nw-sp,.ovb,.aufgehen')))box=box.parentElement;
+    const imBox=!!box&&box!==wurzel,hs=imBox?[...box.querySelectorAll('h2,h3,h4')].filter(e=>e.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING):[],h=hs.pop()||(imBox&&box.querySelector('h2,h3,h4'));
+    const neu=()=>{const s=document.createElement('span');s.className='info';s.tabIndex=0;s.setAttribute('role','note');s.textContent='ⓘ';return s;};
+    if(!h){const s=neu();s.setAttribute('data-tip',x);s.setAttribute('aria-label',x);const q=document.createElement('p');q.className='info-zeile';q.appendChild(s);p.replaceWith(q);return;} /* ohne Überschrift: das ⓘ an Ort und Stelle */
+    let i=[...h.children].find(c=>c.classList&&c.classList.contains('info'));if(!i){i=neu();h.appendChild(i);}
+    const alt=i.getAttribute('data-tip');i.setAttribute('data-tip',alt?alt+' '+x:x);i.setAttribute('aria-label',i.getAttribute('data-tip'));p.remove();});}
+// Hinweis des ⓘ als schwebendes Feld über allem (Spalten mit eigenem Scrollen würden ein ::after abschneiden), beim Überfahren und mit der Tastatur
+(function(){if(typeof document==='undefined'||!document.addEventListener||!document.createElement)return;let tip=null;
+  const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.info');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
+    tip.textContent=i.getAttribute('data-tip')||'';tip.style.display='block';const r=i.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight;
+    let y=r.bottom+6;if(y+th>H-8)y=Math.max(8,r.top-th-6);tip.style.left=Math.round(Math.min(Math.max(12,r.left-8),W-tw-12))+'px';tip.style.top=Math.round(y)+'px';};
+  const weg=e=>{if(tip&&e.target&&e.target.closest&&e.target.closest('.info'))tip.style.display='none';};
+  document.addEventListener('mouseover',zeigen);document.addEventListener('focusin',zeigen);document.addEventListener('mouseout',weg);document.addEventListener('focusout',weg);})();
+function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);if(!drin)return;
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.

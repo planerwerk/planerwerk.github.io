@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d6 Teil 1 Büro und W5d12 Teil 1 Text weg (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Büro (N63): `postKnopf()` im Kopf, links nur Trainerkarte (Lizenz als Symbole, `AUFGABE_ICON`) und nächstes Spiel, `wandAnpassen()` nach `render` und bei `resize`, `.wrap` bis 1600 Pixel. `ui-zugang` erwartet drei Felder und den Umschlag.
+- Text (W5d12): `erklaerungenFalten(wurzel)` in `js/fenster.js`, aufgerufen in `render`, `ov`, `fensterInhaltSetzen`; schwebender Hinweis `#tip`. Mehrere Absätze bekamen `class="dim"`, die Vorlagen im Training ihre Erklärung im `title`. Tests, die solche Sätze im Seitentext suchen, finden sie jetzt nur noch im `data-tip` des ⓘ. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d4 Zielgespräch als Gespräch (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `zielgespraechKarte` neu: `zgVorbereiten` (S.zg bekommt runde, geduld, laune, satz, t0, b0), `zgAntwort('ja'|'mehr'|'weniger')`, `zgAbschluss`, `zgErgebnisZeigen`, Zufall für das Tiefstapeln je Runde (`strom('zielgespraech',Saison,Verein,Runde)`). `nebenzielTauschText` ohne Prozent, `nebenzielTauschen` antwortet mit einem Satz.

@@ -111,7 +111,7 @@ function dkRabattSetzen(r){const D=RFS.dauerkarten;if(!darf('preise')||!D.stufen
 function dauerkartenText(t){const D=RFS.dauerkarten,d=dkAktuell(),pct=x=>Math.round(x*100)+' %';
   if(d)return`<p>Dauerkarten: <b>${d.n.toLocaleString('de-DE')}</b> verkauft (${pct(d.r)} Rabatt${d.p!=null?`, Preis beim Verkauf ${d.p} €`:''}), je Ligaheimspiel ${fmt(Math.round(Math.min(d.n,t.cap)*dkPreis(t,d)))}.</p>`;
   const r=dkRabatt();
-  return`<p>Dauerkarten werden beim ersten Ligaheimspiel verkauft, voraussichtlich etwa ${Math.round(t.cap*dkAnteil(t,r)).toLocaleString('de-DE')} (${pct(r)} Rabatt, Vorkaufsrecht der Mitglieder +${Math.round(dkMitglieder(t)*100)} Prozentpunkte). Mehr Rabatt: mehr Dauerkarten und zufriedenere Fans, aber weniger je Platz.</p>
+  return`<p class="dim">Dauerkarten werden beim ersten Ligaheimspiel verkauft, voraussichtlich etwa ${Math.round(t.cap*dkAnteil(t,r)).toLocaleString('de-DE')} (${pct(r)} Rabatt, Vorkaufsrecht der Mitglieder +${Math.round(dkMitglieder(t)*100)} Prozentpunkte). Mehr Rabatt: mehr Dauerkarten und zufriedenere Fans, aber weniger je Platz.</p>
     <div class="row">${D.stufen.map(x=>`<button class="${x===r?'go':''}" onclick="dkRabattSetzen(${x})"${lzAus('preise')}>${pct(x)} Rabatt</button>`).join('')}</div>`;}
 // Zuschauer-Vergehen (K09 §4.4, §5.5, K09h): Vorfälle deines Vereins (Karten mit der Wirkung zuschauer: Pyrotechnik im Derby, Wurfgeschosse, Platzsturm; nicht die
 // UEFA-Karte, die UEFA führt ihr eigenes Register) in S.zv = [{tid, a absoluter Tag}], nur die letzten RD.zuschauer.tage und nur die des Vereins, den du gerade trainierst.

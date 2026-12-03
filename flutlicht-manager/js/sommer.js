@@ -32,7 +32,7 @@ function leistungstest(){const sq=squad(S.my).filter(p=>p.inj<=0&&!beiNationalte
   news(`Leistungstest: Kondition im Schnitt ${Math.round(m)}.${dick.length?` Mit Übergewicht aus dem Urlaub: ${dick.map(p=>`${p.n} (${Math.round(p.ko)})`).join(', ')}.`:''}${top.length?` Im Urlaub durchgezogen: ${top.map(p=>`${p.n} (${Math.round(p.ko)})`).join(', ')}.`:''}`,dick.length?'bad':'');}
 // Sommerkarte (Training und Saisonbilanz): Urlaubslänge und Trainingsauftakt wählen
 function sommerKarte(){const t=myT(),st=sommerStatus(t),v=urlaubVorschlag(S.my),w=urlaubWochen(t),vs=(S.sommer&&S.sommer.versatz)||0;
-  const lage=st==='urlaub'?`Die Mannschaft ist im Urlaub, noch ${t.urlaub} Tage.`:st==='laufplan'?`Urlaub vorbei. Die Spieler halten sich selbst fit (Laufplan) bis zum Trainingsauftakt.`:'Der Urlaub beginnt zwei Tage nach dem letzten Pflichtspiel der Saison.';
+  const lage=st==='urlaub'?`Die Mannschaft ist im Urlaub, noch ${t.urlaub} Tage.`:st==='laufplan'?`Laufplan bis zum Trainingsauftakt.`:'Der Urlaub beginnt zwei Tage nach dem letzten Pflichtspiel der Saison.';
   return`<div class="card"><h2>Sommerpause</h2><p>${lage}</p>${lzHinweis('sommer')}<p class="dim">Co-Trainer: ${v.wochen} Wochen (Saisonbelastung der Stammspieler ${v.belastung}). Langer Urlaub baut die Belastung ab, kostet aber Kondition. Viel eingesetzte Spieler brauchen ihn.</p>
     <div class="row">${RSO.urlaubWochen.map(x=>`<button class="wahl ${x===w?'on':''}" aria-pressed="${x===w}" onclick="setUrlaub(${x})"${lzAus('sommer')}>${x} Wochen Urlaub</button>`).join('')}</div>
     <p class="dim" style="margin-top:8px">Trainingsauftakt: früher heißt längere Vorbereitung, später mehr Zeit für den Laufplan.</p>

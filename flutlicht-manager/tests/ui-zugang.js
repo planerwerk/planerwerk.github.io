@@ -34,7 +34,7 @@ await tabClick('Büro');
 const kb=await pg.evaluate(()=>{const k=[...document.querySelectorAll('.kacheln .kachel')],b=[...document.querySelectorAll('.bks .bk')];return{n:k.length,bk:b.length,trainer:!!document.querySelector('.oben .trainer'),
   ohneName:b.filter(x=>!x.getAttribute('aria-label')).length,kaputt:k.concat(b).filter(x=>/undefined|NaN/.test(x.textContent+(x.getAttribute('aria-label')||''))).map(x=>x.getAttribute('aria-label'))};});
 pruef(kb.bk>=20&&!kb.ohneName&&kb.trainer,'Büro: Kachelwand mit mindestens 20 Bildkacheln (jede mit Namen) und Trainerkarte',`${kb.bk} Bildkacheln`);
-pruef(kb.n===4,'Büro: Übersicht in vier Feldern (K35c W5c3)',kb.n);
+pruef(kb.n===3&&await pg.$('header .postk'),'Büro: drei Felder unter der Wand, die Post als Umschlag im Kopf (K35d N63)',kb.n);
 pruef(!kb.kaputt.length,'Büro: keine Kachel mit undefined oder NaN',kb.kaputt.join(', ')||null);
 await pg.click('.kachel button.k-link:has-text("Ganze Tabelle")');pruef(await pg.evaluate(()=>TAB==='tabelle'),'Büro: Der Link „Ganze Tabelle“ öffnet die Tabelle');
 // Eigene Seite: „Ärzte“ öffnet die Verletzten (W5h3); „◀ Büro“ führt zurück; der Abreißkalender öffnet den Kalender
