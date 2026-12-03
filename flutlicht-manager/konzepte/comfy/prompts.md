@@ -122,3 +122,18 @@ Gut zu wissen:
 - **Nur einige zum Probieren:** `python comfy_stapel.py bild gesichter.jsonl --nur sp_h1_f1_kurz_b0_v1,tr_w_h2_a45_jacke_v1`, dann `python gesichter_webp.py`. Das Spiel nimmt, was da ist, und zeichnet den Rest wie bisher.
 - **Ein Bild gefällt nicht:** neu erzeugen und Schritt 2 noch einmal. Meldet Schritt 2 „kaum Trikot gefunden“, war das Trikot nicht magenta, dann ebenfalls neu erzeugen.
 - `gesichter_webp.py` ist auf meinem Rechner nicht gelaufen (dort gibt es kein Python). Meldet es einen Fehler, schick mir die Ausgabe. Die Anzeige im Spiel habe ich mit einem selbst gebauten Testbild geprüft.
+
+## 6. Szenen fürs Spiel aufbereiten (W5d15, K35d §8)
+
+Stand 3.12.2026, popolupo. Wie bei den Gesichtern, nur mit eigenem Skript:
+
+1. **Bilder machen:** `python comfy_stapel.py bild szenen.jsonl` und, wenn du magst, `python comfy_stapel.py bild szenen2.jsonl` (Fassungen nach Wetter und Blickwinkel).
+2. **Fürs Spiel aufbereiten:**
+   ```bash
+   python szenen_webp.py
+   ```
+   Das Skript nimmt die magentafarbenen Trikots, Schals und Fahnen heraus und schreibt je Szene eine WebP-Datei nach `bilder/szenen/`. Dazu schreibt es die Liste `daten/szenen.js`. Das Spiel färbt diese Flächen in die Vereinsfarbe.
+3. **Hochladen:** den Ordner `bilder/szenen` und die Datei `daten/szenen.js`.
+
+- Nur einige: `python szenen_webp.py --nur szene_tor,szene_sieg_jubel`.
+- `szenen_webp.py` ist auf meinem Rechner nicht gelaufen. Meldet es einen Fehler, schick mir die Ausgabe.

@@ -1000,3 +1000,23 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .sa-titel{font-size:18px;margin-right:6px}
 .sa-schirm .as-spalte>.tm-chips{margin-bottom:8px}
 .sa-schirm .as-spalte .card{border:none;box-shadow:none;padding:0;background:transparent}
+
+/* Szenen und Überblendungen (W5d15, K35d §8): Vollbild über allem, überspringbar; Kopfbilder in Ansichten */
+#szene{position:fixed;inset:0;z-index:9000;background:#0b1a2e;overflow:hidden;cursor:pointer;animation:szEin .35s ease-out both}
+#szene[hidden]{display:none}
+#szene .sz-bild{position:absolute;inset:0;width:100%;height:100%}
+#szene.sz-zoom .sz-bild{animation:szZoom 3.4s ease-out both}
+#szene.sz-blitz{animation:szEin .15s ease-out both}
+#szene.sz-schwenk .sz-bild{width:auto;height:100%;left:0;right:auto;animation:szSchwenk 4.5s ease-in-out both}
+#szene .sz-text{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);margin:0;padding:10px 26px;border-radius:14px;background:rgba(11,26,46,.78);color:#fff;font:900 clamp(22px,4vw,44px)/1.1 var(--f-disp,inherit);letter-spacing:.02em;white-space:nowrap}
+#szene .sz-karte{position:absolute;right:7%;top:14%;width:36%;max-height:60%;overflow:hidden;background:#fffbe0;border:3px solid #23314a;border-radius:12px;padding:12px;color:#23314a}
+#szene .sz-weiter{position:absolute;right:18px;bottom:18px;background:#ffc531;color:#23314a;border:3px solid #23314a;border-radius:12px;padding:8px 16px;font-weight:800}
+@keyframes szEin{from{opacity:0}to{opacity:1}}
+@keyframes szZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes szSchwenk{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+.sz-kopf-rahmen{height:170px;border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
+.sz-kopf{display:block;width:100%;height:100%}
+.lv-kab-raum:has(.lv-kab-pan){overflow:hidden;container-type:inline-size}
+.lv-kab-raum svg.lv-kab-pan{width:auto;height:230px;max-width:none;animation:szSchwenkK 9s ease-in-out both}
+@keyframes szSchwenkK{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100cqw))}}
+@media (prefers-reduced-motion:reduce){#szene,#szene .sz-bild,.lv-kab-raum svg.lv-kab-pan{animation:none}}

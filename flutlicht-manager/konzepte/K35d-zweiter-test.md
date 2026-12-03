@@ -544,3 +544,24 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
 
 - Jede Szene höchstens einmal je Woche als Vollbild, sonst nur als Kopfbild. Schalter in den Einstellungen: „Szenen zeigen“.
 - **Nachtrag Gesichter (N86):** Trainer mit dunkler Haut kamen mittelbraun und mit glatten Haaren heraus, Spieler mit Haut 5 ebenso zu hell. `gesichter_nachtrag.jsonl` ergänzt Trainer und Stab um schwarze, ostasiatische, südasiatische und nahöstliche Frauen und Männer (Zöpfe, Locs, Afro, Cornrows, Kopftuch) und rechnet die Spieler mit Haut 5 unter denselben ids neu. Einige Jacken kamen rot statt magenta: Im Nachtrag steht „vivid magenta pink“. Bei Spielern fehlt ein Merkmal für ostasiatische Gesichtszüge; dafür bräuchte die Aussehenstabelle einen Wert (offen).
+
+### 8.1 Stand des Baus (3.12.2026, popolupo, vorläufig)
+
+- **Gebaut** (`js/szenen.js`, `daten/szenen.js`, `konzepte/comfy/szenen_webp.py`):
+  - Szene als Vollbild über allem mit Überblendung und langsamem Zoom, „Weiter ▸“, Klick, Leertaste, Esc oder Enter beenden sie, nach 3,2 Sekunden geht sie von selbst.
+  - Jede Szene höchstens einmal je Woche als Vollbild (`S.szW`), Titel, Entlassung und neuer Job immer.
+  - Schalter „Szenen“ in den Einstellungen (Darstellung, je Gerät).
+  - Fassung je Tag fest über `hash32`, kein Spielzufall. Ohne Bilder passiert nichts.
+  - Umfärben wie bei den Gesichtern: Streifen aus drei Feldern (Bild mit Löchern, Schatten, Maske), Vereinsfarbe unter der Maske.
+- **Eingebaut an diesen Stellen:**
+  - Abpfiff in der Konferenz und im Live-Spiel (nicht bei Testspielen): Sieg, Unentschieden oder Niederlage.
+  - Saisonende: Meisterschale, Pokal, Aufstieg oder Abstieg, einmal je Saisonbilanz.
+  - Entlassung (`szene_vorstand_entlassung`), Rücktritt (`szene_abschied_karton`), neuer Job (`szene_vorstand_vertrag`).
+  - Halbzeit: das Kabinenpanorama als Bild mit Schwenk statt der Zeichnung, die Bildkarten zur Ansprache bleiben darunter.
+  - Fan-Seite: Kopfbild nach Stimmung (ab 60 Jubel, bis 35 Pfiffe, sonst Choreo).
+- **Geprüft** mit selbst gebauten Testbildern: Vollbild über der Fan-Seite in Dortmund-Gelb, Kopfbild der Fan-Seite.
+- **Noch offen:**
+  - Tor im Live-Spiel (eine Sekunde), Heimspieltag mit Bus oder Stadion.
+  - Nachrichtenstudio mit der Ereigniskarte auf dem Bildschirm, Pressekonferenz mit Trainergesicht am Pult.
+  - Neuzugang, Training, Winter- und Sommerpause als Kopfbild.
+  - Videos (`szenen_video.jsonl`), wenn sie da sind.

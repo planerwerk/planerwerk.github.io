@@ -162,7 +162,7 @@ V.aerzte=()=>`<div class="grid">${verletztenKarte()}</div>`;
 V.nachwuchs=()=>{const tal=squad(S.my).filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot);
   return`<div class="nw-schirm"><div class="nw-sp">${jugendArbeitKarte()}</div><div class="nw-sp">${jugendKarte()}</div><div class="nw-sp">${zweiteKarte()}
   <div class="card"><h3>Talente bis 21 Jahre</h3>${tal.length?`<table><tbody>${tal.map(p=>`<tr class="click" onclick="openP(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}</td><td class="num">${p.age}</td><td class="num str">${Math.round(p.str)}</td><td>${stars(p)}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Keine Spieler bis 21 Jahre.</p>'}</div></div></div>`;};
-V.fans=()=>`<div class="grid">${fansKarte()}</div>`;
+V.fans=()=>{const v=fanst(myT()),k=typeof szeneKopf==='function'?szeneKopf(v>=60?'szene_fans_jubel':v<=35?'szene_fans_pfiffe':'szene_fans_choreo','sz-kopf'):'';return`${k?`<div class="sz-kopf-rahmen">${k}</div>`:''}<div class="grid">${fansKarte()}</div>`;}; /* Kopfbild nach Stimmung (W5d15) */
 // Kader auf einem Bildschirm (K35c W5c13 Teil 8, N32, 2.12.2026, popolupo, vorläufig): Kopf mit Kennzahlen, Sortierung und der UEFA-Liste als Fenster;
 // links die Liste (scrollt für sich), rechts die Karte des gewählten Spielers wie im Transfermarkt (spielerHtml eingebettet, openP wählt hier aus).
 const KF={sel:null,w:null};
