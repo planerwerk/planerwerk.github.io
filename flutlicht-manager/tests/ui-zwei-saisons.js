@@ -19,7 +19,7 @@ await pg.evaluate(PRUEFUNGEN);
 if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschirm nicht übernommen');
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
-const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans','Zuhause':'zuhause'};
 const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter, #ev-ok');i++)await pg.click('#ev-spaeter, #ev-ok');}; /* auch das Ergebnis einer Entscheidung (K35d N59) */ /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
 const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);await pg.evaluate(()=>{if(document.querySelector('#ov .ovb .x, #ov .ag-kopf'))closeOv();}); /* auch Meldungs- und Ereignisfenster ohne ✕ (T37.1) */if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu')||!(await pg.$(s)))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
@@ -28,6 +28,10 @@ const once=k=>{if(done.has(k))return false;done.add(k);return true;};
 
 async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  await tabClick('Post'); /* offene Entscheidungen stehen seit K35c W5c5 oben in der Post (Prüfung HO7) */
+ // Karriere (K35d-karriere §6): eine Nebenquest annehmen und einmal ein Auto kaufen, vom Privatkonto
+ const nq=await pg.$('.nq-angebot button.go');if(nq&&once('nq'+yr)){await nq.click();await evWeg();const n=await pg.evaluate(()=>S.nq?S.nq.aktiv.length:0);if(!n)note(tag,'Nebenquest angenommen, aber keine aktiv');else actlog.push(tag+' Nebenquest angenommen');await tabClick('Post');}
+ if(yr===2026&&wk>=2&&once('auto')){await tabClick('Zuhause');await pg.click('#zh-r-auto');const k0=await pg.evaluate(()=>S.privat.konto);await pg.click('#zh-auto-0');await pg.click('#zh-ja');await closeModal();
+   const k1=await pg.evaluate(()=>S.privat.konto),a=await pg.evaluate(()=>S.privat.auto);if(!(k1<k0)||a!==0)note(tag,`Auto gekauft, aber Konto ${k0} → ${k1}, Auto ${a}`);else actlog.push(tag+' Kleinwagen gekauft');await tabClick('Post');}
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
  if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */

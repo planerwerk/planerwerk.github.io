@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: UI-Test zwei Saisons nimmt eine Nebenquest an und kauft ein Auto (K35d-karriere §6; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `tests/ui-zwei-saisons.js`: Knopf „Machen wir“ in der Post, dann Zuhause → Auto → Kleinwagen → Kaufen, prüft Privatkonto und Besitz. **Nicht gelaufen.**
+
 ### 3.12.2026 abends: Geschichten zu Villa und Sportwagen (K35d-karriere §5; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/karriere.js` `privatGeschichten` nach jedem Ligaspiel (über `questSpiel`), Regeln `geschichten`. Im Browser geprüft. **Node-Tests nicht gelaufen.**
