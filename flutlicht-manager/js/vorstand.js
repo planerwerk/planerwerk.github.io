@@ -231,7 +231,9 @@ function rufSaison(sm){const F=RV.ruf,me=S.my,soll=zgRufSoll(sm.target);let d=(F
 // S.tvt = {tid, bis (letzte Saison des Vertrags), geh (Gehalt je Saison), lg (Liga für die Ligaklausel), ab (Tag der Saison, bis zu dem das Gehalt schon in der Karriere steht)}.
 // Nur Statistik, es fließt kein Geld (vorläufig, K28 §5.5): Das Gehalt steht je Station in statS().st (geh, verd verdient, abf Abfindung) und je Saison in S.hist (geh). Ohne Zufall.
 function trainerGehalt(tid){const V=RV.vertrag,t=S.teams[tid];if(!t)return 0;
-  const g=V.basis*(V.liga[t.lg]||V.liga[3])*Math.exp(V.steigung*(t.rep-V.mitte))*Math.max(0,1+V.jeRuf*(ruf()-RV.ruf.start));return Math.max(V.runden,Math.round(g/V.runden)*V.runden);}
+  const g=V.basis*(V.liga[t.lg]||V.liga[3])*Math.exp(V.steigung*(t.rep-V.mitte))*Math.max(0,1+V.jeRuf*(ruf()-RV.ruf.start))*lizenzGehaltFaktor();return Math.max(V.runden,Math.round(g/V.runden)*V.runden);}
+// Mehr Gehalt mit jeder Lizenz (K35d-karriere §3.1), auch bei Verlängerung und neuem Vertrag (Prüfung IB5); ohne Lernstufen 1
+const lizenzGehaltFaktor=()=>S&&S.lizenz&&S.lizenz.an&&typeof RKR!=='undefined'?Math.pow(1+RKR.privat.lizenzPlus,Math.max(0,(S.lizenz.stufe||1)-1)):1;
 function vertragLaufzeit(tid){const L=RV.vertrag.laufzeit,F=RV.ruf,g=praesident(S.teams[tid]).geduld;return g<=F.ungeduldig?L.ungeduldig:g>=F.geduldig?L.geduldig:L.mittel;}
 // Neuer Vertrag (Spielbeginn, saison.js takeJob, alter Spielstand): nach dem Saisonende oder ab dem Winter zählt die laufende Saison nicht mit
 function vertragNeu(tid){const V=RV.vertrag,spiel=S.phase==='play',zaehlt=spiel&&S.tag<V.winterAb;

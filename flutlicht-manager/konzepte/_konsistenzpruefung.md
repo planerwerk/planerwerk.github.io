@@ -3748,3 +3748,20 @@ Bereich f3da51a..3aef173. Keine Backslashes verloren (die einzige Zeile mit Back
 | IA5 | Niedrig: War das Lernziel nicht mehr wählbar, stand „Co-Trainer“ als gewählt da, ein Klick löschte den Fortschritt. | ✅ behoben: aktuelles Lernziel als eigener Knopf, ein gewählter Knopf tut nichts |
 | IA6 | Niedrig: Das ⓘ der Begriffe stand im Text, den der UI-Test vergleicht. | ✅ behoben im Test |
 | IA7 | Niedrig: Reste aus K35d-texte (Saldo im Monatsbericht, „Teamevent“ in Meldung, Lizenztabelle und Karte, „Auflagen“ beim Nachweis). | ✅ behoben |
+
+## IB. Prüfung von Quests, Privatkonto und Zuhause (W5d5 Teil 2 und 2b) (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 3aef173..791d8b7. Ohne Befund: Zufall (eigener Strom), keine doppelten Namen, nichts hängt an `start.js`, keine doppelten Zahlungen, kein Gehalt nach der Entlassung, Abfindung einmal, alte Spielstände.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IB1 | Mittel: Das Juli-Gehalt fehlte, der 1. Juli läuft nicht durch `finanzenTag` (11 statt 12 Gehälter). | ✅ behoben: `finanzenSaisonstart` und `newGame` buchen es |
+| IB2 | Mittel: Nebenquests blieben beim Vereinswechsel (Strafen beim neuen Verein, alte Spieler-ids). | ✅ behoben: `takeJob` leert aktive Quests und das Angebot |
+| IB3 | Mittel: Quests kamen, die nicht mehr zu schaffen waren (Derby schon gespielt, Pokal schon gewonnen, zu wenige Heimspiele), offene Angebote überdauerten die Saison, Angebote hielten 14 statt 7 Tage. | ✅ behoben: `geht` prüft die restlichen Spiele (`nqRest`), Frist muss in die Saison passen, `questSaisonEnde` zum Saisonende, Verfall mit `>=` |
+| IB4 | Mittel: Urlaub, Spende und Elektroauto ließen sich wiederholen und ihre Wirkung sammeln. | ✅ behoben: ein Urlaub je Saison, Spende wirkt einmal je Saison, Elektroauto-Bonus einmal |
+| IB5 | Mittel: Die Lizenz-Erhöhung ging bei der Verlängerung verloren, die bisherigen Tage zählten zum neuen Gehalt. | ✅ behoben: `lizenzGehaltFaktor` in `trainerGehalt`, `gehaltBuchen` vor der Erhöhung |
+| IB6 | Mittel (Test): `tests/karriere.js` rechnete ohne Miete, Test 2 prüfte nichts. | ✅ behoben |
+| IB7 | Niedrig: „Wir wollen feiern“ zählte Siege vor der Annahme. | ✅ behoben |
+| IB8 | Niedrig: „Privatkonto danach“ falsch beim Wechsel nach unten; kein Hinweis bei Minus. | ✅ behoben: Konto plus Erlös minus Preis, Meldung bei Minus |
+| IB9 | Niedrig: Tour-Schritt 5 ließ sich überspringen, wenn die Trainerkarte schon offen war. | ✅ behoben: Merker zuerst zurücksetzen |
+| IB10 | Niedrig: Stellen im Haus ohne id, Trainerkarte verschwieg Quests und Privatkonto. | ✅ behoben |

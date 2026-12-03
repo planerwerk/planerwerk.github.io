@@ -8,7 +8,7 @@ function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&
   {t:'Jetzt die Aufstellung. Wer spielt am Samstag? Tausch einen aus: erst den Platz anklicken, dann den Spieler.',ziel:()=>TAB==='aufst'?'.as-liste':'.schnell [data-nav="aufstellung"]',fertig:e=>e==='aufstellung'},
   {t:'Der Verein braucht einen Trikotsponsor. Such dir einen aus.',ziel:'.ev-dlg .opts',vorher:()=>{if(S.sponsOffers)ereignisOeffnen('sponsor');},fertig:()=>!S.sponsOffers},
   {t:lz?'Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. Auf deiner Trainerkarte siehst du, wie du hinkommst.':'Auf deiner Trainerkarte siehst du deine Laufbahn.',
-    ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');if(S.tour)S.tour.lz=0;},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
+    ziel:'.trainer',vorher:()=>{if(S.tour)S.tour.lz=0;closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
   {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
   {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}

@@ -44,7 +44,7 @@ function lizenzAufstieg(wie){const L=S.lizenz;if(!L||L.stufe>=RLZ.namen.length)r
   // Neu freie Bereiche bleiben zuerst in der Automatik, bis du eingreifst (K36 §4 Nr. 4)
   const neu=Object.keys(RLZ.bereiche).filter(b=>RLZ.bereiche[b].ab===L.stufe);neu.forEach(b=>{if(RLZ.bereiche[b].auto)L.auto[b]=1;});
   L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie});L.karte={stufe:L.stufe,wie,tag:S.tag,s:S.season};
-  if(S.tvt&&S.tvt.tid===S.my&&!S.fired&&typeof RKR!=='undefined'){const g0=S.tvt.geh;S.tvt.geh=Math.round(g0*(1+RKR.privat.lizenzPlus)/1000)*1000;L.karte.geh=[g0,S.tvt.geh];if(typeof stationVertrag==='function')stationVertrag();} /* mehr Gehalt mit jeder Lizenz (K35d-karriere §3.1) */
+  if(S.tvt&&S.tvt.tid===S.my&&!S.fired&&typeof RKR!=='undefined'){if(S.phase==='play')gehaltBuchen(S.tag); /* bis heute zum alten Gehalt (Prüfung IB5) */const g0=S.tvt.geh;S.tvt.geh=Math.round(g0*(1+RKR.privat.lizenzPlus)/1000)*1000;L.karte.geh=[g0,S.tvt.geh];if(typeof stationVertrag==='function')stationVertrag();} /* mehr Gehalt mit jeder Lizenz (K35d-karriere §3.1) */
   news(`Neue Lizenz: ${lizenzName(L.stufe)}${wie==='zeit'?' (mit der Zeit)':wie==='geholt'?' (sofort geholt)':''}. Neu frei: ${neu.map(b=>RLZ.bereiche[b].name).join(', ')}.`,'good');return alt;}
 // Täglich (nicht an einem Tag mit eigenem Spiel, damit die Karte nie vor dem Anpfiff kommt): Gelegenheiten merken, Aufstieg prüfen
 function lizenzTag(d){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)return;

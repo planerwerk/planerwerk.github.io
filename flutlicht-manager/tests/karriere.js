@@ -8,13 +8,13 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   F.vertragNeu(VEREIN);return{W,F,S,ev:W.ev,K:W.ev('RKR')};}
 
 // 1. Privatkonto: Start mit dem Ersparten, am Monatsersten das Nettogehalt
-{const {F,S,ev,K}=welt();const P=ev('privatS')(),k0=P.konto,netto=ev('monatNetto')();F.privatMonat();
-  pruef(k0===K.privat.start&&netto>0&&S.privat.konto===k0+netto&&Math.abs(netto-S.tvt.geh/12*K.privat.netto)<=100,'Privatkonto: Start und Monatsgehalt netto',`${k0} + ${netto} = ${S.privat.konto}`);}
+{const {F,S,ev,K}=welt();const P=ev('privatS')(),k0=P.konto,netto=ev('monatNetto')();const lfd=ev('zhLaufend')();F.privatMonat(); /* mit Miete der Startwohnung (Prüfung IB6) */
+  pruef(k0===K.privat.start&&netto>0&&S.privat.konto===k0+netto-lfd&&Math.abs(netto-S.tvt.geh/12*K.privat.netto)<=100,'Privatkonto: Start und Monatsgehalt netto',`${k0} + ${netto} − ${lfd} = ${S.privat.konto}`);}
 
 // 2. Angebot im eigenen Strom: Der Grundstrom ist nach questWoche gleich weit wie ohne
 {const a=welt(),b=welt();a.S.phase='play';b.S.phase='play';a.S.tag=b.S.tag=40;const d=40;
-  a.F.questWoche(d);const ra=a.W.ev('R')(),rb=b.W.ev('R')();
-  pruef(ra===rb,'Nebenquest: Angebot verschiebt den Zufall des Spiels nicht',`${ra} / ${rb}, Angebot ${a.S.nq&&a.S.nq.angebot?a.S.nq.angebot.k:'keins'}`);}
+  a.W.ev('nqS')().zuletzt=-999; /* sonst kommt noch kein Angebot (Prüfung IB6) */a.F.questWoche(d);const ra=a.W.ev('R')(),rb=b.W.ev('R')();
+  pruef(ra===rb&&!!(a.S.nq&&a.S.nq.angebot),'Nebenquest: Angebot kommt und verschiebt den Zufall des Spiels nicht',`${ra} / ${rb}, Angebot ${a.S.nq&&a.S.nq.angebot?a.S.nq.angebot.k:'keins'}`);}
 
 // 3. Annahme, höchstens zwei aktiv, Fortschritt im Spiel, geschafft mit Belohnung
 {const {F,S,ev}=welt();S.phase='play';S.tag=40;const N=ev('nqS')();N.angebot={k:'null',tag:ev('absTag')(S.tag)};F.nqAnnehmen();

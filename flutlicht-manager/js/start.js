@@ -115,7 +115,7 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;if(EIN.aus){S.mgrAus=einAus(EIN.aus);S.mgrAlter=EIN.aus.alter;} /* Aussehen aus dem Einstieg (K35d N47) */stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
   S.trust=Math.max(S.trust,RV.neuerTrainer); // „er hat dich gerade geholt“ (K35c N6)
   // Lernstufen (K36): gesperrte Bereiche führt der Trainerstab, deshalb vor den Sponsorangeboten anlegen
-  lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id);privatS(); /* Privatkonto mit Erspartem (K35d-karriere §4) */ /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
+  lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id);privatS();privatMonat(); /* Privatkonto mit Erspartem (K35d-karriere §4), dazu das Juli-Gehalt (Prüfung IB1) */ /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
   // Erster Tag (K35c W5c2, N5, Wunsch des Nutzers 1.12.): höchstens drei Meldungen, sie gehen nacheinander auf und werden weggeklickt (aufgehenZeigen in js/fenster.js).
   // Was der Trainerstab beim Start schon erledigt hat (Werbeverträge, Sponsor), kommt gesammelt als eine Meldung mit Liste; doppelte Sponsormeldungen fallen weg.
   const stabL=S.news.splice(0).map(x=>x.t).reverse(),firma=t=>(/:\s*([^:(]+?)\.?$/.exec(t)||[])[1];

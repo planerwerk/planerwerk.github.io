@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung IB behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` (Quests nur, wenn machbar: `nqRest`, `nqHeimBis`, Frist in der Saison, `questSaisonEnde`; Feiern erst nach Annahme; Warnung bei Minus), `js/zuhause.js` (Urlaub einmal je Saison, Spende und Elektroauto einmal, Anzeige danach, ids), `js/vorstand.js` (`lizenzGehaltFaktor`), `js/lizenz.js`, `js/finanzen.js` und `js/start.js` (Juli-Gehalt), `js/saison.js` (Quests beim Vereinswechsel und Saisonende), `js/tour.js`, `js/kachelwand.js`, `tests/karriere.js`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d14 Gesichter als Bild aus ComfyUI (K35d §7; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/gesichter.js`: `gesichtZuege`, `gesichtMerkmale`, `gesichtKandidaten` (Rückfall), `gesichtFassung` (kein Gesicht doppelt im Kader), `gesichtTrainerId` (Trainer und Stab), `gesichtBild` (SVG mit vier Feldern, Vereinsfarbe, Kragen, Wappen); `gesicht()` nimmt das Bild, wenn es eins gibt. Schalter `REGELN.darstellung.gesichtBilder`.
