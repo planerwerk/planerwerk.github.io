@@ -51,6 +51,7 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="a
   W.ev("TF.ans='liste';TF.lg='a'");const l=W.ev('V.transfer()');if(!/tr-tab/.test(l))melde('Transfermarkt','Liste fehlt');W.ev("TF.ans='karten';TF.lg='';TF.sel=null");return h;}); /* Markt seit K35d W5d9 */
   pruefe('Angebot als Gespräch',()=>{if(!W.ev("frei('transfers')"))return'';const id=W.ev("(S.pl.find(p=>p.team>=0&&p.team<1000&&p.team!==S.my&&!(p.ct===1&&vorvertragZeit())&&!trKaufHindernis(p))||{}).id");if(id==null)return'';
     W.ev("TAB='transfer'");F.trAngebot(id);const h=a.ov();if(!/tg-fee/.test(h))melde('Transfermarkt','Angebot ohne Gespräch mit dem Verein');W.ev('TG=null');return h;}); /* W5d9 Teil 2 */
+  pruefe('Bauantrag Stadion',()=>{W.ev("TAB='stadion'");F.bauAntrag('cap');const h=a.ov();if(W.ev("frei('stadion')")&&!/ba-ja/.test(h))melde('Stadion','Bauantrag ohne Knopf');const c0=W.ev('!!S.constr');W.ev("STF.r='gelaende'");const g=W.ev('V.stadion()');W.ev("STF.r='stadion'");if(!/gelände|Trainingsplätze/i.test(g))melde('Stadion','Gelände fehlt');if(W.ev('!!S.constr')!==c0)melde('Stadion','Bau ohne Rückfrage');return h+g;}); /* W5d10 */
   for(const k of ['wechsel','berater','suche','liste'])pruefe(`Transfermarkt: Fenster ${k}`,()=>W.ev(`trDialogInhalt('${k}')`));
   pruefe('Stab: Rollen erklärt',()=>{F.stabRollenDialog();return a.ov();});
   pruefe('Kader mit Karte',()=>{W.ev("KF.sel=squad(S.my)[0].id;KF.w=S;TAB='kader'");const h=W.ev('V.kader()');if(!/pkopf/.test(h))melde('Kader','keine eingebettete Karte');W.ev('KF.sel=null');return h;});}

@@ -39,7 +39,8 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
    await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
-   await tabClick('Stadion');await pg.click('.opt:has(b:text-is("Tribüne ausbauen"))');actlog.push(tag+' Training hart, Jugend 4, Preis 38, Kredit, Tribüne');
+   await tabClick('Stadion');await pg.click('button[data-bau="cap"]');{const j=await pg.$('#ba-ja:not([disabled])');if(j)await j.click();else note(tag,'Bauantrag Tribüne ohne „Bauen lassen“');await closeModal();} /* Bau nur über den Bauantrag (K35d N73) */
+   actlog.push(tag+' Training hart, Jugend 4, Preis 38, Kredit, Tribüne');
    // Zweite Mannschaft (K08 §5.6, U9d): Budget, ein Jugendspieler in die Zweite, Spielerkarte eines Amateurs, Aufrücken
    await tabClick('Nachwuchs');const zk='.card:has(h2:text-is("Zweite Mannschaft"))';
    if(!await pg.$(zk+' .opt'))note(tag,'Zweite: keine Karte mit Budget (Freiburg hat eine Zweite in der Regionalliga Südwest)');
@@ -101,8 +102,8 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  // Gesprächswunsch (K14 §5.4): über das Büro zum Gespräch, Einsatz versprechen
  await tabClick('Post');const gw=await pg.$('button:text-is("Zum Gespräch")');if(gw&&once(K+'gw')){await gw.click();await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="einsatz"]');await pg.click('[data-haltung="s"]');
    const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();await closeModal();actlog.push(tag+' Gesprächswunsch: '+m.slice(0,90));}
- if(wk===10&&once(K+'logen')){await tabClick('Stadion');const l=await pg.$('.opt:has(b:text-is("10 VIP-Logen"))');if(l){await l.click();actlog.push(tag+' Logen gebaut (falls Geld)');}}
- if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('.opt:has(b:has-text("Fanshop"))');if(f){await f.click();actlog.push(tag+' Fanshop');}}
+ if(wk===10&&once(K+'logen')){await tabClick('Stadion');const l=await pg.$('button[data-bau="logen"]');if(l){await l.click();const j=await pg.$('#ba-ja:not([disabled])');if(j)await j.click();await closeModal();actlog.push(tag+' Logen gebaut (falls Geld)');}}
+ if(wk===16&&once(K+'shop')){await tabClick('Stadion');const f=await pg.$('button[data-bau="shop"]');if(f){await f.click();const j=await pg.$('#ba-ja:not([disabled])');if(j)await j.click();await closeModal();actlog.push(tag+' Fanshop');}}
  if(wk===20&&once(K+'tilgen')){await tabClick('Finanzen');await pg.click('button:text-is("Alles tilgen")');}
  // Jugend (K08, U9c): Karte Jugendarbeit mit Jugendniveau, Jugendkader, Spielerkarte eines Jugendspielers, Aufrücken, Belastungsregler und Pate bei einem jungen Profi
  if(yr===2026&&wk===4&&once(K+'jugend')){await tabClick('Nachwuchs');const j=await pg.evaluate(()=>({n:jugendKader().length,jn:myT().jn,alt:(jugendKader().filter(p=>p.age>=17).sort((a,b)=>b.str-a.str)[0]||{}).id,jung:(jugendKader().find(p=>p.age<17)||{}).id,kader:squad(S.my).length}));

@@ -853,3 +853,50 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .zt-bild{display:flex;gap:18px;align-items:flex-end;justify-content:center;background:#efe6d0;border:1px solid #cdbf9e;padding:12px;margin-bottom:12px}
 .zt-text{font-size:17px;line-height:1.55;margin:0 0 10px}
 .zt-ziel{font-size:17px;margin:0}
+/* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
+.st-seite{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px}
+.st-seite>.as-kopf{flex:none}
+.st-seite .st-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0;height:auto}
+.st-links{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;align-content:start}
+.st-links .st-bild{width:100%;height:100%;max-height:100%;min-height:0}
+.st-reiter{justify-content:flex-start}
+.st-teil{cursor:pointer}
+.st-teil:hover>*,.st-teil:focus>*{filter:brightness(1.08)}
+.st-teil:focus{outline:none}
+.st-teil:focus-visible rect:first-child{stroke:var(--signal-dunkel);stroke-width:4}
+.st-lage{margin:0;font-size:14px}
+.st-fig{display:flex;gap:2px;margin-top:2px}
+.st-fig i{width:7px;height:12px;border-radius:4px 4px 2px 2px;background:var(--spur2)}
+.st-fig i.an{background:var(--blue)}
+.ba-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ba-k{display:grid;gap:3px;align-content:start;text-align:left;border:3px solid var(--kante);border-radius:12px;background:var(--papier);box-shadow:0 3px 0 var(--kante);padding:8px 10px;font:inherit;color:var(--chalk);min-height:0}
+.ba-k b{font-size:15px;overflow-wrap:anywhere}
+.ba-sym{font-size:26px;line-height:1}
+.ba-stufe{display:flex;gap:3px}
+.ba-stufe i{width:14px;height:6px;border-radius:3px;background:var(--spur2)}
+.ba-stufe i.an{background:var(--good)}
+.ba-preis,.ba-zeit{font-size:13px;font-weight:800}
+.ba-w{font-size:12px;font-weight:700;color:var(--mist)}
+.ba-k.fertig{background:#e3f4e8;border-color:var(--good)}
+.ba-ok{color:var(--good);font-weight:900}
+.ba-k.laeuft{background:#fff6d6}
+.ba-lauf{font-weight:800;font-size:13px}
+.ba-k.gesperrt{opacity:.75}
+.ba-balken{display:block;height:8px;border-radius:4px;background:var(--spur2);overflow:hidden}
+.ba-balken>i{display:block;height:100%;background:var(--good)}
+.ba-balken.rot>i{background:var(--bad)}
+.ba-vn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.ba-vn figure{margin:0;display:grid;gap:4px}
+.ba-vn figcaption{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+.ba-vn .st-bild{width:100%;height:auto;max-height:190px}
+.ba-pfeil{font-size:26px}
+.ba-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 8px}
+.ba-fakten>div{display:flex;gap:10px;align-items:center;background:var(--turf2);border:2px solid var(--kante);border-radius:10px;padding:6px 10px;font-size:11px;font-weight:800;color:var(--mist)}
+.ba-fs{font-size:22px;flex:none}
+.ba-fw{display:grid;gap:2px;min-width:0;flex:1}
+.ba-fakten b{font-size:13px;color:var(--chalk)}
+.ba-vn figcaption b{letter-spacing:0;text-transform:none;color:var(--chalk);font-size:13px}
+.ba-fakten small{font-size:11px}
+.ba-block{font-weight:800;color:var(--warn)}
+.ba-ergbild .st-bild{width:100%;max-height:240px}
+@media (max-width:1000px){.st-seite{height:auto}.st-seite .st-schirm{grid-template-columns:1fr}.ba-vn{grid-template-columns:1fr}}

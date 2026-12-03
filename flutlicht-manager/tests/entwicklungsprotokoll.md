@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d10 Stadion als Bild mit Bauantrag (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ansichten.js`: `V.stadion` neu (`STF`, `bauKarte`, `stadionPlan(t,klick,ohneBau)` mit anklickbaren Teilen und Kran, `gelaendePlan`, `bauFortschritt`, `bauNachher`, `bauKennzahl`, `bauAntrag`, `bauBestaetigen`, `baFakt`). `js/stadion.js`: `anlagenKarte` entfernt.
+- `startBuild` bleibt die Spielfunktion (Tests rufen sie direkt), die Oberfläche ruft nur noch `bauAntrag`.
+- Tests: `ui-zwei-saisons` klickt `button[data-bau]` und `#ba-ja`; Rauchtest „Bauantrag Stadion“. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d9 Teil 2 Angebot als Gespräch (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ansichten.js`: `trAngebot` öffnet das Gespräch (`TG`, `trGespraechZeigen`, `trGebotAnzeigen`, `trBieten`, `trGespraechAbbruch`, `trKaufHindernis`, `trSportchef`); `trBieten` geht dieselben Schritte wie `offer` Schritt 1 ohne Bonus und Tausch (`kaufRunde`, `konkurrenzKauf`, `verhandlung(p).einig` mit `raten`). `trVertragZeigen` öffnet die Karte beim Vertrag.
