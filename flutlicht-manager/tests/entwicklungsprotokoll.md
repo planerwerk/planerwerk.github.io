@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d4 Zielgespräch als Gespräch (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `zielgespraechKarte` neu: `zgVorbereiten` (S.zg bekommt runde, geduld, laune, satz, t0, b0), `zgAntwort('ja'|'mehr'|'weniger')`, `zgAbschluss`, `zgErgebnisZeigen`, Zufall für das Tiefstapeln je Runde (`strom('zielgespraech',Saison,Verein,Runde)`). `nebenzielTauschText` ohne Prozent, `nebenzielTauschen` antwortet mit einem Satz.
+- Zeitung: Schlagzeile mit Verb (`ZIEL_SATZ` mit `{v}`), kein festes Ziel. Büro: „Ziel: kommt im Zielgespräch“, solange es offen ist. Tour Schritt 7 schließt das Ergebnisfenster nicht mehr. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d3 Teil 1, erster Tag (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - N56: `sponsOffers` und `werbungOffen` unterschreiben nicht mehr sofort; `pickSponsor` geht auch mit Lernstufen; vor dem Spiel `sponsorAuto` (Automatik) oder das erste Angebot; `werbungVorSpiel` fasst alles in eine Meldung, der Stadionname bleibt ohne Verlängerung (`stadionNameBleibt`). Tests `lizenz` und `werbung` (12, 26) angepasst.

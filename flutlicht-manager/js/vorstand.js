@@ -133,24 +133,46 @@ function nebenzielTauschChance(){const Z=RV.zielgespraech.tausch;return clamp(Z.
 function nebenzielTauschen(i){if(!darf('zielgespraech')||!zgOffen())return;const z=S.zg,l=meineZiele(),alt=l[i];if(!alt||z.nt)return;
   const m=nebenzieleMoeglich(),frei=m.moegl.filter(k=>!l.some(x=>x.k===k));if(!frei.length){toast('Der Vorstand hat kein anderes Nebenziel.');return;}
   z.nt=1;if(mitStrom(strom('nebenzielTausch',S.season,S.my),()=>R())<nebenzielTauschChance()){const k=mitStrom(strom('nebenzielNeu',S.season,S.my),()=>pick(frei));l[i]=nebenzielObjekt(k,m);
-    news(`Zielgespräch: Der Vorstand tauscht das Nebenziel. Statt „${nebenzielName(alt)}“ gilt jetzt „${nebenzielName(l[i])}“.`,'');}
-  else{S.trust=clamp(S.trust+RV.zielgespraech.tausch.abgelehnt,0,100);news(`Zielgespräch: Der Vorstand hält am Nebenziel „${nebenzielName(alt)}“ fest.`,'bad');}
+    news(`Zielgespräch: Der Vorstand tauscht das Nebenziel. Statt „${nebenzielName(alt)}“ gilt jetzt „${nebenzielName(l[i])}“.`,'');z.satz=`Einverstanden: Statt „${nebenzielName(alt)}“ gilt „${nebenzielName(l[i])}“.`;}
+  else{S.trust=clamp(S.trust+RV.zielgespraech.tausch.abgelehnt,0,100);news(`Zielgespräch: Der Vorstand hält am Nebenziel „${nebenzielName(alt)}“ fest.`,'bad');z.satz=`Nein, „${nebenzielName(alt)}“ bleibt.`;if(z.laune!=null)z.laune=clamp(z.laune-0.3,-1,1);}
   save();render();}
-// Karte im Büro, solange das Gespräch offen ist
-// Je Richtung nur Knöpfe mit verschiedenem Ziel, Budget und Chance nach den tatsächlich verschobenen Plätzen (CX4)
-function zielgespraechKarte(){if(!zgOffen())return'';const t=myT(),Z=RV.zielgespraech,aus=lzAus('zielgespraech');
-  const knoepfe=(vz,txt)=>{const da=new Set([S.target]);return[...Array(Z.maxPlaetze)].map((_,i)=>{const d=vz*(i+1),neu=zgZielGrenze(t.lg,S.target+d),n=Math.abs(neu-S.target);
-    if(da.has(neu))return'';da.add(neu);return`<button onclick="zielVerhandeln(${d})"${aus}>${txt(neu,n)}</button>`;}).join('');};
-  const hoch=knoepfe(-1,(neu,n)=>`Hochpokern: ${targetText(t.lg,neu)} (Budget +${Math.round(Z.budgetHoch*n*100)} %)`);
-  const tief=knoepfe(1,(neu,n)=>`Tiefstapeln: ${targetText(t.lg,neu)} (Zusage etwa ${Math.round(zgTiefChance(n)*100)} %, Budget −${Math.round(Z.budgetTief*n*100)} %)`);
-  return`<div class="card"><h3>Zielgespräch mit dem Vorstand</h3><p>Der Vorstand schlägt vor: <b>${targetText(t.lg,S.target)}</b>. Bis zu deinem nächsten Ligaspiel kannst du verhandeln, danach gilt der Vorschlag.</p>
-    <p class="dim">Hochpokern sagt der Vorstand immer zu: mehr Transferbudget und mehr Ruf, wenn du lieferst, aber das Ziel gilt. Tiefstapeln nimmt Druck, kostet Budget und bringt weniger Ruf. Lehnt der Vorstand ab, kühlt das Vertrauen um ${-Z.abgelehnt} ab. Eine Entscheidung je Saison.</p>
-    <div class="row"><button class="go" onclick="zielVerhandeln(0)"${aus}>Ziel annehmen</button>${hoch}${tief}</div>${nebenzielTauschText(aus)}${lzHinweis('zielgespraech')}</div>`;}
-// Nebenziel tauschen (U12p): je Nebenziel ein Knopf, solange noch nicht getauscht und ein anderes möglich ist
-function nebenzielTauschText(aus){const z=meinZg(),l=meineZiele();if(!z||z.nt||!l.length)return'';const m=nebenzieleMoeglich();if(!m.moegl.some(k=>!l.some(x=>x.k===k)))return'';
-  return`<p class="dim" style="margin-top:8px">Ein Nebenziel kannst du einmal je Saison zum Tausch stellen, vor der Entscheidung über das Ziel. Zusage etwa ${Math.round(nebenzielTauschChance()*100)} %, sonst Vertrauen ${RV.zielgespraech.tausch.abgelehnt}.</p>
-    <div class="row">${l.map((x,i)=>`<button onclick="nebenzielTauschen(${i})"${aus}>Tauschen: ${esc(nebenzielName(x))}</button>`).join('')}</div>`;}
-
+// Zielgespräch als Gespräch am Tisch (K35d N58, Leitlinien 10 und 12, 3.12.2026, popolupo, vorläufig): Der Präsident macht ein Angebot in einem Satz, du antwortest mit
+// „Einverstanden“, „Ich will mehr erreichen“ oder „Das ist zu viel“, höchstens drei Runden. Seine Geduld zeigt eine Leiste, sein Gesicht die Laune, Folgen nur als Symbole.
+// Am Ende ein Ergebnis mit Handschlag, Ziel, Budget vorher und nachher und dem Vertrauen. Mechanik wie zielVerhandeln: Hochpokern sagt er zu, Tiefstapeln mit zgTiefChance,
+// höchstens RV.zielgespraech.maxPlaetze je Richtung, „genug verhandelt“ kostet Vertrauen wie eine Ablehnung. S.zg bekommt runde, geduld, laune, satz, t0, b0.
+const ZG_GEDULD=3;
+function zgVorbereiten(){const z=meinZg();if(!z)return null;if(z.geduld==null){z.geduld=ZG_GEDULD;z.runde=0;z.laune=vorstandLaune();z.t0=S.trust;z.b0=transferBudget(myT());}return z;}
+const zgGeht=(z,lg,d)=>{const neu=zgZielGrenze(lg,S.target+d);return neu!==S.target&&Math.abs(neu-z.vorschlag)<=RV.zielgespraech.maxPlaetze;};
+function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgVorbereiten(),Z=RV.zielgespraech,t=myT();
+  if(art==='ja'){zgAbschluss('ja');return;}
+  z.runde++;
+  if(art==='mehr'){if(!zgGeht(z,t.lg,-1))z.satz='Mehr kann ich nicht verlangen.';
+    else{const neu=zgZielGrenze(t.lg,S.target-1);S.target=neu;z.stufe=neu-z.vorschlag;z.laune=clamp(z.laune+0.3,-1,1);z.satz=`Das gefällt mir! Dann gilt ${targetText(t.lg,neu)}. Dafür gebe ich mehr Geld für Transfers frei, aus den Rücklagen.`;}}
+  else if(art==='weniger'){if(!zgGeht(z,t.lg,1)){z.geduld--;z.satz='Weiter runter gehe ich nicht.';}
+    else{const neu=zgZielGrenze(t.lg,S.target+1),n=neu-z.vorschlag;
+      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){S.target=neu;z.stufe=n;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;}
+      else{z.geduld-=2;z.laune=clamp(z.laune-0.45,-1,1);z.satz='Nein, darüber verhandle ich nicht.';}}}
+  if(z.geduld<=0){zgAbschluss('genug');return;}
+  if(z.runde>=3)z.satz=`${z.satz||''} Das ist mein letztes Wort.`.trim();
+  save();render();}
+function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;
+  if(art==='genug'){z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Präsident hat genug verhandelt. Es gilt ${targetText(t.lg,S.target)}.`,'bad');}
+  else news(`Zielgespräch: Ihr habt euch geeinigt. Es gilt ${targetText(t.lg,S.target)}.`,z.stufe<0?'good':'');
+  save();render();zgErgebnisZeigen(art);}
+// Ergebnis (Leitlinie 10): Handschlag oder Ärger, vereinbartes Ziel, Budget vorher und nachher, Vertrauen
+function zgErgebnisZeigen(art){const z=meinZg();if(!z)return;const t=myT(),b1=transferBudget(t),tv=S.trust-(z.t0!=null?z.t0:S.trust);
+  ov(`<div class="phead"><h2>${art==='genug'?'Gespräch beendet':'Abgemacht!'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg">
+    <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${art==='genug'?'😤':'🤝'}</span>${aufgehenBild('vorstand',z.laune)}</div><p class="zg-ziel">${esc(targetText(t.lg,S.target))}</p>
+    <div class="facts">${fact('Transferbudget',`${fmt(z.b0!=null?z.b0:b1)} → ${fmt(b1)}`)}${fact('Vertrauen',tv>0?'▲ gestiegen':tv<0?'▼ gesunken':'▶ gleich')}</div></div>`);}
+function zielgespraechKarte(){if(!zgOffen())return'';const z=zgVorbereiten(),t=myT(),fr=frei('zielgespraech'),letzt=z.runde>=3;
+  const sagt=z.satz||`Ich schlage vor: ${targetText(t.lg,S.target)}. Was meinen Sie?`;
+  return`<div class="card zg"><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">„${esc(sagt)}“</p>
+    <div class="zg-geduld" role="img" aria-label="Geduld des Vorstands: ${z.geduld} von ${ZG_GEDULD}"><span>Geduld</span>${[...Array(ZG_GEDULD)].map((_,i)=>`<i class="${i<z.geduld?'an':''}"></i>`).join('')}</div></div></div>
+    ${fr?`<div class="zg-knoepfe"><button class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button>${!letzt&&zgGeht(z,t.lg,-1)?`<button onclick="zgAntwort('mehr')" title="Mehr Geld für Transfers und mehr Ruf, wenn du lieferst. Das Ziel gilt dann aber.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button onclick="zgAntwort('weniger')" title="Weniger Druck, aber weniger Geld. Er sagt nicht immer ja.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}</div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`}
+    ${nebenzielTauschText()}</div>`;}
+// Nebenziel tauschen (U12p): je Nebenziel ein Knopf, solange noch nicht getauscht und ein anderes möglich ist; ohne Prozente (Leitlinie 12)
+function nebenzielTauschText(){const z=meinZg(),l=meineZiele();if(!z||z.nt||!l.length)return'';const m=nebenzieleMoeglich();if(!m.moegl.some(k=>!l.some(x=>x.k===k)))return'';
+  return`<div class="zg-neben"><small>Nebenziel tauschen, einmal:</small>${l.map((x,i)=>`<button onclick="nebenzielTauschen(${i})" title="Er sagt nicht immer ja.">↔ ${esc(nebenzielName(x))}</button>`).join('')}</div>`;}
 // ---------- Zwischenbilanz im Winter (K28 §4 Nr. 3, U12f, Bereich zielgespraech) ----------
 // S.zb = {s Saison, tid Verein, sp eigene Ligaspiele bei der Bilanz, pos Platz, art 'hoch' | 'antrag' | 'fest', fertig}. Einmal je Saison und Verein, ohne Zufall (außer beim Antrag).
 // Wöchentlich (ablauf.js): ab der Hälfte deiner Ligaspiele

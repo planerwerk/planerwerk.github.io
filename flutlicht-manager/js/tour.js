@@ -10,7 +10,7 @@ function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&
   {t:lz?'Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. Auf deiner Trainerkarte siehst du, wie du hinkommst.':'Auf deiner Trainerkarte siehst du deine Laufbahn.',
     ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden'},
   {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
-  {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
+  {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}
 function tourEnde(gut){if(!S||!S.tour)return;delete S.tour;tourEntfernen();save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
 function tourEntfernen(){if(typeof document==='undefined'||!document.querySelectorAll)return;const b=document.getElementById('tour');if(b&&b.remove)b.remove();document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));}

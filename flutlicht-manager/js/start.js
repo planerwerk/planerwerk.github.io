@@ -31,8 +31,9 @@ function zielKurz(lg,t,vor){const sl=RV.ziel.schlechtester[lg];if(lg===1){if(vor
 // Was der Vorstand vor dem Zielgespräch ungefähr erwartet (K35d N58): ohne feste Platzzahl
 const ERWARTUNG_GROB={'Klassenerhalt':'dass wir die Klasse halten','Meisterschaft':'dass wir um die Meisterschaft spielen','Champions League':'dass wir ganz oben dabei sind','Europapokal':'dass wir um Europa mitspielen',
   'gesichertes Mittelfeld':'eine ruhige Saison ohne Abstiegssorgen','sofortiger Wiederaufstieg':'dass wir schnell zurück nach oben kommen','oben mitspielen':'dass wir oben mitspielen','Aufstieg':'dass wir um den Aufstieg spielen'};
-const ZIEL_SATZ={'Klassenerhalt':'den Klassenerhalt schaffen','Meisterschaft':'Deutscher Meister werden','Champions League':'in die Champions League','Europapokal':'nach Europa',
-  'gesichertes Mittelfeld':'ins gesicherte Mittelfeld','sofortiger Wiederaufstieg':'sofort zurück in die Bundesliga','oben mitspielen':'oben mitspielen','Aufstieg':'in die Bundesliga aufsteigen'};
+// Ziel als Satz mit Verb (K35d N51): „Brandt soll Holstein Kiel ins gesicherte Mittelfeld führen“, {v} ist der Verein
+const ZIEL_SATZ={'Klassenerhalt':'soll mit {v} den Klassenerhalt schaffen','Meisterschaft':'soll {v} zur Meisterschaft führen','Champions League':'soll {v} in die Champions League führen','Europapokal':'soll {v} nach Europa führen',
+  'gesichertes Mittelfeld':'soll {v} ins gesicherte Mittelfeld führen','sofortiger Wiederaufstieg':'soll {v} sofort zurück in die Bundesliga führen','oben mitspielen':'soll mit {v} oben mitspielen','Aufstieg':'soll {v} in die Bundesliga führen'};
 // Platz nach Ansehen in der Liga und Ziel wie setTarget, aber ohne Spielstand (für die Karte beim Verein)
 function einstiegZiel(i){const c=VEREINE[i],l=VEREINE.filter(x=>x.liga===c.liga).sort((a,b)=>b.ansehen-a.ansehen),r=l.indexOf(c)+1,t=targetFor(r,c.liga);return{r,n:l.length,t:c.liga>=2?Math.max(RV.ziel.unterhalbMindestens,t):t};}
 function vereinKarte(i){const c=VEREINE[i],{r,n,t}=einstiegZiel(i),lage=r<=3?(c.liga===1?'Ein Spitzenverein: viel Geld, hohe Erwartungen.':'Einer der Favoriten der Liga: viel Geld, hohe Erwartungen.'):r<=8?'Eine gute Mannschaft mit Luft nach oben.':r<=n-5?'Solide Mitte: Mit Geduld geht mehr.':'Eine schwere Aufgabe: Jeder Punkt zählt.';
@@ -58,10 +59,10 @@ function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
 function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.target,c.vor),pr=typeof praesidentName==='function'?praesidentName(t):'',sp=S.teams.filter(x=>x.lg===t.lg).length;
   const lage=c.vor==='ab'?'Nach dem Abstieg soll es schnell wieder nach oben gehen.':c.vor==='auf'?'Nach dem Aufstieg zählt vor allem eins: drinbleiben.':t.expPos<=3?'Die Ansprüche sind hoch, die Fans träumen von mehr.':t.expPos>sp-5?'Es wird ein harter Kampf, aber das Umfeld steht hinter dem neuen Trainerteam.':'Ruhe, Entwicklung und eine Saison ohne Sorgen: Das ist der Auftrag.';
   app.innerHTML=`<div class="start einstieg"><article class="zeitung" aria-label="Zeitungsmeldung zu deinem Antritt"><header class="zt-kopf"><b>Flutlicht-Kurier</b><span>1. Juli ${S.season}</span></header>
-    <h1 class="zt-titel">${esc(t.name)}: ${esc(S.mgr)} soll ${esc(ZIEL_SATZ[z]||z)}</h1>
+    <h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('{v}',t.name))}</h1>
     <div class="zt-bild">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},120)}${wappen(S.my,90)}</div>
     <p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
-    <p class="zt-ziel"><b>Saisonziel:</b> ${esc(targetText(t.lg,S.target))}</p></article>
+    <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></article>
     <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}
 function renderStart(){if(EIN.s>0)return einstiegZeigen();

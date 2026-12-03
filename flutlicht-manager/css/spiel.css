@@ -532,6 +532,22 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
+/* Zielgespräch am Tisch (K35d N58): Gesicht, Satz, Geduld, drei Antworten mit Symbolen, Ergebnis mit Handschlag */
+.zg-tisch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.zg-sagt{font-size:17px;font-style:italic;margin:4px 0 8px}
+.zg-geduld{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mist)}
+.zg-geduld i{width:28px;height:10px;border-radius:5px;background:#e3e7ec;border:1px solid var(--rule)}
+.zg-geduld i.an{background:var(--good)}
+.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zg-sym{font-size:12px;opacity:.85;margin-left:4px}
+.zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.zg-neben small{color:var(--mist);font-weight:700}
+.zg-neben button{font-size:12px;padding:3px 8px}
+.zg-erg{text-align:center}
+.zg-erg .facts{justify-content:center;justify-items:center}
+.zg-bild{display:flex;justify-content:center;align-items:center;gap:12px}
+.zg-hand{font-size:56px}
+.zg-ziel{font-family:var(--f-disp);font-size:22px;font-weight:800;margin:8px 0}
 /* Tour mit dem Co-Trainer (K35d N57): Sprechblase neben dem Ziel, das Ziel pulsiert; Gespräch mit dem Präsidenten, Werte des Co-Trainers */
 #tour{display:block;position:fixed;z-index:60;width:330px;max-width:calc(100vw - 24px);background:#fffdf3;border:3px solid var(--kante);border-radius:14px;box-shadow:0 6px 0 var(--kante);padding:10px 12px;font-size:14px}
 #tour .tour-kopf{display:flex;align-items:center;gap:8px}
