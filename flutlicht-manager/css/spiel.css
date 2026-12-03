@@ -32,7 +32,7 @@ select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius
 textarea{width:100%;min-height:90px;font-size:12px}
 .go{background:var(--signal);color:var(--kante);border:3px solid var(--kante);border-radius:16px;box-shadow:0 4px 0 var(--kante);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.01em;padding:8px 18px 7px;line-height:1.1}
 .go:hover{background:var(--signal);filter:brightness(1.05)}
-.wrap{max-width:1180px;margin:0 auto;display:grid;gap:14px}
+.wrap{max-width:1600px;margin:0 auto;display:grid;gap:14px} /* große Fenster füllen (K35d N63) */
 .wrap>*,.ovb>*{min-width:0}
 .top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:linear-gradient(#fff,#f3fafc);border:3px solid var(--kante);border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 var(--kante)}
 .club{display:flex;gap:10px;align-items:center;min-width:0}
@@ -504,7 +504,17 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bs .woche .wt{padding:3px 1px;font-size:11px}
 .bs .woche .wt b{font-size:13px}
 .bs .ausblick{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bs .wand .bks{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}
+.bs .wand .bks{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;justify-content:center}
+.bs .bk .bild{aspect-ratio:768/528;overflow:hidden} /* gleich hohe Bildfläche, die Kachelgröße setzt wandAnpassen (K35d N63) */
+.bs .bk .bild svg{width:72%;max-width:none;height:auto}
+.lz-quest{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px;font-size:12px}
+.lz-quest b{font-size:12px;margin-right:2px}
+.lz-i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#eef2f5;border:1px solid var(--rule);font-size:14px;filter:grayscale(1);opacity:.7}
+.lz-i.ok{background:color-mix(in srgb,var(--good) 25%,#fff);border-color:var(--good);filter:none;opacity:1}
+.lz-quest small{color:var(--mist);font-weight:800}
+.ecke .postk{position:relative}
+.ecke .postk svg{width:34px;height:34px}
+.ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
 .bs .bk{padding:5px 5px 5px;gap:3px;border-radius:10px}
 .bs .bk .nm{font-size:13px}

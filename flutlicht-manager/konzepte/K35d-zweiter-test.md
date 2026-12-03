@@ -225,6 +225,12 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - Ergebnis mit Handschlag (oder Ärger), Ziel, Transferbudget vorher und nachher und Vertrauen. Auch der Tausch eines Nebenziels bekommt eine Antwort.
 - Die Mechanik ist dieselbe wie vorher (`zielVerhandeln` bleibt für die Tests).
 
+✅ **3.12., W5d6 Teil 1, Büro (N63)** (vorläufig, Bildschirmfotos bei 1280×720 und 1440×1100):
+- Der Posteingang ist ein Umschlag mit Zahl im Kopf (auf allen Seiten). Links stehen nur noch eine schmale Trainerkarte und das nächste Spiel mit Woche und Ausblick.
+- Die Trainerkarte zeigt die nächste Lizenz als Symbole mit Haken, „0/3“ und die noch nötigen Pflichtspiele. Die Sätze stehen im Hinweis. Die Hauptquest aus N60 kommt mit W5d5.
+- Die Kachelwand passt Spaltenzahl und Kachelgröße an die freie Fläche an (`wandAnpassen`, auch beim Ändern der Fenstergröße). Das Spiel nutzt bis 1600 Pixel Breite.
+- Offen in W5d6: N52 Zeitung als Zeitung.
+
 ## 3. Pakete (Welle 5d)
 
 | Paket | Inhalt | Wer | Priorität |
