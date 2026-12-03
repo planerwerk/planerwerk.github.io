@@ -50,3 +50,8 @@ function szeneAnpfiff(G){if(!G||!S||(G.o&&G.o.test))return false;if(G.hid!==S.my
 function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
 // Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)
 function pkKopfbild(){const k=szeneKopf('szene_presse_pk','sz-kopf');return k?`<div class="sz-kopf-rahmen sz-pk">${k}<span class="sz-pk-gesicht">${typeof trainerGesicht==='function'?trainerGesicht(64):''}</span></div>`:'';}
+// Ereigniskarte als Nachricht (K35d §8): Nachrichtenstudio als Kopfbild, Sprecherin oder Sprecher links (fest je Tag), auf dem Bildschirm rechts Bild und Titel der Karte
+function szeneStudio(bildHtml,titel){const w=hash32(['studio',S?S.seed:0,S?S.tag:0].join('|'))%2?'szene_news_studio_w':'szene_news_studio_m',k=szeneKopf(w,'sz-kopf');
+  return k?`<div class="sz-kopf-rahmen sz-studio">${k}<div class="sz-schirm"><span class="sz-schirm-bild" aria-hidden="true">${bildHtml||''}</span><b>${esc(titel||'')}</b></div></div>`:'';}
+// Winterpause: einmal, wenn der Tag über den Beginn der Winterpause springt (fenster.js weiterUI)
+function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});}

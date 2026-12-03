@@ -560,9 +560,9 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
   - Fan-Seite: Kopfbild nach Stimmung (ab 60 Jubel, bis 35 Pfiffe, sonst Choreo).
 - **Geprüft** mit selbst gebauten Testbildern: Vollbild über der Fan-Seite in Dortmund-Gelb, Kopfbild der Fan-Seite.
 - **Teil 2 (3.12., popolupo):** Tor im Live-Spiel (1,1 Sekunden, nur eigene Tore), Anpfiff eines Heimspiels im Live-Spiel (Stadion bei Tag oder Nacht nach der Anstoßzeit, sonst der Bus), Neuzugang mit Namen, Pressekonferenz mit Saal als Kopfbild und deinem Gesicht am Pult.
+- **Teil 3 (3.12. abends):** Ereigniskarte im Fenster mit dem Nachrichtenstudio als Kopfbild (Sprecherin oder Sprecher fest je Tag), Bild und Titel der Karte auf dem Bildschirm rechts; Winterpause (`szene_stadion_winter`, wenn der Tag über den Beginn springt) und Sommerpause (`szene_sommerpause` beim Knopf) als Vollbild.
 - **Noch offen:**
-  - Nachrichtenstudio mit der Ereigniskarte auf dem Bildschirm.
-  - Neuzugang, Training, Winter- und Sommerpause als Kopfbild.
+  - Training als Kopfbild (die Trainingsseite ist schon voll, vorläufig weggelassen).
   - Videos (`szenen_video.jsonl`), wenn sie da sind.
 
 ### 8.2 Die Bilder des Nutzers sind im Spiel (3.12.2026 abends, popolupo)

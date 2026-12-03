@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: W5d15 Szenen Teil 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`szeneStudio`, `szenePause`), `js/ereignisse.js` (Ereigniskarte im Studio), `js/fenster.js` (Winter- und Sommerpause), CSS. Bildschirmfoto mit dem echten Studio-Bild. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Die Bilder des Nutzers im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Merge des Planers (6ecd7d0: 430 Gesichter, 31 Szenen; f4b3ba3: Video-Workflows). `js/gesichter.js` `gesichtFilter`: einfache Bilder per SVG-Filter umgefärbt, Streifen haben Vorrang (`GESICHTER.st`, `SZENEN.st`). `daten/gesichter.js` und `daten/szenen.js` aus den Ordnern (`flutlicht-tools/bilderliste.pl`). Bildschirmfotos: Kader Dortmund, Sieg-Szene Freiburg. **Node-Tests nicht gelaufen.**
