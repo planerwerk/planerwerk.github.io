@@ -87,17 +87,25 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
 const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus,w:S.mgrW?1:0},px);
 
 // ---------- Gesichter als Bild aus ComfyUI (W5d14, K35d §7; 3.12.2026, popolupo, vorläufig) ----------
-// Schlüssel je Gesicht: Haut h1–h5 | Haarfarbe f0 (keine) f1 schwarz f2 braun f3 hellbraun f4 blond f5 rot f6 grau | Frisur s0–s8 | Bart b0–b3.
-// Das Bauskript konzepte/comfy/gesichter_bauen.js nutzt dieselben Funktionen, damit Spiel und Bilder nie auseinanderlaufen.
-const GS_HAUT=[1,2,2,3,4,4,5,5],GS_FARBE=[1,2,2,3,3,4,5,6];
-const GS_FRISUR={kahl:0,stoppel:1,kurz:2,undercut:2,geheimrats:2,scheitel:3,tolle:3,locken:4,afro:5,dutt:6,lang:7,irokese:8};
-const GS_GROEBER={1:2,3:2,4:2,5:4,6:7,7:3,8:1},GS_FARBE_GROEBER={1:2,3:2,4:3,5:2,6:2}; // Rückfall: Frisur, dann Haarfarbe vergröbern
-function gesichtMerkmale(p){const z=gesichtZuege(p),s=GS_FRISUR[z.fr]!=null?GS_FRISUR[z.fr]:2;return{h:GS_HAUT[z.hi]||3,f:s===0?0:GS_FARBE[z.hf]||2,s,b:z.bt};}
-const gesichtSchluessel=m=>`h${m.h}f${m.f}s${m.s}b${m.b}`;
+// Namen wie im Bauskript des Planers (konzepte/comfy/gesichter_bauen.py): Spieler sp_h{Haut 1–5}_f{Haarfarbe 0–6}_{Frisur}_b{Bart 0–3}_v{Fassung},
+// Trainer und Stab tr_{m|w}_h{1–5}_a{35|45|55|65}_{jacke|anzug}_v{1|2} und der Nachtrag tr_{m|w}_{schwarz|schwarz2|ostasien|suedasien|nahost}_a{Alter}_{jacke|anzug}.
+// Haarfarbe: 0 schwarz, 1 dunkelbraun (auch braun), 2 hellbraun, 3 dunkelblond, 4 blond, 5 rot, 6 grau. Frisur: glatze rasiert kurz lockenkurz mittel locken afro lang dutt zoepfe iro.
+// Echte Spieler (13 Werte in p.aus) bekommen den Schlüssel genau wie im Python-Skript, damit sie die dafür gemachten Bilder treffen; erfundene aus den Würfeln von gesichtZuege.
+const GS_HAUT=[1,1,2,3,3,4,5,5],GS_FARBE=[0,1,1,2,3,4,5,6];
+const GS_FRISUR={kahl:'glatze',stoppel:'rasiert',geheimrats:'kurz',kurz:'kurz',scheitel:'kurz',undercut:'kurz',tolle:'mittel',locken:'lockenkurz',afro:'afro',lang:'lang',dutt:'dutt',irokese:'iro'};
+const GS_GROEBER={rasiert:'kurz',lockenkurz:'kurz',mittel:'kurz',locken:'lockenkurz',afro:'locken',lang:'mittel',dutt:'lang',zoepfe:'lang',iro:'rasiert'},GS_FARBE_GROEBER={6:2}; // Rückfall: Frisur, dann Haarfarbe
+function gesichtMerkmale(p){const a=Array.isArray(p.aus)&&p.aus.length>=13?p.aus:null;
+  if(a){const v=i=>a[i]==null?null:a[i],L=v(2),St=v(3),E=v(4);   // wie schluessel() in gesichter_bauen.py, auch mit dessen Werten für fehlende Angaben
+    const h=v(0)!=null?GS_HAUT[clamp(v(0),0,7)]:1;let f=v(1)!=null?GS_FARBE[clamp(v(1),0,7)]:1;
+    const s=E===4?'iro':E===2?'dutt':E===3?'zoepfe':L==null||L===2?((St||0)>=2?'lockenkurz':'kurz'):L===0?'glatze':L===1?'rasiert':L===3?(St===3?'afro':St===2?'locken':'mittel'):(St===3?'afro':'lang');
+    if(s==='glatze')f=0;return{h,f,s,b:[0,1,2,2,2,2,3][v(6)||0]||0};}
+  const z=gesichtZuege(p),s=GS_FRISUR[z.fr]||'kurz';return{h:GS_HAUT[z.hi]||3,f:s==='glatze'?0:GS_FARBE[z.hf],s,b:z.bt};}
+const gesichtSchluessel=m=>`h${m.h}_f${m.f}_${m.s}_b${m.b}`;
 // Reihenfolge der Schlüssel, wenn einer fehlt (§7.3): erst ohne Bart, dann die Frisur gröber, dann die Haarfarbe. Die Haut bleibt immer.
+// Am Ende steht immer „kurz, ohne Bart“ oder die Glatze, die das Bauskript für jede Haut und Haarfarbe macht.
 function gesichtKandidaten(m){const L=[],add=x=>{const k=gesichtSchluessel(x);if(!L.includes(k))L.push(k);};add(m);let x=Object.assign({},m,{b:0});add(x);
-  while(GS_GROEBER[x.s]!=null){x=Object.assign({},x,{s:GS_GROEBER[x.s]});add(x);}
-  while(x.f&&GS_FARBE_GROEBER[x.f]!=null){x=Object.assign({},x,{f:GS_FARBE_GROEBER[x.f]});add(x);}
+  while(GS_GROEBER[x.s]){x=Object.assign({},x,{s:GS_GROEBER[x.s]});add(x);}
+  while(GS_FARBE_GROEBER[x.f]!=null){x=Object.assign({},x,{f:GS_FARBE_GROEBER[x.f]});add(x);}
   return L;}
 const gesichtBilderDa=()=>typeof GESICHTER!=='undefined'&&GESICHTER&&REGELN.darstellung.gesichtBilder!==false;
 const GS_MEMO=new WeakMap();
@@ -109,11 +117,13 @@ function gesichtFassung(p,k){const n=GESICHTER.sp[k],vor=q=>hash32('gf|'+q.n+'|'
   const mit=squad(p.team).filter(q=>q.pos&&gesichtSpielerSchl(q)===k).sort((a,b)=>a.id-b.id),belegt=new Set();
   for(const q of mit){let v=vor(q);for(let i=0;i<n.length&&belegt.has(v);i++)v=(v+1)%n.length;if(q.id===p.id)return n[v];belegt.add(v);}
   return n[vor(p)];}
-// Trainer, Stab, Präsident: aus dem eigenen Vorrat, gleiche Haut und gleiches Geschlecht, sonst am ähnlichsten (Alter, Haare, Bart, Kleidung)
-function gesichtTrainerId(p){const L=GESICHTER.tr;if(!L||!L.length)return null;const m=gesichtMerkmale(p),g=p.w?'w':'m',a=p.age||45,anzug=p.anzug?'a':'j';let best=null,bs=-1e9;
-  for(const e of L){const[id,eg,ea,eh,ef,es,eb,kl]=e;if(eg!==g||eh!==m.h)continue;
-    const sc=-Math.abs(ea-a)/5+(ef===m.f?3:ef===6||m.f===6?-2:0)+(es===m.s?2:0)+(eb===m.b?1:0)+(kl===anzug?3:0)+(hash32('gt|'+p.n+'|'+id)%100)/1000;
-    if(sc>bs){bs=sc;best=id;}}
+// Trainer, Stab, Präsident: gleiches Geschlecht, dann Haut, Alter und Kleidung (Präsident im Anzug, sonst Jacke). Die Bilder aus dem Nachtrag
+// (Phänotyp statt Hautstufe) passen zur Herkunft: dunkle Haut nimmt gern „schwarz“, Ostasien „ostasien“ und so weiter (N86).
+function gesichtTrainerId(p){const L=GESICHTER.tr;if(!L||!L.length)return null;const m=gesichtMerkmale(p),g=p.w?'w':'m',a=p.age||45,kl=p.anzug?'anzug':'jacke',reg=typeof gesichtRegion==='function'?gesichtRegion(p.nat):'welt';
+  let best=null,bs=-1e9;
+  for(const e of L){const[id,eg,ea,eh,ph,ek]=e;if(eg!==g)continue;const dh=Math.abs(eh-m.h);if(dh>1)continue;
+    const passt=!ph?0:ph==='ostasien'?(reg==='ostasien'?5:-9):ph==='suedasien'?(reg==='welt'&&m.h>=3?2:-6):ph==='nahost'?(reg==='nordafrika_nahost'?5:-6):(m.h>=4&&(reg==='subsahara'||reg==='mittelamerika_karibik'||m.s==='afro'||m.s==='locken'||m.s==='zoepfe'||m.h===5)?3:-6);
+    const sc=(dh?0:4)-Math.abs(ea-a)/5+(ek===kl?3:0)+passt+(hash32('gt|'+p.n+'|'+id)%100)/1000;if(sc>bs){bs=sc;best=id;}}
   return best;}
 const gesichtFarbe=t=>t>=2000&&typeof avVon==='function'?((avVon(t)||{}).farbe||'#5a6b85'):S&&S.teams&&S.teams[t]?S.teams[t].col:'#5a6b85';
 // Wappen als SVG-Teil auf der Brust: echtes Bild oder die Form aus ansichten.js, ohne Kürzel
@@ -129,5 +139,5 @@ function gesichtBild(id,px,farbe,team){const src=`${GESICHTER.pfad||'bilder/gesi
     maske=(k,x)=>`<mask id="${k}-${id}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">${bild(x)}</mask>`,wp=gesichtWappen(team);
   return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${maske('gm',-512)}${maske('gk',-768)}</defs><rect width="256" height="256" fill="${farbe}" mask="url(#gm-${id})"/><rect width="256" height="256" fill="${kr}" mask="url(#gk-${id})"/>${bild(-256)}${bild(0)}${wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:''}</svg>`;}
 function gesichtAlsBild(p,px){if(!gesichtBilderDa())return'';
-  const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_${gesichtFassung(p,k)}`:null):gesichtTrainerId(p);
+  const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_v${gesichtFassung(p,k)}`:null):gesichtTrainerId(p);
   if(!id)return'';const t=p.team!=null&&p.team>=0?p.team:null;return gesichtBild(id,px,t!=null?gesichtFarbe(t):'#2e9e57',t);}

@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d14 auf die Namen von `gesichter_bauen.py` umgestellt (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge des Planers (W5d15 Szenen, `gesichter_bauen.py`, Nachtrag). `js/gesichter.js`: Schlüssel `h_f_Frisur_b` wie im Python-Skript, Rückfall nach Frisurnamen, Trainer mit Phänotyp aus dem Nachtrag. `gesichter_webp.py` liest die neuen ids. Mein `gesichter_bauen.js` entfällt. `tests/gesichter-bild.js` angepasst. Im Browser geprüft (alle 1008 echten Spieler treffen ihren Schlüssel), **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: Drei weitere Nebenquests (K35d-karriere §3.2; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/karriere.js`: „Einer von uns“, „Bleib cool“, „Verkauf mit Gewinn“, Belohnung Medienklima, `questEreignis(was,x)`. Hooks in `js/presse.js` (`pkAbschluss`) und `js/transfers.js` (`verkaufAbschluss`, Inland und Ausland). Regeln `RKR.quests.lohn`, `verkaufMinKader`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**

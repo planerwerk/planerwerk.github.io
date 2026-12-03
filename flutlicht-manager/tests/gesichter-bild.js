@@ -6,10 +6,11 @@ const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}$
 const SEED=4711;
 function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=6;return{W,F,S,ev:W.ev};}
 
-// Liste wie aus gesichter_webp.py: alle Schlüssel der Welt mit einer Fassung je 15 Spieler (höchstens 8)
+// Liste wie aus gesichter_webp.py (Namen wie gesichter_bauen.py): alle Schlüssel der Welt mit einer Fassung je 15 Spieler (höchstens 8)
 function liste(ev,S){const z={};for(const p of S.pl){if(p.team==null||p.team<0||!p.pos)continue;const k=ev('gesichtSchluessel')(ev('gesichtMerkmale')(p));z[k]=(z[k]||0)+1;}
   const G=ev('GESICHTER');G.sp={};for(const k in z)G.sp[k]=Array.from({length:Math.min(8,Math.ceil(z[k]/15))},(_,i)=>i+1);
-  G.tr=[];for(const g of ['w','m'])for(const a of [35,45,55,65])for(let h=1;h<=5;h++)G.tr.push([`tr_${g}${a}_h${h}f2s2b0_j1`,g,a,h,2,2,0,'j'],[`tr_${g}${a}_h${h}f6s2b0_a1`,g,a,h,6,2,0,'a']);
+  G.tr=[];for(const g of ['w','m'])for(const a of [35,45,55,65])for(let h=1;h<=5;h++)G.tr.push([`tr_${g}_h${h}_a${a}_jacke_v1`,g,a,h,'','jacke'],[`tr_${g}_h${h}_a${a}_anzug_v1`,g,a,h,'','anzug']);
+  G.tr.push(['tr_m_ostasien_a45_jacke','m',45,1,'ostasien','jacke']); // Nachtrag: nur für Herkunft Ostasien
   return G;}
 
 // 1. Jeder Spieler hat ein Bild, kein Gesicht doppelt im Kader, solange Fassungen frei sind
@@ -30,9 +31,10 @@ function liste(ev,S){const z={};for(const p of S.pl){if(p.team==null||p.team<0||
 {const {F,S,ev}=welt(),G=liste(ev,S);const m=ev('gesichtMerkmale'),T=F.gesichtTrainerId;
   const co={n:'Test Co',nat:'GER',age:44,team:S.my},pr={n:'Test Praes',nat:'GER',age:58,team:S.my,anzug:1},fr={n:'Test Frau',nat:'GER',age:36,team:S.my,w:1};
   const a=T(co),b=T(pr),c=T(fr),h=x=>+/_h(\d)/.exec(x)[1];
-  pruef(a&&a.startsWith('tr_m45')&&h(a)===m(co).h,'Co-Trainer: Mann, 45, gleiche Haut',a);
-  pruef(b&&/_a1$/.test(b),'Präsident im Anzug',b);
-  pruef(c&&c.startsWith('tr_w35'),'Frau bekommt ein Frauengesicht',c);}
+  pruef(a&&a.startsWith('tr_m_h')&&a.includes('_a45_')&&h(a)===m(co).h,'Co-Trainer: Mann, 45, gleiche Haut, nicht der Nachtrag Ostasien',a);
+  pruef(b&&b.includes('_anzug'),'Präsident im Anzug',b);
+  pruef(c&&c.startsWith('tr_w_')&&c.includes('_a35_'),'Frau bekommt ein Frauengesicht',c);
+  pruef(T({n:'Test Japan',nat:'JPN',age:45,team:S.my})==='tr_m_ostasien_a45_jacke','Herkunft Ostasien nimmt den Nachtrag');}
 
 // 4. Kein Einfluss auf das Spiel: Zufallsstand vor und nach vielen Gesichtern gleich
 {const {F,S,ev}=welt();liste(ev,S);const r0=JSON.stringify(S.zufall);for(const p of S.pl.slice(0,500))F.gesicht(p,24);

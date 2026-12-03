@@ -481,7 +481,7 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
   - Frauen und Männer je zur Hälfte (N83: „gern mehr Frauen“).
   - Alter 35, 45, 55 und 65, mit grauen Haaren und Glatze.
   - Kleidung: Trainingsjacke in Magenta (wird Vereinsfarbe) oder dunkler Anzug.
-- **Das Bauskript** (`konzepte/comfy/gesichter_bauen.js`, popolupo) liest die Daten und schreibt:
+- **Das Bauskript** (`konzepte/comfy/gesichter_bauen.py`, von Claude fertig am 3.12., 350 Bilder: 190 Spieler, 160 Trainer und Stab) liest die Daten und schreibt:
   - `konzepte/comfy/gesichter.jsonl` für den Stapel. Sie ersetzt die heutige Datei mit 420 Gesichtern nach Raster.
   - die Liste der vorhandenen Schlüssel und Fassungen für das Spiel (`daten/gesichter.js`).
 - **Danach:** Der Nutzer startet einen Befehl (`python comfy_stapel.py bild gesichter.jsonl`), das Skript holt die Bilder nach `export`. Ein zweites kleines Skript macht daraus WebP, 256×256, unter 20 KB je Bild, nach `bilder/gesichter/`. Pillow ist bei ComfyUI dabei, Python von dort reicht.
@@ -500,23 +500,47 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
 
 ### 7.7 Stand des Baus (3.12.2026, popolupo, vorläufig)
 
-- **Gebaut:**
-  - `gesichtZuege` und `gesichtMerkmale` in `js/gesichter.js`: eine Stelle für das gezeichnete Gesicht und für die Bilder. Schlüssel `h|f|s|b`: Haut 5 Stufen, Haarfarbe 6 und keine, Frisur 9 (Glatze, rasiert, kurz, mittel, Locken, Afro, Dutt, lang, Irokese), Bart 4.
-  - Rückfall wie §7.3: ohne Bart, dann Frisur gröber, dann Haarfarbe gröber; die Haut bleibt.
+- **Im Spiel gebaut** (`js/gesichter.js`), mit den Namen aus `gesichter_bauen.py`:
+  - `gesichtMerkmale` liefert den Schlüssel `h_f_Frisur_b`. Bei echten Spielern (13 Werte) rechnet es genau wie `schluessel()` im Python-Skript, bei erfundenen aus den Würfeln des gezeichneten Gesichts (`gesichtZuege`, eine Stelle für beides).
+  - Rückfall wie §7.3: ohne Bart, dann Frisur gröber (zum Beispiel locken → lockenkurz → kurz), dann Grau → hellbraun. Am Ende steht immer „kurz, ohne Bart“ oder die Glatze aus dem Grundraster. Die Haut bleibt.
   - Fassung fest über den Namen; im selben Kader weicht ein Spieler auf die nächste freie Fassung aus.
-  - Trainer und Stab: gleiche Haut und gleiches Geschlecht, dann am ähnlichsten nach Alter, Haaren, Bart und Kleidung; der Präsident im Anzug.
-- **Bauskript** `konzepte/comfy/gesichter_bauen.js` (Node oder Browser): zählt die Schlüssel in drei Welten. Ergebnis: 203 Schlüssel, 254 Spielerbilder, 120 Trainerbilder.
-  - Seltene Schlüssel (im Mittel unter einem Spieler je Welt) bekommen kein eigenes Bild.
-  - Je Haut und Haarfarbe gibt es immer „kurz, ohne Bart“, damit der Rückfall nie die Haarfarbe verliert.
+  - Trainer und Stab: gleiches Geschlecht, dann Haut, Alter und Kleidung (Präsident im Anzug). Die Bilder aus dem Nachtrag passen zur Herkunft: Ostasien nur für Ostasien, Nahost für Nahost, „schwarz“ für dunkle Haut.
+  - Das Bild ist ein SVG aus vier Feldern: Vereinsfarbe unter die Trikot-Maske, Kragen in der zweiten Farbe, Schatten, Gesicht, Wappen auf die Brust. Schalter `REGELN.darstellung.gesichtBilder`.
+- **Aufbereiten:** `konzepte/comfy/gesichter_webp.py` (popolupo, nicht gelaufen) macht aus `export/` die WebP-Streifen und schreibt `daten/gesichter.js` aus den Bildern, die es wirklich gibt.
 - **Abweichung von §7.4 und §7.5 (vorläufig):**
-  - Die Liste fürs Spiel (`daten/gesichter.js`) schreibt nicht das Bauskript, sondern `gesichter_webp.py` aus den Bildern, die es wirklich gibt. So zeigt das Spiel nie ein fehlendes Bild.
-  - Umfärben ohne Canvas: `gesichter_webp.py` legt je Gesicht vier Felder in eine Datei (Gesicht, Schatten, Trikot-Maske, Kragen-Maske). Das Spiel legt sie als SVG übereinander, Vereinsfarbe unter die Maske, Wappen auf die Brust (Punkt je Bild aus dem Skript).
-  - Grund: Canvas kann Bilder aus `file://` je nach Electron-Einstellung nicht auslesen. SVG-Masken gehen immer und brauchen keinen Zwischenspeicher.
-- **Geprüft im Browser** (`flutlicht-tools/jslauf.pl`, Seed 4711):
-  - 1532 Spieler, alle mit Bild, 96 davon im Rückfall, kein Gesicht doppelt im Kader, solange Fassungen frei sind.
-  - 200 Gesichter in 5 ms.
-  - Bildschirmfoto mit einem Testbild in Weiß, Schwarz, Gelb, Rot und Blau: Kragen dunkel bei heller Farbe, sonst weiß, echte Wappen.
+  - Die Liste fürs Spiel schreibt `gesichter_webp.py`, nicht das Bauskript. So zeigt das Spiel nie ein fehlendes Bild.
+  - Umfärben ohne Canvas über SVG-Masken. Grund: Canvas kann Bilder aus `file://` je nach Electron-Einstellung nicht auslesen. Masken gehen immer und brauchen keinen Zwischenspeicher.
+  - Mein eigenes Bauskript (`gesichter_bauen.js`) ist zurückgenommen, es gilt das Python-Skript des Planers.
+- **Geprüft im Browser** (`flutlicht-tools/jslauf.pl`, Seed 4711, mit den ids aus beiden jsonl-Dateien):
+  - 1532 Spieler, alle mit Bild; alle 1008 echten Spieler treffen genau ihren Schlüssel.
+  - Kein Gesicht doppelt im Kader, solange Fassungen frei sind.
+  - Trainerwahl: Mann 44 → `tr_m_h3_a45_jacke`, Präsident → `…_anzug`, Japan → `tr_m_ostasien_a45_jacke`, Senegal (Frau) → `tr_w_schwarz_a45_jacke`.
+  - Bildschirmfoto mit Testbild in fünf Vereinsfarben, in Kader und Spielerkarte.
 - **Noch offen:**
-  - Frauen im Stab haben noch keine Namen: Bisher heißen alle Stabsleute wie Männer. Der Vorrat ist da, eingebaut wird das, wenn die Bilder da sind.
-  - Die Wahl „Frau oder Mann“ beim Einstieg (`S.mgrW`, im Code schon vorgesehen).
+  - Frauen im Stab brauchen Namen (heute heißen alle Stabsleute wie Männer). Eingebaut wird das, sobald die Bilder da sind.
+  - Die Wahl „Frau oder Mann“ beim Einstieg (`S.mgrW` ist im Code vorgesehen).
   - Tests: `tests/gesichter-bild.js` (Node, nicht gelaufen).
+
+## 8. Szenen und Überblendungen (W5d15, N85)
+
+Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber immer mal mit Szene oder Überblendung.“ Genannt: Stadion, Fans, Medien (Nachrichtensprecher bei Ereigniskarten), Vorstand feuert oder stellt ein, Spielende gewonnen, Meisterschale, Halbzeit als Schwenk durch die Kabine.
+
+- **Bilder:** `konzepte/comfy/szenen.jsonl`, 31 Szenen, erzeugt von `szenen_bauen.py`. Stil wie Kacheln und Gesichter. Unsere Mannschaft, Schals und Fahnen sind magenta, das Spiel färbt sie in die Vereinsfarbe wie bei den Gesichtern (§7.2). Der eigene Trainer ist nie von vorn zu sehen, das Spiel legt sein Gesicht als Karte darüber.
+- **Videos (später):** `szenen_video.jsonl`, 9 kurze Clips aus diesen Bildern, sobald der Video-Workflow 15 Sekunden kann.
+- **Wann welche Szene** (popolupo, höchstens eine Szene je Klick, immer überspringbar mit Klick oder Leertaste):
+
+| Anlass | Szene | Bewegung im Spiel |
+|---|---|---|
+| Heimspieltag, Spielstart | `szene_mannschaftsbus`, `szene_stadion_tag` oder `_nacht` (Anstoßzeit) | Überblendung, langsamer Zoom |
+| Halbzeit | `szene_kabine_panorama` (1920×640) | Schwenk von links nach rechts, dann die Bildkarten zur Ansprache |
+| Abpfiff | `szene_sieg_jubel`, `szene_unentschieden`, `szene_niederlage` | Überblendung, 3 Sekunden, dann das Ergebnis |
+| Tor im Live-Spiel | `szene_tor` | kurz einblenden, eine Sekunde |
+| Meister, Pokal, Aufstieg, Abstieg | `szene_meisterschale`, `szene_pokal`, `szene_aufstieg`, `szene_abstieg` | groß, Konfetti vom Spiel darüber |
+| Ereigniskarte, Meldung mit Gewicht | `szene_news_studio_m` oder `_w`, auf dem leeren Bildschirm das Bild der Karte | Sprecher links, Karte rechts |
+| Pressekonferenz | `szene_presse_pk`, Trainergesicht am Pult | Überblendung |
+| Vorstand: Sitzung, neuer Vertrag, Entlassung | `szene_vorstand_sitzung`, `_vertrag`, `_entlassung`, danach `szene_abschied_karton` | langsamer Zoom |
+| Fans: Stimmung gut, schlecht, Choreo, Auswärtsfahrt | `szene_fans_jubel`, `_pfiffe`, `_choreo`, `_auswaerts` | im Fan-Bildschirm als Kopfbild nach Stimmung |
+| Neuzugang, Training, Winter- und Sommerpause | `szene_neuzugang`, `szene_training`, `szene_stadion_winter`, `szene_sommerpause` | Kopfbild oder kurze Überblendung |
+
+- Jede Szene höchstens einmal je Woche als Vollbild, sonst nur als Kopfbild. Schalter in den Einstellungen: „Szenen zeigen“.
+- **Nachtrag Gesichter (N86):** Trainer mit dunkler Haut kamen mittelbraun und mit glatten Haaren heraus, Spieler mit Haut 5 ebenso zu hell. `gesichter_nachtrag.jsonl` ergänzt Trainer und Stab um schwarze, ostasiatische, südasiatische und nahöstliche Frauen und Männer (Zöpfe, Locs, Afro, Cornrows, Kopftuch) und rechnet die Spieler mit Haut 5 unter denselben ids neu. Einige Jacken kamen rot statt magenta: Im Nachtrag steht „vivid magenta pink“. Bei Spielern fehlt ein Merkmal für ostasiatische Gesichtszüge; dafür bräuchte die Aussehenstabelle einen Wert (offen).

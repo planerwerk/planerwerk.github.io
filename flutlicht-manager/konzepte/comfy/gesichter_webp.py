@@ -5,7 +5,7 @@
 # Aufruf im Ordner konzepte/comfy, nachdem „python comfy_stapel.py bild gesichter.jsonl“ die Bilder nach export/ geholt hat:
 #   python gesichter_webp.py                 nimmt export/, schreibt ../../bilder/gesichter/<id>.webp und ../../daten/gesichter.js
 #   python gesichter_webp.py --quelle ordner andere Quelle
-#   python gesichter_webp.py --nur sp_h2f2s2b0_1,tr_w45_h3f2s3b0_j1
+#   python gesichter_webp.py --nur sp_h1_f1_kurz_b0_v1,tr_w_h2_a45_jacke_v1
 #
 # Je Gesicht ein Streifen aus vier Feldern zu 256×256 (js/gesichter.js gesichtBild):
 #   1. das Gesicht, Hintergrund und Trikot durchsichtig
@@ -24,7 +24,9 @@ GR=256                       # Kantenlänge eines Feldes
 MAX_BYTES=20000              # Ziel je Bild (§7.4)
 BAND=8                       # Höhe des Kragens in Pixeln
 LINIE=(35,49,74)             # Farbe der Umrisse im Stil der Bilder (dunkles Marineblau)
-ID=re.compile(r'^(sp_h[1-5]f[0-6]s[0-9]b[0-3]_\d+|tr_[wm]\d\d_h[1-5]f[0-6]s[0-9]b[0-3]_[ja]\d+)')
+# Namen wie in gesichter_bauen.py: sp_h1_f1_kurz_b0_v1, tr_w_h2_a45_jacke_v1, Nachtrag tr_m_schwarz_a35_anzug (ohne Fassung)
+ID=re.compile(r'^(sp_h[1-5]_f[0-6]_[a-z]+_b[0-3]_v\d+|tr_[mw]_(?:h[1-5]|schwarz2?|ostasien|suedasien|nahost)_a\d\d_(?:jacke|anzug)(?:_v\d+)?)')
+PHAENO_HAUT={'schwarz':5,'schwarz2':5,'ostasien':1,'suedasien':4,'nahost':3}   # Hautstufe der Nachtrag-Bilder für die Auswahl im Spiel
 HIER=os.path.dirname(os.path.abspath(__file__))
 SPIEL=os.path.normpath(os.path.join(HIER,'..','..'))
 
@@ -133,7 +135,7 @@ def main():
         i=m.group(1);p=os.path.join(x.quelle,n)
         if nur and i not in nur:continue
         if i not in quellen or os.path.getmtime(p)>os.path.getmtime(quellen[i]):quellen[i]=p
-    if not quellen:sys.exit(f'Keine Gesichter in {x.quelle} gefunden (Dateinamen wie sp_h2f2s2b0_1.png oder tr_w45_h3f2s3b0_j1.png).')
+    if not quellen:sys.exit(f'Keine Gesichter in {x.quelle} gefunden (Dateinamen wie sp_h1_f1_kurz_b0_v1.png oder tr_w_h2_a45_jacke_v1.png).')
     alt=alte_liste(x.liste);anker=dict(alt.get('an',{}));ohne=[]
     for k,(i,p) in enumerate(sorted(quellen.items()),1):
         try:bild,an,flaeche=bearbeite(p)
@@ -148,14 +150,15 @@ def main():
         if not m or not n.endswith('.webp'):continue
         i=m.group(1)
         if i.startswith('sp_'):
-            k,v=re.match(r'sp_(h\df\ds\db\d)_(\d+)',i).groups();sp.setdefault(k,[]).append(int(v))
+            k,v=re.match(r'sp_(h\d_f\d_[a-z]+_b\d)_v(\d+)$',i).groups();sp.setdefault(k,[]).append(int(v))
         else:
-            t=re.match(r'tr_([wm])(\d\d)_h(\d)f(\d)s(\d)b(\d)_([ja])(\d+)',i)
-            tr.append([i,t.group(1),int(t.group(2)),int(t.group(3)),int(t.group(4)),int(t.group(5)),int(t.group(6)),t.group(7)])
+            t=re.match(r'tr_([mw])_(h(\d)|[a-z0-9]+)_a(\d\d)_(jacke|anzug)',i)
+            ph='' if t.group(3) else t.group(2);h=int(t.group(3)) if t.group(3) else PHAENO_HAUT.get(ph,3)
+            tr.append([i,t.group(1),int(t.group(4)),h,ph,t.group(5)])
         an[i]=anker.get(i,[168,226])
     for k in sp:sp[k].sort()
     kopf=('// Gesichter als Bild (W5d14, K35d §7): welche Bilder in bilder/gesichter liegen. Erzeugt von konzepte/comfy/gesichter_webp.py, nicht von Hand bearbeiten.\n'
-          '// sp: Spieler je Schlüssel (js/gesichter.js gesichtSchluessel) die vorhandenen Fassungen. tr: Trainer und Stab [id, Geschlecht, Alter, Haut, Haarfarbe, Frisur, Bart, Kleidung j/a].\n'
+          '// sp: Spieler je Schlüssel (js/gesichter.js gesichtSchluessel) die vorhandenen Fassungen. tr: Trainer und Stab [id, Geschlecht, Alter, Haut, Phänotyp oder leer, Kleidung].\n'
           '// an: Punkt für das Wappen je Bild (x, y im Feld 256×256). Leer: Das Spiel zeichnet alle Gesichter wie bisher.\n')
     with open(x.liste,'w',encoding='utf-8',newline='\n') as f:
         f.write(kopf+'const GESICHTER='+json.dumps({'sp':sp,'tr':tr,'an':an},ensure_ascii=False,separators=(',',':'))+';\n')
