@@ -81,8 +81,52 @@ def main():
         d.write('# Erzeugt von gesichter_bauen.py (K35d §7). Spieler sp_…, Trainer und Stab tr_…. Alles: python comfy_stapel.py bild gesichter.jsonl\n')
         for z in zeilen:
             d.write(json.dumps(z, ensure_ascii=False) + '\n')
+    nachtrag(rnd, kleid, kleid_w)
     sp = sum(1 for z in zeilen if z['id'].startswith('sp_'))
     print(f'{len(zahl)} Schlüssel, {sp} Spielerbilder, {len(zeilen) - sp} Trainerbilder → {ziel}')
+
+# Nachtrag 3.12. (Nutzer): Trainer und Stab hatten nur Hauttöne, aber keine typischen Frisuren und Gesichtszüge.
+# Nur die fehlenden Phänotypen, als eigene Datei: tr_{m|w}_{phaenotyp}_a{Alter}_{jacke|anzug}
+PHAENO = {
+  'schwarz': ('a Black {wer} with deep dark brown skin and African features',
+              {'m': {35: 'short black coily hair and a short beard', 45: 'black locs tied back', 55: 'a short grey afro and a grey beard', 65: 'a bald head and a white beard'},
+               'w': {35: 'long black box braids', 45: 'a black afro', 55: 'black locs in a bun with grey strands', 65: 'short natural grey coily hair'}}),
+  'schwarz2': ('a Black {wer} with dark brown skin and African features',
+               {'m': {35: 'black cornrows', 45: 'a black high top fade', 55: 'short black hair with grey temples and a goatee', 65: 'short white coily hair'},
+                'w': {35: 'black braids in a high bun', 45: 'short black natural hair', 55: 'shoulder length black twists', 65: 'a short grey afro'}}),
+  'ostasien': ('an East Asian {wer} with light skin',
+               {'m': {35: 'short straight black hair', 45: 'black hair with a side part, glasses', 55: 'short grey hair', 65: 'thin white hair, glasses'},
+                'w': {35: 'long straight black hair', 45: 'a black bob haircut', 55: 'short black hair with grey strands, glasses', 65: 'short grey hair'}}),
+  'suedasien': ('a South Asian {wer} with brown skin',
+                {'m': {35: 'short black hair and a trimmed black beard', 45: 'wavy black hair', 55: 'grey hair and a grey moustache', 65: 'white hair, glasses'},
+                 'w': {35: 'long black hair in a braid', 45: 'black hair in a low bun', 55: 'black hair with grey strands, glasses', 65: 'grey hair in a bun'}}),
+  'nahost': ('a Middle Eastern {wer} with olive skin',
+             {'m': {35: 'short black hair and a full black beard', 45: 'black hair and a short beard with grey', 55: 'grey hair, receding hairline', 65: 'white hair and a white beard'},
+              'w': {35: 'long dark wavy hair', 45: 'a plain dark headscarf', 55: 'dark hair with grey strands, glasses', 65: 'a plain light headscarf, glasses'}}),
+}
+
+def nachtrag(rnd, kleid, kleid_w):
+    ziel = os.path.join(HIER, 'gesichter_nachtrag.jsonl')
+    n = 0
+    with open(ziel, 'w', encoding='utf-8') as d:
+        d.write('# Nachtrag Trainer und Stab: fehlende Phänotypen (gesichter_bauen.py). python comfy_stapel.py bild gesichter_nachtrag.jsonl\n')
+        for ph, (wer_t, haare) in PHAENO.items():
+            for g, wer in (('m', 'man'), ('w', 'woman')):
+                for a in (35, 45, 55, 65):
+                    for k in ('jacke', 'anzug'):
+                        p = (f'portrait of a football coach, head and shoulders, facing the viewer, {wer_t.format(wer=wer)}, about {a} years old, '
+                             f'{haare[g][a]}, confident friendly expression, {(kleid if g == "m" else kleid_w)[k]}, {STIL}')
+                        d.write(json.dumps({'id': f'tr_{g}_{ph}_a{a}_{k}', 'seed': rnd.randint(1, 99999), 'breite': 512, 'hoehe': 512,
+                                            'prompt': p.replace('bright magenta', 'vivid magenta pink'), 'negativ': NEG.replace(', old, wrinkles', '') + ', red clothes'}, ensure_ascii=False) + '\n')
+                        n += 1
+        # Spieler mit Haut 5 kamen im ersten Lauf nur mittelbraun heraus: gleiche ids neu, eindeutig schwarz
+        for l in open(os.path.join(HIER, 'gesichter.jsonl'), encoding='utf-8'):
+            if l.startswith('{"id": "sp_h5_'):
+                z = json.loads(l)
+                z['prompt'] = z['prompt'].replace('with deep dark brown skin', 'with very dark brown skin and African features, a Black man')
+                d.write(json.dumps(z, ensure_ascii=False).replace('bright magenta', 'vivid magenta pink') + '\n')
+                n += 1
+    print(f'Nachtrag: {n} Trainerbilder → {ziel}')
 
 if __name__ == '__main__':
     main()

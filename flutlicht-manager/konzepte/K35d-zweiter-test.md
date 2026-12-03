@@ -493,3 +493,27 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
 - Jeder Spieler aller Kader bekommt ein Bild oder den Rückfall, und kein Kader hat ein Gesicht doppelt, solange Fassungen da sind.
 - Trikot in fünf Vereinsfarben (hell, dunkel, gelb, weiß, schwarz) ohne magentafarbene Ränder.
 - Spielerkarte, Kader, Aufstellung und Einstieg mit Bildschirmfoto, dazu die Ladezeit.
+
+## 8. Szenen und Überblendungen (W5d15, N85)
+
+Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber immer mal mit Szene oder Überblendung.“ Genannt: Stadion, Fans, Medien (Nachrichtensprecher bei Ereigniskarten), Vorstand feuert oder stellt ein, Spielende gewonnen, Meisterschale, Halbzeit als Schwenk durch die Kabine.
+
+- **Bilder:** `konzepte/comfy/szenen.jsonl`, 31 Szenen, erzeugt von `szenen_bauen.py`. Stil wie Kacheln und Gesichter. Unsere Mannschaft, Schals und Fahnen sind magenta, das Spiel färbt sie in die Vereinsfarbe wie bei den Gesichtern (§7.2). Der eigene Trainer ist nie von vorn zu sehen, das Spiel legt sein Gesicht als Karte darüber.
+- **Videos (später):** `szenen_video.jsonl`, 9 kurze Clips aus diesen Bildern, sobald der Video-Workflow 15 Sekunden kann.
+- **Wann welche Szene** (popolupo, höchstens eine Szene je Klick, immer überspringbar mit Klick oder Leertaste):
+
+| Anlass | Szene | Bewegung im Spiel |
+|---|---|---|
+| Heimspieltag, Spielstart | `szene_mannschaftsbus`, `szene_stadion_tag` oder `_nacht` (Anstoßzeit) | Überblendung, langsamer Zoom |
+| Halbzeit | `szene_kabine_panorama` (1920×640) | Schwenk von links nach rechts, dann die Bildkarten zur Ansprache |
+| Abpfiff | `szene_sieg_jubel`, `szene_unentschieden`, `szene_niederlage` | Überblendung, 3 Sekunden, dann das Ergebnis |
+| Tor im Live-Spiel | `szene_tor` | kurz einblenden, eine Sekunde |
+| Meister, Pokal, Aufstieg, Abstieg | `szene_meisterschale`, `szene_pokal`, `szene_aufstieg`, `szene_abstieg` | groß, Konfetti vom Spiel darüber |
+| Ereigniskarte, Meldung mit Gewicht | `szene_news_studio_m` oder `_w`, auf dem leeren Bildschirm das Bild der Karte | Sprecher links, Karte rechts |
+| Pressekonferenz | `szene_presse_pk`, Trainergesicht am Pult | Überblendung |
+| Vorstand: Sitzung, neuer Vertrag, Entlassung | `szene_vorstand_sitzung`, `_vertrag`, `_entlassung`, danach `szene_abschied_karton` | langsamer Zoom |
+| Fans: Stimmung gut, schlecht, Choreo, Auswärtsfahrt | `szene_fans_jubel`, `_pfiffe`, `_choreo`, `_auswaerts` | im Fan-Bildschirm als Kopfbild nach Stimmung |
+| Neuzugang, Training, Winter- und Sommerpause | `szene_neuzugang`, `szene_training`, `szene_stadion_winter`, `szene_sommerpause` | Kopfbild oder kurze Überblendung |
+
+- Jede Szene höchstens einmal je Woche als Vollbild, sonst nur als Kopfbild. Schalter in den Einstellungen: „Szenen zeigen“.
+- **Nachtrag Gesichter (N86):** Trainer mit dunkler Haut kamen mittelbraun und mit glatten Haaren heraus, Spieler mit Haut 5 ebenso zu hell. `gesichter_nachtrag.jsonl` ergänzt Trainer und Stab um schwarze, ostasiatische, südasiatische und nahöstliche Frauen und Männer (Zöpfe, Locs, Afro, Cornrows, Kopftuch) und rechnet die Spieler mit Haut 5 unter denselben ids neu. Einige Jacken kamen rot statt magenta: Im Nachtrag steht „vivid magenta pink“. Bei Spielern fehlt ein Merkmal für ostasiatische Gesichtszüge; dafür bräuchte die Aussehenstabelle einen Wert (offen).
