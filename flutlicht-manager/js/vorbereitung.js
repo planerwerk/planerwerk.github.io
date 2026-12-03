@@ -28,7 +28,7 @@ function fotoNachzuegler(p){const l=S.stat&&S.stat.foto,f=l&&l[l.length-1];if(!f
 
 // ---------- Liste „Vor dem Saisonstart“ (K12b §5.1) ----------
 function vorbereitungAktiv(){if(S.phase!=='play'||!S.plan)return false;const d=ersterPflichttag(S.my);return d!=null&&S.tag<=d&&(S.gespielt==null||S.gespielt<d);}
-// Punkte: zust 'ja' (erledigt), 'auto' (erledigt der Stab, der Verein oder der Standard), 'offen'
+// Punkte: zust 'ja' (erledigt), 'auto' (erledigt der Trainerstab, der Verein oder der Standard), 'offen'
 function vorbereitungPunkte(){const t=myT(),P=[],Z=(k,name,zust,text,tab,b)=>P.push({k,name,zust,text,tab,b}),a=b=>autoB(b);
   const auft=auftaktTag(t);Z('sommer','Urlaub und Trainingsauftakt',a('sommer')?'auto':S.sommer?'ja':S.tag>=auft?'auto':'offen',`${urlaubWochen(t)} Wochen Urlaub, Trainingsauftakt am ${datumMittel(auft)}.`,'training','sommer');
   Z('sponsor','Werbeverträge',!S.sponsOffers&&!werbungAusstehend()?'ja':a('sponsor')?'auto':'offen',S.spons&&!werbungAusstehend()?`${S.spons.name}${Object.values(S.werbung||{}).map(w=>', '+w.name).join('')}.`:!S.sponsOffers?`Trikotbrust: ${S.spons?S.spons.name:'–'}. Für Ausrüster und Ärmel liegen Angebote vor.`:`${(S.sponsOffers||[]).length} Angebote liegen vor. Ohne Wahl nimmt der Vorstand vor dem ersten Pflichtspiel das erste.`,'sponsoren','sponsor');

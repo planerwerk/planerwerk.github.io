@@ -12,8 +12,8 @@ const ARZT_HALTUNG=['vorsichtig','ausgewogen','ausgewogen','risikofreudig'];
 const arztHaltung=x=>ARZT_HALTUNG[hash32('ha|'+x.id)%ARZT_HALTUNG.length];
 const arztAbTage=()=>{const x=S.stab?stabVon(S.my,'arzt')[0]:null;return RMD.spritzen.arztAb+(x?RMD.spritzen.haltung[arztHaltung(x)]||0:0);};
 // beste Qualität einer Rolle im Verein (ohne Mitarbeiter: RST.ohne)
-const stabQ=(tid,r)=>{const l=stabVon(tid,r);return l.length?Math.max(...l.map(x=>x.q*stabStreitFaktor(x))):RST.ohne;}; /* Streit im Stab (K16f): Qualität × (1 − malus) bis x.streitBis */
-// Streit im Stab (K16 §8, K16f): hitziges Temperament fest aus der Nummer (ohne Zufall), Anteil RST.streit.hitzigProzent; während eines Streits wirkt der Mitarbeiter schwächer
+const stabQ=(tid,r)=>{const l=stabVon(tid,r);return l.length?Math.max(...l.map(x=>x.q*stabStreitFaktor(x))):RST.ohne;}; /* Streit im Trainerstab (K16f): Qualität × (1 − malus) bis x.streitBis */
+// Streit im Trainerstab (K16 §8, K16f): hitziges Temperament fest aus der Nummer (ohne Zufall), Anteil RST.streit.hitzigProzent; während eines Streits wirkt der Mitarbeiter schwächer
 const stabHitzig=x=>hash32('tp|'+x.id)%100<RST.streit.hitzigProzent;
 // Ehrgeiz (K16 §8, K16g): fest aus der Nummer wie das Temperament, Anteil RKT.stab.chef.ehrgeizProzent; nur ehrgeizige Co-Trainer wollen Cheftrainer werden
 const stabEhrgeizig=x=>hash32('eh|'+x.id)%100<RKT.stab.chef.ehrgeizProzent;
@@ -57,7 +57,7 @@ function stabSaison(){(S.stab||[]).forEach(x=>{x.age++;if(x.team<0)return;x.ct--
   S.stab=S.stab.filter(x=>x.team>=0||(x.age<RST.rente&&!(x.ex&&x.exS!=null&&S.season-x.exS>=RST.exSpieler.freiSaisons)));while(S.stab.filter(x=>x.team<0&&!x.ex).length<RST.vereinslos){const r=pick(STAB_ROLLEN());S.stab.push(stabNeu(r,riA(RST.start.vereinslosQ),-1,2));}stabGeaendert();auftraegeAufraeumen();}
 // Einstellen bei deinem Verein (aktionen.js stabEinstellen, Karte „Ehemaliger Kapitän“ K16e): Gehalt nach deiner Liga, Vertrag RST.einstellenJahre, mit Meldung (Prüfung EP1)
 function stabAnstellen(x){x.team=S.my;x.sal=stabGehalt(x.r,x.q,myT().lg);x.ct=RST.einstellenJahre;x.wiv=0;stabGeaendert();news(`${RST.rollen[x.r].name} ${x.n} kommt (${fmt(x.sal)} pro Jahr).`,'good');}
-// Ex-Spieler im Stab (K32 §3.3b, K16 §10, K32c), Saisonwechsel nach dem Trainerpool (saison.js newSeasonLauf): Wer mit mindestens ab Ligaspielen aufhört und nicht gerade
+// Ex-Spieler im Trainerstab (K32 §3.3b, K16 §10, K32c), Saisonwechsel nach dem Trainerpool (saison.js newSeasonLauf): Wer mit mindestens ab Ligaspielen aufhört und nicht gerade
 // Trainer im Pool geworden ist, kommt mit chance als vereinsloser Mitarbeiter dazu. Eigener Strom je Spieler. Rückgabe: Zahl der neuen Mitarbeiter.
 function stabExSpieler(abgaenge){if(!S.stab)return 0;const E=RST.exSpieler;let n=0;
   (abgaenge||[]).forEach(p=>{const a=statSumme(p);if(a.sp<E.ab||(S.trainer||[]).some(x=>x.ex&&x.n===p.n&&x.seit===S.season))return;

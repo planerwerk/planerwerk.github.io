@@ -11,7 +11,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   const vorher=await pg.evaluate(()=>JSON.stringify(S));
 
   // 1. Menü zeigt die Größe und die Knöpfe
-  const menueTab=()=>pg.click('header button.menue'); /* Menü im Kopf seit dem Alpha-Check AC6 */await menueTab();
+  const menueTab=async()=>{await require('./vor-tag-ende')(pg);await pg.click('header button.menue');}; /* Entscheidungsfenster zuerst schließen (T36.1) */ /* Menü im Kopf seit dem Alpha-Check AC6 */await menueTab();
   const kopf=await pg.textContent('.ov h3:has-text("Spielstand sichern")');
   if(/% des Browser-Speichers/.test(kopf||''))ok('Menü zeigt die Größe mit Anteil am Browser-Speicher: '+kopf.trim());else fehl('Menü zeigt keinen Anteil am Browser-Speicher: '+kopf);
   if(await pg.$('#exp'))ok('Text-Code bleibt daneben bestehen');else fehl('Text-Code fehlt im Menü');

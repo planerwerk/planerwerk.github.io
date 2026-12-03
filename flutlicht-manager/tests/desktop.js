@@ -10,7 +10,7 @@ const {_electron:electron}=require('playwright');const path=require('path');cons
 const DESK=path.resolve(__dirname,'..','desktop'),probleme=[],ok=t=>console.log('✓ '+t),fehl=t=>{probleme.push(t);console.log('✗ '+t);};
 if(!fs.existsSync(path.join(DESK,'node_modules','electron'))||!fs.existsSync(path.join(DESK,'spiel','index.html'))){console.log('Übersprungen: erst cd desktop && npm install && node kopieren.js');process.exit(0);}
 const daten=fs.mkdtempSync(path.join(os.tmpdir(),'flutlicht-app-')),datei=path.join(daten,'spielstaende','flutlicht-manager-v4.json');
-const start=()=>electron.launch({executablePath:require(path.join(DESK,'node_modules','electron')),args:[DESK,'--no-sandbox'],env:Object.assign({},process.env,{FLUTLICHT_DATEN:daten})});
+const start=()=>electron.launch({executablePath:require(path.join(DESK,'node_modules','electron')),args:[DESK,'--no-sandbox'],env:Object.assign({},process.env,{FLUTLICHT_DATEN:daten,FLUTLICHT_OHNE_RUECKFRAGE:'1'})});
 (async()=>{let app=await start(),pg=await app.firstWindow();const seitenfehler=[];pg.on('pageerror',e=>seitenfehler.push(e.message));await pg.waitForLoadState('domcontentloaded');await pg.waitForTimeout(500);
   // 1
   const titel=await pg.title();if(/Flutlicht/.test(titel))ok('App-Fenster zeigt das Spiel: '+titel);else fehl('Fenstertitel unerwartet: '+titel);

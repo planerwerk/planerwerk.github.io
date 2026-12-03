@@ -51,7 +51,7 @@ const REGELN={
     {k:'pokalZweiTage',pfad:'wettbewerbe.pokal.zweiTage',name:'Pokal an zwei Tagen',text:'Wie beim DFB verteilt sich eine Pokalrunde auf Dienstag und Mittwoch (die 1. Runde auf Samstag und Sonntag). Gilt ab der nächsten Auslosung (K13l).'},
     {k:'pokalRotation',pfad:'wettbewerbe.pokal.rotationKI',name:'Pokal-Rotation der Favoriten',text:'In den ersten zwei Pokalrunden schonen Favoriten gegen Amateure und deutlich schwächere Gegner Spieler unter 85 % Frische (K13j).'},
     {k:'kiUnsicherheit',pfad:'computer.unsicherheit',name:'Unsicherheit der Computer-Vereine',text:'Computer-Vereine schätzen fremde Spieler nach der Qualität ihrer Scouts unscharf ein: Fehlkäufe und Schnäppchen (K18i).'},
-    {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Stab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'},
+    {k:'belastungRotation',pfad:'computer.belastungRotation',name:'Rotation nach Saisonbelastung',text:'Vereine, deren Aufstellung der Trainerstab macht, schonen im Ligaspiel ab und zu Spieler mit hoher Saisonbelastung (K10f).'},
     {k:'investor',pfad:'finanzen.investor',name:'Investoren (50+1)',text:'Ab und zu will ein Investor bei deinem Verein einsteigen: viel Geld für 20 oder 49 % der Anteile, die Mehrheit bleibt beim Verein. Die Fans mögen das nicht, ab 25 % redet der Investor mit (L4). Auch Computer-Vereine verkaufen Anteile, vor allem mit knapper Kasse, und kaufen dann ehrgeiziger ein (L4b).'}],
 
   kalender:{
@@ -525,7 +525,7 @@ const REGELN={
     // unsicherheit (K18 §7, K18i, 25.11., popolupo, vorläufig, Schalter aus): Computer-Vereine sehen fremde Spieler unscharf, Streuung basis − jeScout × Qualität des besten Scouts,
     // mindestens min; fest aus dem Seed je Verein, Spieler und Saison. Wirkt auf Auswahl und Grenzen beim Kauf (kiKandidat, kiStern), nicht auf den Preis. Nur die Stärke, das Talent bei Talentlücken bleibt genau (Prüfung FU4).
     unsicherheit:{an:false,basis:4,jeScout:0.15,min:1},
-    // belastungRotation (K10 §7, K14 §12, K10f, 25.11., popolupo, vorläufig, Schalter aus): im Ligaspiel schont ein Verein unter dem Stab Feldspieler ab Saisonbelastung ab mit chance
+    // belastungRotation (K10 §7, K14 §12, K10f, 25.11., popolupo, vorläufig, Schalter aus): im Ligaspiel schont ein Verein unter dem Trainerstab Feldspieler ab Saisonbelastung ab mit chance
     // je Spiel (fest aus dem Seed), höchstens max, solange minKader Einsatzfähige mit Torwart bleiben
     belastungRotation:{an:false,ab:70,chance:0.35,max:2,minKader:14},
     fuellen:{fenster:0,vereinslosBis:4,vereinslosChance:0.6}}, // fenster: Nummer des Fensters in transfers.fenster, an dessen Ende aufgefüllt wird (0 = Sommer)
@@ -781,7 +781,7 @@ const REGELN={
     mitglieder:{beitrag:60,ausFans:0.3},
     // K23d (§5.3, §5.5f): budget: Gehaltsrahmen = gehaltAnteil × erwartete Einnahmen einer Saison (Liga-Modell ohne Transfers). Über sperreAb × Rahmen keine Käufe (du und Computer-Vereine),
     // Transferbudget = Kontostand über einer Reserve von reserve × erwarteten Einnahmen. gehaltAnteil seit K23c 0,75 (vorher 0,85): Nach der Modellrechnung (K23 §5.6b) liegen Gehälter
-    // und Stab im Schnitt bei 55 bis 66 % der erwarteten Einnahmen, bei kleinen Drittligisten und Leverkusen (starker Kader) bei 80 bis 84 %. Gesperrt (über 82,5 %) ist anfangs kaum einer.
+    // und Trainerstab im Schnitt bei 55 bis 66 % der erwarteten Einnahmen, bei kleinen Drittligisten und Leverkusen (starker Kader) bei 80 bis 84 %. Gesperrt (über 82,5 %) ist anfangs kaum einer.
     budget:{gehaltAnteil:0.75,sperreAb:1.1,reserve:0.1},
     // K23e (§5.5d): kredit: Laufzeiten in Jahren, Standard. raten: Anzahlung, Aufschlag auf den Rest, Zahl der Monatsraten. verzicht: Anteil der Gehälter, Dauer in Tagen, Stimmung. GESCHÄTZT.
     kredit:{jahre:[1,2,3,4,5],standard:3},raten:{anzahlung:0.5,aufschlag:0.05,monate:12},verzicht:{anteil:0.15,tage:90,stimmung:-10}},
@@ -935,9 +935,9 @@ const REGELN={
     vereinslos:40,vertrag:[1,3],alter:[32,58],rente:68,verlaengern:0.7,abfindung:0.5,unschaerfe:3,genauNachWochen:6,
     einstellenJahre:2, // Vertrag beim Einstellen (von Hand und über die Karte „Ehemaliger Kapitän“, K16e, Prüfung EP1), auch die Jahre beim Verlängern (EQ7)
     verlaengernGehalt:1.1, // Gehalt beim Verlängern von Hand (K16, seit Prüfung EQ7 aus den Regeln statt fest im Code)
-    // Streit im Stab (K16 §8, K16f, 23.11., popolupo, GESCHÄTZT): hitzigProzent der Mitarbeiter sind hitzig (fest aus der Nummer), im Streit wirkt ihre Qualität × (1 − malus)
+    // Streit im Trainerstab (K16 §8, K16f, 23.11., popolupo, GESCHÄTZT): hitzigProzent der Mitarbeiter sind hitzig (fest aus der Nummer), im Streit wirkt ihre Qualität × (1 − malus)
     streit:{hitzigProzent:30,malus:0.1},
-    // Ex-Spieler im Stab (K32 §3.3b, K16 §10, K32c, 22.11., GESCHÄTZT): ab Ligaspielen mit chance vereinsloser Mitarbeiter, Torhüter als Torwarttrainer, sonst nach Gewicht rollen;
+    // Ex-Spieler im Trainerstab (K32 §3.3b, K16 §10, K32c, 22.11., GESCHÄTZT): ab Ligaspielen mit chance vereinsloser Mitarbeiter, Torhüter als Torwarttrainer, sonst nach Gewicht rollen;
     // Qualität basis + Ligaspiele/jeSpiele (+ehrung bei einer Ehrung) + streuung. Ziel K16 §10: 5 bis 15 je Saison in der ganzen Welt.
     // kapitaenSaisons (K16 §8, K16e, 23.11., popolupo, GESCHÄTZT): Die Karte „Ehemaliger Kapitän kehrt zurück“ kommt bis so viele Saisons nach dem Karriereende,
     // ab den Pflichtspielen eines Publikumslieblings für deinen Verein (fanstimmung.ident.lieblingSpiele, seit Prüfung EP6 keine eigene Zahl mehr)

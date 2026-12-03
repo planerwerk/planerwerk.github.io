@@ -180,7 +180,7 @@ function pokalRotationKader(tid,gid,o){const R=RWB.pokal.rotationKI;if(!R||!R.an
   if(!(gid>=1000||teamLevel(tid)-teamLevel(gid)>=RWB.pokal.rotation.favorit))return undefined;
   const k=squad(tid).filter(p=>p.fit>=R.frische&&avail(p));return k.length>=R.minKader&&k.some(p=>p.pos==='TW')?k:undefined;}
 // Rotation nach Saisonbelastung (K10 §7, K14 §12, K10f, 25.11., popolupo, vorläufig, nur mit RCV.belastungRotation.an): Im Ligaspiel schont ein Verein, dessen Aufstellung
-// der Stab macht, Feldspieler mit Saisonbelastung ab ab mit chance je Spiel (fest aus dem Seed je Spieltag und Spieler, ohne R()), die am stärksten belasteten zuerst,
+// der Trainerstab macht, Feldspieler mit Saisonbelastung ab ab mit chance je Spiel (fest aus dem Seed je Spieltag und Spieler, ohne R()), die am stärksten belasteten zuerst,
 // höchstens max, solange mindestens minKader Einsatzfähige mit Torwart bleiben. tag: Spieltag (Saisontag). Ohne Schalter undefined wie vorher.
 function belastungRotationKader(tid,o,tag){const R=RCV.belastungRotation;if(!R||!R.an||!o||o.test||o.wichtig||(o.wb&&o.wb!=='liga')||tid<0||tid>=1000||!S.teams[tid]||!stabMacht(tid,'aufstellung'))return undefined;
   const k=squad(tid).filter(p=>avail(p)),mued=k.filter(p=>p.pos!=='TW'&&(p.sb||0)>=R.ab&&hash32(['belRot',S.seed,S.season,tag,p.id].join('|'))%1000<R.chance*1000)

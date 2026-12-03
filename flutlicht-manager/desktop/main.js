@@ -1,7 +1,7 @@
 // Flutlicht Manager als Windows-App (Electron, 26.11.2026). Das Spiel selbst bleibt unverändert im Ordner spiel/ (kopiert von kopieren.js).
 // Unterschied zum Browser: Der Spielstand liegt als Datei im Benutzerordner (%APPDATA%\Flutlicht Manager\spielstaende), ohne Größengrenze und ohne
 // das Löschen nach sieben Tagen (konzepte/_luecken.md L1). Das Spiel erreicht die Dateien nur über window.flutlichtApp aus preload.js.
-const {app,BrowserWindow,ipcMain,shell}=require('electron');
+const {app,BrowserWindow,ipcMain,shell,dialog}=require('electron');
 const path=require('path');const fs=require('fs');
 
 if(process.env.FLUTLICHT_DATEN)app.setPath('userData',path.resolve(process.env.FLUTLICHT_DATEN)); // nur für Tests: eigener Ordner statt des Benutzerordners
@@ -29,6 +29,11 @@ function fenster(){
   // Nur das Spiel selbst darf geladen werden (Prüfung GL10): Eine auf das Fenster gezogene Datei (etwa eine Spielstand-Datei) ersetzte sonst das Spiel.
   const eigen=u=>/^file:/i.test(u)&&/\/spiel\/index\.html(?:[?#].*)?$/i.test(u);
   w.webContents.on('will-navigate',(ev,url)=>{if(!eigen(url)){ev.preventDefault();if(/^https:\/\//.test(url))shell.openExternal(url);}});
+  // Rückfrage vor dem Schließen (K35d N65), vorher speichern. Die Tests schalten sie mit FLUTLICHT_OHNE_RUECKFRAGE ab.
+  let zu=false;
+  w.on('close',ev=>{if(zu||process.env.FLUTLICHT_OHNE_RUECKFRAGE)return;ev.preventDefault();
+    const r=dialog.showMessageBoxSync(w,{type:'question',buttons:['Speichern und beenden','Weiterspielen'],defaultId:1,cancelId:1,title:'Flutlicht Manager',message:'Spiel beenden?',detail:'Dein Spielstand wird vorher gespeichert.'});
+    if(r!==0)return;w.webContents.executeJavaScript('try{if(typeof save==="function"&&typeof S!=="undefined"&&S)save();}catch(e){}').catch(()=>{}).finally(()=>{zu=true;w.close();});});
   return w;}
 
 if(!app.requestSingleInstanceLock())app.quit();          // nur ein Fenster: zwei gleichzeitig würden sich den Spielstand überschreiben

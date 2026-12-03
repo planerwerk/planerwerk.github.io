@@ -29,7 +29,7 @@ const TIPPS=[
   'Spieler mit sehr wenig Frische sind im Spiel deutlich geschwächt. Die Kachel „Frische“ im Training zeigt, wie viele gerade nicht frisch sind.',
   'Wer um ein Gespräch bittet und einige Wochen weder ein Gespräch noch Besserung erlebt, will offiziell weg.',
   'Einigst du dich außerhalb des Transferfensters, wechselt der Spieler zum Beginn des nächsten Fensters.',
-  'Ein Klick auf deine Trainerkarte im Büro zeigt, welche Bereiche der Stab für dich übernimmt (Lizenz und Lernstufen).',
+  'Ein Klick auf deine Trainerkarte im Büro zeigt, welche Bereiche der Trainerstab für dich übernimmt (Lizenz und Lernstufen).',
   'Am Zahnrad oben rechts stellst du Schrift und Größe ein und wählst, ob dein Büro als Kachelwand oder als gezeichnete Szene erscheint.',
   'Die Taste M schaltet den Ton stumm.',
   'Eigene Wappen lädst du am Zahnrad oben rechts: Dateiname gleich Kürzel des Vereins, etwa FCK.png.',

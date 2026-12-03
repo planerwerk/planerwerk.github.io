@@ -47,7 +47,7 @@ function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
   else if(s===4){const SW=REGELN.schwierigkeit,st=[...Object.entries(SW.stufen).map(([k,x])=>[k,x.name,x.text]),...(SW.mitwachsend?[['mitwachsend',SW.mitwachsend.name,SW.mitwachsend.text]]:[])];
     const gross=(id,an,klick,n,t)=>`<button type="button" class="ein-gross${an?' an':''}" id="${id}" aria-pressed="${an}" onclick="${klick};einstiegZeigen('${id}')"><b>${esc(n)}</b><small>${esc(t)}</small></button>`;
     inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie willst du spielen?</h2><h3>Schwierigkeit</h3><div class="ein-wahl" role="group" aria-label="Schwierigkeit">${st.map(([k,n,t])=>gross('st-'+k,EIN.stufe===k,`EIN.stufe='${k}'`,n,t)).join('')}</div>
-    <h3>Einstieg</h3><div class="ein-wahl" role="group" aria-label="Einstieg">${gross('ln-1',EIN.lern===1,'EIN.lern=1','Mit Lernstufen','Du beginnst mit Aufstellung und Spiel, der Stab macht den Rest. Schritt für Schritt kommt mehr dazu. Empfohlen für den Einstieg.')}${gross('ln-0',EIN.lern===0,'EIN.lern=0','Alles frei','Jede Entscheidung liegt von Anfang an bei dir.')}</div>
+    <h3>Einstieg</h3><div class="ein-wahl" role="group" aria-label="Einstieg">${gross('ln-1',EIN.lern===1,'EIN.lern=1','Mit Lernstufen','Du beginnst mit Aufstellung und Spiel, der Trainerstab macht den Rest. Schritt für Schritt kommt mehr dazu. Empfohlen für den Einstieg.')}${gross('ln-0',EIN.lern===0,'EIN.lern=0','Alles frei','Jede Entscheidung liegt von Anfang an bei dir.')}</div>
     <details class="ein-mehr"><summary>Mehr</summary><label style="margin-top:8px">Startwert für den Zufall (Seed, leer = zufällig) <input id="seed" inputmode="numeric" placeholder="zum Beispiel 12345" value="${esc(EIN.seed)}" oninput="EIN.seed=this.value"></label></details>`;}
   app.innerHTML=`<div class="start einstieg">${kopf}<section class="card ein-karte">${inhalt}<div class="row ein-nav"><button type="button" class="go" id="weiter" onclick="einstiegWeiter()"${weiter?'':' disabled'}>${s===4?'Anpfiff zur Karriere':'Weiter ▶'}</button></div></section></div>`;
   const f=document.getElementById(fokus||(s===1?'mgr':'ein-frage'));if(f)f.focus();} /* nach „Weiter“ steht der Fokus auf der Frage, nicht im Leeren (Prüfung HN10) */
@@ -75,18 +75,18 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();
   buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
   S.trust=Math.max(S.trust,RV.neuerTrainer); // „er hat dich gerade geholt“ (K35c N6)
-  // Lernstufen (K36): gesperrte Bereiche führt der Stab, deshalb vor den Sponsorangeboten anlegen
+  // Lernstufen (K36): gesperrte Bereiche führt der Trainerstab, deshalb vor den Sponsorangeboten anlegen
   lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id); /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
   // Erster Tag (K35c W5c2, N5, Wunsch des Nutzers 1.12.): höchstens drei Meldungen, sie gehen nacheinander auf und werden weggeklickt (aufgehenZeigen in js/fenster.js).
-  // Was der Stab beim Start schon erledigt hat (Werbeverträge, Sponsor), kommt gesammelt als eine Meldung mit Liste; doppelte Sponsormeldungen fallen weg.
+  // Was der Trainerstab beim Start schon erledigt hat (Werbeverträge, Sponsor), kommt gesammelt als eine Meldung mit Liste; doppelte Sponsormeldungen fallen weg.
   const stabL=S.news.splice(0).map(x=>x.t).reverse(),firma=t=>(/:\s*([^:(]+?)\.?$/.exec(t)||[])[1];
   const stabListe=stabL.filter((t,i)=>{const f=firma(t);return!f||!stabL.some((u,j)=>j!==i&&u.length>t.length&&u.includes(f));});
   S.newsZ=0;const co=(stabVon(id,'co')[0]||{}).n;
   const tVorstand=`Willkommen, ${name}! Der Vorstand von ${myT().name} erwartet: ${targetText(myT().lg,S.target)}.`;
-  const tCo=`${S.lizenz.an?`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Um alles andere kümmert sich der Stab, bis du die nächste Lizenz hast. `:''}Schau dir Kader und Aufstellung an${S.sponsOffers?', wähl einen Trikotsponsor':''} und klick dann oben auf „Tag beenden ▶“. Das erste Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`;
-  if(stabListe.length)news(`Der Stab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
+  const tCo=`${S.lizenz.an?`Du beginnst als ${lizenzName(1)}: Aufstellung, Grundordnung, Ausrichtung und dein Spiel gehören dir. Um alles andere kümmert sich der Trainerstab, bis du die nächste Lizenz hast. `:''}Schau dir Kader und Aufstellung an${S.sponsOffers?', wähl einen Trikotsponsor':''} und klick dann oben auf „Tag beenden ▶“. Das erste Pflichtspiel ist am ${datumMittel(ersterPflichttermin())}.`;
+  if(stabListe.length)news(`Der Trainerstab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
   news(`Co-Trainer${co?' '+co:''}: ${tCo}`);news(tVorstand,'good');
-  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Stab hat schon erledigt',liste:stabListe}]:[]),
+  S.auf=[{von:'vorstand',titel:'Der Vorstand',t:tVorstand},{von:'co',titel:`Dein Co-Trainer${co?' '+co:''}`,t:tCo},...(stabListe.length?[{von:'stab',titel:'Der Trainerstab hat schon erledigt',liste:stabListe}]:[]),
     {von:'co',frage:1,titel:'Kurze Führung?',t:'Soll ich dir in fünf Schritten zeigen, wo im Büro was ist? Du kannst sie jederzeit beenden und am Zahnrad wieder starten.'},...fuehrungSchritte()];S.aufN=S.auf.length; // Führung (W5c2, N2)
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 

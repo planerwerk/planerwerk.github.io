@@ -13,7 +13,7 @@ pg.on('pageerror',e=>probleme.push('JS: '+e.message));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
 const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
 const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter');i++)await pg.click('#ev-spaeter');}; /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
-const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
+const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);await pg.evaluate(()=>{if(document.querySelector('#ov .ovb .x'))closeOv();});if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu'))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 await pg.goto(FILE);await pg.evaluate(()=>localStorage.clear());await pg.reload();
 // axe-core in die Seite laden und prüfen. Rückgabe: Verstöße [{id, impact, n, help}]
 const axeLauf=async wo=>{if(!AXE)return;if(typeof AXE.source!=='string'){hinweise.push('axe-core ohne axe.source, Prüfung übersprungen');AXE=null;return;}
@@ -56,17 +56,17 @@ await tabClick('Stab');const skn=await pg.evaluate(()=>{const k=[...document.que
 pruef(skn.n>=10&&skn.mitte&&!skn.kaputt,'Stab: Platzkacheln um das Wappen, keine mit undefined oder NaN',JSON.stringify(skn));
 await tabClick('Aufstellung');const asn=await pg.evaluate(()=>({n:document.querySelectorAll('.as-schirm > .as-spalte').length,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
 pruef(asn.n===3&&!asn.kaputt,'Aufstellung: drei Spalten, nirgends undefined oder NaN',JSON.stringify(asn));
-await tabClick('Kader');await pg.click('.kd-liste tr.click');const kdn=await pg.evaluate(()=>({karte:!!document.querySelector('.kd-karte .pkopf'),fokus:!!document.activeElement&&!!document.activeElement.closest('.kd-karte'),ov:!!document.getElementById('ov').innerHTML,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
+await tabClick('Kader');if(!(await pg.$('.kd-karte .pkopf')))pruef(false,'Kader: beim Öffnen ist ein Spieler gewählt (K35d N64)');await pg.click('.kd-liste tr.click >> nth=1'); /* der erste ist schon gewählt */const kdn=await pg.evaluate(()=>({karte:!!document.querySelector('.kd-karte .pkopf'),fokus:!!document.activeElement&&!!document.activeElement.closest('.kd-karte'),ov:!!document.getElementById('ov').innerHTML,kaputt:/undefined|NaN/.test(document.querySelector('main').textContent)}));
 pruef(kdn.karte&&kdn.fokus&&!kdn.ov&&!kdn.kaputt,'Kader: Klick zeigt die Karte rechts, Fokus darauf, kein Fenster (K35c W5c13)',JSON.stringify(kdn));
 // Eigene Wappen (K39 §3.1, W5e2): Bild mit Dateiname = Kürzel über die Einstellungen (Zahnrad) laden, Kopfzeile zeigt es, nicht im Spielstand; Entfernen stellt das erzeugte Wappen her
 const mb=await pg.$('header button.einst');
 if(mb){await mb.click();const fi=await pg.$('input[type=file][onchange*="eigeneWappenLaden"]');
-  if(fi){const kurz=await pg.evaluate(()=>{REGELN.darstellung.echteWappen=false;render();return myT().sh;}); /* ohne Dateiwappen, sonst erscheint nach dem Entfernen die Datei (Testprotokoll T35.2) */
+  if(fi){const kurz=await pg.evaluate(()=>myT().sh);
     await fi.setInputFiles({name:kurz+'.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64')});
     await pg.waitForFunction(()=>!!document.querySelector('header .club img.wp'),null,{timeout:3000}).catch(()=>{});
     pruef(await pg.evaluate(()=>!!document.querySelector('header .club img.wp')&&!JSON.stringify(S).includes('data:image')),'Eigene Wappen: Bild geladen, in der Kopfzeile, nicht im Spielstand');
     await pg.evaluate(()=>eigeneWappenLoeschen());
-    pruef(await pg.evaluate(()=>!document.querySelector('header .club img.wp')&&!!document.querySelector('header .club svg.wp')),'Eigene Wappen: Entfernen stellt das erzeugte Wappen wieder her');await pg.evaluate(()=>{REGELN.darstellung.echteWappen=true;render();});}
+    pruef(await pg.evaluate(()=>{const i=document.querySelector('header .club img.wp');return wappenDatei(myT().sh,myT().name)?!!i&&/bilder\/wappen\//.test(i.getAttribute('src')):!i&&!!document.querySelector('header .club svg.wp');}),'Eigene Wappen: Entfernen stellt das Wappen des Vereins wieder her (Datei oder erzeugt)');} /* REGELN ist eingefroren (T35.2) */
   else pruef(false,'Eigene Wappen: Die Einstellungen haben die Auswahl');
   await pg.evaluate(()=>closeOv());}
 // Sequenzen (K39 §3.4, W5e3): Torjubel mit Konfetti bei „an“, nichts bei „aus“, Konfetti verschwindet von selbst

@@ -1,14 +1,14 @@
 // Einstieg mit Lernstufen (Konzept K36, UL). Zahlen und Bereiche in daten/regeln.js unter REGELN.lizenz (Kurzform RLZ).
 // Die Lernstufen heißen im Spiel „Lizenz“ (Teamleiter, C, B, A, Pro). Gesperrt heißt automatisch, nicht abgeschaltet:
-// Was du noch nicht selbst entscheidest, erledigt der Stab nach denselben Regeln wie bei den Computer-Vereinen. Seit K35c W5c3 und W5c7 (1.12.2026, vorläufig):
-// Gesperrte Kacheln öffnen ihre Seite nicht, und gesperrte Bedienelemente erscheinen nicht, statt dessen ein Satz, wer es macht. Was der Stab tut, steht in der Post.
+// Was du noch nicht selbst entscheidest, erledigt der Trainerstab nach denselben Regeln wie bei den Computer-Vereinen. Seit K35c W5c3 und W5c7 (1.12.2026, vorläufig):
+// Gesperrte Kacheln öffnen ihre Seite nicht, und gesperrte Bedienelemente erscheinen nicht, statt dessen ein Satz, wer es macht. Was der Trainerstab tut, steht in der Post.
 // Ohne S.lizenz (alte Spielstände, Tests ohne Lernstufen) ist alles frei und nichts läuft in der Automatik: Das Spiel verhält sich wie vor UL.
 
 const lizenzName=n=>RLZ.namen[clamp(n,1,RLZ.namen.length)-1];
 const bereich=b=>{const B=RLZ.bereiche[b];if(!B)throw new Error('Unbekannter Bereich der Lernstufen: '+b);return B;};
 // frei: Du darfst in diesem Bereich selbst entscheiden (Lernstufen aus, oder deine Lizenz reicht)
 const frei=b=>{const B=bereich(b);return !S||!S.lizenz||!S.lizenz.an||S.lizenz.stufe>=B.ab;};
-// autoB: Der Bereich läuft für deinen Verein in der Automatik (gesperrt, oder frei und von dir beim Stab gelassen). Nur Bereiche mit Automatik.
+// autoB: Der Bereich läuft für deinen Verein in der Automatik (gesperrt, oder frei und von dir beim Trainerstab gelassen). Nur Bereiche mit Automatik.
 const autoB=b=>{const B=bereich(b);return !!S&&!!S.lizenz&&!!B.auto&&(!frei(b)||!!S.lizenz.auto[b]);};
 // Für die Spiellogik: Gilt für diesen Verein in diesem Bereich die Regel der Computer-Vereine?
 const stabMacht=(tid,b)=>tid!==S.my||autoB(b);
@@ -24,7 +24,7 @@ function darf(b,aufg){if(!S.lizenz)return true;if(!frei(b)){toast(`${bereich(b).
 // Außerhalb (deine Klicks, Spielbeginn) sofort wie bisher.
 function stabMeldung(text,art){if(S.stabT)S.stabT.push([text,art||'']);else news(text,art||'');}
 function stabBericht(){const l=S.stabT;delete S.stabT;if(!l||!l.length)return;if(l.length===1){news(l[0][0],l[0][1]);return;}
-  news(`Der Stab meldet ${l.length} Entscheidungen: ${l.map(x=>x[0]).join(' · ')}`,l.some(x=>x[1]==='bad')?'bad':l.every(x=>x[1]==='good')?'good':'');} // eine schlechte Meldung färbt die Zeile (Prüfung DY3)
+  news(`Der Trainerstab meldet ${l.length} Entscheidungen: ${l.map(x=>x[0]).join(' · ')}`,l.some(x=>x[1]==='bad')?'bad':l.every(x=>x[1]==='good')?'good':'');} // eine schlechte Meldung färbt die Zeile (Prüfung DY3)
 
 // ---------- Aufstieg (K36 §5.3): Mindestzeit und Aufgaben, oder die späteste Zeit ----------
 function aufstiegStand(){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)return null;const A=RLZ.aufstieg[L.stufe],ks=karriereSaison();
@@ -57,7 +57,7 @@ function lizenzRueckblick(){const L=S.lizenz;if(!L||!L.an)return;const st=aufsti
 function lizenzHolen(){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)return;lizenzAufstieg('geholt');save();render();showLizenz();}
 // Abschalten macht sofort alles frei. Wieder einschalten geht nur mit einem neuen Spiel. Neu freie Bereiche bleiben in der Automatik, bis du eingreifst.
 function lizenzAbschalten(){const L=S.lizenz;if(!L||!L.an)return;Object.keys(RLZ.bereiche).forEach(b=>{if(RLZ.bereiche[b].auto&&!frei(b))L.auto[b]=1;});
-  L.an=false;L.karte=null;L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie:'aus'});news('Lernstufen abgeschaltet: Alles ist frei. Was bisher der Stab gemacht hat, läuft weiter in der Automatik, bis du eingreifst.');save();render();showLizenz();}
+  L.an=false;L.karte=null;L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie:'aus'});news('Lernstufen abgeschaltet: Alles ist frei. Was bisher der Trainerstab gemacht hat, läuft weiter in der Automatik, bis du eingreifst.');save();render();showLizenz();}
 function lizenzAuto(b,an){const L=S.lizenz;if(!L||!bereich(b).auto||!frei(b))return;if(an)L.auto[b]=1;else delete L.auto[b];
   if(b==='aufstellung'&&!an)S.lineup=myXI();save();render();if(document.getElementById('lz-ansicht'))showLizenz();}
 function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();showLizenz();}
@@ -96,10 +96,10 @@ const lzAus=b=>frei(b)?'':' disabled title="frei ab der '+lizenzName(bereich(b).
 const lzSchloss=(b,was)=>{const B=bereich(b),t=B.auto?`${was||B.name} übernimmt ${B.wer||'der Co-Trainer'} bis zur ${lizenzName(B.ab)}.`:`${B.name} kommt mit der ${lizenzName(B.ab)}.`; /* ohne Automatik (Prüfung HS5) */return` <span class="lz-schloss" role="img" aria-label="${esc(t)}" title="${esc(t)}">🔒</span>`;};
 const lzAusAlle=(...bs)=>{for(const b of bs){const x=lzAus(b);if(x)return x;}return'';};
 const lzHinweisAlle=(...bs)=>{for(const b of bs){const x=lzHinweis(b);if(x)return x;}return'';};
-const lizenzChip=()=>S.lizenz&&S.lizenz.an?`<button class="lzchip" onclick="showLizenz()" title="Deine Lizenz: was frei ist und was der Stab macht">${lizenzName(S.lizenz.stufe)}</button>`:'';
-// Aufstiegskarte im Büro (K36 §8): was neu ist, was der Stab bisher getan hat, Knöpfe „Ansehen“ und „Später“
+const lizenzChip=()=>S.lizenz&&S.lizenz.an?`<button class="lzchip" onclick="showLizenz()" title="Deine Lizenz: was frei ist und was der Trainerstab macht">${lizenzName(S.lizenz.stufe)}</button>`:'';
+// Aufstiegskarte im Büro (K36 §8): was neu ist, was der Trainerstab bisher getan hat, Knöpfe „Ansehen“ und „Später“
 function lizenzKarte(){const L=S.lizenz;if(!L||!L.karte)return'';const n=L.karte.stufe,neu=Object.entries(RLZ.bereiche).filter(([,B])=>B.ab===n),st=aufstiegStand(),v=lizenzVorschlag();
-  return`<div class="card lzkarte"><h2>Neue Lizenz: ${lizenzName(n)}</h2><p>${L.karte.wie==='nutzung'?'Du hast benutzt, was frei war. Jetzt kommt mehr dazu.':L.karte.wie==='geholt'?'Du hast die Lizenz sofort geholt.':'Die Zeit ist reif: Du hast dem Stab lange genug zugesehen.'}</p>
+  return`<div class="card lzkarte"><h2>Neue Lizenz: ${lizenzName(n)}</h2><p>${L.karte.wie==='nutzung'?'Du hast benutzt, was frei war. Jetzt kommt mehr dazu.':L.karte.wie==='geholt'?'Du hast die Lizenz sofort geholt.':'Die Zeit ist reif: Du hast dem Trainerstab lange genug zugesehen.'}</p>
     <table><tbody>${neu.map(([b,B])=>`<tr><td><b>${esc(B.name)}</b><br><span class="dim">${B.auto?`Bisher: ${esc(B.wer)} ${esc(B.tut)}. Das bleibt so, bis du eingreifst.`:'Neu für dich.'}</span></td><td><button onclick="lizenzKarteZu();tab('${B.tab}')">Hingehen</button></td></tr>`).join('')}</tbody></table>
     ${st?`<p class="dim">Nächste Lizenz: ${lizenzName(st.naechste)}. Dafür: ${st.liste.map(x=>esc(x.name)).join(' · ')} (${st.A.noetig} davon).</p>`:'<p class="dim">Das war die letzte Lizenz. Alles ist frei.</p>'}
     ${v?`<p>Für den Anfang: <b>${esc(v.name)}</b>. <span class="dim">${esc(v.wie)}</span> ${L.merk===v.k?'<span class="tag good">gemerkt</span>':`<button onclick="lizenzMerken('${v.k}')">Merken</button>`}</p>`:''}
@@ -107,16 +107,16 @@ function lizenzKarte(){const L=S.lizenz;if(!L||!L.karte)return'';const n=L.karte
 // Lizenz-Ansicht (Menü, Kopfzeile, Büro): Stand, Weg zur nächsten Lizenz, alle Bereiche mit Automatik-Schalter, Überspringen und Abschalten
 function showLizenz(){const L=S.lizenz;if(!L){ov(`<div class="phead"><h2>Lernstufen</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><p>Dieser Spielstand hat keine Lernstufen. Alles ist frei.</p>`);return;}
   const st=aufstiegStand(),gruppen=RLZ.namen.map((n,i)=>[i+1,Object.entries(RLZ.bereiche).filter(([,B])=>B.ab===i+1)]);
-  const zeile=([b,B])=>{const f=frei(b),a=autoB(b);return`<tr><td>${esc(B.name)}</td><td>${!f?`<span class="tag">gesperrt</span>${B.auto?' macht '+esc(B.wer):''}`:a?`<span class="tag offer">Automatik</span> ${esc(B.wer)}`:'<span class="tag good">du</span>'}</td><td>${f&&B.auto?`<button onclick="lizenzAuto('${b}',${a?0:1})">${a?'Selbst machen':'Dem Stab geben'}</button>`:''}</td></tr>`;};
+  const zeile=([b,B])=>{const f=frei(b),a=autoB(b);return`<tr><td>${esc(B.name)}</td><td>${!f?`<span class="tag">gesperrt</span>${B.auto?' macht '+esc(B.wer):''}`:a?`<span class="tag offer">Automatik</span> ${esc(B.wer)}`:'<span class="tag good">du</span>'}</td><td>${f&&B.auto?`<button onclick="lizenzAuto('${b}',${a?0:1})">${a?'Selbst machen':'Dem Trainerstab geben'}</button>`:''}</td></tr>`;};
   const weg=st?`<div class="card"><h3>Weg zur ${lizenzName(st.naechste)}</h3>
       <div class="rgs">${rgAnzeige({label:'Pflichtspiele seit dem Aufstieg',sub:`mindestens ${st.A.spiele}`,min:0,max:Math.max(st.A.spiele,st.A.spaetestens.spiele||st.A.spiele),wert:Math.min(st.spiele,Math.max(st.A.spiele,st.A.spaetestens.spiele||st.A.spiele)),marker:[{v:st.A.spiele,t:'Mindestzeit'}]})}</div>
       <p>Aufgaben (${st.erledigt} von ${st.A.noetig} nötigen): ${st.liste.map(x=>`<span class="${x.ok?'':'dim'}">${x.ok?'✓':'○'} ${esc(x.name)}${x.ohne?' (keine Gelegenheit, zählt)':''}</span>`).join(' · ')}</p>
       <p class="dim">${st.abText?st.abText.charAt(0).toUpperCase()+st.abText.slice(1)+'. ':''}Spätestens kommt die Lizenz ${st.spaetText}, auch ohne Aufgaben.</p>
-      <div class="row"><button onclick="lizenzHolen()">Nächste Lizenz jetzt holen</button><button onclick="lizenzAbschalten()">Lernstufen abschalten (alles frei)</button></div>
+      <div class="row"><button onclick="lizenzAbschalten()">Lernstufen abschalten (alles frei)</button></div>
       <p class="dim">Abschalten gilt sofort und lässt sich in diesem Spiel nicht zurücknehmen.</p></div>`
     :`<div class="card"><p>${L.an?'Du hast die Pro-Lizenz. Alles ist frei.':'Die Lernstufen sind abgeschaltet. Alles ist frei.'}</p></div>`;
   ov(`<div id="lz-ansicht"><div class="phead"><h2>${L.an?'Deine Lizenz: '+lizenzName(L.stufe):'Lernstufen aus'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-    <p class="dim">Was du noch nicht selbst entscheidest, erledigt der Stab nach denselben Regeln wie bei den Computer-Vereinen. Du siehst überall, was er tut. Informationen sind immer frei.</p>${weg}
+    <p class="dim">Was du noch nicht selbst entscheidest, erledigt der Trainerstab nach denselben Regeln wie bei den Computer-Vereinen. Du siehst überall, was er tut. Informationen sind immer frei.</p>${weg}
     ${gruppen.map(([n,l])=>l.length?`<div class="card"><h3>${lizenzName(n)}${L.an&&n>L.stufe?' <span class="dim">(noch gesperrt)</span>':''}</h3><div class="tw"><table><tbody>${l.map(zeile).join('')}</tbody></table></div></div>`:'').join('')}
     ${Object.keys(L.auto).some(b=>frei(b))?`<div class="row"><button onclick="lizenzAllesSelbst()">Alles Freie selbst machen</button></div>`:''}
     <p class="dim">Verlauf: ${L.verlauf.map(v=>`${v.wie==='aus'?'abgeschaltet':lizenzName(v.stufe)} ${v.s}/${(v.s+1)%100}${v.wie==='zeit'?' (Zeit)':v.wie==='geholt'?' (geholt)':v.wie==='nutzung'?' (Nutzung)':''}`).join(' · ')}</p></div>`);}

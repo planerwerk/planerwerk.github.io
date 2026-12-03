@@ -125,7 +125,7 @@ function bankFall(p,c){const B=RKA.bank,t=c.t,gespielt=c.min.has(p.id),m=c.min.g
     else if(p.rue&&!(diva>1&&riv))entschuldigt('aufbau');
     else if(rolle==='pokal'&&!c.pokal)entschuldigt('pokal');
     else if(istPate(p))entschuldigt('mentor');
-    else if(c.geschont&&c.geschont.has(p.id))entschuldigt('rotation'); /* vom Stab nach Saisonbelastung geschont (K10f, Prüfung FU1) */
+    else if(c.geschont&&c.geschont.has(p.id))entschuldigt('rotation'); /* vom Trainerstab nach Saisonbelastung geschont (K10f, Prüfung FU1) */
     else if(ersatzTorwart(p))grund='tw2';
     else if(unerf){grund='unerfahren';if(imKader)stimmungAendern(p,B.unerfahren.kader);}
     else if(stammA(p)&&(c.rotAn>0||p.fit<B.frischeUnter||c.englisch)&&p.bnk<=(c.rotAn>0?B.rotationAngekuendigt:B.rotationReihe)){entschuldigt('rotation');if(c.rotAn>0)stimmungAendern(p,B.angekuendigt*c.rotAn);}

@@ -11,7 +11,7 @@ const istJugend=p=>!!p&&p.team===JUGEND_TEAM;
 // ---------- Jugendtrainer (K16, K08 §5.1 und §5.2) ----------
 // Beste Qualität im Verein, ohne Jugendtrainer der Wert „ohne“
 const jugendTrainerQ=tid=>S.stab&&stabVon(tid,'jugend').length?stabQ(tid,'jugend'):RST.ohne;
-// Kommt wie die Scouts mit eigenem Strom zum Stab dazu, damit der übrige Stab unverändert bleibt. Auch für Spielstände von vor U9c.
+// Kommt wie die Scouts mit eigenem Strom zum Trainerstab dazu, damit der übrige Stab unverändert bleibt. Auch für Spielstände von vor U9c.
 function jugendStabAufbau(){const A=RST.start,ab=A.rolleAbAnsehen.jugend||0;S.jgStab=1;
   S.teams.forEach(t=>{if(aktiv(t)&&t.rep>=ab)S.stab.push(stabNeu('jugend',t.rep*A.qualitaetJeAnsehen+ri(A.streuung[0],A.streuung[1]),t.id,t.lg));});
   for(let i=0;i<RJ.stab.vereinslos;i++)S.stab.push(stabNeu('jugend',riA(A.vereinslosQ),-1,2));stabGeaendert();}
@@ -145,7 +145,7 @@ function jugendKarte(){const A=RJ.aufruecken,l=jugendKader().slice().sort((a,b)=
   return`<div class="card"><h2>Jugendkader</h2><p>${l.length} Spieler von 15 bis 18 Jahren. Sie spielen keine Pflichtspiele und entwickeln sich im Training (Faktor ${de(jugendTraining(),2)} aus Jugendarbeit und Jugendtrainer).</p>
     <div class="tw"><table><thead><tr><th>Name</th><th>Pos</th><th class="num">Alter</th><th class="num">Stärke</th><th>Talent</th><th></th><th class="num">Verkaufswert</th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>${lzHinweis('jugendkader')}
     <p class="dim">Aufrücken ab ${A.ab} Jahren: Profivertrag über ${RS.nachwuchs.vertrag} Jahre. Wer am 1. Juli ${A.spaetestens} wird und nicht aufgerückt ist, verlässt den Verein${zw?` (oder wechselt vorher in die Zweite, ab ${RZ.aufruecken.ausJugendAb} Jahren)`:''}. Nimmt ihn ein Profiverein, bekommst du eine Ausbildungsentschädigung, bei Amateuren nichts. Verkaufen kannst du ab ${RJ.verkauf.ab} Jahren auch vorher (Spielerkarte), mit Beteiligung am Weiterverkauf. Jeden Sommer kommt ein neuer Jahrgang mit ${RJ.jahrgang.anzahl[0]} bis ${RJ.jahrgang.anzahl[1]} Fünfzehnjährigen.
-    Jugendtrainer: ${hat?`Qualität ${esc(stabQText(stabVon(S.my,'jugend').slice().sort((a,b)=>b.q-a.q)[0]))}`:'keiner (Stab)'}. Bessere Jugendarbeit und ein guter Jugendtrainer heben das Talent der Jahrgänge und das Tempo der Entwicklung.</p></div>`;}
+    Jugendtrainer: ${hat?`Qualität ${esc(stabQText(stabVon(S.my,'jugend').slice().sort((a,b)=>b.q-a.q)[0]))}`:'keiner (Trainerstab)'}. Bessere Jugendarbeit und ein guter Jugendtrainer heben das Talent der Jahrgänge und das Tempo der Entwicklung.</p></div>`;}
 // Spielerkarte eines Jugendspielers
 function openJ(p){const A=RJ.aufruecken,eig=eigenschaften(p).filter(k=>RP.eigenschaftenWirksam.includes(k)),RPe=RP.eigenschaften;
   ov(`<div class="phead"><span class="pos ${p.pos}">${p.pos}</span><h2>${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>

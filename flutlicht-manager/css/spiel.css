@@ -397,7 +397,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .pk-bild .gs{display:block;background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
 .pk-name{display:flex;align-items:center;gap:10px;min-width:0}
 .pk-name h2{margin:0;font-size:clamp(22px,3vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk-zeile{margin:4px 0 8px;font-size:16px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-zeile{margin:4px 0 8px;font-size:16px;color:var(--mist)} /* bricht um statt „Link…“ (K35d N72) */
 .pk-zeile .sterne{color:#b07f00;letter-spacing:1px}
 .pk-chips{display:flex;flex-wrap:wrap;gap:6px}
 .pk-chip{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:2px solid var(--rule);background:#fff;color:var(--chalk);white-space:nowrap}
@@ -615,6 +615,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tr-karte .pk-verein,.kd-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
 .tr-karte .pk-verein>div,.kd-karte .pk-verein>div{justify-items:start}
 .tr-karte .grid.pk-oben,.tr-karte .grid,.kd-karte .grid.pk-oben,.kd-karte .grid{grid-template-columns:1fr}
+.tr-karte .pk-name h2,.kd-karte .pk-name h2{font-size:24px;white-space:normal;overflow:visible} /* langer Name bricht um (K35d N72) */
 .kd-liste tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
 @media (max-width:1000px){.tr-schirm{grid-template-columns:1fr;height:auto}}

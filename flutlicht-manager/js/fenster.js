@@ -8,7 +8,7 @@ function closeOv(){ovEl.innerHTML='';}
 function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;if(!drin)return;
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
-// Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Stab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
+// Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
 function aufgehenBild(von){if(von==='vorstand'&&typeof praesidentName==='function')return gesicht({n:praesidentName(myT()),nat:'GER',age:58,team:S.my},84);
   if(von==='co'){const x=stabVon(S.my,'co')[0];if(x)return gesicht({n:x.n,nat:'GER',age:x.age||45,team:S.my},84);}
   return`<span class="ag-bild" aria-hidden="true">${bild('stab')}</span>`;}
@@ -28,7 +28,7 @@ function aufgehenWeiter(){if(S&&S.auf){S.auf.shift();save();}aufgehenZeigen();} 
 function aufgehenUeberspringen(){if(S&&S.auf)S.auf=S.auf.filter(x=>!x.tut&&!x.frage);aufgehenZeigen();} // Führung überspringen oder beenden, Meldungen bleiben
 // Führung durchs Büro (K35c W5c2, N2): nach den Meldungen des ersten Tages als Frage, später am Zahnrad noch einmal. Fünf Schritte mit Hervorhebung.
 function fuehrungSchritte(){const lz=S.lizenz&&S.lizenz.an,s=[
-  {hl:'.wand .bks',titel:'Deine Kachelwand',t:'Jede Kachel führt zu einem Bereich deines Vereins. Blasse Kacheln kommen mit einer höheren Lizenz, bis dahin erledigt das der Stab. Kleine Zahlen an einer Kachel zeigen, dass dort etwas auf dich wartet.'},
+  {hl:'.wand .bks',titel:'Deine Kachelwand',t:'Jede Kachel führt zu einem Bereich deines Vereins. Blasse Kacheln kommen mit einer höheren Lizenz, bis dahin erledigt das der Trainerstab. Kleine Zahlen an einer Kachel zeigen, dass dort etwas auf dich wartet.'},
   {hl:'header .go',titel:'Tag beenden',t:'Hier beendest du den Tag. Das Spiel läuft dann weiter bis zum nächsten Termin, zum Beispiel einem Spiel oder einer Entscheidung.'},
   {hl:'.bk[data-nav="aufstellung"]',titel:'Deine Elf',t:'Hier stellst du die Mannschaft auf. Das ist von Anfang an deine Aufgabe, ebenso Grundordnung und Ausrichtung.'},
   {hl:'.trainer',titel:'Deine Trainerkarte',t:lz?'Hier stehen deine Lizenz und die Aufgaben für die nächste. Ein Klick auf die Karte zeigt den ganzen Weg und was jede Lizenz freischaltet.':'Hier steht deine Trainerkarte. Ein Klick zeigt deine Laufbahn.'},
@@ -62,7 +62,7 @@ function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.f
       <p class="pk-zeile">${esc(pos)} · ${zeile}${jung?` · <span class="sterne" title="Geschätztes Talent: so weit kann er sich noch entwickeln">${stars(p)}</span>`:''}</p>
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
-      <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Stab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
+      <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Trainerstab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
     ${inline?`<button class="x" onclick="if(TAB==='kader')KF.sel=null;else TF.sel=null;render()" aria-label="Auswahl aufheben">✕</button>`:'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
 function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=statSumme(p),z=(n,w)=>`<tr><th scope="row">${n}</th>${w.map(v=>`<td class="num">${v==null?'–':v}</td>`).join('')}</tr>`;
@@ -75,11 +75,11 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
   const fit=Math.round(p.fit),ko=Math.round(p.ko),sp=Math.round(p.sp),lq=p.team>=0?Math.round(lastQuote(p)*100)/100:null,kd=kad?Math.round(kad):null;
   return`<div class="card band g-mannschaft"><h3>Fähigkeiten und Zustand</h3><div class="mbs">
     ${zeile('Stärke',s,99,kd==null?'':s>=kd?'good':s>=kd-5?'warn':'bad',`Stärke ${s} von 99${kd!=null?`, der Schnitt der besten 14 im Kader liegt bei ${kd}`:''}.`,s)}
-    ${zeile('Form',p.form,20,p.form>=RP.form.mitte+2?'good':p.form<=RP.form.mitte-2?'bad':'warn','Form: Leistung gegenüber der Erwartung, Mitte ist 10. Gute Form beschleunigt die Entwicklung.',String(p.form.toFixed(1)).replace('.',','))}
+    ${zeile('Form',p.form,20,p.form>=RP.form.mitte+2?'good':p.form<=RP.form.mitte-2?'bad':'warn','Form: Leistung gegenüber der Erwartung, Mitte ist 10. Gute Form beschleunigt die Entwicklung.',String(Math.round(p.form)))}
     ${zeile('Frische',fit,100,fit>=85?'good':fit>=70?'warn':'bad','Frische wirkt direkt auf die Stärke im Spiel. Unter 70 % fehlt spürbar Kraft.',fit+' %')}
     ${zeile('Kondition',ko,100,ko>=75?'good':ko>=55?'warn':'bad','Kondition ist der Trainingszustand: wie schnell die Frische sinkt und wiederkommt.',ko)}
     ${zeile('Spielpraxis',sp,100,sp>=70?'good':sp>=40?'warn':'bad','Spielpraxis kommt aus den Einsatzminuten der letzten Wochen.',sp+' %')}
-    ${lq!=null?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
+    ${lq!=null&&!belastungRegler(p)?zeile('Belastung',lq,2,lq<1.3?'good':lq<1.5?'warn':'bad',lq<1.3?'Die Belastung der letzten Tage ist im Rahmen.':lq<1.5?'Er hat zuletzt mehr gemacht als gewohnt: erhöhtes Verletzungsrisiko.':'Deutlich mehr Belastung als gewohnt: hohes Verletzungsrisiko.',String(lq.toFixed(2)).replace('.',',')):''}</div>${belastungRegler(p)}</div>`;}
 // Spielerkarte als Fenster (openP) oder eingebettet (spielerHtml mit inline, Transfermarkt auf einem Bildschirm, K35c W5c13). Jugend und Zweite haben eigene Karten.
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
   if(TAB==='kader'&&p.team!==S.my&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.kd-schirm')){const kt=kwKacheln().find(k=>k.id==='transfers');if(!kt||!kwSperre(kt)){closeOv();tab('transfer');trWahl(id);return;}} /* fremder Spieler aus dem Kader: auf dem Transfermarkt zeigen (Prüfung HR1) */

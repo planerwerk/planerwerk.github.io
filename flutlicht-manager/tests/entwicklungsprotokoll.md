@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Welle 5d, kleine Punkte und Lauf 36 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Stand des Planers bis a03da28 übernommen (K35d, PLAN Welle 5d, Lauf 36, Studie Version 5).
+- N61 Knopf „Nächste Lizenz jetzt holen“ entfernt (`lizenzHolen` bleibt für Tests). N64 Kader und Transfermarkt haben immer einen Spieler gewählt. N65 Rückfrage beim Schließen der Windows-App, vorher speichern (`desktop/main.js`; Tests schalten sie mit `FLUTLICHT_OHNE_RUECKFRAGE` ab). N72 Zeile und Name in der Spielerkarte brechen um. N55 „Trainerstab“ statt „Stab“ in allen Texten.
+- Lauf 36: T32.2 `postGelesen` speichert; T36.3 Belastung nur einmal, Form ohne Komma; T36.4 „Vorbereitung“ im Ausblick vor dem ersten Ligaspiel; T32.1 Kaderliste und Spielfeld mit `tabindex`. Tests: T36.1 Menü nach `vor-tag-ende`, T36.2 Fenster vor „◀ Büro“ schließen, T35.2 erwartet das Dateiwappen (REGELN ist eingefroren). **Tests nicht gelaufen.**
+
 ### 3.12.2026: Post auf einem Bildschirm, Prüfung HS behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Post (Lauf 35: 3,1 Bildschirme): links Offenes, letztes Spiel und Sportgericht, rechts die Nachrichten, jede Spalte scrollt für sich.

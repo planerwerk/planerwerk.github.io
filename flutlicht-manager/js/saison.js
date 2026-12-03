@@ -94,7 +94,7 @@ function newSeasonLauf(){lizenzNachweis();wechselVollziehen(true);leiheEnde();ve
       else{const g=R()<vertragChance(p,vPlan.get(p.team))?verlaengerGehalt(p):null; /* im Gehaltsrahmen des Vereins (computer.js, Lauf 22) */
         if(g!=null){p.ct=riA(Z.vertrag.jahre);p.sal=g;delete p.lk;delete p.lkAlt; /* vom Verein verlängert: übliche Ligaklausel (K21 §12 Nr. 20); ein neuer Vertrag, auch zum gekürzten Gehalt, löscht den Merker (Prüfung GO1) */if(mein)stabMeldung(`Der Verein hat den Vertrag von ${p.n} verlängert (${p.ct} Jahr${p.ct>1?'e':''}).`);}else{if(mein)news(`Vertrag ausgelaufen: ${p.n} verlässt den Verein. Der Verein hat nicht verlängert.`,'bad');p.team=-1;p.list=0;delete p.lk;}}}}
     if(p.team!==S.my)p.list=0;});
-  {const weg=S.pl.filter(p=>p.team===-2);statistikAbschied(weg);trainerNeueSaison(weg);stabExSpieler(weg);} /* Ex-Spieler im Stab (K32c), nach dem Trainerpool */ // Ehemalige (K34 §5.3, U13), Trainerpool mit Ex-Spielern (K32 §3.3b, U18a)
+  {const weg=S.pl.filter(p=>p.team===-2);statistikAbschied(weg);trainerNeueSaison(weg);stabExSpieler(weg);} /* Ex-Spieler im Trainerstab (K32c), nach dem Trainerpool */ // Ehemalige (K34 §5.3, U13), Trainerpool mit Ex-Spielern (K32 §3.3b, U18a)
   S.pl=S.pl.filter(p=>p.team!==-2);reindex();mitStrom(strom('auslandSaison',S.season),auslandSaison); // Auslandspool: Alter, Karriereende, neue Talente (K32 §4.1)
   sm.up4.forEach(id=>{if(!squad(id).length&&!zweiteWirdVerein(id))kaderErzeugen(S.teams[id]);}); // deine Zweite nimmt ihren Amateurkader mit (K08 §5.6)
   const N=Z.nachwuchs;

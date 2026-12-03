@@ -182,7 +182,7 @@ const KARTEN=[
       {text:'Absagen',wirkung:[{art:'fans',wert:-2}],folge:'Die Fans fühlen sich übergangen. Beim nächsten Heimspiel hängt ein Banner gegen die Vereinsführung.'}],auto:0},
   // Stab (K16 §8, K16c, 22.11.). Neue Wirkungen stabWeg (Wechsel mit Ablöse) und stabHalten (Gehalt + wert), neuer Platzhalter {mitarbeiter}.
   {id:'stabAbgeworben',titel:'Mitarbeiter abgeworben',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'stabAbgeworben',sperrTage:365,
-    texte:['{verein} will {mitarbeiter} aus deinem Stab holen und bietet ihm deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. Er fragt, ob du ihn ziehen lässt.'],
+    texte:['{verein} will {mitarbeiter} aus deinem Trainerstab holen und bietet ihm deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. Er fragt, ob du ihn ziehen lässt.'],
     optionen:[{text:'Ziehen lassen',wirkung:[{art:'stabWeg',wert:1}],folge:''},
       {text:'Mit mehr Gehalt halten',wirkung:[{art:'stabHalten',wert:0.2}],folge:''}],auto:1},
   // K16g (K16 §8, 23.11.): Co-Trainer wird Cheftrainer nach einem Trainerwechsel eines Computer-Vereins. Neue Wirkungen chefWeg (er übernimmt den Verein, Ablöse) und chefHalten (Gehalt + wert),
@@ -438,14 +438,14 @@ const KARTEN=[
     texte:['Eine Bürgerinitiative klagt gegen deinen Stadionausbau: mehr Lärm, mehr Verkehr, mehr Licht. Die Genehmigung könnte sich verzögern.','Anwohner haben beim Verwaltungsgericht Klage gegen den Ausbau eingereicht. Der Anwalt des Vereins rät zu einem Gespräch.'],
     optionen:[{text:'Mit den Anwohnern reden und Lärmschutz bezahlen',wirkung:[{art:'geld',wert:-50000},{art:'bauAuflage',wert:0}],folge:'Neue Schallschutzwände und ein Parkkonzept: Die Anwohner ziehen die Klage zurück. Auflagen für Lärmschutz und Verkehr gibt es beim Baubeginn nicht mehr.'}, /* Auflage erlassen seit Prüfung EO4 */
       {text:'Es auf die Klage ankommen lassen',wirkung:[{art:'bauVerzug',wert:0,chance:0.5,schlecht:3,gut:'Das Verwaltungsgericht weist die Klage ab. Der Bau beginnt wie geplant.',schlechtText:'Das Gericht gibt den Anwohnern teilweise recht: Die Genehmigung kommt drei Wochen später.'}]}],auto:1}, /* die Automatik zahlt nicht ungefragt (Prüfung EO4) */
-  // Streit im Stab (K16 §8, K16f, 23.11., popolupo): zwei hitzige Mitarbeiter. Wirkung stabStreit: beide wert Tage schwächer (REGELN.stab.streit.malus). Werte vorläufig.
-  {id:'stabStreit',titel:'Streit im Stab',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.2,ausloeser:'stabStreit',sperrTage:90,
-    texte:['{mitarbeiter} und ein Kollege aus dem Stab sind lautstark aneinandergeraten. Die Spieler haben es mitbekommen.','Im Trainerbüro fliegen die Fetzen: {mitarbeiter} streitet sich mit einem Kollegen über die Trainingsplanung.'],
+  // Streit im Trainerstab (K16 §8, K16f, 23.11., popolupo): zwei hitzige Mitarbeiter. Wirkung stabStreit: beide wert Tage schwächer (REGELN.stab.streit.malus). Werte vorläufig.
+  {id:'stabStreit',titel:'Streit im Trainerstab',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.2,ausloeser:'stabStreit',sperrTage:90,
+    texte:['{mitarbeiter} und ein Kollege aus dem Trainerstab sind lautstark aneinandergeraten. Die Spieler haben es mitbekommen.','Im Trainerbüro fliegen die Fetzen: {mitarbeiter} streitet sich mit einem Kollegen über die Trainingsplanung.'],
     optionen:[{text:'Beide zum Gespräch bitten',wirkung:[{art:'stabStreit',wert:0,chance:0.6,schlecht:14,gut:'Nach einer Stunde geben sich beide die Hand.',schlechtText:'Das Gespräch hilft wenig. Zwei Wochen lang arbeiten die beiden mehr gegeneinander als miteinander.'}]},
       {text:'Laufen lassen',wirkung:[{art:'stabStreit',wert:28}],folge:'Der Streit schwelt weiter. Einen Monat lang leidet die Arbeit der beiden.'}],auto:0},
   // Ehemaliger Kapitän kehrt zurück (K16 §8, K16e, 23.11., popolupo): ein verdienter Ex-Spieler deines Vereins ist als Mitarbeiter frei (K32c). Werte vorläufig.
   {id:'exKapitaen',titel:'Ehemaliger Kapitän kehrt zurück',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.5,ausloeser:'exKapitaen',sperrTage:60,
     texte:['Er hat seine Karriere beendet, jetzt sucht {mitarbeiter} eine neue Aufgabe. In der Kurve hängt schon ein Banner: „Komm nach Hause!“','{mitarbeiter} war jahrelang einer von euch. Nach dem Karriereende wäre er bereit, im Verein anzufangen.'],
-    optionen:[{text:'Ihn in den Stab holen',wirkung:[{art:'stabHolen',wert:1,dann:[{art:'fans',wert:2}],gut:'Die Fans feiern die Rückkehr eines der ihren.'}],folge:''},
+    optionen:[{text:'Ihn in den Trainerstab holen',wirkung:[{art:'stabHolen',wert:1,dann:[{art:'fans',wert:2}],gut:'Die Fans feiern die Rückkehr eines der ihren.'}],folge:''},
       {text:'Ihm alles Gute wünschen',wirkung:[{art:'stabHolen',wert:0},{art:'fans',wert:-1}],folge:'Er sucht sich anderswo eine Aufgabe. In der Kurve sind einige enttäuscht.'}],auto:1}
 ];
