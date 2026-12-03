@@ -362,9 +362,10 @@ Dein zweiter Test (Stand d755a57, neue Karriere mit Holstein Kiel, erster Tag): 
   - W5d2 Einstieg: Vor- und Nachname, Alter und Haare wählbar, Vereinstexte mit Varianten, Bilder bei der Spielweise, Ziel-Sätze mit „führen“;
   - W5d1 Startbildschirm und Intro-Video;
   - W5d5 Karriere als Quests (Hauptquest je Lizenz, Nebenquests, Belohnung Gehalt), Knopf „Nächste Lizenz jetzt holen“ entfällt.
+  - W5d14 Gesichter als Bild (K35d §7, neu am 3.12.): ganze Gesichter aus ComfyUI statt Baukasten, das Spiel färbt das Trikot in die Vereinsfarbe und setzt Kragen und Wappen; Zuordnung per Skript aus den Aussehenswerten (`gesichtMerkmale`), mehrere Fassungen je Schlüssel; dazu ein Vorrat für Trainer und Stab, Frauen und Männer je zur Hälfte.
 - **Nebenher:** W5d7 Durchgang aller Texte (Claude schreibt die Liste, popolupo übernimmt).
 - **Nach einem kurzen Konzept von Claude:** Gehalt und Privatleben des Trainers (W5d5).
-- **Priorität 2:** W5d8 Stadionkosten (Miete oder Eigentum, Unterhalt, Auslastung), Spielerporträts als Bild.
+- **Priorität 2:** W5d8 Stadionkosten (Miete oder Eigentum, Unterhalt, Auslastung). Die Spielerporträts als Bild sind jetzt W5d14 (Priorität 1).
 
 ### Welle 5c: Spielgefühl und Übersicht (30.11., nach deinem ersten Test)
 
@@ -429,6 +430,7 @@ Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
    - Von Claude erledigt am 3.12.:
      - die Textliste (W5d7, `konzepte/K35d-texte.md`): Ersetzungen mit Datei und Zeile, Fachwörter mit ⓘ über `daten/begriffe.js`;
      - das Kurzkonzept Quests, Gehalt und Privatleben (W5d5 Teil 2, `konzepte/K35d-karriere.md`): Nebenquests von Personen mit Pool, Privatkonto mit Gehalt und Prämien, Bildschirm „Zuhause“ mit Wohnen, Auto, Urlaub, Hobby.
+   - Neu für popolupo am 3.12.: W5d14 Gesichter als Bild (K35d §7), Bauskript und Einbau ins Spiel.
    - Von Claude als Nächstes:
      - das Intro-Video aus deinen Szenen schneiden, sobald sie da sind (K35d §4);
      - U1 Baunummer (Nr. 0b), wenn du willst.
