@@ -8,6 +8,7 @@
 #   python comfy_stapel.py workflow_api.json video.jsonl --laenge 121
 #   python comfy_stapel.py workflow_api.json video.jsonl --dauer 15     (Video-Knoten mit „duration“, etwa Pika oder MiniMax)
 #   python comfy_stapel.py workflow_api.json bilder.jsonl --probe      (zeigt nur, was geändert würde, schickt nichts)
+#   python comfy_stapel.py --info      (schreibt comfy_info.json: welche Knoten und Modelle dein ComfyUI hat, zum Hochladen für Claude)
 #
 # Was das Skript im Workflow ändert (es sucht die Knoten selbst):
 #   - positiver Prompt: der Textknoten, der am Eingang „positive“ (oder „conditioning“) des Samplers hängt;
@@ -84,16 +85,39 @@ def schicke(server,wf):
     anf=urllib.request.Request(server.rstrip('/')+'/prompt',data=daten,headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(anf,timeout=30) as r:return json.loads(r.read().decode('utf-8'))
 
+def info(server,ziel='comfy_info.json'):
+    # Knoten, Eingänge und Modelldateien aus /object_info, dazu Grafikkarte aus /system_stats. Keine Bilder, keine persönlichen Daten außer Dateinamen der Modelle.
+    def hole(pfad):
+        with urllib.request.urlopen(server.rstrip('/')+pfad,timeout=60) as r:return json.loads(r.read().decode('utf-8'))
+    try:knoten=hole('/object_info')
+    except Exception as e:sys.exit(f'ComfyUI antwortet nicht ({e}). Läuft es unter {server}?')
+    try:system=hole('/system_stats')
+    except Exception:system={}
+    kurz={}
+    for name,k in knoten.items():
+        ein={}
+        for teil in ('required','optional'):
+            for feld,art in (k.get('input',{}).get(teil,{}) or {}).items():
+                a=art[0] if isinstance(art,list) and art else art
+                ein[feld]=a[:200] if isinstance(a,list) else a
+        kurz[name]={'name':k.get('display_name',name),'gruppe':k.get('category',''),'ein':ein,'aus':k.get('output',[])}
+    geraete=[{'name':g.get('name'),'vram_gb':round((g.get('vram_total') or 0)/2**30,1)} for g in system.get('devices',[])]
+    with open(ziel,'w',encoding='utf-8') as f:json.dump({'geraete':geraete,'knoten':kurz},f,ensure_ascii=False)
+    print(f'{len(kurz)} Knoten gespeichert in {ziel}. Diese Datei bitte hochladen.')
+
 def main():
     a=argparse.ArgumentParser(description='Prompts aus einer .jsonl-Datei als Stapel an ComfyUI schicken')
-    a.add_argument('workflow',help='Workflow im API-Format (in ComfyUI: Workflow → Export (API))')
-    a.add_argument('prompts',help='bilder.jsonl oder video.jsonl')
+    a.add_argument('workflow',nargs='?',help='Workflow im API-Format (in ComfyUI: Workflow → Export (API))')
+    a.add_argument('prompts',nargs='?',help='bilder.jsonl, video.jsonl oder stadien.jsonl')
+    a.add_argument('--info',action='store_true',help='nur comfy_info.json schreiben (Knoten und Modelle deines ComfyUI)')
     a.add_argument('--server',default='http://127.0.0.1:8188')
     a.add_argument('--nur',default='',help='nur diese ids, mit Komma getrennt')
     a.add_argument('--laenge',type=int,default=0,help='Bilder je Video (zum Beispiel 121 bei 24 fps = 5 s), nur für Video')
     a.add_argument('--dauer',type=float,default=0,help='Sekunden je Video für Knoten mit „duration“ (Pika, MiniMax …)')
     a.add_argument('--probe',action='store_true',help='nichts schicken, nur zeigen, was geändert würde')
     x=a.parse_args()
+    if x.info:info(x.server);return
+    if not x.workflow or not x.prompts:a.error('Workflow und Prompt-Datei fehlen (oder --info)')
     with open(x.workflow,encoding='utf-8') as f:wf=json.load(f)
     if 'nodes' in wf and 'links' in wf:sys.exit('Das ist das normale Workflow-Format. Bitte in ComfyUI „Workflow → Export (API)“ speichern.')
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
