@@ -31,22 +31,6 @@
    "ver": "0.33.0"
   }
  },
- "151": {
-  "inputs": {
-   "filename_prefix": "video/ComfyUI",
-   "format": "auto",
-   "format.codec": "auto",
-   "codec": "auto",
-   "video": [
-    "92",
-    0
-   ]
-  },
-  "class_type": "SaveVideo",
-  "_meta": {
-   "title": "Save Video"
-  }
- },
  "140:119": {
   "inputs": {
    "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
