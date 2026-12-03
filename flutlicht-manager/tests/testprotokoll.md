@@ -52,6 +52,81 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 37, 3.12.2026 vormittags: popolupo-alpha f3da51a (Welle 5d) gegen den zweiten Test des Nutzers
+
+Die Browser-Tests einzeln, dazu ein eigener Durchgang wie der Nutzer: neue Karriere mit Holstein Kiel, mit Lernstufen, Tour, dann mit „Alles frei“ Zielgespräch, Transfermarkt mit Angebot, Stadion mit Bauantrag und ein Live-Spiel bis zur Halbzeit. Bildschirmfotos bei 1440×900.
+
+- **Grün:** `code`, `ansichten-rauch`, `offline`, `ui-sicherung`, `live-neuladen`, `seed`, `desktop`. Keine Seitenfehler.
+- **Rot, beides Tests:**
+  - **T37.1, `ui-zugang` und `ui-zwei-saisons`:** Beide bleiben am ersten Tag hängen, ein Fenster `#ov` mit `.ag-kopf` verdeckt `.bk[data-nav="kader"]` bzw. „Tag beenden“.
+    - Vermutung: Die Schleife `while(#ag-weiter) click` klickt erst „Später reden“ beim Präsidenten, dann „Ja, zeig’s mir“ (das trägt jetzt die id `ag-weiter`) und startet die Tour.
+    - Vorschlag: im Test „Nein danke“ wählen oder `S.auf` leeren.
+    - `ui-zwei-saisons` lief sonst durch (572 s, zwei Saisons, nur dieser eine Testfehler).
+  - **T37.2, `ui-lernstufen`:** „Lizenz-Ansicht läuft auf dem Handy über: +362“. Die Hauptquest mit vier Bildkarten nebeneinander ist am Handy zu breit.
+- **Stand je Punkt aus K35d:**
+
+| Punkt | Stand |
+|---|---|
+| N44 Text auf dem Startbildschirm | ✅ weg, Stadion bei Nacht mit Logo, zwei große Knöpfe |
+| N45 Intro-Video | wartet auf die Szenen des Nutzers |
+| N46 Name | ✅ Vor- und Nachname leer mit Platzhalter, Würfel |
+| N47 Aussehen | ✅ Alter, Hautton, Haarfarbe, Frisur, Bart, Zufall |
+| N48 Vereinstexte | ✅ Varianten; Hertha jetzt „oben mitspielen“ |
+| N49, N50 Spielweise, Anpfiff | ✅ Bälle und Symbole, „Anpfiff!“ |
+| N51 Ziel-Satz | ✅ „Brandt soll Holstein Kiel ins gesicherte Mittelfeld führen“ |
+| N52 Zeitung | ✅ Zeitungspapier, Foto im Druckraster. Der Titel in Fraktur braucht „Old English Text MT“ (kommt mit Office, nicht mit Windows), sonst Serifenschrift |
+| N53 Präsident | ✅ Gespräch mit Antworten, Vorstand startet bei 80 |
+| N54 Co-Trainer | ✅ „Hey Boss …“, zwei Stärken, eine Schwäche. „Qualität 5–11“ als Spanne ist für Anfänger unklar |
+| N55 Trainerstab | ✅ in den Texten nur noch „Trainerstab“ |
+| N56 nichts vorab unterschrieben | ✅ Trikotsponsor in der Tour, Ergebnis als Einblendung |
+| N57 Tour | ✅ sieben Schritte zum Mitmachen. Fehler T37.3 |
+| N58 Zielgespräch | ✅ am Tisch, Geduld als Leiste, Symbole, Ergebnis mit Handschlag. Fehler T37.4 |
+| N59 Antwort auf jede Entscheidung | ✅ (Sponsor, Zielgespräch, Angebot, Bauantrag geprüft) |
+| N60 Hauptquest | ✅ Bildkarten mit Hingehen, Pflichtspiele als Balken, Belohnung als Marken. Offen: Nebenquests, Gehalt als Belohnung (W5d5 Teil 2) |
+| N61 Knopf „Nächste Lizenz holen“ | ✅ weg |
+| N62 Gehalt und Privatleben | offen, Kurzkonzept von Claude fehlt noch |
+| N63 Büro | ✅ links schmal, Umschlag im Kopf, Wand füllt die Fläche (1440×900) |
+| N64 Kader mit gewähltem Spieler | ✅ |
+| N65 Rückfrage beim Schließen | ✅ im Code (`desktop/main.js`); Windows nicht geprüft |
+| N66, N81 Text weg | ✅ weitgehend, siehe Messung |
+| N67 Texte | offen, Liste von Claude fehlt noch |
+| N68 Stadionkosten | Priorität 2 |
+| N69 Nachwuchs später | ✅ |
+| N70, N71 Transfermarkt | ✅ Spielerkarten, Filter als Knöpfe, Akte, Angebot als Gespräch. Hinweise T37.5, T37.6 |
+| N72 abgeschnittene Zeile | ✅ |
+| N73 Bauantrag | ✅ vorher und nachher, Kosten, Bauzeit, Sperre, laufende Kosten; „Bauen lassen“ gesperrt, wenn das Geld fehlt. Abriss kennt das Modell nicht |
+| N74 Stadion kein Excel | teils: Bauplan als Bildkarten, das Stadion selbst sind weiter graue Kästen (die Studie zeigt ein gezeichnetes Stadion mit Fans) |
+| N75 bis N77 Live-Spiel | ✅ läuft allein weiter (Minute 3 auf 12 in 9 s ohne Klick), Tempo ▶ ▶▶ ▶▶▶, Wechsel „⇄ 5“ |
+| N78 Halbzeit | teils: Bildkarten und Spielergesichter. Die Kabine ist nur das Trikot-Symbol, keine Szene |
+| N79, N80 | ✅ Sprungknöpfe klein am Rand, Zeitstrahl mit Symbolen, eine Zeile Ticker |
+| N40, N42 Bilder Trainerstab, Fans | offen (vorbereitet, noch nicht erzeugt) |
+
+- **Neue Funde:**
+  - **T37.3 Tour Schritt 5:** Ein Klick auf die hervorgehobene Trainerkarte öffnet die Hauptquest. Die Sprechblase liegt dann über dem Fenster und verdeckt es, die Tour geht erst mit „Verstanden“ weiter. Ein Spieler klickt natürlich auf die Karte. Vorschlag: Der Schritt gilt mit dem Öffnen der Hauptquest als erledigt, und die Blase weicht, solange ein Fenster offen ist.
+  - **T37.4 Zielgespräch:** „Mehr“ (Platz 12, mehr Geld), dann „zu viel“ ergibt „Na gut, dann gilt Platz 13. Aber dann gibt es weniger Geld für Transfers.“ Das Ergebnis zeigt aber 4,22 → 4,22 Mio €, also gleich viel wie vorher. Der Satz sollte sich auf den Start beziehen („wie vorgeschlagen“).
+  - **T37.5 Transfermarkt, erster Eindruck:** Nach Stärke sortiert stehen oben Kobel (72 Mio €), Kane (108 Mio €) und Musiala (144 Mio €), bei 4,22 Mio € Budget. Vorschlag: am Anfang nach „passt zum Budget“ filtern oder bezahlbare zuerst.
+  - **T37.6 Angebot:**
+    - Bei „Wechsel: will nicht“ bleibt „Angebot machen“ aktiv und meldet dann nur „hat kein Interesse“. Besser gleich im Knopf sagen.
+    - In Runde 2 steht das vorgeschlagene Gebot (1,05 Mio €) unter dem eigenen ersten Gebot (1,15 Mio €).
+  - **T37.7 Spielerkarte:** Sie hat weiter drei Auswahllisten (Lernziel, Umschulung, Kaderrolle) und zwei Häkchen, dazu Absätze wie „Eigenschaften: der Co-Trainer kennt ihn noch nicht gut genug“ (K35c N21, Leitlinie 12).
+- **Text je Ansicht** (`konzepte/_textdichte-messung.js`, 1280×720, Wörter und Sätze im Hauptbereich, vorher Lauf 36):
+
+| Ansicht | Wörter (vorher) | Sätze (vorher) |
+|---|---|---|
+| Training | 255 (517) | 2 (31) |
+| Nachwuchs | 314 (560) | 0 (17) |
+| Post | 402 (559) | 6 (26) |
+| Finanzen | 120 (245) | 2 (12) |
+| Vorstand | 95 (212) | 2 (10) |
+| DFB-Pokal | 45 (135) | 3 (10) |
+| Kabine | 320 (400) | 0 (9) |
+| Sponsoren | 88 (189) | 0 (9) |
+| Transfers | 378 (590) | 2 (5) |
+| Spielplan | 259 (279) | 20 (21), Spielzeilen |
+
+  Die Wörter sind wirklich weniger geworden, also nicht nur Satzpunkte entfernt.
+- **Höhe:** Alle Ansichten haben 1,0 Bildschirm. Ausnahmen bei 1280×720: Statistik 2,2 und Tabelle 1,3.
+
 ## Auftrag an popolupo, 2.12.2026 abends: Welle 5d nach dem zweiten Test des Nutzers (K35d)
 
 Der Nutzer hat d755a57 als Windows-App getestet (neue Karriere, erster Tag): „Das ist alles sehr verwirrend!“ Alle Punkte stehen in `konzepte/K35d-zweiter-test.md` (N44 bis N68, Leitlinien 10 bis 12, Pakete W5d1 bis W5d8). Die Reihenfolge steht in PLAN §4 (Welle 5d) und §7 Nr. 00.
