@@ -3806,3 +3806,24 @@ Bereich fbd7a84..dcc9634. Ohne Befund: keine doppelten Namen, kein Spielzufall i
 | ID13 | Niedrig: Auswärtsspiel ohne Szene. | ✅ behoben: Heimspiel Stadion, auswärts der Bus |
 | ID14 | Niedrig: Rückfall mit gleicher Haarfarbe alphabetisch (Afro vor kurz). | ✅ behoben: nach Nähe der Frisur |
 | ID15 | Niedrig: Kommentar in regeln.js an falscher Zeile, `w:0` gespeichert. | ✅ behoben |
+
+## IE. Prüfung von UI-Test, ID-Korrekturen und Szenen-Wetter (3. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde cc7bb96..82a4a66. Ohne Befund blieben:
+- ID1: Das Live-Spiel wartet auf die Szene.
+- ID2 und ID6: Entlassung einmal je Tag, Konfetti danach.
+- Die Farbmaske aus zwei Kanälen und `htmlOhneNr`.
+- `szeneWetter`: kein Absturz in Sommerpause, Saisonende, nach Entlassung oder mit alten Spielständen, kein Spielzufall.
+- Die Trainingsauftakt-Szene: nur beim Überschreiten des Tages.
+- `stabNeu` würfelt wie vorher. Die Texte für Frauen stimmen.
+- Alle 506 Bilder in der Liste sind da. Die Tests passen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IE1 | **Hoch:** `karteChef` nutzte `R0`, das es nur in `karteStab` gibt. Mit nur noch einem Co-Trainer stürzte „Ziehen lassen“ ab (auch die Automatik beim Anpfiff). Die ID12-Korrektur hatte das eingebaut. | ✅ behoben: Name der Rolle aus `RST`. Test K16g ergänzt (nur ein Co-Trainer), im Browser geprüft |
+| IE2 | Mittel: In der Konferenz zeigte die Szene zum Abpfiff das Ergebnis des Einzelspiels, nicht das Gesamtergebnis oder das Elfmeterschießen. | ✅ behoben: Hinspiel (`agg`) im Ergebnis, Rechnung wie im Live-Spiel. Testspiele ohne Szene |
+| IE3 | Niedrig: Nach dem Eintragen des Ergebnisses (Pokal, Europapokal) wechselte das Wetter von Flutlicht auf Tag. | ✅ behoben: Anstoßzeit aus dem letzten Spieltag (`LAST`) |
+| IE4 | Niedrig: Bei Regen oder Dämmerung zeigte der Anpfiff zu Hause das sonnige Stadion. | ✅ behoben: Fan-Choreo im passenden Wetter |
+| IE5 | Niedrig: Nach der Szene ging der Fokus hinter ein inzwischen geöffnetes Fenster. | ✅ behoben: Er geht nur zurück, wenn er noch in der Szene war |
+| IE6 | Niedrig: `szenen_webp.py` hätte den Panorama-Streifen als einfaches Bild gelesen. | ✅ behoben: gleiche Prüfung wie `bilderliste.pl` |
+| IE7 | Niedrig: Unter Playwright fehlten auch die Kopfbilder, die UI-Tests sahen sie nie. | ✅ behoben: Testautomatik schaltet nur die Vollbilder ab |

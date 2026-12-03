@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Prüfung IE behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karten.js` (Absturz in `karteChef`), `js/ablauf.js` (`agg` im Ergebnis).
+- `js/szenen.js`: Konferenz mit Gesamtergebnis, Wetter nach dem Eintragen, Choreo bei Regen, Fokus, Testautomatik nur für Vollbilder.
+- `konzepte/comfy/szenen_webp.py`, `tests/karten.js` (K16g mit einem Co-Trainer).
+- Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Intro-Video und Clips (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Merge der Videos vom Planer (7badb4c).

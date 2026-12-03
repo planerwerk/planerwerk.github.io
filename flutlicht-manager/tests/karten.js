@@ -630,9 +630,11 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   B.sperreAb=1e9;const s0=x2.sal,s1=Math.round(s0*1.3/1000)*1000;wirk({art:'chefHalten',wert:0.3},{stab:x2.id,verein:v2.id},{titel:'Test'});const halten=x2.team===S.my&&x2.sal===s1;
   B.sperreAb=0;wirk({art:'chefHalten',wert:0.3},{stab:x2.id,verein:v2.id},{titel:'Test'});const ohneFreigabe=!S.stab.includes(x2)&&!!tv(v2.id)&&tv(v2.id).n===x2.n;B.sperreAb=sp0;
   wirk({art:'stabStreit',wert:60},{stab:x3.id},{titel:'Test'});const pochen=Math.abs(ev('stabStreitFaktor')(x3)-(1-ev('RST').streit.malus))<1e-9&&x3.team===S.my;
-  pruef(!!x1&&!!x2&&!!x3&&!!x4&&ohneWechsel===null&&passt&&zuSpaet===null&&einer===null&&weg&&zweites===null&&halten&&ohneFreigabe&&pochen,
+  /* Prüfung IE1: nur noch ein Co-Trainer, „Ziehen lassen“: er bleibt, ohne Absturz */
+  let allein=false;try{const nc=ev('stabVon')(S.my,'co').length;wirk({art:'chefWeg',wert:1},{stab:x3.id,verein:v2.id},{titel:'Test'});allein=nc===1&&x3.team===S.my&&S.stab.includes(x3);}catch(e){allein='Fehler '+e.message;}
+  pruef(!!x1&&!!x2&&!!x3&&!!x4&&ohneWechsel===null&&passt&&zuSpaet===null&&einer===null&&weg&&zweites===null&&halten&&ohneFreigabe&&pochen&&allein===true,
     'Co-Trainer wird Cheftrainer: nur nach einem frischen Trainerwechsel, nur der ehrgeizige, nicht als einziger Co-Trainer, kein zweites Mal; ziehen lassen mit Ablöse, halten mit mehr Gehalt, ohne Freigabe geht er, pochen schwächt ihn',
-    `ehrgeizig gefunden ${!!x1}, nicht ehrgeizig ${!!x2}/${!!x3}, ohne Wechsel ${ohneWechsel}, Auslöser ${passt}, zu spät ${zuSpaet}, einziger ${einer}, ziehen lassen ${weg} (Ablöse ${a}), zweites Angebot ${zweites}, halten ${halten}, ohne Freigabe ${ohneFreigabe}, pochen ${pochen}`);}
+    `ehrgeizig gefunden ${!!x1}, nicht ehrgeizig ${!!x2}/${!!x3}, ohne Wechsel ${ohneWechsel}, Auslöser ${passt}, zu spät ${zuSpaet}, einziger ${einer}, ziehen lassen ${weg} (Ablöse ${a}), zweites Angebot ${zweites}, halten ${halten}, ohne Freigabe ${ohneFreigabe}, pochen ${pochen}, allein ${allein}`);}
 
 // U19e. Europapokal-Karten (K37 §8): Auswärtsspiel bei einem Auslandsverein in den nächsten 7 Tagen (kein Heimspiel, nicht später, nicht das Finale), Spiel 1 bis 7 Tage her,
 //       Wunder nach 0:3 im Hinspiel und 4:0 oder 3:0 mit Elfmeterschießen im Rückspiel, nicht nach nur einem Tor Rückstand und nicht beim Ausscheiden. euMeineSpiele ersetzt der Test.

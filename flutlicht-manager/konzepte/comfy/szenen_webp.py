@@ -89,8 +89,8 @@ def main():
         name=m.group(1);v.setdefault(name,[]).append(m.group(2) or '')
         try:
             with Image.open(os.path.join(x.ziel,n)) as b:
-                # Streifen (drei Felder untereinander, höher als breit) oder einfaches Bild aus ComfyUI (Prüfung ID3)
-                streifen=b.height>b.width;w,h=(b.width,b.height//3) if streifen else (b.width,b.height)
+                # Streifen (drei Felder untereinander, jedes breiter als hoch; das Panorama ist als Streifen quadratisch, Prüfung IE6) oder einfaches Bild aus ComfyUI (ID3)
+                streifen=b.height%3==0 and b.width/(b.height/3)>1.6 and b.width/b.height<1.2;w,h=(b.width,b.height//3) if streifen else (b.width,b.height)
                 if streifen:st[name+('_'+m.group(2) if m.group(2) else '')]=1
                 if (w,h)!=(1280,720):gr[name]=[w,h]
         except Exception:pass

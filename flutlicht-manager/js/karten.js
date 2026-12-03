@@ -461,7 +461,7 @@ function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=stabR
 function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=stabRolle(x);
   if(!weg){const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(rahmenErlaubt(myT(),neu-x.sal)){x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');return;}
     news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');}
-  if(stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${R0.name} mehr.`,'');return;}
+  if(stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${RST.rollen[x.r].name} mehr.`,'');return;} /* nicht R0, das gibt es nur in karteStab (Prüfung IE1) */
   if(!v||v.id===S.my||!aktiv(v)||v.id===KARTEN_ZIEL){news(`${x.n} bleibt, das Angebot gilt nicht mehr.`,'');return;} /* EZ3: du wechselst selbst zu diesem Verein */
   trainerS();const alt=trainerGeht(v,0),c=mitStrom(strom('trainerpool',S.season,S.tag,'co',x.id),()=>trainerNeu(v.rep-C.rufAbschlag,v.id));c.n=x.n;c.co=1;if(x.w)c.w=1;if(x.age!=null)c.alter=x.age;v.chef=c.id;v.stil=c.stil; /* EZ5: sein Alter */
   const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));if(a){money('Stab: Ablöse',a);v.cash-=a;}S.stab=S.stab.filter(y=>y!==x);stabGeaendert();
