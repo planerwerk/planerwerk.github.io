@@ -55,14 +55,19 @@ function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
     <details class="ein-mehr"><summary>Mehr</summary><label style="margin-top:8px">Startwert für den Zufall (Seed, leer = zufällig) <input id="seed" inputmode="numeric" placeholder="zum Beispiel 12345" value="${esc(EIN.seed)}" oninput="EIN.seed=this.value"></label></details>`;}
   app.innerHTML=`<div class="start einstieg">${kopf}<section class="card ein-karte">${inhalt}<div class="row ein-nav"><button type="button" class="go" id="weiter" onclick="einstiegWeiter()"${weiter?'':' disabled'}>${s===4?'Anpfiff zur Karriere':'Weiter ▶'}</button></div></section></div>`;
   const f=document.getElementById(fokus||(s===1?'mgr':'ein-frage'));if(f)f.focus();} /* nach „Weiter“ steht der Fokus auf der Frage, nicht im Leeren (Prüfung HN10) */
-// Zeitung nach dem Aufbau der Welt (K35c W5c1, N4): Schlagzeile mit dem Saisonziel in Worten, Foto aus Trainergesicht und Wappen
+// Kopf einer Zeitungsseite (K35d N52 „Die Zeitung darf ruhig nach Zeitung aussehen“): Titel in Fraktur, Ausgabe, Datum und Preis zwischen Linien
+function ztKopf(d,nr){return`<header class="zt-kopf"><div class="zt-ohr"><span>Sport</span><span>Ausgabe Nr. ${nr}</span></div><b class="zt-name">Flutlicht-Kurier</b>
+  <div class="zt-zeile"><span>${WTL[d.getUTCDay()]}, ${d.getUTCDate()}. ${BA_MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}</span><span>Unabhängig seit 1949</span><span>2,20 €</span></div></header>`;}
+// Zeitung nach dem Aufbau der Welt (K35c W5c1, N4; Look als Zeitung K35d N52): Schlagzeile mit dem Saisonziel in Worten, Pressefoto (Gesicht vor der Sponsorenwand, im Druckraster), zwei Spalten
 function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.target,c.vor),pr=typeof praesidentName==='function'?praesidentName(t):'',sp=S.teams.filter(x=>x.lg===t.lg).length;
   const lage=c.vor==='ab'?'Nach dem Abstieg soll es schnell wieder nach oben gehen.':c.vor==='auf'?'Nach dem Aufstieg zählt vor allem eins: drinbleiben.':t.expPos<=3?'Die Ansprüche sind hoch, die Fans träumen von mehr.':t.expPos>sp-5?'Es wird ein harter Kampf, aber das Umfeld steht hinter dem neuen Trainerteam.':'Ruhe, Entwicklung und eine Saison ohne Sorgen: Das ist der Auftrag.';
-  app.innerHTML=`<div class="start einstieg"><article class="zeitung" aria-label="Zeitungsmeldung zu deinem Antritt"><header class="zt-kopf"><b>Flutlicht-Kurier</b><span>1. Juli ${S.season}</span></header>
-    <h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('{v}',t.name))}</h1>
-    <div class="zt-bild">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},120)}${wappen(S.my,90)}</div>
-    <p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
-    <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></article>
+  const d=datumVon(S.tag),nr=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5);
+  app.innerHTML=`<div class="start einstieg"><article class="zeitung" lang="de" aria-label="Zeitungsmeldung zu deinem Antritt">${ztKopf(d,nr)}
+    <p class="zt-dach">Trainerwechsel</p><h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('{v}',t.name))}</h1>
+    <div class="zt-lauf"><figure class="zt-foto"><div class="zt-wand" aria-hidden="true">${Array.from({length:18},()=>wappen(S.my,26)).join('')}</div><div class="zt-person">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},150)}</div><div class="zt-tisch" aria-hidden="true"><span>🎤</span><span>🎤</span></div>
+      <figcaption>${esc(S.mgr)} bei der Vorstellung in ${esc(t.name)}. Foto: Kurier</figcaption></figure>
+    <div class="zt-spalten"><p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
+    <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></div></div></article>
     <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}
 function renderStart(){if(EIN.s>0)return einstiegZeigen();

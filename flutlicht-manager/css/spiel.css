@@ -846,13 +846,35 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-gross b{font-family:var(--f-disp);font-size:20px}
 .ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}
 .ein-nav{justify-content:flex-end;margin-top:18px}
-.zeitung{background:var(--papier);border:3px solid var(--kante);border-radius:6px;padding:18px 22px;box-shadow:4px 6px 0 rgba(35,49,74,.18);font-family:Georgia,"Times New Roman",serif;color:#1d1d1d}
-.zt-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px double #1d1d1d;padding-bottom:6px;margin-bottom:12px}
-.zt-kopf b{font-size:28px;letter-spacing:.02em}
-.zt-titel{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:0 0 14px;text-transform:none}
-.zt-bild{display:flex;gap:18px;align-items:flex-end;justify-content:center;background:#efe6d0;border:1px solid #cdbf9e;padding:12px;margin-bottom:12px}
-.zt-text{font-size:17px;line-height:1.55;margin:0 0 10px}
-.zt-ziel{font-size:17px;margin:0}
+/* Zeitung als Zeitung (K35d N52): Zeitungspapier mit Korn und Knick, Fraktur-Titel, Ausgabezeile, Dachzeile, Pressefoto im Druckraster, Blocksatz in Spalten */
+.zeitung{position:relative;background-color:#f3eee0;background-image:linear-gradient(90deg,rgba(60,50,30,.035) 1px,transparent 1px),linear-gradient(rgba(60,50,30,.03) 1px,transparent 1px),linear-gradient(180deg,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%);background-size:3px 3px,3px 3px,100% 100%;
+  border:1px solid #cfc6ad;border-radius:2px;padding:14px 24px 18px;box-shadow:0 1px 0 #fff inset,3px 6px 14px rgba(35,49,74,.28);font-family:Georgia,"Times New Roman",serif;color:#1b1b1b;transform:rotate(-.4deg)}
+.zt-kopf{text-align:center;margin-bottom:10px}
+.zt-ohr{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#444}
+.zt-name{display:block;font-family:"Old English Text MT","UnifrakturMaguntia","Times New Roman",serif;font-weight:400;font-size:46px;line-height:1.05;letter-spacing:.01em;margin:2px 0 4px;color:#111}
+.zt-zeile{display:flex;justify-content:space-between;gap:10px;border-top:3px double #1b1b1b;border-bottom:1px solid #1b1b1b;padding:3px 2px;font-size:12px;font-style:italic}
+.zt-dach{margin:6px 0 2px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#7a1f1f}
+.zt-titel{font-family:"Times New Roman",Georgia,serif;font-weight:900;font-size:clamp(26px,4.4vw,40px);line-height:1.05;margin:0 0 10px;text-transform:none;letter-spacing:-.01em}
+.zt-lauf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.zt-foto{position:relative;margin:0;border:1px solid #8a8370;background:#d9d4c6;overflow:hidden;filter:grayscale(1) contrast(1.15) sepia(.12)}
+.zt-foto::after{content:"";position:absolute;inset:0 0 22px;background:radial-gradient(rgba(0,0,0,.22) 28%,transparent 32%) 0 0/4px 4px;mix-blend-mode:multiply;pointer-events:none}
+.zt-wand{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px;opacity:.35;height:196px;align-content:start;justify-items:center}
+.zt-person{position:absolute;left:50%;top:14px;transform:translateX(-50%);line-height:0}
+.zt-person .gs{border:none;background:transparent}
+.zt-tisch{position:absolute;left:0;right:0;top:172px;height:24px;background:#3a3a3a;display:flex;justify-content:center;gap:60px;align-items:flex-start;font-size:16px}
+.zt-tisch span{margin-top:-12px}
+.zt-foto figcaption{position:relative;background:#f3eee0;padding:4px 6px;font-size:12px;font-style:italic;color:#333;filter:none}
+.zt-spalten{column-count:2;column-gap:20px;column-rule:1px solid #b9b19a;text-align:justify;hyphens:auto}
+.zt-text{font-size:16px;line-height:1.5;margin:0 0 8px}
+.zt-text::first-letter{float:left;font-size:3.1em;line-height:.82;font-weight:700;padding:4px 6px 0 0}
+.zt-ziel{font-size:16px;line-height:1.5;margin:0;font-style:italic}
+.zt-seite{transform:none}
+.zt-seite .zt-name{font-size:30px;text-align:center;border-bottom:3px double #1b1b1b;padding-bottom:4px;margin:0 0 6px}
+.zt-seite .zt-titel{font-size:24px}
+.zt-meldung{break-inside:avoid;margin:0 0 8px;font-size:14px;line-height:1.35;font-weight:700;text-align:left}
+.zt-meldung small{display:block;font-weight:400;font-style:italic;font-size:11px;color:#555}
+.zt-lauf .zt-spalten{column-count:1}
+@media (max-width:700px){.zt-lauf{grid-template-columns:1fr}.zt-spalten{column-count:1}}
 /* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
 .st-seite{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px}
 .st-seite>.as-kopf{flex:none}

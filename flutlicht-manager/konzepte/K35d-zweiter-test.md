@@ -229,7 +229,7 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - Der Posteingang ist ein Umschlag mit Zahl im Kopf (auf allen Seiten). Links stehen nur noch eine schmale Trainerkarte und das nächste Spiel mit Woche und Ausblick.
 - Die Trainerkarte zeigt die nächste Lizenz als Symbole mit Haken, „0/3“ und die noch nötigen Pflichtspiele. Die Sätze stehen im Hinweis. Die Hauptquest aus N60 kommt mit W5d5.
 - Die Kachelwand passt Spaltenzahl und Kachelgröße an die freie Fläche an (`wandAnpassen`, auch beim Ändern der Fenstergröße). Das Spiel nutzt bis 1600 Pixel Breite.
-- Offen in W5d6: N52 Zeitung als Zeitung.
+- ✅ 3.12., N52 Zeitung als Zeitung (vorläufig): Zeitungspapier mit Korn und Knick, Titel „Flutlicht-Kurier“ in Fraktur, Ausgabezeile mit Wochentag, Datum und Preis, Rubrik und Dachzeile, Pressefoto vor der Sponsorenwand im Druckraster mit Bildunterschrift, Blocksatz mit Initiale. In den Medien ist die Zeitung eine Seite: die neueste Schlagzeile groß, die übrigen in zwei Spalten. Ein erzeugtes Pressefoto (Hugging Face) kann später das gezeichnete ersetzen.
 
 ✅ **3.12., W5d13 Live-Spiel** (vorläufig, Bildschirmfotos):
 - N75: Tor, Karte, Elfmeter und Gelb-Rot-Gefahr zeigt das Spiel drei Sekunden (`RL.weiterNach`), dann läuft es allein weiter. Anhalten zum Entscheiden nur bei Verletzung, Halbzeit, Verlängerung und Elfmeterschießen. Müde Spieler halten das Spiel nicht mehr an, sie blinken.
