@@ -27,7 +27,7 @@ function liveEingriffAnwenden(G,s,e,spulen){const x=e.x||[];
   else if(e.a==='wechsel')G.wechseln(s,x[0],x[1]);else if(e.a==='ansprache')G.ansprache(s,x[0],x[1]);else if(e.a==='reihe')G.elfmeterReihe[s]=x[0].slice();else if(e.a==='spulen')spulen(x[0]);}
 // Eingriff merken und sichern
 function liveMerken(a,x){const L=LIVE;if(!L||!S.live)return;S.live.eing.push({m:L.G.m,k:L.G.elf?L.G.elf.k:null,a,x});liveSichern();}
-function liveSichern(){const L=LIVE;if(!L||!S.live)return;S.live.m=L.G.m;S.live.k=L.G.elf?L.G.elf.k:0;S.live.ansprache=L.ansprache;S.live.anspPasst=L.anspPasst;try{save();}catch(e){console.error(e);}}
+function liveSichern(){const L=LIVE;if(!L||!S.live)return;L.gesichert=Date.now();S.live.m=L.G.m;S.live.k=L.G.elf?L.G.elf.k:0;S.live.ansprache=L.ansprache;S.live.anspPasst=L.anspPasst;try{save();}catch(e){console.error(e);}}
 // Rahmen einmal aufbauen, danach nur Teile neu zeichnen
 function liveFrame(){const L=LIVE,E=liveEinst();
   ov(`<div class="row between"><h2 style="margin:0" id="lv-titel"></h2><span class="clock" id="lv-uhr"></span></div>
@@ -41,26 +41,29 @@ function liveFrame(){const L=LIVE,E=liveEinst();
     <label class="pick"><input type="checkbox" ${E.anhalten.frischeUnter?'checked':''} onchange="liveEinstSetzen('frischeUnter',this.checked?${RL.anhalten.frischeUnter}:0)"> eigener Spieler unter ${RL.anhalten.frischeUnter} % Frische</label></div></details>`);
   document.getElementById('lv-titel').textContent=liveTitel();}
 function liveTitel(){const g=LIVE.v.platz.g;return g.titel;}
-function liveTab(k){if(!LIVE)return;LIVE.tab=k;liveRender();}
+function liveTab(k){if(!LIVE)return;liveHalten();LIVE.tab=k;liveRender();}
+// Wer eingreift (Reiter wechseln, Spieler zum Auswechseln wählen), hält das allein Weiterlaufen nach einem Ereignis an (Prüfung HV4)
+function liveHalten(){const L=LIVE;if(!L||!L.weiterT)return;clearTimeout(L.weiterT);L.weiterT=null;liveSteuer();}
 function liveStart(){const L=LIVE;if(!L||L.lauf||L.ende)return;L.lauf=true;L.timer=setInterval(liveTick,RL.tempo[liveEinst().tempo]||1000);liveSteuer();}
 function liveStop(){const L=LIVE;if(!L)return;L.lauf=false;clearInterval(L.timer);L.timer=null;if(L.weiterT){clearTimeout(L.weiterT);L.weiterT=null;}liveSichern();liveSteuer();}
 // Eine Minute weiter, danach prüfen, ob angehalten wird
 function liveTick(){const L=LIVE;if(!L)return;const G=L.G;if(G.ende){liveAbpfiff();return;}
   G.minute();const halt=liveHalte();liveRender();
   if(G.ende){liveAbpfiff();return;}
-  if(G.m%10===0&&!G.elf)liveSichern();
+  if(G.m%10===0&&!G.elf&&Date.now()-(L.gesichert||0)>=10000)liveSichern(); /* bei „sehr schnell“ höchstens alle zehn Sekunden, save() schreibt in der Windows-App die ganze Datei (Prüfung HV6) */
   const p=G.pause();
   if(p==='elfmeter'){liveStop();L.meldung='Auch nach 120 Minuten unentschieden: Elfmeterschießen! Lege die Reihenfolge deiner Schützen fest.';liveRender();return;}if(p==='halbzeit'&&!L.hz){L.hz=true;liveStop();L.meldung='Halbzeit. Ansprache, Wechsel und Umstellungen sind jetzt möglich.';if(liveTribuene())liveCoAnsprache();liveRender();return;}
   if(p==='verlaengerung'&&!L.verl){L.verl=true;liveStop();L.meldung='Unentschieden nach 90 Minuten: Es gibt Verlängerung. In der Verlängerung ist ein weiterer Wechsel erlaubt.';liveRender();return;}
   if(halt){L.meldung=halt;if(L.haltArt==='frische'){liveRender();return;} /* müde: nur Hinweis, der Spieler blinkt (N76) */
-    liveStop();liveRender();if(L.haltArt!=='verletzung')L.weiterT=setTimeout(()=>{L.weiterT=null;if(LIVE===L&&!L.lauf&&!L.ende)liveStart();},RL.weiterNach||3000);}} /* kurz zeigen, dann allein weiter (K35d N75) */
+    liveStop();liveRender();if(L.haltArt!=='verletzung'){L.weiterT=setTimeout(()=>{L.weiterT=null;if(LIVE===L&&!L.lauf&&!L.ende)liveStart();},RL.weiterNach||3000);liveSteuer();}}} /* kurz zeigen, dann allein weiter (K35d N75) */
 function liveHalte(){const L=LIVE,G=L.G,A=liveEinst().anhalten,neu=G.ev.slice(L.evN);L.evN=G.ev.length;let t=null,art=null;
-  for(const e of neu){const mein=e.s===L.s;if(protestAnlass(e,L.s)){L.anlass=e.m;L.protestiert=false;} /* Protest an der Seitenlinie möglich (K09g) */
-    if(e.t==='G'&&A.tor){t=`Tor! ${e.n} trifft zum ${e.sc.join(':')}.`;art='tor';}
-    else if(e.t==='R'&&A.rot){t=`${e.x||`${e.gy?'Gelb-Rot':'Rot'} für ${e.n}`}${mein?' – du bist in Unterzahl.':'.'}`;art='rot';}
-    else if(e.t==='I'&&mein&&A.verletzung){t=`${e.n} ist verletzt (${URSACHE[e.q]||'Verletzung'}) und humpelt nur noch. Wechseln?`;art='verletzung';}
-    else if(e.t==='C'&&e.art==='elfmeter'&&A.elfmeter){t=e.x||'Elfmeter vergeben.';art='elfmeter';}
-    else if(e.t==='Y'&&mein&&A.gelbRotGefahr&&e.p&&gelbRotGefahr(G,L.s,e.p)){t=`Gelb für ${e.n}. Er foult viel, beim nächsten Foul droht Gelb-Rot.`;art='gelb';}}
+  for(const e of neu){const mein=e.s===L.s;if(protestAnlass(e,L.s)){L.anlass=e.m;L.protestiert=false;} /* Protest an der Seitenlinie möglich (K09g) */let nt=null,na=null;
+    if(e.t==='G'&&A.tor){nt=`Tor! ${e.n} trifft zum ${e.sc.join(':')}.`;na='tor';}
+    else if(e.t==='R'&&A.rot){nt=`${e.x||`${e.gy?'Gelb-Rot':'Rot'} für ${e.n}`}${mein?' – du bist in Unterzahl.':'.'}`;na='rot';}
+    else if(e.t==='I'&&mein&&A.verletzung){nt=`${e.n} ist verletzt (${URSACHE[e.q]||'Verletzung'}) und humpelt nur noch. Wechseln?`;na='verletzung';}
+    else if(e.t==='C'&&e.art==='elfmeter'&&A.elfmeter){nt=e.x||'Elfmeter vergeben.';na='elfmeter';}
+    else if(e.t==='Y'&&mein&&A.gelbRotGefahr&&e.p&&gelbRotGefahr(G,L.s,e.p)){nt=`Gelb für ${e.n}. Er foult viel, beim nächsten Foul droht Gelb-Rot.`;na='gelb';}
+    if(!na)continue;if(art==='verletzung'||na==='verletzung'){t=t?`${t} ${nt}`:nt;art='verletzung';}else{t=nt;art=na;}} /* eine Verletzung hält immer an, auch wenn in derselben Minute noch etwas passiert (Prüfung HV1) */
   if(!t&&A.frischeUnter){const x=G.Ss[L.s].xp.find(y=>!G.off.has(y.p.id)&&!G.raus.has(y.p.id)&&G.fr[y.p.id]<A.frischeUnter&&!L.gewarnt.has(y.p.id));
     if(x){L.gewarnt.add(x.p.id);t=`${x.p.n} ist platt (Frische ${Math.round(G.fr[x.p.id])} %).`;art='frische';}}
   L.haltArt=art;return t;}
@@ -77,8 +80,8 @@ function liveWechselOeffnen(){if(!LIVE||LIVE.ende)return;liveStop();LIVE.tab='el
 const liveWechselRest=L=>{const G=L.G,max=G.o.test?RTS.wechsel:RL.wechsel.anzahl+(G.m>=90&&G.o.ko?RL.wechsel.verlaengerung:0);return Math.max(0,max-G.wz[L.s]);};
 function liveSteuer(){const L=LIVE,el=document.getElementById('lv-steuer');if(!el||!L)return;
   if(L.ende){el.innerHTML=`<button class="go" id="lv-weiter" onclick="liveWeiter()">Weiter</button>`;const b=document.getElementById('lv-weiter');if(b)b.focus();return;}
-  const E=liveEinst(),rest=liveWechselRest(L);
-  el.innerHTML=`${L.lauf?`<button id="lv-pause-btn" onclick="liveStop()">⏸ Pause</button>`:`<button class="go" id="lv-los" onclick="LIVE.meldung='';liveStart()">${L.G.m===0?'Anpfiff':L.G.m===45?'2. Halbzeit':'▶ Weiter'}</button>`}
+  const E=liveEinst(),G=L.G,fw=typeof G.wechselFrei==='function'?G.wechselFrei(L.s):{ok:true},rest=fw.ok&&G.bank&&G.bank[L.s]&&G.bank[L.s].length?liveWechselRest(L):0; /* ohne freies Fenster oder Bank kein Wechsel (Prüfung HV5) */
+  el.innerHTML=`${L.lauf||L.weiterT?`<button id="lv-pause-btn" onclick="liveStop()">⏸ Pause</button>`:`<button class="go" id="lv-los" onclick="LIVE.meldung='';liveStart()">${L.G.m===0?'Anpfiff':L.G.m===45?'2. Halbzeit':'▶ Weiter'}</button>`}
     <span class="lv-tempo" role="group" aria-label="Tempo">${TEMPO_SYM.map(([k,s,l])=>`<button type="button" aria-pressed="${E.tempo===k}" onclick="liveTempo('${k}')" title="Tempo ${l}" aria-label="Tempo ${l}">${s}</button>`).join('')}</span>
     <button type="button" class="lv-wechsel" onclick="liveWechselOeffnen()" title="Wechseln: noch ${rest}" aria-label="Wechseln, noch ${rest}" ${rest?'':'disabled'}>⇄ <b>${rest}</b></button>
     ${protestOffen(L)?`<button onclick="liveProtest()"${lzAus('zurufe')} title="Weckt die Mannschaft auf, kann dir Gelb bringen">Protestieren</button>`:''}
@@ -101,7 +104,7 @@ function liveZuruf(art){if(!darf('zurufe','zuruf'))return;const L=LIVE;if(!L||L.
 function liveSpielerZuruf(id,art){if(!darf('schuetzen'))return;const L=LIVE;if(!L||L.ende)return;if(liveTribuene()){L.meldung=TRIBUENE_TEXT;liveRender();return;}const p=PIX.get(id),r=L.G.spielerZuruf(L.s,id,art);if(r.ok)liveMerken('spieler',[id,art]);if(r.ok)L.meldung=`${art==='loben'?'Lob':'Kritik'} für ${p.n}: ${r.text}.`;liveRender();}
 function liveTaktik(k,v){if(!darf(k==='form'?'formation':k==='stil'?'stil':k==='ein'?'einstellung':v==='SD'||v==='SO'?'ausrichtung5':'ausrichtung3',k==='stil'?'stil':k==='ein'?null:'ordnung'))return;const L=LIVE;if(!L||L.ende)return;const o={};o[k]=v;L.G.taktik(L.s,o);liveMerken('taktik',[o]);const pl=L.G.plan[L.s].filter(x=>x.art===k).pop();
   L.meldung=pl?(pl.ab<=L.G.m+1?'Die Umstellung gilt ab sofort.':`Die Umstellung greift ab der ${pl.ab}. Minute.`):'Unverändert.';liveRender();}
-function liveRaus(id){const L=LIVE;if(!L)return;L.raus=L.raus===id?null:id;liveRender();}
+function liveRaus(id){const L=LIVE;if(!L)return;liveHalten();L.raus=L.raus===id?null:id;liveRender();}
 function liveRein(id){const L=LIVE;if(!L||!L.raus)return;const aus=PIX.get(L.raus),ein=PIX.get(id),ausId=L.raus,r=L.G.wechseln(L.s,L.raus,id);if(r.ok){liveMerken('wechsel',[ausId,id]);aufgabe('wechsel');}
   L.meldung=r.ok?`Wechsel: ${ein.n} kommt für ${aus.n}.`:r.grund;L.raus=null;L.evN=L.G.ev.length;liveRender();}
 function liveAnsprache(art){if(!darf('zurufe','zuruf'))return;const L=LIVE;if(!L||L.G.m!==45||L.ansprache)return;if(liveTribuene()){liveCoAnsprache();liveRender();return;}const T=myT(),alt=(T.ansp||[]).slice(-(RL.ansprache.abnutzungSpiele-1));
@@ -201,8 +204,9 @@ function liveRender(){const L=LIVE;if(!L)return;if(!document.getElementById('lv-
   document.getElementById('lv-meldung').textContent=L.meldung||'';
   document.getElementById('lv-pause').innerHTML=G.pause()==='elfmeter'&&!L.lauf?liveElfmeter():G.m===45&&!L.ende&&!L.lauf?liveHalbzeit():'';
   ['spiel','elf','taktik','stat','konf'].forEach(k=>{const b=document.getElementById('lv-tab-'+k);if(b)b.classList.toggle('on',L.tab===k);});
-  const inh=document.getElementById('lv-inhalt');
+  const inh=document.getElementById('lv-inhalt'),fs=!!document.activeElement&&inh.contains(document.activeElement)&&document.activeElement.matches&&document.activeElement.matches('.lv-alle summary');
   inh.innerHTML=L.tab==='elf'?liveElf():L.tab==='taktik'?liveTaktikAnsicht():L.tab==='stat'?liveStat():L.tab==='konf'?liveKonf():liveTicker(r);
+  if(fs){const s=inh.querySelector('.lv-alle summary');if(s)s.focus();}
   liveSteuer();}
 // Druckleiste (K05 §5.6): Ballbesitz der letzten 5 Minuten, gewichtet mit Chancen. Reine Anzeige.
 function liveDruck(){const L=LIVE,G=L.G,D=RL.druckleiste,von=G.m-D.minuten;let w=[0,0];
@@ -211,7 +215,7 @@ function liveDruck(){const L=LIVE,G=L.G,D=RL.druckleiste,von=G.m-D.minuten;let w
 function liveTicker(r){const G=LIVE.G,l=G.ev.filter(e=>e.t!=='P'||LIVE.ende).map((e,i)=>({m:e.m,h:evText(e,r),t:e.t,o:0,i}));l.push({m:0,h:'Anpfiff.',t:'K',o:1});
   if(G.m>=45)l.push({m:45,h:'Halbzeit.',t:'K',o:1});if(G.m>90)l.push({m:90,h:'Verlängerung.',t:'K',o:1});if(LIVE.ende)l.push({m:G.m,h:'Abpfiff.',t:'K',o:1});
   l.sort((a,b)=>b.m-a.m||b.o-a.o||(b.i||0)-(a.i||0));const z=l[0];
-  return`${liveZeitstrahl()}${z?`<p class="lv-letzt"><span>${z.m}′</span>${EV_SYM[z.t]?`<b aria-hidden="true">${EV_SYM[z.t]}</b>`:''}<span>${z.h}</span></p>`:''}<details class="lv-alle"><summary>Alle Ereignisse</summary><div class="tick">${l.map(e=>`<div><span>${e.m}'</span><i class="ic ${e.t}"></i><span>${e.h}</span></div>`).join('')}</div></details>`;}
+  return`${liveZeitstrahl()}${z?`<p class="lv-letzt"><span>${z.m}′</span>${EV_SYM[z.t]?`<b aria-hidden="true">${EV_SYM[z.t]}</b>`:''}<span>${z.h}</span></p>`:''}<details class="lv-alle"${LIVE.alleOffen?' open':''} ontoggle="if(LIVE)LIVE.alleOffen=this.open"><summary>Alle Ereignisse</summary><div class="tick">${l.map(e=>`<div><span>${e.m}'</span><i class="ic ${e.t}"></i><span>${e.h}</span></div>`).join('')}</div></details>`;}
 // Ereignisse als Symbole auf einem Zeitstrahl (K35d N80): oben deine, unten die des Gegners
 const EV_SYM={G:'⚽',Y:'🟨',R:'🟥',S:'🔁',I:'✚',E:'🎯'};
 function liveZeitstrahl(){const L=LIVE,G=L.G,max=G.m>90?120:90,r={h:G.hid,a:G.aid},ev=G.ev.filter(e=>EV_SYM[e.t]||(e.t==='C'&&e.art==='gross'));
@@ -242,7 +246,7 @@ function liveTaktikAnsicht(){const L=LIVE,G=L.G,s=L.s,sd=G.Ss[s],plan=G.plan[s];
     <p class="dim">Wirken ${RL.zurufe.dauer} Minuten. Derselbe Zuruf innerhalb von ${RL.zurufe.abnutzungMinuten} Minuten wirkt nur halb, ein drittes Mal gar nicht. „Zeit schinden“ nur bei Führung, kostet Gelbe Karten.</p>
     ${aktiv.length?`<p>Aktiv: ${aktiv.map(esc).join(', ')}</p>`:''}</div>`;}
 function liveStat(){const G=LIVE.G,st=G.st,b=st.besitz[0]+st.besitz[1],gelb=s=>G.ev.filter(e=>e.t==='Y'&&e.s===s).length;
-  const z=(ic,l,a,c,ein='')=>{const s=(+a||0)+(+c||0),p=s?Math.round(100*(+a||0)/s):50;return`<div class="lv-st2"><span class="lv-sv">${a}${ein}</span><span class="lv-sb" role="img" aria-label="${l}: ${a}${ein} zu ${c}${ein}"><i style="width:${p}%"></i></span><span class="lv-sv">${c}${ein}</span><span class="lv-si"><b aria-hidden="true">${ic}</b>${l}</span></div>`;};
+  const z=(ic,l,a,c,ein='')=>{const s=(+a||0)+(+c||0),p=s?Math.round(100*(+a||0)/s):50;return`<div class="lv-st2"><span class="lv-sv">${a}${ein}</span><span class="lv-sb${LIVE.s===1?' gast':''}" role="img" aria-label="${l}: ${a}${ein} zu ${c}${ein}"><i style="width:${p}%"></i></span><span class="lv-sv">${c}${ein}</span><span class="lv-si"><b aria-hidden="true">${ic}</b>${l}</span></div>`;};
   return`<div class="card lv-stat">${z('🔵','Ballbesitz',b?Math.round(100*st.besitz[0]/b):50,b?Math.round(100*st.besitz[1]/b):50,' %')}${z('🎯','Schüsse',st.schuesse[0],st.schuesse[1])}${z('🥅','aufs Tor',st.aufsTor[0],st.aufsTor[1])}${z('💥','Großchancen',st.gross[0],st.gross[1])}
     ${z('⛳','Ecken',st.ecken[0],st.ecken[1])}${z('🦶','Fouls',st.fouls[0],st.fouls[1])}${z('🟨','Gelb',gelb(0),gelb(1))}${z('🔁','Wechsel',G.wz[0],G.wz[1])}</div>`;}
 function liveKonf(){const L=LIVE,G=L.G,mn=G.m,done=L.ende;

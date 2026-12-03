@@ -290,6 +290,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HV behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/live.js`: `liveHalte` lässt eine Verletzung gewinnen; `liveHalten` (aus `liveTab` und `liveRaus`) beendet das Warten, die Leiste zeigt dabei „Pause“; der Wechselknopf prüft `G.wechselFrei` und die Bank; `liveSichern` merkt `L.gesichert`, das Sichern im Takt höchstens alle zehn Sekunden; `details.lv-alle` mit `LIVE.alleOffen` und Fokus; Statistikbalken mit Klasse `gast`.
+- `css/spiel.css`: `.lv-sp` mit Spalte für das Gesicht. `js/vorstand.js`: `zwischenbilanz` und `zielSenkenAntrag` verschieben `z.ziel` mit.
+- **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d9 Teil 1 Transfermarkt als Markt (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ansichten.js`: `V.transfer` neu mit `trTreffer`, `trKarte`, `trAkte`, `trSterne`, `trNotiz`, `trFilter`, `trReset`, `trMerken`, `trAngebot`, `trKarteGanz`; `TF` (`js/hilfen.js`) mit `alt`, `sort`, `ans`, `merk`; `RU.transferKarten`. `openP` leitet auf dem Transfermarkt nicht mehr um, die Karte geht als Fenster auf. `askPrice` braucht keine Stammelf-Menge, die Berechnung für alle Vereine ist weg.

@@ -3667,3 +3667,18 @@ Bereich 1af5a41..7b81dfe. Keine doppelten Namen, alte Spielstände laufen, die T
 | HU6 | Niedrig: Die Klasse `.info` des ⓘ traf auch `.pk-chip.info` (Chip „bei der Nationalmannschaft“), der dann wie ein ⓘ aussah und Hinweise auslöste. | ✅ behoben: eigene Klasse `.erkl-i` |
 | HU7 | Niedrig: Das ⓘ in der Überschrift änderte ihren Namen für Screenreader und für die UI-Tests (`h2:text-is("Jugendkader")`). | ✅ behoben: Das ⓘ steht neben der Überschrift; „16 Spieler“ wieder in einer eigenen Zeile |
 | HU8 | Niedrig: Die Karte des Zielgesprächs hatte auf der Vorstandsseite und in der Post keine Überschrift. | ✅ behoben: Überschrift „Zielgespräch“, im Entscheidungsfenster ausgeblendet (dort steht sie schon im Kopf) |
+
+## HV. Prüfung des Live-Spiels (W5d13) und der Korrekturen HU (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 7b81dfe..ee46508. Zeitgeber werden bei Laden, Weiter, Vorspulen, Verlängerung und Elfmeterschießen sauber beendet, keine doppelten Namen, die UI-Tests finden ihre Knöpfe. Falten, `.erkl-i`, Tour und Test 10b ohne Fund.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HV1 | Mittel: Verletzte sich dein Spieler in einer Minute, in der danach noch etwas passierte (Foul mit Rot, Elfmeter, Tor), gewann das letzte Ereignis. Das Spiel lief nach drei Sekunden weiter, der Verletzte blieb drin. | ✅ behoben: Eine Verletzung hält immer an, die anderen Meldungen der Minute hängen sich an |
+| HV2 | Mittel: Im Reiter Wechsel verrutschten alle Spalten, weil das Gesicht eine Spalte mehr brauchte. | ✅ behoben: Spalte für das Gesicht, auch schmal |
+| HV3 | Mittel: „Alle Ereignisse“ klappte bei jeder Spielminute wieder zu, der Fokus ging verloren. | ✅ behoben: offen bleibt offen, der Fokus bleibt auf der Zusammenfassung |
+| HV4 | Mittel: Das allein Weiterlaufen nach drei Sekunden ließ sich nicht aufhalten; wer gerade einen Spieler zum Auswechseln wählte, sah das Spiel wieder laufen, zwei Wechsel konnten zwei Wechselfenster kosten. | ✅ behoben: Reiter wechseln und „raus“ halten es an, solange es wartet, zeigt die Leiste „Pause“ |
+| HV5 | Niedrig: „⇄ 2“ war auch ohne freies Wechselfenster oder ohne Bank anklickbar. | ✅ behoben: dann 0 und gesperrt |
+| HV6 | Niedrig: Bei „sehr schnell“ sicherte das Spiel etwa jede Sekunde den ganzen Spielstand. | ✅ behoben: das Sichern alle zehn Minuten höchstens alle zehn Sekunden |
+| HV7 | Niedrig: In den Statistikbalken war Grün immer die Heimmannschaft, auch wenn du auswärts spielst. | ✅ behoben: Grün ist deine Seite |
+| HV8 | Niedrig: Verschob die Zwischenbilanz Ziel und Vorschlag, während nach einem Vereinswechsel das Zielgespräch offen war, galt beim Handschlag das alte Angebot (`z.ziel`), ein „gesenkt“ zählte dann als Hochpokern. | ✅ behoben: Das Angebot wandert mit; kein Senken von sich aus, solange am Tisch mehr versprochen ist |

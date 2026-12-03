@@ -189,7 +189,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 .lv-meldung{min-height:1.4em;margin:0;color:var(--amber);font-weight:600}
 .lv-tabs{flex-wrap:wrap}.lv-tabs button.on{color:var(--chalk);border-color:var(--rule);background:var(--turf2)}
 .lv-elf{display:grid;gap:4px}
-.lv-sp{display:grid;grid-template-columns:38px minmax(0,1fr) 70px 42px auto;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid transparent}
+.lv-sp{display:grid;grid-template-columns:26px 38px minmax(0,1fr) 70px 42px auto;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid transparent}
 .lv-sp.sel{border-color:var(--amber)}
 .lv-sp .meter{height:8px;width:auto;margin-top:0}
 .lv-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -200,7 +200,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 .lv-rot{color:#ff6b6b;font-size:14px;letter-spacing:2px}
 .lv-hz{border-color:var(--amber)}.lv-ansp button{font-size:13px}
 .lv-n .ic{display:inline-block;vertical-align:middle;margin-left:4px}
-@media (max-width:560px){.lv-sp{grid-template-columns:34px minmax(0,1fr) 40px}.lv-sp .meter{display:none}.lv-akt{grid-column:1/-1;justify-content:flex-end}}
+@media (max-width:560px){.lv-sp{grid-template-columns:26px 34px minmax(0,1fr) 40px}.lv-sp .meter{display:none}.lv-akt{grid-column:1/-1;justify-content:flex-end}}
 .lv-reihe{margin:6px 0 0;padding-left:22px;display:grid;gap:3px}.lv-reihe li span{display:inline-block;min-width:0}.lv-reihe button{margin-left:8px;padding:1px 8px}
 .ic.E{background:var(--amber)}
 .slot.rolle{grid-template-columns:36px 64px minmax(0,1fr)}.rollesel{padding:4px 2px;font-size:12px}
@@ -565,6 +565,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lv-sv{font-weight:800;text-align:center}
 .lv-sb{height:10px;border-radius:5px;background:#f2b8b8;overflow:hidden}
 .lv-sb i{display:block;height:100%;background:var(--good)}
+.lv-sb.gast{background:var(--good)}.lv-sb.gast i{background:#f2b8b8}
 .lv-si{font-size:13px;color:var(--mist);font-weight:700}
 .lv-si b{margin-right:4px}
 .lv-sp .gs{width:26px;height:31px;flex:none}
