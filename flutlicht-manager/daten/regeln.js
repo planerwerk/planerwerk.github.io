@@ -1453,6 +1453,7 @@ const REGELN={
         urlaub:[{n:'Ostsee',preis:3000},{n:'Berge',preis:6000},{n:'Mallorca',preis:9000},{n:'Karibik',preis:25000}],
         hobby:[{n:'Angeln',k:'angeln',s:'🎣',preis:2000},{n:'Kochkurs',k:'kochen',s:'🍳',preis:3000},{n:'Golf',k:'golf',s:'⛳',preis:15000},{n:'Oldtimer schrauben',k:'oldtimer',s:'🔧',preis:60000}],
         spende:{betrag:10000,fans:2,ruf:0.5},
+        geschichten:{serie:3,fans:-1}, // Villa oder Sportwagen: Geschichte in der Zeitung ab so vielen Ligapleiten in Folge, je einmal je Saison
         wirkung:{hausFans:2,eAutoFans:1,urlaubGlaub:2,hobby:{golf:{vertrauen:2},kochen:{zh:2},angeln:{glaub:1},oldtimer:{fans:1}}}}}
   }
 };

@@ -75,7 +75,7 @@ function nqEnde(q,ok){const N=nqS(),d=NQ[q.k];N.aktiv=N.aktiv.filter(x=>x!==q);i
   else{nqWirkung(RKR.quests.aus[q.k],d.titel);news(`${P.name}: „${d.nein}“`,'bad');}}
 function nqPruefen(q,r){if(r===1)nqEnde(q,true);else if(r===-1)nqEnde(q,false);}
 // Nach jedem eigenen Pflichtspiel (ablauf.js): Liga und Pokal
-function questSpiel(m,art){if(!S||!m)return;const N=nqS();if(nqGewonnen(m))N.sieg=absTag(S.tag);
+function questSpiel(m,art){if(!S||!m)return;const N=nqS();if(nqGewonnen(m))N.sieg=absTag(S.tag);if(art==='liga')privatGeschichten();
   N.aktiv.slice().forEach(q=>{const d=NQ[q.k];if(d&&d.spiel)nqPruefen(q,d.spiel(q,m,art));});}
 // Nach einer Handlung (Mannschaftsausflug, Aufrücken, Sponsorentag)
 function questEreignis(was,x){if(!S||!S.nq)return;S.nq.aktiv.slice().forEach(q=>{const d=NQ[q.k];if(d&&d.ereignis)nqPruefen(q,d.ereignis(q,was,x));});}
@@ -136,3 +136,9 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
 function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
 function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}
 function karriereNeu(){closeOv();if(typeof einstieg==='function')einstieg(1);}
+// Kleine Geschichten über dein Privatleben (K35d-karriere §5): Villa oder Sportwagen bei einer Niederlagenserie in der Liga, je einmal je Saison, leise Wirkung auf die Fans
+function privatGeschichten(){const P=S.privat;if(!P||S.fired)return;const G=RKR.privat.zuhause.geschichten;if(!G)return;
+  const T=typeof table==='function'?table(myT().lg):null,r=T&&T.find(x=>x.id===S.my),l=r&&r.last||[];let n=0;for(let i=l.length-1;i>=0&&l[i]===0;i--)n++;if(n<G.serie)return;
+  const g=P.gesch&&P.gesch.s===S.season?P.gesch:(P.gesch={s:S.season});const t=myT();
+  if((P.wohnen||0)===3&&!g.villa){g.villa=1;fanAnlass(t,'fanU',G.fans);news(`Boulevard: „${n} Pleiten in Folge – und der Trainer planscht im Pool seiner Villa“. Das Blatt zeigt dein Haus von oben.`,'bad');return;}
+  if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news('Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto des Trainers.“','bad');}}

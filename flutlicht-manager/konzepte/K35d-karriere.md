@@ -141,3 +141,4 @@ Stand: 3.12.2026, Claude, Kurzkonzept. Wunsch des Nutzers aus dem zweiten Test:
   - Dazu nach der Prüfung IB: Quests kommen nur, wenn sie noch zu schaffen sind, und zum Saisonende ist Schluss.
 - **§6 Nr. 4 Abschlussseite (3.12.2026 abends, popolupo, vorläufig):** „Karriere beenden …“ in den Einstellungen und nach einer Entlassung. Die Seite zeigt dein Gesicht, Saisons und Vereine, die Titel als Abzeichen, die Stationen mit Wappen, Privatkonto, Wert von Zuhause und Auto, das Vermögen und dein Haus. Dazu die Szene „Abschied“, wenn es das Bild gibt.
   - Beenden ist umkehrbar: `S.karriereEnde` ist nur ein Merker. Beim Laden kommt die Seite wieder, mit „Doch weitermachen“ oder „Neue Karriere“. Nichts wird gelöscht.
+- **Geschichten zu Villa und Sportwagen (3.12.2026 abends):** ab drei Ligapleiten in Folge je einmal je Saison eine Meldung (Boulevard über die Villa, Spott über den Sportwagen), Fans −1 (`RKR.privat.zuhause.geschichten`). Damit ist §5 vollständig.

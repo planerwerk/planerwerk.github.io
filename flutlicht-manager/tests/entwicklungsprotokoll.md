@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Geschichten zu Villa und Sportwagen (K35d-karriere §5; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` `privatGeschichten` nach jedem Ligaspiel (über `questSpiel`), Regeln `geschichten`. Im Browser geprüft. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Abschlussseite der Karriere (K35d-karriere §6 Nr. 4; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/karriere.js` (`karriereAbschluss`, `karriereBeenden`, `karriereWeiter`, `karriereNeu`, `karriereVermoegen`), Knopf in den Einstellungen und nach der Entlassung (`js/fenster.js`), Laden zeigt die Seite bei beendeter Karriere (`js/start.js`), CSS `.ka-*`. Bildschirmfoto geprüft. **Node-Tests nicht gelaufen.**
