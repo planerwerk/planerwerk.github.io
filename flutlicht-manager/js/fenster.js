@@ -38,7 +38,7 @@ function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete
   const m=q[0],n=Math.max(S.aufN||0,q.length),i=n-q.length+1,nT=q.filter(x=>x.tut).length;
   if(m.hl){const z0=document.querySelector(m.hl),r0=z0&&z0.getBoundingClientRect&&z0.getBoundingClientRect();if(r0&&(r0.top<70||r0.bottom>(window.innerHeight||900)-240))window.scrollTo(0,Math.max(0,r0.top+(window.scrollY||0)-90));} // nur rücken, wenn es nicht schon zu sehen ist, dann das Fenster
   const zaehler=m.tut?`Führung, Schritt ${m.tut} von ${m.tut+nT-1}`:m.frage?'Führung':`Nachricht ${i} von ${n-q.filter(x=>x.tut||x.frage).length}`;
-  let knoepfe=m.frage?`<button type="button" onclick="aufgehenUeberspringen()">Nein danke</button><button type="button" class="go" id="ag-weiter" onclick="aufgehenTour()">Ja, zeig’s mir</button>`
+  let knoepfe=m.frage?`<button type="button" id="ag-nein" onclick="aufgehenUeberspringen()">Nein danke</button><button type="button" class="go" id="ag-weiter" onclick="aufgehenTour()">Ja, zeig’s mir</button>`
     :`${m.tut?'<button type="button" onclick="aufgehenUeberspringen()">Führung beenden</button>':''}<button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button>`;
   let inhalt=m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`;
   if(m.dialog){const st=m.dialog[m.s||0],a=m.antw!=null?st.antworten[m.antw]:null; /* Gespräch mit dem Präsidenten (K35d N53) */

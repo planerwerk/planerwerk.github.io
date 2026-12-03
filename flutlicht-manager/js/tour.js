@@ -8,7 +8,7 @@ function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&
   {t:'Jetzt die Aufstellung. Wer spielt am Samstag? Tausch einen aus: erst den Platz anklicken, dann den Spieler.',ziel:()=>TAB==='aufst'?'.as-liste':'.schnell [data-nav="aufstellung"]',fertig:e=>e==='aufstellung'},
   {t:'Der Verein braucht einen Trikotsponsor. Such dir einen aus.',ziel:'.ev-dlg .opts',vorher:()=>{if(S.sponsOffers)ereignisOeffnen('sponsor');},fertig:()=>!S.sponsOffers},
   {t:lz?'Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. Auf deiner Trainerkarte siehst du, wie du hinkommst.':'Auf deiner Trainerkarte siehst du deine Laufbahn.',
-    ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden'},
+    ziel:'.trainer',vorher:()=>{closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:e=>e==='lizenz'} /* ein Klick auf die Karte öffnet die Hauptquest und zählt (Lauf 37, T37.3) */,
   {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
   {t:'Und jetzt: Tag beenden. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}
@@ -25,6 +25,7 @@ function tourZeichnen(){if(typeof document==='undefined'||!document.body||!docum
   if(s.fertig&&!s.knopf&&s.fertig()){tourBald();return;}
   document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));
   const sel=typeof s.ziel==='function'?s.ziel():s.ziel,z=sel&&document.querySelector(sel);if(z&&z.classList)z.classList.add('tour-ziel');
+  {const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!(z&&ovEl.contains&&ovEl.contains(z)),b0=document.getElementById('tour');if(fremd){if(b0)b0.style.display='none';return;}if(b0)b0.style.display='';} /* über einem fremden Fenster weicht die Blase (T37.3) */
   let b=document.getElementById('tour');if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}
   const co=stabVon(S.my,'co')[0],n=tourSchritte().length;
   b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small></div><p aria-live="polite">${esc(s.t)}</p>

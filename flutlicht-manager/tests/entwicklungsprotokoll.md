@@ -290,6 +290,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Lauf 37, T37.1 bis T37.6 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **T37.1:** „Nein danke“ hat die id `ag-nein`. `ui-zugang`, `ui-zwei-saisons` und `ui-lernstufen` wählen es, beenden die Tour, leeren `S.auf`; `tabClick` schließt auch Fenster mit `.ag-kopf` (Meldungen, Ereignisse, Ergebnis).
+- **T37.2:** Hauptquest am Handy einspaltig (`minmax(min(170px,100%),1fr)`).
+- **T37.3:** Tour Schritt 5 gilt mit dem Öffnen der Hauptquest (`tourMeldung('lizenz')` in `showLizenz`); über einem fremden Fenster blendet sich die Sprechblase aus.
+- **T37.4:** Zurück auf den Vorschlag sagt „Gut, dann bleibt es bei meinem Vorschlag“, dazwischen „Etwas mehr Geld als vorgeschlagen gibt es trotzdem“.
+- **T37.5:** Neuer Filter „💰 bezahlbar“ (`TF.bez`, am Anfang an): nur Spieler, deren Ablöse ins Transferbudget passt. „Alles zurücksetzen“ schaltet ihn aus. Chips kürzer (≤ 1 Mio, bis 21, 22–29, ab 30, auf der Liste), damit die Filter in einer Zeile bleiben.
+- **T37.6:** Will er nicht wechseln, steht in der Akte gleich „🚫 Will nicht wechseln“ (gesperrt). Im Gespräch steht der Schieber nie unter deinem letzten Gebot (`TG.letzt`).
+- T37.7 (Spielerkarte ohne Auswahllisten) folgt eigens. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HZ behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/vorbereitung.js` Teilung nur am Satzende, `js/ereignisse.js` kein Ergebnis für die Lizenzkarte und `ereignisFokus`, `js/lizenz.js` Fokus nach „Alles Freie selbst machen“. **Tests nicht gelaufen.**

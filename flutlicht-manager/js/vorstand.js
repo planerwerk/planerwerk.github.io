@@ -152,7 +152,7 @@ function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgV
     else{z.ziel=zgZielGrenze(t.lg,z.ziel-1);z.laune=clamp(z.laune+0.3,-1,1);z.satz=`Das gefällt mir! Dann gilt ${targetText(t.lg,z.ziel)}. Dafür gebe ich mehr Geld für Transfers frei, aus den Rücklagen.`;}}
   else if(art==='weniger'){if(!zgGeht(z,t.lg,1)){z.geduld--;nein=true;z.satz='Weiter runter gehe ich nicht.';}
     else{const neu=zgZielGrenze(t.lg,z.ziel+1),n=neu-z.vorschlag;
-      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;}
+      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=n===0?`Gut, dann bleibt es bei meinem Vorschlag: ${targetText(t.lg,neu)}.`:n<0?`Na gut, dann gilt ${targetText(t.lg,neu)}. Etwas mehr Geld als vorgeschlagen gibt es trotzdem.`:`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;} /* der Satz bezieht sich auf den Vorschlag (Lauf 37, T37.4) */
       else{z.geduld-=2;nein=true;z.laune=clamp(z.laune-0.45,-1,1);z.satz='Nein, darüber verhandle ich nicht.';}}}
   if(z.geduld<=0){zgAbschluss(nein?'genug':'ja');return;}
   if(z.runde>=3)z.satz=`${z.satz||''} Das ist mein letztes Wort.`.trim();

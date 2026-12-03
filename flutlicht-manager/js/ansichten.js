@@ -368,7 +368,7 @@ function trTreffer(){const aus=TF.lg==='a';
   if(TF.pos)L=L.filter(p=>p.pos===TF.pos);if(TF.alt&&TR_ALTER[TF.alt]){const[a,b]=TR_ALTER[TF.alt];L=L.filter(p=>p.age>=a&&p.age<=b);}
   if(TF.list)L=L.filter(p=>p.list||p.team===-1);
   if(TF.q){const q=TF.q.toLowerCase();L=L.filter(p=>p.n.toLowerCase().includes(q)||vereinName(p).toLowerCase().includes(q));}
-  const PR=new Map(L.map(p=>[p.id,p.team>=0?askPrice(p):0]));if(TF.max)L=L.filter(p=>PR.get(p.id)<=TF.max*1e6);
+  const PR=new Map(L.map(p=>[p.id,p.team>=0?askPrice(p):0]));if(TF.max)L=L.filter(p=>PR.get(p.id)<=TF.max*1e6);if(TF.bez){const tb=transferBudget(myT());L=L.filter(p=>PR.get(p.id)<=tb);}
   const SM=new Map(L.map(p=>[p.id,staerkeSicht(p)])),st=(a,b)=>SM.get(b.id).mitte-SM.get(a.id).mitte; // nach Einschätzung (K18), nicht nach dem wahren Wert
   L.sort(TF.sort==='preis'?(a,b)=>PR.get(a.id)-PR.get(b.id)||st(a,b):TF.sort==='alter'?(a,b)=>a.age-b.age||st(a,b):st);return{L,SM,PR};}
 const trRef=()=>{const xi=bestXI(S.my,myT().form).map(id=>PIX.get(id)).filter(Boolean);return xi.length?xi.reduce((s,p)=>s+p.str,0)/xi.length:60;};
@@ -398,7 +398,7 @@ function trKarte(p,s,preis,ref,merk){const mk=trStaerken(p).slice(0,2),an=TF.sel
 // Akte (K35d §6.1 rechts): Foto mit Klammer, Notiz des Scouts, Ablöse, Vertrag, Gehalt, ob er wechseln würde (Gesicht); Angebot, Beobachten, ganze Karte
 function trAkte(p,ref){if(!p)return`<div class="tm-akte tr-leer"><p><b>Wähle links einen Spieler.</b></p></div>`;
   const s=staerkeSicht(p),aus=istAusland(p),ohne=p.team===-1,x=wechselInteresse(p),wl=x>=0?['würde kommen',0.7]:x>=RVT.interesse.geldAb?['überlegt',0]:['will nicht',-0.7];
-  const geh=gehaltMitInteresse(p,x)||gehaltForderung(p,true),merk=(S.merk||[]).includes(p.id);
+  const gx=gehaltMitInteresse(p,x),geh=gx||gehaltForderung(p,true),merk=(S.merk||[]).includes(p.id),will=gx!=null;
   return`<div class="tm-akte"><span class="tm-reiter" aria-hidden="true">AKTE</span>
     <div class="tm-akopf"><div class="tm-klemme">${gesicht(p,72)}</div><div><span class="pos ${p.pos}">${p.pos}</span><h2>${esc(p.n)}</h2><div class="tm-av">${p.team>=0&&!aus?wappen(p.team,20):''}<span>${esc(trVerein(p))}</span></div>${trSterne(s,ref)} <small>${p.age} Jahre · ${esc(natName(p))}</small></div></div>
     <div class="tm-notiz"><small>Notiz des Scouts</small>${esc(trNotiz(p,x))}</div>
@@ -406,7 +406,7 @@ function trAkte(p,ref){if(!p)return`<div class="tm-akte tr-leer"><p><b>Wähle li
       <div title="Vertragsende"><span aria-hidden="true">📄</span>Vertrag<b>${ohne?'keiner':'bis '+(S.season+(p.ct||1))}</b></div>
       <div title="Gehalt, das er etwa verlangt, pro Jahr"><span aria-hidden="true">💶</span>Gehalt<b>${fmt(geh)}</b></div>
       <div title="Würde er zu dir wechseln?">${gesicht(Object.assign({},p,{laune:wl[1]}),30)}Wechsel<b>${wl[0]}</b></div></div>
-    <div class="tm-aktion"><button type="button" class="go tm-gross" onclick="trAngebot(${p.id})"${aus?lzAusAlle('transfers','ausland'):lzAus('transfers')}>${ohne?'Zum Gespräch':verhandlungVon(p)&&verhandlungVon(p).einig&&verhandlungVon(p).einig.bis>=S.tag?'Zum Vertrag ›':'Angebot machen'}</button>
+    <div class="tm-aktion">${!will?'<button type="button" class="tm-gross" disabled>🚫 Will nicht wechseln</button>':`<button type="button" class="go tm-gross" onclick="trAngebot(${p.id})"${aus?lzAusAlle('transfers','ausland'):lzAus('transfers')}>${ohne?'Zum Gespräch':verhandlungVon(p)&&verhandlungVon(p).einig&&verhandlungVon(p).einig.bis>=S.tag?'Zum Vertrag ›':'Angebot machen'}</button>`}
       <button type="button" class="tm-beob" onclick="trMerken(${p.id})" aria-pressed="${merk}">👁 ${merk?'Beobachtet':'Beobachten'}</button>
       <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">ganze Spielerkarte ›</button></div>
     ${auftragFuer(p.id)?'<p class="dim" data-bleibt>Ein Scout sieht ihn sich gerade an.</p>':''}</div>`;}
@@ -420,8 +420,8 @@ V.transfer=()=>{if(TF.selW!==S)TF.sel=null; /* anderer Spielstand: keine alte Au
     <span class="tm-knoepfe"><button type="button" id="tf-merk" onclick="TF.merk=TF.merk?0:1;render()" aria-pressed="${!!TF.merk}">👁 Beobachtet <span class="tm-zahl">${merk.size}</span></button>${ang?`<button type="button" onclick="ereignisOeffnen('angebote')">Angebote <span class="tm-zahl">${ang}</span></button>`:''}${mine.length?`<button type="button" onclick="trDialog('liste')">Deine Transferliste (${mine.length})</button>`:''}${wk?`<button type="button" onclick="trDialog('wechsel')">Wechselwünsche</button>`:''}${bk?`<button type="button" onclick="trDialog('berater')">Berater</button>`:''}${sk?`<button type="button" onclick="trDialog('suche')">Suchauftrag</button>`:''}</span></div>`;
   const chip=(k,v,txt)=>`<button type="button" class="tm-chip" id="tf-${k}-${v}" data-tf-${k}="${v}" aria-pressed="${String(TF[k])===String(v)}" onclick="trFilter('${k}','${v}')">${txt}</button>`,fg=(wort,inhalt,kl='tm-chips')=>`<div class="tm-fg"><small>${wort}</small><div class="${kl}" role="group" aria-label="${wort}">${inhalt}</div></div>`;
   const filter=`<div class="tm-filter${TF.merk?' aus':''}">${fg('Position',[['TW','Tor'],['AB','Abwehr'],['MF','Mitte'],['ST','Sturm']].map(([v,x])=>chip('pos',v,x)).join(''),'tm-feld')}
-    ${fg('Preis',[[1,'bis 1 Mio'],[5,'bis 5 Mio'],[20,'bis 20 Mio']].map(([v,x])=>chip('max',v,x)).join(''))}${fg('Alter',[['jung','jung'],['beste','beste Jahre'],['alt','erfahren']].map(([v,x])=>chip('alt',v,x)).join(''))}
-    ${fg('Herkunft',[['1','1. Liga'],['2','2. Liga'],['3','3. Liga'],['a','Ausland'],['f','vereinslos']].map(([v,x])=>chip('lg',v,x)).join('')+`<button type="button" class="tm-chip" id="tf_list" aria-pressed="${!!TF.list}" onclick="TF.list=TF.list?0:1;TF.merk=0;render()">nur Transferliste</button>`)}
+    ${fg('Preis',chip('bez',1,'💰 bezahlbar')+[[1,'≤ 1 Mio'],[5,'≤ 5 Mio'],[20,'≤ 20 Mio']].map(([v,x])=>chip('max',v,x)).join(''))}${fg('Alter',[['jung','bis 21'],['beste','22–29'],['alt','ab 30']].map(([v,x])=>chip('alt',v,x)).join(''))}
+    ${fg('Herkunft',[['1','1. Liga'],['2','2. Liga'],['3','3. Liga'],['a','Ausland'],['f','vereinslos']].map(([v,x])=>chip('lg',v,x)).join('')+`<button type="button" class="tm-chip" id="tf_list" aria-pressed="${!!TF.list}" onclick="TF.list=TF.list?0:1;TF.merk=0;render()">auf der Liste</button>`)}
     ${aus&&!TF.merk?fg('Land',auslandGruppen().map(g=>chip('land',g,esc(gruppenName(g)))).join('')):''}</div>`;
   if((TF.sel==null||!PIX.get(TF.sel)||PIX.get(TF.sel).team===S.my)&&L.length){TF.sel=L[0].id;TF.selW=S;} /* nie leer (K35d N64) */
   const sortK=[['st','★ Stärke'],['preis','€ Preis'],['alter','Alter']].map(([v,x])=>`<button type="button" class="tm-chip" id="tf-sort-${v}" data-tf-sort="${v}" aria-pressed="${(TF.sort||'st')===v}" onclick="TF.sort='${v}';render()">${x}</button>`).join('');
@@ -435,7 +435,7 @@ V.transfer=()=>{if(TF.selW!==S)TF.sel=null; /* anderer Spielstand: keine alte Au
   return`<div class="tm-seite">${kopf}${filter}<div class="tm-schirm">${markt}<div class="tr-karte tm-akte-sp">${trAkte(TF.sel!=null&&PIX.get(TF.sel)&&PIX.get(TF.sel).team!==S.my?PIX.get(TF.sel):null,ref)}</div></div></div>`;};
 // Filter als Knöpfe: noch einmal klicken hebt die Wahl auf; ohne Ausland kein Land
 function trFilter(k,v){TF[k]=String(TF[k])===String(v)?'':k==='max'?+v:v;if(k==='lg'&&TF.lg!=='a')TF.land='';TF.merk=0;render();}
-function trReset(){Object.assign(TF,{pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',merk:0});render();}
+function trReset(){Object.assign(TF,{pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',merk:0,bez:''});render();}
 // Die ganze Spielerkarte als Fenster; trVertragZeigen springt dort zum Vertrag mit dem Spieler (Laufzeit #yrs)
 function trKarteGanz(id){if(PIX.get(id))ov(spielerHtml(id));}
 function trVertragZeigen(id){if(!PIX.get(id))return;ov(spielerHtml(id));if(typeof document==='undefined'||!document.getElementById)return;const y=document.getElementById('yrs'),c=y&&y.closest?y.closest('.card'):null;
@@ -461,7 +461,7 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
       <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${sym}</span>${trSportchef(from,E.art==='einig'?0.8:E.art==='aus'?-0.7:0,84)}</div><p class="zg-ziel">${esc(E.titel)}</p><p>${esc(E.text)}</p>
       ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
       <div class="zg-knoepfe">${E.art==='einig'?`<button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button><button onclick="closeOv()">Später</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
-  const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,lo=Math.max(st,rundeAb(F*0.5)),hi=Math.max(lo+st,rundeAb(F*1.3)),wert=clamp(rundeAb(konk?v.konk.amt:F*0.85),lo,hi);
+  const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,lo=Math.max(st,rundeAb(F*0.5)),hi=Math.max(lo+st,rundeAb(F*1.3)),wert=clamp(Math.max(rundeAb(konk?v.konk.amt:F*0.85),TG.letzt||0),lo,hi); /* nie unter dem eigenen letzten Gebot (T37.6) */
   const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:`${p.n}? Unter ${fmt(F)} geben wir ihn nicht her.`);
   ov(`<div class="phead"><h2>Angebot: ${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg tg">
     <div class="zg-tisch">${trSportchef(from,TG.laune,84)}<div><small>Sportchef ${esc(from.name)}</small><p class="zg-sagt">„${esc(satz)}“</p>
@@ -482,7 +482,7 @@ function trBieten(){const p=TG&&PIX.get(TG.pid);if(!p||typeof document==='undefi
   const h=trKaufHindernis(p);if(h){TG.erg={art:'aus',titel:'Geht nicht',text:h};trGespraechZeigen();return;}
   const g=document.getElementById('tg-fee'),fee=Math.round(+(g&&g.value)||0),raten=ratenGewaehlt(),F0=forderung(p),Fg=gehaltMitInteresse(p,wechselInteresse(p)),o=vtPaket(p,Fg,3,!from);
   if(t.cash<feeJetzt(fee)+o.hg){toast('Dafür reicht dein Kontostand nicht.');return;}
-  const r=kaufRunde(p,fee),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
+  TG.letzt=fee;const r=kaufRunde(p,fee),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
   if(!r.ok){if(v.pause>S.tag){TG.erg={art:'aus',titel:`${from.name} hat genug`,text:r.text};save();render();trGespraechZeigen();return;}
     if(!r.gegen){TG.erg={art:'aus',titel:'Kein Gespräch',text:r.text};save();render();trGespraechZeigen();return;}
     const spott=fee<F0*RTR.spott;TG.laune=clamp(TG.laune-(spott?0.6:fee>=F0*RTR.anstaendig?0.15:0.35),-1,1);
