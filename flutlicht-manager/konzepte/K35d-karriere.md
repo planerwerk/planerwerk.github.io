@@ -114,3 +114,22 @@ Stand: 3.12.2026, Claude, Kurzkonzept. Wunsch des Nutzers aus dem zweiten Test:
 
 - **Familie:** Partnerin oder Partner und Kinder sind nicht vorgesehen, das wäre ein eigenes Paket.
 - **Größere Wirkungen des Privatlebens:** Der Vorschlag hält die Wirkungen bewusst klein. Wenn du mehr willst, sag es.
+
+## 8. Umgesetzt (3.12.2026, popolupo, vorläufig)
+
+- **§6 Nr. 1 Nebenquests** (`js/karriere.js`): elf aus dem Pool, jeweils mit Person, Satz und Frist: Gewinn das Derby, Bleib im Plus, Gib dem Jungen eine Chance, Die Null muss stehen, Probier was Neues, Ruhe in der Kabine, Wir wollen feiern, Zeig’s denen zu Hause, Pokalnacht, Volle Hütte, Hol einen hoch, Komm zum Sponsorentag.
+  - Noch nicht dabei: „Verkauf mit Gewinn“, „Einer von uns“ und „Bleib cool“. Für sie fehlt eine saubere Stelle im Code (Verkaufsabschluss, Region, Antwortarten der Pressekonferenz); sie kommen später.
+  - Das Angebot kommt als Ereignisfenster „Nebenquest“ mit Gesicht und Satz, Belohnung als Symbole, „Machen wir“ und „Lieber nicht“.
+  - Höchstens zwei sind aktiv. Das nächste Angebot kommt frühestens nach 14 Tagen, das erste eine Woche nach dem Start. Ein Angebot verfällt nach 7 Tagen. Es kommen nur Quests, deren Bereich frei ist.
+  - Geprüft wird nach jedem eigenen Liga- und Pokalspiel, wöchentlich (Fristen, Kabine, Konto) und nach Mannschaftsausflug, Aufrücken und Sponsorentag.
+  - Geschafft gibt es eine Feier und die Belohnung (`RKR.quests.lohn`). Verpasst gibt es einen Satz der Person und leise Folgen (`RKR.quests.aus`).
+  - Zufall nur im eigenen Strom `nebenquest`.
+  - Trainerkarte: Symbol der Person mit „1/3“. Questfenster: Bildkarten unter der Hauptquest, auch ohne Lernstufen und bei Pro.
+- **§6 Nr. 2 Privatkonto und Gehalt:**
+  - `S.privat` startet mit 50.000 €.
+  - Am Monatsersten kommt das Nettogehalt (`S.tvt.geh` / 12 × 0,55) dazu, die Abfindung nach einer Entlassung netto.
+  - Prämien aus Quests rechnen in Monatsgehältern.
+  - Eine neue Lizenz bessert das Gehalt um 10 % nach. Die Karte „Neue Lizenz“ zeigt „Gehalt alt → neu“.
+  - Die Trainerkarte zeigt das Sparschwein mit dem Kontostand.
+  - Noch offen: Prämien für Saisonziel, Aufstieg und Titel (§4) und das Vermögen in der Saisonbilanz (§6 Nr. 4).
+- **Test** `tests/karriere.js`, Nr. 1 bis 5 (Privatkonto, eigener Strom, Annahme und Fortschritt, verpasst, Gehalt mit Lizenz). **Nicht gelaufen.**

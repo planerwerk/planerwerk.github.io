@@ -25,7 +25,7 @@ const transferSperreNaechste=()=>!!S.lzp&&S.lzp.sperre===S.season+1;
 const monatName=mo=>(typeof MONL!=='undefined'?MONL:MON)[(+mo+11)%12];
 
 // Täglich (ablauf.js taeglichLauf): am Monatsersten der Bericht, am 1. März die Lizenzprüfung, am 31. Mai der Nachweis
-function finanzenTag(d){const k=mmtt(d);if(k.slice(3)==='01'){finanzenMonat(d);kiInsolvenzPruefen();}if(S.phase==='play'&&k===RFP.lizenzTag){lizenzPruefung();kiLizenzPruefen(false);}if(k===RFP.nachweisTag){lizenzNachweis();kiLizenzPruefen(true);}} // Computer-Vereine seit K23g
+function finanzenTag(d){const k=mmtt(d);if(k.slice(3)==='01'){finanzenMonat(d);kiInsolvenzPruefen();privatMonat();}if(S.phase==='play'&&k===RFP.lizenzTag){lizenzPruefung();kiLizenzPruefen(false);}if(k===RFP.nachweisTag){lizenzNachweis();kiLizenzPruefen(true);}} // Computer-Vereine seit K23g
 // Reihenfolge: erst die Insolvenz (ein Schuldenschnitt gehört in den abgelaufenen Monat), dann der Bericht, dann der neue Stand, dann Tilgung und Raten (gehören in den neuen Monat).
 // k: Kreditflüsse des Monats (Aufnahme +, Tilgung −), getrennt von Einnahmen und Ausgaben (K23e).
 // ohneZahlungen: zum Saisonwechsel (der 1. Juli selbst läuft nie durch taeglich), Tilgung und Raten bucht dann finanzenSaisonstart in die neue Saison.

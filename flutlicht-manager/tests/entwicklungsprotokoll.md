@@ -290,6 +290,21 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d5 Teil 2a, Nebenquests und Privatkonto (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Neu:** `js/karriere.js` (`NQ`, `nqS`, `questSpiel`, `questWoche`, `questEreignis`, `nqAnnehmen`, `nqAblehnen`, `nqAngebotKarte`, `nqMini`, `nqListe`, `privatS`, `privatBuchen`, `privatMonat`, `monatNetto`, `privatMini`), in `index.html` nach `js/lizenz.js`. Regeln `REGELN.karriere` (`RKR`).
+- **Eingehängt in:**
+  - `ablauf.js`: Liga, Pokal, Woche.
+  - `finanzen.js`: Monatserster.
+  - `aktionen.js`: Mannschaftsausflug, Aufrücken.
+  - `werbung.js`: Sponsorentag.
+  - `vorstand.js`: Abfindung.
+  - `ereignisse.js`: Ereignis `nebenquest`.
+  - `kachelwand.js`: Trainerkarte.
+  - `lizenz.js`: Questfenster, Gehalt mit neuer Lizenz.
+  - `start.js`: Privatkonto beim Start.
+- **Neuer Test** `tests/karriere.js`. Stand in `konzepte/K35d-karriere.md` §8. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d7 Texte nach K35d-texte (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Ersetzungen aus §3 bis §6 in `daten/presse.js`, `daten/karten.js`, `daten/regeln.js` und 13 Dateien unter `js/`; Stand in `konzepte/K35d-texte.md` §9. `tests/abwerben.js` Nr. 6 vergleicht mit „Letzter Transfertag“.

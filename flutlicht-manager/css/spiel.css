@@ -980,3 +980,11 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ev-erg-l li.good{background:#e3f4e8}.ev-erg-l li.bad{background:#fbe3e3} /* Antwort auf eine Entscheidung (K35d N59) */
 .pk-wahl{display:grid;gap:4px;margin:8px 0}
 .pk-wahl>small{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)} /* Wahl als Knöpfe in der Spielerkarte (T37.7) */
+/* Nebenquests und Privatkonto (K35d-karriere) */
+.nq-minis{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nq-mini{font-size:11px;font-weight:900;background:var(--turf2);border:1px solid var(--rule);border-radius:8px;padding:0 5px}
+.tk-privat{font-weight:800}
+.nq-sym{display:inline-grid;place-items:center;line-height:1}
+.nq-zeile{margin:6px 0 0;font-size:14px}
+.nq-liste .qs-k small{color:var(--mist)}
+.lz-gehalt{font-size:16px}

@@ -246,7 +246,7 @@ function gehaltBuchen(bis){const v=trainerVertrag(),a=offeneStation(),d=Math.max
 function trainerAbfindung(){const V=RV.vertrag,v=trainerVertrag(),rest=Math.max(0,v.bis-S.season)+(S.phase==='play'?Math.max(0,1-S.tag/V.saisonTage):0);return Math.round(v.geh*rest*V.abfindung/V.runden)*V.runden;}
 // Entlassung und Rücktritt (vor S.fired): Gehalt bis heute, nach dem Saisonende bis zum Ende der Saison; bei einer Entlassung die Abfindung. vertragEnde gibt es für Spieler (vertraege.js, DN2)
 function trainerVertragEnde(entlassung){gehaltBuchen(S.phase==='play'?S.tag:RV.vertrag.saisonTage);if(!entlassung)return;const b=trainerAbfindung(),a=offeneStation();
-  if(a&&b){a.abf=b;news(`Abfindung laut Vertrag: ${fmt(b)}.`);}}
+  if(a&&b){a.abf=b;news(`Abfindung laut Vertrag: ${fmt(b)}.`);}if(b&&typeof privatBuchen==='function')privatBuchen(Math.round(b*RKR.privat.netto/100)*100,'Abfindung');} /* netto aufs Privatkonto (K35d-karriere §4) */
 // Saisonende (saison.js seasonEndLauf, nach der Prüfung auf Entlassung): Gehalt der Saison, dann verlängert der Vorstand einen auslaufenden Vertrag.
 // Entlassen: Gehalt und Abfindung stehen schon (trainerVertragEnde), nur die Saisonzeile bekommt das Gehalt.
 function vertragSaisonende(){const V=RV.vertrag,h=S.hist[S.hist.length-1],v=trainerVertrag();if(h&&h.s===S.season)h.geh=v.geh;if(S.fired)return;gehaltBuchen(V.saisonTage);if(v.bis>S.season)return;

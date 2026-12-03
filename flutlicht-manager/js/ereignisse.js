@@ -19,7 +19,7 @@ const EREIGNISSE=[
   ['lizenz','Neue Lizenz','stab',()=>lizenzKarte(),1,()=>S.lizenz.karte.stufe],['karten','Ereignis','post',()=>kartenKarte(),1,()=>evSig(S.karten.offen)],
   ['presse','Presse','presse',()=>S.pk||ifrOffen()?presseKarte():'',1,()=>S.pk?evSig([S.pk]):'ifr'],
   ['zielgespraech','Zielgespräch','vorstand',()=>zielgespraechKarte(),1],['zwischenbilanz','Zwischenbilanz','vorstand',()=>zwischenbilanzKarte(),1],['ultimatum','Ultimatum','vorstand',()=>ultimatumKarte(),1],
-  ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1,()=>evSig(S.gw)],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],
+  ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1,()=>evSig(S.gw)],['nebenquest','Nebenquest','kabine',()=>nqAngebotKarte(),1,()=>S.nq&&S.nq.angebot?S.nq.angebot.k+':'+S.nq.angebot.tag:''],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],
   ['werbung','Werbeangebote','sponsoren',()=>werbungAusstehend()&&frei('sponsor')?werbungAngebotsKarte():'',1,()=>Object.keys(S.werbOffers).sort().join(',')],
   ['angebote','Angebote','transfers',()=>angeboteKarte(),1,()=>evSig(S.offers)],['abwerben','Abwerbeversuch','transfers',()=>kiAbwerbenKarte(),1,()=>evSig([kiAbwOffen()])],
   ['deadline','Transferschluss','transfers',()=>deadlineKarte(),1],['pokallos','DFB-Pokal','pokal',()=>pokalLosKarte(),1],

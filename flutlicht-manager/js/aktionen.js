@@ -187,12 +187,12 @@ function gespraechUI(id){const th=document.getElementById('gthema'),ha=document.
   const r=gespraechFuehren(id,th.value,ha.value);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();
   if(!r.ok){const m=document.getElementById('gmsg');if(m)m.textContent=r.text;return;}openP(id);render();const m=document.getElementById('gmsg');if(m)m.textContent=r.text;}
 function mansAnsprache(art){if(!darf('ansprache'))return;const r=mannschaftsAnsprache(art);save();render();toast(r.text);}
-function teameventUI(){if(!darf('versprechen','kaderrolleOderVersprechen'))return;teameventLauf();save();render();}
+function teameventUI(){if(!darf('versprechen','kaderrolleOderVersprechen'))return;teameventLauf();questEreignis('teamevent');save();render();}
 // Jugendarbeit: Stufe 1–5 (bis K08 gebaut ist)
 function setJugend(l){if(!darf('jugend'))return;myT().youth=clamp(Math.round(+l)||1,1,5);save();render();}
 // Jugend (K08): aufrücken, aus der Jugend verkaufen, Pate zuweisen
 function jugendAufruecken(id){if(!darf('jugendkader'))return;const p=PIX.get(id),A=RJ.aufruecken;if(!istJugend(p)||!jugendKader().includes(p))return;if(p.age<A.ab){toast(`Aufrücken geht ab ${A.ab} Jahren.`);return;}
-  if(squad(S.my).length>=RM.kaderMax){toast(`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`);return;}jugendHoch(p);news(`Aus der Jugend: ${p.n} (${p.pos}, ${p.age}) rückt in den Profikader auf. Talent ${stars(p)}.`,'good');save();closeOv();render();}
+  if(squad(S.my).length>=RM.kaderMax){toast(`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`);return;}jugendHoch(p);questEreignis('jugendHoch');news(`Aus der Jugend: ${p.n} (${p.pos}, ${p.age}) rückt in den Profikader auf. Talent ${stars(p)}.`,'good');save();closeOv();render();}
 function jugendVerkaufen(id){if(!darf('jugendkader'))return;const p=PIX.get(id);if(!istJugend(p)||!jugendKader().includes(p)||p.age<RJ.verkauf.ab)return;if(!jugendVerkauf(p)){toast('Kein Profiverein zahlt für ihn.');return;}save();closeOv();render();}
 // Zweite Mannschaft (K08 §5.6): Budget, aus der Jugend hinschicken, zu den Profis holen, verkaufen
 function setZweite(l){if(!darf('zweite'))return;if(!hatZweite()||zweiteSim())return;myT().zws=clamp(Math.round(+l)||1,1,5);save();render();}

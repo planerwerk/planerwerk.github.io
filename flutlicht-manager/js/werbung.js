@@ -93,7 +93,7 @@ function sponsorenTag(k='gross'){if(!darf('sponsor','sponsorOderPreis'))return;c
   if(!S.sponsOffers&&!werbungAusstehend()){toast('Es sind keine Angebote offen.');return;}const kosten=sponsorTagKosten(k);money('Marketing',-kosten);
   const u=mitStrom(strom('sponsorentag',S.season),()=>R()),plus=St.plus[0]+u*(St.plus[1]-St.plus[0]),text=T.texte[Math.min(T.texte.length-1,Math.floor(u*T.texte.length))];
   const hoch=o=>{o.base=Math.round(o.base*(1+plus)/1000)*1000;if(o.win)o.win=Math.round(o.win*(1+plus)/1000)*1000;};(S.sponsOffers||[]).forEach(hoch);Object.values(S.werbOffers||{}).forEach(l=>l.forEach(hoch));
-  S.sponsorTag=S.season;S.sponsorTagErg={s:S.season,k,stufe:Math.min(T.texte.length-1,Math.floor(u*T.texte.length))};news(`${text} (${St.adj} Sponsorentag, ${fmt(kosten)})`,'good');save();render();}
+  S.sponsorTag=S.season;S.sponsorTagErg={s:S.season,k,stufe:Math.min(T.texte.length-1,Math.floor(u*T.texte.length))};news(`${text} (${St.adj} Sponsorentag, ${fmt(kosten)})`,'good');questEreignis('sponsortag');save();render();}
 // Nachverhandeln (K24e, 26.11.): Forderung +5 bis +20 % auf ein offenes, normales Angebot (nicht umstritten, keine Verlängerung). Verdeckter Spielraum je Saison,
 // Fläche und Firma im eigenen Strom, Rückzug je Runde ebenso: Neuladen bringt keinen neuen Wurf. Zusage heißt sofort unterschrieben.
 const werbListe=f=>f==='brust'?S.sponsOffers:(S.werbOffers||{})[f];

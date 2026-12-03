@@ -1435,6 +1435,16 @@ const REGELN={
     zonenVertrauen:[{von:0,bis:12,art:'bad',text:'Ultimatum, danach droht die Entlassung'},{von:12,bis:30,art:'warn',text:'Der Vorstand ist unzufrieden'},
       {von:55,bis:100,art:'good',text:'Der Vorstand ist zufrieden'}],
     ausverkauftAb:0.95               // ab diesem Anteil der Plätze gilt ein Heimspiel als (fast) ausverkauft
+  },
+  // Karriere (konzepte/K35d-karriere.md, W5d5 Teil 2, 3.12.2026, popolupo, alle Zahlen vorläufig, gehören in die Kalibrierung):
+  // quests: höchstens max aktiv, abstand Tage zwischen zwei Angeboten, erste frühestens erstAb Tage nach dem Start, ein Angebot verfällt nach angebotTage, voll: Auslastung für „Volle Hütte“.
+  // lohn je Quest (geld in Monatsgehältern netto aufs Privatkonto, vertrauen, ruf, fans, zh Zusammenhalt, verein € für den Verein), aus: leise Folgen, wenn sie verpasst wird.
+  // privat: Start des Privatkontos, netto Anteil des Gehalts, lizenzPlus Gehaltserhöhung je neuer Lizenz, buchMax Zeilen im Kontoauszug.
+  karriere:{
+    quests:{max:2,abstand:14,erstAb:7,angebotTage:7,voll:0.9,
+      lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000}},
+      aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
+    privat:{start:50000,netto:0.55,lizenzPlus:0.1,buchMax:30}
   }
 };
 
@@ -1446,4 +1456,4 @@ const REGELN={
   const frieren=o=>{if(!offen.has(o))Object.freeze(o);Object.values(o).forEach(v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v)&&!offen.has(v))frieren(v);else if(offen.has(v))Object.values(v).forEach(w=>{if(w&&typeof w==='object')frieren(w);});});};
   if(!(typeof globalThis!=='undefined'&&globalThis.__REGELN_OFFEN))frieren(REGELN);})();
 // Kurzformen für den Code
-const RW=REGELN.welt,RP=REGELN.spieler,RF=REGELN.finanzen,RM=REGELN.markt,RT=REGELN.training,RE=REGELN.engine,RV=REGELN.vorstand,RS=REGELN.saison,RB=REGELN.stadion,RK=REGELN.kalender,RU=REGELN.ui,RL=REGELN.live,RTA=REGELN.taktik,RSO=REGELN.sommer,RST=REGELN.stab,RD=REGELN.disziplin,RMD=REGELN.medizin,RWB=REGELN.wettbewerbe,RTS=REGELN.testspiele,RLA=REGELN.lager,RKA=REGELN.kabine,RGS=REGELN.gespraeche,RSC=REGELN.scouting,RLZ=REGELN.lizenz,RJ=REGELN.jugend,RZ=REGELN.zweite,RTR=REGELN.transfers,RVT=REGELN.vertraege,RBE=REGELN.berater,RLE=REGELN.leihe,RCV=REGELN.computer,RBZ=REGELN.beziehungen,RKT=REGELN.karten,RSTAT=REGELN.statistik,RVB=REGELN.vorbereitung,RAW=REGELN.abwerben,RFS=REGELN.fanstimmung,RPK=REGELN.presse,RTP=REGELN.trainerpool,RGR=REGELN.geruechte,RFP=REGELN.finanzplan,RMK=REGELN.marketing,REU=REGELN.europa;
+const RW=REGELN.welt,RP=REGELN.spieler,RF=REGELN.finanzen,RM=REGELN.markt,RT=REGELN.training,RE=REGELN.engine,RV=REGELN.vorstand,RS=REGELN.saison,RB=REGELN.stadion,RK=REGELN.kalender,RU=REGELN.ui,RL=REGELN.live,RTA=REGELN.taktik,RSO=REGELN.sommer,RST=REGELN.stab,RD=REGELN.disziplin,RMD=REGELN.medizin,RWB=REGELN.wettbewerbe,RTS=REGELN.testspiele,RLA=REGELN.lager,RKA=REGELN.kabine,RGS=REGELN.gespraeche,RSC=REGELN.scouting,RLZ=REGELN.lizenz,RJ=REGELN.jugend,RZ=REGELN.zweite,RTR=REGELN.transfers,RVT=REGELN.vertraege,RBE=REGELN.berater,RLE=REGELN.leihe,RCV=REGELN.computer,RBZ=REGELN.beziehungen,RKT=REGELN.karten,RSTAT=REGELN.statistik,RVB=REGELN.vorbereitung,RAW=REGELN.abwerben,RFS=REGELN.fanstimmung,RPK=REGELN.presse,RTP=REGELN.trainerpool,RGR=REGELN.geruechte,RFP=REGELN.finanzplan,RMK=REGELN.marketing,REU=REGELN.europa,RKR=REGELN.karriere;
