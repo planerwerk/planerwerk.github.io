@@ -60,3 +60,26 @@ with open(Z + 'szenen_video.jsonl', 'w', encoding='utf-8') as d:
         d.write(json.dumps({'id': i + '_video', 'seed': rnd.randint(1, 99999), 'bild': i + '.png',
                             'prompt': p + ', smooth gentle motion, flat 2D cartoon animation, thick dark navy outlines, no text, no logos'}, ensure_ascii=False) + '\n')
 print(len(S), len(V))
+
+# Runde 2 (3.12., Nutzer: „nur so wenige? warum nicht 1000?“): Fassungen je Szene. Magenta nur noch, wo Mannschaft oder Fans zu sehen sind
+# (Runde 1: auch Vorstand, Presse und Kiosk trugen magenta).
+TEAM = {'stadion_tag', 'stadion_nacht', 'fans_jubel', 'fans_choreo', 'fans_pfiffe', 'fans_auswaerts', 'kabine_panorama', 'kabine_ansprache', 'sieg_jubel',
+        'niederlage', 'unentschieden', 'tor', 'meisterschale', 'pokal', 'aufstieg', 'abstieg', 'training', 'neuzugang', 'mannschaftsbus'}
+DRAUSSEN = {'sieg_jubel', 'niederlage', 'unentschieden', 'tor', 'fans_jubel', 'fans_pfiffe', 'fans_choreo', 'training', 'aufstieg', 'mannschaftsbus', 'reporter_feld'}
+WETTER = ['on a sunny afternoon', 'at night under bright floodlights', 'in heavy rain', 'in light snow', 'at dusk with an orange sky']
+WINKEL = ['wide shot', 'medium shot', 'low angle shot', 'seen from high above', 'close-up on the faces']
+n = 0
+with open(Z + 'szenen2.jsonl', 'w', encoding='utf-8') as d:
+    d.write('# Szenen Runde 2: Fassungen nach Wetter und Blickwinkel (szenen_bauen.py). python comfy_stapel.py bild szenen2.jsonl\n')
+    for i, b, h, p in S:
+        k = i[6:]
+        wer = MAG if k in TEAM else 'everyone wears ordinary clothes in grey, blue and brown'
+        neg = NEG if k in TEAM else NEG + ', magenta clothes, pink clothes'
+        wetter = WETTER if k in DRAUSSEN else [None, None]
+        for w_i, w in enumerate(wetter):
+            for a_i, a in enumerate(WINKEL):
+                extra = ', '.join(x for x in (w, a) if x)
+                d.write(json.dumps({'id': f'{i}_{w_i + 1}{a_i + 1}', 'seed': rnd.randint(1, 99999), 'breite': b, 'hoehe': h,
+                                    'prompt': f'{p}, {extra}, {wer}, {STIL}', 'negativ': neg}, ensure_ascii=False) + '\n')
+                n += 1
+print('Runde 2:', n)
