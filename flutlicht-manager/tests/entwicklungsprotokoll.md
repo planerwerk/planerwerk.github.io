@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: W5d11 Nachwuchs später (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/kachelwand.js`: Kachel mit `spaet`, `kwSichtbar` (Wand und Schnellwahl), `kwNeu` mit „Neu!“, `S.kwNeu` beim Öffnen. Die UI-Tests öffnen eine nicht sichtbare Kachel über `kachelOeffnen`. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d10 Stadion als Bild mit Bauantrag (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/ansichten.js`: `V.stadion` neu (`STF`, `bauKarte`, `stadionPlan(t,klick,ohneBau)` mit anklickbaren Teilen und Kran, `gelaendePlan`, `bauFortschritt`, `bauNachher`, `bauKennzahl`, `bauAntrag`, `bauBestaetigen`, `baFakt`). `js/stadion.js`: `anlagenKarte` entfernt.

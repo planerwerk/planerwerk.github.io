@@ -48,7 +48,7 @@ const KACHELWAND=[
     {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
     {id:'medizin',name:'Medizin',tab:'aerzte',ber:['verletzte','medizin']}, /* eigene Seiten Ärzte, Nachwuchs, Fans seit W5h3 */
-    {id:'nachwuchs',name:'Nachwuchs',tab:'nachwuchs',ber:['jugend','jugendkader','zweite','zweitekader']}]],
+    {id:'nachwuchs',name:'Nachwuchs',tab:'nachwuchs',ber:['jugend','jugendkader','zweite','zweitekader'],spaet:1}]], /* braucht man am Anfang nicht (K35d N69): kwSichtbar */
   ['Spielbetrieb','g-spiel',[
     {id:'tabelle',name:'Tabelle',tab:'tabelle'},
     {id:'spielplan',name:'Spielplan',tab:'spielplan'},
@@ -70,6 +70,11 @@ const KACHELWAND=[
     {id:'post',name:'Post',tab:'post'}]]
 ];
 const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)));
+// Kacheln, die man am Anfang nicht braucht (spaet, K35d W5d11, N69, 3.12.2026, popolupo, vorläufig): Mit Lernstufen erscheinen sie erst, wenn ihr Bereich frei ist
+// (später schaltet eine Quest sie frei, W5d5), dann mit „Neu!“, bis du sie öffnest (S.kwNeu). Ohne Lernstufen stehen sie am Ende der Wand.
+const kwLz=()=>!!(S&&S.lizenz&&S.lizenz.an);
+const kwNeu=k=>!!k.spaet&&kwLz()&&!(S.kwNeu&&S.kwNeu[k.id]);
+function kwSichtbar(){const l=kwKacheln().filter(k=>(!k.nurWenn||k.nurWenn())&&!(k.spaet&&kwLz()&&kwSperre(k)));return kwLz()?l:[...l.filter(k=>!k.spaet),...l.filter(k=>k.spaet)];}
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
 function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an||!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
 // Zahl am Rand der Kachel: etwas wartet auf dich
@@ -87,7 +92,7 @@ const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.po
 function postGelesen(){if(S&&S.postGesehen!==(S.newsZ||0)){S.postGesehen=S.newsZ||0;save();}} /* gemerkt auch nach dem Neuladen (Testprotokoll T32.2) */
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 // Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Trainerstab.`);return;}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Trainerstab.`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['kader','aufstellung','taktik','training','kabine','medizin','nachwuchs','presse','vorstand']; /* stab vorerst ohne Bild: die Trainer wirkten wie mit gelben Boxhandschuhen (K35c N40), bis ein neues erzeugt ist */
@@ -97,8 +102,8 @@ function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Le
   // ohne Legende der Farbgruppen (K35c W5c3, N8); Transferfenster als Band an der Kachel Transfers (N11)
   const fe=typeof fensterEnde==='function'?fensterEnde(S.tag):null;
   return`<section class="wand${klein?' klein':''}${mitBildern(klein)?' mitbild':''}" aria-label="Kachelwand: alle Bereiche deines Vereins">
-  <div class="bks">${kwKacheln().filter(k=>!k.nurWenn||k.nurWenn()).map(k=>{const ab=kwSperre(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
-    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}, bis dahin macht es der Trainerstab`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}</button>`;}).join('')}</div></section>`;}
+  <div class="bks">${kwSichtbar().map(k=>{const ab=kwSperre(k),neu=kwNeu(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
+    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}, bis dahin macht es der Trainerstab`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}${neu?', neu':''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}${neu?'<span class="kneu" aria-hidden="true">Neu!</span>':''}</button>`;}).join('')}</div></section>`;}
 // Symbole der Lizenzaufgaben auf der Trainerkarte (K35d N63: nur noch die nächste Lizenz, ohne Liste)
 const AUFGABE_ICON={startelf:'👕',liveBisEnde:'📺',wechsel:'🔁',ordnung:'📋',stil:'🎯',vorlage:'🏃',zuruf:'📣',gespraechOderTransfer:'💬',rolleOderSchuetze:'🥅',lernziel:'📚',sommerplan:'☀️',
   vertragOderStab:'✍️',kaderrolleOderVersprechen:'🤝',sportgericht:'⚖️',medizin:'💉',sponsorOderPreis:'💰'};
@@ -117,7 +122,7 @@ function trainerKarte(){const L=S.lizenz,an=L&&L.an,lz=an?lizenzName(L.stufe):'o
     weg=`<span class="lz-quest" title="${esc(`Für die ${lizenzName(st.naechste)}: ${erl} von ${st.A.noetig} Aufgaben, frei wählbar aus ${st.liste.length}${rest?`, dazu noch ${rest} Pflichtspiele`:''}`)}"><b>Ziel: ${esc(lizenzName(st.naechste))}</b>${st.liste.map(x=>`<span class="lz-i${x.ok?' ok':''}" role="img" aria-label="${esc(x.name)}${x.ok?', erledigt':', offen'}" title="${esc(x.name)}">${ic(x.k)}</span>`).join('')}<small>${erl}/${st.A.noetig}${rest?` · ⚽ ${rest}`:''}</small></span>`;}}
   return`<button type="button" class="trainer" onclick="showLizenz()" aria-label="Trainer ${esc(S.mgr)}, ${esc(lz)}: Lizenz und Lernstufen ansehen">${gesicht({n:S.mgr,nat:'GER',age:45,team:S.my,gs:S.mgrGs||0},78)}<b>${esc(S.mgr)}</b><small>${esc(lz)}</small>${weg}<small>${jahre===1?'erste Saison':jahre+'. Saison als Trainer'}</small></button>`;}
 // Kopf jeder Ansicht außer dem Büro: zurück ins Büro, Name der Ansicht, Schnellwahl mit kleinen Bildern (ab 900 Pixel Breite)
-function ansichtKopf(){const erste=new Map();kwKacheln().forEach(k=>{if(k.tab!=='buero'&&!k.anker&&!erste.has(k.tab))erste.set(k.tab,k);});
+function ansichtKopf(){const erste=new Map();kwSichtbar().forEach(k=>{if(k.tab!=='buero'&&!k.anker&&!erste.has(k.tab))erste.set(k.tab,k);});
   return`<div class="akopf"><button type="button" class="zurueck" onclick="tab('buero')">◀ Büro</button><h1>${esc((TABS.find(([k])=>k===TAB)||[])[1]||'')}</h1>
   <nav class="schnell" aria-label="Schnellwahl">${[...erste.values()].map(k=>`<button type="button" class="${k.kl}${kwSperre(k)?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')" aria-label="${esc(k.name)}${kwSperre(k)?`, kommt mit der ${esc(lizenzName(kwSperre(k)))}`:''}"${kwSperre(k)?' aria-disabled="true"':''} title="${esc(k.name)}"${TAB===k.tab?' aria-current="page"':''}>${bild(k.id)}</button>`).join('')}<button type="button" class="g-spiel" data-nav="kalender" onclick="tab('kalender')" aria-label="Kalender" title="Kalender"${TAB==='kalender'?' aria-current="page"':''}>${bild('kalender')}</button></nav></div>`;}
 // Zur Karte springen, deren Überschrift mit einem der Anfänge beginnt (in dieser Reihenfolge), als ganzes Wort: „Fans“ trifft nicht „Fanshop“. Nur Karten,

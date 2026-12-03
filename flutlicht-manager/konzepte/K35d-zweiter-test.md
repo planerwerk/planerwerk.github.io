@@ -254,6 +254,8 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 - Bauantrag (N73) statt sofort bauen: vorher und nachher als Bild mit Zahl, Kosten gegen den Kontostand als Balken, Bauzeit mit Monat, laufende Kosten, was während des Baus fehlt (Tribüne: 3.000 Plätze), Wirkung; Zuschuss der Stadt und Verzögerung in einem Satz. „Bauen lassen“ oder „Doch nicht“, danach ein Ergebnis mit Kran, Baubeginn und Fertigstellung. Jeder Bau geht über dieses Fenster, die alte Anlagen-Karte mit direkten Knöpfen ist weg.
 - Abriss kennt das Modell nicht, der Punkt fehlt (wie im Konzept vorgesehen).
 
+✅ **3.12., W5d11 Nachwuchs später (N69)** (vorläufig): Mit Lernstufen fehlt die Kachel Nachwuchs auf der Wand und in der Schnellwahl, bis ihr Bereich frei ist. Dann erscheint sie mit „Neu!“, bis du sie öffnest (`S.kwNeu`). Sobald es Quests gibt (W5d5), schaltet eine Quest sie frei. Ohne Lernstufen steht sie am Ende der Wand.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).
