@@ -24,8 +24,8 @@ const REGELN={
     schrift:{schluessel:'flutlicht-schrift',standard:'schlicht',stufen:{schlicht:'Schlicht (Nunito)',kraeftig:'Kräftig (Lilita One)'}}, // Überschriften, Wunsch des Nutzers „eventuell nicht fett“ (vorläufig schlicht)
     groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
-    gesichtBilder:true,
-    szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,dauer:3200}, // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar)              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
+    gesichtBilder:true,              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
+    szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,dauer:3200}, // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar)
     kachelbild:{schluessel:'flutlicht-kachelbild',standard:'zeichnung',stufen:{zeichnung:'Zeichnungen',bild:'Bilder'}}, // W5e13: Bilder auf den Kacheln (bilder/LIESMICH.md); Standard Zeichnung, bis alle Kacheln ein Bild haben (vorläufig)
     echteWappen:true,                // echte Vereinswappen aus bilder/wappen (daten/wappen.js), Wunsch des Nutzers 1.12.2026, nur private Alpha; false: erzeugte Wappen
     wappenSchluessel:'flutlicht-wappen', // eigene Wappen (K39 §3.1, W5e2): nur im Browser, nie im Spielstand

@@ -8,7 +8,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=6;ret
 
 // Liste wie aus gesichter_webp.py (Namen wie gesichter_bauen.py): alle Schlüssel der Welt mit einer Fassung je 15 Spieler (höchstens 8)
 function liste(ev,S){const z={};for(const p of S.pl){if(p.team==null||p.team<0||!p.pos)continue;const k=ev('gesichtSchluessel')(ev('gesichtMerkmale')(p));z[k]=(z[k]||0)+1;}
-  const G=ev('GESICHTER');G.sp={};for(const k in z)G.sp[k]=Array.from({length:Math.min(8,Math.ceil(z[k]/15))},(_,i)=>i+1);
+  const G=ev('GESICHTER');G.sp={};G.st={}; /* einfache Bilder wie aus ComfyUI (Prüfung ID4) */for(const k in z)G.sp[k]=Array.from({length:Math.min(8,Math.ceil(z[k]/15))},(_,i)=>i+1);
   G.tr=[];for(const g of ['w','m'])for(const a of [35,45,55,65])for(let h=1;h<=5;h++)G.tr.push([`tr_${g}_h${h}_a${a}_jacke_v1`,g,a,h,'','jacke'],[`tr_${g}_h${h}_a${a}_anzug_v1`,g,a,h,'','anzug']);
   G.tr.push(['tr_m_ostasien_a45_jacke','m',45,1,'ostasien','jacke']); // Nachtrag: nur für Herkunft Ostasien
   return G;}
@@ -24,16 +24,18 @@ function liste(ev,S){const z={};for(const p of S.pl){if(p.team==null||p.team<0||
 // 2. Das Bild: SVG mit Vereinsfarbe, Kragen und den vier Feldern; ohne Liste das gezeichnete Gesicht
 {const {F,S,ev}=welt();const p=S.pl.find(q=>q.team===S.my&&q.pos);const vorher=F.gesicht(p,56);liste(ev,S);const nachher=F.gesicht(p,56);
   pruef(!vorher.includes('gsb')&&vorher.includes('viewBox="0 0 100 120"'),'Ohne Bilder: gezeichnetes Gesicht');
-  pruef(nachher.includes('class="gs gsb"')&&nachher.includes(`fill="${S.teams[S.my].col}"`)&&nachher.includes('x="-512"')&&nachher.includes('x="-768"'),'Mit Bildern: SVG mit Vereinsfarbe und Masken');
+  pruef(nachher.includes('class="gs gsb"')&&nachher.includes(`flood-color="${S.teams[S.my].col}"`)&&nachher.includes('<filter'),'Mit einfachen Bildern: SVG mit Filter in der Vereinsfarbe');
+  const id=(/href="bilder\/gesichter\/([^"]+)\.webp"/.exec(nachher)||[])[1];ev('GESICHTER').st[id]=1;const streifen=F.gesicht(p,56);
+  pruef(!!id&&streifen.includes(`fill="${S.teams[S.my].col}"`)&&streifen.includes('x="-512"')&&streifen.includes('x="-768"'),'Mit Streifen (gesichter_webp.py): Vereinsfarbe und Masken',id);
   ev('REGELN').darstellung.gesichtBilder=false;pruef(!F.gesicht(p,56).includes('gsb'),'Schalter aus: wieder gezeichnet');ev('REGELN').darstellung.gesichtBilder=true;}
 
 // 3. Trainer und Stab: gleiche Haut, gleiches Geschlecht, Anzug für den Präsidenten
 {const {F,S,ev}=welt(),G=liste(ev,S);const m=ev('gesichtMerkmale'),T=F.gesichtTrainerId;
   const co={n:'Test Co',nat:'GER',age:44,team:S.my},pr={n:'Test Praes',nat:'GER',age:58,team:S.my,anzug:1},fr={n:'Test Frau',nat:'GER',age:36,team:S.my,w:1};
   const a=T(co),b=T(pr),c=T(fr),h=x=>+/_h(\d)/.exec(x)[1];
-  pruef(a&&a.startsWith('tr_m_h')&&a.includes('_a45_')&&h(a)===m(co).h,'Co-Trainer: Mann, 45, gleiche Haut, nicht der Nachtrag Ostasien',a);
+  pruef(a&&a.startsWith('tr_m_h')&&/_a(35|45|55)_/.test(a)&&h(a)===m(co).h,'Co-Trainer: Mann, ähnliches Alter, gleiche Haut, nicht der Nachtrag Ostasien',a); /* Haare zählen mit, darum ±10 Jahre (Prüfung ID4) */
   pruef(b&&b.includes('_anzug'),'Präsident im Anzug',b);
-  pruef(c&&c.startsWith('tr_w_')&&c.includes('_a35_'),'Frau bekommt ein Frauengesicht',c);
+  pruef(c&&c.startsWith('tr_w_')&&/_a(35|45)_/.test(c),'Frau bekommt ein Frauengesicht',c);
   pruef(T({n:'Test Japan',nat:'JPN',age:45,team:S.my})==='tr_m_ostasien_a45_jacke','Herkunft Ostasien nimmt den Nachtrag');}
 
 // 4. Kein Einfluss auf das Spiel: Zufallsstand vor und nach vielen Gesichtern gleich

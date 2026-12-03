@@ -121,15 +121,15 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   // Was der Trainerstab beim Start schon erledigt hat (Werbeverträge, Sponsor), kommt gesammelt als eine Meldung mit Liste; doppelte Sponsormeldungen fallen weg.
   const stabL=S.news.splice(0).map(x=>x.t).reverse(),firma=t=>(/:\s*([^:(]+?)\.?$/.exec(t)||[])[1];
   const stabListe=stabL.filter((t,i)=>{const f=firma(t);return!f||!stabL.some((u,j)=>j!==i&&u.length>t.length&&u.includes(f));});
-  S.newsZ=0;const co=(stabVon(id,'co')[0]||{}).n;
+  S.newsZ=0;const coX=stabVon(id,'co')[0]||{},co=coX.n,coR=coX.w?'Co-Trainerin':'Co-Trainer'; /* Co-Trainerin (Prüfung ID12) */
   // Seit K35d (N53, N54, N57): Der Präsident begrüßt dich im Gespräch und nennt nur ungefähr, was er erwartet; das Ziel kommt im Zielgespräch. Der Co-Trainer stellt sich vor.
   // Danach die Frage nach der Tour zum Mitmachen (js/tour.js). Vor dem Start ist nichts unterschrieben (N56).
   const pn=praesidentName(myT()),grob=ERWARTUNG_GROB[zielKurz(myT().lg,S.target,(VEREINE[id]||{}).vor)]||'eine ordentliche Saison';
   const dialog=[{sagt:`Willkommen bei ${myT().name}, ${name}! Schön, dass Sie da sind.`,antworten:[['Danke, ich freue mich riesig.',1,'Das hört man gern. Die Fans auch.'],['Lassen Sie uns gleich anfangen.',0,'Tatkräftig, so mag ich das.'],['Mal sehen, was hier geht.',-1,'Etwas mehr Feuer hätte ich mir schon gewünscht.']]},
     {sagt:`Wir erwarten${grob.startsWith('dass')?',':''} ${grob}. Über das genaue Ziel reden wir in den nächsten Tagen.`,antworten:[['Das bekommen wir hin.',1,'Genau das will ich hören.'],['Ich will mehr erreichen.',0,'Ehrgeiz! Darüber reden wir beim Zielgespräch.'],['Das wird schwer.',-1,'Dafür haben wir Sie geholt.']]}];
   if(stabListe.length)news(`Der Trainerstab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
-  news(`Co-Trainer${co?' '+co:''}: Schön, dass du da bist, Boss!`);news(`Präsident ${pn} begrüßt dich. Über das genaue Saisonziel will er in den nächsten Tagen reden.`,'good');
-  S.auf=[{von:'vorstand',titel:`Präsident ${pn}`,dialog,laune:0.4},{von:'co',co:1,titel:`Dein Co-Trainer${co?' '+co:''}`,t:'Hey Boss, schön, dass du da bist! Ich hab mich schon um die Trainingspläne für die Vorbereitung gekümmert.'},
+  news(`${coR}${co?' '+co:''}: Schön, dass du da bist, Boss!`);news(`Präsident ${pn} begrüßt dich. Über das genaue Saisonziel will er in den nächsten Tagen reden.`,'good');
+  S.auf=[{von:'vorstand',titel:`Präsident ${pn}`,dialog,laune:0.4},{von:'co',co:1,titel:`${coX.w?'Deine':'Dein'} ${coR}${co?' '+co:''}`,t:'Hey Boss, schön, dass du da bist! Ich hab mich schon um die Trainingspläne für die Vorbereitung gekümmert.'},
     ...(stabListe.length?[{von:'stab',titel:'Der Trainerstab hat schon erledigt',liste:stabListe}]:[]),
     {von:'co',frage:1,titel:'Kurze Tour?',t:'Soll ich dir alles zeigen? Du klickst selbst, ich sag dir wohin. Du kannst jederzeit aufhören.'}];S.aufN=S.auf.length;
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */

@@ -3784,3 +3784,25 @@ Bereich 791d8b7..0923414, dazu b04fc1b und die Gesichter in fbd7a84. Ohne Befund
 | IC10 | Niedrig: Stadion-Beschriftung mit angenommener Auslastung. | ✅ behoben: nur mit echtem Schnitt |
 | IC11 | Niedrig: Grau fiel auf Hellbraun zurück. | ✅ behoben im Spiel: erst jede Frisur mit derselben Haarfarbe. Vorschlag an Claude: in `gesichter_bauen.py` das Grundraster mit `range(7)`, dann gibt es auch „grau, kurz“ |
 | IC12 | Niedrig: ungenutztes Muster, viele Fan-Kreise bei jedem Zeichnen, Halbzeit überlappt auf schmalen Fenstern. | ✅ behoben: Muster weg, Fans zwischengespeichert, Halbzeit untereinander unter 700 px |
+
+## ID. Prüfung der Szenen, der IC-Korrekturen und des Farbfilters für einfache Bilder (3. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Bereich fbd7a84..dcc9634. Ohne Befund: keine doppelten Namen, kein Spielzufall in Szenen und Gesichtern, `stabNeu` würfelt wie vorher (seed bleibt), die Tastenabfrage greift nur bei offener Szene, Szenen stapeln sich nicht, alte Spielstände, ids und Filter gültig, die Tabelle der Trainerhaare passt zu den Prompts.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| ID1 | Mittel: Beim Anpfiff lief die Uhr unter der Szene weiter (bei „sehr schnell“ fast 30 Minuten). | ✅ behoben: Einlauf und Uhr starten, wenn die Szene zu ist (`danach`) |
+| ID2 | Mittel: Die Szene zur Entlassung kam bei jedem Häkchen „Trainerteam mitnehmen“ wieder. | ✅ behoben: einmal je Tag |
+| ID3 | Mittel: Die Python-Skripte schrieben kein `st`, ihre Streifen wären als einfache Bilder gezeigt worden. | ✅ behoben: beide schreiben `st`; eine Liste ohne `st` gilt als Streifen |
+| ID4 | Mittel (Test): `tests/gesichter-bild.js` erwartete Streifen. | ✅ behoben: einfache Bilder und Streifen getrennt geprüft, Alter ±10 Jahre |
+| ID5 | Niedrig: Zähler in den Masken-ids machten jeden Fensterinhalt „neu“ (Fokus, Flackern, Meldung). | ✅ behoben: Vergleich ohne Zähler (`htmlOhneNr`) |
+| ID6 | Niedrig: Szenen verdeckten Konfetti und die Lampe der Entlassung. | ✅ behoben: sie kommen nach der Szene |
+| ID7 | Niedrig: verlorene Relegation ohne Abstiegsszene, Rückspiel nach Einzelergebnis. | ✅ behoben |
+| ID8 | Niedrig: Fokus nach der Szene weg. | ✅ behoben: kommt zurück |
+| ID9 | Niedrig: Fehler in Szenen hätten Konferenz oder Live-Spiel ohne „Weiter“ gelassen. | ✅ behoben: Szenen fangen jeden Fehler ab, neuer Job zeigt die Szene am Ende |
+| ID10 | Niedrig: Szenen liefen im Simulator, Playwright hätte auf das Vollbild gewartet. | ✅ behoben: nur im echten Browser und nicht unter Testautomatik |
+| ID11 | Niedrig: Die Farbmaske fing auch Rot, Blau und Lippen. | ✅ behoben: rot und blau müssen beide über grün liegen, auch in den Python-Skripten |
+| ID12 | Niedrig: Reste beim Stab (Texte, Cheftrainerin mit Männergesicht, Bart bei Frauen). | ✅ behoben |
+| ID13 | Niedrig: Auswärtsspiel ohne Szene. | ✅ behoben: Heimspiel Stadion, auswärts der Bus |
+| ID14 | Niedrig: Rückfall mit gleicher Haarfarbe alphabetisch (Afro vor kurz). | ✅ behoben: nach Nähe der Frisur |
+| ID15 | Niedrig: Kommentar in regeln.js an falscher Zeile, `w:0` gespeichert. | ✅ behoben |

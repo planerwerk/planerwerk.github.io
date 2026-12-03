@@ -8,44 +8,55 @@ const RSZ=()=>REGELN.darstellung.szenen;
 let SZ_NR=0; // eindeutige ids der Masken (wie Prüfung IC9)
 function szenenLesen(){const D=RSZ();return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
 function szenenSetzen(v){const D=RSZ();if(!D.stufen[v])return;try{localStorage.setItem(D.schluessel,v);}catch(e){}if(v==='aus')szeneWeg();if(S)render();}
-const szenenDa=()=>typeof SZENEN!=='undefined'&&!!SZENEN&&!!SZENEN.v&&szenenLesen()==='an';
+const szenenDa=()=>typeof SZENEN!=='undefined'&&!!SZENEN&&!!SZENEN.v&&szenenLesen()==='an'&&!(typeof navigator!=='undefined'&&navigator.webdriver); /* unter Testautomatik (Playwright) keine Vollbilder, die Klicks abfangen (Prüfung ID10) */
 // Welche Fassung: fest je Tag und Anlass (Wetter und Blickwinkel aus szenen2), ohne Spielzufall
 function szeneId(name,wahl){if(!szenenDa())return null;const v=SZENEN.v[name];if(!v||!v.length)return null;
   const i=hash32(['szene',S?S.seed:0,S?S.season:0,S?S.tag:0,name,wahl||''].join('|'))%v.length;return v[i]?`${name}_${v[i]}`:name;}
 // Das Bild als SVG: Vereinsfarbe unter der Maske, darüber Schatten und Bild
 function szeneSvg(name,id,farbe,klasse){const[w,h]=(SZENEN.gr&&SZENEN.gr[name])||[1280,720],src=`${SZENEN.pfad||'bilder/szenen/'}${id}.webp`,mid='szm-'+id+'-'+(++SZ_NR),
     bild=y=>`<image href="${src}" x="0" y="${y}" width="${w}" height="${h*3}" preserveAspectRatio="none"/>`;
-  if(!(SZENEN.st&&SZENEN.st[id]))return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${gesichtFilter(mid,farbe)}</defs><image href="${src}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" filter="url(#${mid})"/></svg>`; /* einfaches Bild aus ComfyUI, Filter wie bei den Gesichtern */
+  if(SZENEN.st&&!SZENEN.st[id])return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${gesichtFilter(mid,farbe)}</defs><image href="${src}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" filter="url(#${mid})"/></svg>`; /* einfaches Bild aus ComfyUI, Filter wie bei den Gesichtern */
   return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="${mid}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${bild(-2*h)}</mask></defs><rect width="${w}" height="${h}" fill="${farbe}" mask="url(#${mid})"/>${bild(-h)}${bild(0)}</svg>`;}
 const szeneFarbe=()=>S&&S.my!=null&&S.teams&&S.teams[S.my]?S.teams[S.my].col:'#2e9e57';
 // Kopfbild in einer Ansicht (Fans nach Stimmung, Pressekonferenz, Halbzeit): leer, wenn es das Bild nicht gibt
 function szeneKopf(name,klasse,wahl){const id=szeneId(name,wahl);return id?szeneSvg(name,id,szeneFarbe(),klasse||'sz-kopf'):'';}
-// Vollbild mit Überblendung. o: art 'zoom' | 'blitz' | 'schwenk', dauer in ms, karte (HTML rechts, etwa auf dem Bildschirm im Nachrichtenstudio), text, immer (ohne Wochenregel)
-let SZ_T=null;
-function szeneZeigen(name,o={}){if(typeof document==='undefined'||!document.body||!document.body.appendChild)return false;const id=szeneId(name,o.wahl);if(!id||!S)return false;
+// Vollbild mit Überblendung. o: art 'zoom' | 'blitz' | 'schwenk', dauer in ms, karte (HTML rechts, etwa auf dem Bildschirm im Nachrichtenstudio), text, immer (ohne Wochenregel),
+// danach (wird einmal aufgerufen, wenn die Szene zu ist, etwa der Anpfiff des Live-Spiels, Prüfung ID1). Gibt true zurück, wenn die Szene kommt.
+// Nur im echten Browser (nicht im Simulator, ID10), nie eine Ausnahme nach außen (ID9), der Fokus kommt danach zurück (ID8).
+let SZ_T=null,SZ_DANACH=null,SZ_FOKUS=null;
+function szeneZeigen(name,o={}){try{return szeneZeigenLauf(name,o);}catch(e){if(typeof console!=='undefined')console.error(e);return false;}}
+function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLElement==='undefined'||!document.body||!document.body.appendChild)return false;const id=szeneId(name,o.wahl);if(!id||!S)return false;
   if(!o.immer){const W=S.szW||(S.szW={}),heute=absTag(S.tag);if(W[name]!=null&&heute-W[name]<RSZ().proWoche)return false;W[name]=heute;}
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
   el.className=`sz sz-${o.art||'zoom'}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
   el.innerHTML=`${szeneSvg(name,id,o.farbe||szeneFarbe(),'sz-bild')}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
-  el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,o.dauer||RSZ().dauer);
+  const vorher=SZ_DANACH;SZ_DANACH=null;if(vorher)vorher(); /* eine noch offene Szene ist damit zu Ende */
+  if(!SZ_FOKUS||!SZ_FOKUS.isConnected)SZ_FOKUS=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
+  el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;
   const b=document.getElementById('sz-weiter');if(b&&b.focus)b.focus();return true;}
-function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='undefined'&&document.getElementById('szene');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}}
+function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='undefined'&&document.getElementById('szene');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}
+  const f=SZ_FOKUS;SZ_FOKUS=null;if(f&&f.isConnected&&f.focus)try{f.focus();}catch(e){}
+  const d=SZ_DANACH;SZ_DANACH=null;if(d)try{d();}catch(e){if(typeof console!=='undefined')console.error(e);}}
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const el=document.getElementById('szene');
   if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}},true);
 // Anlässe (K35d §8, Tabelle)
 // Abpfiff: Sieg, Unentschieden oder Niederlage, drei Sekunden, danach das Ergebnis darunter
 function szeneAbpfiff(sieg,remis){return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
-function szeneAbpfiffSpiel(m){if(!m||!S)return;const s=m.h===S.my?0:m.a===S.my?1:-1;if(s<0)return;const w=m.pen?winner(m)===S.my:null,t=s?[m.ag,m.hg]:[m.hg,m.ag];
-  szeneAbpfiff(w!=null?w:t[0]>t[1],w==null&&t[0]===t[1]);}
+// Live: wie abpfiffSequenz (Elfmeterschießen, im Rückspiel das Gesamtergebnis G.o.agg, Prüfung ID7)
+function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];return szeneAbpfiff(d>0,d===0);}catch(e){return false;}}
+function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.my?1:-1;if(s<0)return;const w=m.pen?winner(m)===S.my:null,t=s?[m.ag,m.hg]:[m.hg,m.ag];
+  szeneAbpfiff(w!=null?w:t[0]>t[1],w==null&&t[0]===t[1]);}catch(e){}}
 // Saisonende: Meister, Pokal, Aufstieg, Abstieg (die größte Nachricht zuerst)
-function szeneSaison(sm){if(!sm||!S||S.fired)return;const me=S.my;
-  const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me));
+function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
+  const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me))||(sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me); /* auch die verlorene Relegation (Prüfung ID7) */
   const k=sm.champ===me?['szene_meisterschale','Meister!']:sm.cup===me?['szene_pokal','Pokalsieger!']:auf?['szene_aufstieg','Aufstieg!']:ab?['szene_abstieg','Abgestiegen']:null;
-  if(k)szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true});}
-// Anpfiff im eigenen Stadion (Live-Spiel, kein Testspiel, nur Heimspiele): Stadion bei Tag oder Nacht nach der Anstoßzeit, sonst der Mannschaftsbus
-function szeneAnpfiff(G){if(!G||!S||(G.o&&G.o.test))return false;if(G.hid!==S.my)return false;
+  return k?szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true,danach}):false;}
+// Anpfiff im Live-Spiel (kein Testspiel): Heimspiel im Stadion bei Tag oder Nacht nach der Anstoßzeit, Auswärtsspiel mit dem Mannschaftsbus (Prüfung ID13).
+// danach startet das Spiel erst, wenn die Szene zu ist (ID1).
+function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
+  if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach});
   const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null,nacht=!!(e&&e.min!=null&&e.min>=17*60+30);
-  return szeneZeigen(nacht?'szene_stadion_nacht':'szene_stadion_tag',{text:'Heimspiel'})||szeneZeigen('szene_mannschaftsbus',{text:'Heimspiel'});}
+  return szeneZeigen(nacht?'szene_stadion_nacht':'szene_stadion_tag',{text:'Heimspiel',danach});}
 // Neuzugang: einmal je Woche, mit Namen
 function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
 // Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)

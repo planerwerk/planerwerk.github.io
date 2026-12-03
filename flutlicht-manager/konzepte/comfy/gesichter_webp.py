@@ -32,7 +32,9 @@ SPIEL=os.path.normpath(os.path.join(HIER,'..','..'))
 
 def hsv(c):return colorsys.rgb_to_hsv(c[0]/255,c[1]/255,c[2]/255)
 def ist_magenta(c,s_min=0.3):
-    h,s,v=hsv(c);return 280/360<=h<=358/360 and s>=s_min and v>=0.2
+    # Farbton bis 354°, dazu rot und blau deutlich über grün, sonst fängt es Rot, Blau und Lippen (Prüfung ID11)
+    h,s,v=hsv(c);k=20 if s_min>=0.3 else 6
+    return 280/360<=h<=354/360 and s>=s_min and v>=0.2 and c[2]-c[1]>=k and c[0]-c[1]>=k
 def abstand(a,b):return ((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2)**0.5
 def nachbarn(x,y):
     for nx,ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
@@ -144,11 +146,15 @@ def main():
         if i.startswith('sp_') and flaeche<800:ohne.append(i)
         print(f'[{k}/{len(quellen)}] {i}: Qualität {q}, {os.path.getsize(os.path.join(x.ziel,i+".webp"))//1024} KB, Trikot {flaeche} Pixel')
     # Liste fürs Spiel aus allen Bildern im Zielordner
-    sp={};tr=[];an={}
+    sp={};tr=[];an={};st={}
     for n in sorted(os.listdir(x.ziel)):
         m=ID.match(n)
         if not m or not n.endswith('.webp'):continue
         i=m.group(1)
+        try:
+            with Image.open(os.path.join(x.ziel,n)) as b:
+                if b.width==4*b.height:st[i]=1   # Streifen mit vier Feldern; einfache Bilder aus ComfyUI färbt das Spiel per Filter (Prüfung ID3)
+        except Exception:pass
         if i.startswith('sp_'):
             k,v=re.match(r'sp_(h\d_f\d_[a-z]+_b\d)_v(\d+)$',i).groups();sp.setdefault(k,[]).append(int(v))
         else:
@@ -161,7 +167,7 @@ def main():
           '// sp: Spieler je Schlüssel (js/gesichter.js gesichtSchluessel) die vorhandenen Fassungen. tr: Trainer und Stab [id, Geschlecht, Alter, Haut, Phänotyp oder leer, Kleidung].\n'
           '// an: Punkt für das Wappen je Bild (x, y im Feld 256×256). Leer: Das Spiel zeichnet alle Gesichter wie bisher.\n')
     with open(x.liste,'w',encoding='utf-8',newline='\n') as f:
-        f.write(kopf+'const GESICHTER='+json.dumps({'sp':sp,'tr':tr,'an':an},ensure_ascii=False,separators=(',',':'))+';\n')
+        f.write(kopf+'const GESICHTER='+json.dumps({'sp':sp,'tr':tr,'an':an,'st':st},ensure_ascii=False,separators=(',',':'))+';\n')
     print(f'Fertig: {sum(len(v) for v in sp.values())} Spielerbilder, {len(tr)} Trainerbilder in {x.ziel}, Liste in {x.liste}.')
     if ohne:print('Achtung, kaum Trikot gefunden (bitte ansehen, eventuell neu erzeugen):',', '.join(ohne))
 

@@ -31,7 +31,10 @@ def bearbeite(pfad):
     w,h=im.size
     H,S,V=im.convert('HSV').split()           # Farbton 0–255 entspricht 0–360°
     # Magenta: Farbton 280° bis 358°, kräftig und nicht zu dunkel
-    kern=ImageChops.multiply(ImageChops.multiply(schwelle(H,199,254),schwelle(S,89)),schwelle(V,51))
+    R,G,B=im.split()
+    # Magenta: Farbton 280° bis 354°, kräftig, nicht zu dunkel, dazu rot und blau deutlich über grün (sonst auch Rot und Blau, Prüfung ID11)
+    kern=ImageChops.multiply(ImageChops.multiply(schwelle(H,199,251),schwelle(S,89)),schwelle(V,51))
+    kern=ImageChops.multiply(kern,ImageChops.multiply(schwelle(ImageChops.subtract(B,G),20),schwelle(ImageChops.subtract(R,G),20)))
     # Saum der Kantenglättung: Nachbarn mit leichtem Magenta-Stich
     saum=ImageChops.multiply(ImageChops.multiply(kern.filter(ImageFilter.MaxFilter(3)),schwelle(H,192,255)),schwelle(S,31))
     maske=ImageChops.lighter(kern,saum)
@@ -79,21 +82,24 @@ def main():
         z=os.path.join(x.ziel,i+'.webp');q=speichere(bild,z)
         print(f'[{k}/{len(quellen)}] {i}: {gr[0]}×{gr[1]}, Qualität {q}, {os.path.getsize(z)//1024} KB, Magenta {fl} Pixel')
     # Liste fürs Spiel aus allen Bildern im Zielordner
-    v={};gr={}
+    v={};gr={};st={}
     for n in sorted(os.listdir(x.ziel)):
         m=re.match(r'^(szene_[a-z_]+?)(?:_(\d\d))?\.webp$',n)
         if not m:continue
         name=m.group(1);v.setdefault(name,[]).append(m.group(2) or '')
         try:
             with Image.open(os.path.join(x.ziel,n)) as b:
-                if (b.width,b.height//3)!=(1280,720):gr[name]=[b.width,b.height//3]
+                # Streifen (drei Felder untereinander, höher als breit) oder einfaches Bild aus ComfyUI (Prüfung ID3)
+                streifen=b.height>b.width;w,h=(b.width,b.height//3) if streifen else (b.width,b.height)
+                if streifen:st[name+('_'+m.group(2) if m.group(2) else '')]=1
+                if (w,h)!=(1280,720):gr[name]=[w,h]
         except Exception:pass
     import json
     kopf=('// Szenen als Bild (W5d15, K35d §8): welche Bilder in bilder/szenen liegen. Erzeugt von konzepte/comfy/szenen_webp.py, nicht von Hand bearbeiten.\n'
           "// v: je Szene die vorhandenen Fassungen ('' für die Grundfassung aus szenen.jsonl, sonst Wetter und Blickwinkel aus szenen2.jsonl wie '11').\n"
           '// gr: Größe je Szene, wenn sie nicht 1280×720 ist (Kabine als Panorama). Leer: Das Spiel zeigt keine Szenen.\n')
     with open(x.liste,'w',encoding='utf-8',newline='\n') as f:
-        f.write(kopf+'const SZENEN='+json.dumps({'v':v,'gr':gr},ensure_ascii=False,separators=(',',':'))+';\n')
+        f.write(kopf+'const SZENEN='+json.dumps({'v':v,'gr':gr,'st':st},ensure_ascii=False,separators=(',',':'))+';\n')
     print(f'Fertig: {sum(len(l) for l in v.values())} Bilder zu {len(v)} Szenen in {x.ziel}, Liste in {x.liste}.')
 
 if __name__=='__main__':main()

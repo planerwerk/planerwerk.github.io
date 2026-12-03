@@ -42,7 +42,7 @@ let STAB_ID=1;
 const stabFrau=id=>hash32(['stabw',S.seed||0,id].join('|'))%100<(RST.frauen||0);
 const stabFrauName=(n,id)=>{const t=String(n).split(' ');return VORNAMEN_W[hash32('stabvn|'+(S.seed||0)+'|'+id)%VORNAMEN_W.length]+' '+t.slice(1).join(' ');};
 const stabRolle=x=>{const R=RST.rollen[x&&x.r]||{};return(x&&x.w&&R.nameW)||R.name||'';};
-function stabNeu(r,q,team,lg){const id=S.stabId=(S.stabId||0)+1,n0=rname(),w=stabFrau(id);return{id,r,n:w?stabFrauName(n0,id):n0,w:w?1:0,q:clamp(Math.round(q),1,20),team,age:riA(RST.alter),ct:riA(RST.vertrag),sal:stabGehalt(r,q,lg||3),wiv:0};}
+function stabNeu(r,q,team,lg){const id=S.stabId=(S.stabId||0)+1,n0=rname(),w=stabFrau(id);return{id,r,n:w?stabFrauName(n0,id):n0,...(w?{w:1}:{}),q:clamp(Math.round(q),1,20),team,age:riA(RST.alter),ct:riA(RST.vertrag),sal:stabGehalt(r,q,lg||3),wiv:0};}
 // Start (K16 §4.1): jeder Verein hat einen Stab nach seinem Ansehen, dazu vereinslose Mitarbeiter
 function stabAufbau(){const A=RST.start;S.stab=[];S.stabId=0;
   S.teams.forEach(t=>{if(!aktiv(t))return;STAB_ROLLEN().filter(r=>r!=='scout'&&r!=='jugend').forEach(r=>{const ab=A.rolleAbAnsehen[r]||0;if(t.rep<ab&&!RST.rollen[r].pflicht)return;
@@ -53,7 +53,7 @@ function stabAufbau(){const A=RST.start;S.stab=[];S.stabId=0;
 function stabQText(x){if(x.team===S.my&&(x.wiv||0)>=RST.genauNachWochen)return String(x.q);const u=RST.unschaerfe,h=(x.id*2654435761>>>0)%(2*u+1)-u,m=clamp(x.q+h,1,20);return`${clamp(m-u,1,20)}–${clamp(m+u,1,20)}`;}
 // Woche: Zeit im Verein (für die genaue Qualität), Computer-Vereine besetzen den Co-Trainer nach, wenn er fehlt
 function stabWoche(){(S.stab||[]).forEach(x=>{if(x.team>=0)x.wiv=(x.wiv||0)+1;});
-  S.teams.forEach(t=>{if(!aktiv(t)||!stabMacht(t.id,'stab')||stabVon(t.id,'co').length)return;const neu=S.stab.filter(x=>x.team<0&&x.r==='co').sort((a,b)=>b.q-a.q)[0];if(neu){neu.team=t.id;neu.sal=stabGehalt('co',neu.q,t.lg);neu.ct=riA(RST.vertrag);stabGeaendert();if(t.id===S.my)stabMeldung(`Der Verein hat ${neu.n} als Co-Trainer eingestellt.`);}});}
+  S.teams.forEach(t=>{if(!aktiv(t)||!stabMacht(t.id,'stab')||stabVon(t.id,'co').length)return;const neu=S.stab.filter(x=>x.team<0&&x.r==='co').sort((a,b)=>b.q-a.q)[0];if(neu){neu.team=t.id;neu.sal=stabGehalt('co',neu.q,t.lg);neu.ct=riA(RST.vertrag);stabGeaendert();if(t.id===S.my)stabMeldung(`Der Verein hat ${neu.n} als ${stabRolle(neu)} eingestellt.`);}});}
 // Neue Saison: Verträge laufen aus. Computer-Vereine verlängern meist, eigene Mitarbeiter gehen, wenn du nicht verlängert hast.
 function stabSaison(){(S.stab||[]).forEach(x=>{x.age++;if(x.team<0)return;x.ct--;if(x.ct>0)return;
     if(stabMacht(x.team,'stab')&&R()<RST.verlaengern){x.ct=riA(RST.vertrag);if(x.team===S.my)stabMeldung(`Der Verein hat den Vertrag von ${stabRolle(x)} ${x.n} verlängert.`);return;}if(x.team===S.my)news(`${stabRolle(x)} ${x.n} verlässt den Verein (Vertrag ausgelaufen).`,'bad');x.team=-1;});

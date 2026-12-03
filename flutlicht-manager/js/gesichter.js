@@ -29,9 +29,9 @@ function gesichtZuege(p){const A=AUSSEHEN,reg=A.regionen[gesichtRegion(p.nat)]||
   const hi=E&&E.haut!=null?clamp(E.haut,0,A.haut.length-1):gesichtWahl(u('haut'),reg.haut);
   const grau=E&&E.haar!=null?E.haar===7:!E&&alter>=A.grauAb&&u('grau')<(alter-A.grauAb+1)*A.grauJeJahr; // mit echten Daten nur grau, wenn es dort steht
   const hf=grau?7:E&&E.haar!=null?clamp(E.haar,0,A.haar.length-1):gesichtWahl(u('haar'),reg.haar); // 0 schwarz … 6 rot, 7 grau
-  const fw=FRISUREN.map(([k,g])=>g+(alter>=30&&(k==='kahl'||k==='geheimrats')?8:0)),frW=FRISUREN[gesichtWahl(u('frisur'),fw)][0];
+  const fw=FRISUREN.map(([k,g])=>p.w&&(k==='kahl'||k==='geheimrats'||k==='irokese'||k==='stoppel')?0:g+(alter>=30&&(k==='kahl'||k==='geheimrats')?8:0)),frW=FRISUREN[gesichtWahl(u('frisur'),fw)][0]; /* Frauen ohne Glatze (Prüfung ID12) */
   const fr=frisurEcht(E,u)||(E&&E.haar!=null&&frW==='kahl'?'kurz':frW); // echte Frisur zuerst, echte Haare nie kahl
-  const bt=E&&E.bart!=null?[0,1,2,2,2,2,3][E.bart]||0:alter>=19&&u('bart')<0.38?[1,3,2][Math.floor(u('bartart')*3)]:0; // 0 kein, 1 Stoppeln, 2 Schnauzer oder Ziegenbart, 3 Vollbart
+  const bt=p.w?0:E&&E.bart!=null?[0,1,2,2,2,2,3][E.bart]||0:alter>=19&&u('bart')<0.38?[1,3,2][Math.floor(u('bartart')*3)]:0; // 0 kein, 1 Stoppeln, 2 Schnauzer oder Ziegenbart, 3 Vollbart
   return{A,reg,u,E,alter,hi,hf,fr,bt};}
 function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const bild=gesichtAlsBild(p,px);if(bild)return bild; // Bild aus ComfyUI, wenn es eins gibt (W5d14), sonst gezeichnet wie bisher
@@ -77,7 +77,7 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const schnauzer=breit=>`<path d="M${+(50-mw-1).toFixed(1)} ${+(my-2).toFixed(1)}Q50 ${+(my-(breit?8:6)).toFixed(1)} ${+(50+mw+1).toFixed(1)} ${+(my-2).toFixed(1)}Q50 ${+(my-(breit?2:3)).toFixed(1)} ${+(50-mw-1).toFixed(1)} ${+(my-2).toFixed(1)}Z" fill="${bartF}"/>`;
   const ziege=`<path d="M${+(50-mw*0.6).toFixed(1)} ${+(my+3).toFixed(1)}Q50 ${+(my+1.5).toFixed(1)} ${+(50+mw*0.6).toFixed(1)} ${+(my+3).toFixed(1)}L${+(50+mw*0.45).toFixed(1)} ${unten-1}Q50 ${unten+3} ${+(50-mw*0.45).toFixed(1)} ${unten-1}Z" fill="${bartF}"/>`;
   let bart='';
-  if(E&&E.bart!=null){const b=E.bart;bart=b===1?stoppeln:b===6?voll:b===2?schnauzer(E.schnauzer===2):b===3?ziege:b===4||b===5?schnauzer(E.schnauzer===2)+ziege:'';}
+  if(p.w){}else if(E&&E.bart!=null){const b=E.bart;bart=b===1?stoppeln:b===6?voll:b===2?schnauzer(E.schnauzer===2):b===3?ziege:b===4||b===5?schnauzer(E.schnauzer===2)+ziege:'';}
   else if(alter>=19&&u('bart')<0.38){const bt2=Math.floor(u('bartart')*3);bart=bt2===0?stoppeln:bt2===1?voll:schnauzer(false);}
   const hals=`<rect x="${+(50-w*0.42).toFixed(1)}" y="${+(cy+h*0.6).toFixed(1)}" width="${+(w*0.84).toFixed(1)}" height="22" fill="${hautD}"/>`;
   const sy=unten+4,trikot=`<path d="M8 120C10 102 30 ${sy} 50 ${sy}C70 ${sy} 90 102 92 120Z" fill="${tm}"/><path d="M42 ${sy}L50 ${sy+8}L58 ${sy}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>`;
@@ -109,10 +109,12 @@ function gesichtKandidaten(m){const L=[],add=x=>{const k=gesichtSchluessel(x);if
   return L;}
 const gesichtBilderDa=()=>typeof GESICHTER!=='undefined'&&GESICHTER&&REGELN.darstellung.gesichtBilder!==false;
 const GS_MEMO=new WeakMap();
+// Wie nah ein Schlüssel an der gewünschten Frisur ist: erst die Kette der Vergröberung, dann kurz, dann der Rest; ohne Bart vor Bart (Prüfung ID14)
+function gesichtNaehe(M,k){const s=k.split('_')[2],b=+k.slice(-1),kette=[M.s];let x=M.s;while(GS_GROEBER[x]){x=GS_GROEBER[x];kette.push(x);}const i=kette.indexOf(s);return(i>=0?i:s==='kurz'?kette.length:kette.length+5)*10+(b===M.b?0:b===0?1:2);}
 function gesichtSpielerSchl(p){const m=GS_MEMO.get(p);if(m&&m.a===p.age&&m.t===p.team&&m.l===GESICHTER.sp)return m.k; /* m.l: neue Liste, neuer Schlüssel (Prüfung IC1) */
   const M=gesichtMerkmale(p),L=gesichtKandidaten(M),da=x=>!!(GESICHTER.sp[x]&&GESICHTER.sp[x].length),vor=`h${M.h}_f${M.f}_`;
   // erst mit derselben Haarfarbe (auch eine andere Frisur), dann erst eine andere Farbe, damit Grau grau bleibt (Prüfung IC11)
-  const k=L.find(x=>da(x)&&x.startsWith(vor))||Object.keys(GESICHTER.sp).filter(x=>da(x)&&x.startsWith(vor)).sort((a,b)=>(a.endsWith('_b0')?0:1)-(b.endsWith('_b0')?0:1)||(a<b?-1:a>b?1:0))[0]||L.find(da)||null;
+  const k=L.find(x=>da(x)&&x.startsWith(vor))||Object.keys(GESICHTER.sp).filter(x=>da(x)&&x.startsWith(vor)).sort((a,b)=>gesichtNaehe(M,a)-gesichtNaehe(M,b)||(a<b?-1:a>b?1:0))[0]||L.find(da)||null;
   GS_MEMO.set(p,{a:p.age,t:p.team,l:GESICHTER.sp,k});return k;}
 // Fassung je Spieler: fest über den Namen; im selben Kader bekommt kein Gesicht zwei Spieler, solange es Fassungen gibt (§7.3)
 function gesichtFassung(p,k){const n=GESICHTER.sp[k],vor=q=>hash32('gf|'+q.n+'|'+(q.nat||''))%n.length;
@@ -148,14 +150,15 @@ function gesichtWappen(t){if(t==null||t<0||!S||!S.teams)return'';const T=t<2000?
 // Das Bild: ein Streifen aus vier Feldern zu 256×256 (gesichter_webp.py): Gesicht | Schatten des Trikots | Trikot als Maske | Kragen als Maske.
 // Das Spiel legt die Vereinsfarbe unter die Trikot-Maske, den Kragen in der zweiten Farbe darüber, dann Schatten, Gesicht und Wappen. Ohne Canvas, ohne Zwischenspeicher.
 // Einfache Bilder aus ComfyUI (ohne gesichter_webp.py): ein SVG-Filter färbt Magenta im Spiel um. Maske aus dem Farbton (rot und blau hoch, grün niedrig),
-// die Helligkeit des Magentas bleibt als Schatten erhalten (Vereinsfarbe × Helligkeit, Magenta der Mitte ergibt genau die Vereinsfarbe). Ohne Canvas, geht auch mit file://.
-const gesichtFilter=(fid,farbe)=>`<filter id="${fid}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 -12 6 0 -3" result="m"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.69 1.36 0.25 0 0 0.69 1.36 0.25 0 0 0.69 1.36 0.25 0 0 0 0 0 1 0" result="g"/><feFlood flood-color="${farbe}" result="f"/><feComposite in="f" in2="g" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="fg"/><feComposite in="fg" in2="m" operator="in" result="neu"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="neu"/></feMerge></filter>`;
+// die Helligkeit des Magentas bleibt als Schatten erhalten (Vereinsfarbe × Helligkeit, das Magenta der Bilder ergibt etwa die Vereinsfarbe). Ohne Canvas, geht auch mit file://.
+// Maske: rot deutlich über grün UND blau deutlich über grün (6(R−G)−1 und 8(B−G)−0,6, beide nötig), so bleiben Rot, Blau und Lippen außen vor (Prüfung ID11).
+const gesichtFilter=(fid,farbe)=>`<filter id="${fid}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 -6 0 0 -1" result="m1"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 8 0 -0.6" result="m2"/><feComposite in="m1" in2="m2" operator="in" result="m"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.69 1.36 0.25 0 0 0.69 1.36 0.25 0 0 0.69 1.36 0.25 0 0 0 0 0 1 0" result="g"/><feFlood flood-color="${farbe}" result="f"/><feComposite in="f" in2="g" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="fg"/><feComposite in="fg" in2="m" operator="in" result="neu"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="neu"/></feMerge></filter>`;
 let GS_NR=0; // Zähler für eindeutige ids der Masken (Prüfung IC9), nur Oberfläche
 function gesichtBild(id,px,farbe,team,laune){const nr=++GS_NR,src=`${GESICHTER.pfad||'bilder/gesichter/'}${id}.webp`,an=(GESICHTER.an&&GESICHTER.an[id])||[168,226],
     kr=typeof farbHell==='function'&&farbHell(farbe)>0.35?'#23314a':'#ffffff',bild=x=>`<image href="${src}" x="${x}" y="0" width="1024" height="256"/>`,
     maske=(k,x)=>`<mask id="${k}-${id}-${nr}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">${bild(x)}</mask>`,wp=gesichtWappen(team);
   const wappen=wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:'',lau=laune!=null?gesichtLaune(laune):'';
-  if(!(GESICHTER.st&&GESICHTER.st[id]))return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${gesichtFilter(`gf-${id}-${nr}`,farbe)}</defs><image href="${src}" x="0" y="0" width="256" height="256" filter="url(#gf-${id}-${nr})"/>${wappen}${lau}</svg>`; /* einfaches Bild */
+  if(GESICHTER.st&&!GESICHTER.st[id])return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${gesichtFilter(`gf-${id}-${nr}`,farbe)}</defs><image href="${src}" x="0" y="0" width="256" height="256" filter="url(#gf-${id}-${nr})"/>${wappen}${lau}</svg>`; /* einfaches Bild */
   return`<svg class="gs gsb" viewBox="21 0 214 256" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false"><defs>${maske('gm',-512)}${maske('gk',-768)}</defs><rect width="256" height="256" fill="${farbe}" mask="url(#gm-${id}-${nr})"/><rect width="256" height="256" fill="${kr}" mask="url(#gk-${id}-${nr})"/>${bild(-256)}${bild(0)}${wp?`<svg x="${an[0]-12}" y="${an[1]-14}" width="24" height="28" viewBox="0 0 48 56">${wp}</svg>`:''}${laune!=null?gesichtLaune(laune):''}</svg>`;}
 // Stimmung (K35d N53) auf dem Bild: kleines Gesicht unten links, grün froh, gelb neutral, rot unzufrieden (Prüfung IC4)
 function gesichtLaune(l){const x=clamp(+l||0,-1,1);return`<g transform="translate(52 216)"><circle r="19" fill="${x>0.3?'#5cbf68':x<-0.2?'#e2483d':'#ffc531'}" stroke="#23314a" stroke-width="3"/><circle cx="-6" cy="-4" r="2.6" fill="#23314a"/><circle cx="6" cy="-4" r="2.6" fill="#23314a"/><path d="M-8 6Q0 ${+(6+x*9).toFixed(1)} 8 6" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round"/></g>`;}

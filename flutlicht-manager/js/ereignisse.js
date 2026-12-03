@@ -55,7 +55,7 @@ function ereignisVerdraengt(h){const d=S&&S.evGes&&typeof ovEl!=='undefined'&&ov
 function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');
   const g=S.evGes||(S.evGes={});
   if(d){const k=d.getAttribute('data-ev'),e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k),inh=d.querySelector('.ev-inhalt'),n0=d.__n0;if(!h){closeOv();if(e&&n0!=null&&e[0]!=='lizenz')ereignisErgebnis(e,n0);return;} /* die Lizenzkarte ist keine Entscheidung (Prüfung HZ2) */if(e)g[k]=ereignisAnlass(e);
-    if(n0!=null&&(S.newsZ||0)>n0&&inh&&inh.__h!==h&&S.news&&S.news[0]){toast(S.news[0].t);d.__n0=S.newsZ;} /* teilweise entschieden: kurze Antwort (N59) */if(inh)fensterInhaltSetzen(inh,h);return;}
+    if(n0!=null&&(S.newsZ||0)>n0&&inh&&htmlOhneNr(inh.__h)!==htmlOhneNr(h)&&S.news&&S.news[0]){toast(S.news[0].t);d.__n0=S.newsZ;} /* teilweise entschieden: kurze Antwort (N59) */if(inh)fensterInhaltSetzen(inh,h);return;}
   const offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
   offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */
   if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;

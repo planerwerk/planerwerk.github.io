@@ -11,7 +11,9 @@ function liveEinstSetzen(k,v){S.einst=S.einst||{aus:{}};S.einst.live=S.einst.liv
 function kickoffLive(){if(BUSY||CONF||LIVE)return;BUSY=true;let v=null;
   try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
   if(!v)return;if(!v.G){LAST=tagesSpieleAbschliessen(v.out);save();if(LAST.list.length)showConf(LAST);else weiterUI();return;}
-  S.live={tag:S.tag,eing:[],m:0,k:0};if(typeof szeneAnpfiff==='function')szeneAnpfiff(v.G);liveAufbauen(v,trainerTribuene()?'Du bist gesperrt und sitzt heute auf der Tribüne. Wechsel und Taktik gibst du per Telefon durch, Zurufe gibt es nicht, die Halbzeitansprache hält der Co-Trainer.':'');liveStart();}
+  S.live={tag:S.tag,eing:[],m:0,k:0};
+  const los=()=>{if(LIVE)return;liveAufbauen(v,trainerTribuene()?'Du bist gesperrt und sitzt heute auf der Tribüne. Wechsel und Taktik gibst du per Telefon durch, Zurufe gibt es nicht, die Halbzeitansprache hält der Co-Trainer.':'');liveStart();};
+  if(!(typeof szeneAnpfiff==='function'&&szeneAnpfiff(v.G,los)))los();} /* erst die Szene, dann Einlauf und Uhr (Prüfung ID1) */
 function liveAufbauen(v,meldung){const G=v.G,s=G.hid===S.my?0:1;
   LIVE={v,G,s,lauf:false,timer:null,evN:G.ev.length,gewarnt:new Set(),hz:G.m>=45,verl:G.m>=90,ende:G.ende,raus:null,meldung,ansprache:(S.live&&S.live.ansprache)||null,anspPasst:S.live?S.live.anspPasst:null,tab:'spiel'};
   liveFrame();liveRender();}
@@ -86,7 +88,7 @@ function liveSteuer(){const L=LIVE,el=document.getElementById('lv-steuer');if(!e
     <button type="button" class="lv-wechsel" onclick="liveWechselOeffnen()" title="Wechseln: noch ${rest}" aria-label="Wechseln, noch ${rest}" ${rest?'':'disabled'}>⇄ <b>${rest}</b></button>
     ${protestOffen(L)?`<button onclick="liveProtest()"${lzAus('zurufe')} title="Weckt die Mannschaft auf, kann dir Gelb bringen">Protestieren</button>`:''}
     <span class="lv-klein">${L.G.m<45?`<button onclick="liveSpulen('hz')">Bis zur Halbzeit</button>`:''}<button onclick="liveBisEnde()">${L.G.elf?'Alle Elfmeter':'Zum Abpfiff'}</button></span>`;}
-function liveAbpfiff(){const L=LIVE;if(!L||L.ende)return;liveStop();L.ende=true;const G=L.G;if(typeof szeneAbpfiff==='function'&&!(G.o&&G.o.test)){const s=G.hid===S.my?0:1,w=G.pen?G.pen[s]>G.pen[1-s]:null;szeneAbpfiff(w!=null?w:G.sc[s]>G.sc[1-s],w==null&&G.sc[s]===G.sc[1-s]);} /* Szene zum Abpfiff (W5d15) */L.meldung=G.pen?`Elfmeterschießen ${G.pen[0]}:${G.pen[1]}.`:'Abpfiff.';liveRender();liveSteuer();}
+function liveAbpfiff(){const L=LIVE;if(!L||L.ende)return;liveStop();L.ende=true;const G=L.G;if(typeof szeneAbpfiffLive==='function')szeneAbpfiffLive(G); /* Szene zum Abpfiff (W5d15), mit Gesamtergebnis (Prüfung ID7) */L.meldung=G.pen?`Elfmeterschießen ${G.pen[0]}:${G.pen[1]}.`:'Abpfiff.';liveRender();liveSteuer();}
 // Ansprache wirkt (K05 §8, K05g, 25.11., popolupo, vorläufig): Nach deinem „Fordern“ in der Pause ist die Tordifferenz deiner Mannschaft in der zweiten Halbzeit
 // (Minute 46 bis 90) um mindestens RL.ansprache.wirkt.ab besser als in der ersten: Meldung, Glaubwürdigkeit + wirkt.glaub. Nur im Live-Spiel und nur deine eigene Ansprache.
 function anspracheWirkt(L){const W=RL.ansprache.wirkt;if(!W||!L||L.ansprache!=='fordern'||!L.G)return false;const dif=(von,bis)=>(L.G.ev||[]).filter(e=>e.t==='G'&&e.m>=von&&e.m<=bis).reduce((a,e)=>a+(e.s===L.s?1:-1),0);

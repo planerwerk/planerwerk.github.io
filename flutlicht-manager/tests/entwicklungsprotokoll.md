@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Prüfung ID behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`danach`, Fokus, Fehler abfangen, nur Browser ohne Automatik, Live mit Gesamtergebnis, Relegation, Auswärtsbus), `js/live.js`, `js/fenster.js` (Entlassung einmal je Tag, Konfetti und Lampe danach, `htmlOhneNr`), `js/ereignisse.js`, `js/saison.js`, `js/gesichter.js` (Maske aus zwei Kanälen, `st` wie Streifen bei alten Listen, `gesichtNaehe`, Frauen ohne Bart und Glatze), `js/stab.js`, `js/karten.js`, `js/start.js`, `daten/regeln.js`, `konzepte/comfy/gesichter_webp.py` und `szenen_webp.py` (`st`, Magenta enger), `tests/gesichter-bild.js`. Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: UI-Test zwei Saisons nimmt eine Nebenquest an und kauft ein Auto (K35d-karriere §6; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `tests/ui-zwei-saisons.js`: Knopf „Machen wir“ in der Post, dann Zuhause → Auto → Kleinwagen → Kaufen, prüft Privatkonto und Besitz. **Nicht gelaufen.**
