@@ -426,9 +426,10 @@ Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Gi
 
 00. **Neu seit dem 2.12. abends: Welle 5d (K35d) nach deinem zweiten Test, Priorität 1 vor allem anderen** (§4 Welle 5d).
    - Offene Teile von Welle 5c laufen danach weiter: W5c9 Musik, W5c10 Spielersuche, Taktiktafel, neue Kachelbilder Trainerstab und Fans.
+   - Von Claude erledigt am 3.12.:
+     - die Textliste (W5d7, `konzepte/K35d-texte.md`): Ersetzungen mit Datei und Zeile, Fachwörter mit ⓘ über `daten/begriffe.js`;
+     - das Kurzkonzept Quests, Gehalt und Privatleben (W5d5 Teil 2, `konzepte/K35d-karriere.md`): Nebenquests von Personen mit Pool, Privatkonto mit Gehalt und Prämien, Bildschirm „Zuhause“ mit Wohnen, Auto, Urlaub, Hobby.
    - Von Claude als Nächstes:
-     - die Textliste (W5d7, `konzepte/K35d-texte.md`);
-     - das Kurzkonzept Quests, Gehalt und Privatleben (W5d5);
      - das Intro-Video aus deinen Szenen schneiden, sobald sie da sind (K35d §4);
      - U1 Baunummer (Nr. 0b), wenn du willst.
 0a. **Als Nächstes: Welle 5c (K35c), Priorität 1 vor allem anderen.** Nach deinem ersten Test am 30.11. baut popolupo Einstieg, ersten Tag, Büro, Wochenleiste, Ereignisse, Spielerprofil und Kader neu, danach alle übrigen Seiten nach denselben Leitlinien. Claude testet nach W5c5 als neuer Spieler, dann du.

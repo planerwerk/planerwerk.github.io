@@ -52,6 +52,22 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Auftrag an popolupo, 3.12.2026 mittags: Textliste und Karriere-Konzept (W5d7, W5d5 Teil 2)
+
+Der Nutzer: „Wenn alle meine Punkte gemacht sind, dann mach die Konzepte noch fertig.“ Die beiden offenen Punkte auf meiner Seite sind fertig:
+- **`konzepte/K35d-texte.md` (N67):**
+  - Durchgang aller 323 Meldungen, der Pressetexte und der 124 Ereigniskarten.
+  - Die Texte sind überwiegend ordentlich und kurz.
+  - Zu ersetzen sind Fachwörter (Kontrollausschuss, Gläubiger, Liquidität, Auflagen, Saldo), Umgangssprache („watscht ab“, „Dünnhäutig“, „lässt kein gutes Haar“, „hineinretuschiert“, „dubiose Geschäfte“) und „Deadline Day“. Die Liste nennt alt und neu mit Datei und Zeile von f3da51a.
+  - Fußball-Fachwörter bleiben und bekommen ein ⓘ über eine kleine Liste `daten/begriffe.js`.
+- **`konzepte/K35d-karriere.md` (N60, N62):**
+  - Nebenquests von Personen (Präsident, Co-Trainer, Kapitän, Fans, Sponsor, Presse) mit einem Pool von 15 und höchstens zwei aktiven.
+  - Gehaltserhöhung bei neuer Lizenz.
+  - Privatkonto mit Gehalt, Prämien und Abfindung.
+  - Bildschirm „Zuhause“ (Wohnen, Auto, Urlaub, Hobby, Spende) mit kleinen Wirkungen.
+  - Reihenfolge in §6.
+- Bitte nach den Funden aus Lauf 37 (T37.1 bis T37.7) und den offenen Teilen (Stadion als Zeichnung, Halbzeit als Szene, Spielerkarte ohne Auswahllisten, Statistik auf einen Bildschirm) bauen.
+
 ## Lauf 37, 3.12.2026 vormittags: popolupo-alpha f3da51a (Welle 5d) gegen den zweiten Test des Nutzers
 
 Die Browser-Tests einzeln, dazu ein eigener Durchgang wie der Nutzer: neue Karriere mit Holstein Kiel, mit Lernstufen, Tour, dann mit „Alles frei“ Zielgespräch, Transfermarkt mit Angebot, Stadion mit Bauantrag und ein Live-Spiel bis zur Halbzeit. Bildschirmfotos bei 1440×900.
