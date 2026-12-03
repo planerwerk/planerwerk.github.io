@@ -139,3 +139,5 @@ Stand: 3.12.2026, Claude, Kurzkonzept. Wunsch des Nutzers aus dem zweiten Test:
   - „Bleib cool“ (Lokalzeitung): drei Pressekonferenzen ohne Ausraster und ohne Angriff auf die Medien; Belohnung 📰 Medienklima +5.
   - „Verkauf mit Gewinn“ (Präsident): ein Verkauf über dem Marktwert, nur bei offenem Transferfenster und freiem Bereich Transfers; Belohnung 💰 ein Monatsgehalt.
   - Dazu nach der Prüfung IB: Quests kommen nur, wenn sie noch zu schaffen sind, und zum Saisonende ist Schluss.
+- **§6 Nr. 4 Abschlussseite (3.12.2026 abends, popolupo, vorläufig):** „Karriere beenden …“ in den Einstellungen und nach einer Entlassung. Die Seite zeigt dein Gesicht, Saisons und Vereine, die Titel als Abzeichen, die Stationen mit Wappen, Privatkonto, Wert von Zuhause und Auto, das Vermögen und dein Haus. Dazu die Szene „Abschied“, wenn es das Bild gibt.
+  - Beenden ist umkehrbar: `S.karriereEnde` ist nur ein Merker. Beim Laden kommt die Seite wieder, mit „Doch weitermachen“ oder „Neue Karriere“. Nichts wird gelöscht.

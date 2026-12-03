@@ -116,3 +116,23 @@ function privatSaison(sm){if(!S||S.fired||!sm)return;const me=S.my,Pm=RKR.privat
   if(sm.champ===me)teile.push(['Meisterschaft',Pm.titel]);if(sm.cup===me)teile.push(['Pokalsieg',Pm.titel]);
   const m=teile.reduce((a,[,x])=>a+x,0),b=Math.round(monatNetto()*m/100)*100;if(!b)return;
   privatBuchen(b,`Prämie: ${teile.map(([n])=>n).join(', ')}`);news(`Prämie für dich: ${fmt(b)} (${teile.map(([n])=>n).join(', ')}). Sie liegt auf deinem Privatkonto.`,'good');}
+// ---------- Abschlussseite der Karriere (K35d-karriere §5 und §6 Nr. 4, Priorität 2; 3.12.2026, popolupo, vorläufig) ----------
+// „Karriere beenden …“ in den Einstellungen und nach einer Entlassung. Die Seite zeigt Saisons, Stationen mit Wappen, Titel, Vermögen und dein Zuhause.
+// S.karriereEnde ist nur ein Merker: Beim Laden kommt die Seite wieder, „Doch weitermachen“ nimmt ihn zurück. Nichts wird gelöscht, kein Spielzufall.
+const KA_TITEL={meister:['🏆','Meister'],pokal:['🥇','Pokalsieg'],supercup:['🎖️','Supercup'],aufstieg:['⬆️','Aufstieg'],trainer:['⭐','Trainer der Saison'],cl:['🌍','Champions League'],el:['🌍','Europa League'],ecl:['🌍','Conference League'],turnier:['🎗️','Sommerturnier']};
+function karriereVermoegen(){const P=privatS(),R=RKR.privat,Z=R.zuhause,w=(Z.wohnen[P.wohnen||0]||{}).preis||0,a=zhAuto()>=0?((Z.auto[zhAuto()]||{}).preis||0):0,sachen=Math.round((w+a)*R.wiederverkauf);
+  return{konto:P.konto,sachen,summe:P.konto+sachen};}
+function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||[]).length,v=karriereVermoegen(),zaehl={};(st.vit||[]).forEach(x=>{zaehl[x.k]=(zaehl[x.k]||0)+1;});
+  const titel=Object.keys(zaehl).filter(k=>KA_TITEL[k]).map(k=>`<span class="ka-titel" title="${esc(KA_TITEL[k][1])}"><span aria-hidden="true">${KA_TITEL[k][0]}</span> ${zaehl[k]}× ${esc(KA_TITEL[k][1])}</span>`).join('')||'<span class="dim">Noch kein Titel</span>';
+  const stationen=(st.st||[]).map(x=>`<span class="ka-station">${typeof wappen==='function'?wappen(x.tid,40):''}<small>${esc(stVerein(x.tid))}<br>${stSaison(x.von[0])}–${x.bis?stSaison(x.bis[0]):'heute'}</small></span>`).join('');
+  const kopf=typeof szeneKopf==='function'?szeneKopf('szene_abschied_karton','sz-kopf'):'';
+  ov(`<div class="phead"><h2>${ende?'Deine Karriere':'Karriere beenden?'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
+    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als Trainer · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
+    <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
+    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
+    <div class="ka-zuhause">${zuhauseBild()}</div>
+    <div class="zg-knoepfe">${ende?`<button type="button" class="go" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" id="ka-neu" onclick="karriereNeu()">Neue Karriere</button>`:`<button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button><button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button>`}</div>`);
+  const b=document.getElementById(ende?'ka-weiter':'ka-nein');if(b&&b.focus)b.focus();}
+function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
+function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}
+function karriereNeu(){closeOv();if(typeof einstieg==='function')einstieg(1);}

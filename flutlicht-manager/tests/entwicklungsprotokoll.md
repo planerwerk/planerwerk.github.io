@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Abschlussseite der Karriere (K35d-karriere §6 Nr. 4; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` (`karriereAbschluss`, `karriereBeenden`, `karriereWeiter`, `karriereNeu`, `karriereVermoegen`), Knopf in den Einstellungen und nach der Entlassung (`js/fenster.js`), Laden zeigt die Seite bei beendeter Karriere (`js/start.js`), CSS `.ka-*`. Bildschirmfoto geprüft. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: W5d15 Szenen Teil 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/szenen.js` (`szeneStudio`, `szenePause`), `js/ereignisse.js` (Ereigniskarte im Studio), `js/fenster.js` (Winter- und Sommerpause), CSS. Bildschirmfoto mit dem echten Studio-Bild. **Node-Tests nicht gelaufen.**

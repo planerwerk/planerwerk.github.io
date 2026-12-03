@@ -1028,3 +1028,11 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .sz-studio{position:relative;height:180px}
 .sz-schirm{position:absolute;right:3%;top:12%;width:30%;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,251,224,.94);border:3px solid #23314a;border-radius:10px;color:#23314a;text-align:center}
 .sz-schirm-bild svg,.sz-schirm-bild img{width:64px;height:64px}
+/* Abschlussseite der Karriere (K35d-karriere §5) */
+.ka-kopf{display:flex;gap:14px;align-items:center;margin:10px 0}
+.ka-kopf>div{display:flex;flex-direction:column}
+.ka-name{font:900 24px/1.1 var(--f-disp,inherit)}
+.ka-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ka-titel{background:#fffbe0;border:2px solid var(--kante,#23314a);border-radius:12px;padding:4px 10px;font-weight:700}
+.ka-station{display:flex;gap:6px;align-items:center}
+.ka-zuhause svg{max-height:200px;width:100%}
