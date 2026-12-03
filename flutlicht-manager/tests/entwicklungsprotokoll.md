@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HY behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/lizenz.js`: `LZT`, `lizenzWerWas`, `lizenzAuto` und `lizenzAllesSelbst` zeichnen die Einstellungen neu, `data-f` an den Schaltern, Hinweis zum Abschalten, `aria-label` an „Hingehen“, Feier verzögert. `js/fenster.js`: Tabelle auch ohne Lernstufen. `js/aktionen.js`: `stabEinstellen`, `extend`, `tsAnfragen`, `lagerBuchen` zählen die Aufgabe nach dem Erfolg. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d12 Teil 3, Text in Fenstern (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Einstellungen (`js/fenster.js`: Datenquellen in `details`, zwei Erklärungen mit `data-falten`), „Vor dem Saisonstart“ (`js/vorbereitung.js`: Stand sichtbar, Rest im ⓘ), fremde Spielerkarte (`js/beziehungen.js`, Reisekosten in `js/ansichten.js`), `js/statistik.js`. Messung mit `flutlicht-tools/fensterdichte.pl`. **Tests nicht gelaufen.**

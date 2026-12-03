@@ -3711,3 +3711,15 @@ Bereich 5592ee4..e952c3a. Kein Bau ohne Bauantrag auf keinem Weg, alle zehn Fris
 | HX6 | Niedrig: Im ersten Schritt stand der Fokus im Nachnamen. | ✅ behoben: im Vornamen |
 | HX7 | Niedrig: Die Beobachtungsliste blieb nach Stärke sortiert; die Lizenzaufgabe zählte schon ein Gebot, das am Kontostand scheiterte. | ✅ behoben: sortiert wie gewählt; die Aufgabe zählt nach dem Gebot, die Automatik geht erst beim Bieten aus |
 | HX8 | Niedrig: „Nachher“ der Tribüne kappte bei 90.000, die Einnahmen je Heimspiel ließen den Fanartikel-Faktor weg, der Kran über dem Dach lag außerhalb des Bildes. | ✅ behoben |
+
+## HY. Prüfung von Startbildschirm (W5d1), Hauptquest (W5d5 Teil 1) und den Korrekturen HX (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich e952c3a..d28cd9e. Startbildschirm ohne Spielstand stabil, Hauptquest bei abgeschalteten Lernstufen und Pro ohne Absturz, Feier nur für Aufgaben der nächsten Lizenz, Tests finden ihre Knöpfe, keine doppelten Namen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HY1 | Mittel: Die Schalter „Selbst machen“ und „Dem Trainerstab geben“ unter „Über das Spiel“ zeichneten nicht neu; ein zweiter Klick schaltete nicht zurück, „Alles Freie selbst machen“ sprang in die Hauptquest. | ✅ behoben: Einstellungen zeichnen neu, die Tabelle bleibt offen, der Fokus bleibt auf dem Knopf; „Wer was macht“ öffnet die Tabelle aufgeklappt |
+| HY2 | Mittel: Nach „Lernstufen abschalten“ und bei Pro fehlte die Übersicht der Automatik. | ✅ behoben: Tabelle auch ohne Lernstufen, „Wer was macht“ auch bei Pro |
+| HY3 | Niedrig bis Mittel: Der Hinweis, dass Abschalten nicht zurückgeht, fehlte. | ✅ behoben: steht wieder unter dem Knopf |
+| HY4 | Niedrig: Die Feier der Hauptquest wurde von der Einblendung der Aktion überschrieben; Testspiel, Trainingslager, Stab und Vertrag zählten schon den Versuch. | ✅ behoben: Feier kommt nach der Einblendung; die vier Aufgaben zählen erst nach dem Erfolg (Vertrag: wenn verhandelt wird) |
+| HY5 | Niedrig: Mehrere gleiche „Hingehen ›“ ohne Ziel im Namen. | ✅ behoben |

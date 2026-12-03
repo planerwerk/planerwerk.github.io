@@ -15,8 +15,8 @@ function aufDrop(e,i){if(e&&e.preventDefault)e.preventDefault();let d='';try{d=e
 function setForm(f){if(!darf('formation','ordnung'))return;myT().form=f;S.lineup=besteElfDu();save();render();} // ohne Tribüne (Prüfung FI4)
 function setTac(v){if(!darf(v==='SD'||v==='SO'?'ausrichtung5':'ausrichtung3','ordnung'))return;myT().tac=v;save();render();}
 // Trainerstab (K16): einstellen (sofort, Vertrag zwei Jahre), verlängern (zwei Jahre, 10 % mehr Gehalt), entlassen (Abfindung: halbes Restgehalt). Ein Co-Trainer ist Pflicht.
-function stabEinstellen(id){if(!darf('stab','vertragOderStab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team>=0)return;const R0=RST.rollen[x.r];if(stabVon(S.my,x.r).length>=R0.plaetze){toast(`Für die Rolle ${R0.name} sind alle Plätze besetzt.`);return;}
-  stabAnstellen(x);save();if(ovEl.querySelector&&ovEl.querySelector("#stabmarkt"))closeOv();render();} // Markt-Fenster nach dem Einstellen zu (K35c W5c13)
+function stabEinstellen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team>=0)return;const R0=RST.rollen[x.r];if(stabVon(S.my,x.r).length>=R0.plaetze){toast(`Für die Rolle ${R0.name} sind alle Plätze besetzt.`);return;}
+  stabAnstellen(x);aufgabe('vertragOderStab');save();if(ovEl.querySelector&&ovEl.querySelector("#stabmarkt"))closeOv();render();} // Markt-Fenster nach dem Einstellen zu (K35c W5c13)
 function stabVerlaengern(id){if(!darf('stab','vertragOderStab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;x.ct+=RST.einstellenJahre;x.sal=Math.round(x.sal*RST.verlaengernGehalt/RST.gehalt.runden)*RST.gehalt.runden; /* Zahlen aus den Regeln seit Prüfung EQ7 */news(`${RST.rollen[x.r].name} ${x.n} verlängert bis ${S.season+x.ct} (${fmt(x.sal)} pro Jahr).`);save();render();}
 function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;if(x.r==='co'&&stabVon(S.my,'co').length<=1){toast('Ein Co-Trainer ist Pflicht. Stell erst einen neuen ein.');return;}
   const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${RST.rollen[x.r].name} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
@@ -59,9 +59,9 @@ function setListed(id,on){if(!darf('transfers','gespraechOderTransfer'))return;c
 // Transferstatus „unverkäuflich“ für deine Spieler (K19 §5, K19c): Überraschungsangebote nur ab dem Höchstpreis, runter von der Transferliste, offene Angebote verfallen
 function setUnverkaeuflich(id,on){if(!darf('transfers','gespraechOderTransfer'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;S.unv=S.unv||{};
   if(on){S.unv[id]=1;p.list=0;S.offers=S.offers.filter(o=>o.pid!==id);versprechenAngebot(id,null);news(`${p.n} ist unverkäuflich. Angebote gibt es nur noch zum Höchstpreis.`);}else delete S.unv[id];save();openP(id);render();}
-function extend(id){if(!darf('vertraege','vertragOderStab'))return;const p=PIX.get(id),y=+(document.getElementById('ext')||{}).value||1;if(!p||p.team!==S.my||p.leihe)return;if(p.wech){toast('Er ist schon verkauft.');return;}
+function extend(id){if(!darf('vertraege'))return;const p=PIX.get(id),y=+(document.getElementById('ext')||{}).value||1;if(!p||p.team!==S.my||p.leihe)return;if(p.wech){toast('Er ist schon verkauft.');return;}
   if(verlaengertNicht(p)){toast(`${p.n} will nicht verlängern. Erst muss seine Stimmung besser werden.`);return;}
-  const F=gehaltForderung(p,false),o=vtPaket(p,F,y,false),r=vertragRunde(p,S.my,o,F); // Verhandlung über das Paket (K21 §4.1, U10b)
+  aufgabe('vertragOderStab'); /* erst wenn wirklich verhandelt wird (Prüfung HY4) */const F=gehaltForderung(p,false),o=vtPaket(p,F,y,false),r=vertragRunde(p,S.my,o,F); // Verhandlung über das Paket (K21 §4.1, U10b)
   if(!r.ok){toast(r.text);save();openP(id);render();return;}vtUnterschrift(p,o,false);beraterAbschluss(p,o.sal,0,r.runden);news(`Vertrag verlängert: ${p.n} bis ${S.season+o.ct}, ${fmt(o.sal)} pro Jahr${o.vp||o.ak||o.lk?', mit Prämien oder Klauseln':''}.`,'good');save();openP(id);render();}
 const abfindung=p=>Math.round(p.sal*p.ct*RF.abfindung);
 function release(id){if(!darf('vertraege'))return;if((PIX.get(id)||{}).wech||(PIX.get(id)||{}).leihe){toast('Das geht bei ihm gerade nicht.');return;}const p=PIX.get(id),c=abfindung(p);money('Abfindungen',-c);kabineAbgang(p,S.my);vertragEnde(p);p.team=-1;p.list=0;S.offers=S.offers.filter(o=>o.pid!==id);news(`${p.n} wurde freigestellt (Abfindung ${fmt(c)}).`);save();closeOv();render();}
@@ -146,10 +146,10 @@ function medZweite(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id);
   const i=verletzungInfo(p);news(`Zweite Meinung zu ${p.n} (${fmt(k)}): ${txt.join(' ')}${i?` Zurück in etwa ${spanneText(i.rest)}.`:''}`,'');save();render();}
 function medFrueher(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||i.phase!=='aufbau'||i.pflicht)return;p.inj=0;medizinRueckkehr(p,RMD.frueher.frische);news(`${p.n} ist früher zurück, aber noch nicht bei voller Frische.`);save();render();}
 // Testspiele und Trainingslager (K11)
-function tsAnfragen(){if(!darf('testspiele','sommerplan'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
-  news(`Testspiel am ${datumKurz(d)} bei ${tn(g)} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
-function lagerBuchen(){if(!darf('lager','sommerplan'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
-  const k=lagerBuchenLauf(o,v,n);news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
+function tsAnfragen(){if(!darf('testspiele'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
+  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} bei ${tn(g)} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
+function lagerBuchen(){if(!darf('lager'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
+  const k=lagerBuchenLauf(o,v,n);aufgabe('sommerplan');news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
 // Zimmerbelegung (K11k): Art der Einteilung für ein gebuchtes Lager, nur bis zum ersten Lagertag
 function lagerZimmerArt(von,art){if(!darf('lager','sommerplan'))return;const l=(S.lager||[]).find(x=>x.saison===S.season&&x.von===+von);if(!l||l.zimmer||S.tag>=l.von)return;
   l.zi=art==='landsleute'?'landsleute':'co';save();render();}
