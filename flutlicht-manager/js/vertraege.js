@@ -137,7 +137,7 @@ let VT_DETAIL=0; // Prämien und Klauseln im Formular zeigen (nur ab der A-Lizen
 // Formular für ein Vertragsangebot (Verlängerung oder Wechsel). F: Forderung, tid: Verein, vereinslos: Handgeld vorschlagen
 function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT_DETAIL&&frei('praemien'),hg=vereinslos?Math.round(vtVorschlag(F)*RF.handgeld/1000)*1000:0,pr=p.vp?praemienErwartung(p,tid,p.vp):null;
   const feld=(id,label,wert,schritt='0.01')=>`<label>${label} <input id="${id}" type="number" step="${schritt}" min="0" value="${wert}"></label>`;
-  return`<p class="dim">Er fordert etwa ${fmt(z[0])} bis ${fmt(z[1])} pro Jahr. Prämien, Handgeld und Klauseln zählen mit. Junge wollen eher kurze, Ältere lange Laufzeiten.</p>
+  return`<p data-bleibt>Er fordert etwa ${fmt(z[0])} bis ${fmt(z[1])} pro Jahr.</p><p class="dim">Prämien, Handgeld und Klauseln zählen mit. Junge wollen eher kurze, Ältere lange Laufzeiten.</p>
     ${feld('vt_sal','Gehalt (Mio € pro Jahr)',(vtVorschlag(F)/1e6).toFixed(2))}${feld('vt_hg','Handgeld (Mio €, einmalig)',(hg/1e6).toFixed(2))}
     ${det?`${feld('vt_a','Auflaufprämie (Tsd € je Spiel)',0,'1')}${feld('vt_p','Punktprämie (Tsd € je Punkt)',0,'1')}${feld('vt_t','Torprämie (Tsd € je Tor)',0,'1')}${p.pos==='TW'||p.pos==='AB'?feld('vt_z','Zu-Null-Prämie (Tsd € je Spiel)',0,'1'):''}
       ${feld('vt_ak','Ausstiegsklausel (Mio €, leer = keine)','')}<label>Ligaklausel <select id="vt_lk">${RVT.ligaklausel.stufen.map(x=>`<option value="${x*100}">${x?`−${x*100} % Gehalt bei Abstieg`:'keine'}</option>`).join('')}</select></label>

@@ -95,7 +95,7 @@ function nebenzielName(z){return z.k==='europa'?`Europapokal: mindestens ${EU_RU
   z.k==='kader'?'Kader: Gehälter am Saisonende im Rahmen des Vorstands':z.k==='zuschauer'?`Zuschauer: Heimschnitt mindestens ${z.min.toLocaleString('de-DE')}`:'Finanzen: kein Verlust in dieser Saison';}
 // Anzeige im Büro
 function nebenzieleText(){const l=meineZiele();if(!l.length)return'';const W={erfuellt:'erfüllt',verfehlt:'verfehlt',gefaehrdet:'gefährdet',offen:'offen'};
-  return`<p class="dim">Nebenziele: ${l.map(z=>`${esc(nebenzielName(z))}${z.k==='jugend'?` (bisher ${jugendEinsaetze()})`:z.k==='zuschauer'&&S.att&&S.att[1]?` (bisher ${Math.round(zuschauerSchnitt()).toLocaleString('de-DE')})`:z.k==='kader'?` (zurzeit ${Math.round(rahmenAnteil(myT())*100)} %)`:''}: ${W[nebenzielStand(z,false)]}`).join(' · ')}</p>`;}
+  return`<p class="dim" data-bleibt>Nebenziele: ${l.map(z=>`${esc(nebenzielName(z))}${z.k==='jugend'?` (bisher ${jugendEinsaetze()})`:z.k==='zuschauer'&&S.att&&S.att[1]?` (bisher ${Math.round(zuschauerSchnitt()).toLocaleString('de-DE')})`:z.k==='kader'?` (zurzeit ${Math.round(rahmenAnteil(myT())*100)} %)`:''}: ${W[nebenzielStand(z,false)]}`).join(' · ')}</p>`;}
 
 // ---------- Zielgespräch (K28 §5.2, U12e, Bereich zielgespraech) ----------
 // S.zg = {s Saison, tid Verein, vorschlag (Platz des Vorstands), sp (eigene Ligaspiele beim Setzen), stufe (Plätze: negativ hochgepokert, positiv tiefgestapelt), fertig, ab (1 = abgelehnt)}.
@@ -139,23 +139,26 @@ function nebenzielTauschen(i){if(!darf('zielgespraech')||!zgOffen())return;const
 // Zielgespräch als Gespräch am Tisch (K35d N58, Leitlinien 10 und 12, 3.12.2026, popolupo, vorläufig): Der Präsident macht ein Angebot in einem Satz, du antwortest mit
 // „Einverstanden“, „Ich will mehr erreichen“ oder „Das ist zu viel“, höchstens drei Runden. Seine Geduld zeigt eine Leiste, sein Gesicht die Laune, Folgen nur als Symbole.
 // Am Ende ein Ergebnis mit Handschlag, Ziel, Budget vorher und nachher und dem Vertrauen. Mechanik wie zielVerhandeln: Hochpokern sagt er zu, Tiefstapeln mit zgTiefChance,
-// höchstens RV.zielgespraech.maxPlaetze je Richtung, „genug verhandelt“ kostet Vertrauen wie eine Ablehnung. S.zg bekommt runde, geduld, laune, satz, t0, b0.
+// höchstens RV.zielgespraech.maxPlaetze je Richtung, „genug verhandelt“ kostet Vertrauen wie eine Ablehnung. S.zg bekommt runde, geduld, laune, satz, t0, b0 und ziel.
+// Das Angebot am Tisch steht in z.ziel und gilt erst mit dem Handschlag (zgAbschluss); läuft das Gespräch ab, gilt der Vorschlag (Prüfung HU2). Endet die Geduld mit
+// einer Zusage, ist das eine Einigung ohne Strafe (HU3). t0 ist das Vertrauen bei der ersten Antwort, b0 das Budget vor dem Handschlag (HU4).
 const ZG_GEDULD=3;
-function zgVorbereiten(){const z=meinZg();if(!z)return null;if(z.geduld==null){z.geduld=ZG_GEDULD;z.runde=0;z.laune=vorstandLaune();z.t0=S.trust;z.b0=transferBudget(myT());}return z;}
-const zgGeht=(z,lg,d)=>{const neu=zgZielGrenze(lg,S.target+d);return neu!==S.target&&Math.abs(neu-z.vorschlag)<=RV.zielgespraech.maxPlaetze;};
-function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgVorbereiten(),Z=RV.zielgespraech,t=myT();
+function zgVorbereiten(){const z=meinZg();if(!z)return null;if(z.geduld==null){z.geduld=ZG_GEDULD;z.runde=0;z.laune=vorstandLaune();}if(z.ziel==null)z.ziel=S.target;return z;}
+const zgGeht=(z,lg,d)=>{const neu=zgZielGrenze(lg,z.ziel+d);return neu!==z.ziel&&Math.abs(neu-z.vorschlag)<=RV.zielgespraech.maxPlaetze;};
+function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgVorbereiten(),t=myT();if(z.t0==null)z.t0=S.trust;
   if(art==='ja'){zgAbschluss('ja');return;}
-  z.runde++;
+  z.runde++;let nein=false;
   if(art==='mehr'){if(!zgGeht(z,t.lg,-1))z.satz='Mehr kann ich nicht verlangen.';
-    else{const neu=zgZielGrenze(t.lg,S.target-1);S.target=neu;z.stufe=neu-z.vorschlag;z.laune=clamp(z.laune+0.3,-1,1);z.satz=`Das gefällt mir! Dann gilt ${targetText(t.lg,neu)}. Dafür gebe ich mehr Geld für Transfers frei, aus den Rücklagen.`;}}
-  else if(art==='weniger'){if(!zgGeht(z,t.lg,1)){z.geduld--;z.satz='Weiter runter gehe ich nicht.';}
-    else{const neu=zgZielGrenze(t.lg,S.target+1),n=neu-z.vorschlag;
-      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){S.target=neu;z.stufe=n;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;}
-      else{z.geduld-=2;z.laune=clamp(z.laune-0.45,-1,1);z.satz='Nein, darüber verhandle ich nicht.';}}}
-  if(z.geduld<=0){zgAbschluss('genug');return;}
+    else{z.ziel=zgZielGrenze(t.lg,z.ziel-1);z.laune=clamp(z.laune+0.3,-1,1);z.satz=`Das gefällt mir! Dann gilt ${targetText(t.lg,z.ziel)}. Dafür gebe ich mehr Geld für Transfers frei, aus den Rücklagen.`;}}
+  else if(art==='weniger'){if(!zgGeht(z,t.lg,1)){z.geduld--;nein=true;z.satz='Weiter runter gehe ich nicht.';}
+    else{const neu=zgZielGrenze(t.lg,z.ziel+1),n=neu-z.vorschlag;
+      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;}
+      else{z.geduld-=2;nein=true;z.laune=clamp(z.laune-0.45,-1,1);z.satz='Nein, darüber verhandle ich nicht.';}}}
+  if(z.geduld<=0){zgAbschluss(nein?'genug':'ja');return;}
   if(z.runde>=3)z.satz=`${z.satz||''} Das ist mein letztes Wort.`.trim();
   save();render();}
-function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;
+function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;if(z.t0==null)z.t0=S.trust;z.b0=transferBudget(t);
+  if(z.ziel!=null){S.target=z.ziel;z.stufe=z.ziel-z.vorschlag;}
   if(art==='genug'){z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Präsident hat genug verhandelt. Es gilt ${targetText(t.lg,S.target)}.`,'bad');}
   else news(`Zielgespräch: Ihr habt euch geeinigt. Es gilt ${targetText(t.lg,S.target)}.`,z.stufe<0?'good':'');
   save();render();zgErgebnisZeigen(art);}
@@ -165,8 +168,8 @@ function zgErgebnisZeigen(art){const z=meinZg();if(!z)return;const t=myT(),b1=tr
     <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${art==='genug'?'😤':'🤝'}</span>${aufgehenBild('vorstand',z.laune)}</div><p class="zg-ziel">${esc(targetText(t.lg,S.target))}</p>
     <div class="facts">${fact('Transferbudget',`${fmt(z.b0!=null?z.b0:b1)} → ${fmt(b1)}`)}${fact('Vertrauen',tv>0?'▲ gestiegen':tv<0?'▼ gesunken':'▶ gleich')}</div></div>`);}
 function zielgespraechKarte(){if(!zgOffen())return'';const z=zgVorbereiten(),t=myT(),fr=frei('zielgespraech'),letzt=z.runde>=3;
-  const sagt=z.satz||`Ich schlage vor: ${targetText(t.lg,S.target)}. Was meinen Sie?`;
-  return`<div class="card zg"><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">„${esc(sagt)}“</p>
+  const sagt=z.satz||`Ich schlage vor: ${targetText(t.lg,z.ziel)}. Was meinen Sie?`;
+  return`<div class="card zg"><h3 class="zg-titel">Zielgespräch</h3><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">„${esc(sagt)}“</p>
     <div class="zg-geduld" role="img" aria-label="Geduld des Vorstands: ${z.geduld} von ${ZG_GEDULD}"><span>Geduld</span>${[...Array(ZG_GEDULD)].map((_,i)=>`<i class="${i<z.geduld?'an':''}"></i>`).join('')}</div></div></div>
     ${fr?`<div class="zg-knoepfe"><button class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button>${!letzt&&zgGeht(z,t.lg,-1)?`<button onclick="zgAntwort('mehr')" title="Mehr Geld für Transfers und mehr Ruf, wenn du lieferst. Das Ziel gilt dann aber.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button onclick="zgAntwort('weniger')" title="Weniger Druck, aber weniger Geld. Er sagt nicht immer ja.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}</div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`}
     ${nebenzielTauschText()}</div>`;}

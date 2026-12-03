@@ -3652,3 +3652,18 @@ Bereich a03da28..1af5a41. N55 hat nur Texte geändert, keine neuen Namen doppelt
 | HT8 | Niedrig: Die Rückfrage beim Schließen konnte doppelt kommen oder hängen. | ✅ behoben: nur einmal, Speichern höchstens drei Sekunden |
 | HT9 | Niedrig: Im Transfermarkt war beim ersten Öffnen die gewählte Zeile nicht markiert; das ✕ der eingebetteten Karte wählte nur wieder den ersten. | ✅ behoben, ✕ weg |
 | HT10 | Niedrig: „Wir erwarten dass …“ ohne Komma. | ✅ behoben |
+
+## HU. Prüfung des Zielgesprächs (W5d4), des Büros (W5d6) und von „Text weg“ (W5d12) (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 1af5a41..7b81dfe. Keine doppelten Namen, alte Spielstände laufen, die Tour schaltet je Schritt nur einmal (HT1 hält).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| HU1 | Hoch: Das Falten nahm auch Statuszeilen weg, etwa die Gehaltsforderung, die Trefferzahl im Transfermarkt, die belegten Plätze im Einzeltraining, die Pokaltermine und „Aufrücken geht ab 17 Jahren“. | ✅ behoben: gefaltet wird nur bei zwei Sätzen oder ab 80 Zeichen, und nur mit einem Buchstaben vor dem Punkt. Statuszeilen tragen `data-bleibt`; Forderung, Trefferzahl und Jugendkader stehen in eigener Zeile |
+| HU2 | Hoch: Im Zielgespräch wirkte „Ich will mehr erreichen“ sofort auf Ziel und Budget und ließ sich mit „Das ist zu viel“ zurücknehmen, nachdem man das höhere Budget schon ausgegeben hatte. | ✅ behoben: Das Angebot steht in `z.ziel` und gilt erst mit dem Handschlag (`zgAbschluss`); läuft das Gespräch ab, gilt der Vorschlag. Test 10b in `tests/vorstand.js` |
+| HU3 | Mittel: Sagte der Präsident mit der letzten Geduld zu, endete das Gespräch trotzdem als „genug verhandelt“ mit Vertrauensstrafe. | ✅ behoben: Zusage mit Geduld 0 ist eine Einigung; die Strafe gibt es nur nach einer Absage |
+| HU4 | Niedrig: Vertrauen und Budget „vorher“ wurden schon beim Zeichnen der Karte gemerkt, nicht beim Gespräch. | ✅ behoben: Vertrauen bei der ersten Antwort, Budget direkt vor dem Handschlag |
+| HU5 | Mittel: Wer die Tour nicht zu Ende klickte, bekam wochenlang keine Entscheidungsfenster, weil die Tour sie zurückhält. | ✅ behoben: Mit dem nächsten Tag endet die Tour (`tourTag`), im letzten Schritt mit Lob; dazu „Schritt überspringen“ |
+| HU6 | Niedrig: Die Klasse `.info` des ⓘ traf auch `.pk-chip.info` (Chip „bei der Nationalmannschaft“), der dann wie ein ⓘ aussah und Hinweise auslöste. | ✅ behoben: eigene Klasse `.erkl-i` |
+| HU7 | Niedrig: Das ⓘ in der Überschrift änderte ihren Namen für Screenreader und für die UI-Tests (`h2:text-is("Jugendkader")`). | ✅ behoben: Das ⓘ steht neben der Überschrift; „16 Spieler“ wieder in einer eigenen Zeile |
+| HU8 | Niedrig: Die Karte des Zielgesprächs hatte auf der Vorstandsseite und in der Post keine Überschrift. | ✅ behoben: Überschrift „Zielgespräch“, im Entscheidungsfenster ausgeblendet (dort steht sie schon im Kopf) |

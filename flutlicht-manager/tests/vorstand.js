@@ -115,6 +115,13 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const w=welt();w.S.zg.sp=-1;const zu=!w.ev('zgOffen')()&&w.F.zielgespraechKarte()==='';
   pruef(offen0&&karte0&&z1===Math.max(1,z0-1)&&(z0===1||Math.abs(b1-Math.round(b0*(1+Z.budgetHoch)))<=1)&&z2===z1&&S.zg.fertig===1&&zu,'Zielgespräch: Hochpokern, Budget, eine Entscheidung, Fenster',`Ziel ${z0} → ${z1} → ${z2}, Budget ${b0} → ${b1}, zu nach dem Ligaspiel ${zu}`);}
 
+// 10b. Zielgespräch am Tisch (K35d N58, Prüfung HU2 bis HU4): „mehr“ ändert Ziel und Budget erst mit dem Handschlag; eine Zusage mit der letzten Geduld ist eine Einigung ohne Strafe
+{const {S,F,ev}=welt(),t=ev('myT()');t.cash=60e6;const z0=S.target,b0=ev('transferBudget')(t);F.zielgespraechKarte();F.zgAntwort('mehr');const z1=S.target,b1=ev('transferBudget')(t),zp=S.zg.ziel;F.zgAntwort('ja');
+  const z2=S.target,b2=ev('transferBudget')(t),ok1=z1===z0&&b1===b0&&S.zg.fertig===1&&(z0===1||(zp===z0-1&&z2===zp&&b2>b0&&S.zg.b0===b0));
+  const w=welt();w.W.ev('zgTiefChance=function(){return 1;}');w.F.zielgespraechKarte();w.S.zg.geduld=1;const tr0=w.S.trust,geht=w.ev('zgGeht')(w.S.zg,w.ev('myT()').lg,1);w.F.zgAntwort('weniger');
+  const ok2=!geht||(w.S.zg.fertig===1&&!w.S.zg.ab&&w.S.trust===tr0);
+  pruef(ok1&&ok2,'Zielgespräch: Angebot gilt erst nach dem Handschlag, Zusage mit letzter Geduld ohne Strafe',`Ziel ${z0} → ${z1} (am Tisch ${zp}) → ${z2}, Budget ${b0} → ${b1} → ${b2}; Geduld 0 mit Zusage: abgelehnt ${w.S.zg.ab}, Vertrauen ${tr0} → ${w.S.trust}`);}
+
 // 11. Tiefstapeln mit Zusage: Ziel schlechter, Transferbudget −15 % je Platz, der Ruf rechnet „übertroffen“ weiter vom Vorschlag aus
 {const {S,F,ev,B,W}=welt(),t=ev('myT()'),Z=B.zielgespraech,me=S.my;W.ev('zgTiefChance=function(){return 1;}');t.cash=60e6;const z0=S.target,b0=ev('transferBudget')(t);
   F.zielVerhandeln(1);const z1=S.target,b1=ev('transferBudget')(t);

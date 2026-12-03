@@ -290,6 +290,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: Prüfung HU behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/fenster.js`: `erklaerungenFalten` faltet nur echte Erklärungen (zwei Sätze oder ab 80 Zeichen, `data-falten` erzwingt), das ⓘ heißt `.erkl-i` und steht neben der Überschrift. `weiterUI` ruft `tourTag` (`js/tour.js`), die Tour endet mit dem nächsten Tag; „Schritt überspringen“ an jedem Schritt ohne eigenen Knopf.
+- `js/vorstand.js`: Zielgespräch mit `z.ziel`, wirkt erst in `zgAbschluss`; Zusage mit der letzten Geduld ist eine Einigung; `t0` bei der ersten Antwort, `b0` vor dem Handschlag; Überschrift `.zg-titel`.
+- Statuszeilen mit `data-bleibt` (Ruf, Nebenziele, Gespräche, Einzeltraining, Trefferzahl, Pokaltermine, Forderung im Vertrag, Jugendkader).
+- Neuer Test 10b in `tests/vorstand.js`. `ui-zwei-saisons` findet `h2:text-is("Jugendkader")` wieder. **Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d13 Live-Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/live.js`: `liveHalte` setzt `L.haltArt`; `liveTick` hält nur kurz an (`L.weiterT`, `RL.weiterNach`), außer bei Verletzung; `liveStop` löscht den Zeitgeber. `liveSteuer` mit `TEMPO_SYM`, `liveTempo`, `liveWechselOeffnen`, `liveWechselRest`. `liveTicker` mit `liveZeitstrahl` (`EV_SYM`), `liveStat` als Balken, `liveHalbzeit` als Kabinen-Szene (`ANSP_BILD`), Gesichter und Blinken im Wechsel-Reiter. `regeln.js`: `live.tempo.sehrschnell`, `live.weiterNach`.

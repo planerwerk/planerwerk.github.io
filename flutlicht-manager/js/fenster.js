@@ -8,19 +8,20 @@ function closeOv(){ovEl.innerHTML='';}
 // Text ist die Ausnahme (K35d Leitlinie 12, W5d12): Erklärende Absätze (p.dim mit ganzen Sätzen) wandern in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters.
 // Der Text steht dann im Hinweis beim Überfahren oder mit der Tastatur (data-tip, aria-label). Ausgenommen: Nachrichten, Tabellen, Zeitung, Absätze mit Bedienelementen oder data-bleibt.
 function erklaerungenFalten(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof Node==='undefined')return;
-  wurzel.querySelectorAll('p.dim').forEach(p=>{if(p.closest('.news,[data-bleibt],td,.zeitung'))return;const x=(p.textContent||'').trim().replace(/\s+/g,' ');if(!/[a-zäöüß0-9)][.!?](\s|$)/.test(x)||p.querySelector('button,select,input,a,label'))return;
+  wurzel.querySelectorAll('p.dim').forEach(p=>{if(p.closest('.news,[data-bleibt],td,.zeitung'))return;const x=(p.textContent||'').trim().replace(/\s+/g,' '),n=(x.match(/[a-zäöüß)][.!?](?=\s|$)/g)||[]).length;
+    if(!n||(n<2&&x.length<80&&!p.hasAttribute('data-falten'))||p.querySelector('button,select,input,a,label'))return; /* nur Erklärungen: ein Satz mit einem Buchstaben vor dem Punkt, dazu zwei Sätze oder lang. Kurze Statuszeilen bleiben stehen (Prüfung HU1) */
     let box=p.parentElement;while(box&&box!==wurzel&&!(box.querySelector('h2,h3,h4')&&box.closest('.card,.as-spalte,.kachel,.nw-sp,.ovb,.aufgehen')))box=box.parentElement;
     const imBox=!!box&&box!==wurzel,hs=imBox?[...box.querySelectorAll('h2,h3,h4')].filter(e=>e.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING):[],h=hs.pop()||(imBox&&box.querySelector('h2,h3,h4'));
-    const neu=()=>{const s=document.createElement('span');s.className='info';s.tabIndex=0;s.setAttribute('role','note');s.textContent='ⓘ';return s;};
-    if(!h){const s=neu();s.setAttribute('data-tip',x);s.setAttribute('aria-label',x);const q=document.createElement('p');q.className='info-zeile';q.appendChild(s);p.replaceWith(q);return;} /* ohne Überschrift: das ⓘ an Ort und Stelle */
-    let i=[...h.children].find(c=>c.classList&&c.classList.contains('info'));if(!i){i=neu();h.appendChild(i);}
+    const neu=()=>{const s=document.createElement('span');s.className='erkl-i';s.tabIndex=0;s.setAttribute('role','note');s.textContent='ⓘ';return s;}; /* eigene Klasse, .info ist schon ein Chip (Prüfung HU6) */
+    if(!h){const s=neu();s.setAttribute('data-tip',x);s.setAttribute('aria-label',x);const q=document.createElement('p');q.className='erkl-zeile';q.appendChild(s);p.replaceWith(q);return;} /* ohne Überschrift: das ⓘ an Ort und Stelle */
+    let i=h.nextElementSibling;if(!i||!i.classList||!i.classList.contains('erkl-i')){i=neu();h.after(i);} /* neben der Überschrift, nicht darin: ihr Name bleibt (Prüfung HU7) */
     const alt=i.getAttribute('data-tip');i.setAttribute('data-tip',alt?alt+' '+x:x);i.setAttribute('aria-label',i.getAttribute('data-tip'));p.remove();});}
 // Hinweis des ⓘ als schwebendes Feld über allem (Spalten mit eigenem Scrollen würden ein ::after abschneiden), beim Überfahren und mit der Tastatur
 (function(){if(typeof document==='undefined'||!document.addEventListener||!document.createElement)return;let tip=null;
-  const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.info');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
+  const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.erkl-i');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
     tip.textContent=i.getAttribute('data-tip')||'';tip.style.display='block';const r=i.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight;
     let y=r.bottom+6;if(y+th>H-8)y=Math.max(8,r.top-th-6);tip.style.left=Math.round(Math.min(Math.max(12,r.left-8),W-tw-12))+'px';tip.style.top=Math.round(y)+'px';};
-  const weg=e=>{if(tip&&e.target&&e.target.closest&&e.target.closest('.info'))tip.style.display='none';};
+  const weg=e=>{if(tip&&e.target&&e.target.closest&&e.target.closest('.erkl-i'))tip.style.display='none';};
   document.addEventListener('mouseover',zeigen);document.addEventListener('focusin',zeigen);document.addEventListener('mouseout',weg);document.addEventListener('focusout',weg);})();
 function fensterInhaltSetzen(el,h){if(el.__h===h)return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);if(!drin)return;
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
@@ -146,7 +147,7 @@ function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if
 // Brief-Ton (K41, W5f3): nach „Weiter“ ein kurzer Ton, wenn eine neue Ereigniskarte oder ein neues Angebot für einen deiner Spieler wartet. Nur Klang.
 // Verglichen werden die Objekte, nicht die Anzahl: fällt eine alte Karte weg und kommt eine neue dazu, klingt er trotzdem (Prüfung GE4).
 const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[])];
-function weiterUI(){if(typeof tourMeldung==='function')tourMeldung('tag'); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7) */const vor=new Set(briefStand());BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+function weiterUI(){if(typeof tourTag==='function')tourTag(); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7); die Tour endet dann (HU5) */const vor=new Set(briefStand());BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
   closeOv();TAB='buero';render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   if(!S.fired&&S.phase!=='end'&&briefStand().some(x=>!vor.has(x)))klang('brief');}
 function zeigeErinnerungen(E){ov(`<h2>Sicher? Du kannst noch …</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>

@@ -18,6 +18,8 @@ function tourSchrittBeginn(){if(!S||!S.tour)return;const s=tourSchritte()[S.tour
 function tourWeiter(){if(!S||!S.tour)return;S.tour.i++;tourSchrittBeginn();}
 const tourBald=()=>{const i=S.tour.i;setTimeout(()=>{if(S&&S.tour&&S.tour.i===i)tourWeiter();},0);}; /* nur einmal je Schritt, auch wenn Meldung und Zeichnen zusammenfallen (Prüfung HT1) */
 function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(s&&s.fertig&&s.fertig(e))tourBald();}
+// Der Tag geht weiter (weiterUI): Die Tour endet, im letzten Schritt mit Lob. Sonst hielte sie die Ereignisse wochenlang zurück (Prüfung HU5).
+function tourTag(){if(!S||!S.tour)return;const fertig=S.tour.i>=tourSchritte().length-1;tourEnde(fertig);if(!fertig)toast('Tour beendet. In den Einstellungen startest du sie neu.');}
 // Nach jedem Zeichnen und jedem Fenster (render, ov): Rahmen um das Ziel, Sprechblase daneben. Gilt die Bedingung schon, geht es weiter.
 function tourZeichnen(){if(typeof document==='undefined'||!document.body||!document.querySelectorAll)return;if(!S||!S.tour){tourEntfernen();return;}const s=tourSchritte()[S.tour.i];if(!s)return;
   if(s.fertig&&!s.knopf&&s.fertig()){tourBald();return;}
@@ -26,7 +28,7 @@ function tourZeichnen(){if(typeof document==='undefined'||!document.body||!docum
   let b=document.getElementById('tour');if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}
   const co=stabVon(S.my,'co')[0],n=tourSchritte().length;
   b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small></div><p aria-live="polite">${esc(s.t)}</p>
-    <div class="row"><button type="button" onclick="tourEnde()">Tour beenden</button>${s.knopf?`<button type="button" class="go" onclick="tourWeiter()">${esc(s.knopf)}</button>`:''}</div>`;
+    <div class="row"><button type="button" onclick="tourEnde()">Tour beenden</button>${s.knopf?`<button type="button" class="go" onclick="tourWeiter()">${esc(s.knopf)}</button>`:`<button type="button" onclick="tourWeiter()">Schritt überspringen</button>`}</div>`;
   const r=z&&z.getBoundingClientRect?z.getBoundingClientRect():null,W=window.innerWidth||1280,H=window.innerHeight||720,bw=330,bh=b.offsetHeight||170,unten=!!r&&r.bottom+bh+16<H;
   b.style.left=Math.round(r?Math.min(Math.max(12,r.left),W-bw-12):W-bw-24)+'px';b.style.top=Math.round(r?(unten?r.bottom+12:Math.max(12,r.top-bh-12)):H-bh-24)+'px';b.classList.toggle('oben',!!r&&!unten);}
 // Begrüßung durch den Präsidenten als kurzes Gespräch (K35d N53): Antworten zum Anklicken wirken leicht auf das Vertrauen, sein Gesicht folgt der Laune.
