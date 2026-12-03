@@ -19,7 +19,8 @@
 #   - negativer Prompt: der Textknoten am Eingang „negative“, falls es ihn gibt
 #   - Seed: Eingänge „seed“ oder „noise_seed“, Dauer: „duration“ mit --dauer
 #   - Größe: width/height in leeren Latent-Knoten (Bild und Video), „length“ bei Video mit --laenge
-#   - Startbild (Bild zu Video): LoadImage.image, wenn die Zeile „bild“ hat (die Datei muss in ComfyUI/input liegen)
+#   - Startbild (Bild zu Video): LoadImage.image, wenn die Zeile „bild“ hat; das Skript lädt die Datei aus export selbst hoch
+#   - Kurznamen: bild (Z-Image), video (Text zu Video, MiniMax H3 mit Pika), videobild (dasselbe mit Startbild)
 #   - Dateiname: filename_prefix der Speicher-Knoten = „flutlicht/<id>“
 import json,sys,argparse,urllib.request,urllib.parse,uuid,copy,os,time
 
@@ -74,6 +75,8 @@ def anpassen(wf,z,laenge,dauer=0):
         for kk in ('seed','noise_seed'):
             if kk in ein and 'seed' in z and not ist_ref(ein[kk]) and f'{kk}→{i}' not in geaendert:ein[kk]=int(z['seed']);geaendert.append(f'{kk}→{i}')
         if dauer and 'duration' in ein and not ist_ref(ein['duration']):ein['duration']=dauer;geaendert.append(f'dauer→{i}')
+        titel=(k.get('_meta',{}).get('title') or '').lower()
+        if dauer and typ=='PrimitiveFloat' and ('duration' in titel or 'dauer' in titel) and not ist_ref(ein.get('value')):ein['value']=dauer;geaendert.append(f'dauer→{i}')
         if ('Latent' in typ or 'ImageToVideo' in typ) and 'width' in ein and 'height' in ein:
             if z.get('breite') and not ist_ref(ein['width']):ein['width']=int(z['breite'])
             if z.get('hoehe') and not ist_ref(ein['height']):ein['height']=int(z['hoehe'])
@@ -82,6 +85,23 @@ def anpassen(wf,z,laenge,dauer=0):
         if typ=='LoadImage' and z.get('bild'):ein['image']=z['bild'];geaendert.append(f'bild→{i}')
         if 'filename_prefix' in ein:ein['filename_prefix']='flutlicht/'+z['id'];geaendert.append(f'datei→{i}')
     return wf,geaendert
+
+def hochladen(server,datei):
+    # Startbild an ComfyUI schicken (/upload/image), damit es nicht von Hand nach ComfyUI/input muss
+    grenze=uuid.uuid4().hex;name=os.path.basename(datei)
+    with open(datei,'rb') as f:inhalt=f.read()
+    teile=[f'--{grenze}\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n'.encode(),
+           f'--{grenze}\r\nContent-Disposition: form-data; name="image"; filename="{name}"\r\nContent-Type: image/png\r\n\r\n'.encode()+inhalt+b'\r\n',
+           f'--{grenze}--\r\n'.encode()]
+    anf=urllib.request.Request(server.rstrip('/')+'/upload/image',data=b''.join(teile),headers={'Content-Type':'multipart/form-data; boundary='+grenze})
+    with urllib.request.urlopen(anf,timeout=120) as r:return json.loads(r.read().decode('utf-8')).get('name',name)
+
+def finde_bild(name,ziel):
+    hier=os.path.dirname(os.path.abspath(__file__))
+    for d in ('',ziel,hier,os.path.join(hier,'export')):
+        p=os.path.join(d,name) if d else name
+        if os.path.isfile(p):return p
+    return None
 
 def schicke(server,wf):
     daten=json.dumps({'prompt':wf,'client_id':str(uuid.uuid4())}).encode('utf-8')
@@ -182,6 +202,11 @@ def main():
     zeilen=[z for z in lade_jsonl(x.prompts) if not nur or z['id'] in nur]
     print(f'{len(zeilen)} Aufträge an {x.server}');auftraege={}
     for z in zeilen:
+        if z.get('bild') and not x.probe and any(k.get('class_type')=='LoadImage' for k in wf.values()):
+            p=finde_bild(z['bild'],x.ziel)
+            if not p:sys.exit(f'{z["id"]}: Startbild {z["bild"]} nicht gefunden (gesucht hier und in {x.ziel}).')
+            try:z=dict(z,bild=hochladen(x.server,p))
+            except Exception as e:sys.exit(f'{z["id"]}: Hochladen des Startbilds ging nicht ({e}).')
         neu,g=anpassen(wf,z,x.laenge,x.dauer)
         if not any(s.startswith('positive') for s in g):sys.exit(f'{z["id"]}: Keinen Prompt-Knoten am Sampler gefunden. Ist das ein Text-zu-Bild- oder Text-zu-Video-Workflow?')
         if not any(s.startswith('datei') for s in g):print(f'  Achtung: kein Speicher-Knoten mit filename_prefix gefunden, {z["id"]} wird eventuell nicht gespeichert.')
