@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026 abends: Die Bilder des Nutzers im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge des Planers (6ecd7d0: 430 Gesichter, 31 Szenen; f4b3ba3: Video-Workflows). `js/gesichter.js` `gesichtFilter`: einfache Bilder per SVG-Filter umgefärbt, Streifen haben Vorrang (`GESICHTER.st`, `SZENEN.st`). `daten/gesichter.js` und `daten/szenen.js` aus den Ordnern (`flutlicht-tools/bilderliste.pl`). Bildschirmfotos: Kader Dortmund, Sieg-Szene Freiburg. **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026: W5d15 Szenen Teil 2 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/szenen.js` (`szeneAnpfiff`, `szeneNeuzugang`, `pkKopfbild`), Hooks in `js/live.js` (Anpfiff, eigenes Tor), `js/aktionen.js` (Unterschrift), `js/presse.js` (Kopfbild). Im Browser geprüft: Anpfiff nur bei Heimspielen, nicht im Testspiel, Wochenregel, Schalter aus. **Node-Tests nicht gelaufen.**

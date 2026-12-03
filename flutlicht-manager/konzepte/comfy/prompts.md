@@ -111,7 +111,7 @@ Stand 3.12.2026, popolupo. Die Prompts kommen aus `gesichter_bauen.py` (Claude):
    python comfy_stapel.py bild gesichter_nachtrag.jsonl
    ```
    Die Bilder kommen nach `export/`, zum Beispiel `sp_h1_f1_kurz_b0_v1.png`. Gibt es eine id zweimal (Nachtrag), nimmt Schritt 2 die neuere Datei.
-2. **Fürs Spiel aufbereiten** (Pillow ist bei ComfyUI dabei, also dasselbe Python nehmen):
+2. **Fürs Spiel aufbereiten (freiwillig, seit 3.12. abends):** Das Spiel nimmt die Bilder auch direkt aus `export` (nach `bilder/gesichter/` kopieren) und färbt das Magenta selbst um. Das Skript stellt zusätzlich frei und setzt den Kragen:
    ```bash
    python gesichter_webp.py
    ```

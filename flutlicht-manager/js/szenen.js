@@ -15,6 +15,7 @@ function szeneId(name,wahl){if(!szenenDa())return null;const v=SZENEN.v[name];if
 // Das Bild als SVG: Vereinsfarbe unter der Maske, darüber Schatten und Bild
 function szeneSvg(name,id,farbe,klasse){const[w,h]=(SZENEN.gr&&SZENEN.gr[name])||[1280,720],src=`${SZENEN.pfad||'bilder/szenen/'}${id}.webp`,mid='szm-'+id+'-'+(++SZ_NR),
     bild=y=>`<image href="${src}" x="0" y="${y}" width="${w}" height="${h*3}" preserveAspectRatio="none"/>`;
+  if(!(SZENEN.st&&SZENEN.st[id]))return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${gesichtFilter(mid,farbe)}</defs><image href="${src}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" filter="url(#${mid})"/></svg>`; /* einfaches Bild aus ComfyUI, Filter wie bei den Gesichtern */
   return`<svg class="${klasse||'sz-bild'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="${mid}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${bild(-2*h)}</mask></defs><rect width="${w}" height="${h}" fill="${farbe}" mask="url(#${mid})"/>${bild(-h)}${bild(0)}</svg>`;}
 const szeneFarbe=()=>S&&S.my!=null&&S.teams&&S.teams[S.my]?S.teams[S.my].col:'#2e9e57';
 // Kopfbild in einer Ansicht (Fans nach Stimmung, Pressekonferenz, Halbzeit): leer, wenn es das Bild nicht gibt

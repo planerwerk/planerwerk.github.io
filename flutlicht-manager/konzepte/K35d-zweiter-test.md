@@ -564,3 +564,12 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
   - Nachrichtenstudio mit der Ereigniskarte auf dem Bildschirm.
   - Neuzugang, Training, Winter- und Sommerpause als Kopfbild.
   - Videos (`szenen_video.jsonl`), wenn sie da sind.
+
+### 8.2 Die Bilder des Nutzers sind im Spiel (3.12.2026 abends, popolupo)
+
+- **Da:** 430 Gesichter und 31 Szenen (Commit 6ecd7d0) als einfache WebP-Bilder, wie sie aus ComfyUI kommen.
+- **Ohne Zwischenschritt:** Das Spiel nimmt diese Bilder direkt. Ein SVG-Filter färbt Magenta in die Vereinsfarbe und behält die Helligkeit als Schatten. Python ist dafür nicht nötig.
+  - Die Streifen aus `gesichter_webp.py` und `szenen_webp.py` (freigestellt, mit Kragen) gehen weiter und haben Vorrang, wenn es sie gibt.
+- **Die Listen** `daten/gesichter.js` und `daten/szenen.js` schreibt `flutlicht-tools/bilderliste.pl` aus den Ordnern: 152 Schlüssel, 190 Spielerbilder, 240 Trainerbilder, 31 Szenen. Neue Bilder: in den Ordner legen, Skript laufen lassen.
+- **Geprüft:** Kader von Dortmund (gelbe Trikots mit Wappen, jeder Spieler mit eigenem Gesicht), Sieg-Szene in Freiburg-Rot.
+- **Gesehen:** Der Hintergrund der Gesichter bleibt hellblau (nicht freigestellt), das passt zur Karte. Runde 1 der Szenen färbt auch die versehentlich magentafarbenen Dinge (Vorstand, Presse) in die Vereinsfarbe, das ersetzt Runde 2.
