@@ -290,6 +290,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 3.12.2026: N74 Stadion als Zeichnung (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ansichten.js`: `stadionPlan` neu nach der Look-Studie (`stInnen`, `stFans`, `stPoly`, `stReihen`, `stKranGross`), Teile als `stTeil` wie bisher. **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung IA behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Tests `ui-zwei-saisons` (Knöpfe statt Auswahllisten, Mannschaftsausflug, ⓘ aus dem Text) und `karten` (neuer Text). `js/tour.js` Schritt 5 nach dem Schließen der Hauptquest, `closeOv` zeichnet die Blase, `kartenWahl` ohne Klick auf Gewähltes, Restwörter in `finanzen.js`, `kabine.js`, `regeln.js`, `karten.js`. **Tests nicht gelaufen.**
