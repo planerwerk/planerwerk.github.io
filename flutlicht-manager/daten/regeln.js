@@ -1326,6 +1326,9 @@ const REGELN={
   lizenz:{
     start:true,                      // Voreinstellung beim Spielstart: mit Lernstufen
     namen:['Teamleiter','C-Lizenz','B-Lizenz','A-Lizenz','Pro-Lizenz'],
+    // Kacheln zum Ansehen, die mit der ersten Lizenz trotzdem grau bleiben (K35e R10, W5e4, N95): Kachel-ID → Lizenz, ab der sie offen ist.
+    // Der Europapokal ist auch vorher offen, wenn dein Verein dort spielt (js/kachelwand.js, offen). Fanartikel stecken im Marketing (ab B) und im Fanshop-Bau (Stadion).
+    kacheln:{statistik:2,finanzen:2,europa:2},
     bereiche:{
       aufstellung:{ab:1,name:'Aufstellung',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'stellt vor jedem Spiel die beste verfügbare Elf auf'},
       formation:{ab:1,name:'Grundordnung',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'prüft einmal im Monat, welche Grundordnung am besten zum Kader passt'},

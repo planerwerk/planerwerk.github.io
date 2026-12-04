@@ -54,7 +54,7 @@ const KACHELWAND=[
     {id:'tabelle',name:'Tabelle',tab:'tabelle'},
     {id:'spielplan',name:'Spielplan',tab:'spielplan'},
     {id:'pokal',name:'DFB-Pokal',tab:'pokal',ber:['pokal']},
-    {id:'europa',name:'Europapokal',tab:'pokal',anker:'Europapokal',nurWenn:()=>euAktiv()},
+    {id:'europa',name:'Europapokal',tab:'pokal',anker:'Europapokal',nurWenn:()=>euAktiv(),offen:()=>!!euMeinWb()}, /* mit der ersten Lizenz nur offen, wenn dein Verein dort spielt (K35e R10) */
     {id:'statistik',name:'Statistik',tab:'statistik'},
     {id:'testspiele',name:'Testspiele',tab:'training',anker:['Testspiele','Sommerpause','Trainingslager'],ber:['testspiele','lager']}]], /* Testspiele gibt es nur in der Saison (Prüfung HJ8) */
   ['Verein','g-verein',[
@@ -78,7 +78,8 @@ const kwLz=()=>!!(S&&S.lizenz&&S.lizenz.an);
 const kwNeu=k=>!!k.spaet&&kwLz()&&!(S.kwNeu&&S.kwNeu[k.id]);
 function kwSichtbar(){const l=kwKacheln().filter(k=>(!k.nurWenn||k.nurWenn())&&!(k.spaet&&kwLz()&&kwSperre(k)));return kwLz()?l:[...l.filter(k=>!k.spaet),...l.filter(k=>k.spaet)];}
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
-function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an||!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
+const kwNurAnsehen=k=>!!(RLZ.kacheln&&RLZ.kacheln[k.id]); // Sperre nur über die Kachel (K35e R10): nichts zu erledigen, also auch kein Trainerstab, der es macht
+function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln&&RLZ.kacheln[k.id];if(a)return S.lizenz.stufe<a&&!(k.offen&&k.offen())?a:0;if(!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
 // Zahl am Rand der Kachel: etwas wartet auf dich
 function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
@@ -94,7 +95,7 @@ const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.po
 function postGelesen(){if(S&&S.postGesehen!==(S.newsZ||0)){S.postGesehen=S.newsZ||0;save();}} /* gemerkt auch nach dem Neuladen (Testprotokoll T32.2) */
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 // Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}. Bis dahin erledigt das der Trainerstab.`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}.${kwNurAnsehen(k)?'':' Bis dahin erledigt das der Trainerstab.'}`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['kader','aufstellung','taktik','training','kabine','medizin','nachwuchs','presse','vorstand']; /* stab vorerst ohne Bild: die Trainer wirkten wie mit gelben Boxhandschuhen (K35c N40), bis ein neues erzeugt ist */
@@ -105,7 +106,7 @@ function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Le
   const fe=typeof fensterEnde==='function'?fensterEnde(S.tag):null;
   return`<section class="wand${klein?' klein':''}${mitBildern(klein)?' mitbild':''}" aria-label="Kachelwand: alle Bereiche deines Vereins">
   <div class="bks">${kwSichtbar().map(k=>{const ab=kwSperre(k),neu=kwNeu(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
-    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}, bis dahin macht es der Trainerstab`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}${neu?', neu':''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}${neu?'<span class="kneu" aria-hidden="true">Neu!</span>':''}</button>`;}).join('')}</div></section>`;}
+    return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}${kwNurAnsehen(k)?'':', bis dahin macht es der Trainerstab'}`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}${neu?', neu':''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}${neu?'<span class="kneu" aria-hidden="true">Neu!</span>':''}</button>`;}).join('')}</div></section>`;}
 // Symbole der Lizenzaufgaben auf der Trainerkarte (K35d N63: nur noch die nächste Lizenz, ohne Liste)
 const AUFGABE_ICON={startelf:'👕',liveBisEnde:'📺',wechsel:'🔁',ordnung:'📋',stil:'🎯',vorlage:'🏃',zuruf:'📣',gespraechOderTransfer:'💬',rolleOderSchuetze:'🥅',lernziel:'📚',sommerplan:'☀️',
   vertragOderStab:'✍️',kaderrolleOderVersprechen:'🤝',sportgericht:'⚖️',medizin:'💉',sponsorOderPreis:'💰'};
