@@ -290,6 +290,50 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 4.12.2026: Welle 5e „Eine Oberfläche aus einem Guss“ (K35e, alle Pakete W5e1 bis W5e8; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5e1 Hauptknopf (R1):**
+  - In Bauantrag, Angebot, Weiter zum Vertrag, Zielgespräch, Nebenquest, Karriere beenden, Kauf und „Trotzdem weiter“ steht der gelbe Knopf jetzt unten rechts. Die Nebenknöpfe stehen links daneben.
+  - Ist der Knopf gesperrt, steht der Grund als „🪙 fehlen 11,0 Mio €“ daneben.
+  - Beim Präsidenten steht „Später reden“ links.
+- **W5e3 „Weiter“ (R6):**
+  - Der Knopf heißt „Weiter ▶“. Darunter steht klein, bis wann es geht, zum Beispiel „bis Mo 6.7. · 🏃 Trainingsauftakt“ oder „bis morgen · 🤝 Gesprächswunsch“ (`HALT_SYM`).
+  - Am Spieltag heißt er „⚽ Zum Anpfiff“.
+  - Tour, Hilfe und Erinnerungen sind angepasst. `tests/ui-zugang.js` sucht den Knopf über `header .go`.
+- **W5e5 Kopf (R9):**
+  - Post, Spielstand und Einstellungen sind runde Symbolknöpfe mit 36 px, ohne Kachelrahmen.
+  - Die Kachel „Tabelle“ hat keine Ziffern mehr im Bild, darum heißt sie in der Leiste nicht mehr „1“.
+- **W5e6 Post (R8):**
+  - Jede Nachricht hat rechts ein 🗑, oben steht „🗑 Gelesene löschen“. Nach dem Löschen bleibt der Fokus in der Liste.
+  - Mit dem Öffnen der Post gelten alle Nachrichten als gelesen.
+  - Offene Entscheidungen stehen links als Ereigniskarten und lassen sich nicht löschen.
+- **W5e4 Erste Lizenz (R10):**
+  - Neu ist `REGELN.lizenz.kacheln`: Statistik, Finanzen und Europapokal sind als Kachel bis zur C-Lizenz grau.
+  - Der Europapokal ist früher offen, wenn dein Verein dort spielt.
+  - Die Meldung nennt bei diesen Kacheln keinen Trainerstab. Die Belohnung der Hauptquest nennt die Kacheln mit.
+  - Mit der ersten Lizenz offen: Kader, Aufstellung, Taktik, Kabine, Medizin, Tabelle, Spielplan, DFB-Pokal, Vorstand, Post, Zuhause. Das entspricht genau R10.
+  - Fanartikel sind schon gesperrt: Sie stecken im Marketing (ab B-Lizenz) und im Fanshop-Bau (Stadion, ab Pro-Lizenz). Einen eigenen Bereich habe ich darum nicht gebaut.
+  - In `tests/ui-lernstufen.js` steht die Finanzen jetzt bei „C-Lizenz“.
+- **W5e2 Bedienelemente (R4), allgemein in `js/regler.js` (`wahlAufbauen`):**
+  - Nach jedem Zeichnen (`render`, `ov`, `fensterInhaltSetzen`) wird jede Auswahlliste umgebaut:
+    - bis 6 kurze Möglichkeiten zu Knöpfen;
+    - sonst zu „◀ Wert ▾ ▶“ mit aufklappbarer Liste;
+    - mit `data-wahl="kurz"` nur „Wert ▾“, für die Rollen in der Startelf.
+  - Zahlenfelder und Schieberegler bekommen − und +.
+  - Die Liste selbst bleibt unsichtbar im Dokument (`.wahl-quelle`, 1 px, Deckkraft 0). `onchange`, Formulare und `selectOption` in den Tests arbeiten weiter mit ihr.
+  - `data-vorschlag` steuert die Anzeige:
+    - unverändert: gestrichelt, mit „Vorschlag“;
+    - geändert: voll, mit ● am Wert und ↺ zurück.
+  - Vorschläge gibt es bisher für die Rolle (Grundrolle des Platzes), den Kapitän (`kapitaenWahl`) und den Eintrittspreis (Richtpreis).
+  - Gesperrte Listen zeigen 🔒 und die Lizenz.
+  - Gemessen in allen Ansichten: keine sichtbare Auswahlliste mehr, nichts läuft über.
+- **W5e7 Ziel (R7):**
+  - Ausführlich steht das Ziel nur noch beim Vorstand (Saisonziel, Zielgespräch).
+  - In der Büro-Kachel, der Saisonnachricht, beim neuen Job, im Ergebnis des Zielgesprächs und in der Vorbereitung steht nur „🎯 Platz 2“ (`zielPlatz`).
+  - Im Büro steht das Ziel einmal, in der Post nur im offenen Zielgespräch.
+- **W5e8 Formate (R3):** `fmt()` und `zielPlatz` setzen geschützte Leerzeichen, darum trennt kein Umbruch die Zahl von der Einheit. Der abgeschnittene Zettel aus dem Bild ließ sich nicht nachstellen.
+- **Im Browser geprüft** (jslauf, Bildschirmfotos): Bauantrag, Kopf, Post, Lizenz, Rollen, Kapitän, Eintrittspreis und Spielplan. **Node-Tests nicht gelaufen.** Bitte zuerst `ui-zugang`, `ui-lernstufen`, `ui-zwei-saisons` und `lizenz` laufen lassen, dazu `_design-audit.js`.
+
 ### 4.12.2026: Videos vom 4.12. und Lauf 38 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Videos:** Die Entlassung zeigt jetzt den Clip (`darstellung.szenen.videos.szene_vorstand_entlassung`, immer), das neue Intro (39,5 s) läuft ohne Änderung. Die Studio-Clips bleiben ohne Einsatz (Fantasieschrift). Im Browser geprüft: Clip spielt 5,2 s, danach die Entlassung.

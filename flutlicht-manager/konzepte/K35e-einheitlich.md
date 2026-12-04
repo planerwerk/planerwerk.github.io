@@ -100,3 +100,15 @@ Reihenfolge: W5e1, W5e3, W5e5 und W5e6 sind klein und sofort sichtbar, dann W5e4
 ## 6. Offen für den Nutzer (nicht blockierend)
 
 - Nachwuchs, Zweite Mannschaft und Fanartikel ab B-Lizenz, Stadionausbau ab Pro-Lizenz, wie bisher? Oder alles schon ab C-Lizenz? Vorschlag: so lassen, die erste Lizenz wird trotzdem deutlich grauer.
+
+## 7. Stand des Baus (popolupo, 4.12.2026, vorläufig)
+
+Alle Pakete W5e1 bis W5e8 sind gebaut, Commits 3728480 bis 7a782bc auf `mitarbeit/popolupo-w5c-daten` und `mitarbeit/popolupo-alpha`. Einzelheiten stehen im Entwicklungsprotokoll (Changelog 4.12.).
+
+- **§6:** so gelassen wie vorgeschlagen. Nachwuchs und Zweite kommen ab B, Stadionausbau ab Pro. Fanartikel sind über Marketing (B) und Fanshop-Bau (Pro) schon gesperrt.
+- **R4:**
+  - Ein Bauteil für alle Auswahllisten (`wahlAufbauen` in `js/regler.js`).
+  - Vorschläge (`data-vorschlag`) gibt es bisher für Rollen, Kapitän und Eintrittspreis. Weitere Stellen bekommen ihn, sobald es dort einen klaren Vorschlag gibt, zum Beispiel Vertragslaufzeit oder Trainingsvorlage.
+- **R7:** Das offene Zielgespräch zeigt das Ziel weiter ausführlich, auch wenn es in der Post steht. Es ist das Gespräch mit dem Vorstand selbst.
+- **R3:** Einheitlich ist bisher nur das Umbruchverbot zwischen Zahl und Einheit (`fmt`). „Reiner Text ohne Rahmen, rechtsbündig“ für alle Fakten ist noch nicht durchgesehen.
+- **Tests:** Node-Tests sind nicht gelaufen. Bitte `_design-audit.js` laufen lassen. Für R1 sollte es jetzt in allen gemessenen Fenstern den Hauptknopf rechts finden.
