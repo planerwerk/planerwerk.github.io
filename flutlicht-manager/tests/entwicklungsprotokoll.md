@@ -290,6 +290,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 4.12.2026 mittags: Intro mit neuer Szene 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Das neue Intro des Planers (43,2 s, Szene 3 mit dem Torwart, der sich streckt) ist eingespielt. Am Code ändert sich nichts, denn die Obergrenze `darstellung.intro.max` liegt bei 60 s. Nur der Kommentar in `js/szenen.js` nennt die neue Länge.
+- Im Browser geprüft (Bilder bei 29 bis 42,8 s): Szene 3 und das Titelbild sind da, die Länge stimmt. Zwei Fahnen erinnern noch an Länder: ein blaues Kreuz auf Weiß und Blau-Weiß-Blau quer.
+
 ### 4.12.2026: Welle 5e „Eine Oberfläche aus einem Guss“ (K35e, alle Pakete W5e1 bis W5e8; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **W5e1 Hauptknopf (R1):**
