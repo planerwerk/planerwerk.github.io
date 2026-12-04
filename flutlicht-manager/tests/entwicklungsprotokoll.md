@@ -290,6 +290,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 4.12.2026: Videos vom 4.12. und Lauf 38 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Videos:** Die Entlassung zeigt jetzt den Clip (`darstellung.szenen.videos.szene_vorstand_entlassung`, immer), das neue Intro (39,5 s) läuft ohne Änderung. Die Studio-Clips bleiben ohne Einsatz (Fantasieschrift). Im Browser geprüft: Clip spielt 5,2 s, danach die Entlassung.
+- **Zu Lauf 38:**
+  - **T38.1:** `tests/gesichter-bild.js` leert für „Ohne Bilder“ die Liste (`sp`, `st`, `tr`).
+  - **T38.2:** Positionsfeld in Transfers dunkler grün (`#1f7a43`, weiße Schrift 5,4 statt 3,4). Kader bei 115 %: Der Kasten um die Tabelle rollt nicht mehr selbst, die Kaderliste rollt (sie hat `tabindex`). Im Browser nachgemessen.
+  - **T38.3:** Kein Satz, sondern ein Fehlalarm der Prüfung: Der Knopf „🧤 Zu null“ der Bestenliste traf `\bnull\b`, die Ausnahme galt nur für kleines „zu“. `tests/pruefungen.js` und `tests/fuzz-karrieren.js` nehmen jetzt `[Zz]u null` aus.
+  - **T37.2** (Lizenz auf dem Handy +362): nicht nachgestellt. Mit 390 px Breite (per Zoom nachgebildet) läuft die Lizenz-Ansicht bei mir nicht über, weder mit noch ohne Lernstufen. Bitte, wenn es wieder auftritt, das breiteste Element nennen.
+- **Node-Tests nicht gelaufen.**
+
 ### 3.12.2026 abends: Prüfung IE behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/karten.js` (Absturz in `karteChef`), `js/ablauf.js` (`agg` im Ergebnis).

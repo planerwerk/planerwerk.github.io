@@ -22,7 +22,8 @@ function liste(ev,S){const z={};for(const p of S.pl){if(p.team==null||p.team<0||
   pruef(doppelt===0,'Kein Gesicht doppelt im Kader, solange Fassungen frei sind',doppelt);}
 
 // 2. Das Bild: SVG mit Vereinsfarbe, Kragen und den vier Feldern; ohne Liste das gezeichnete Gesicht
-{const {F,S,ev}=welt();const p=S.pl.find(q=>q.team===S.my&&q.pos);const vorher=F.gesicht(p,56);liste(ev,S);const nachher=F.gesicht(p,56);
+{const {F,S,ev}=welt();const p=S.pl.find(q=>q.team===S.my&&q.pos);{const G0=ev('GESICHTER');G0.sp={};G0.st={};G0.tr=[];} /* die echte daten/gesichter.js ist befüllt: für „ohne Bilder“ die Liste leeren (Lauf 38, T38.1) */
+  const vorher=F.gesicht(p,56);liste(ev,S);const nachher=F.gesicht(p,56);
   pruef(!vorher.includes('gsb')&&vorher.includes('viewBox="0 0 100 120"'),'Ohne Bilder: gezeichnetes Gesicht');
   pruef(nachher.includes('class="gs gsb"')&&nachher.includes(`flood-color="${S.teams[S.my].col}"`)&&nachher.includes('<filter'),'Mit einfachen Bildern: SVG mit Filter in der Vereinsfarbe');
   const id=(/href="bilder\/gesichter\/([^"]+)\.webp"/.exec(nachher)||[])[1];ev('GESICHTER').st[id]=1;const streifen=F.gesicht(p,56);
