@@ -34,10 +34,14 @@ function verletztenKarte(){const l=squad(S.my).filter(p=>p.inj>0).sort((a,b)=>a.
     <p class="dim">Diese Saison: ${b.n} Verletzungen mit ${b.tage} Ausfalltagen (Ligaschnitt ${b.schnittN.toFixed(0)} mit ${b.schnittTage.toFixed(0)} Tagen), dazu ${b.krank} Krankheiten. Die erste Einschätzung ist grob, nach der Untersuchung (${diagnoseTage(S.my)} Tag${diagnoseTage(S.my)===1?'':'e'}) wird sie genauer. Ein guter Mannschaftsarzt macht beides schneller und genauer.</p></div>`;}
 const gelbWarnung=p=>{const k=p.kt&&p.kt.liga;return k&&RD.gelbsperre.liga.includes(k+1)?`${k} Gelbe`:'';};
 function status(p){if(p.inj>0||gesperrt(p))return`<span class="tag bad">${ausfallText(p)}</span>`;if(beiNationalteam(p))return`<span class="tag warn" title="Fehlt bis zum Ende der Länderspielpause (K13f)">Nationalmannschaft bis ${datumKurz(p.lsp.bis-absTag(0))}</span>`;const sp=sperrText(p);if(sp)return`<span class="tag warn">${sp}</span>`;const g=gelbWarnung(p);if(g)return`<span class="tag warn" title="Bei der nächsten Gelben Karte ein Ligaspiel gesperrt">${g}</span>`;const w=wwTag(p);if(w)return w;if(p.list)return`<span class="tag offer">Transferliste</span>`;if(p.ct<=1)return`<span class="tag warn">Vertrag endet</span>`;return'';}
-// Hauptknopf: Text und Zeile darunter
+// Hauptknopf: Text und Zeile darunter. K35e R6 (W5e3, 4.12.2026, popolupo, vorläufig): Der Knopf heißt, was er tut. „Weiter ▶“ mit dem Ziel als kleine Zeile
+// („bis Mo 6.7. · 🏃 Trainingsauftakt“, „bis morgen · 🤝 Gesprächswunsch“), am Spieltag „⚽ Zum Anpfiff“. Die Tour und die Tests sprechen ihn weiter über header .go an.
+const HALT_SYM={Spiel:'⚽',Testspiel:'⚽',Lizenz:'🎓',Auslosung:'🎱',Frist:'⏳','Gesprächswunsch':'🤝',Ereignis:'✉️','Letzter Transfertag':'🔁',Pressekonferenz:'🎤',Trainingsauftakt:'🏃',Saisonende:'🏁'};
 function knopf(){if(S.phase==='end')return['Saisonbilanz ▶','die Saison ist zu Ende'];if(S.fired)return['Jobangebote ▶','du wurdest entlassen'];
-  if(heuteMeinSpiel())return['Tag beenden ▶','heute: '+spielName(meinSpiel(S.tag))];if(heuteTestLive())return['Tag beenden ▶','heute: Testspiel'];return['Tag beenden ▶','weiter bis '+datumKurz(naechsterHalt())];}
-// Vereinsschild (Welle 5b, 30.11.): Wappen, Verein, Abreißkalender (Klick führt zum Kalender), Kasse und Vorstand, „Tag beenden“, oben rechts Diskette (Spielstand)
+  if(heuteMeinSpiel())return['⚽ Zum Anpfiff',spielName(meinSpiel(S.tag))];if(heuteTestLive())return['⚽ Zum Anpfiff','Testspiel'];
+  const h=naechsterHalt(),g=haltGrund(h)||(S.phase==='play'&&h===auftaktTag(myT())?'Trainingsauftakt':'');
+  return['Weiter ▶',(h===S.tag+1?'bis morgen':'bis '+datumKurz(h))+(g?` · ${HALT_SYM[g]?HALT_SYM[g]+' ':''}${g}`:'')];}
+// Vereinsschild (Welle 5b, 30.11.): Wappen, Verein, Abreißkalender (Klick führt zum Kalender), Kasse und Vorstand, „Weiter“ (früher „Tag beenden“), oben rechts Diskette (Spielstand)
 // und Zahnrad (Einstellungen). Der Stumm-Knopf ist in die Einstellungen gewandert (Klang), stumm schalten geht weiter mit der Taste M.
 function hdr(){const t=myT(),tr=S.trust,[k1,k2]=knopf(),dt=datumVon(S.tag);return`<header class="top"><div class="club">${wappen(S.my,40)}<div><div class="cn">${esc(t.name)}</div><div class="sub">${esc(S.mgr)} · Saison ${S.season}/${(S.season+1)%100} · ${ligaName(t.lg)} · Platz ${rank(t.lg,S.my)}</div>${lizenzChip()}</div></div>
   <button type="button" class="kal" onclick="tab('kalender')" title="${datumLang(S.tag)}: zum Kalender" aria-label="Heute ${datumLang(S.tag)}, zum Kalender"><span>${WTL[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}. ${MON[dt.getUTCMonth()]}</b><span>${dt.getUTCFullYear()}</span></button>
@@ -133,7 +137,7 @@ function bueroKacheln(d,teil){const t=myT(),sq=squad(S.my),out=sq.filter(p=>!ava
 V.buero=()=>{const t=myT(),d=S.tag;let heute='';
   if(S.fired)heute=`<p><b>Du wurdest entlassen.</b> Oben auf „Jobangebote“ klicken.</p>`;
   else if(S.phase==='end')heute=`<p>Die Saison ist vorbei. Oben geht es zur Saisonbilanz.</p>`;
-  else if(heuteMeinSpiel())heute=spielKarte(meinSpiel(d),true)+`<p class="dim" style="margin-top:8px">„Tag beenden“ führt zum Vorbericht und zum Anpfiff.</p>`;
+  else if(heuteMeinSpiel())heute=spielKarte(meinSpiel(d),true)+`<p class="dim" style="margin-top:8px">„Zum Anpfiff“ führt zum Vorbericht und zum Anpfiff.</p>`;
   else if(S.phase==='sommer')heute=`<p><b>${esc(tagesText(d))}</b></p><p class="dim">Am ${datumMittel(tageDerSaison())} beginnt die neue Saison: Spielplan, Verträge, Sponsorangebote. Danach Trainingsauftakt und Vorbereitung.</p>`;
   else{const n=naechstesSpiel(d+1);heute=`<p><b>${esc(tagesText(d))}</b></p>${n?spielKarte(n,false):'<p class="dim">Keine Spiele mehr in dieser Saison.</p>'}`;}
   // Büro auf einem Bildschirm (K35c W5c13 Teil 2): links Trainer, nächstes Spiel mit Woche und Posteingang, rechts die Kachelwand und drei schmale Felder. Jede Seite scrollt für sich.
@@ -460,7 +464,7 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
     ov(`<div class="phead"><h2>${E.art==='einig'?'Einigung!':E.art==='konkurrenz'?'Bieterwettstreit':'Gespräch beendet'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg">
       <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${sym}</span>${trSportchef(from,E.art==='einig'?0.8:E.art==='aus'?-0.7:0,84)}</div><p class="zg-ziel">${esc(E.titel)}</p><p>${esc(E.text)}</p>
       ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
-      <div class="zg-knoepfe">${E.art==='einig'?`<button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button><button onclick="closeOv()">Später</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
+      <div class="zg-knoepfe">${E.art==='einig'?`<button onclick="closeOv()">Später</button><button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
   const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,lo=Math.max(st,rundeAb(F*0.5)),hi=Math.max(lo+st,rundeAb(F*1.3)),wert=clamp(Math.max(rundeAb(konk?v.konk.amt:F*0.85),TG.letzt||0),lo,hi); /* nie unter dem eigenen letzten Gebot (T37.6) */
   const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:`${p.n}? Unter ${fmt(F)} geben wir ihn nicht her.`);
   ov(`<div class="phead"><h2>Angebot: ${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg tg">
@@ -469,7 +473,7 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
     ${pause?'':`<div class="tg-gebot"><label for="tg-fee">Dein Gebot</label><input type="range" id="tg-fee" min="${lo}" max="${hi}" step="${st}" value="${wert}" oninput="trGebotAnzeigen()"><output id="tg-aus" for="tg-fee">${fmt(wert)}</output></div>
       <label class="pick"><input type="checkbox" id="raten" onchange="trGebotAnzeigen()"> In Raten: die Hälfte jetzt, der Rest mit ${Math.round(RFP.raten.aufschlag*100)} % Aufschlag in ${RFP.raten.monate} Monaten</label>
       <p class="tg-rest" id="tg-rest" aria-live="polite"></p>`}
-    <div class="zg-knoepfe">${pause?`<button class="go" onclick="closeOv()">Alles klar</button>`:`<button class="go" onclick="trBieten()">🤝 Bieten</button><button onclick="trGespraechAbbruch()">Lieber nicht</button>`}</div>
+    <div class="zg-knoepfe">${pause?`<button class="go" onclick="closeOv()">Alles klar</button>`:`<button onclick="trGespraechAbbruch()">Lieber nicht</button><button class="go" onclick="trBieten()">🤝 Bieten</button>`}</div>
     <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">Mit Bonus oder Tausch: ganze Spielerkarte ›</button></div>`);
   trGebotAnzeigen();const g=typeof document!=='undefined'&&document.getElementById&&document.getElementById('tg-fee');if(g&&g.focus)try{g.focus();}catch(e){}}
 // Gebot, was davon jetzt fällig ist und was vom Transferbudget bleibt (über dem Budget ist der Vorstand verstimmt, zgUeberBudget)
@@ -656,7 +660,7 @@ function bauAntrag(k){const t=myT();if(!t||!(BAU_STADION.includes(k)||BAU_GELAEN
       ${baFakt('📅','Bauzeit',`Genehmigung ${P[0]} bis ${P[1]} Wochen, Bau ${w} Wochen`,`<small>fertig etwa im ${BA_MONATE[fertig.getUTCMonth()]}</small>`)}
       ${baFakt('🔧','Laufende Kosten',`${fmt(Math.round(kosten*RB.instandhaltung))} im Jahr`,'<small>Instandhaltung</small>')}${fehlt}${baFakt('✨','Wirkung',bauWirkungText(k).map(esc).join(', '))}</div>
     ${block||`<p>${zus} Etwa jeder dritte Bau wird später fertig.</p>`}
-    <div class="zg-knoepfe"><button type="button" class="go" id="ba-ja" onclick="bauBestaetigen('${k}')"${c||voll||!reicht?' disabled':''}>🏗️ Bauen lassen</button><button type="button" onclick="closeOv()">Doch nicht</button>${!reicht&&!c&&!voll?'<span class="ba-block">Dafür reicht der Kontostand nicht.</span>':''}</div></div>`);}
+    <div class="zg-knoepfe">${!reicht&&!c&&!voll?`<span class="ba-block" title="Dafür reicht der Kontostand nicht.">🪙 fehlen ${fmt(kosten-t.cash)}</span>`:''}<button type="button" onclick="closeOv()">Doch nicht</button><button type="button" class="go" id="ba-ja" onclick="bauBestaetigen('${k}')"${c||voll||!reicht?' disabled':''}>🏗️ Bauen lassen</button></div></div>`);}
 function bauBestaetigen(k){const vor=S.constr;startBuild(k);const c=S.constr;if(!c||c===vor||c.k!==k)return;const gel=BAU_GELAENDE.includes(k),t=myT();
   ov(`<div class="phead"><h2>Bauantrag gestellt</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg">
     <div class="ba-ergbild">${gel?gelaendePlan(t,false,false):stadionPlan(t,false,false)}</div><p class="zg-ziel">${esc(c.label)}</p>

@@ -96,7 +96,7 @@ function nqAblehnen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=N
 function nqAngebotKarte(){const a=S&&S.nq&&S.nq.angebot,d=a&&NQ[a.k];if(!d)return'';const P=nqPerson(d.von),bis=d.bis?d.bis():d.tage?S.tag+d.tage:null;
   return`<div class="card zg nq-angebot"><h3 class="zg-titel">Nebenquest</h3><div class="zg-tisch">${P.bild(84)}<div><small>${esc(P.name)}</small><p class="zg-sagt">„${esc(d.satz)}“</p>
     <p class="nq-zeile"><b>${esc(d.titel)}</b> · <span aria-label="Belohnung">${nqLohnSym(a.k)}</span> · ${bis!=null?`bis ${esc(datumKurz(bis))}`:'bis Saisonende'}</p></div></div>
-    <div class="zg-knoepfe"><button type="button" class="go" onclick="nqAnnehmen()">👍 Machen wir</button><button type="button" onclick="nqAblehnen()">Lieber nicht</button></div></div>`;}
+    <div class="zg-knoepfe"><button type="button" onclick="nqAblehnen()">Lieber nicht</button><button type="button" class="go" onclick="nqAnnehmen()">👍 Machen wir</button></div></div>`;}
 // Trainerkarte: kleine Symbole mit Fortschritt; Questfenster: Bildkarten
 function nqMini(){const N=S&&S.nq;if(!N||!N.aktiv.length)return'';return`<span class="nq-minis">${N.aktiv.map(q=>{const d=NQ[q.k];return d?`<span class="nq-mini" title="${esc(`${d.titel}: ${q.n} von ${d.ziel}`)}">${NQ_SYM[d.von]||'⭐'} ${q.n}/${d.ziel}</span>`:'';}).join('')}</span>`;}
 function nqListe(){const N=S&&S.nq;const l=N?N.aktiv.filter(q=>NQ[q.k]):[];
@@ -131,7 +131,7 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
     <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
     <div class="ka-zuhause">${zuhauseBild()}</div>
-    <div class="zg-knoepfe">${ende?`<button type="button" class="go" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" id="ka-neu" onclick="karriereNeu()">Neue Karriere</button>`:`<button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button><button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button>`}</div>`);
+    <div class="zg-knoepfe">${ende?`<button type="button" id="ka-neu" onclick="karriereNeu()">Neue Karriere</button><button type="button" class="go" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
   const b=document.getElementById(ende?'ka-weiter':'ka-nein');if(b&&b.focus)b.focus();}
 function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
 function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}

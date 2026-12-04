@@ -513,7 +513,12 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lz-i.ok{background:color-mix(in srgb,var(--good) 25%,#fff);border-color:var(--good);filter:none;opacity:1}
 .lz-quest small{color:var(--mist);font-weight:800}
 .ecke .postk{position:relative}
-.ecke .postk svg{width:34px;height:34px}
+.ecke .postk svg{width:100%;height:100%}
+/* K35e R9 (W5e5): Post, Spielstand und Einstellungen als runde Symbolknöpfe, 36 px, ohne Kachelrahmen; die Kachelleiste enthält nur Bereiche des Vereins */
+.ecke{align-items:center}
+.ecke .rund{width:36px;height:36px;padding:3px;border:none;border-radius:50%;box-shadow:none;background:rgba(255,255,255,.75)}
+.ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
+.ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
 .bs .bk{padding:5px 5px 5px;gap:3px;border-radius:10px}
@@ -600,7 +605,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .zg-geduld{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mist)}
 .zg-geduld i{width:28px;height:10px;border-radius:5px;background:#e3e7ec;border:1px solid var(--rule)}
 .zg-geduld i.an{background:var(--good)}
-.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center} /* K35e R1: Hauptknopf (.go, im Code zuletzt) unten rechts, Nebenknöpfe links daneben */
 .zg-sym{font-size:12px;opacity:.85;margin-left:4px}
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
@@ -612,7 +617,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tg-rest{font-size:13px;font-weight:700;margin:4px 0 0;color:var(--mist)}
 .tg-rest.bad{color:var(--bad)}
 .tg-runde{margin-left:10px;font-weight:800}
-.zg-erg .zg-knoepfe{justify-content:center}
+.zg-erg .zg-knoepfe{justify-content:flex-end}
 .zg-erg .facts{justify-content:center;justify-items:center}
 .zg-bild{display:flex;justify-content:center;align-items:center;gap:12px}
 .zg-hand{font-size:56px}
@@ -808,6 +813,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ag-text{font-size:18px;line-height:1.5;margin:0}
 .ag-liste{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
 .ag-nav{justify-content:flex-end}
+.ag-nav>button:not(.go):only-child{margin-right:auto} /* K35e R1: ein Nebenknopf allein („Später reden“) steht links, rechts ist der Platz des Hauptknopfs */
 /* Führung (W5c2, N2): Seite sichtbar, das gezeigte Element im Lichtkegel, das Fenster unten */
 .ov.tut{background:transparent;align-items:flex-end}
 .ov.tut .ovb{position:relative;z-index:1;margin:0 0 12px}
