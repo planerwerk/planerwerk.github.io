@@ -425,6 +425,7 @@ Kurz geprüft und mit dir entschieden: **Doping kommt nicht ins Spiel.** Im echt
 
 Stand 30. November 2026 (popolupo; der frühere Stand vom 15.11. steht in der Git-Geschichte):
 
+000. **Neu am 4.12.: Welle 5e (K35e) „Eine Oberfläche aus einem Guss“**, nach der Rückmeldung des Nutzers und einem Messlauf: Hauptknopf überall unten rechts, Auswahllisten durch Knöpfe ersetzen (Vorschlag gestrichelt, geändert mit Punkt), „Weiter“ statt „Tag beenden“, erste Lizenz so grau wie möglich, Kopf ohne Kacheln, Post mit Papierkorb, jede Angabe nur an einer Stelle. Pakete W5e1 bis W5e8, Priorität 1 nach den offenen Punkten aus Lauf 38.
 00. **Neu seit dem 2.12. abends: Welle 5d (K35d) nach deinem zweiten Test, Priorität 1 vor allem anderen** (§4 Welle 5d).
    - Offene Teile von Welle 5c laufen danach weiter: W5c9 Musik, W5c10 Spielersuche, Taktiktafel, neue Kachelbilder Trainerstab und Fans.
    - Von Claude erledigt am 3.12.:
