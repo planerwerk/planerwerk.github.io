@@ -93,6 +93,11 @@ table.fliess td{white-space:normal}
 .news{display:grid;gap:6px;max-height:460px;overflow:auto}
 .news div{padding:7px 10px;border-left:3px solid var(--rule);background:var(--night);border-radius:0 6px 6px 0;font-size:14px}
 .news small{color:var(--mist);margin-right:6px}
+.news .nw-z{display:flex;align-items:flex-start;gap:8px}
+.news .nw-z>span{flex:1;min-width:0}
+.nw-weg{flex:none;border:none;background:transparent;box-shadow:none;padding:0 4px;min-height:24px;font-size:15px;opacity:.65}
+.nw-weg:hover,.nw-weg:focus-visible{opacity:1}
+.nw-alle{font-size:13px;padding:3px 10px}
 .news .good{border-color:var(--good)} .news .bad{border-color:var(--bad)} .news .offer{border-color:var(--amber)} .news .tr{border-color:var(--blue)}
 .ov{position:fixed;inset:0;background:color-mix(in srgb,var(--night) 88%,transparent);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .ovb{background:var(--night);border:3px solid var(--kante);border-radius:18px;padding:18px;width:min(1000px,100%);display:grid;gap:14px;min-width:0;box-shadow:0 6px 0 var(--kante)}
