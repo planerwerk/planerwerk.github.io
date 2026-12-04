@@ -521,6 +521,26 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ecke .postk svg{width:100%;height:100%}
 /* K35e R9 (W5e5): Post, Spielstand und Einstellungen als runde Symbolknöpfe, 36 px, ohne Kachelrahmen; die Kachelleiste enthält nur Bereiche des Vereins */
 .ecke{align-items:center}
+/* K35e R4 (W5e2): Auswahl als Knöpfe oder Regler, Zahlen mit − und +; die Liste bleibt unsichtbar als Quelle (js/regler.js wahlAufbauen) */
+.wahl-quelle{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden}
+.wahl{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;position:relative;max-width:100%;border-radius:10px;padding:2px}
+.wahl button{min-height:30px;padding:2px 9px;border:2px solid var(--kante);border-radius:999px;background:#fff;font-weight:700;font-size:13px;box-shadow:none;white-space:nowrap}
+.wahl .wahl-k[aria-pressed="true"]{background:var(--signal)}
+.wahl .wahl-vor,.wahl .wahl-nach,.wahl .wahl-zurueck{padding:2px 7px}
+.wahl .wahl-wert{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.wahl-regler:not(:has(.wahl-vor)) .wahl-wert{padding:2px 7px;min-height:26px}
+.wahl-liste{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(520px,80vw);max-height:280px;overflow:auto;background:#fff;border:2px solid var(--kante);border-radius:10px;padding:6px;box-shadow:0 4px 0 var(--kante)}
+.wahl-liste[hidden]{display:none}
+.wahl.vorschlag,.wahl-zahl.vorschlag{outline:2px dashed var(--signal-dunkel,#c99700);outline-offset:1px}
+.wahl.geaendert,.wahl-zahl.geaendert{outline:3px solid var(--signal);outline-offset:1px}
+.wahl-vs{flex-basis:100%;font-size:10px;font-weight:700;color:var(--mist);line-height:1;padding-left:4px}
+.wahl.aus{opacity:.6}
+.wahl-schloss{font-size:12px;font-weight:700;color:var(--mist)}
+.wahl-zahl{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:10px}
+.wahl-zahl input{min-width:0}
+.wahl-zahl>.rg-fwrap{flex:1;min-width:0}
+.rg-fader>.wahl-zahl{width:100%} /* steht, wo sonst .rg-fwrap steht (css/regler.css) */
+.wahl-mp{flex:none;width:30px;height:30px;padding:0;border:2px solid var(--kante);border-radius:50%;background:#fff;font-weight:900;box-shadow:none;line-height:1}
 .ecke .rund{width:36px;height:36px;padding:3px;border:none;border-radius:50%;box-shadow:none;background:rgba(255,255,255,.75)}
 .ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
 .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}

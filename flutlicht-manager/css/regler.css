@@ -55,7 +55,7 @@
 @media (max-width:560px){
   .rg,.rg-fader{grid-template-columns:minmax(0,1fr) auto}
   .rg-lbl{grid-column:1 / -1}
-  .rg-track,.rg-fwrap{grid-column:1}
+  .rg-track,.rg-fwrap,.rg-fader>.wahl-zahl{grid-column:1}
   .rg-scale,.rg-spark,.rg-fends,.rg-note{grid-column:1}
   .rg-tug-kopf,.rg-tug-r{grid-template-columns:72px minmax(0,1fr) auto}
 }
@@ -64,6 +64,6 @@
 @container (max-width:460px){
   .rg,.rg-fader{grid-template-columns:minmax(0,1fr) auto}
   .rg-lbl{grid-column:1 / -1}
-  .rg-track,.rg-fwrap{grid-column:1}
+  .rg-track,.rg-fwrap,.rg-fader>.wahl-zahl{grid-column:1}
   .rg-scale,.rg-spark,.rg-fends,.rg-note{grid-column:1}
 }

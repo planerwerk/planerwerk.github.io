@@ -1,7 +1,7 @@
 // Fenster über der Arbeitsfläche: Spielerkarte, Vorbericht, Konferenz, Saisonbilanz, Entlassung, Menü.
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
 function ov(h){if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
-  erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
+  erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);wahlAufbauen(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){ovEl.innerHTML='';if(typeof tourZeichnen==='function'&&S&&S.tour)tourZeichnen();} /* Blase der Tour nach dem Schließen wieder zeigen (Prüfung IA4) */
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
 // el.__h hält den zuletzt gesetzten Quelltext, denn innerHTML liest sich anders zurück (aus disabled wird disabled="").
@@ -37,7 +37,7 @@ function begriffeMarkieren(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof 
 const kartenWahl=(label,kz,items,klick)=>`<div class="pk-wahl"><small>${esc(label)}</small><div class="tm-chips" role="group" aria-label="${esc(label)}">${items.map(([v,txt,an,tip])=>`<button type="button" class="tm-chip" id="pk-${kz}-${v||'x'}" aria-pressed="${!!an}" onclick="${an?'':klick(v)}"${tip?` title="${esc(tip)}"`:''}>${esc(txt)}</button>`).join('')}</div></div>`;
 // Gleicher Inhalt trotz neuer Masken-ids (gm-, gk-, gf-, szm- mit Zähler, Prüfung ID5)
 const htmlOhneNr=h=>String(h).replace(/((?:gm|gk|gf|szm)-[^"#)\s]*?)-\d+(?=["\)])/g,'$1');
-function fensterInhaltSetzen(el,h){if(el.__h!=null&&htmlOhneNr(el.__h)===htmlOhneNr(h))return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);begriffeMarkieren(el);if(!drin)return;
+function fensterInhaltSetzen(el,h){if(el.__h!=null&&htmlOhneNr(el.__h)===htmlOhneNr(h))return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);begriffeMarkieren(el);wahlAufbauen(el);if(!drin)return;
   const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
