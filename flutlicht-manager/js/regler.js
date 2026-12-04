@@ -82,38 +82,46 @@ const zonenText=(w,z)=>{const q=zonenTreffer(w,z);return q&&q.text?q.text:'';};
 // zusammen höchstens WAHL.zeichen Zeichen) oder zu einem Regler „◀ Wert ▾ ▶“ mit aufklappbarer Liste. Zahlenfelder und Schieberegler bekommen − und +.
 // Die Liste bleibt unsichtbar als Quelle im Dokument: onchange, Formulare und Tests lesen sie weiter. data-vorschlag am Element: unverändert gestrichelt mit
 // „Vorschlag“ darunter, geändert voll mit ● am Wert und ↺ zurück zum Vorschlag. Gesperrt (Lizenz): blass mit 🔒. data-roh: bleibt, wie es ist.
-const WAHL={knoepfe:6,zeichen:40};let WAHL_FOKUS=null;
+const WAHL={knoepfe:6,zeichen:40};let WAHL_FOKUS=null,WAHL_NR=0;
+// Klasse wahl-feld (die Klasse wahl gibt es schon in Aufstellung und Sommerpause, Prüfung IF1). Name aus dem Label ohne Möglichkeiten und Ausgaben (IF3).
+function wahlName(el){const a=el.getAttribute('aria-label');if(a)return a;const L=el.labels&&el.labels[0];if(!L||!L.cloneNode)return'';const c=L.cloneNode(true);
+  c.querySelectorAll('select,option,output,button,.wahl-feld,.wahl-zahl').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim().slice(0,60);}
+const wahlWo=x=>x&&x.closest&&x.closest('#ov')?'ov':'app'; // Fokus nur im selben Bereich zurückgeben (IF4)
 function wahlAufbauen(wurzel){if(typeof document==='undefined'||!wurzel||!wurzel.querySelectorAll||typeof Event==='undefined'||typeof Node==='undefined')return; /* nicht in den Node-Tests (wie erklaerungenFalten) */
   const alle=[...wurzel.querySelectorAll('select:not([data-roh]):not([multiple])')];
-  alle.forEach((s,n)=>{if(s.__wahl)return;s.__wahl=1;const w=document.createElement('span');w.className='wahl';w.setAttribute('role','group');
-    const lab=s.getAttribute('aria-label')||(s.labels&&s.labels[0]?s.labels[0].textContent.trim().slice(0,60):'');if(lab)w.setAttribute('aria-label',lab);
+  alle.forEach((s,n)=>{if(s.__wahl)return;s.__wahl=1;const w=document.createElement('span');w.className='wahl-feld';w.setAttribute('role','group');
+    const lab=wahlName(s);if(lab)w.setAttribute('aria-label',lab);
     s.classList.add('wahl-quelle');s.tabIndex=-1;s.setAttribute('aria-hidden','true');s.after(w);
     s.addEventListener('change',()=>wahlZeichnen(s,w,n));wahlZeichnen(s,w,n);});
   [...wurzel.querySelectorAll('input[type=number]:not([data-roh]),input[type=range]:not([data-roh])')].forEach(e=>{if(!e.__wahl){e.__wahl=1;wahlZahl(e);}});
-  const f=WAHL_FOKUS;if(f&&(!document.activeElement||document.activeElement===document.body)){const s=alle[f.n],w=s&&s.nextElementSibling,b=w&&w.querySelector&&w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});WAHL_FOKUS=null;}catch(e){}}}
-function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.disabled,geaendert=v!=null&&s.value!==v,i=s.selectedIndex,cur=o[i]||o[0];
+  const f=WAHL_FOKUS;if(f&&f.wo===wahlWo(wurzel)&&(!document.activeElement||document.activeElement===document.body)){const s=alle[f.n],w=s&&s.nextElementSibling,b=w&&w.querySelector&&w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});WAHL_FOKUS=null;}catch(e){}}}
+function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.disabled,geaendert=v!=null&&s.value!==''&&s.value!==v,i=s.selectedIndex,cur=o[i]||o[0]; /* leer („– wählen –“) gilt nicht als geändert (IF10) */
   const kurz=s.dataset.wahl==='kurz',knoepfe=!kurz&&o.length<=WAHL.knoepfe&&o.reduce((a,x)=>a+x.text.length,0)<=WAHL.zeichen,pkt=x=>geaendert&&x===cur?'● ':''; /* kurz: nur der Wert mit Liste (enge Zeilen) */
-  w.className='wahl'+(knoepfe?' wahl-knoepfe':' wahl-regler')+(v!=null?(geaendert?' geaendert':' vorschlag'):'')+(aus?' aus':'');
-  const k=(x,j,kl)=>`<button type="button" class="${kl}" data-k="${j}" aria-pressed="${x===cur}"${aus||x.disabled?' disabled':''}>${pkt(x)}${esc(x.text)}</button>`;
-  w.innerHTML=(knoepfe?o.map((x,j)=>k(x,j,'wahl-k')).join(''):
-    `${kurz?'':`<button type="button" class="wahl-vor" data-k="${i-1}" aria-label="Vorige Möglichkeit"${aus||i<=0?' disabled':''}>◀</button>`}<button type="button" class="wahl-wert" aria-expanded="false"${w.getAttribute('aria-label')?` aria-label="${esc(w.getAttribute('aria-label'))}: ${cur?esc(cur.text):''}"`:''}${aus?' disabled':''}>${cur?pkt(cur)+esc(cur.text):'–'} <span aria-hidden="true">▾</span></button>${kurz?'':`<button type="button" class="wahl-nach" data-k="${i+1}" aria-label="Nächste Möglichkeit"${aus||i>=o.length-1?' disabled':''}>▶</button>`}<span class="wahl-liste" hidden>${o.map((x,j)=>k(x,j,'wahl-k')).join('')}</span>`)
-    +(geaendert&&!aus?'<button type="button" class="wahl-zurueck" title="Vorschlag wiederherstellen" aria-label="Vorschlag wiederherstellen">↺</button>':'')
+  const pid=s.id?s.id+'-':'',ida=x=>pid?` id="${pid}${x}"`:''; /* feste ids: render() und fensterInhaltSetzen geben den Fokus über die id zurück (IF4) */
+  const naechst=d=>{for(let j=i+d;j>=0&&j<o.length;j+=d)if(!o[j].disabled)return j;return -1;},vor=naechst(-1),nach=naechst(1); /* gesperrte Möglichkeiten überspringen (IF10) */
+  w.className='wahl-feld'+(knoepfe?' wahl-knoepfe':' wahl-regler')+(v!=null?(geaendert?' geaendert':' vorschlag'):'')+(aus?' aus':'');
+  const k=(x,j,kl,p)=>`<button type="button" class="${kl}"${ida(p+j)} data-k="${j}" aria-pressed="${x===cur}"${aus||x.disabled?' disabled':''}>${pkt(x)}${esc(x.text)}</button>`;
+  w.innerHTML=(knoepfe?o.map((x,j)=>k(x,j,'wahl-k','k')).join(''):
+    `${kurz?'':`<button type="button" class="wahl-vor"${ida('vor')} data-k="${vor}" aria-label="Vorige Möglichkeit"${aus||vor<0?' disabled':''}>◀</button>`}<button type="button" class="wahl-wert"${ida('wert')} aria-expanded="false"${w.getAttribute('aria-label')?` aria-label="${esc(w.getAttribute('aria-label'))}: ${cur?esc(cur.text):''}"`:''}${aus?' disabled':''}>${cur?pkt(cur)+esc(cur.text):'–'} <span aria-hidden="true">▾</span></button>${kurz?'':`<button type="button" class="wahl-nach"${ida('nach')} data-k="${nach}" aria-label="Nächste Möglichkeit"${aus||nach<0?' disabled':''}>▶</button>`}<span class="wahl-liste" hidden>${o.map((x,j)=>k(x,j,'wahl-k','l')).join('')}</span>`)
+    +(geaendert&&!aus?`<button type="button" class="wahl-zurueck"${ida('zur')} title="Vorschlag wiederherstellen" aria-label="Vorschlag wiederherstellen">↺</button>`:'')
     +(v!=null&&!geaendert?'<small class="wahl-vs" aria-hidden="true">Vorschlag</small>':'')
     +(aus&&s.title?`<span class="wahl-schloss" title="${esc(s.title)}">🔒 ${esc(s.title.replace(/^frei ab der /,''))}</span>`:'');
-  const setze=(wert,sel)=>{if(aus||wert==null||s.value===wert)return;s.value=wert;WAHL_FOKUS={n,sel};if(typeof setTimeout==='function')setTimeout(()=>{WAHL_FOKUS=null;},600);s.dispatchEvent(new Event('change',{bubbles:true}));};
+  const setze=(wert,sel)=>{if(aus||wert==null||s.value===wert)return;s.value=wert;WAHL_FOKUS={n,sel,wo:wahlWo(s)};if(typeof setTimeout==='function')setTimeout(()=>{WAHL_FOKUS=null;},600);s.dispatchEvent(new Event('change',{bubbles:true}));};
   w.onclick=e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;const l=w.querySelector('.wahl-liste');
     if(b.classList.contains('wahl-wert')){l.hidden=!l.hidden;b.setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden){const p=l.querySelector('[aria-pressed="true"]')||l.querySelector('button');if(p)p.focus();}return;}
     if(b.classList.contains('wahl-zurueck')){setze(v,knoepfe?'[aria-pressed="true"]':'.wahl-wert');return;}
     const x=o[+b.dataset.k];if(x)setze(x.value,b.classList.contains('wahl-vor')?'.wahl-vor':b.classList.contains('wahl-nach')?'.wahl-nach':knoepfe?'[aria-pressed="true"]':'.wahl-wert');};
   w.onkeydown=e=>{const l=w.querySelector('.wahl-liste');if(e.key==='Escape'&&l&&!l.hidden){l.hidden=true;e.stopPropagation();const b=w.querySelector('.wahl-wert');if(b){b.setAttribute('aria-expanded','false');b.focus();}}};
-  const f=WAHL_FOKUS;if(f&&f.n===n&&w.isConnected&&(!document.activeElement||document.activeElement===document.body)){const b=w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});}catch(e){}}}
+  const f=WAHL_FOKUS;if(f&&f.n===n&&f.wo===wahlWo(s)&&w.isConnected&&(!document.activeElement||document.activeElement===document.body)){const b=w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});}catch(e){}}}
 // Zahlenfeld oder Schieberegler mit − und + (Schritt aus step, beim Schieberegler sonst ein Zwanzigstel der Spanne)
-function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20||1):1),z=document.createElement('span'),lab=e.getAttribute('aria-label')||(e.labels&&e.labels[0]?e.labels[0].textContent.trim().slice(0,40):''),
+function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20||1):1),z=document.createElement('span'),lab=wahlName(e),L=e.labels&&e.labels[0],
     host=e.parentElement&&e.parentElement.classList&&e.parentElement.classList.contains('rg-fwrap')?e.parentElement:e; /* Fader (rgFader): − und + außen, das Empfehlungsband bleibt am Regler */
-  z.className='wahl-zahl';host.before(z);const mk=(t,d)=>{const b=document.createElement('button');b.type='button';b.className='wahl-mp';b.textContent=t;b.setAttribute('aria-label',(lab?lab+': ':'')+(d<0?'weniger':'mehr'));b.onclick=()=>schritt(d);return b;};
+  if(L&&!L.htmlFor){if(!e.id)e.id='wahl-z'+(++WAHL_NR);L.htmlFor=e.id;} /* das Label meint weiter das Feld, nicht den neuen Knopf „−“ davor (IF2) */
+  const pid=e.id&&!/^wahl-z/.test(e.id)?e.id+'-':'';
+  z.className='wahl-zahl';host.before(z);const mk=(t,d,x)=>{const b=document.createElement('button');b.type='button';b.className='wahl-mp';if(pid)b.id=pid+x;b.textContent=t;b.setAttribute('aria-label',(lab?lab+': ':'')+(d<0?'weniger':'mehr'));b.onclick=()=>schritt(d);return b;};
   const schritt=d=>{if(e.disabled||e.readOnly)return;const a=+e.value||0,min=e.min!==''?+e.min:-Infinity,max=e.max!==''?+e.max:Infinity,nv=Math.min(max,Math.max(min,Math.round((a+d*st)/st)*st));if(nv===a)return;
     e.value=String(+nv.toFixed(6));e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));zust();};
-  const minus=mk('−',-1),plus=mk('+',1),zur=mk('↺',0);zur.className='wahl-mp wahl-zurueck';zur.title='Vorschlag wiederherstellen';zur.setAttribute('aria-label',(lab?lab+': ':'')+'Vorschlag wiederherstellen');
+  const minus=mk('−',-1,'minus'),plus=mk('+',1,'plus'),zur=mk('↺',0,'zur');zur.className='wahl-mp wahl-zurueck';zur.title='Vorschlag wiederherstellen';zur.setAttribute('aria-label',(lab?lab+': ':'')+'Vorschlag wiederherstellen');
   zur.onclick=()=>{const v=e.dataset.vorschlag;if(v==null||e.disabled)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));zust();};
   z.append(minus,host,plus,zur);
   const zust=()=>{const v=e.dataset.vorschlag,g=v!=null&&+e.value!==+v;z.className='wahl-zahl'+(v!=null?(g?' geaendert':' vorschlag'):'');minus.disabled=plus.disabled=e.disabled||e.readOnly;zur.hidden=!g||e.disabled;};e.addEventListener('input',zust);zust();}

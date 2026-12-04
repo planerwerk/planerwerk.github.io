@@ -38,7 +38,7 @@ const kartenWahl=(label,kz,items,klick)=>`<div class="pk-wahl"><small>${esc(labe
 // Gleicher Inhalt trotz neuer Masken-ids (gm-, gk-, gf-, szm- mit Zähler, Prüfung ID5)
 const htmlOhneNr=h=>String(h).replace(/((?:gm|gk|gf|szm)-[^"#)\s]*?)-\d+(?=["\)])/g,'$1');
 function fensterInhaltSetzen(el,h){if(el.__h!=null&&htmlOhneNr(el.__h)===htmlOhneNr(h))return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);begriffeMarkieren(el);wahlAufbauen(el);if(!drin)return;
-  const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else{const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}}
+  const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else if(!(document.activeElement&&document.activeElement!==el&&el.contains(document.activeElement))){const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}} /* schon im Fenster (Auswahl als Knöpfe): bleibt (Prüfung IF4) */
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
 const vorstandLaune=()=>clamp((S.trust-50)/35,-1,1);
@@ -166,7 +166,7 @@ function weiterUI(){if(typeof tourTag==='function')tourTag(); /* erst, wenn der 
   closeOv();TAB='buero';render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   if(!S.fired&&S.phase!=='end'&&briefStand().some(x=>!vor.has(x)))klang('brief');if(typeof szenePause==='function')szenePause(t0);} /* Winterpause als Szene (W5d15) */
 function zeigeErinnerungen(E){ov(`<h2>Sicher? Du kannst noch …</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>
-  <div class="row" style="margin-top:12px"><button onclick="closeOv()">Abbrechen</button><button class="go" id="trotzdem" onclick="closeOv();tagBeenden(1)">Trotzdem weiter ▶</button></div>`);}
+  <div class="row zg-knoepfe" style="margin-top:12px"><button onclick="closeOv()">Abbrechen</button><button class="go" id="trotzdem" onclick="closeOv();tagBeenden(1)">Trotzdem weiter ▶</button></div>`);}
 function erinnerungAus(art,aus){S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};if(aus)S.einst.aus[art]=1;else delete S.einst.aus[art];save();}
 function showPre(e){const t=myT(),f=paarung(e),out=squad(S.my).filter(p=>!avail(p));
   ov(`<h2>${esc(spielName(e))} · ${spielZeit(e)} Uhr</h2>${f?`<div class="board"><div class="t">${esc(tn(f[0]))}</div><div class="score">–:–</div><div class="t">${esc(tn(f[1]))}</div></div>${tauziehenNaechstes()}`:'<p>Der Gegner wird jetzt ausgelost.</p>'}
@@ -360,4 +360,4 @@ function experimentSetzen(k,an){if(!S||!(REGELN.experimente||[]).some(x=>x.k===k
   if(k==='tvRaten'&&!(S.tvModus&&S.tvModus.s===S.season))S.tvModus={s:S.season,raten:tvRatenAn()};
   if(an)e[k]=true;else delete e[k];S.einst.exp=e;experimenteAnwenden();if(k==='laenderspiele'&&!an)S.pl.forEach(p=>{delete p.lsp;});save();}
 const experimentAn=k=>!!(S&&S.einst&&S.einst.exp&&S.einst.exp[k]);
-function confirmNew(){ov(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand wird überschrieben, wenn du im neuen Spiel den ersten Schritt machst. Sichere ihn vorher über die Diskette oben rechts („Als Datei sichern“), falls du ihn behalten willst.</p><div class="row"><button class="go" onclick="closeOv();S=null;render()">Ja, neues Spiel</button><button onclick="closeOv()">Abbrechen</button></div>`);}
+function confirmNew(){ov(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand wird überschrieben, wenn du im neuen Spiel den ersten Schritt machst. Sichere ihn vorher über die Diskette oben rechts („Als Datei sichern“), falls du ihn behalten willst.</p><div class="row zg-knoepfe"><button onclick="closeOv()">Abbrechen</button><button class="go" onclick="closeOv();S=null;render()">Ja, neues Spiel</button></div>`);}

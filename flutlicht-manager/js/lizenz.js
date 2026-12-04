@@ -106,7 +106,7 @@ function lizenzKarte(){const L=S.lizenz;if(!L||!L.karte)return'';const n=L.karte
     <table><tbody>${neu.map(([b,B])=>`<tr><td><b>${esc(B.name)}</b><br><span class="dim">${B.auto?`Bisher: ${esc(B.wer)} ${esc(B.tut)}. Das bleibt so, bis du eingreifst.`:'Neu für dich.'}</span></td><td><button onclick="lizenzKarteZu();tab('${B.tab}')">Hingehen</button></td></tr>`).join('')}</tbody></table>
     ${st?`<p class="dim">Nächste Lizenz: ${lizenzName(st.naechste)}. Dafür: ${st.liste.map(x=>esc(x.name)).join(' · ')} (${st.A.noetig} davon).</p>`:'<p class="dim">Das war die letzte Lizenz. Alles ist frei.</p>'}
     ${v?`<p>Für den Anfang: <b>${esc(v.name)}</b>. <span class="dim">${esc(v.wie)}</span> ${L.merk===v.k?'<span class="tag good">gemerkt</span>':`<button onclick="lizenzMerken('${v.k}')">Merken</button>`}</p>`:''}
-    <div class="row"><button class="go" onclick="lizenzKarteZu(1)">Ansehen</button><button onclick="lizenzKarteZu()">Später</button></div></div>`;}
+    <div class="row zg-knoepfe"><button onclick="lizenzKarteZu()">Später</button><button class="go" onclick="lizenzKarteZu(1)">Ansehen</button></div></div>`;}
 // Hauptquest statt Lizenzliste (K35d W5d5 Teil 1, N60, 3.12.2026, popolupo, vorläufig): Titel „Weg zur C-Lizenz“, die Aufgaben als Bildkarten mit Haken und „Hingehen“,
 // Pflichtspiele als Balken, die Belohnung (was die Lizenz freischaltet) als Bilder. Die Tabelle aller Bereiche mit den Automatik-Schaltern steht unter „Über das Spiel“ (lizenzTabelle).
 // Nebenquests, Gehalt und Privatleben kommen nach dem Konzept (W5d5 Teil 2).

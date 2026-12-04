@@ -212,7 +212,7 @@ function zwischenbilanzKarte(){if(!zbAntragOffen())return'';const Z=RV.zwischenb
 // ---------- Rücktritt (K28 §5.3, §5.7, U12b, Bereich ruecktritt) ----------
 function ruecktrittFragen(){if(!darf('ruecktritt'))return;if(S.fired||S.phase!=='play'){toast('Zurücktreten geht nur während der Saison.');return;}
   ov(`<h2>Zurücktreten?</h2><p>Du verlässt ${esc(myT().name)} sofort. Dein Ruf als Trainer sinkt um ${-RV.ruf.ruecktritt} (bei einer Entlassung wären es ${-RV.ruf.entlassung}). Danach bekommst du Jobangebote nach deinem Ruf.</p>
-    <div class="row"><button class="go" onclick="ruecktritt()">Ja, zurücktreten</button><button onclick="closeOv()">Abbrechen</button></div>`);}
+    <div class="row zg-knoepfe"><button onclick="closeOv()">Abbrechen</button><button class="go" onclick="ruecktritt()">Ja, zurücktreten</button></div>`);}
 function ruecktritt(){if(!darf('ruecktritt')||S.fired||S.phase!=='play')return;trainerVertragEnde(false);S.fired=1;S.ruecktritt=1;S.ult=null;rufAendern(RV.ruf.ruecktritt);
   news(`Du trittst bei ${myT().name} zurück.`,'bad');mkJobs();closeOv();save();render();showFired();}
 

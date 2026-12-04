@@ -181,7 +181,7 @@ function gespraechDialog(id,thema){const p=PIX.get(id);if(!p||!darf('gespraeche'
 function gespraechAusfuehren(id,thema,haltung){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;if(RGS.versprechen[thema]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,thema,haltung);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();render();
   ov(`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>
-    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button><button type="button" onclick="closeOv()">Schließen</button></div>`);}
+    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" onclick="closeOv()">Schließen</button><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button></div>`);}
 function gespraechUI(id){const th=document.getElementById('gthema'),ha=document.getElementById('ghaltung');if(!th||!ha||!darf('gespraeche'))return;
   if(RGS.versprechen[th.value]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,th.value,ha.value);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();

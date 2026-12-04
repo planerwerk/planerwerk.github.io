@@ -99,8 +99,8 @@ const heuteMeinSpiel=()=>S.phase==='play'&&S.gespielt!==S.tag&&!!meinSpiel(S.tag
 
 // Halt-Regeln: Hier hält „Tag beenden“ an.
 function haltGrund(d){if(S.phase==='end')return'Saisonende';if(S.fired)return'Entlassen';if(S.phase==='play'&&meinSpiel(d))return'Spiel';if(S.phase==='play'&&testLiveAn()&&testspielHeute(d).length)return'Testspiel'; /* nur mit „Testspiele live ansehen“ (K11) */if(S.lizenz&&S.lizenz.karte&&S.lizenz.karte.tag===d&&S.lizenz.karte.s===S.season)return'Lizenz';if(pokalLosHeute(d)||euLosHeute(d))return'Auslosung';if(S.offers.some(o=>o.bis===d)||(!autoB('sportgericht')&&meineVerfahren().some(v=>v.stand==='antrag'&&v.frist===d))||(!autoB('testspiele')&&tsKIOffen(d)&&S.tsKI.bis===d)||vereinsstrafeFrist(d)||kiAbwFrist(d))return'Frist';if((S.gw||[]).some(g=>g.tag===d&&g.s===S.season))return'Gesprächswunsch';if(((S.karten&&S.karten.offen)||[]).some(k=>k.tag===d&&k.s===S.season))return'Ereignis';if(S.phase==='play'&&erinnerungAn('deadline')&&deadlineLetzter(d))return'Letzter Transfertag';if(S.pk&&S.pk.tag===d&&S.pk.s===S.season&&!autoB('presse'))return'Pressekonferenz';if(S.phase==='play'&&d===auftaktTag(myT()))return'Trainingsauftakt';return'';}
-function naechsterHalt(){const ende=S.phase==='sommer'?tageDerSaison():S.plan.ende;
-  for(let d=S.tag+1;d<=S.tag+RK.maxSprung;d++){if(d>=ende||haltGrund(d)||(S.phase==='play'&&d===auftaktTag(myT())))return Math.min(d,ende);}return S.tag+RK.maxSprung;}
+function naechsterHalt(){const ende=S.phase==='sommer'?tageDerSaison():S.plan.ende,bis=typeof sommerSprung==='function'&&sommerSprung()?ende:S.tag+RK.maxSprung; /* in der Sommerpause springt weiter() ohne die Grenze von RK.maxSprung Tagen (Prüfung IF5) */
+  for(let d=S.tag+1;d<=bis;d++){if(d>=ende||haltGrund(d)||(S.phase==='play'&&d===auftaktTag(myT())))return Math.min(d,ende);}return bis;}
 
 // Tageswechsel
 function tagBeginn(d){S.stabT=S.stabT||[];try{taeglich(d);if(wochentag(d)===RK.wochenTag)woechentlich(d);if(S.phase==='play'&&d>=S.plan.ende)seasonEnd();}finally{stabBericht();}} // Meldungen des Stabs gesammelt (K36c)

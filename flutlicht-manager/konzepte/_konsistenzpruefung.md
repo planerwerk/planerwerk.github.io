@@ -3827,3 +3827,36 @@ Geprüft wurde cc7bb96..82a4a66. Ohne Befund blieben:
 | IE5 | Niedrig: Nach der Szene ging der Fokus hinter ein inzwischen geöffnetes Fenster. | ✅ behoben: Er geht nur zurück, wenn er noch in der Szene war |
 | IE6 | Niedrig: `szenen_webp.py` hätte den Panorama-Streifen als einfaches Bild gelesen. | ✅ behoben: gleiche Prüfung wie `bilderliste.pl` |
 | IE7 | Niedrig: Unter Playwright fehlten auch die Kopfbilder, die UI-Tests sahen sie nie. | ✅ behoben: Testautomatik schaltet nur die Vollbilder ab |
+
+## IF. Prüfung von Videos, Lauf 38 und Welle 5e (4. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde ebf06a9..7a782bc. Ohne Befund blieben:
+- `t` ist überall definiert, wo es gebraucht wird (Kapitän, Bauantrag, Kauf).
+- Es gibt keine doppelten Namen.
+- In den Node-Tests steigt `wahlAufbauen` früh aus. `haltGrund(naechsterHalt())` ist in allen Phasen sicher.
+- Kein Test hängt an „Tag beenden“, „Ziel:“, „Mio €“ mit normalem Leerzeichen oder an der Reihenfolge der Knöpfe.
+- `selectOption` geht weiter auf die unsichtbare Liste, und `ui-lernstufen` findet „C-Lizenz“ in der Meldung.
+- Der Clip zur Entlassung ist da.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IF1 | **Hoch:** Die Klasse `.wahl` gab es schon (Auswahl in der Aufstellung, Knöpfe der Sommerpause). Die neuen Regeln nahmen der gewählten Zeile das Raster. | ✅ behoben: Das Bauteil heißt jetzt `wahl-feld` |
+| IF2 | Mittel: Bei Feldern in einem `<label>` war der neue Knopf „−“ das Ziel des Labels. Ein Klick auf „Lautstärke“ senkte die Lautstärke, und `#ask`, `#fee` und `#bonus` hatten keinen Namen. | ✅ behoben: Das Label zeigt per `for` auf das Feld (bei Bedarf mit erzeugter id) |
+| IF3 | Mittel: Der Name einer Liste im Label enthielt alle Möglichkeiten („Elfmeter 1 automatischMax …“). | ✅ behoben: `wahlName` liest das Label ohne Listen, Ausgaben und Knöpfe |
+| IF4 | Mittel: Nach einer Wahl in einem Fenster, das sich neu zeichnet (Schützen), ging der Fokus auf das Fenster. Beim Preis mit − und + ging er auf die Seite. | ✅ behoben: Feste ids an den erzeugten Knöpfen. `fensterInhaltSetzen` lässt einen Fokus im Fenster stehen. `WAHL_FOKUS` merkt sich den Bereich (Fenster oder Seite) |
+| IF5 | Mittel: In der Sommerpause zeigte „Weiter“ ein Ziel nach 7 Tagen, der Sprung ging aber bis zum Auftakt. Saisonende und neue Saison hatten keinen Grund. | ✅ behoben: `naechsterHalt` sucht im Sommer bis zum Ende, Grund „🏁 Saisonende“ oder „📅 Neue Saison“ |
+| IF6 | Mittel: „🗑 Gelesene löschen“ leerte auch die Zeitung und die Post im Büro. | ✅ behoben: Löschen markiert nur (`weg`), Post und Büro blenden es aus, die Zeitung liest weiter alles. Der Fokus geht auf das nächste 🗑 ohne Sprung |
+| IF7 | Niedrig: R1 fehlte noch bei Zur Spielerkarte, Rücktritt, Lizenzkarte, Pressekonferenz, Neues Spiel und „Trotzdem weiter“. | ✅ behoben |
+| IF8 | Niedrig: Die neue Regel für die Zahl an der Post wirkte nicht (gleicher Selektor davor). | ✅ behoben: `header .ecke …` |
+| IF9 | Niedrig: Wegen „🎯 Platz 13.“ wanderte der Satz in der Vorbereitung nicht mehr ins ⓘ. | ✅ behoben: „🎯 Platz 13 (Saisonziel).“ |
+| IF10 | Niedrig: ◀ und ▶ übersprangen gesperrte Möglichkeiten nicht. Ohne Kapitän galt der Platzhalter als „geändert“. | ✅ behoben |
+
+Im Browser geprüft (jslauf):
+- Die Aufstellungszeile behält ihr Raster.
+- Beim Preis mit + bleibt der Fokus auf dem Knopf.
+- Ein Klick auf das Label „Lautstärke“ ändert nichts.
+- Der Name der Liste ist „Laufzeit“.
+- Bei den Schützen bleibt der Fokus auf ▶ im Fenster.
+- Die Zeitung bleibt nach dem Löschen, das nächste 🗑 bekommt den Fokus.
+
+**Node-Tests sind nicht gelaufen.**
