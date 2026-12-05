@@ -1,37 +1,67 @@
 // Tour mit dem Co-Trainer (K35d N57, Leitlinie 11 „Lernen durch Tun“, 3.12.2026, popolupo, vorläufig): Jeder Schritt zeigt mit einem Rahmen und einer Sprechblase
 // auf eine Stelle und wartet, bis du dort klickst. Im Spielstand: S.tour={i} (aktueller Schritt). „Tour beenden“ geht jederzeit, am Zahnrad startet sie neu.
 // Ersetzt die fünf Lesefenster der Führung aus K35c W5c2. Meldungen aus dem Spiel über tourMeldung: spieler, aufstellung, sponsor, tag.
+// Seit K35f W5f3 (N107 bis N109, 5.12.2026, popolupo, vorläufig): Scheinwerfer (alles außer dem Ziel abgedunkelt, nur das Ziel klickbar), eine Handlung je Schritt
+// mit 👉, nur ein kleines ✕ zum Beenden, die Aufstellung in zwei Schritten, nach jedem Schritt kurz „✓ Gut!“, und kein Schritt öffnet von selbst ein Fenster.
+const TOUR_GUT_MS=1000;let TOUR_GUT=null; // „✓ Gut!“ so lange, dann der nächste Schritt; TOUR_GUT ist der erledigte Schritt (nicht im Spielstand, damit nichts hängen bleibt)
+const tourNav=id=>TAB==='buero'?`.bk[data-nav="${id}"]`:`.schnell [data-nav="${id}"]`; // Kachel im Büro, sonst die Schnellwahl im Kopf der Ansicht
+const tourDlg=k=>typeof ovEl!=='undefined'&&!!ovEl&&!!ovEl.querySelector&&!!ovEl.querySelector(`.ev-dlg[data-ev="${k}"]`);
 const tourKap=()=>{const k=PIX.get(myT().kap);return k&&k.team===S.my?k:squad(S.my)[0];};
+// Die Schritte: t ist der Text der Blase (auch als Funktion, wenn er vom Stand abhängt), ziel der Selektor, vorher wechselt höchstens die Ansicht (öffnet kein Fenster),
+// fertig sagt, ob die Handlung getan ist (auch mit der Meldung aus dem Spiel), knopf ist ein eigener Knopf in der Blase (nur zum Lesen).
 function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&k.id===myT().kap;return[
-  {t:'Komm, wir schauen uns die Jungs an. Klick auf die Kachel Kader.',ziel:()=>TAB==='buero'?'.bk[data-nav="kader"]':'.schnell [data-nav="kader"]',fertig:()=>TAB==='kader'},
-  {t:`Klick mal auf ${k?k.n:'einen Spieler'}${kap?', unseren Kapitän':''}.`,ziel:()=>k?`.kd-liste tr[data-pid="${k.id}"]`:'.kd-liste tr',vorher:()=>{if(TAB!=='kader')tab('kader');},fertig:e=>e==='spieler'},
-  {t:'Jetzt die Aufstellung. Wer spielt am Samstag? Tausch einen aus: erst den Platz anklicken, dann den Spieler.',ziel:()=>TAB==='aufst'?'.as-liste':'.schnell [data-nav="aufstellung"]',fertig:e=>e==='aufstellung'},
-  {t:'Der Verein braucht einen Trikotsponsor. Such dir einen aus.',ziel:'.ev-dlg .opts',vorher:()=>{if(S.sponsOffers)ereignisOeffnen('sponsor');},fertig:()=>!S.sponsOffers},
-  {t:lz?'Du bist neu als Teamleiter. Um den Rest kümmere ich mich, bis du deine C-Lizenz hast. Auf deiner Trainerkarte siehst du, wie du hinkommst.':'Auf deiner Trainerkarte siehst du deine Laufbahn.',
-    ziel:'.trainer',vorher:()=>{if(S.tour)S.tour.lz=0;closeOv();if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
-  {t:'Alles erledigt? Dann ab zum Vorstand, er will mit dir über das Ziel reden.',ziel:'.ev-dlg',vorher:()=>{if(typeof zgOffen==='function'&&zgOffen())ereignisOeffnen('zielgespraech');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
-  {t:'Und jetzt: Weiter. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
-function tourStarten(){if(!S)return;closeOv();S.tour={i:0};tourSchrittBeginn();}
-function tourEnde(gut){tourEntfernen();if(!S||!S.tour)return;delete S.tour;save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
-function tourEntfernen(){if(typeof document==='undefined'||!document.querySelectorAll)return;const b=document.getElementById('tour');if(b&&b.remove)b.remove();document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));}
+  {t:'👉 Klick auf Kader. Dort stehen deine Spieler.',ziel:()=>tourNav('kader'),fertig:()=>TAB==='kader'},
+  {t:`👉 Klick auf ${k?k.n:'einen Spieler'}${kap?', unseren Kapitän':''}.`,ziel:()=>k?`.kd-liste tr[data-pid="${k.id}"]`:'.kd-liste tr',vorher:()=>{if(TAB!=='kader')tab('kader');},fertig:e=>e==='spieler'},
+  {t:'👉 Klick auf Aufstellung. Da legst du fest, wer am Samstag spielt.',ziel:()=>tourNav('aufstellung'),fertig:()=>TAB==='aufst'}, /* 3a: erst die Kachel (N108) */
+  {t:'Tausch einen Spieler: Zieh einen von der Bank auf eine Position in der Startelf.',ziel:'.as-liste',vorher:()=>{if(TAB!=='aufst')tab('aufst');},
+    fertig:e=>e==='aufstellung'||(typeof frei==='function'&&!frei('aufstellung'))}, /* 3b: das Wort „Platz“ fällt weg; ohne freie Aufstellung (Lernstufe) übersprungen */
+  {t:()=>tourDlg('sponsor')?'Such dir einen Trikotsponsor aus.':'👉 Klick auf Sponsoren. Der Verein braucht einen Trikotsponsor.',ziel:()=>tourDlg('sponsor')?'.ev-dlg .opts':tourNav('sponsoren'),fertig:()=>!S.sponsOffers}, /* der Spieler öffnet das Fenster selbst (N109) */
+  {t:lz?'👉 Klick auf deine Trainerkarte: Dort steht, wie du zur C-Lizenz kommst. Bis dahin kümmere ich mich um den Rest.':'👉 Klick auf deine Trainerkarte: Dort steht deine Laufbahn.',
+    ziel:'.trainer',vorher:()=>{if(S.tour)S.tour.lz=0;if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
+  {t:()=>tourDlg('zielgespraech')||TAB==='vorstand'?'Sag dem Präsidenten, was du vom Saisonziel hältst.':'👉 Klick auf Vorstand. Er will mit dir über das Saisonziel reden.', /* das Zielgespräch steht auf der Seite des Vorstands */
+    ziel:()=>tourDlg('zielgespraech')?'.ev-dlg':TAB==='vorstand'?'main .card.zg':tourNav('vorstand'),vorher:()=>{if(TAB!=='buero'&&TAB!=='vorstand')tab('buero');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
+  {t:'👉 Klick auf Weiter. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
+function tourStarten(){if(!S)return;closeOv();TOUR_GUT=null;S.tour={i:0};tourSchrittBeginn();}
+function tourEnde(gut){TOUR_GUT=null;tourEntfernen();if(!S||!S.tour)return;delete S.tour;save();if(gut)toast('Gut gemacht, Boss! Den Rest findest du selbst.');}
+function tourEntfernen(){if(typeof document==='undefined'||!document.querySelectorAll)return;['tour','tour-schleier'].forEach(id=>{const b=document.getElementById(id);if(b&&b.remove)b.remove();});document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));}
 function tourSchrittBeginn(){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(!s){tourEnde(true);return;}if(s.fertig&&s.fertig()){tourWeiter();return;}save();if(s.vorher)s.vorher();render();tourZeichnen();}
-function tourWeiter(){if(!S||!S.tour)return;S.tour.i++;tourSchrittBeginn();}
-const tourBald=()=>{const i=S.tour.i;setTimeout(()=>{if(S&&S.tour&&S.tour.i===i)tourWeiter();},0);}; /* nur einmal je Schritt, auch wenn Meldung und Zeichnen zusammenfallen (Prüfung HT1) */
+function tourWeiter(){if(!S||!S.tour)return;TOUR_GUT=null;S.tour.i++;tourSchrittBeginn();}
+// Erledigt: kurz „✓ Gut!“, erst danach der nächste Schritt, also nach dem Ablegen und dem Neuzeichnen (N109). Nur einmal je Schritt (Prüfung HT1).
+const tourBald=()=>{if(!S||!S.tour||TOUR_GUT===S.tour.i)return;const i=S.tour.i;TOUR_GUT=i;tourZeichnen();
+  setTimeout(()=>{if(S&&S.tour&&S.tour.i===i&&TOUR_GUT===i)tourWeiter();},typeof document==='undefined'?0:TOUR_GUT_MS);};
 function tourMeldung(e){if(!S||!S.tour)return;const s=tourSchritte()[S.tour.i];if(s&&s.fertig&&s.fertig(e))tourBald();}
 // Der Tag geht weiter (weiterUI): Die Tour endet, im letzten Schritt mit Lob. Sonst hielte sie die Ereignisse wochenlang zurück (Prüfung HU5).
 function tourTag(){if(!S||!S.tour)return;const fertig=S.tour.i>=tourSchritte().length-1;tourEnde(fertig);if(!fertig)toast('Tour beendet. In den Einstellungen startest du sie neu.');}
 // Nach jedem Zeichnen und jedem Fenster (render, ov): Rahmen um das Ziel, Sprechblase daneben. Gilt die Bedingung schon, geht es weiter.
 function tourZeichnen(){if(typeof document==='undefined'||!document.body||!document.querySelectorAll)return;if(!S||!S.tour){tourEntfernen();return;}const s=tourSchritte()[S.tour.i];if(!s)return;
-  if(s.fertig&&s.fertig()){tourBald();return;}
+  const gut=TOUR_GUT===S.tour.i;if(!gut&&s.fertig&&s.fertig()){tourBald();return;}
   document.querySelectorAll('.tour-ziel').forEach(e=>e.classList.remove('tour-ziel'));
-  const sel=typeof s.ziel==='function'?s.ziel():s.ziel,z=sel&&document.querySelector(sel);if(z&&z.classList)z.classList.add('tour-ziel');
-  {const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!(z&&ovEl.contains&&ovEl.contains(z)),b0=document.getElementById('tour');if(fremd){if(b0)b0.style.display='none';return;}if(b0)b0.style.display='';} /* über einem fremden Fenster weicht die Blase (T37.3) */
-  let b=document.getElementById('tour');if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}
-  const co=stabVon(S.my,'co')[0],n=tourSchritte().length;
-  b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,w:co.w,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small></div><p aria-live="polite">${esc(s.t)}</p>
-    <div class="row"><button type="button" onclick="tourEnde()">Tour beenden</button>${s.knopf?`<button type="button" class="go" onclick="tourWeiter()">${esc(s.knopf)}</button>`:`<button type="button" onclick="tourWeiter()">Schritt überspringen</button>`}</div>`;
-  const r=z&&z.getBoundingClientRect?z.getBoundingClientRect():null,W=window.innerWidth||1280,H=window.innerHeight||720,bw=330,bh=b.offsetHeight||170,unten=!!r&&r.bottom+bh+16<H;
-  b.style.left=Math.round(r?Math.min(Math.max(12,r.left),W-bw-12):W-bw-24)+'px';b.style.top=Math.round(r?(unten?r.bottom+12:Math.max(12,r.top-bh-12)):H-bh-24)+'px';b.classList.toggle('oben',!!r&&!unten);}
+  const sel=gut?null:typeof s.ziel==='function'?s.ziel():s.ziel,z=sel&&document.querySelector(sel);if(z&&z.classList)z.classList.add('tour-ziel');
+  let b=document.getElementById('tour'),sch=document.getElementById('tour-schleier');
+  if(!sch||!sch.isConnected){sch=document.createElement('div');sch.id='tour-schleier';sch.className='tour-schleier';sch.setAttribute('aria-hidden','true');document.body.appendChild(sch);}
+  {const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!(z&&ovEl.contains&&ovEl.contains(z));if(fremd){if(b)b.style.display='none';sch.hidden=true;return;}if(b)b.style.display='';} /* über einem fremden Fenster weichen Blase und Scheinwerfer (T37.3) */
+  if(!b||!b.isConnected){b=document.createElement('div');b.id='tour';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tour mit dem Co-Trainer');document.body.appendChild(b);}
+  const co=stabVon(S.my,'co')[0],n=tourSchritte().length,t=typeof s.t==='function'?s.t():s.t;
+  b.innerHTML=`<div class="tour-kopf">${co?gesicht({n:co.n,nat:'GER',age:co.age||45,team:S.my,w:co.w,laune:0.6},44):''}<small>Tour, Schritt ${S.tour.i+1} von ${n}</small><button type="button" class="x tour-x" onclick="tourEnde()" aria-label="Tour beenden" title="Tour beenden">✕</button></div>
+    <p aria-live="polite"${gut?' class="tour-gut"':''}>${gut?'✓ Gut!':esc(t)}</p>${s.knopf&&!gut?`<div class="row"><button type="button" class="go" onclick="tourWeiter()">${esc(s.knopf)}</button></div>`:''}`; /* nur ✕ zum Beenden, kein „Schritt überspringen“ (N107, K35e R2) */
+  if(z&&z.getBoundingClientRect){const r=z.getBoundingClientRect(),H=window.innerHeight||720;if(r.bottom<0||r.top>H)try{z.scrollIntoView({block:'center'});}catch(e){}}
+  tourLage();}
+// Blase neben dem Ziel mit Pfeil (unter, über, rechts oder links, wo sie ganz hinpasst), der Scheinwerfer liegt genau über dem Ziel. Auch beim Rollen und bei neuer Fenstergröße.
+function tourLage(){if(typeof document==='undefined'||!document.getElementById)return;const b=document.getElementById('tour'),sch=document.getElementById('tour-schleier'),z=document.querySelector('.tour-ziel');if(!b||b.style.display==='none')return;
+  const W=window.innerWidth||1280,H=window.innerHeight||720,bw=b.offsetWidth||330,bh=b.offsetHeight||150,r=z&&z.getBoundingClientRect?z.getBoundingClientRect():null,m=16;
+  if(sch){if(r){sch.hidden=false;sch.style.left=Math.round(r.left-6)+'px';sch.style.top=Math.round(r.top-6)+'px';sch.style.width=Math.round(r.width+12)+'px';sch.style.height=Math.round(r.height+12)+'px';}else sch.hidden=true;}
+  let x=W-bw-24,y=H-bh-24,p='';
+  if(r){const cx=r.left+r.width/2,cy=r.top+r.height/2,hx=Math.min(Math.max(12,cx-bw/2),W-bw-12),vy=Math.min(Math.max(12,cy-bh/2),H-bh-12);
+    if(r.bottom+m+bh<=H-8){x=hx;y=r.bottom+m;p='unten';}else if(r.top-m-bh>=8){x=hx;y=r.top-m-bh;p='oben';}
+    else if(r.right+m+bw<=W-8){x=r.right+m;y=vy;p='rechts';}else if(r.left-m-bw>=8){x=r.left-m-bw;y=vy;p='links';}else{x=W-bw-16;y=H-bh-16;}
+    b.style.setProperty('--pfeil',Math.round(p==='rechts'||p==='links'?Math.min(Math.max(20,cy-y),bh-20):Math.min(Math.max(20,cx-x),bw-20))+'px');}
+  b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';b.className=p?'p-'+p:'';}
+// Nur das Ziel ist klickbar (N107): Klicks daneben bleiben ohne Wirkung, das Ziel winkt. Frei bleiben die Blase, offene Fenster und die Zeit für „✓ Gut!“.
+function tourKlickSperre(e){if(!e||!e.isTrusted||!S||!S.tour||TOUR_GUT!=null||typeof document==='undefined')return; /* nur echte Klicks: Klicks aus dem Code (Download, Dateiwahl) laufen weiter */const z=document.querySelector('.tour-ziel'),t=e.target;if(!z||!t||!t.closest)return;
+  if(z.contains(t)||t.closest('#tour')||(typeof ovEl!=='undefined'&&ovEl&&ovEl.contains&&ovEl.contains(t)))return;
+  e.preventDefault();e.stopPropagation();z.classList.remove('tour-wink');void z.offsetWidth;z.classList.add('tour-wink');}
+if(typeof document!=='undefined'&&document.addEventListener&&typeof window!=='undefined'&&window.addEventListener){document.addEventListener('click',tourKlickSperre,true);
+  const lage=()=>{if(S&&S.tour)tourLage();};window.addEventListener('scroll',lage,{passive:true,capture:true});window.addEventListener('resize',lage);}
 // Begrüßung durch den Präsidenten als kurzes Gespräch (K35d N53): Antworten zum Anklicken wirken leicht auf das Vertrauen, sein Gesicht folgt der Laune.
 // Der Eintrag in S.auf hat dialog:[{sagt, antworten:[[du, Wirkung, seine Antwort]]}], s (Schritt), antw (deine Wahl), laune.
 function begruessungAntwort(k){const m=S&&S.auf&&S.auf[0];if(!m||!m.dialog||m.antw!=null)return;const a=m.dialog[m.s||0].antworten[k];if(!a)return;

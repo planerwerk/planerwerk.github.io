@@ -651,11 +651,24 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 #tour{display:block;position:fixed;z-index:60;width:330px;max-width:calc(100vw - 24px);background:#fffdf3;border:3px solid var(--kante);border-radius:14px;box-shadow:0 6px 0 var(--kante);padding:10px 12px;font-size:14px}
 #tour .tour-kopf{display:flex;align-items:center;gap:8px}
 #tour .tour-kopf small{color:var(--mist);font-weight:700}
-#tour p{margin:6px 0 8px;font-weight:700}
+#tour .tour-x{margin-left:auto;align-self:flex-start;width:30px;height:30px;min-height:0;padding:0;font-size:14px} /* K35e R2: ✕ oben rechts */
+#tour p{margin:6px 0 8px;font-weight:700;font-size:15px}
+#tour p.tour-gut{font-size:20px;color:var(--good)}
 #tour .row{display:flex;gap:6px;justify-content:flex-end}
-.tour-ziel{outline:4px solid var(--amber)!important;outline-offset:3px;animation:tourPuls 1.2s ease-in-out infinite}
+.tour-ziel{outline:4px solid var(--signal)!important;outline-offset:3px;animation:tourPuls 1.2s ease-in-out infinite}
 @keyframes tourPuls{50%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){.tour-ziel{animation:none}}
+/* Scheinwerfer (K35f W5f3, N107): alles außer dem Ziel abgedunkelt, die Blase mit Pfeil zum Ziel */
+.tour-schleier{position:fixed;z-index:55;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,30,50,.5);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+.tour-schleier[hidden]{display:none}
+.tour-wink{animation:tourWink .45s ease-in-out 2}
+@keyframes tourWink{50%{outline-offset:9px}}
+#tour::before{content:"";position:absolute;width:16px;height:16px;background:#fffdf3;border:3px solid var(--kante);transform:rotate(45deg);display:none}
+#tour.p-unten::before{display:block;top:-11px;left:calc(var(--pfeil) - 11px);border-right:0;border-bottom:0}
+#tour.p-oben::before{display:block;bottom:-11px;left:calc(var(--pfeil) - 11px);border-left:0;border-top:0}
+#tour.p-rechts::before{display:block;left:-11px;top:calc(var(--pfeil) - 11px);border-top:0;border-right:0}
+#tour.p-links::before{display:block;right:-11px;top:calc(var(--pfeil) - 11px);border-bottom:0;border-left:0}
+@media (prefers-reduced-motion:reduce){.tour-schleier{transition:none}.tour-wink{animation:none}}
 .ag-sagt{font-style:italic}
 .ag-du{margin:6px 0;color:var(--mist);font-weight:700}
 .ag-antw{display:grid;gap:6px;margin:8px 0}
