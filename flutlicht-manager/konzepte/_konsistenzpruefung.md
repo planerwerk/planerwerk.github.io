@@ -3900,3 +3900,20 @@ Geprüft wurde a00fbb8..9ca190f. Es gab keinen Fund mit hoher oder mittlerer Sch
 | IH2 | Niedrig: Schritt 1 der Tour (Kader) hatte unter 900 px kein Ziel. | ✅ behoben: `tourZumBuero('kader')` |
 | IH3 | Niedrig: Nach dem Laden über Code oder Datei begann die Tour ihren Schritt nicht neu. | ✅ behoben: `spielstandUebernehmen` ruft `tourNachLaden` |
 | IH4 | Niedrig (noch nicht zu sehen): „Der Hallescher FC“ und „den Hallescher FC“. | ✅ behoben: `nom` in `daten/vereine.js`, im Akkusativ gilt `dat` |
+
+## II. Prüfung von Vorschlägen im Vertrag, Spielersuche, Titelmusik, Taktiktafel und den IH-Korrekturen (5. Dezember 2026 nachts, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 9ca190f..61edd6f. Nichts stürzt ab, und die Node-Tests sind nicht betroffen. Ohne Befund blieben:
+- Es gibt keine doppelten Namen.
+- Die Musik spielt nicht im Spiel und nicht unter dem Intro. Sie startet nicht bei jedem Zeichnen neu, und jeder Oszillator wird gestoppt.
+- Die Laufzeit 3 ist ohne Abschlag. Die Tests setzen `ext` und `yrs` selbst.
+- In der Suche steht kein Spieler doppelt, und „Vertrag bis“ stimmt auch im Ausland.
+- Die Tafel nimmt keine Klicks und keine Zelle weg.
+- Die IH-Korrekturen stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| II1 | Mittel: Die Suche zeigte bei fremden Spielern den echten Marktwert (aus der wahren Stärke), die Spielerkarte zeigt die Schätzung. | ✅ behoben: `≈ wertSicht(p)`, nur bei eigenen `value(p)` |
+| II2 | Mittel: Die Stärke je Reihe lag über dem rechten Spieler (4 oder 5 in einer Reihe) und nahm dort auch das Ablegen weg. | ✅ behoben: eigener Rand rechts im Spielfeld |
+| II3 | Niedrig: Lautstärke von 0 hochgezogen: Die Titelmusik begann nicht. | ✅ behoben |
+| II4 | Niedrig: Die Zahl der Treffer wurde mit jeder Eingabe neu eingefügt, darum lasen Screenreader sie nicht vor. | ✅ behoben: `aria-live` am festen `#ps_erg` |

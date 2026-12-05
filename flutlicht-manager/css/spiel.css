@@ -134,7 +134,8 @@ table.fliess td{white-space:normal}
 .tafel line.pass{stroke:#ffffff;stroke-dasharray:5 4;opacity:.75}
 .tafel line.riegel{stroke:#ffd54a;stroke-dasharray:2 5;opacity:.6;stroke-width:3px}
 .tafel path.lauf{fill:#ffd54a}.tafel path.pass{fill:#ffffff}
-.prow-st{position:absolute;right:-4px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;background:rgba(8,30,18,.55);color:#eef4ef;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.pitch:has(.prow-st){padding-right:52px} /* Platz für die Stärke je Reihe, sie verdeckt sonst den rechten Spieler (Prüfung II2) */
+.prow-st{position:absolute;right:-48px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;background:rgba(8,30,18,.55);color:#eef4ef;border-radius:999px;padding:1px 7px;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tok{display:grid;justify-items:center;gap:2px;font-size:12px;text-align:center;min-width:0;max-width:86px}
 .tok b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef4ef;color:#10221b;font-family:var(--f-disp);font-size:15px}

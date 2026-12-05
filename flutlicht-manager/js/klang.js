@@ -12,7 +12,7 @@ function klangTeilSetzen(k,v){if(k!=='stadion'&&k!=='ober'&&k!=='musik')return;c
 function klangSpeichern(){try{localStorage.setItem(REGELN.klang.schluessel,JSON.stringify(klangEinst()));}catch(x){}}
 function klangSetzen(an){const e=klangEinst();e.an=!!an;klangSpeichern();if(e.an){const c=klangCtx();klang('klick');if(c&&c.state!=='running'&&typeof c.resume==='function')c.resume().then(()=>{atmoNachziehen();musikStart();}).catch(()=>{});else{atmoNachziehen();musikStart();}}else{atmoStop(true);musikStop(true);} /* erster Kontext der Sitzung läuft erst nach resume (Hinweis aus Prüfung GF) */if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('input.klang-an').forEach(x=>{x.checked=e.an;});if(typeof render==='function'&&S)render();} /* ohne Spielstand nicht neu zeichnen, sonst gehen die Eingaben im Startbildschirm verloren (Prüfung HJ12) */ // Häkchen im offenen Menü mitziehen (Prüfung FX3)
 function klangUmschalten(){klangSetzen(!klangEinst().an);}
-function klangLautSetzen(v){const e=klangEinst();e.laut=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();klang('klick');atmoNachziehen();musikPegel();}
+function klangLautSetzen(v){const e=klangEinst();e.laut=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();klang('klick');atmoNachziehen();musikPegel();musikStart();} /* von 0 auf laut: Titelmusik beginnt (Prüfung II3) */
 function klangCtx(){if(typeof window==='undefined')return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
   if(!KLANG_CTX){try{KLANG_CTX=new AC();}catch(x){return null;}}if(KLANG_CTX.state==='suspended')KLANG_CTX.resume().catch(()=>{});return KLANG_CTX;}
 // Ein Klang: klick, brief, pfiff (einmal), pfiff3 (Abpfiff), jubel, raunen. Pegel je Art in REGELN.klang.pegel.
