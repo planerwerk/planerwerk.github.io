@@ -306,6 +306,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - Gehalt (`vtVorschlag`), Handgeld und Laufzeit sind gestrichelt markiert, solange du sie nicht änderst. ↺ stellt den Vorschlag wieder her.
   - Die Laufzeit steht jetzt bei der Verlängerung und beim Kauf auf 3 Jahren (`vtLaufzeitVorschlag`). Ohne Abschlag für Junge und Ältere, vorher war es bei der Verlängerung 1 Jahr.
   - Zahlenregler zeigen „Vorschlag“ klein darunter wie die Knöpfe.
+- **Taktiktafel (K35c N34):**
+  - Auf dem Spielfeld der Aufstellung zeigen gelbe Pfeile die Laufwege und weiße gestrichelte Pfeile die Pässe, je nach Spielweise (Pressing, Ballbesitz, Konter, Flügelspiel, Mauern) und Ausrichtung.
+  - Unter dem Feld sagt ein Satz, was das bedeutet. Rechts an jeder Reihe steht die Stärke des Mannschaftsteils (⚔ Angriff, ◆ Mittelfeld, 🛡 Abwehr, 🧤 Tor; Durchschnitt mit Frische und Form).
+  - Das ist nur Anzeige, die Rechnung im Spiel bleibt gleich.
+- **Prüfung IH:** 4 kleine Funde, alle behoben (siehe `_konsistenzpruefung.md`).
 - **Node-Tests nicht gelaufen.**
 
 ### 5.12.2026: Lauf 39 ergänzt, T39.9 bis T39.12 (Zweig `mitarbeit/popolupo-w5c-daten`)
