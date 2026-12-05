@@ -290,6 +290,24 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 5.12.2026 abends: Spielersuche, Titelmusik, Vorschläge im Vertrag (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5c10 Spielersuche (N26):**
+  - Die Lupe im Kopf und „🔍 Alle Spieler“ in den Transfers öffnen ein Fenster: Suche nach Name oder Verein, Filter für Position und Liga (dein Verein, 1. bis 3. Liga, Ausland, vereinslos).
+  - Die Tabelle zeigt Name, Position, Alter, Stärke (wie der Scout sie sieht), Verein, Liga, Marktwert und Vertrag. Es sind die 40 stärksten Treffer, deine Spieler sind gelb hinterlegt.
+  - Ein Klick öffnet die Spielerkarte, dort regelt die Lernstufe das Kaufen.
+  - Im Browser geprüft: Suche, Filter, Fokus, Öffnen, Knopf in den Transfers.
+- **W5c9 Titelmusik (N1):**
+  - Eine eigene kleine Hymne in G-Dur (8 Takte, 92 Schläge je Minute), erzeugt mit Web Audio wie die übrigen Klänge. Es gibt keine Datei und darum keine Lizenzfrage.
+  - Sie läuft leise als Schleife auf dem Startbildschirm und im Einstieg. Unter dem Intro, im laufenden Spiel und im versteckten Tab ist sie aus.
+  - In den Klang-Einstellungen gibt es den neuen Regler „Musik“ (`REGELN.klang.pegel.musik` 0,22).
+  - Im Browser geprüft, mit Ton ohne Bedienung wie in der Windows-App (`jslauf.pl --ton`): Sie läuft, blendet ein, hält im Einstieg, ist nach „Neues Spiel“ aus und am Startbildschirm wieder da. „Ton aus“ stoppt sie.
+- **K35e R4 Vorschläge im Vertrag:**
+  - Gehalt (`vtVorschlag`), Handgeld und Laufzeit sind gestrichelt markiert, solange du sie nicht änderst. ↺ stellt den Vorschlag wieder her.
+  - Die Laufzeit steht jetzt bei der Verlängerung und beim Kauf auf 3 Jahren (`vtLaufzeitVorschlag`). Ohne Abschlag für Junge und Ältere, vorher war es bei der Verlängerung 1 Jahr.
+  - Zahlenregler zeigen „Vorschlag“ klein darunter wie die Knöpfe.
+- **Node-Tests nicht gelaufen.**
+
 ### 5.12.2026: Lauf 39 ergänzt, T39.9 bis T39.12 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **T39.9 Weibliche Form:** mit W5f5 erledigt (Zeitung, Kopf, Statistik, Boulevard und weitere, siehe unten).
