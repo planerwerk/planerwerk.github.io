@@ -447,13 +447,13 @@ function karteVerpflichten(p,f){p.team=S.my;p.list=0;p.ct=1;p.sal=Math.round(mar
 // Talent aus deiner Jugend wechselt zum lockenden Verein (K08c): Ausbildungsentschädigung jugendPreis (kann 0 sein) vom Verein an dich, Vertrag wie ein Aufrücker. Er bleibt dein Eigengewächs (p.ej), und wie bei Abgängen aus der Jugend bist du am Weiterverkauf beteiligt (K19d, RJ.verkauf.anteil)
 function karteJugendWeg(p,v){const N=RS.nachwuchs,preis=Math.min(jugendPreis(p),Math.max(0,v.cash));S.jg=S.jg.filter(x=>x!==p);p.team=v.id;p.seit=absTag(S.tag);p.abl=preis;p.ej=S.my;p.wvb={tid:S.my,anteil:RJ.verkauf.anteil,von:v.id};p.ct=N.vertrag;p.sal=Math.round(marktGehalt(p)*N.gehalt/1000)*1000;
   p.sp=RP.startSpielpraxis;delete p.trf;delete p.ent;S.pl.push(p);PIX.set(p.id,p);if(preis){money('Jugend: Abgänge',preis);v.cash-=preis;}neuzugang(p,v.id);kabineInit(p);rollenBerechnen(v.id);
-  news(`${p.n} wechselt aus deiner Jugend zu ${v.name}${preis?`, Ausbildungsentschädigung ${fmt(preis)}`:''}.`,'tr');}
+  news(`${p.n} wechselt aus deiner Jugend ${mitVerein('zu',v.name)}${preis?`, Ausbildungsentschädigung ${fmt(preis)}`:''}.`,'tr');}
 // Mitarbeiter abgeworben (K16c): weg = er wechselt (Ablöse RKT.stab.abloese × Jahresgehalt vom Verein an dich, nur mit freiem Platz dort), sonst bleibt er mit wert mehr Gehalt
 function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=stabRolle(x);
   if(weg){if(R0.pflicht&&stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${R0.name} mehr.`,'');return;} /* Pflichtrolle erst beim Entscheiden prüfen (Prüfung ED4) */
-    if(v&&v.id===KARTEN_ZIEL){news(`${x.n} bleibt, du wechselst selbst zu ${v.name}.`,'');return;} /* Prüfung FA3 wie EZ3 */
+    if(v&&v.id===KARTEN_ZIEL){news(`${x.n} bleibt, du wechselst selbst ${mitVerein('zu',v.name)}.`,'');return;} /* Prüfung FA3 wie EZ3 */
     if(!v||!aktiv(v)||stabVon(v.id,x.r).length>=R0.plaetze){news(`${x.n} bleibt doch, ${v?v.name:'der Verein'} hat keinen Platz mehr.`,'');return;}
-    const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));x.team=v.id;x.wiv=0;if(a){money('Stab: Ablöse',a);v.cash-=a;}stabGeaendert();news(`${x.n} (${rolle}) wechselt zu ${v.name}${a?`, Ablöse ${fmt(a)}`:''}.`,'tr');return;}
+    const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));x.team=v.id;x.wiv=0;if(a){money('Stab: Ablöse',a);v.cash-=a;}stabGeaendert();news(`${x.n} (${rolle}) wechselt ${mitVerein('zu',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.`,'tr');return;}
   const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(!rahmenErlaubt(myT(),neu-x.sal)){news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');karteStab(x,v,true,0);return;} /* ED4 */
   x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');}
 // Co-Trainer wird Cheftrainer (K16g): weg = ziehen lassen (Ablöse wie K16c, er übernimmt den Verein, dessen Nachfolger geht zurück in den Pool),
@@ -465,7 +465,7 @@ function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=stabRolle(x);
   if(!v||v.id===S.my||!aktiv(v)||v.id===KARTEN_ZIEL){news(`${x.n} bleibt, das Angebot gilt nicht mehr.`,'');return;} /* EZ3: du wechselst selbst zu diesem Verein */
   trainerS();const alt=trainerGeht(v,0),c=mitStrom(strom('trainerpool',S.season,S.tag,'co',x.id),()=>trainerNeu(v.rep-C.rufAbschlag,v.id));c.n=x.n;c.co=1;if(x.w)c.w=1;if(x.age!=null)c.alter=x.age;v.chef=c.id;v.stil=c.stil; /* EZ5: sein Alter */
   const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));if(a){money('Stab: Ablöse',a);v.cash-=a;}S.stab=S.stab.filter(y=>y!==x);stabGeaendert();
-  news(`${x.n} wird Cheftrainer bei ${v.name}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
+  news(`${x.n} wird Cheftrainer ${mitVerein('bei',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
 function kartenLog(c,tag,wahl,auto,stumm){const K=karten();K.log.push({id:c.id,s:S.season,tag,wahl,auto});if(K.log.length>RKT.log)K.log.splice(0,K.log.length-RKT.log);if(!stumm)sammlungMerken(c);} /* FM7: stumme Karten sieht niemand, sie zählen nicht zur Sammlung */
 // ---------- Sammlung über alle Karrieren (K30 §5.4, K30h) ----------
 // Welche Karten du schon erlebt hast, im Browser unter RKT.sammlung.schluessel, getrennt vom Spielstand und über alle Karrieren: {id: Zahl}. Gezählt wird jede Karte,

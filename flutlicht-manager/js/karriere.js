@@ -127,7 +127,7 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
   const stationen=(st.st||[]).map(x=>`<span class="ka-station">${typeof wappen==='function'?wappen(x.tid,40):''}<small>${esc(stVerein(x.tid))}<br>${stSaison(x.von[0])}–${x.bis?stSaison(x.bis[0]):'heute'}</small></span>`).join('');
   const kopf=typeof szeneKopf==='function'?szeneKopf('szene_abschied_karton','sz-kopf'):'';
   ov(`<div class="phead"><h2>${ende?'Deine Karriere':'Karriere beenden?'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als Trainer · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
+    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
     <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
     <div class="ka-zuhause">${zuhauseBild()}</div>
@@ -140,5 +140,5 @@ function karriereNeu(){closeOv();if(typeof einstieg==='function')einstieg(1);}
 function privatGeschichten(){const P=S.privat;if(!P||S.fired)return;const G=RKR.privat.zuhause.geschichten;if(!G)return;
   const T=typeof table==='function'?table(myT().lg):null,r=T&&T.find(x=>x.id===S.my),l=r&&r.last||[];let n=0;for(let i=l.length-1;i>=0&&l[i]===0;i--)n++;if(n<G.serie)return;
   const g=P.gesch&&P.gesch.s===S.season?P.gesch:(P.gesch={s:S.season});const t=myT();
-  if((P.wohnen||0)===3&&!g.villa){g.villa=1;fanAnlass(t,'fanU',G.fans);news(`Boulevard: „${n} Pleiten in Folge – und der Trainer planscht im Pool seiner Villa“. Das Blatt zeigt dein Haus von oben.`,'bad');return;}
+  if((P.wohnen||0)===3&&!g.villa){g.villa=1;fanAnlass(t,'fanU',G.fans);news(`Boulevard: „${n} Pleiten in Folge – und ${S.mgrW?'die Trainerin':'der Trainer'} planscht im Pool ${S.mgrW?'ihrer':'seiner'} Villa“. Das Blatt zeigt dein Haus von oben.`,'bad');return;}
   if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news('Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto des Trainers.“','bad');}}

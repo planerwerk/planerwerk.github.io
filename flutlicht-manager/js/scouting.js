@@ -120,7 +120,7 @@ function gegnerBeobachtenText(){const t=myT(),n=gbNaechstes();if(!n)return'';if(
 // verlangt von dir für tage Tage preis mehr (forderungDu). Fest aus Seed, Spieler und Tag (hash32), ohne Würfel aus den Strömen. p.kTisch = {bis, f, tid}.
 function konkurrenzTisch(p){if(!p||p.team<0)return null;const K=RSC.konkurrenz,heute=absTag(S.tag),h=hash32(S.seed+'/ktisch/'+p.id+'/'+heute);if(h%10000>=K.chance*10000)return null;
   const l=S.teams.filter(b=>b.id!==S.my&&b.id!==p.team&&aktiv(b)&&hatBedarf(b,p));if(!l.length)return null;const b=l[Math.floor(h/10000)%l.length];
-  p.kTisch={bis:heute+K.tage,f:1+K.preis,tid:b.id,von:p.team};news(`Konkurrenz am Tisch: Auch ein Scout von ${b.name} hat ${p.n} beobachtet. Sein Verein weiß das und verlangt von dir ${Math.round(K.preis*100)} % mehr.`,'');return b;}
+  p.kTisch={bis:heute+K.tage,f:1+K.preis,tid:b.id,von:p.team};news(`Konkurrenz am Tisch: Auch ein Scout ${mitVerein('von',b.name)} hat ${p.n} beobachtet. Sein Verein weiß das und verlangt von dir ${Math.round(K.preis*100)} % mehr.`,'');return b;}
 const konkurrenzTischFaktor=p=>p&&p.kTisch&&p.kTisch.von===p.team&&absTag(S.tag)<=p.kTisch.bis?p.kTisch.f:1; // nur beim selben Verein (Prüfung EC2)
 
 // ---------- Scout liegt daneben (K18 §8, K18e) ----------

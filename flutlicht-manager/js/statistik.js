@@ -213,7 +213,7 @@ function stAnsichtRekorde(st){const zeile=(k,r,f)=>`<tr><td>${k}</td><td>${r?f(r
     ${lg===1?'<p class="dim">Startwerte sind die echten Bundesliga-Rekorde.</p>':RSTAT.rekord.allzeit[lg]?`<p class="dim">Startwerte sind die echten Rekorde der ${ligaName(lg)}.</p>`:'<p class="dim">Rekorde seit Spielbeginn.</p>'}</div>`;};
   const v=Object.entries(st.rek.v).map(([tid,r])=>`<div class="card"><h3>Vereinsrekorde ${esc(stVerein(+tid))}</h3><table><tbody>${zeile('Zuschauer',r.zus,x=>`<b>${de(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}
     ${zeile('Höchster Sieg',r.sieg,x=>`<b>${x.hg}:${x.ag}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Zugang',r.zu,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Abgang',r.ab,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}</tbody></table>
-    <p class="dim">Seit Spielbeginn, nur in deiner Zeit als Trainer.</p></div>`).join('');
+    <p class="dim">Seit Spielbeginn, nur in deiner Zeit als ${trainerIn('Trainer')}.</p></div>`).join('');
   const w=rekWelt().transfer;
   return`<div class="grid">${LIGEN.map(liga).join('')}<div class="card"><h3>Rekordtransfer</h3><p>${w?`<b>${fmt(w.n)}</b> ${esc(w.txt)}${wann(w)}`:'<span class="dim">noch keiner</span>'}</p><p class="dim">Teuerster Zugang eines deutschen Vereins${w&&w.echt?' (echter Rekord, noch nicht übertroffen)':' seit dem echten Rekord'}.</p></div>${v}</div>`;}
 function stAnsichtArchiv(st){if(!st.arch.length)return`<div class="card"><p>Das Archiv beginnt am Ende der Saison ${stSaison(st.ab)}.</p></div>`;

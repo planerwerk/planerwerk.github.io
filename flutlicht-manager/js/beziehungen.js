@@ -51,7 +51,7 @@ function bezGrundText(id){const e=(S.bez||{})['d:'+id],f=(S.bez||{})['v:'+bezPaa
   if(l.length)return`${bezZahl(l[0][1])}: ${l[0][2]}`;const d=derbyMap().get(bezPaar(S.my,id));return d?`${d.name} (${bezZahl(d.g)})`:'';}
 // Karte auf der Spielerkarte eines Spielers von Verein id
 function bezKarte(id){if(!bezVerein(id)||id===S.my)return'';const v=bezWirk(id),g=bezGrundText(id);
-  return`<div class="card"><h3>Beziehung zu ${esc(S.teams[id].name)}</h3><p>${bezZahl(v)}${g?` · zuletzt ${esc(g)}`:''}</p><p class="dim" data-falten>Wirkt auf die Ablöse (${bezZahl(RBZ.wirkung.abloese*v*100)} %) und auf Testspiele${v<RBZ.wirkung.gespraechUnter?', und er redet oft gar nicht mit dir':''}.</p></div>`;}
+  return`<div class="card"><h3>Beziehung ${esc(mitVerein('zu',S.teams[id].name))}</h3><p>${bezZahl(v)}${g?` · zuletzt ${esc(g)}`:''}</p><p class="dim" data-falten>Wirkt auf die Ablöse (${bezZahl(RBZ.wirkung.abloese*v*100)} %) und auf Testspiele${v<RBZ.wirkung.gespraechUnter?', und er redet oft gar nicht mit dir':''}.</p></div>`;}
 // Büro: die besten und die schlechtesten Beziehungen deines Vereins und von dir
 function beziehungenKarte(){const ids=new Set();Object.keys(S.bez||{}).forEach(k=>{const t=k.split(':');if(t[0]==='d')ids.add(+t[1]);else if(+t[1]===S.my)ids.add(+t[2]);else if(+t[2]===S.my)ids.add(+t[1]);});
   derbyMap().forEach((d,k)=>{const[a,b]=k.split(':').map(Number);if(a===S.my)ids.add(b);if(b===S.my)ids.add(a);});

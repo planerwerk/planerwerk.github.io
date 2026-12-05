@@ -74,7 +74,7 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(squad(S.my).length>=M.kaderMax){msg.textContent=`Dein Kader ist voll (höchstens ${M.kaderMax} Spieler).`;return;}
   const aus=istAusland(p),from=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null;if(p.wech){msg.textContent=`${p.n} wechselt schon zu ${wechselZiel(p.wech)}.`;return;}
   // Interesse (K19 §5.3): Fehlt wenig, verlangt er mehr Geld, fehlt viel, will er nicht (U10b)
-  const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null){msg.textContent=`${p.n} hat kein Interesse an einem Wechsel zu ${t.name}.`;return;}
+  const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null){msg.textContent=`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',t.name)}.`;return;}
   const vorv=!!from&&p.ct===1&&vorvertragZeit(),o=vtPaket(p,F,yrs,!from);let fee=0,bonus=null,tausch=null; /* bonus: Teil der Ablöse als Bonus (K19i), tausch: eigener Spieler im Gegenzug (K19j) */
   if(!rahmenErlaubt(t,o.sal)){msg.textContent=`Der Vorstand gibt das Gehalt nicht frei: Mit ${p.n} lägen die Gehälter mehr als ${Math.round((RFP.budget.sperreAb-1)*100)} % über dem Rahmen von ${fmt(gehaltsRahmen(t))}. Erst verkaufen.`;return;} // Gehaltsrahmen (K23d)
   // Schritt 1: Ablöse mit dem Verein (K19 §5.2). Im letzten halben Jahr seines Vertrags geht es ohne Ablöse zum Sommer (Vorvertrag, K21 §4.3).
@@ -102,9 +102,9 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(tausch&&from&&!aus)tauschAbgeben(PIX.get(tausch.pid),from); // dein Spieler geht im Gegenzug (K19j)
  if(S.verh)delete S.verh[p.id];if(o.hg)money('Handgelder',-o.hg);beraterAbschluss(p,o.sal,fee,r2.runden); // Provision und Beziehung (K22)
   kaufSichtMerken(p);if(from&&(vorv||!fensterOffen())){wechselVormerken(p,S.my,Object.assign({ct:o.ct,sal:o.sal,preis:fee,vp:o.vp,ak:o.ak,lk:o.lk||0,zv:o.zv},vorv?{ab:tageDerSaison()}:{}));S.offers=S.offers.filter(x=>x.pid!==id); // Wechsel zum nächsten Fenster (K19 §5.6) oder zum Sommer (Vorvertrag)
-    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei von ${from.name} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} von ${from.name} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
+    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
   if(aus)ausDemAusland(p,S.my);else if(from)kabineAbgang(p,from.id);p.team=S.my;p.list=0;vtUnterschrift(p,Object.assign({},o,{hg:0}),true);p.abl=fee;S.offers=S.offers.filter(x=>x.pid!==id);neuzugang(p,S.my);versprechenKauf(p);if(from)statTransfer(p,fee,from.id,S.my); // Rekorde (K34 §5.6, U13)
-  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} von ${from.name}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
+  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
 // Prämien und Klauseln im Vertragsformular zeigen (K21, ab der A-Lizenz)
 function vertragDetails(id){if(!darf('praemien'))return;VT_DETAIL=1;openP(id);}
 // Leihe (K08 §5.5, K19 §4.3, U10d): verleihen, ausleihen, zurückholen. In die Zweite abstellen (K08 §12 Nr. 29).
@@ -147,7 +147,7 @@ function medZweite(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id);
 function medFrueher(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||i.phase!=='aufbau'||i.pflicht)return;p.inj=0;medizinRueckkehr(p,RMD.frueher.frische);news(`${p.n} ist früher zurück, aber noch nicht bei voller Frische.`);save();render();}
 // Testspiele und Trainingslager (K11)
 function tsAnfragen(){if(!darf('testspiele'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
-  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} bei ${tn(g)} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
+  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
 function lagerBuchen(){if(!darf('lager'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
   const k=lagerBuchenLauf(o,v,n);aufgabe('sommerplan');news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
 // Zimmerbelegung (K11k): Art der Einteilung für ein gebuchtes Lager, nur bis zum ersten Lagertag

@@ -9,7 +9,7 @@ function trainerAufbau(){const A=RTP.aufbau;S.trainer=[];
   S.teams.forEach(t=>{if(!aktiv(t)||t.id===S.my)return;const x=trainerNeu(t.rep+riA(A.streuung),t.id);if(t.stil)x.stil=t.stil;t.chef=x.id;});
   for(let k=0;k<A.pool;k++)trainerNeu(riA(A.poolRuf),null);}
 const trainerVon=tid=>{if(tid==null||tid===S.my||tid<0||tid>=1000)return null;const t=S.teams[tid];if(!t)return null;const l=trainerS();return l.find(x=>x.id===t.chef)||null;};
-const trainerName=tid=>tid===S.my?(S.mgr||'du'):(trainerVon(tid)||{n:`Trainer von ${tn(tid)}`}).n;
+const trainerName=tid=>tid===S.my?(S.mgr||'du'):(trainerVon(tid)||{n:`Trainer ${mitVerein('von',tn(tid))}`}).n;
 const trainerFrei=()=>trainerS().filter(x=>x.tid==null);
 // Trainer verlässt seinen Verein (entlassen oder Platz für dich)
 function trainerGeht(t,ruf){const x=trainerVon(t.id);t.chef=null;if(!x)return null;x.st.push([t.id,x.seit,S.season]);x.tid=null;x.seit=S.season;if(ruf)x.ruf=clamp(x.ruf+ruf,0,100);return x;}

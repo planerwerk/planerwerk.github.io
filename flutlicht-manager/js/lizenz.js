@@ -4,7 +4,7 @@
 // Gesperrte Kacheln öffnen ihre Seite nicht, und gesperrte Bedienelemente erscheinen nicht, statt dessen ein Satz, wer es macht. Was der Trainerstab tut, steht in der Post.
 // Ohne S.lizenz (alte Spielstände, Tests ohne Lernstufen) ist alles frei und nichts läuft in der Automatik: Das Spiel verhält sich wie vor UL.
 
-const lizenzName=n=>RLZ.namen[clamp(n,1,RLZ.namen.length)-1];
+const lizenzName=n=>{const x=RLZ.namen[clamp(n,1,RLZ.namen.length)-1];return x==='Teamleiter'?trainerIn(x):x;}; /* Teamleiterin, wenn du eine Frau spielst (K35f W5f5) */
 const bereich=b=>{const B=RLZ.bereiche[b];if(!B)throw new Error('Unbekannter Bereich der Lernstufen: '+b);return B;};
 // frei: Du darfst in diesem Bereich selbst entscheiden (Lernstufen aus, oder deine Lizenz reicht)
 const frei=b=>{const B=bereich(b);return !S||!S.lizenz||!S.lizenz.an||S.lizenz.stufe>=B.ab;};
@@ -81,7 +81,7 @@ function lizenzMerkKarte(){const L=S.lizenz;if(!L||!L.an||!L.merk||L.karte)retur
 function testspieleAuto(d){if(S.phase!=='play'||!autoB('testspiele')||!inVorbereitung(d))return;const von=auftaktTag(myT());
   const da=(S.testspiele||[]).filter(x=>x.stand!=='abgesagt'&&x.tag>=von);if(da.length>=RLZ.testspieleAuto)return;
   const tage=testspielTage().filter(t=>inVorbereitung(t)&&!da.some(x=>Math.abs(x.tag-t)<RLZ.testspielAbstand));if(!tage.length)return;
-  const t=tage[0],g=testspielGegner(t).find(x=>x.am);if(!g)return;const x=testspielAnfragen(g.id,t);if(x)stabMeldung(`Der Co-Trainer hat ein Testspiel bei ${tn(g.id)} am ${datumKurz(t)} angefragt.`);}
+  const t=tage[0],g=testspielGegner(t).find(x=>x.am);if(!g)return;const x=testspielAnfragen(g.id,t);if(x)stabMeldung(`Der Co-Trainer hat ein Testspiel ${mitVerein('bei',tn(g.id))} am ${datumKurz(t)} angefragt.`);}
 // Sponsor (K36 §5.2): Der Verein nimmt das Angebot mit dem höchsten Grundbetrag
 function sponsorAuto(){if(!S.sponsOffers||!autoB('sponsor'))return;let i=0;S.sponsOffers.forEach((o,k)=>{if(!istUmstritten(o)&&o.base>S.sponsOffers[i].base)i=k;}); /* umstrittene meidet der Verein (K24b) */const o=S.sponsOffers[i];sponsorWaehlen(i);
   stabMeldung(`Der Verein hat den Sponsorvertrag mit ${o.name} unterschrieben (${fmt(o.base)} pro Spieltag, das höchste feste Angebot).`);}

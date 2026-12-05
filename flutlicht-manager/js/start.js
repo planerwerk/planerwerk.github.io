@@ -124,8 +124,8 @@ function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.
   app.innerHTML=`<div class="start einstieg"><article class="zeitung" lang="de" aria-label="Zeitungsmeldung zu deinem Antritt">${ztKopf(d,nr)}
     <p class="zt-dach">Trainerwechsel</p><h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('{v}',t.name))}</h1>
     <div class="zt-lauf"><figure class="zt-foto"><div class="zt-wand" aria-hidden="true">${Array.from({length:18},()=>wappen(S.my,26)).join('')}</div><div class="zt-person">${trainerGesicht(150)}</div><div class="zt-tisch" aria-hidden="true"><span>🎤</span><span>🎤</span></div>
-      <figcaption>${esc(S.mgr)} bei der Vorstellung in ${esc(t.name)}. Foto: Kurier</figcaption></figure>
-    <div class="zt-spalten"><p class="zt-text">${esc(t.name)} hat einen neuen Cheftrainer: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
+      <figcaption>${esc(S.mgr)} bei der Vorstellung im Stadion. Foto: Kurier</figcaption></figure>
+    <div class="zt-spalten"><p class="zt-text">${esc(t.name)} hat ${S.mgrW?'eine neue Cheftrainerin':'einen neuen Cheftrainer'}: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
     <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></div></div></article>
     <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}
@@ -156,7 +156,7 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   // Seit K35d (N53, N54, N57): Der Präsident begrüßt dich im Gespräch und nennt nur ungefähr, was er erwartet; das Ziel kommt im Zielgespräch. Der Co-Trainer stellt sich vor.
   // Danach die Frage nach der Tour zum Mitmachen (js/tour.js). Vor dem Start ist nichts unterschrieben (N56).
   const pn=praesidentName(myT()),grob=ERWARTUNG_GROB[zielKurz(myT().lg,S.target,(VEREINE[id]||{}).vor)]||'eine ordentliche Saison';
-  const dialog=[{sagt:`Willkommen bei ${myT().name}, ${name}! Schön, dass Sie da sind.`,antworten:[['Danke, ich freue mich riesig.',1,'Das hört man gern. Die Fans auch.'],['Lassen Sie uns gleich anfangen.',0,'Tatkräftig, so mag ich das.'],['Mal sehen, was hier geht.',-1,'Etwas mehr Feuer hätte ich mir schon gewünscht.']]},
+  const dialog=[{sagt:`Willkommen ${mitVerein('bei',myT().name)}, ${name}! Schön, dass Sie da sind.`,antworten:[['Danke, ich freue mich riesig.',1,'Das hört man gern. Die Fans auch.'],['Lassen Sie uns gleich anfangen.',0,'Tatkräftig, so mag ich das.'],['Mal sehen, was hier geht.',-1,'Etwas mehr Feuer hätte ich mir schon gewünscht.']]},
     {sagt:`Wir erwarten${grob.startsWith('dass')?',':''} ${grob}. Über das genaue Ziel reden wir in den nächsten Tagen.`,antworten:[['Das bekommen wir hin.',1,'Genau das will ich hören.'],['Ich will mehr erreichen.',0,'Ehrgeiz! Darüber reden wir beim Zielgespräch.'],['Das wird schwer.',-1,'Dafür haben wir Sie geholt.']]}];
   if(stabListe.length)news(`Der Trainerstab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
   news(`${coR}${co?' '+co:''}: Schön, dass du da bist, Boss!`);news(`Präsident ${pn} begrüßt dich. Über das genaue Saisonziel will er in den nächsten Tagen reden.`,'good');

@@ -19,7 +19,7 @@ function abwTreffen(id,ort){if(!darf('abwerben'))return;const p=PIX.get(id),O=RA
   const L=S.abw||(S.abw={}),a=abwVon(p)||(L[p.id]={b:0,n:0,s:S.season});money('Abwerben',-O.kosten);
   const risiko=abwRisiko(p,ort,a.n);a.n++;a.w=abwWoche();const petzt=hatEig(p,'vereinstreu')&&R()<RAW.risiko.petzen;
   if(petzt||R()<risiko)abwAufgeflogen(p,a,petzt);
-  else{a.b=Math.min(100,a.b+abwPlus(p));if(a.b>=RAW.bereitschaft.ab){a.ok=1;wwStufe3(p);news(`${p.n} bittet bei ${tn(p.team)} offiziell um den Wechsel. ${tn(p.team)} setzt ihn auf die Transferliste.`,'good');}
+  else{a.b=Math.min(100,a.b+abwPlus(p));if(a.b>=RAW.bereitschaft.ab){a.ok=1;wwStufe3(p);news(`${p.n} bittet ${mitVerein('bei',tn(p.team))} offiziell um den Wechsel. ${tn(p.team)} setzt ihn auf die Transferliste.`,'good');}
     else news(`Treffen mit ${p.n} (${O.name}): Er hört zu. Wechselbereitschaft jetzt ${Math.round(a.b)} von 100.`);}
   save();render();openP(id);}
 // Aufgeflogen (K20 §5.3): Beziehung, Ablöse bis zum Saisonende, Stimmung des Spielers, Vertrauen deines Vorstands. Keine Strafe.
@@ -84,7 +84,7 @@ const kiAbwFrist=d=>!autoB('transfers')&&!!kiAbwOffen()&&S.kiAbw.bis===d;
 // art: 'rede' (Spieler zur Rede stellen), 'oeffentlich' (Presse, Beziehung), 'preis' (unverkäuflich, K19c)
 function kiAbwerbenAntwort(art){if(!darf('transfers'))return;const a=kiAbwOffen();if(!a)return;const K=RAW.ki,p=PIX.get(a.pid),b=S.teams[a.tid];S.kiAbw=null;
   if(art==='rede'){stimmungAendern(p,K.stimmung);glaubAendern(K.glaub);news(`Du stellst ${p.n} zur Rede. Er verspricht, sich auf den Verein zu konzentrieren.`,'');}
-  else if(art==='oeffentlich'){bezDuAendern(b.id,K.beziehung,`Abwerbeversuch bei ${p.n}`);fanAnlass(myT(),'fanU',K.fans);news(`Du machst den Abwerbeversuch von ${b.name} öffentlich. Die Fans stehen hinter dir, ${b.name} ist verärgert.`,'');}
+  else if(art==='oeffentlich'){bezDuAendern(b.id,K.beziehung,`Abwerbeversuch bei ${p.n}`);fanAnlass(myT(),'fanU',K.fans);news(`Du machst den Abwerbeversuch ${mitVerein('von',b.name)} öffentlich. Die Fans stehen hinter dir, ${b.name} ist verärgert.`,'');}
   else{S.unv=S.unv||{};S.unv[p.id]=1;p.list=0;S.offers=S.offers.filter(o=>o.pid!==p.id);versprechenAngebot(p.id,null);news(`${p.n} ist ab sofort unverkäuflich. Wer ihn will, muss den Höchstpreis zahlen.`,'');}
   save();render();}
 function kiAbwerbenKarte(){const a=kiAbwOffen();if(!a)return'';const p=PIX.get(a.pid),b=S.teams[a.tid];
