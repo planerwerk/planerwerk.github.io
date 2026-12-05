@@ -9,13 +9,19 @@ const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielpl
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:900}});const pg=await ctx.newPage();
 pg.on('pageerror',e=>note('JS','PAGEERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')));
 pg.on('console',m=>{if(m.type()==='error')note('JS','CONSOLE '+m.text());});
+// Fortschritt sofort ausgeben und Zeitgrenzen (Lauf 39, T39.10: der Lauf hing ohne Ausgabe). page.evaluate kennt keine Zeitgrenze, darum mitZeit.
+const T0=Date.now(),schritt=w=>console.error(`[ui-zwei-saisons ${Math.round((Date.now()-T0)/1000)} s] ${w}`);
+const mitZeit=(p,was,ms=60000)=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('Zeitüberschreitung ('+ms/1000+' s): '+was)),ms))]);
+pg.setDefaultTimeout(45000);
 // Spielstände älterer Testversionen werden beim Start gelöscht
-await pg.goto(FILE);await pg.evaluate(()=>{localStorage.clear();localStorage.setItem('flutlicht-manager-v1','{"v":1}');localStorage.setItem('flutlicht-manager-v2','{"v":2}');});await pg.reload();
+schritt('Start');await pg.goto(FILE);schritt('Seite geladen');await mitZeit(pg.evaluate(()=>{localStorage.clear();localStorage.setItem('flutlicht-manager-v1','{"v":1}');localStorage.setItem('flutlicht-manager-v2','{"v":2}');}),'alte Spielstände setzen');await pg.reload();schritt('neu geladen');
 if(await pg.evaluate(()=>!!(localStorage.getItem('flutlicht-manager-v1')||localStorage.getItem('flutlicht-manager-v2'))))note('Start','alte Spielstände nicht gelöscht');
 if(await pg.$('button:text-is("Weiterspielen")'))note('Start','alter Spielstand wird zum Weiterspielen angeboten');
 // Dieser Lauf spielt „Alles frei“ (ohne Lernstufen), damit jede Funktion von Anfang an bedient werden kann. Die Lernstufen prüft tests/ui-lernstufen.js.
-await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter, #ag-antw-0'))await pg.click((await pg.$('#ag-nein'))?'#ag-nein':(await pg.$('#ag-antw-0'))?'#ag-antw-0':'#ag-weiter'); /* Präsident: erst antworten, dann Weiter (K35f W5f4) */await pg.evaluate(()=>{if(typeof tourEnde==='function')tourEnde();if(S&&S.auf){delete S.auf;closeOv();}}); /* „Nein danke“ statt Tour (Lauf 37, T37.1) */ /* Tour zum Mitmachen (K35d N57) hier aus */ /* Einstieg als Szene seit K35c W5c1 */
-await pg.evaluate(PRUEFUNGEN);
+schritt('Einstieg');await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');schritt('Anpfiff');await pg.click('#losgehts');schritt('Büro');
+for(let i=0;i<30&&await pg.$('#ag-weiter, #ag-antw-0');i++)await pg.click((await pg.$('#ag-nein'))?'#ag-nein':(await pg.$('#ag-antw-0'))?'#ag-antw-0':'#ag-weiter'); /* Präsident: erst antworten, dann Weiter (K35f W5f4); höchstens 30 Klicks */
+schritt('Meldungen weggeklickt');await mitZeit(pg.evaluate(()=>{if(typeof tourEnde==='function')tourEnde();if(S&&S.auf){delete S.auf;closeOv();}}),'Tour und Meldungen schließen'); /* „Nein danke“ statt Tour (Lauf 37, T37.1) */ /* Tour zum Mitmachen (K35d N57) hier aus */ /* Einstieg als Szene seit K35c W5c1 */
+await mitZeit(pg.evaluate(PRUEFUNGEN),'Prüfungen laden');schritt('Prüfungen geladen');
 if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschirm nicht übernommen');
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
@@ -177,7 +183,7 @@ while(guard++<330){const s=await st();if(s.season>=2028)break;const tag=`${s.sea
  try{const tabs=s.wk%4===0?TABS:[TABS[s.wk%TABS.length],TABS[(s.wk*3+1)%TABS.length]];for(const t of tabs){await tabClick(t);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,`Text in ${t}: ${sc}`);}
   if(s.phase==='play'&&!s.fired)await actions(s,tag);
   (await pg.evaluate(()=>__check())).forEach(m=>note(tag,m));
-  await advance(tag);stops++;}catch(e){note(tag,'TESTFEHLER '+e.message.split('\n')[0]);await pg.evaluate(()=>{if(LIVE){liveBisEnde();liveWeiter();}else if(CONF){confEnd();closeConf();}else closeOv();}).catch(()=>{});}}
+  await advance(tag);stops++;if(stops%10===0)schritt(`${stops} Halte, ${tag}`);}catch(e){note(tag,'TESTFEHLER '+e.message.split('\n')[0]);await pg.evaluate(()=>{if(LIVE){liveBisEnde();liveWeiter();}else if(CONF){confEnd();closeConf();}else closeOv();}).catch(()=>{});}}
 if(guard>=330)note('Ende','Zwei Saisons nicht in 330 Halten geschafft');
 // Handy-Breite: Überlauf prüfen
 await pg.setViewportSize({width:390,height:844});const ovf=[];

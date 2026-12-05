@@ -538,6 +538,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-schloss{font-size:12px;font-weight:700;color:var(--mist)}
 .wahl-zahl{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:10px}
 .wahl-zahl input{min-width:0}
+.wahl-zahl>input[type=number]{border:2px solid var(--kante);border-radius:8px;background:var(--turf);font-weight:800;text-align:center;box-shadow:none} /* Zahl zwischen − und + als Wert des Reglers, nicht als blasses Feld (K35e R4, Lauf 39 T39.12) */
 .wahl-zahl>.rg-fwrap{flex:1;min-width:0}
 .rg-fader>.wahl-zahl{width:100%} /* steht, wo sonst .rg-fwrap steht (css/regler.css) */
 .wahl-mp{flex:none;width:30px;height:30px;padding:0;border:2px solid var(--kante);border-radius:50%;background:#fff;font-weight:900;box-shadow:none;line-height:1}
@@ -832,7 +833,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
 /* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
 .ovb:has(> .ev-dlg){width:min(820px,100%);margin-top:5vh}
-.ev-dlg{display:grid;gap:12px}
+.ev-dlg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)} /* breiter Inhalt macht das Fenster nicht breiter als den Bildschirm (Lauf 39, T39.11) */
 .ev-inhalt>.card{box-shadow:none;border-width:2px}
 .ev-zeilen{display:grid;gap:4px;margin-bottom:8px}
 .ev-zeile{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:4px 10px;background:var(--notiz);border:2px solid var(--kante);border-radius:10px}
