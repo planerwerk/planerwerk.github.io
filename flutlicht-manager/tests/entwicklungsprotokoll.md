@@ -290,6 +290,37 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 5.12.2026: Welle 5f „Einstieg und Tour ohne Stolpern“ (K35f, W5f1 bis W5f5; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5f1 Gesicht aus Bildern (N97 bis N101):**
+  - Du wählst Mann oder Frau, das Alter (30 bis 65 in 5er-Schritten) und den Hautton als 5 Farbfelder ohne Text.
+  - Darunter stehen alle passenden Bilder zum Anklicken (4 bis 8). Haarfarbe, Frisur und Bart fallen weg, sie stecken im Bild. Für Frauen gibt es keinen Bart.
+  - Das Bild folgt der Altersstufe (bis 39 das Bild mit 35, bis 49 mit 45, bis 59 mit 55, ab 60 mit 65). Der Würfel nimmt ein zufälliges Bild, Alter und Haut folgen ihm.
+  - Das Spiel merkt sich das gewählte Bild (`S.mgrBild`). `S.mgrAus` hat Haar und Bart des Bildes für die gezeichnete Figur ohne Bilder.
+  - Gemessen (480 Wahlen): Altersstufe und Haut passen zu 100 %, jeder Schritt beim Hautton ändert das Bild (176 von 176). Es steht kein „Ton 4“ und kein Bart mehr da.
+- **W5f2 Vereinsauswahl (N102, N103):**
+  - Zwei Reiter (1. und 2. Bundesliga, mit Pfeiltasten) mit je 18 Vereinen in 4 Spalten.
+  - Rechts steht die Karte in fester Größe, vor der Wahl als grauer Platzhalter „Wähl einen Verein“. Sie zeigt das Wappen mit „gegr.“, ein Stadionbild mit 🏟️ Plätzen und 👥 Mitgliedern, die Erwartung als 🎯-Chip und einen Satz zur Lage.
+  - Gemessen in Edge bei 1280×720 (innen 628 px hoch), 1366×768 und 1920×1080: nichts zu scrollen, Sprung beim Auswählen 0 px, keine Karte zu hoch (alle 36 Vereine).
+- **W5f3 Tour (N107 bis N109):**
+  - Ein Scheinwerfer dunkelt alles außer dem Ziel ab. Nur echte Klicks auf das Ziel wirken, das Ziel winkt beim Klick daneben. Klicks aus dem Code (Download, Dateiwahl) bleiben frei.
+  - Die Blase steht mit einem Pfeil neben dem Ziel. Sie hat nur ein ✕ oben rechts, „Schritt überspringen“ fällt weg. Jeder Text beginnt mit „👉 Klick auf …“.
+  - Die Aufstellung kommt in zwei Schritten: erst die Kachel, dann „Zieh einen von der Bank auf eine Position in der Startelf“. Die Ansicht sagt jetzt „Position“ statt „Platz“.
+  - Nach jedem Schritt steht 1 s „✓ Gut!“ (`TOUR_GUT_MS`), erst dann kommt der nächste Schritt.
+  - Kein Schritt öffnet von selbst ein Fenster. Sponsoren und Vorstand klickst du selbst an, das Zielgespräch führst du auf der Seite des Vorstands.
+  - Im Browser mit Klicks bis Schritt 8 durchgespielt: Nach jedem Schritt gibt es genau ein Ziel, der Text ändert sich, und nach dem Tausch geht kein Sponsorenfenster auf.
+- **W5f4 Präsident (N106):** „Später reden“ fällt weg. Erst wählst du eine Antwort, dann kommt „Weiter ▶“ in Gelb unten rechts. „Auf gute Zusammenarbeit!“ sagt der Präsident in seinem letzten Satz. Die UI-Tests antworten jetzt beim Präsidenten (`#ag-antw-0`).
+- **W5f5 Artikel und weibliche Form (N104, N105):**
+  - `daten/vereine.js` hat je Verein `art`, die Hilfe `mitVerein` bildet daraus „beim“, „bei der“, „bei den“ oder „bei“ (ebenso „zu“ und „von“). Beispiele: „Willkommen beim VfL Wolfsburg“, „bei der TSG Hoffenheim“, „bei den Würzburger Kickers“, „vom Halleschen FC“.
+  - Vereine aus dem Ausland folgen einer Faustregel. 60 Texte nutzen die Hilfe.
+  - Spielst du eine Frau, heißt es überall „Trainerin“ und „Teamleiterin“, in der Zeitung „eine neue Cheftrainerin“, beim Boulevard „ihre Villa“.
+  - Suchlauf als Frau (Zeitung, Meldungen, alle Ansichten, 10 Tage): Es bleibt keine männliche Form, die dich meint.
+- **Prüfskript `konzepte/_einstieg-pruefung.js`:**
+  - Die Tour wartet jetzt `TOUR_GUT_MS` + 0,3 s je Schritt.
+  - Teil A2 misst die neue Bildwahl, Teil C zeigt, was `mitVerein` daraus macht.
+  - Teil A misst weiter `gesichtTrainerId`, also die Gesichter der Computer-Trainer, nicht mehr die Wahl im Einstieg.
+- **Node-Tests und das Prüfskript nicht gelaufen** (hier kein Node). Bitte `_einstieg-pruefung.js`, `ui-zugang`, `ui-lernstufen`, `ui-zwei-saisons` und `_design-audit.js` laufen lassen.
+
 ### 4.12.2026 mittags: Intro mit neuer Szene 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - Das neue Intro des Planers (43,2 s, Szene 3 mit dem Torwart, der sich streckt) ist eingespielt. Am Code ändert sich nichts, denn die Obergrenze `darstellung.intro.max` liegt bei 60 s. Nur der Kommentar in `js/szenen.js` nennt die neue Länge.
