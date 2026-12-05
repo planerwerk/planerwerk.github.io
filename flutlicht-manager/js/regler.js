@@ -123,7 +123,7 @@ function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20
     e.value=String(+nv.toFixed(6));e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));zust();};
   const minus=mk('−',-1,'minus'),plus=mk('+',1,'plus'),zur=mk('↺',0,'zur');zur.className='wahl-mp wahl-zurueck';zur.title='Vorschlag wiederherstellen';zur.setAttribute('aria-label',(lab?lab+': ':'')+'Vorschlag wiederherstellen');
   zur.onclick=()=>{const v=e.dataset.vorschlag;if(v==null||e.disabled)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));zust();};
-  z.append(minus,host,plus,zur);
-  const zust=()=>{const v=e.dataset.vorschlag,g=v!=null&&+e.value!==+v;z.className='wahl-zahl'+(v!=null?(g?' geaendert':' vorschlag'):'');minus.disabled=plus.disabled=e.disabled||e.readOnly;zur.hidden=!g||e.disabled;};e.addEventListener('input',zust);zust();}
+  const vs=document.createElement('small');vs.className='wahl-vs';vs.textContent='Vorschlag';vs.setAttribute('aria-hidden','true');z.append(minus,host,plus,zur,vs); /* „Vorschlag“ klein darunter wie bei den Knöpfen (K35e R4) */
+  const zust=()=>{const v=e.dataset.vorschlag,g=v!=null&&+e.value!==+v;z.className='wahl-zahl'+(v!=null?(g?' geaendert':' vorschlag'):'');minus.disabled=plus.disabled=e.disabled||e.readOnly;zur.hidden=!g||e.disabled;vs.hidden=v==null||g;};e.addEventListener('input',zust);zust();}
 // Offene Liste schließt beim Klick daneben
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{for(const l of document.querySelectorAll('.wahl-liste:not([hidden])'))if(!l.parentElement.contains(e.target)){l.hidden=true;const b=l.parentElement.querySelector('.wahl-wert');if(b)b.setAttribute('aria-expanded','false');}});

@@ -133,12 +133,15 @@ function teuerNeu(p){const B=RVT.bank;if(p.seit==null||absTag(S.tag)-p.seit>B.ne
 const vertragsDruck=p=>{const B=RVT.bank;return (p.ct===1&&!p.wech?(hatEig(p,'soeldner')?B.soeldner:B.vertragsjahr):1)*(teuerNeu(p)?B.neuzugang:1);};
 
 // ---------- Anzeige ----------
+// Vorschlag für die Laufzeit (K35e R4, 5.12.2026, popolupo, vorläufig): die Mitte (3 Jahre). Kürzer will kein Älterer, länger kein Junger (RVT.laufzeit), so gibt es keinen Abschlag.
+const vtLaufzeitVorschlag=p=>Math.min(RVT.laufzeit.mitte,p.age<18?RVT.laufzeit.maxU18:RVT.laufzeit.max);
 let VT_DETAIL=0; // Prämien und Klauseln im Formular zeigen (nur ab der A-Lizenz)
 // Formular für ein Vertragsangebot (Verlängerung oder Wechsel). F: Forderung, tid: Verein, vereinslos: Handgeld vorschlagen
 function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT_DETAIL&&frei('praemien'),hg=vereinslos?Math.round(vtVorschlag(F)*RF.handgeld/1000)*1000:0,pr=p.vp?praemienErwartung(p,tid,p.vp):null;
-  const feld=(id,label,wert,schritt='0.01')=>`<label>${label} <input id="${id}" type="number" step="${schritt}" min="0" value="${wert}"></label>`;
+  const feld=(id,label,wert,schritt='0.01',vs)=>`<label>${label} <input id="${id}" type="number" step="${schritt}" min="0" value="${wert}"${vs!=null?` data-vorschlag="${vs}"`:''}></label>`; /* vs: Vorschlag (K35e R4), gestrichelt bis zur ersten Änderung, ↺ stellt ihn wieder her */
+  const sv=(vtVorschlag(F)/1e6).toFixed(2),hv=(hg/1e6).toFixed(2);
   return`<p data-bleibt>Forderung: etwa ${fmt(z[0])} bis ${fmt(z[1])} pro Jahr</p><p class="dim">Prämien, Handgeld und Klauseln zählen mit. Junge wollen eher kurze, Ältere lange Laufzeiten.</p>
-    ${feld('vt_sal','Gehalt (Mio € pro Jahr)',(vtVorschlag(F)/1e6).toFixed(2))}${feld('vt_hg','Handgeld (Mio €, einmalig)',(hg/1e6).toFixed(2))}
+    ${feld('vt_sal','Gehalt (Mio € pro Jahr)',sv,'0.01',sv)}${feld('vt_hg','Handgeld (Mio €, einmalig)',hv,'0.01',hv)}
     ${det?`${feld('vt_a','Auflaufprämie (Tsd € je Spiel)',0,'1')}${feld('vt_p','Punktprämie (Tsd € je Punkt)',0,'1')}${feld('vt_t','Torprämie (Tsd € je Tor)',0,'1')}${p.pos==='TW'||p.pos==='AB'?feld('vt_z','Zu-Null-Prämie (Tsd € je Spiel)',0,'1'):''}
       ${feld('vt_ak','Ausstiegsklausel (Mio €, leer = keine)','')}<label>Ligaklausel <select id="vt_lk">${RVT.ligaklausel.stufen.map(x=>`<option value="${x*100}">${x?`−${x*100} % Gehalt bei Abstieg`:'keine'}</option>`).join('')}</select></label>
       <label>Zielvorgabe <select id="vt_zv"><option value="">keine</option><option value="1"${p.zv&&p.team===S.my?' selected':''}>ab ${RVT.zielvorgabe.spiele} Pflichtspielen Gehalt +${Math.round(RVT.zielvorgabe.plus*100)} %</option></select></label>

@@ -538,6 +538,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-schloss{font-size:12px;font-weight:700;color:var(--mist)}
 .wahl-zahl{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:10px}
 .wahl-zahl input{min-width:0}
+.wahl-zahl:has(>.wahl-vs:not([hidden])){flex-wrap:wrap}.wahl-zahl>.wahl-vs[hidden]{display:none}
 .wahl-zahl>input[type=number]{border:2px solid var(--kante);border-radius:8px;background:var(--turf);font-weight:800;text-align:center;box-shadow:none} /* Zahl zwischen − und + als Wert des Reglers, nicht als blasses Feld (K35e R4, Lauf 39 T39.12) */
 .wahl-zahl>.rg-fwrap{flex:1;min-width:0}
 .rg-fader>.wahl-zahl{width:100%} /* steht, wo sonst .rg-fwrap steht (css/regler.css) */
