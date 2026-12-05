@@ -1,0 +1,110 @@
+# K35g – Usability- und Konsistenzlauf (Lauf 40, Welle 5g)
+
+Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usability-lauf.js`, Chromium 1280×720, SC Freiburg.
+
+**Was der Lauf kann und was nicht:**
+- **Kann:** Ein Skript spielt wie ein neuer Spieler und bedient dabei nur sichtbare Knöpfe. Im Zweifel nimmt es den gelben Knopf, dann den ersten. Es zählt die Klicks je Aufgabe, schreibt jede Unterbrechung und jede Einspielung mit Anlass mit und misst die Textmenge je Ansicht. Außerdem vergleicht es Werte, Formate und Begriffe quer durch die Ansichten. Gespielt sind anderthalb Saisons.
+- **Kann nicht:** Es ersetzt keinen Menschen. Ob etwas gefällt oder verwirrt, ist hier aus Zahlen und Bekanntem geschlossen (Hick, Nielsen, bekannte Managerspiele).
+- **Nicht abgedeckt:**
+  - das Live-Spiel, denn das Skript drückt „Zum Abpfiff“;
+  - Tor- und Halbzeit-Szenen;
+  - Entlassung mit Video, Meisterschale und Aufstieg;
+  - Handy-Größe.
+
+## 1. Aufgaben
+
+| Aufgabe | Klicks | Urteil |
+|---|---|---|
+| Neues Spiel bis ins Büro | **19** | ❌ zu viel. 11 davon in vier Fenstern direkt hintereinander: Präsident mit 2 Nachrichten, die Frage nach der Tour, dann das Zielgespräch mit vier Runden. Man sieht das Büro erst nach dem Verhandeln. |
+| Einen Spieler in der Startelf tauschen | 3 (Kachel, Position, Spieler) | ✅ Der Tausch klappt. |
+| Formation ändern | 1 | ✅ |
+| Ein Spieltag ohne Live-Spiel | mindestens 3 („Live anpfeifen“, „Zum Abpfiff“, „Weiter“), oft 4 | ⚠ Dazu kommen die Nachfrage „Sicher? Du kannst noch …“ (47-mal in der ersten Saison) und zwei Szenen im Vollbild. |
+| Erste Saison bis zur Saisonbilanz | 272 Unterbrechungen bei 56 Pflichtspielen | ⚠ fast 5 je Spiel |
+
+- **Vor dem ersten Pflichtspiel:** In den sieben Wochen davor gibt es nur 7 Unterbrechungen: dreimal „Ereignis“ und zweimal eine Nebenquest mit Bestätigung. Das ist in Ordnung.
+
+## 2. Einspielungen (Szenen)
+
+**Häufigkeit in anderthalb Saisons:**
+
+| Szene | Mal |
+|---|---|
+| Mannschaftsbus | 42 |
+| Sieg | 35 |
+| Niederlage | 20 |
+| Unentschieden | 18 |
+| Fanchoreo | 16 |
+| Stadion bei Nacht | 8 |
+| Stadion am Tag | 6 |
+| Stadion im Winter | 3 |
+| Training | 2 |
+| Sommerpause | 1 |
+
+**Was passt:**
+- **Ergebnis-Szenen:** Sie passen zum Verlauf. Nach dem Sieg in Pokalrunde 1 kommt Runde 2, und das verlorene Finale der Conference League zeigt die Niederlage.
+- **Uhrzeit und Jahreszeit:** Abendspiele (20:30, 20:45) zeigen das Stadion bei Nacht, ab November kommt das Winterbild.
+- **Anlässe:** Die Sommerpause kommt am Saisonende, das Training zum Trainingsauftakt.
+
+**Was nicht passt:**
+- **Zu viel:** Jedes Pflichtspiel hat zwei Vollbild-Szenen, eine davor und eine danach. Das sind über 100 je Saison. Der Mannschaftsbus kommt 42-mal und nutzt sich ab. Bekannte Spiele heben Vollbilder für besondere Momente auf.
+- **Zum falschen Anlass:** Das Winterstadion erscheint zur „Neuen Lizenz“ (1.1.) und zu einem „Ereignis“ (4.1.). Die Trainingsszene am 5.7. kommt, während das Fenster einer Nebenquest offen ist.
+
+## 3. Menüführung
+
+**Was bekannten Mustern folgt:**
+- **Büro als Mitte:** Von dort führen die Kacheln weg, zurück geht es über „◀ Büro“.
+- **Kopf:** „Weiter“ steht oben rechts wie in bekannten Managerspielen, Datum und Kontostand stehen im Kopf.
+- **Farben:** Sie gruppieren die Bereiche: grün Mannschaft, blau Wettbewerbe, braun Vorstand, rot Privates.
+
+**Was stört:**
+- **24 Kacheln ohne Ordnung:** Sie stehen flach ohne Überschriften, 11 davon sind mit der ersten Lizenz gesperrt. Die gesperrten stehen mitten zwischen den offenen, Training zum Beispiel zwischen Taktik und Kabine. Das Auge muss 24 Dinge absuchen, nutzbar sind 13.
+- **Zwei Kacheln, eine Ansicht:** „Aufstellung“ und „Taktik“ öffnen dieselbe Ansicht, gemessen an gleichem Inhalt und gleicher Zahl an Knöpfen. „DFB-Pokal“ und „Europapokal“ ebenso.
+- **Nachfrage vor „Weiter“:** Sie kommt fast bei jedem Spiel („Sicher? Du kannst noch …“, 47-mal). Wer immer „Trotzdem weiter“ drückt, lernt, sie wegzuklicken. Damit ist sie wertlos, wenn es einmal wirklich wichtig ist.
+- **Kreis nach der Entlassung (erster Lauf, Ursache offen):** Nach einer Entlassung kam die Folge „Saisonbilanz → Entlassen! → Karriere beenden? → Deine Karriere → Sicher?“ 48-mal hintereinander. Das Skript nahm dabei immer den gelben bzw. ersten Knopf. Der gelbe Weg darf nie im Kreis führen.
+
+## 4. Infos finden: zu viel, zu wenig, doppelt
+
+- **Büro:** 179 Wörter und 37 Knöpfe auf einem Bildschirm, das ist an der Grenze. Doppelt oder leer sind:
+  - Der **Vorstand** steht dreimal: als Balken „80“ im Kopf, als Kachel und als Karte „80 von 100“.
+  - Das **nächste Spiel** steht in einer Karte zweimal, mit zwei Datumsformaten: „Do 20.8., 18:45 Uhr“ und „Do 20. Aug. 2026“.
+  - Vier Kästen „In 1, 2, 3, 4 Wochen: Vorbereitung“ und fünf Tage „Urlaub“ sagen nichts.
+- **Tabellenplatz vor dem ersten Spiel:** Im Kopf und in der Tabellen-Karte steht „Platz 7, 0 Punkte nach 0 Spielen“. Vor dem 1. Spieltag sollte dort „–“ stehen.
+- **Rätselhaft:** „0/3 · ⚽ 4“ und „🐷 150 Tsd €“ auf der Trainerkarte, ohne Wort und ohne Tooltip.
+- **Zu wenig:** Medizin hat 5 Wörter und keinen Knopf, wenn alle fit sind. Besser „✅ Alle fit“ mit Bild.
+- **Dicht, aber erwartbar:** Spielplan (264 Wörter, 255 Zahlen) und Kader (197 Wörter, 171 Zahlen) sind Listen.
+- **Scrollbalken ohne Grund:** Fast jede Ansicht ist 26 bis 35 px höher als 720 px, die Tabelle 970 px.
+
+## 5. Konsistenz
+
+| Prüfung | Ergebnis |
+|---|---|
+| Stärke des Kapitäns in Kader, Aufstellung und Spielstand | ✅ überall 74 |
+| Kontostand im Kopf und im Spielstand | ✅ |
+| Dezimaltrenner | ❌ „Teamstärke 76,9 (deine: 76.4)“ in einer Zeile |
+| Datumsformate | ❌ „Do 20.8.“, „Do 20. Aug. 2026“ und „1.7.2026“ nebeneinander |
+| Position | ⚠ Kader „ST“, Spielerkarte „ST … Linksaußen“, zu prüfen |
+| Begriffe | ⚠ Kader, Team und Mannschaft für dasselbe; Frische und Kondition; Trainer und Boss |
+
+## 6. Pakete (Welle 5g)
+
+| Paket | Inhalt | Priorität |
+|---|---|---|
+| W5g1 Kein Kreis | Nach der Entlassung führt der gelbe Weg immer weiter: Saisonbilanz, Entlassung, Wahl (neuer Verein oder Ende), fertig. Den Kreis aus dem ersten Lauf nachstellen und beheben. | 1 |
+| W5g2 Einstieg kürzen | Präsident und Zielgespräch in einem Fenster. Die Tour wird nicht mehr gefragt, sie startet über ❓ im Kopf. Höchstens 10 Klicks bis ins Büro. | 1 |
+| W5g3 Szenen dosieren | Höchstens eine Vollbild-Szene je Spieltag, nur zu besonderen Anlässen: Derby, Pokal, Europapokal, erstes und letztes Spiel, Flutlicht, Serie, Titel. Sonst ein kurzer Streifen oder nur die Ergebnis-Karte. Dieselbe Szene höchstens einmal in 4 Wochen. Nie gleichzeitig mit einem Fenster, und nur, wenn die Szene zum Anlass passt (kein Stadion zur Lizenz). | 1 |
+| W5g4 „Weiter“ ohne Nachfrage | Ein „Sicher?“-Fenster gibt es nur bei echten Folgen (keine gültige Aufstellung, Vertrag läuft heute aus). Sonst steht ein Hinweis im Knopf, z. B. „Weiter ▶ · 2 offen“. | 1 |
+| W5g5 Kachelwand ordnen | Gruppen mit Überschrift (Mannschaft, Spiele, Verein, Geld, Privat). Gesperrte stehen am Ende ihrer Gruppe oder als eine Kachel „🔒 6 weitere ab C-Lizenz“. Keine zwei Kacheln für dieselbe Ansicht, sonst öffnet die zweite den passenden Teil. | 2 |
+| W5g6 Büro entschlacken | Jede Angabe einmal (K35e R7). „–“ statt eines Platzes vor dem 1. Spieltag. Symbole mit Wort oder Tooltip. Leere Wochenkästen fallen weg. | 2 |
+| W5g7 Formate und Begriffe | Komma als Dezimaltrenner, ein Datumsformat („Do 20.8.“, mit Jahr nur in Listen über die Saison hinaus), ein Wort je Sache (Kader, Frische, Trainer). | 2 |
+| W5g8 Kein Scrollbalken ohne Grund | Ansichten passen bei 720 px Höhe ins Fenster, außer echten Listen. | 2 |
+
+## 7. Prüfung (Claude)
+
+- **Prüfskripte:** `_usability-lauf.js` läuft bei jedem Lauf neben `_einstieg-pruefung.js` und `_design-audit.js`.
+- **Ziele:**
+  - höchstens 10 Klicks bis ins Büro;
+  - höchstens eine Vollbild-Szene je Spieltag, dieselbe höchstens alle 4 Wochen;
+  - „Sicher?“ höchstens dreimal je Saison;
+  - kein Fenster kehrt mehr als zweimal hintereinander wieder;
+  - ein Datumsformat, Komma als Dezimaltrenner.
+- **Als Nächstes:** das Live-Spiel (Tor, Halbzeit), die Entlassung und die Handy-Größe.

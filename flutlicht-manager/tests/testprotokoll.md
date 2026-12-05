@@ -52,6 +52,23 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 40, 5.12.2026 abends: Usability und Konsistenz auf popolupo-alpha 79d7fe5 (K35g)
+
+- **Werkzeug:** `konzepte/_usability-lauf.js` (neu). Es spielt anderthalb Saisons wie ein neuer Spieler, nur über sichtbare Knöpfe. Keine Fehler in der Konsole.
+- **Nicht abgedeckt:** Live-Spiel, Entlassung mit Video und Handy-Größe. Alles Weitere steht in K35g.
+
+| Nr. | Befund | Stand |
+|---|---|---|
+| T40.1 | Erster Lauf: Nach einer Entlassung kam „Saisonbilanz → Entlassen! → Karriere beenden? → Deine Karriere → Sicher?“ 48-mal im Kreis, wenn man immer den gelben bzw. ersten Knopf nimmt. Ursache offen. | ❌ offen, W5g1 |
+| T40.2 | Neues Spiel bis ins Büro: 19 Klicks, davon 11 in vier Fenstern hintereinander (Präsident, Tour-Frage, Zielgespräch mit vier Runden). | ❌ offen, W5g2 |
+| T40.3 | Zwei Vollbild-Szenen je Pflichtspiel, über 100 je Saison; Mannschaftsbus 42-mal in anderthalb Saisons. Winterstadion zur „Neuen Lizenz“, Trainingsszene über dem Fenster einer Nebenquest. | ❌ offen, W5g3 |
+| T40.4 | „Sicher? Du kannst noch …“ vor „Weiter“ 47-mal in der ersten Saison (56 Pflichtspiele). | ❌ offen, W5g4 |
+| T40.5 | Kachelwand: 24 Kacheln ohne Gruppen, 11 gesperrte mitten zwischen den offenen. Aufstellung und Taktik öffnen dieselbe Ansicht, DFB-Pokal und Europapokal ebenso. | ⚠ W5g5 |
+| T40.6 | Büro: Vorstand dreimal, nächstes Spiel zweimal in einer Karte mit zwei Datumsformaten, „Platz 7“ vor dem ersten Spiel, „0/3 · ⚽ 4“ und „🐷 150 Tsd €“ ohne Wort. | ⚠ W5g6 |
+| T40.7 | „Teamstärke 76,9 (deine: 76.4)“: Komma und Punkt in einer Zeile. Drei Datumsformate. Kader, Team und Mannschaft für dasselbe. Position „ST“ im Kader, „Linksaußen“ in der Spielerkarte (zu prüfen). | ⚠ W5g7 |
+| T40.8 | Fast jede Ansicht ist 26 bis 35 px höher als 720 px, man scrollt ohne Grund. | ⚠ W5g8 |
+| ✅ | Spieler tauschen: 3 Klicks. Formation: 1 Klick. Stärke und Kontostand sind überall gleich. Die Ergebnis-Szenen passen zum Verlauf, Abendspiele zeigen das Stadion bei Nacht. Vor dem ersten Spiel kommen nur 7 Unterbrechungen. | ✅ |
+
 ## Lauf 39, 4.12.2026 mittags: popolupo-alpha dd8154c nach dem dritten Test des Nutzers (Einstieg und Tour, K35f)
 
 - **Werkzeug:** `konzepte/_einstieg-pruefung.js` (neu), Chromium 1280×720, 1366×768 und 1920×1080. Keine Fehler in der Konsole.
