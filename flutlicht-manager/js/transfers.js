@@ -185,7 +185,7 @@ function wechselVollziehen(sommer){const l=(S.wechsel||[]).map(id=>PIX.get(id)).
       if(istAusland(p))ausDemAusland(p,w.nach);else kabineAbgang(p,p.team);
       if(w.von===S.my)vertragEnde(p);p.team=w.nach;p.list=0;p.ct=(w.ct||riA(RM.neuerVertrag))+(sommer?1:0);if(w.sal)p.sal=w.sal;p.seit=absTag(S.tag);p.abl=w.preis||0; /* ablösefrei: 0, sonst galt die alte Ablöse weiter (Prüfung GV1) */
       if(w.nach===S.my){if(w.vp)p.vp=w.vp;else delete p.vp;if(w.ak)p.ak=w.ak;else delete p.ak;if('lk' in w)p.lk=w.lk||0;else delete p.lk; /* ausgehandelt (auch 0) oder ein übernommener Vertrag mit der üblichen Klausel (Tausch), K21 §12 Nr. 20 */zielvorgabeSetzen(p,w.zv);}else delete p.zv;neuzugang(p,w.nach); /* Zielvorgabe ab der Ankunft (K21f) */if(w.nach===S.my){kabineInit(p);versprechenKauf(p);}statTransfer(p,w.preis,w.von,w.nach);}
-    if(mein)news(`Transferfenster: ${p.n} wechselt wie vereinbart ${w.nach===S.my?'zu dir':'zu '+wechselZiel(w)}.`,w.nach===S.my?'good':'tr');});}
+    if(mein)news(`Transferfenster: ${p.n} wechselt wie vereinbart ${w.nach===S.my?'zu dir':wechselZu(w)}.`,w.nach===S.my?'good':'tr');});}
 // Täglich: am ersten Tag des Winterfensters (der Sommer beginnt mit dem Saisonwechsel)
 function wechselTag(d){if(d>0&&fensterOffen(d)&&!fensterOffen(d-1)&&(S.wechsel||[]).length)wechselVollziehen(false);}
 

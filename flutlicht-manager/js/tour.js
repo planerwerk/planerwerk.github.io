@@ -15,7 +15,7 @@ const tourKap=()=>{const k=PIX.get(myT().kap);return k&&k.team===S.my?k:squad(S.
 // Die Schritte: t ist der Text der Blase (auch als Funktion, wenn er vom Stand abhängt), ziel der Selektor, vorher wechselt höchstens die Ansicht (öffnet kein Fenster),
 // fertig sagt, ob die Handlung getan ist (auch mit der Meldung aus dem Spiel), knopf ist ein eigener Knopf in der Blase (nur zum Lesen).
 function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&k.id===myT().kap;return[
-  {t:'👉 Klick auf Kader. Dort stehen deine Spieler.',ziel:()=>tourNav('kader'),fertig:()=>TAB==='kader'},
+  {t:'👉 Klick auf Kader. Dort stehen deine Spieler.',ziel:()=>tourNav('kader'),vorher:()=>tourZumBuero('kader'),fertig:()=>TAB==='kader'},
   {t:`👉 Klick auf ${k?k.n:'einen Spieler'}${kap?', unseren Kapitän':''}.`,ziel:()=>k?`.kd-liste tr[data-pid="${k.id}"]`:'.kd-liste tr',vorher:()=>{if(TAB!=='kader')tab('kader');},fertig:e=>e==='spieler'},
   {t:'👉 Klick auf Aufstellung. Da legst du fest, wer am Samstag spielt.',ziel:()=>tourNav('aufstellung'),vorher:()=>tourZumBuero('aufstellung'),fertig:()=>TAB==='aufst'}, /* 3a: erst die Kachel (N108) */
   {t:'Tausch einen Spieler: Zieh einen von der Bank auf eine Position in der Startelf.',ziel:'.as-liste',vorher:()=>{if(TAB!=='aufst')tab('aufst');},

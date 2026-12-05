@@ -10,14 +10,14 @@ const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu d
   nom:['der','die','die',''],akk:['den','die','die',''],dat:['dem','der','den','']}; /* nom, akk, dat: nur der Artikel („Der VfL Wolfsburg hat …“, „soll den VfL … führen“) */
 const VEREIN_DATIV={bei:1,zu:1,von:1,mit:1,dat:1};
 let VEREIN_ART=null;
-function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART={};if(typeof VEREINE!=='undefined')VEREINE.forEach(c=>{if(c&&c.art!=null)VEREIN_ART[c.name]={art:c.art,dat:c.dat};});}
+function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART={};if(typeof VEREINE!=='undefined')VEREINE.forEach(c=>{if(c&&c.art!=null)VEREIN_ART[c.name]={art:c.art,dat:c.dat,nom:c.nom};});}
   if(VEREIN_ART[n])return VEREIN_ART[n];const t=n.replace(/^1\.\s*/,'');
   if(/^(TSG|SG|SpVgg|SGS|AS|US|UD|AJ|SS|WSG)\b/.test(t))return{art:'die'}; /* AS, US, UD, AJ, SS: Associazione, Unione, Unión, Association, Società (Prüfung IG7) */
   if(/^[A-ZÄÖÜ][a-zäöüß]+er Kickers\b/.test(t)||/^(Young Boys|Go Ahead Eagles)\b/.test(t))return{art:'pl'};
   if(/^(FC|SV|SC|SCO|SCR|AC|SSC|RC|RSC|KRC|KAA|KV|KVC|OH|AZ|NEC|PEC|ADO|GD|AIK|LASK|CF|CFC|CD|CA|AFC|BFC|OSC|OGC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|AK|SpVgg)\b/.test(t)||/ (FC|SC|SV|AC|CF|SK|FK|IF|FF|GF|AIF)$/.test(t)||/\bClub\b/.test(t))return{art:'der'};
   return{art:''};}
 function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
-  const w=L[i],n=a.dat&&VEREIN_DATIV[p.toLowerCase()]?a.dat:name;if(!w)return n;return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
+  const pk=p.toLowerCase(),n=VEREIN_DATIV[pk]||(pk==='akk'&&a.art==='der')?a.dat||name:pk==='nom'&&a.art==='der'?a.nom||name:name,w=L[i];if(!w)return n; /* „der Hallesche FC“, „den Halleschen FC“ (Prüfung IH4) */return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
 // Weibliche Form, wenn du eine Frau spielst (K35f W5f5, N104): „Trainerin“, „Teamleiterin“. Nur für Wörter, die dich meinen.
 const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
 // Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)

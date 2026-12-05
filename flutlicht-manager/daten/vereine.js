@@ -10,7 +10,7 @@
 //   RB Leipzig 2009, Hoffenheim 1899, Elversberg 1907, Paderborn 1907 (heutiger Verein 1985), Heidenheim 1846, Holstein Kiel 1900, Jahn Regensburg 1907,
 //   Ingolstadt 2004, Viktoria Köln 1904, Würzburger Kickers 1907, Großaspach 1994, Havelse 1912. Nur Vereine der drei Profiligen, ohne zweite Mannschaften.
 // liga: 1, 2, 3 oder 4 (4 = Regionalliga, ohne Kader und ohne Spielbetrieb im Spiel).
-// art (K35f W5f5, 5.12.2026, popolupo, vorläufig): Artikel für „beim“, „bei der“, „bei den“ oder „bei“ (der, die, pl, leer), dat: Name im Dativ, wenn er sich ändert (js/hilfen.js mitVerein).
+// art (K35f W5f5, 5.12.2026, popolupo, vorläufig): Artikel für „beim“, „bei der“, „bei den“ oder „bei“ (der, die, pl, leer), dat: Name im Dativ (und Akkusativ mit „den“), nom: Name mit „der“ davor, wenn er sich ändert (js/hilfen.js mitVerein).
 // ewig3: Punkte in der ewigen Tabelle der 3. Liga (Wikipedia, Stand 6.11.2026, Drei-Punkte-Regel). abstieg3: Saison, nach der der Verein aus der 3. Liga abstieg.
 // zw: Liga der zweiten Mannschaft 2026/27 (4 = Regionalliga, Staffel wie region; 5 = Oberliga, Name in ol). Ohne zw keine Zweite im Spiel
 //   (gar keine oder unterhalb der Oberliga). Quelle: Wikipedia „2026–27 Regionalliga“ und „2026–27 Oberliga“, abgerufen am 15.11.2026 (U9d, K08 §5.6).
@@ -86,7 +86,7 @@ const VEREINE=[
   {name:"Kickers Emden",kurz:"EMD",art:"",liga:4,ansehen:27,plaetze:7200,fans:3500,farbe:"#005ca9",region:"Nord",ewig3:59},
   {name:"SV Drochtersen/Assel",kurz:"DRO",art:"der",liga:4,ansehen:24,plaetze:3000,fans:2000,farbe:"#d6001c",region:"Nord",ewig3:0},
   {name:"FC Erzgebirge Aue",kurz:"AUE",art:"der",liga:4,ansehen:42,plaetze:16500,fans:13000,farbe:"#6f2c91",region:"Nordost",ewig3:375,abstieg3:2025},
-  {name:"Hallescher FC",kurz:"HFC",art:"der",dat:"Halleschen FC",liga:4,ansehen:40,plaetze:15000,fans:12000,farbe:"#d40f14",region:"Nordost",ewig3:583},
+  {name:"Hallescher FC",kurz:"HFC",art:"der",dat:"Halleschen FC",nom:"Hallesche FC",liga:4,ansehen:40,plaetze:15000,fans:12000,farbe:"#d40f14",region:"Nordost",ewig3:583},
   {name:"Chemnitzer FC",kurz:"CFC",art:"der",liga:4,ansehen:39,plaetze:15000,fans:12000,farbe:"#0b6fb8",region:"Nordost",ewig3:391},
   {name:"FC Carl Zeiss Jena",kurz:"FCC",art:"der",liga:4,ansehen:39,plaetze:15000,fans:12000,farbe:"#003f87",region:"Nordost",ewig3:305},
   {name:"FC Rot-Weiß Erfurt",kurz:"RWF",art:"der",liga:4,ansehen:37,plaetze:18600,fans:15000,farbe:"#d40f14",region:"Nordost",ewig3:478},

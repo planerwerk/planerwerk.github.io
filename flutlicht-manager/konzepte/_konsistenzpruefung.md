@@ -3885,3 +3885,18 @@ Im Browser geprüft (jslauf):
 - Die Tour läuft mit und ohne Lernstufen bis zu „👉 Klick auf Weiter“. Mit Lernstufen geht sie über die Post.
 - „✓ Gut!“ erscheint nach dem Schließen des Ergebnisfensters.
 - Die Vereinskarte ist bei 390 px 330 px hoch.
+
+## IH. Prüfung der Nachträge zu Welle 5f und der IG-Korrekturen (5. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde a00fbb8..9ca190f. Es gab keinen Fund mit hoher oder mittlerer Schwere. Ohne Befund blieben:
+- Die Uhr für „✓ Gut!“: höchstens ein Zeitgeber, kein doppelter Schritt, sicher bei ✕ und beim Tageswechsel.
+- Der Sponsor über die Post und das Ergebnisfenster. Alte Touren enden.
+- Der Test-Simulator, die Artikel aller Vereine aus dem Ausland, die Sätze der Zeitung, das CSS.
+- Wächter und Zeitgrenzen in `ui-zwei-saisons`.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IH1 | Niedrig: Die Meldung zum Transferfenster sagte noch „wechselt wie vereinbart zu VfL Wolfsburg“. | ✅ behoben: `wechselZu` |
+| IH2 | Niedrig: Schritt 1 der Tour (Kader) hatte unter 900 px kein Ziel. | ✅ behoben: `tourZumBuero('kader')` |
+| IH3 | Niedrig: Nach dem Laden über Code oder Datei begann die Tour ihren Schritt nicht neu. | ✅ behoben: `spielstandUebernehmen` ruft `tourNachLaden` |
+| IH4 | Niedrig (noch nicht zu sehen): „Der Hallescher FC“ und „den Hallescher FC“. | ✅ behoben: `nom` in `daten/vereine.js`, im Akkusativ gilt `dat` |
