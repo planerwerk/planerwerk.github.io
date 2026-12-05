@@ -124,7 +124,18 @@ table.fliess td{white-space:normal}
 .om.hot{background:color-mix(in srgb,var(--amber) 24%,transparent)}
 .om.me{outline:1px solid var(--amber)}
 .pitch{background:repeating-linear-gradient(180deg,#1f4d35 0 44px,#1b4530 44px 88px);border:2px solid #cfe3d6;border-radius:8px;padding:14px 8px;display:grid;gap:16px;color:#eef4ef}
-.prow{display:flex;justify-content:space-around;gap:4px}
+.prow{display:flex;justify-content:space-around;gap:4px;position:relative}
+/* Taktiktafel und Stärke je Mannschaftsteil (K35c N34) */
+.pitch{position:relative}
+.tafel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.pitch>.prow{z-index:1}
+.tafel line{stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.tafel line.lauf{stroke:#ffd54a;opacity:.85}
+.tafel line.pass{stroke:#ffffff;stroke-dasharray:5 4;opacity:.75}
+.tafel line.riegel{stroke:#ffd54a;stroke-dasharray:2 5;opacity:.6;stroke-width:3px}
+.tafel path.lauf{fill:#ffd54a}.tafel path.pass{fill:#ffffff}
+.prow-st{position:absolute;right:-4px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;background:rgba(8,30,18,.55);color:#eef4ef;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tok{display:grid;justify-items:center;gap:2px;font-size:12px;text-align:center;min-width:0;max-width:86px}
 .tok b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef4ef;color:#10221b;font-family:var(--f-disp);font-size:15px}
 .tok span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:86px;text-shadow:0 1px 2px #000}
