@@ -84,7 +84,7 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const ohren=`<ellipse cx="${+(50-w+1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/><ellipse cx="${+(50+w-1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/>`;
   return`<svg class="gs" viewBox="0 0 100 120" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false">${trikot}${hals}${hinten}${ohren}<path d="${kopf}" fill="${haut}"/>${bart}${mund}${nase}${auge(+(50-ex).toFixed(1))}${auge(+(50+ex).toFixed(1))}${braue(-1)}${braue(1)}${vorne}</svg>`;}
 // Gesicht des Trainers überall gleich (Büro, Zeitung, K35d N47); alte Spielstände ohne S.mgrAus wie bisher aus dem Würfel. Hier, weil der Rauchtest start.js nicht lädt (Prüfung HX1)
-const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus,w:S.mgrW?1:0},px);
+const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus,w:S.mgrW?1:0,bild:S.mgrBild},px); /* bild: im Einstieg gewählt (K35f W5f1) */
 
 // ---------- Gesichter als Bild aus ComfyUI (W5d14, K35d §7; 3.12.2026, popolupo, vorläufig) ----------
 // Namen wie im Bauskript des Planers (konzepte/comfy/gesichter_bauen.py): Spieler sp_h{Haut 1–5}_f{Haarfarbe 0–6}_{Frisur}_b{Bart 0–3}_v{Fassung},
@@ -163,5 +163,5 @@ function gesichtBild(id,px,farbe,team,laune){const nr=++GS_NR,src=`${GESICHTER.p
 // Stimmung (K35d N53) auf dem Bild: kleines Gesicht unten links, grün froh, gelb neutral, rot unzufrieden (Prüfung IC4)
 function gesichtLaune(l){const x=clamp(+l||0,-1,1);return`<g transform="translate(52 216)"><circle r="19" fill="${x>0.3?'#5cbf68':x<-0.2?'#e2483d':'#ffc531'}" stroke="#23314a" stroke-width="3"/><circle cx="-6" cy="-4" r="2.6" fill="#23314a"/><circle cx="6" cy="-4" r="2.6" fill="#23314a"/><path d="M-8 6Q0 ${+(6+x*9).toFixed(1)} 8 6" fill="none" stroke="#23314a" stroke-width="3" stroke-linecap="round"/></g>`;}
 function gesichtAlsBild(p,px){if(!gesichtBilderDa())return'';
-  const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_v${gesichtFassung(p,k)}`:null):gesichtTrainerId(p);
+  const spieler=p.pos!=null&&p.id!=null,k=spieler?gesichtSpielerSchl(p):null,id=spieler?(k?`sp_${k}_v${gesichtFassung(p,k)}`:null):p.bild&&GESICHTER.tr&&GESICHTER.tr.some(e=>e[0]===p.bild)?p.bild:gesichtTrainerId(p); /* p.bild: fest gewähltes Bild (Trainer aus dem Einstieg, K35f W5f1) */
   if(!id)return'';const t=p.team!=null&&p.team>=0?p.team:null;return gesichtBild(id,px,t!=null?gesichtFarbe(t):'#2e9e57',t,p.laune);}

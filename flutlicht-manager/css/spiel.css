@@ -968,6 +968,15 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-mk>span{font-size:13px;font-weight:800;color:var(--mist)}
 .ein-mk>b{display:flex;align-items:center;gap:6px;justify-content:center}
 .rund.klein{width:32px;height:32px;font-size:13px;padding:0}
+/* Gesicht aus Bildern (K35f W5f1): Hautton als 5 Farbfelder, die passenden Bilder als kleine Knöpfe */
+.ein-mk.ein-mk-frei{grid-template-columns:90px minmax(0,1fr)}
+.ein-mk.ein-mk-frei>span{align-self:start;padding-top:10px}
+.ein-haut,.ein-bilder{display:flex;flex-wrap:wrap;gap:8px}
+.ein-hf{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--kante);box-shadow:none}
+.ein-hf[aria-pressed="true"]{outline:4px solid var(--signal);outline-offset:2px}
+.ein-b{padding:2px;line-height:0;border-radius:10px;min-height:0}
+.ein-b[aria-pressed="true"]{background:var(--signal);outline:3px solid var(--kante);outline-offset:1px}
+.ein-b svg{display:block}
 .ein-farbe{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--kante)}
 #gs-wurf{justify-self:start;margin-top:4px}
 .ein-bildk{display:grid;justify-items:center;text-align:center;gap:2px}

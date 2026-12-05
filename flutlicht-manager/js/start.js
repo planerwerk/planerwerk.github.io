@@ -18,16 +18,34 @@ function stadionBild(){const masten=[[70,50],[200,70],[420,70],[550,50]],kegel=[
 // Schritte: 0 Start, 1 Name, 2 Gesicht (◀ ▶ würfelt), 3 Verein (Wappen nach Liga, Karte mit Lage und Erwartung), 4 Spielweise (Schwierigkeit, Lernstufen, Seed unter „Mehr“).
 // Danach baut newGame die Welt und zeigt die Zeitung mit Schlagzeile und Saisonziel in Worten (geschichteZeigen), erst dann das Büro.
 const EIN={s:0,name:'',vor:'',nach:'',gs:0,aus:null,club:null,stufe:null,lern:null,seed:''};
-// Aussehen des Trainers (K35d W5d2, N47, 3.12.2026, popolupo, vorläufig): Alter, Hautton, Haarfarbe, Frisur und Bart einzeln mit Pfeilen, dazu ein Würfel.
-// Gespeichert als echtes Aussehen im Format von daten/spieler-tm.js (gesichter.js echtesAussehen), damit nichts vom Alter abhängt: S.mgrAus, S.mgrAlter.
+// Aussehen des Trainers (K35f W5f1, N97 bis N101, 5.12.2026, popolupo, vorläufig; vorher K35d W5d2 mit Haarfarbe, Frisur und Bart): Es gibt nur Wahlen, zu denen es ein Bild gibt.
+// Mann oder Frau, Alter mit Pfeilen (es zählt für das Spiel, das Bild folgt der Altersstufe: bis 39 das Bild mit 35, bis 49 mit 45, bis 59 mit 55, ab 60 mit 65),
+// Hautton als 5 Farbfelder ohne Text (die 5 Hautstufen der Bilder), darunter alle passenden Bilder zum Anklicken. Haarfarbe, Frisur und Bart stecken im Bild, Frauen haben keinen Bart.
+// Gespeichert: S.mgrBild (das Bild), S.mgrAlter, S.mgrW und S.mgrAus (Aussehen im Format von daten/spieler-tm.js mit Haar und Bart des Bildes, für die gezeichnete Figur ohne Bilder).
+// EIN_HAAR, EIN_FRISUR und EIN_BART bleiben als Übersetzung für dieses Format (einAus).
 const EIN_HAAR=['schwarz','dunkelbraun','braun','hellbraun','dunkelblond','blond','rot','grau'];
 const EIN_FRISUR=[['Glatze',{l:0}],['Stoppeln',{l:1}],['Geheimratsecken',{l:1,g:1}],['kurz',{l:2,s:3}],['Locken',{l:2,s:2}],['Tolle',{l:3,s:1}],['Undercut',{l:2,x:1}],['Afro',{l:3,s:3}],['lang',{l:4,s:0}],['Dutt',{l:3,x:2}]];
 const EIN_BART=[['ohne',0],['Stoppeln',1],['Schnauzer',2],['Ziegenbart',3],['Vollbart',6]];
-const einAusStart=()=>EIN.aus||(EIN.aus={alter:40,haut:1,haar:1,fr:3,bart:0});
+const EIN_HAUT=[0,2,3,5,6],EIN_ALTER=[30,65,5]; // Hautstufe 1 bis 5 der Bilder als Farbton aus AUSSEHEN.haut (umgekehrt zu GS_HAUT in gesichter.js); Alter von, bis, Schritt
+const einStufe=a=>a<40?35:a<50?45:a<60?55:65;
+const einAusStart=()=>EIN.aus&&EIN.aus.h!=null?EIN.aus:(EIN.aus={alter:40,h:1});
 const einAus=a=>{const f=(EIN_FRISUR[a.fr]||EIN_FRISUR[3])[1];return[a.haut,a.haar,f.l,f.s!=null?f.s:0,f.x||0,f.g?1:0,(EIN_BART[a.bart]||EIN_BART[0])[1],0,null,null,null,null,0];};
-function einMerkmal(k,d){const a=einAusStart(),N={alter:[30,60,5],haut:[0,AUSSEHEN.haut.length-1,1],haar:[0,EIN_HAAR.length-1,1],fr:[0,EIN_FRISUR.length-1,1],bart:[0,EIN_BART.length-1,1]}[k];if(!N)return;
-  let v=a[k]+d*N[2];if(v>N[1])v=N[0];if(v<N[0])v=N[1];a[k]=v;einstiegZeigen(`mk-${k}-${d<0?'z':'v'}`);}
-function einMerkmalWurf(){const z=n=>Math.floor(Math.random()*n),a=einAusStart();a.alter=30+5*z(7);a.haut=z(AUSSEHEN.haut.length);a.haar=a.alter>=50&&z(2)?7:z(7);a.fr=z(EIN_FRISUR.length);a.bart=z(EIN_BART.length);EIN.gs=z(1000);einstiegZeigen('gs-wurf');}
+// Bilder zu Geschlecht, Altersstufe und Haut: erst Jacke, dann Anzug, je in beiden Fassungen, danach die Bilder aus dem Nachtrag. Die Nummer der Wahl (EIN.bildNr) bleibt beim Wechsel von Alter oder Haut.
+function einBilder(){if(!gesichtBilderDa()||!GESICHTER.tr)return[];const a=einAusStart(),g=EIN.w?'w':'m',st=einStufe(a.alter),r=e=>(e[4]?4:0)+(e[5]==='anzug'?2:0);
+  return GESICHTER.tr.filter(e=>e[1]===g&&e[2]===st&&e[3]===a.h+1).sort((x,y)=>r(x)-r(y)||(x[0]<y[0]?-1:x[0]>y[0]?1:0)).map(e=>e[0]);}
+const einBild=()=>{const L=einBilder();return L.length?L[Math.min(EIN.bildNr||0,L.length-1)]:null;};
+// Haar und Bart des Bildes im Format von einAus (gesichter.js gesichtTrHaar), damit die gezeichnete Figur ohne Bilder dazu passt
+const EIN_TR_FARBE=[0,1,3,4,5,6,7],EIN_TR_FRISUR={glatze:0,rasiert:1,kurz:3,lockenkurz:4,locken:4,mittel:5,iro:6,afro:7,lang:8,zoepfe:8,tuch:8,dutt:9},EIN_TR_BART=[0,1,2,4];
+function einMerkmale(){const a=einAusStart(),id=einBild(),H=id?gesichtTrHaar(id):null;
+  return{alter:a.alter,haut:EIN_HAUT[a.h],haar:H?EIN_TR_FARBE[H.f]:a.alter>=55?7:1,fr:H&&EIN_TR_FRISUR[H.s]!=null?EIN_TR_FRISUR[H.s]:3,bart:H&&!EIN.w?EIN_TR_BART[H.b]||0:0};}
+function einMerkmal(k,d){const a=einAusStart();if(k==='alter'){const[lo,hi,st]=EIN_ALTER;let v=a.alter+d*st;if(v>hi)v=lo;if(v<lo)v=hi;a.alter=v;einstiegZeigen(`mk-alter-${d<0?'z':'v'}`);return;}
+  if(k==='h'){a.h=clamp(d,0,EIN_HAUT.length-1);einstiegZeigen(`ein-h-${a.h}`);}}
+function einBildWahl(j){EIN.bildNr=j;einstiegZeigen(`ein-b-${j}`);}
+// Würfel: ein zufälliges Bild des gewählten Geschlechts, Alter und Haut folgen dem Bild
+function einMerkmalWurf(){const z=n=>Math.floor(Math.random()*n),a=einAusStart(),g=EIN.w?'w':'m',L=gesichtBilderDa()&&GESICHTER.tr?GESICHTER.tr.filter(e=>e[1]===g):[];EIN.gs=z(1000);
+  if(L.length){const e=L[z(L.length)];a.h=clamp(e[3]-1,0,EIN_HAUT.length-1);a.alter=clamp(e[2]-5*z(2),EIN_ALTER[0],EIN_ALTER[1]);EIN.bildNr=Math.max(0,einBilder().indexOf(e[0]));}
+  else{a.alter=EIN_ALTER[0]+EIN_ALTER[2]*z((EIN_ALTER[1]-EIN_ALTER[0])/EIN_ALTER[2]+1);a.h=z(EIN_HAUT.length);}
+  einstiegZeigen('gs-wurf');}
 // Name (N46): zwei leere Felder mit Beispiel als Platzhalter; ohne Nachnamen geht es nicht weiter, der Würfel schlägt einen Namen vor
 const einListe=x=>Array.isArray(x)?x:String(x||'').split(' ').filter(Boolean);
 function einNameGeaendert(){const v=document.getElementById('mgr-vor'),n=document.getElementById('mgr');EIN.vor=v?v.value:'';EIN.nach=n?n.value:'';const w=document.getElementById('weiter');if(w)w.disabled=!EIN.nach.trim();}
@@ -67,12 +85,13 @@ function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
   let inhalt='',weiter=true;
   if(s===1){weiter=!!EIN.nach.trim();const ent=`onkeydown="if(event.key==='Enter')einstiegWeiter()" oninput="einNameGeaendert()"`;
     inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie heißt du?</h2><div class="ein-namen"><input id="mgr-vor" class="ein-name" value="${esc(EIN.vor)}" maxlength="18" autocomplete="off" placeholder="Vorname, etwa Jonas" aria-label="Vorname" ${ent}><input id="mgr" class="ein-name" value="${esc(EIN.nach)}" maxlength="21" autocomplete="off" placeholder="Nachname, etwa Brandt" aria-label="Nachname" ${ent}><button type="button" class="rund" id="name-wurf" onclick="einNameWurf()" aria-label="Zufälliger Name" title="Zufälliger Name">🎲</button></div>`;}
-  else if(s===2){const a=einAusStart(),sw=c=>`<i class="ein-farbe" style="background:${c}"></i>`;
-    const zeile=(k,l,w)=>`<div class="ein-mk"><span>${l}</span><button type="button" class="rund klein" id="mk-${k}-z" onclick="einMerkmal('${k}',-1)" aria-label="${l}: voriges">◀</button><b>${w}</b><button type="button" class="rund klein" id="mk-${k}-v" onclick="einMerkmal('${k}',1)" aria-label="${l}: nächstes">▶</button></div>`;
-    inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie siehst du aus?</h2><div class="ein-aussehen"><div class="ein-bild">${gesicht({n:EIN.name,nat:'GER',age:a.alter,team:-1,gs:EIN.gs,aus:einAus(a),w:EIN.w?1:0},170)}</div><div class="ein-merkmale">
+  else if(s===2){const a=einAusStart(),L=einBilder(),id=einBild(),nH=EIN_HAUT.length;
+    inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie siehst du aus?</h2><div class="ein-aussehen"><div class="ein-bild">${gesicht({n:EIN.name,nat:'GER',age:a.alter,team:-1,gs:EIN.gs,aus:einAus(einMerkmale()),w:EIN.w?1:0,bild:id},170)}</div><div class="ein-merkmale">
       <div class="tm-chips ein-w" role="group" aria-label="Du bist">${[[0,'Mann'],[1,'Frau']].map(([v,n])=>`<button type="button" class="tm-chip" id="ein-w-${v}" aria-pressed="${(EIN.w?1:0)===v}" onclick="EIN.w=${v};einstiegZeigen('ein-w-${v}')">${n}</button>`).join('')}</div>
-      ${zeile('alter','Alter',`${a.alter} Jahre`)}${zeile('haut','Hautton',`${sw(AUSSEHEN.haut[a.haut])}Ton ${a.haut+1}`)}${zeile('haar','Haarfarbe',`${sw(a.haar===7?AUSSEHEN.grau:AUSSEHEN.haar[a.haar])}${EIN_HAAR[a.haar]}`)}${zeile('fr','Frisur',EIN_FRISUR[a.fr][0])}${zeile('bart','Bart',EIN_BART[a.bart][0])}
-      <button type="button" id="gs-wurf" onclick="einMerkmalWurf()">🎲 Zufall</button></div></div>`;}
+      <div class="ein-mk"><span>Alter</span><button type="button" class="rund klein" id="mk-alter-z" onclick="einMerkmal('alter',-1)" aria-label="Alter: jünger">◀</button><b>${a.alter} Jahre</b><button type="button" class="rund klein" id="mk-alter-v" onclick="einMerkmal('alter',1)" aria-label="Alter: älter">▶</button></div>
+      <div class="ein-mk ein-mk-frei"><span>Hautton</span><div class="ein-haut" role="group" aria-label="Hautton, links hell, rechts dunkel">${EIN_HAUT.map((x,i)=>`<button type="button" class="ein-hf" id="ein-h-${i}" style="background:${AUSSEHEN.haut[x]}" aria-pressed="${a.h===i}" aria-label="Hautton ${i+1} von ${nH}${i===0?', am hellsten':i===nH-1?', am dunkelsten':''}" onclick="einMerkmal('h',${i})"></button>`).join('')}</div></div>
+      ${L.length>1?`<div class="ein-mk ein-mk-frei"><span>Bild</span><div class="ein-bilder" role="group" aria-label="Bild wählen">${L.map((x,j)=>`<button type="button" class="ein-b" id="ein-b-${j}" aria-pressed="${x===id}" aria-label="Bild ${j+1} von ${L.length}" onclick="einBildWahl(${j})">${gesichtBild(x,46,'#2e9e57',null)}</button>`).join('')}</div></div>`:''}
+      <button type="button" id="gs-wurf" onclick="einMerkmalWurf()">🎲 Zufall</button></div></div>`;} /* kein „Ton 4“ als Text, kein Bart, keine Frisur (K35f §3.1) */
   else if(s===3){weiter=EIN.club!=null;inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Welcher Verein?</h2>${EIN.club!=null?vereinKarte(EIN.club):'<p class="dim">Wähle einen Verein, dann siehst du, was dich dort erwartet.</p>'}
     ${[1,2].map(lg=>`<h3>${lg}. Bundesliga</h3><div class="ein-vereine">${VEREINE.map((c,i)=>[c,i]).filter(([c])=>c.liga===lg).map(([c,i])=>`<button type="button" class="ein-verein${EIN.club===i?' an':''}" id="v-${c.kurz}" data-verein="${c.kurz}" aria-pressed="${EIN.club===i}" onclick="EIN.club=${i};einstiegZeigen('v-${c.kurz}')">${wappenVon(c.farbe,c.kurz,i,36)}<span>${esc(c.name).replace('Mönchengladbach','Mönchen&shy;gladbach')}</span></button>`).join('')}</div>`).join('')}`;}
   else if(s===4){const SW=REGELN.schwierigkeit,st=[...Object.entries(SW.stufen).map(([k,x])=>[k,x.name,x.text]),...(SW.mitwachsend?[['mitwachsend',SW.mitwachsend.name,SW.mitwachsend.text]]:[])];
@@ -113,7 +132,7 @@ themaAnwenden(themaLesen()); // Darstellung je Gerät (K35b §13.3, W5b), vor de
 function loadLocal(){try{const s=speicherLesen(REGELN.spielstand.schluessel);if(s){const d=JSON.parse(s);if(d.v!==REGELN.spielstand.version){toast('Der gespeicherte Spielstand passt nicht zu dieser Version.');return;}S=d;delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();TAB='buero';render();window.scrollTo(0,0);if(S.karriereEnde&&typeof karriereAbschluss==='function')karriereAbschluss(true);else if(S.live)liveFortsetzen();else if(S.auf&&S.auf.length)aufgehenZeigen();}}catch(e){toast('Spielstand konnte nicht geladen werden.');}} /* beendete Karriere: Abschlussseite (K35d-karriere §5) */
 function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex(c=>c.kurz==='SCF')),name=String(EIN.name||'Trainer').trim().slice(0,40)||'Trainer'; /* gleiche Grenze wie im Einstieg, sonst fehlte das Ende des Nachnamens (Prüfung HX5) */ // Werte aus dem Einstieg (K35c W5c1)
   const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();
-  buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;if(EIN.aus){S.mgrAus=einAus(EIN.aus);S.mgrW=EIN.w?1:0;S.mgrAlter=EIN.aus.alter;} /* Aussehen aus dem Einstieg (K35d N47) */stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
+  buildWorld(seed);S.my=id;S.mgr=name;S.mgrGs=EIN.gs||0;if(EIN.aus){S.mgrAus=einAus(einMerkmale());S.mgrW=EIN.w?1:0;S.mgrAlter=EIN.aus.alter;const b=einBild();if(b)S.mgrBild=b;} /* Aussehen aus dem Einstieg (K35d N47), seit K35f W5f1 das gewählte Bild */stufeAnwenden(EIN.stufe||REGELN.schwierigkeit.standard);statS();presseS().antritt=1; // Statistik ab Spielbeginn, erste Station des Trainers (K34, U13), Antrittspressekonferenz (K29, U17a)
   S.trust=Math.max(S.trust,RV.neuerTrainer); // „er hat dich gerade geholt“ (K35c N6)
   // Lernstufen (K36): gesperrte Bereiche führt der Trainerstab, deshalb vor den Sponsorangeboten anlegen
   lizenzStart(EIN.lern==null?RLZ.start:EIN.lern===1);sponsOffers();S.lineup=bestXI(id,myT().form);vertragNeu(id);privatS();privatMonat(); /* Privatkonto mit Erspartem (K35d-karriere §4), dazu das Juli-Gehalt (Prüfung IB1) */ /* Trainervertrag (K28 §5.5, U12g), nach der ersten Station */
