@@ -868,8 +868,32 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-name{font-size:24px;padding:10px 14px;width:100%;max-width:440px}
 .ein-gesicht{display:flex;align-items:center;justify-content:center;gap:22px}
 .ein-gesicht .gs{background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
-.ein-vereine{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-bottom:14px}
-.ein-verein{display:flex;align-items:center;gap:9px;text-align:left;padding:6px 9px;font-size:15px;line-height:1.15;font-weight:700}
+/* Vereinsauswahl (K35f W5f2): links Reiter je Liga mit 18 Vereinen in 4 Spalten, rechts die Karte in fester Größe; passt ohne Scrollen in 1280×720 */
+.start.einstieg.ein-breit{max-width:1140px;margin-top:2vh}
+.ein-breit .ein-frage{margin-bottom:10px}
+.ein-breit .ein-nav{margin-top:12px}
+.ein-vwahl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:stretch}
+.ein-reiter{display:flex;gap:6px;margin-bottom:10px;border-bottom:3px solid var(--kante)}
+.ein-reiter [role=tab]{border-radius:10px 10px 0 0;border-bottom:0;box-shadow:none;margin-bottom:-3px;padding:7px 16px;background:var(--papier);color:var(--mist)}
+.ein-reiter [role=tab][aria-selected="true"]{background:var(--turf);color:var(--chalk);border-bottom:3px solid var(--turf)}
+.ein-vereine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ein-verein{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 8px;font-size:14px;line-height:1.15;font-weight:700;height:50px;min-height:0}
+.ein-vrechts{min-width:0;position:relative} /* die Karte bestimmt die Höhe nicht mit: Sie füllt die Höhe der Liste, darum springt beim Auswählen nichts */
+.ein-vrechts .ein-info{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;margin:0;padding:10px 12px;overflow:hidden}
+.ein-info-wp{display:grid;justify-items:center;gap:0;min-height:82px}
+.ein-vrechts .ein-info-name{font-size:19px;line-height:1.15}
+.ein-info-wp small{font-size:13px;font-weight:800;color:var(--mist)}
+.ein-info.leer{justify-content:center;color:var(--mist);background:var(--papier);border-style:dashed}
+.ein-info.leer .ein-info-wp{width:64px;height:74px;min-height:0;border-radius:12px;background:var(--spur2)}
+.ein-info.leer p{font-weight:800;font-size:17px}
+.ein-stadion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%}
+.ein-info.leer .ein-stadion{grid-template-columns:1fr}
+.ein-stadion-bild{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:8px;border:2px solid var(--kante);background:var(--spur2)}
+.ein-zahlen{display:grid;gap:6px;text-align:left;font-weight:800;font-size:15px;white-space:nowrap}
+.ein-zahlen small{display:block;font-size:12px;color:var(--mist);font-weight:700}
+.ein-erw{display:inline-block;background:var(--signal);border:2px solid var(--kante);border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px}
+.ein-vrechts .ein-info p{margin:0;font-size:15px}
+@media (max-width:900px){.ein-vwahl{grid-template-columns:1fr}.ein-vereine{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ein-verein .wp{flex:none}
 .ein-verein span{min-width:0;overflow-wrap:break-word;hyphens:auto} /* „Mönchengladbach“ bleibt im Knopf */
 .ein-verein.an,.ein-gross.an{background:var(--signal);border-color:var(--kante)}
