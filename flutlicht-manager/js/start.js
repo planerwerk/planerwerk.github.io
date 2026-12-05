@@ -122,10 +122,10 @@ function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.
   const lage=c.vor==='ab'?'Nach dem Abstieg soll es schnell wieder nach oben gehen.':c.vor==='auf'?'Nach dem Aufstieg zählt vor allem eins: drinbleiben.':t.expPos<=3?'Die Ansprüche sind hoch, die Fans träumen von mehr.':t.expPos>sp-5?'Es wird ein harter Kampf, aber das Umfeld steht hinter dem neuen Trainerteam.':'Ruhe, Entwicklung und eine Saison ohne Sorgen: Das ist der Auftrag.';
   const d=datumVon(S.tag),nr=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5);
   app.innerHTML=`<div class="start einstieg"><article class="zeitung" lang="de" aria-label="Zeitungsmeldung zu deinem Antritt">${ztKopf(d,nr)}
-    <p class="zt-dach">Trainerwechsel</p><h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('{v}',t.name))}</h1>
+    <p class="zt-dach">Trainerwechsel</p><h1 class="zt-titel">${esc(last(S.mgr))} ${esc((ZIEL_SATZ[z]||'soll {v} durch die Saison führen').replace('mit {v}',mitVerein('mit',t.name)).replace('{v}',mitVerein('akk',t.name)))}</h1>
     <div class="zt-lauf"><figure class="zt-foto"><div class="zt-wand" aria-hidden="true">${Array.from({length:18},()=>wappen(S.my,26)).join('')}</div><div class="zt-person">${trainerGesicht(150)}</div><div class="zt-tisch" aria-hidden="true"><span>🎤</span><span>🎤</span></div>
       <figcaption>${esc(S.mgr)} bei der Vorstellung im Stadion. Foto: Kurier</figcaption></figure>
-    <div class="zt-spalten"><p class="zt-text">${esc(t.name)} hat ${S.mgrW?'eine neue Cheftrainerin':'einen neuen Cheftrainer'}: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
+    <div class="zt-spalten"><p class="zt-text">${esc(mitVerein('Nom',t.name))} ${vereinArtikel(t.name).art==='pl'?'haben':'hat'} ${S.mgrW?'eine neue Cheftrainerin':'einen neuen Cheftrainer'}: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
     <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></div></div></article>
     <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}

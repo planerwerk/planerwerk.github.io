@@ -870,7 +870,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 /* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
 .start-wahl{display:flex;flex-wrap:wrap;gap:12px}
 .go.zweit{background:#fff}
-.start.einstieg{max-width:780px}
+.start.einstieg{max-width:780px;margin-top:2vh} /* alle Schritte gleich hoch oben, damit der Kopf beim Wechsel nicht springt (K35f W5f2) */
 .ein-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ein-schritte{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:1;justify-content:flex-end;flex-wrap:wrap}
 .ein-schritte li{font-size:14px;font-weight:800;padding:3px 11px;border-radius:999px;border:2px solid var(--rule);color:var(--mist);background:#fff}
@@ -882,7 +882,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-gesicht{display:flex;align-items:center;justify-content:center;gap:22px}
 .ein-gesicht .gs{background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
 /* Vereinsauswahl (K35f W5f2): links Reiter je Liga mit 18 Vereinen in 4 Spalten, rechts die Karte in fester Größe; passt ohne Scrollen in 1280×720 */
-.start.einstieg.ein-breit{max-width:1140px;margin-top:2vh}
+.start.einstieg.ein-breit{max-width:1140px}
 .ein-breit .ein-frage{margin-bottom:10px}
 .ein-breit .ein-nav{margin-top:12px}
 .ein-vwahl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:stretch}
@@ -913,7 +913,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-info{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--papier);border:2px solid var(--kante);border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .ein-info p{margin:4px 0 0;font-size:16px}
 .ein-info-name{font-family:var(--f-disp);font-size:22px}
-.ein-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.ein-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px} /* vier Schwierigkeiten in einer Reihe, „Anpfiff!“ bleibt bei 1280×720 im Bild (K35e R1) */
 .ein-gross{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px}
 .ein-gross b{font-family:var(--f-disp);font-size:20px}
 .ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}

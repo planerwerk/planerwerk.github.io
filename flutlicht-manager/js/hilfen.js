@@ -6,7 +6,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // Artikel je Verein (K35f W5f5, N105, 5.12.2026, popolupo, vorläufig): „beim VfL Wolfsburg“, „bei der TSG Hoffenheim“, „bei den Stuttgarter Kickers“, „bei Hertha BSC“.
 // daten/vereine.js hat art je Verein (der, die, pl oder leer) und dat für einen Namen, der sich im Dativ ändert. Vereine aus dem Ausland und Zweite Mannschaften
 // nach einer Faustregel: FC, SV, AC und Co. vorn (oder „Hamburger SV“) mit Artikel der, TSG, SG und SpVgg mit die, „… Kickers“ mit -er davor in der Mehrzahl.
-const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu den','zu'],von:['vom','von der','von den','von']};
+const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu den','zu'],von:['vom','von der','von den','von'],mit:['mit dem','mit der','mit den','mit'],
+  nom:['der','die','die',''],akk:['den','die','die',''],dat:['dem','der','den','']}; /* nom, akk, dat: nur der Artikel („Der VfL Wolfsburg hat …“, „soll den VfL … führen“) */
+const VEREIN_DATIV={bei:1,zu:1,von:1,mit:1,dat:1};
 let VEREIN_ART=null;
 function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART={};if(typeof VEREINE!=='undefined')VEREINE.forEach(c=>{if(c&&c.art!=null)VEREIN_ART[c.name]={art:c.art,dat:c.dat};});}
   if(VEREIN_ART[n])return VEREIN_ART[n];const t=n.replace(/^1\.\s*/,'');
@@ -15,7 +17,7 @@ function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART
   if(/^(FC|SV|SC|AC|AS|SSC|SS|RC|CF|CD|AFC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK|SK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|SpVgg)\b/.test(t))return{art:'der'};
   return{art:''};}
 function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
-  const w=L[i];return`${gross?w[0].toUpperCase()+w.slice(1):w} ${a.dat||name}`;}
+  const w=L[i],n=a.dat&&VEREIN_DATIV[p.toLowerCase()]?a.dat:name;if(!w)return n;return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
 // Weibliche Form, wenn du eine Frau spielst (K35f W5f5, N104): „Trainerin“, „Teamleiterin“. Nur für Wörter, die dich meinen.
 const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
 // Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)
