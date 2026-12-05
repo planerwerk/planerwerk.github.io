@@ -67,8 +67,19 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 | T39.6 | Präsident: „Später reden“ steht da, solange man nicht geantwortet hat (`fenster.js` Z. 57). | ❌ offen, W5f4 |
 | T39.7 | Tour, Schritt 1: Der Rest ist nicht abgedunkelt; „Tour beenden“ und „Schritt überspringen“ sind gleich stark. Schritt 3: Nach dem Klick auf die Kachel Aufstellung bleibt der Text gleich („erst den Platz anklicken“). | ❌ offen, W5f3 |
 | T39.8 | Tour, Schritt 3 zu 4: Ein Tausch in der Aufstellung (`setSlot`, auch beim Ziehen und Ablegen) öffnet sofort das Sponsorenfenster über der Aufstellung. Nachgestellt. | ❌ offen, W5f3 |
+| T39.9 | Weibliche Form: `S.mgrW` nutzt nur das Gesicht. Mindestens 6 Texte über die eigene Person bleiben männlich, z. B. Zeitung „hat einen neuen Cheftrainer“ (`start.js`), Kopf „Trainer ${S.mgr}“, Statistik „als Trainer“, Boulevard „der Trainer planscht im Pool“ (`karriere.js`). | ❌ offen, W5f5 |
+| T39.10 | `tests/ui-zwei-saisons.js` hängt auf dd8154c: nach 900 s abgebrochen, kein einziger Spieltag (bei ebf06a9 lief er durch, 482 s). Der Einstieg aus Zeile 17 läuft für sich in 30 s durch, auch mit alten Spielständen. Der Hänger liegt also davor oder in den Zeilen 13 bis 18; selbst eine Ausgabe vor Zeile 18 kam nicht. | ❌ offen, popolupo |
+| T39.11 | `tests/ui-lernstufen.js`: „Lizenz-Ansicht läuft auf dem Handy über: +362“ (neu seit W5e4). | ❌ offen |
+| T39.12 | Design-Prüfung (K35e R4): Zahlenfelder mit blassem Rand (#c6d5e2) gibt es noch in Kader, Verträge, Spielerkarte und Trainervertrag, einen Regler in Finanzen. W5e2 ist dort noch nicht fertig. | ❌ offen, W5e2 |
 
 **Für den Nutzer:** Erst weitertesten, wenn W5f1 bis W5f4 gebaut sind und diese Prüfung grün ist.
+
+
+**Weitere Tests auf dd8154c (5.12. früh):**
+- **Grün:** code, gesichter-bild, karriere, karriereende, seed (beide), regeln-fest, ansichten-rauch, ui-zugang, offline, ui-sicherung, live-neuladen, t3_weg, t3_angebot, t3_live, textdichte, hoehe.
+- **Wie in Lauf 38:** t3_rest2 bricht ab, weil „Bauen lassen“ ohne Geld gesperrt ist. Das ist richtiges Verhalten.
+- **Nicht gelaufen:** der Desktop-Test, weil in der Kopie `npm install` fehlt. Das liegt am Werkzeug, nicht am Spiel.
+
 
 ## Lauf 38, 3.12.2026 nachts (Nachtwecker): popolupo-alpha ebf06a9 (W5d14 Gesichter, W5d15 Szenen, Intro, Karriere)
 
