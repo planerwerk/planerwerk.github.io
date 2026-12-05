@@ -53,15 +53,17 @@ function aufgehenZeigen(){const q=S&&S.auf||[];if(!q.length){if(S&&S.auf){delete
     :`${m.tut?'<button type="button" onclick="aufgehenUeberspringen()">Führung beenden</button>':''}<button type="button" class="go" id="ag-weiter" onclick="aufgehenWeiter()">${q.length>1?'Weiter ▶':'Los geht’s'}</button>`;
   let inhalt=m.liste?`<ul class="ag-liste">${m.liste.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="ag-text">${esc(m.t||'')}</p>`;
   if(m.dialog){const st=m.dialog[m.s||0],a=m.antw!=null?st.antworten[m.antw]:null; /* Gespräch mit dem Präsidenten (K35d N53) */
-    inhalt=`<p class="ag-text ag-sagt">„${esc(st.sagt)}“</p>${a?`<p class="ag-du">Du: „${esc(a[0])}“</p><p class="ag-text ag-sagt">„${esc(a[2])}“</p>`:`<div class="ag-antw">${st.antworten.map((x,k)=>`<button type="button" onclick="begruessungAntwort(${k})">${esc(x[0])}</button>`).join('')}</div>`}`;
-    knoepfe=`<button type="button" class="${a?'go':''}" id="ag-weiter" onclick="begruessungWeiter()">${a?((m.s||0)+1<m.dialog.length?'Weiter ▶':'Auf gute Zusammenarbeit'):'Später reden'}</button>`;}
+    /* Pflichtgespräch ohne Aufschub (K35f W5f4, N106, 5.12.2026, popolupo, vorläufig): erst eine Antwort, dann „Weiter ▶“ unten rechts; „Auf gute Zusammenarbeit!“ sagt der Präsident zum Schluss selbst */
+    const letzte=(m.s||0)+1>=m.dialog.length;
+    inhalt=`<p class="ag-text ag-sagt">„${esc(st.sagt)}“</p>${a?`<p class="ag-du">Du: „${esc(a[0])}“</p><p class="ag-text ag-sagt">„${esc(a[2])}${letzte?' Auf gute Zusammenarbeit!':''}“</p>`:`<div class="ag-antw" role="group" aria-label="Deine Antwort">${st.antworten.map((x,k)=>`<button type="button" id="ag-antw-${k}" onclick="begruessungAntwort(${k})">${esc(x[0])}</button>`).join('')}</div>`}`;
+    knoepfe=a?'<button type="button" class="go" id="ag-weiter" onclick="begruessungWeiter()">Weiter ▶</button>':'';}
   if(m.co){const x=stabVon(S.my,'co')[0];inhalt=`<p class="ag-text">${esc(m.t||'')}</p>${x?coWerte(x):''}`;} /* Co-Trainer stellt sich vor (K35d N54) */
   ov(`<div class="aufgehen"><div class="ag-kopf">${aufgehenBild(m.von,m.laune)}<div><small>${zaehler}</small><h2>${esc(m.titel)}</h2></div></div>${inhalt}<div class="row ag-nav">${knoepfe}</div></div>`);
   // Führung (K35c W5c2, N2): das gezeigte Element hell hervorheben, der Rest abgedunkelt, das Fenster unten
   const ovd=ovEl.querySelector&&ovEl.querySelector('.ov'),z=m.hl&&document.querySelector(m.hl);
   if(ovd&&z&&z.getBoundingClientRect){const r=z.getBoundingClientRect();ovd.classList.add('tut');
     ovd.insertAdjacentHTML('afterbegin',`<div class="tut-spot" aria-hidden="true" style="left:${Math.round(r.left-6)}px;top:${Math.round(r.top-6)}px;width:${Math.round(r.width+12)}px;height:${Math.round(r.height+12)}px"></div>`);}
-  const b=document.getElementById('ag-weiter');if(b)b.focus();}
+  const b=document.getElementById('ag-weiter')||document.getElementById('ag-antw-0');if(b)b.focus();} /* ohne Antwort: Fokus auf die erste Antwort (W5f4) */
 function aufgehenWeiter(){if(S&&S.auf){S.auf.shift();save();}aufgehenZeigen();} // gleich speichern, sonst beginnt die Reihe nach dem Neuladen von vorn (Prüfung HN7)
 function aufgehenUeberspringen(){if(S&&S.auf)S.auf=S.auf.filter(x=>!x.tut&&!x.frage);aufgehenZeigen();} // Führung überspringen oder beenden, Meldungen bleiben
 // Führung durchs Büro (K35c W5c2, N2): nach den Meldungen des ersten Tages als Frage, später am Zahnrad noch einmal. Fünf Schritte mit Hervorhebung.
