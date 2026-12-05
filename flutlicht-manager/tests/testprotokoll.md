@@ -52,6 +52,24 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 39, 4.12.2026 mittags: popolupo-alpha dd8154c nach dem dritten Test des Nutzers (Einstieg und Tour, K35f)
+
+- **Werkzeug:** `konzepte/_einstieg-pruefung.js` (neu), Chromium 1280×720, 1366×768 und 1920×1080. Keine Fehler in der Konsole.
+- **Anlass:** Der Nutzer hat nach Schritt 4 der Tour aufgehört („zu verbuggt, mach erstmal Tests“). Die Zahlen stehen in K35f §2.
+
+| Nr. | Befund | Stand |
+|---|---|---|
+| T39.1 | Gesichtswahl: 22.400 Kombinationen je Geschlecht, aber nur 38 (Mann) bzw. 40 (Frau) Bilder. Frisur passt zu 79 % nicht, Bart zu 66 %, Alter liegt zu 14 % mehr als 5 Jahre daneben. Mann, 60, Ton 4 und Ton 5 ergeben dasselbe Bild (`tr_m_h3_a55_jacke_v2`). | ❌ offen, W5f1 |
+| T39.2 | Hautton steht als Text „Ton 4“. 8 Töne in der Wahl, 5 Stufen in den Bildern: 43 % der Schritte ändern nichts. | ❌ offen, W5f1 |
+| T39.3 | Frauen können einen Bart wählen; jeder Schritt beim Bart ändert bei Frauen nichts, bei Männern zeigen 17 % eine andere Person. | ❌ offen, W5f1 |
+| T39.4 | Vereinsauswahl: Bei 1280×720 und 1366×768 ist die Seite höher als das Fenster, „Weiter“ liegt außerhalb. Beim Auswählen rutscht alles 102 px nach unten, auch bei 1920×1080. | ❌ offen, W5f2 |
+| T39.5 | „Willkommen bei ${Verein}“ für alle 85 Vereine; 62 bräuchten „beim“ oder „bei der“. | ❌ offen, W5f5 |
+| T39.6 | Präsident: „Später reden“ steht da, solange man nicht geantwortet hat (`fenster.js` Z. 57). | ❌ offen, W5f4 |
+| T39.7 | Tour, Schritt 1: Der Rest ist nicht abgedunkelt; „Tour beenden“ und „Schritt überspringen“ sind gleich stark. Schritt 3: Nach dem Klick auf die Kachel Aufstellung bleibt der Text gleich („erst den Platz anklicken“). | ❌ offen, W5f3 |
+| T39.8 | Tour, Schritt 3 zu 4: Ein Tausch in der Aufstellung (`setSlot`, auch beim Ziehen und Ablegen) öffnet sofort das Sponsorenfenster über der Aufstellung. Nachgestellt. | ❌ offen, W5f3 |
+
+**Für den Nutzer:** Erst weitertesten, wenn W5f1 bis W5f4 gebaut sind und diese Prüfung grün ist.
+
 ## Lauf 38, 3.12.2026 nachts (Nachtwecker): popolupo-alpha ebf06a9 (W5d14 Gesichter, W5d15 Szenen, Intro, Karriere)
 
 Kopie aus `git archive`, Browser-Tests einzeln, danach eigener Durchgang (neue Karriere Holstein Kiel, Transfers, Angebot, Live bis zur Halbzeit), Textdichte und Höhen. 50 Commits seit f3da51a.
