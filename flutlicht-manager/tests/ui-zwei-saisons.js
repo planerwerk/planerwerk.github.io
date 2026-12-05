@@ -10,7 +10,9 @@ const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:12
 pg.on('pageerror',e=>note('JS','PAGEERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')));
 pg.on('console',m=>{if(m.type()==='error')note('JS','CONSOLE '+m.text());});
 // Fortschritt sofort ausgeben und Zeitgrenzen (Lauf 39, T39.10: der Lauf hing ohne Ausgabe). page.evaluate kennt keine Zeitgrenze, darum mitZeit.
-const T0=Date.now(),schritt=w=>console.error(`[ui-zwei-saisons ${Math.round((Date.now()-T0)/1000)} s] ${w}`);
+let WO='Start',ZULETZT=Date.now();const T0=Date.now(),schritt=w=>{WO=w;ZULETZT=Date.now();console.error(`[ui-zwei-saisons ${Math.round((Date.now()-T0)/1000)} s] ${w}`);};
+// Wächter: 4 Minuten ohne Fortschritt heißt Hänger (etwa eine Endlosschleife im Spiel, dann kehrt kein page.evaluate zurück). Dann Stelle und Befunde ausgeben und beenden.
+setInterval(()=>{if(Date.now()-ZULETZT<240000)return;console.error(`HÄNGER: seit ${Math.round((Date.now()-ZULETZT)/1000)} s kein Fortschritt, zuletzt bei: ${WO}`);console.log('PROBLEME ('+problems.length+')\n'+([...new Set(problems)].slice(0,60).join('\n')||'keine'));process.exit(2);},10000).unref();
 const mitZeit=(p,was,ms=60000)=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('Zeitüberschreitung ('+ms/1000+' s): '+was)),ms))]);
 pg.setDefaultTimeout(45000);
 // Spielstände älterer Testversionen werden beim Start gelöscht
@@ -179,7 +181,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
  const wo=s.season+':'+Math.floor((s.tag-s.start)/7);proWoche[wo]=(proWoche[wo]||0)+1;
  if(s.tag-t0>7&&!s.sp)note(tag,`Sprung über ${s.tag-t0} Tage`);}
 let guard=0;const t0=Date.now();
-while(guard++<330){const s=await st();if(s.season>=2028)break;const tag=`${s.season}/${String(s.season+1).slice(2)} ${s.datum} W${s.wk}`;
+while(guard++<330){const s=await st();if(s.season>=2028)break;const tag=`${s.season}/${String(s.season+1).slice(2)} ${s.datum} W${s.wk}`;WO=tag;ZULETZT=Date.now();
  try{const tabs=s.wk%4===0?TABS:[TABS[s.wk%TABS.length],TABS[(s.wk*3+1)%TABS.length]];for(const t of tabs){await tabClick(t);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,`Text in ${t}: ${sc}`);}
   if(s.phase==='play'&&!s.fired)await actions(s,tag);
   (await pg.evaluate(()=>__check())).forEach(m=>note(tag,m));
