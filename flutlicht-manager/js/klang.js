@@ -5,14 +5,14 @@
 let KLANG_CTX=null,KLANG_EINST=null;
 function klangEinst(){if(KLANG_EINST)return KLANG_EINST;const K=REGELN.klang;let e={};try{e=JSON.parse(localStorage.getItem(K.schluessel)||'{}')||{};}catch(x){e={};}
   const anteil=(v,s)=>typeof v==='number'?Math.max(0,Math.min(1,v)):s; // Stadion und Oberfläche als Anteil der Gesamtlautstärke (K41 §6, W5f4)
-  KLANG_EINST={an:e.an!==undefined?!!e.an:K.an,laut:anteil(e.laut,K.laut),stadion:anteil(e.stadion,1),ober:anteil(e.ober,1)};return KLANG_EINST;}
+  KLANG_EINST={an:e.an!==undefined?!!e.an:K.an,laut:anteil(e.laut,K.laut),stadion:anteil(e.stadion,1),ober:anteil(e.ober,1),musik:anteil(e.musik,1)};return KLANG_EINST;}
 const KLANG_OBERFLAECHE=['klick','brief']; // die übrigen Klänge gehören zum Stadion
 const klangAnteil=art=>{const e=klangEinst();return KLANG_OBERFLAECHE.includes(art)?e.ober:e.stadion;};
-function klangTeilSetzen(k,v){if(k!=='stadion'&&k!=='ober')return;const e=klangEinst();e[k]=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();klang(k==='ober'?'klick':'pfiff');atmoNachziehen();}
+function klangTeilSetzen(k,v){if(k!=='stadion'&&k!=='ober'&&k!=='musik')return;const e=klangEinst();e[k]=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();if(k==='musik'){musikPegel();musikStart();return;}klang(k==='ober'?'klick':'pfiff');atmoNachziehen();}
 function klangSpeichern(){try{localStorage.setItem(REGELN.klang.schluessel,JSON.stringify(klangEinst()));}catch(x){}}
-function klangSetzen(an){const e=klangEinst();e.an=!!an;klangSpeichern();if(e.an){const c=klangCtx();klang('klick');if(c&&c.state!=='running'&&typeof c.resume==='function')c.resume().then(atmoNachziehen).catch(()=>{});else atmoNachziehen();}else atmoStop(true); /* erster Kontext der Sitzung läuft erst nach resume (Hinweis aus Prüfung GF) */if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('input.klang-an').forEach(x=>{x.checked=e.an;});if(typeof render==='function'&&S)render();} /* ohne Spielstand nicht neu zeichnen, sonst gehen die Eingaben im Startbildschirm verloren (Prüfung HJ12) */ // Häkchen im offenen Menü mitziehen (Prüfung FX3)
+function klangSetzen(an){const e=klangEinst();e.an=!!an;klangSpeichern();if(e.an){const c=klangCtx();klang('klick');if(c&&c.state!=='running'&&typeof c.resume==='function')c.resume().then(()=>{atmoNachziehen();musikStart();}).catch(()=>{});else{atmoNachziehen();musikStart();}}else{atmoStop(true);musikStop(true);} /* erster Kontext der Sitzung läuft erst nach resume (Hinweis aus Prüfung GF) */if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('input.klang-an').forEach(x=>{x.checked=e.an;});if(typeof render==='function'&&S)render();} /* ohne Spielstand nicht neu zeichnen, sonst gehen die Eingaben im Startbildschirm verloren (Prüfung HJ12) */ // Häkchen im offenen Menü mitziehen (Prüfung FX3)
 function klangUmschalten(){klangSetzen(!klangEinst().an);}
-function klangLautSetzen(v){const e=klangEinst();e.laut=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();klang('klick');atmoNachziehen();}
+function klangLautSetzen(v){const e=klangEinst();e.laut=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();klang('klick');atmoNachziehen();musikPegel();}
 function klangCtx(){if(typeof window==='undefined')return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
   if(!KLANG_CTX){try{KLANG_CTX=new AC();}catch(x){return null;}}if(KLANG_CTX.state==='suspended')KLANG_CTX.resume().catch(()=>{});return KLANG_CTX;}
 // Ein Klang: klick, brief, pfiff (einmal), pfiff3 (Abpfiff), jubel, raunen. Pegel je Art in REGELN.klang.pegel.
@@ -57,14 +57,39 @@ function atmoStop(sofort){if(!KLANG_ATMO)return;const {c,q,g,j,lfo}=KLANG_ATMO;K
   [g,j].forEach(x=>{atmoHalten(x.gain,t);x.gain.setTargetAtTime(0.0001,t,tc);});try{q.stop(t+(sofort?0.5:3));lfo.stop(t+(sofort?0.5:3));}catch(x){}}
 // Nach Ton an, neuer Lautstärke oder Rückkehr in den Tab: Atmosphäre im laufenden Live-Spiel sofort nachführen, nicht erst beim nächsten Neuzeichnen (Prüfung GE3)
 const atmoNachziehen=()=>{try{if(typeof atmoNachfuehren==='function')atmoNachfuehren();}catch(x){}};
+// Titelmusik (K35c W5c9, N1, 5.12.2026, popolupo, vorläufig): eine eigene kleine Hymne, erzeugt mit der Web Audio API wie die übrigen Klänge, ohne Datei und ohne Lizenzfrage.
+// Leise auf dem Startbildschirm und im Einstieg als Schleife, nicht unter dem Intro-Video, nicht im versteckten Tab, aus, sobald ein Spiel läuft. Regler „Musik“ in den Klang-Einstellungen.
+// Melodie in G-Dur, 8 Takte zu 4 Schlägen, 92 Schläge je Minute: [Ton als MIDI-Nummer, Schläge]. Je Takt ein Akkord für Bass und Fläche: G, e, C, D, G, e, D, G.
+const MUSIK_MEL=[[67,1],[71,.5],[74,.5],[79,1.5],[78,.5],[76,1],[74,1],[71,2],[72,1],[76,.5],[79,.5],[81,1.5],[79,.5],[78,1],[76,1],[74,2],
+  [67,1],[71,.5],[74,.5],[79,1.5],[81,.5],[83,1],[81,1],[79,1],[76,1],[74,1.5],[71,.5],[69,1],[66,1],[67,4]];
+const MUSIK_AKK=[[43,47,50],[40,43,47],[36,40,43],[38,42,45],[43,47,50],[40,43,47],[38,42,45],[43,47,50]],MUSIK_TEMPO=92;
+let KLANG_MUSIK=null;
+function musikStart(){const e=klangEinst(),P=REGELN.klang.pegel;if(KLANG_MUSIK||!e.an||e.laut<=0||!(e.musik>0)||!P.musik||typeof document==='undefined'||document.hidden)return;
+  if(typeof S!=='undefined'&&S)return; // nur vor dem Spiel
+  const iv=document.getElementById('intro');if(iv&&!iv.hidden)return; // das Intro hat eigenen Ton
+  const c=klangCtx();if(!c||c.state!=='running')return; // im Browser erst nach der ersten Bedienung (siehe frei unten)
+  const aus=c.createGain();aus.gain.value=0.0001;aus.connect(c.destination);aus.gain.setTargetAtTime(e.laut*e.musik*P.musik,c.currentTime,0.8);
+  KLANG_MUSIK={c,aus,t:null,bis:c.currentTime+0.1};musikPlanen();}
+// Einen Durchgang vorausplanen, kurz vor seinem Ende den nächsten
+function musikPlanen(){const M=KLANG_MUSIK;if(!M)return;const {c,aus}=M,sch=60/MUSIK_TEMPO,t0=Math.max(M.bis,c.currentTime+0.05),hz=n=>440*Math.pow(2,(n-69)/12);
+  const ton=(n,von,dauer,typ,g)=>{const o=c.createOscillator(),v=c.createGain();o.type=typ;o.frequency.value=hz(n);v.gain.setValueAtTime(0.0001,von);v.gain.exponentialRampToValueAtTime(g,von+0.03);
+    v.gain.setTargetAtTime(g*0.6,von+0.05,0.2);v.gain.setTargetAtTime(0.0001,von+dauer*0.92,0.08);o.connect(v);v.connect(aus);o.start(von);o.stop(von+dauer+0.6);};
+  let x=t0;MUSIK_MEL.forEach(([n,b])=>{ton(n,x,b*sch,'triangle',0.5);ton(n+12,x,b*sch,'sine',0.08);x+=b*sch;});
+  MUSIK_AKK.forEach((a,i)=>{const v=t0+i*4*sch;ton(a[0]-12,v,4*sch,'sine',0.35);a.forEach(n=>ton(n,v,4*sch,'triangle',0.06));ton(a[0],v+2*sch,2*sch,'sine',0.12);});
+  M.bis=t0+34*sch; // zwei Schläge Pause zwischen den Durchgängen
+  clearTimeout(M.t);M.t=setTimeout(()=>{if(KLANG_MUSIK===M)musikPlanen();},Math.max(1000,(M.bis-c.currentTime-1.5)*1000));}
+function musikStop(sofort){const M=KLANG_MUSIK;if(!M)return;KLANG_MUSIK=null;clearTimeout(M.t);const t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(0.0001,t,sofort?0.05:0.5);
+  setTimeout(()=>{try{M.aus.disconnect();}catch(x){}},sofort?400:3000);}
+function musikPegel(){const M=KLANG_MUSIK;if(!M)return;const e=klangEinst(),t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(Math.max(0.0001,e.an?e.laut*e.musik*REGELN.klang.pegel.musik:0),t,0.2);}
 // Karte in den Einstellungen (Zahnrad oben rechts). Der Stumm-Knopf in der Kopfzeile ist mit der Kachelwand entfallen (30.11.), stumm schaltet weiter die Taste M.
 function klangKarte(){const e=klangEinst();return`<div class="card"><h3>Klang</h3><p class="dim">Pfiffe, Torjubel und Stadionatmosphäre im Live-Spiel, erzeugt im Browser. Gilt für dieses Gerät. Stumm auch mit der Taste M.</p>
   <div class="form"><label class="pick"><input type="checkbox" class="klang-an" ${e.an?'checked':''} onchange="klangSetzen(this.checked)"> Ton an</label><label>Lautstärke <input type="range" min="0" max="100" step="5" value="${Math.round(e.laut*100)}" onchange="klangLautSetzen(this.value)" aria-label="Lautstärke"></label>
   <label>Stadion <input type="range" min="0" max="100" step="5" value="${Math.round(e.stadion*100)}" onchange="klangTeilSetzen('stadion',this.value)" aria-label="Lautstärke Stadion: Pfiffe, Jubel, Atmosphäre"></label>
-  <label>Oberfläche <input type="range" min="0" max="100" step="5" value="${Math.round(e.ober*100)}" onchange="klangTeilSetzen('ober',this.value)" aria-label="Lautstärke Oberfläche: Klicks und Brief-Ton"></label></div></div>`;}
+  <label>Oberfläche <input type="range" min="0" max="100" step="5" value="${Math.round(e.ober*100)}" onchange="klangTeilSetzen('ober',this.value)" aria-label="Lautstärke Oberfläche: Klicks und Brief-Ton"></label>
+  <label>Musik <input type="range" min="0" max="100" step="5" value="${Math.round(e.musik*100)}" onchange="klangTeilSetzen('musik',this.value)" aria-label="Lautstärke Musik: Titelmusik auf dem Startbildschirm"></label></div></div>`;}
 // Ton erst nach der ersten Bedienung freischalten; Taste M schaltet stumm (nicht beim Tippen in Feldern)
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
-  const ARTEN=['click','keydown','touchend'],frei=()=>{if(!klangEinst().an)return;const c=klangCtx();if(c&&c.state==='running')ARTEN.forEach(a=>document.removeEventListener(a,frei,true));}; // echte Nutzeraktivierung, auch auf Touch-Geräten (Prüfung FX2)
+  const ARTEN=['click','keydown','touchend'],frei=()=>{if(!klangEinst().an)return;const c=klangCtx();if(c&&c.state==='running'){ARTEN.forEach(a=>document.removeEventListener(a,frei,true));musikStart();}else if(c&&typeof c.resume==='function')c.resume().then(()=>musikStart()).catch(()=>{});}; /* Titelmusik beginnt mit der ersten Bedienung (W5c9) */ // echte Nutzeraktivierung, auch auf Touch-Geräten (Prüfung FX2)
   ARTEN.forEach(a=>document.addEventListener(a,frei,true));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)atmoStop(true);else atmoNachziehen();}); // versteckter Tab: Atmosphäre aus, zurück im Tab gleich wieder an (Prüfung GE3)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){atmoStop(true);musikStop(true);}else{atmoNachziehen();musikStart();}}); // versteckter Tab: Atmosphäre aus, zurück im Tab gleich wieder an (Prüfung GE3)
   document.addEventListener('keydown',e=>{const z=e.target||{};if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(z.tagName)&&!z.isContentEditable&&typeof S!=='undefined'&&S){e.preventDefault();klangUmschalten();}});}

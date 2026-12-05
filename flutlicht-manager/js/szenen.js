@@ -114,9 +114,9 @@ function introZeigen(jetzt){try{if(typeof document==='undefined'||typeof HTMLEle
   const D=RIN(),t0=Date.now(),fokus=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
   let el=document.getElementById('intro');if(!el||!el.appendChild){el=document.createElement('div');el.id='intro';document.body.appendChild(el);}
   el.setAttribute('role','dialog');el.setAttribute('aria-label','Intro');
-  el.innerHTML=`<video src="${D.datei}" playsinline preload="auto"></video><button type="button" class="intro-weiter" hidden>Überspringen ▸</button>`;el.hidden=false;
+  el.innerHTML=`<video src="${D.datei}" playsinline preload="auto"></video><button type="button" class="intro-weiter" hidden>Überspringen ▸</button>`;el.hidden=false;if(typeof musikStop==='function')musikStop(true); /* Intro mit eigenem Ton: Titelmusik erst danach (W5c9) */
   const v=el.querySelector('video'),b=el.querySelector('button'),darf=()=>Date.now()-t0>=D.ueberspringenAb;
-  const weg=()=>{if(IN_TASTE){document.removeEventListener('keydown',IN_TASTE,true);IN_TASTE=null;}clearTimeout(IN_T);IN_T=null;try{v.pause();}catch(e){}el.hidden=true;el.innerHTML='';
+  const weg=()=>{if(IN_TASTE){document.removeEventListener('keydown',IN_TASTE,true);IN_TASTE=null;}clearTimeout(IN_T);IN_T=null;try{v.pause();}catch(e){}el.hidden=true;el.innerHTML='';if(typeof musikStart==='function')musikStart(); /* nach dem Intro die Titelmusik (W5c9) */
     const z=fokus&&fokus.isConnected?fokus:document.querySelector('.start-k');if(z&&z.focus)try{z.focus();}catch(e){}};
   const e=typeof klangEinst==='function'?klangEinst():{an:false,laut:0};v.muted=!e.an||!(e.laut>0);v.volume=Math.max(0,Math.min(1,+e.laut||0));
   v.onended=weg;v.onerror=weg;el.onclick=()=>{if(darf())weg();};
