@@ -290,6 +290,22 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 5.12.2026: Lauf 39 ergänzt, T39.9 bis T39.12 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **T39.9 Weibliche Form:** mit W5f5 erledigt (Zeitung, Kopf, Statistik, Boulevard und weitere, siehe unten).
+- **T39.10 `ui-zwei-saisons` hängt:**
+  - Hier nicht nachstellbar. In Edge laufen Einstieg, Präsident, Meldungen und drei Halte mit denselben Klicks in 2 s durch.
+  - Der Test meldet jetzt jeden Schritt sofort auf stderr (`[ui-zwei-saisons 12 s] …`, alle 10 Halte). `page.evaluate` hat eine Zeitgrenze von 60 s, jede Aktion 45 s, und die Schleife über die Meldungen hat höchstens 30 Klicks.
+  - Der nächste Lauf zeigt damit, wo es hängt.
+- **T39.11 Lizenz auf dem Handy:**
+  - Die Karte „Neue Lizenz“ hatte eine Tabelle mit `td{white-space:nowrap}`, darum war das Fenster bei 390 px 1149 px breit.
+  - Jetzt bricht die Tabelle um (`fliess`), und `.ev-dlg` wird nie breiter als der Bildschirm.
+  - In 390 px gemessen (Büro, Lizenz mit und ohne Lernstufen, B-Lizenz): kein Überlauf.
+- **T39.12 Zahlenfelder:**
+  - Die Zahl zwischen − und + hat jetzt einen dunklen Rand, ist fett und mittig. Gemessen in Kader, Verträgen, beiden Spielerkarten und Trainervertrag: kein blasser Rand mehr.
+  - Der Regler in Finanzen hatte schon den dunklen Rand.
+  - „Rückruf im Winter“ steht als Häkchen in einer Zeile.
+
 ### 5.12.2026: Welle 5f „Einstieg und Tour ohne Stolpern“ (K35f, W5f1 bis W5f5; Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **W5f1 Gesicht aus Bildern (N97 bis N101):**
