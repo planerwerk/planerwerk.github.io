@@ -12,9 +12,9 @@ const VEREIN_DATIV={bei:1,zu:1,von:1,mit:1,dat:1};
 let VEREIN_ART=null;
 function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART={};if(typeof VEREINE!=='undefined')VEREINE.forEach(c=>{if(c&&c.art!=null)VEREIN_ART[c.name]={art:c.art,dat:c.dat};});}
   if(VEREIN_ART[n])return VEREIN_ART[n];const t=n.replace(/^1\.\s*/,'');
-  if(/^(TSG|SG|SpVgg|SGS)\b/.test(t))return{art:'die'};
-  if(/^[A-ZÄÖÜ][a-zäöüß]+er Kickers\b/.test(t))return{art:'pl'};
-  if(/^(FC|SV|SC|AC|AS|SSC|SS|RC|CF|CD|AFC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK|SK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|SpVgg)\b/.test(t))return{art:'der'};
+  if(/^(TSG|SG|SpVgg|SGS|AS|US|UD|AJ|SS|WSG)\b/.test(t))return{art:'die'}; /* AS, US, UD, AJ, SS: Associazione, Unione, Unión, Association, Società (Prüfung IG7) */
+  if(/^[A-ZÄÖÜ][a-zäöüß]+er Kickers\b/.test(t)||/^(Young Boys|Go Ahead Eagles)\b/.test(t))return{art:'pl'};
+  if(/^(FC|SV|SC|SCO|SCR|AC|SSC|RC|RSC|KRC|KAA|KV|KVC|OH|AZ|NEC|PEC|ADO|GD|AIK|LASK|CF|CFC|CD|CA|AFC|BFC|OSC|OGC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|AK|SpVgg)\b/.test(t)||/ (FC|SC|SV|AC|CF|SK|FK|IF|FF|GF|AIF)$/.test(t)||/\bClub\b/.test(t))return{art:'der'};
   return{art:''};}
 function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
   const w=L[i],n=a.dat&&VEREIN_DATIV[p.toLowerCase()]?a.dat:name;if(!w)return n;return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}

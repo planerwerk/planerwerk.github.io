@@ -3860,3 +3860,28 @@ Im Browser geprüft (jslauf):
 - Die Zeitung bleibt nach dem Löschen, das nächste 🗑 bekommt den Fokus.
 
 **Node-Tests sind nicht gelaufen.**
+
+## IG. Prüfung von Welle 5f (5. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 5a9c3fd..a00fbb8. Ohne Befund blieben:
+- Altersstufen, Hautstufen (`EIN_HAUT` passt zu `GS_HAUT`), Würfel und `p.bild` in `gesichtAlsBild`; alte Spielstände ohne `S.mgrBild`.
+- Präsident: Fokus und Esc.
+- Schritt 3b der Tour: Die Bank steht in `.as-liste`, Ziehen und Ablegen wird nicht gesperrt.
+- Die Wächter für Node in `tour.js`, `hilfen.js` und `lizenz.js`. Es gibt keine doppelten Namen.
+- `lizenzName` mit „Teamleiterin“ und `mitVerein` mit `esc()` in HTML.
+- `art` und `dat` der deutschen Vereine.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IG1 | **Hoch:** Mit Lernstufen (Standard) ist die Kachel Sponsoren gesperrt. Die Tour zeigte darauf und sperrte jeden anderen Klick. Nur ✕ half. | ✅ behoben: Ist die Kachel gesperrt, führt die Tour über die Post im Kopf zur Karte „Trikotsponsor wählen“ (`.sp-wahl`) |
+| IG2 | Mittel: Unter 900 px ist die Schnellwahl ausgeblendet. Ziel mit Größe 0, Scheinwerfer bei 0,0, alle Klicks gesperrt. | ✅ behoben: Ausgeblendete Ziele zählen nicht, und Aufstellung und Sponsoren gehen dann über die Kachel im Büro (`tourZumBuero`) |
+| IG3 | Niedrig: Einspaltig (unter 900 px) hatte die Karte des Vereins keine Höhe. | ✅ behoben: `.ein-vrechts{min-height:330px}` |
+| IG4 | Niedrig: „wechselt zu …“ mit `wechselZiel` an vier Stellen ohne Artikel. | ✅ behoben: `wechselZu` („zum VfL“, „ins Ausland“) |
+| IG5 | Niedrig: „✓ Gut!“ lief, während das Ergebnisfenster offen war, und war so nie zu sehen. | ✅ behoben: Die Zeit läuft erst, wenn kein Fenster mehr darüber liegt (`tourGutUhr`) |
+| IG6 | Niedrig: Nach dem Laden stand die Tour im Büro ohne Ziel. Alte Spielstände hatten die alte Nummerierung. | ✅ behoben: `tourNachLaden` beginnt den Schritt neu. `S.tour.v` beendet Touren der alten Fassung |
+| IG7 | Niedrig: Die Faustregel für Vereine aus dem Ausland lag oft daneben („beim AS Rom“, „bei OSC Lille“). | ✅ behoben: weitere Kürzel und Endungen. Alle Vereine aus `daten/ausland.js` sind durchgesehen |
+
+Im Browser geprüft (jslauf):
+- Die Tour läuft mit und ohne Lernstufen bis zu „👉 Klick auf Weiter“. Mit Lernstufen geht sie über die Post.
+- „✓ Gut!“ erscheint nach dem Schließen des Ergebnisfensters.
+- Die Vereinskarte ist bei 390 px 330 px hoch.

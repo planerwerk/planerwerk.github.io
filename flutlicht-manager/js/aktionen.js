@@ -72,7 +72,7 @@ function gegenAngebot(i){if(!darf('transfers','gespraechOderTransfer'))return;co
 function declineOffer(i){if(!darf('transfers'))return;const o=S.offers[i];if(o)versprechenAngebot(o.pid,o.amt);S.offers.splice(i,1);save();render();}
 function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transferSperre()?'Transfersperre wegen der Lizenzauflagen: In dieser Saison darfst du nicht kaufen.':'Die Transfersperre für die nächste Saison steht fest: Keine Käufe mehr, auch nicht für den Sommer.');return;}{const q=PIX.get(id);if(!darf('transfers','gespraechOderTransfer')||(q&&istAusland(q)&&!darf('ausland')))return;}const p=PIX.get(id),t=myT(),msg=document.getElementById('msg'),yrs=+document.getElementById('yrs').value||3,M=RM;
   if(squad(S.my).length>=M.kaderMax){msg.textContent=`Dein Kader ist voll (höchstens ${M.kaderMax} Spieler).`;return;}
-  const aus=istAusland(p),from=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null;if(p.wech){msg.textContent=`${p.n} wechselt schon zu ${wechselZiel(p.wech)}.`;return;}
+  const aus=istAusland(p),from=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null;if(p.wech){msg.textContent=`${p.n} wechselt schon ${wechselZu(p.wech)}.`;return;}
   // Interesse (K19 §5.3): Fehlt wenig, verlangt er mehr Geld, fehlt viel, will er nicht (U10b)
   const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null){msg.textContent=`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',t.name)}.`;return;}
   const vorv=!!from&&p.ct===1&&vorvertragZeit(),o=vtPaket(p,F,yrs,!from);let fee=0,bonus=null,tausch=null; /* bonus: Teil der Ablöse als Bonus (K19i), tausch: eigener Spieler im Gegenzug (K19j) */

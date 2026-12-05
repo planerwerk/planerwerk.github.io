@@ -458,7 +458,7 @@ let TG=null; // {pid, satz, laune, erg: null | {art, text}}
 const trVon=p=>istAusland(p)?avVon(p.team):p.team>=0?S.teams[p.team]:null;
 function trKaufHindernis(p){const t=myT();if(transferSperre())return'Transfersperre wegen der Lizenzauflagen: In dieser Saison darfst du nicht kaufen.';
   if(transferSperreNaechste())return'Die Transfersperre für die nächste Saison steht fest: Keine Käufe mehr, auch nicht für den Sommer.';if(squad(S.my).length>=RM.kaderMax)return`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`;
-  if(p.wech)return`${p.n} wechselt schon zu ${wechselZiel(p.wech)}.`;if(istLeihe(p))return`${p.n} ist gerade ausgeliehen.`;
+  if(p.wech)return`${p.n} wechselt schon ${wechselZu(p.wech)}.`;if(istLeihe(p))return`${p.n} ist gerade ausgeliehen.`;
   const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null)return`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',t.name)}.`;
   if(!rahmenErlaubt(t,vtPaket(p,F,3,!trVon(p)).sal))return`Der Vorstand gibt sein Gehalt nicht frei, die Gehälter lägen zu weit über dem Rahmen. Erst verkaufen.`;return'';}
 function trAngebot(id){const p=PIX.get(id);if(!p||p.team===S.my)return;if(!frei('transfers')){darf('transfers');return;}if(istAusland(p)&&!frei('ausland')){darf('ausland');return;} /* nur prüfen: Automatik und Lizenzaufgabe erst beim Bieten (Prüfung HW6) */
