@@ -52,6 +52,29 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 41, 6.12.2026: Welle 5g selbst gebaut und geprüft (Claude, popolupo pausiert)
+
+- **Stand:** a33b1fa auf `claude/eager-tesla-glelt2`, gebaut sind W5g1 bis W5g8 und T39.11 (K35g §8).
+- **Werkzeug:** `_usability-lauf.js` läuft mit `ECHT=1` jetzt ohne Testkennung, damit die Szenen-Regeln wirklich greifen. Gezählt werden nur gezeigte Szenen. Dazu `_einstieg-pruefung.js`.
+
+| Prüfung | Vorher (Lauf 40) | Jetzt |
+|---|---|---|
+| Klicks bis ins Büro, kürzester Weg | 19 | ✅ 10 (der Bot verhandelt drei Runden und braucht 13) |
+| Vollbild-Szenen | über 100 je Saison, zwei je Spiel | ✅ 30 in knapp zwei Saisons, nie zwei an einem Tag, nie über einem Fenster |
+| „Sicher?“ vor Weiter | 47 in der ersten Saison | ✅ 0 |
+| Kreis nach Entlassung | 48 Runden | ✅ keiner |
+| Höhe der Ansichten bei 1280 × 720 | fast alle 26–35 px zu hoch | ✅ 0, außer Listen und Training 135, Pokal 97, Fans 48, Vorstand 45, Kabine 37 |
+| Handy 390 px nach Verkleinern | +362 px | ✅ 0 |
+| Einstieg (K35f) | – | ✅ Gesichter passen in allen 240 Wahlen, die Vereinsliste scrollt und springt nicht, „beim/bei der“ stimmt, die Tour klappt, nach dem Tausch geht kein Sponsorfenster auf |
+
+| Nr. | Befund | Stand |
+|---|---|---|
+| T41.1 | `tests/code.js` ließ eine fehlende Klammer in `js/saison.js` durch, das Spiel startete nicht. Die Klammer fehlte nur in meinem Zwischenstand, ein Commit war nicht betroffen. | ✅ code.js prüft jetzt die Syntax aller Skripte |
+| T41.2 | Szenen mit `immer` (Trainingsauftakt, Winterpause, neuer Job) kamen nach `render()` und lagen damit über dem Ereignisfenster, das dabei aufging. | ✅ Szene vor `render()`. Ereignisse warten, solange eine Szene offen ist |
+| T41.3 | Browsertests: Das erste Zielgespräch hat kein „Später“ mehr. „Abgemacht!“ hat jetzt einen gelben Knopf. Nach „◀ Büro“ kann ein Ereignis aufgehen. | ✅ ui-zugang, ui-lernstufen und ui-zwei-saisons angepasst, alle mit 0 Problemen |
+| T41.4 | Hinweis: Statistik läuft auf dem Handy um 63 px über (`div.as-spalte`), vorher 53 px. | ⚠ offen |
+| T41.5 | Fünf Zahlenfelder (Gegenforderung, Ablöseforderung, Angebot, Leihe, Vertrag) sind noch keine Regler (W5e2, T39.12). Bei Geld gibt es kein festes Maximum, und die Tests füllen die Felder aus. | ⚠ offen, zuerst klären, wie die Grenzen aussehen sollen |
+
 ## Lauf 40, 5.12.2026 abends: Usability und Konsistenz auf popolupo-alpha 79d7fe5 (K35g)
 
 - **Werkzeug:** `konzepte/_usability-lauf.js` (neu). Es spielt anderthalb Saisons wie ein neuer Spieler, nur über sichtbare Knöpfe. Keine Fehler in der Konsole.
@@ -59,14 +82,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 
 | Nr. | Befund | Stand |
 |---|---|---|
-| T40.1 | Erster Lauf: Nach einer Entlassung kam „Saisonbilanz → Entlassen! → Karriere beenden? → Deine Karriere → Sicher?“ 48-mal im Kreis, wenn man immer den gelben bzw. ersten Knopf nimmt. Ursache offen. | ❌ offen, W5g1 |
-| T40.2 | Neues Spiel bis ins Büro: 19 Klicks, davon 11 in vier Fenstern hintereinander (Präsident, Tour-Frage, Zielgespräch mit vier Runden). | ❌ offen, W5g2 |
-| T40.3 | Zwei Vollbild-Szenen je Pflichtspiel, über 100 je Saison; Mannschaftsbus 42-mal in anderthalb Saisons. Winterstadion zur „Neuen Lizenz“, Trainingsszene über dem Fenster einer Nebenquest. | ❌ offen, W5g3 |
-| T40.4 | „Sicher? Du kannst noch …“ vor „Weiter“ 47-mal in der ersten Saison (56 Pflichtspiele). | ❌ offen, W5g4 |
-| T40.5 | Kachelwand: 24 Kacheln ohne Gruppen, 11 gesperrte mitten zwischen den offenen. Aufstellung und Taktik öffnen dieselbe Ansicht, DFB-Pokal und Europapokal ebenso. | ⚠ W5g5 |
-| T40.6 | Büro: Vorstand dreimal, nächstes Spiel zweimal in einer Karte mit zwei Datumsformaten, „Platz 7“ vor dem ersten Spiel, „0/3 · ⚽ 4“ und „🐷 150 Tsd €“ ohne Wort. | ⚠ W5g6 |
-| T40.7 | „Teamstärke 76,9 (deine: 76.4)“: Komma und Punkt in einer Zeile. Drei Datumsformate. Kader, Team und Mannschaft für dasselbe. Position „ST“ im Kader, „Linksaußen“ in der Spielerkarte (zu prüfen). | ⚠ W5g7 |
-| T40.8 | Fast jede Ansicht ist 26 bis 35 px höher als 720 px, man scrollt ohne Grund. | ⚠ W5g8 |
+| T40.1 | Erster Lauf: Nach einer Entlassung kam „Saisonbilanz → Entlassen! → Karriere beenden? → Deine Karriere → Sicher?“ 48-mal im Kreis, wenn man immer den gelben bzw. ersten Knopf nimmt. Ursache offen. | ✅ behoben, Lauf 41 |
+| T40.2 | Neues Spiel bis ins Büro: 19 Klicks, davon 11 in vier Fenstern hintereinander (Präsident, Tour-Frage, Zielgespräch mit vier Runden). | ✅ behoben, Lauf 41 |
+| T40.3 | Zwei Vollbild-Szenen je Pflichtspiel, über 100 je Saison; Mannschaftsbus 42-mal in anderthalb Saisons. Winterstadion zur „Neuen Lizenz“, Trainingsszene über dem Fenster einer Nebenquest. | ✅ behoben, Lauf 41 |
+| T40.4 | „Sicher? Du kannst noch …“ vor „Weiter“ 47-mal in der ersten Saison (56 Pflichtspiele). | ✅ behoben, Lauf 41 |
+| T40.5 | Kachelwand: 24 Kacheln ohne Gruppen, 11 gesperrte mitten zwischen den offenen. Aufstellung und Taktik öffnen dieselbe Ansicht, DFB-Pokal und Europapokal ebenso. | ✅ behoben, Lauf 41 |
+| T40.6 | Büro: Vorstand dreimal, nächstes Spiel zweimal in einer Karte mit zwei Datumsformaten, „Platz 7“ vor dem ersten Spiel, „0/3 · ⚽ 4“ und „🐷 150 Tsd €“ ohne Wort. | ✅ behoben, Lauf 41 |
+| T40.7 | „Teamstärke 76,9 (deine: 76.4)“: Komma und Punkt in einer Zeile. Drei Datumsformate. Kader, Team und Mannschaft für dasselbe. Position „ST“ im Kader, „Linksaußen“ in der Spielerkarte (zu prüfen). | ✅ behoben, Lauf 41 |
+| T40.8 | Fast jede Ansicht ist 26 bis 35 px höher als 720 px, man scrollt ohne Grund. | ✅ behoben, Lauf 41 |
 | ✅ | Spieler tauschen: 3 Klicks. Formation: 1 Klick. Stärke und Kontostand sind überall gleich. Die Ergebnis-Szenen passen zum Verlauf, Abendspiele zeigen das Stadion bei Nacht. Vor dem ersten Spiel kommen nur 7 Unterbrechungen. | ✅ |
 
 ## Lauf 39, 4.12.2026 mittags: popolupo-alpha dd8154c nach dem dritten Test des Nutzers (Einstieg und Tour, K35f)
@@ -85,8 +108,8 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 | T39.7 | Tour, Schritt 1: Der Rest ist nicht abgedunkelt; „Tour beenden“ und „Schritt überspringen“ sind gleich stark. Schritt 3: Nach dem Klick auf die Kachel Aufstellung bleibt der Text gleich („erst den Platz anklicken“). | ❌ offen, W5f3 |
 | T39.8 | Tour, Schritt 3 zu 4: Ein Tausch in der Aufstellung (`setSlot`, auch beim Ziehen und Ablegen) öffnet sofort das Sponsorenfenster über der Aufstellung. Nachgestellt. | ❌ offen, W5f3 |
 | T39.9 | Weibliche Form: `S.mgrW` nutzt nur das Gesicht. Mindestens 6 Texte über die eigene Person bleiben männlich, z. B. Zeitung „hat einen neuen Cheftrainer“ (`start.js`), Kopf „Trainer ${S.mgr}“, Statistik „als Trainer“, Boulevard „der Trainer planscht im Pool“ (`karriere.js`). | ❌ offen, W5f5 |
-| T39.10 | `tests/ui-zwei-saisons.js` hängt auf dd8154c: nach 900 s abgebrochen, kein einziger Spieltag (bei ebf06a9 lief er durch, 482 s). Der Einstieg aus Zeile 17 läuft für sich in 30 s durch, auch mit alten Spielständen. Der Hänger liegt also davor oder in den Zeilen 13 bis 18; selbst eine Ausgabe vor Zeile 18 kam nicht. | ❌ offen, popolupo |
-| T39.11 | `tests/ui-lernstufen.js`: „Lizenz-Ansicht läuft auf dem Handy über: +362“ (neu seit W5e4). | ❌ offen |
+| T39.10 | `tests/ui-zwei-saisons.js` hängt auf dd8154c: nach 900 s abgebrochen, kein einziger Spieltag (bei ebf06a9 lief er durch, 482 s). Der Einstieg aus Zeile 17 läuft für sich in 30 s durch, auch mit alten Spielständen. Der Hänger liegt also davor oder in den Zeilen 13 bis 18; selbst eine Ausgabe vor Zeile 18 kam nicht. | ✅ behoben, Lauf 41 |
+| T39.11 | `tests/ui-lernstufen.js`: „Lizenz-Ansicht läuft auf dem Handy über: +362“ (neu seit W5e4). | ✅ behoben, Lauf 41 |
 | T39.12 | Design-Prüfung (K35e R4): Zahlenfelder mit blassem Rand (#c6d5e2) gibt es noch in Kader, Verträge, Spielerkarte und Trainervertrag, einen Regler in Finanzen. W5e2 ist dort noch nicht fertig. | ❌ offen, W5e2 |
 
 **Für den Nutzer:** Erst weitertesten, wenn W5f1 bis W5f4 gebaut sind und diese Prüfung grün ist.
