@@ -190,6 +190,7 @@ const bankWelt=verein=>{const w=welt(verein),{S,F,ev}=w;F.englischeWoche=()=>fal
   // künstliche Tabelle: jeder Verein hat n−2 Spiele, Punkte fallen in Stufen von 8, damit niemand mehr eine Grenze erreicht
   const tab=ids.map((id,i)=>({id,sp:n-2,p:(ids.length-i)*8}));const ent=ev('saisonEntschieden')(t,tab),knapp=ev('saisonEntschieden')(t,tab.map((r,i)=>Object.assign({},r,{p:(ids.length-i)*3})));
   const res=rest.find(q=>q.krA==='rotation'&&q.pos!=='TW'&&q!==v),res2=rest.find(q=>q.krA==='rotation'&&q!==res&&q.pos!=='TW'&&q!==v);res.ppk=res2.ppk=100;res.eig=[];res2.eig=[];F.saisonEntschieden=()=>true;
+  res.rz=res2.rz=0; /* T42.1: nach sechs Spielen hinter einem Konkurrenten gälte dessen Abzug (−3) statt −2 (Lauf 31, T31.1). Hier zählt nur „bedeutungslos“ */
   const r1=res.st,r2=res2.st,raus=sq.find(q=>q.id===xi[6]);buch(xi,{lg,ein:[[res.id,60,raus.id]],bank:[res2.id]});
   pruef(ent&&!knapp&&res.st-r1===B.bedeutungslos.plus&&res2.st-r2===B.bedeutungslos.minus,'Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne)',`${f1(res.st-r1)} und ${f1(res2.st-r2)}`);}
 

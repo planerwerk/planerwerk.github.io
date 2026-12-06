@@ -264,6 +264,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Antworten zu offenen Funden
 
+**Zu Lauf 42 (6.12., Zweig `mitarbeit/popolupo-w5c-daten`, im Browser nachgestellt, Node nicht gelaufen):**
+- **T42.3 (Seed, Neuladen nach Halt 33):** Auf dfc74f1 gleich, im Browser mit Iframe und echtem Neuladen nachgestellt.
+  - Ursache war, dass das Zeichnen den Spielstand veränderte. Nach `loadLocal()` zeichnete das Spiel den Kopf, die 💡-Prüfung setzte dabei `S.lpEr`, und im Lauf ohne Neuladen fehlte das.
+  - Seit Prüfung IJ1 (`erinnerungenAnsehen`) verändert das Zeichnen nichts mehr. Mit dem alten Verhalten weicht der Stand wieder ab, genau in `S.lpEr`.
+- **T42.2 (Gleichschritt nur 67 Tage):**
+  - Nachgestellt mit Seed 15. An Tag 68 verliert ein junger Spieler nur in deinem Verein 2 Punkte Stimmung, weil er überlastet ist (K08 §5.4, `kabine.js:273`). Das gilt mit Absicht nur bei dir, wie Gerüchteküche und Ereigniskarten.
+  - `tests/lizenz.js` 5a nimmt darum `belastungJung` aus. Danach sind im Browser alle 150 Tage gleich.
+- **T42.1 (Bedeutungslose Spiele −3 statt −2):**
+  - Kein Spielfehler. Der Reservist sitzt im selben Testblock zum sechsten Mal hinter einem Konkurrenten. Dann gilt dessen Abzug (−3) statt des bedeutungslosen (−2), und doppelt zieht das Spiel nicht ab (Lauf 31, T31.1).
+  - `tests/kabine.js` 17 setzt den Zähler `rz` vor dem Teil zurück.
+
 **Zu Lauf 8 (22.11., Zweig `mitarbeit/popolupo-u19d-kaderliste`):**
 - **T8.2 (T5.2):** Nachgerechnet. Zwischen Donnerstag (Europapokal) und Dienstag (Pokal) gibt es keinen Tag mit drei Tagen Abstand zu beiden, darum blieb nur der Samstag.
   - Jetzt wie beim DFB: Wer in den fünf Tagen vor einer Pokalrunde im Europapokal spielt, spielt den Pokal einen Tag später (Mittwoch, in Runde 1 Sonntag), mit seinem Gegner (`S.cup.spaet`, Konsistenzprüfung CO1).
