@@ -3955,3 +3955,18 @@ Geprüft wurde bb50d5d..7a55675. Es stürzt nichts ab. Ohne Befund blieben:
 | IK4 | Niedrig: Das ✕ im 💡-Fenster stand als breiter Balken über der Überschrift. | ✅ behoben: Kopfzeile `.phead` wie in jedem Fenster |
 | IK5 | Niedrig: Die schmaleren Knöpfe der Kopfleiste machten die Chips der Statistik größer. | ✅ behoben: nur `.as-kopf>button:not(.tm-chip)` |
 | IK6 | Niedrig: Wer das Europapokalfinale ohne Live-Spiel verlor, sah keine Szene zur Niederlage. | ✅ behoben: Rückspiel und Finale tragen `ko` im Ergebnis |
+
+## IL. Prüfung von Welle 5i des Planers und der IK-Korrekturen (6. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde bb50d5d..eceae04 (Welle 5i) und 7a55675..9b34865. Das zusammengeführte `weiterUI` stimmt: erst `erinnerungen()`, nach `weiter()` dann `ereignisWeiter()`. Es gibt kein neues `Math.random` und keine undefinierten Namen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IL1 | Hoch: Mit Lernstufen (Standard) ließ sich kein Trikotsponsor mehr wählen. „Verhandeln“ war gesperrt, weil Werbeverträge erst ab Stufe 4 frei sind. Schritt 5 der Tour ging nicht. | ✅ behoben: Die Trikotbrust geht wie früher bei `pickSponsor` immer. Im Browser geprüft: verhandelt, unterschrieben, Meldung an die Tour |
+| IL2 | Mittel: Die Laufzeit der Forderung ging nur bis 3 Saisons, der Stadionname läuft 5. Ein Klick verkürzte sie und kostete Geduld. | ✅ behoben: bis `max(3, Laufzeit der Firma)` |
+| IL3 | Mittel: Der Sponsorentag hob das Angebot, aber nicht die laufende Verhandlung. Eine alte Forderung lag danach unter dem neuen Angebot. | ✅ behoben |
+| IL4 | Mittel: Ein Gegenangebot übernahm immer deine Laufzeit, auch ohne Bewegung beim Geld, und lag dann über der Grenze der Firma. | ✅ behoben |
+| IL5 | Mittel: Nach „Weiter“ ging nur das erste dringende Ereignis auf, ein zweites am selben Tag blieb in der Post. | ✅ behoben: `EV_WEITER` bleibt, bis keins mehr neu ist |
+| IL6 | Niedrig: Jedes − / + baute das Verhandlungsfenster neu, der Fokus sprang auf ✕, der Satz wurde nicht vorgelesen. Das Ergebnis des Zielgesprächs hatte keinen Fokus auf „Weiter ▶“. | ✅ behoben: Nur der Inhalt wird getauscht, die Knöpfe haben ids. `fensterInhaltSetzen` fokussiert `#ev-ok`. Im Browser geprüft |
+| IL7 | Niedrig: Die Siegprämie zählte immer zu 35 %, ein Spitzenverein holte darüber fast das Doppelte der Grenze. | ✅ behoben (vorläufig): Siegquote nach Ansehen, mindestens 35 %. `tests/werbung.js` 28 rechnet mit `vhSiegQuote` |
+| IL8 | Niedrig: Reste. „Die Zusage ist eine Schätzung“ ohne Prozente, zwei Aufgaben sagten noch „Kabine“, der Ausflug kostete Geld, ohne den Betrag zu zeigen. | ✅ behoben: Satz weg, „Mannschaft“, Kosten auf dem Bildknopf |

@@ -301,6 +301,30 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 6.12.2026 abends: Welle 5i übernommen, Lauf 42, Prüfung IL, 1. und 3. Liga (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Zusammengeführt:** Welle 5i des Planers (eceae04, Lauf 42). Drei Konflikte, alle von Hand gelöst:
+  - CSS: beide Teile behalten.
+  - Zielgespräch: das Ergebnis als Karte, Fassung des Planers.
+  - `weiterUI`: Fassung des Planers, dazu die Hinweis-Korrektur IK3.
+- **Lauf 42, T42.1 bis T42.3:** im Browser nachgestellt, Antworten oben unter „Antworten zu offenen Funden“.
+  - T42.3 (Neuladen): durch IJ1 schon behoben.
+  - T42.2 (Gleichschritt): Der Test nimmt die Überlastung junger Spieler aus.
+  - T42.1 (Kabinentest): Der Test setzt den Zähler des Konkurrenten zurück.
+- **Prüfung IL, 8 Funde, alle behoben** (Details in `_konsistenzpruefung.md` und K35i §5):
+  - Mit Lernstufen ließ sich kein Trikotsponsor mehr wählen.
+  - Fehler in der Verhandlung: Laufzeit beim Stadionnamen, Sponsorentag, Gegenangebot, Fokus.
+  - Zwei dringende Ereignisse am selben Tag gingen nicht nacheinander auf.
+  - Siegprämie (vorläufig).
+  - Textreste.
+- **1. und 3. Liga spät in der Saison (8.3., gemessen):**
+  - Mannschaft: Die Bildknöpfe stehen in der Kopfzeile neben AUTO. In einer eigenen Reihe schoben sie die Ansicht 68 px über den Rand.
+  - Medien: Das Interview am Spielfeldrand geht über die ganze Breite, die Antworten stehen nebeneinander. Die Exklusivinterviews stehen in einer Zeile, doppelte Gerüchte nur einmal. Vorher 420 px zu hoch, jetzt nur noch 152, solange ein Interview offen ist.
+  - Europapokal: Runden und „Deine Spiele“ im Format des Pokals, zum Aufklappen. Wer weiterkommt, steht fett.
+  - Schmales Fenster: Die Verhandlungstabelle in der Post passt.
+  - Es scrollen nur noch Pokal mit Europapokal (zwei Wettbewerbe), die 3. Liga mit 20 Vereinen (57 px) und Medien mit offenem Interview.
+- **Nicht gelaufen:** Node-Tests. Der Planer sollte `werbung.js`, `kabine.js` und `lizenz.js` laufen lassen.
+
 ### 6.12.2026 mittags: Welle 5g übernommen, Scrollbalken und schmales Fenster, Prüfung IJ (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **Übernommen:** Welle 5g des Planers (bb50d5d, Lauf 41), ohne Konflikt vorgespult. Alle statischen Prüfungen sind grün.
