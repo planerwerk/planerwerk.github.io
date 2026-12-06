@@ -3734,3 +3734,186 @@ Bereich d28cd9e..87070c4. Alle geänderten Zeilen bleiben gültiges JS, kein Tes
 | HZ2 | Niedrig: Die Knöpfe der Lizenzkarte („Später“, „Ansehen“) zeigten „Erledigt: Neue Lizenz“. | ✅ behoben: die Lizenzkarte ist keine Entscheidung |
 | HZ3 | Niedrig: „Alles Freie selbst machen“ verlor den Fokus (der Knopf verschwindet). | ✅ behoben: Fokus auf der Tabelle |
 | HZ4 | Niedrig: Nach „Alles klar“, ✕ und „Später“ stand der Tastaturfokus im Leeren. | ✅ behoben: Fokus auf dem Posteingang oder der Überschrift |
+
+## IA. Prüfung von Lauf 37 (T37.1 bis T37.7) und den Texten W5d7 (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich f3da51a..3aef173. Keine Backslashes verloren (die einzige Zeile mit Backslashes ist korrekt), alle Template-Strings vollständig, `begriffeMarkieren` mit Umlauten, „50+1-Regel“ und Ausschlüssen sauber, keine doppelten Namen, `TF.bez` lässt die Tests Karten finden.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IA1 | Hoch: `ui-zwei-saisons` suchte noch „Teamevent“, `#krsel` als Auswahlliste, `#tribchk` als Häkchen und die Umschulung als Auswahlliste. | ✅ behoben: Knöpfe `#pk-kr-*`, `#pk-um-*`, `#tribchk` per Klick, „Mannschaftsausflug“ |
+| IA2 | Hoch: `tests/karten.js` suchte „Wiederholungstäter“, der Text heißt jetzt „Schon zum N. Mal“. | ✅ behoben |
+| IA3 | Mittel: Die Tour schaltete schon beim Öffnen der Hauptquest weiter, das Zielgespräch ersetzte sie sofort. | ✅ behoben: Schritt 5 zählt, wenn die Hauptquest gesehen und wieder zu ist |
+| IA4 | Niedrig: Nach dem Schließen eines Fensters blieb die Sprechblase versteckt bis zum nächsten Zeichnen. | ✅ behoben: `closeOv` zeichnet die Blase |
+| IA5 | Niedrig: War das Lernziel nicht mehr wählbar, stand „Co-Trainer“ als gewählt da, ein Klick löschte den Fortschritt. | ✅ behoben: aktuelles Lernziel als eigener Knopf, ein gewählter Knopf tut nichts |
+| IA6 | Niedrig: Das ⓘ der Begriffe stand im Text, den der UI-Test vergleicht. | ✅ behoben im Test |
+| IA7 | Niedrig: Reste aus K35d-texte (Saldo im Monatsbericht, „Teamevent“ in Meldung, Lizenztabelle und Karte, „Auflagen“ beim Nachweis). | ✅ behoben |
+
+## IB. Prüfung von Quests, Privatkonto und Zuhause (W5d5 Teil 2 und 2b) (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 3aef173..791d8b7. Ohne Befund: Zufall (eigener Strom), keine doppelten Namen, nichts hängt an `start.js`, keine doppelten Zahlungen, kein Gehalt nach der Entlassung, Abfindung einmal, alte Spielstände.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IB1 | Mittel: Das Juli-Gehalt fehlte, der 1. Juli läuft nicht durch `finanzenTag` (11 statt 12 Gehälter). | ✅ behoben: `finanzenSaisonstart` und `newGame` buchen es |
+| IB2 | Mittel: Nebenquests blieben beim Vereinswechsel (Strafen beim neuen Verein, alte Spieler-ids). | ✅ behoben: `takeJob` leert aktive Quests und das Angebot |
+| IB3 | Mittel: Quests kamen, die nicht mehr zu schaffen waren (Derby schon gespielt, Pokal schon gewonnen, zu wenige Heimspiele), offene Angebote überdauerten die Saison, Angebote hielten 14 statt 7 Tage. | ✅ behoben: `geht` prüft die restlichen Spiele (`nqRest`), Frist muss in die Saison passen, `questSaisonEnde` zum Saisonende, Verfall mit `>=` |
+| IB4 | Mittel: Urlaub, Spende und Elektroauto ließen sich wiederholen und ihre Wirkung sammeln. | ✅ behoben: ein Urlaub je Saison, Spende wirkt einmal je Saison, Elektroauto-Bonus einmal |
+| IB5 | Mittel: Die Lizenz-Erhöhung ging bei der Verlängerung verloren, die bisherigen Tage zählten zum neuen Gehalt. | ✅ behoben: `lizenzGehaltFaktor` in `trainerGehalt`, `gehaltBuchen` vor der Erhöhung |
+| IB6 | Mittel (Test): `tests/karriere.js` rechnete ohne Miete, Test 2 prüfte nichts. | ✅ behoben |
+| IB7 | Niedrig: „Wir wollen feiern“ zählte Siege vor der Annahme. | ✅ behoben |
+| IB8 | Niedrig: „Privatkonto danach“ falsch beim Wechsel nach unten; kein Hinweis bei Minus. | ✅ behoben: Konto plus Erlös minus Preis, Meldung bei Minus |
+| IB9 | Niedrig: Tour-Schritt 5 ließ sich überspringen, wenn die Trainerkarte schon offen war. | ✅ behoben: Merker zuerst zurücksetzen |
+| IB10 | Niedrig: Stellen im Haus ohne id, Trainerkarte verschwieg Quests und Privatkonto. | ✅ behoben |
+
+## IC. Prüfung von Stadion, Halbzeit, Statistik, Gesichtern als Bild und den IB-Korrekturen (3. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Bereich 791d8b7..0923414, dazu b04fc1b und die Gesichter in fbd7a84. Ohne Befund: das gezeichnete Gesicht ist nach dem Umbau gleich, der Schlüssel für echte Spieler stimmt mit `schluessel()` in `gesichter_bauen.py` überein (alle 1008 Datensätze geprüft), der Rückfall endet immer im Grundraster, ids und Dateinamen passen zu `comfy_stapel.py`, kein Spielzufall, keine doppelten Namen, IB-Korrekturen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IC1 | Mittel: Der Merker für den Schlüssel hielt `null` fest, wenn die Liste später kam (der neue Test schlug fehl). | ✅ behoben: Merker gilt nur für dieselbe Liste |
+| IC2 | Mittel: Frauenbilder für Trainer und Stab konnten nie erscheinen, es gab kein Geschlecht im Spiel. | ✅ behoben: 30 % der neuen Stabsleute sind Frauen (fest über hash32, Vorname aus `VORNAMEN_W`, „Co-Trainerin“ und so weiter über `stabRolle`), Wahl „Mann oder Frau“ beim Einstieg (`S.mgrW`). Präsidenten bleiben vorläufig Männer |
+| IC3 | Mittel: Mit Bildern reagierte das eigene Gesicht nur auf Haut und Alter, „Zufall“ änderte nichts. | ✅ behoben: Haarfarbe, Frisur und Bart je Trainerbild (`GS_TR_HAAR`, aus den Prompts) zählen mit, `gs` im Hash |
+| IC4 | Mittel: Bilder zeigten keine Stimmung (`p.laune`). | ✅ behoben: kleines Stimmungsgesicht unten links |
+| IC5 | Mittel: „Einer von uns“ zählte später Hochgeholte nicht. | ✅ behoben |
+| IC6 | Niedrig: „Bleib cool“ kam auch ohne genug Pressekonferenzen. | ✅ behoben: `geht` mit `RPK.budget` |
+| IC7 | Niedrig: Verpasste Quests kamen vor der Prüfung auf Entlassung. | ✅ behoben: danach |
+| IC8 | Niedrig: Statistik blieb auf schmalen Fenstern zweispaltig. | ✅ behoben |
+| IC9 | Niedrig: Masken-ids doppelt, wenn dasselbe Bild zweimal da ist. | ✅ behoben: Zähler je Bild, auch bei Szenen |
+| IC10 | Niedrig: Stadion-Beschriftung mit angenommener Auslastung. | ✅ behoben: nur mit echtem Schnitt |
+| IC11 | Niedrig: Grau fiel auf Hellbraun zurück. | ✅ behoben im Spiel: erst jede Frisur mit derselben Haarfarbe. Vorschlag an Claude: in `gesichter_bauen.py` das Grundraster mit `range(7)`, dann gibt es auch „grau, kurz“ |
+| IC12 | Niedrig: ungenutztes Muster, viele Fan-Kreise bei jedem Zeichnen, Halbzeit überlappt auf schmalen Fenstern. | ✅ behoben: Muster weg, Fans zwischengespeichert, Halbzeit untereinander unter 700 px |
+
+## ID. Prüfung der Szenen, der IC-Korrekturen und des Farbfilters für einfache Bilder (3. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Bereich fbd7a84..dcc9634. Ohne Befund: keine doppelten Namen, kein Spielzufall in Szenen und Gesichtern, `stabNeu` würfelt wie vorher (seed bleibt), die Tastenabfrage greift nur bei offener Szene, Szenen stapeln sich nicht, alte Spielstände, ids und Filter gültig, die Tabelle der Trainerhaare passt zu den Prompts.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| ID1 | Mittel: Beim Anpfiff lief die Uhr unter der Szene weiter (bei „sehr schnell“ fast 30 Minuten). | ✅ behoben: Einlauf und Uhr starten, wenn die Szene zu ist (`danach`) |
+| ID2 | Mittel: Die Szene zur Entlassung kam bei jedem Häkchen „Trainerteam mitnehmen“ wieder. | ✅ behoben: einmal je Tag |
+| ID3 | Mittel: Die Python-Skripte schrieben kein `st`, ihre Streifen wären als einfache Bilder gezeigt worden. | ✅ behoben: beide schreiben `st`; eine Liste ohne `st` gilt als Streifen |
+| ID4 | Mittel (Test): `tests/gesichter-bild.js` erwartete Streifen. | ✅ behoben: einfache Bilder und Streifen getrennt geprüft, Alter ±10 Jahre |
+| ID5 | Niedrig: Zähler in den Masken-ids machten jeden Fensterinhalt „neu“ (Fokus, Flackern, Meldung). | ✅ behoben: Vergleich ohne Zähler (`htmlOhneNr`) |
+| ID6 | Niedrig: Szenen verdeckten Konfetti und die Lampe der Entlassung. | ✅ behoben: sie kommen nach der Szene |
+| ID7 | Niedrig: verlorene Relegation ohne Abstiegsszene, Rückspiel nach Einzelergebnis. | ✅ behoben |
+| ID8 | Niedrig: Fokus nach der Szene weg. | ✅ behoben: kommt zurück |
+| ID9 | Niedrig: Fehler in Szenen hätten Konferenz oder Live-Spiel ohne „Weiter“ gelassen. | ✅ behoben: Szenen fangen jeden Fehler ab, neuer Job zeigt die Szene am Ende |
+| ID10 | Niedrig: Szenen liefen im Simulator, Playwright hätte auf das Vollbild gewartet. | ✅ behoben: nur im echten Browser und nicht unter Testautomatik |
+| ID11 | Niedrig: Die Farbmaske fing auch Rot, Blau und Lippen. | ✅ behoben: rot und blau müssen beide über grün liegen, auch in den Python-Skripten |
+| ID12 | Niedrig: Reste beim Stab (Texte, Cheftrainerin mit Männergesicht, Bart bei Frauen). | ✅ behoben |
+| ID13 | Niedrig: Auswärtsspiel ohne Szene. | ✅ behoben: Heimspiel Stadion, auswärts der Bus |
+| ID14 | Niedrig: Rückfall mit gleicher Haarfarbe alphabetisch (Afro vor kurz). | ✅ behoben: nach Nähe der Frisur |
+| ID15 | Niedrig: Kommentar in regeln.js an falscher Zeile, `w:0` gespeichert. | ✅ behoben |
+
+## IE. Prüfung von UI-Test, ID-Korrekturen und Szenen-Wetter (3. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde cc7bb96..82a4a66. Ohne Befund blieben:
+- ID1: Das Live-Spiel wartet auf die Szene.
+- ID2 und ID6: Entlassung einmal je Tag, Konfetti danach.
+- Die Farbmaske aus zwei Kanälen und `htmlOhneNr`.
+- `szeneWetter`: kein Absturz in Sommerpause, Saisonende, nach Entlassung oder mit alten Spielständen, kein Spielzufall.
+- Die Trainingsauftakt-Szene: nur beim Überschreiten des Tages.
+- `stabNeu` würfelt wie vorher. Die Texte für Frauen stimmen.
+- Alle 506 Bilder in der Liste sind da. Die Tests passen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IE1 | **Hoch:** `karteChef` nutzte `R0`, das es nur in `karteStab` gibt. Mit nur noch einem Co-Trainer stürzte „Ziehen lassen“ ab (auch die Automatik beim Anpfiff). Die ID12-Korrektur hatte das eingebaut. | ✅ behoben: Name der Rolle aus `RST`. Test K16g ergänzt (nur ein Co-Trainer), im Browser geprüft |
+| IE2 | Mittel: In der Konferenz zeigte die Szene zum Abpfiff das Ergebnis des Einzelspiels, nicht das Gesamtergebnis oder das Elfmeterschießen. | ✅ behoben: Hinspiel (`agg`) im Ergebnis, Rechnung wie im Live-Spiel. Testspiele ohne Szene |
+| IE3 | Niedrig: Nach dem Eintragen des Ergebnisses (Pokal, Europapokal) wechselte das Wetter von Flutlicht auf Tag. | ✅ behoben: Anstoßzeit aus dem letzten Spieltag (`LAST`) |
+| IE4 | Niedrig: Bei Regen oder Dämmerung zeigte der Anpfiff zu Hause das sonnige Stadion. | ✅ behoben: Fan-Choreo im passenden Wetter |
+| IE5 | Niedrig: Nach der Szene ging der Fokus hinter ein inzwischen geöffnetes Fenster. | ✅ behoben: Er geht nur zurück, wenn er noch in der Szene war |
+| IE6 | Niedrig: `szenen_webp.py` hätte den Panorama-Streifen als einfaches Bild gelesen. | ✅ behoben: gleiche Prüfung wie `bilderliste.pl` |
+| IE7 | Niedrig: Unter Playwright fehlten auch die Kopfbilder, die UI-Tests sahen sie nie. | ✅ behoben: Testautomatik schaltet nur die Vollbilder ab |
+
+## IF. Prüfung von Videos, Lauf 38 und Welle 5e (4. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde ebf06a9..7a782bc. Ohne Befund blieben:
+- `t` ist überall definiert, wo es gebraucht wird (Kapitän, Bauantrag, Kauf).
+- Es gibt keine doppelten Namen.
+- In den Node-Tests steigt `wahlAufbauen` früh aus. `haltGrund(naechsterHalt())` ist in allen Phasen sicher.
+- Kein Test hängt an „Tag beenden“, „Ziel:“, „Mio €“ mit normalem Leerzeichen oder an der Reihenfolge der Knöpfe.
+- `selectOption` geht weiter auf die unsichtbare Liste, und `ui-lernstufen` findet „C-Lizenz“ in der Meldung.
+- Der Clip zur Entlassung ist da.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IF1 | **Hoch:** Die Klasse `.wahl` gab es schon (Auswahl in der Aufstellung, Knöpfe der Sommerpause). Die neuen Regeln nahmen der gewählten Zeile das Raster. | ✅ behoben: Das Bauteil heißt jetzt `wahl-feld` |
+| IF2 | Mittel: Bei Feldern in einem `<label>` war der neue Knopf „−“ das Ziel des Labels. Ein Klick auf „Lautstärke“ senkte die Lautstärke, und `#ask`, `#fee` und `#bonus` hatten keinen Namen. | ✅ behoben: Das Label zeigt per `for` auf das Feld (bei Bedarf mit erzeugter id) |
+| IF3 | Mittel: Der Name einer Liste im Label enthielt alle Möglichkeiten („Elfmeter 1 automatischMax …“). | ✅ behoben: `wahlName` liest das Label ohne Listen, Ausgaben und Knöpfe |
+| IF4 | Mittel: Nach einer Wahl in einem Fenster, das sich neu zeichnet (Schützen), ging der Fokus auf das Fenster. Beim Preis mit − und + ging er auf die Seite. | ✅ behoben: Feste ids an den erzeugten Knöpfen. `fensterInhaltSetzen` lässt einen Fokus im Fenster stehen. `WAHL_FOKUS` merkt sich den Bereich (Fenster oder Seite) |
+| IF5 | Mittel: In der Sommerpause zeigte „Weiter“ ein Ziel nach 7 Tagen, der Sprung ging aber bis zum Auftakt. Saisonende und neue Saison hatten keinen Grund. | ✅ behoben: `naechsterHalt` sucht im Sommer bis zum Ende, Grund „🏁 Saisonende“ oder „📅 Neue Saison“ |
+| IF6 | Mittel: „🗑 Gelesene löschen“ leerte auch die Zeitung und die Post im Büro. | ✅ behoben: Löschen markiert nur (`weg`), Post und Büro blenden es aus, die Zeitung liest weiter alles. Der Fokus geht auf das nächste 🗑 ohne Sprung |
+| IF7 | Niedrig: R1 fehlte noch bei Zur Spielerkarte, Rücktritt, Lizenzkarte, Pressekonferenz, Neues Spiel und „Trotzdem weiter“. | ✅ behoben |
+| IF8 | Niedrig: Die neue Regel für die Zahl an der Post wirkte nicht (gleicher Selektor davor). | ✅ behoben: `header .ecke …` |
+| IF9 | Niedrig: Wegen „🎯 Platz 13.“ wanderte der Satz in der Vorbereitung nicht mehr ins ⓘ. | ✅ behoben: „🎯 Platz 13 (Saisonziel).“ |
+| IF10 | Niedrig: ◀ und ▶ übersprangen gesperrte Möglichkeiten nicht. Ohne Kapitän galt der Platzhalter als „geändert“. | ✅ behoben |
+
+Im Browser geprüft (jslauf):
+- Die Aufstellungszeile behält ihr Raster.
+- Beim Preis mit + bleibt der Fokus auf dem Knopf.
+- Ein Klick auf das Label „Lautstärke“ ändert nichts.
+- Der Name der Liste ist „Laufzeit“.
+- Bei den Schützen bleibt der Fokus auf ▶ im Fenster.
+- Die Zeitung bleibt nach dem Löschen, das nächste 🗑 bekommt den Fokus.
+
+**Node-Tests sind nicht gelaufen.**
+
+## IG. Prüfung von Welle 5f (5. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 5a9c3fd..a00fbb8. Ohne Befund blieben:
+- Altersstufen, Hautstufen (`EIN_HAUT` passt zu `GS_HAUT`), Würfel und `p.bild` in `gesichtAlsBild`; alte Spielstände ohne `S.mgrBild`.
+- Präsident: Fokus und Esc.
+- Schritt 3b der Tour: Die Bank steht in `.as-liste`, Ziehen und Ablegen wird nicht gesperrt.
+- Die Wächter für Node in `tour.js`, `hilfen.js` und `lizenz.js`. Es gibt keine doppelten Namen.
+- `lizenzName` mit „Teamleiterin“ und `mitVerein` mit `esc()` in HTML.
+- `art` und `dat` der deutschen Vereine.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IG1 | **Hoch:** Mit Lernstufen (Standard) ist die Kachel Sponsoren gesperrt. Die Tour zeigte darauf und sperrte jeden anderen Klick. Nur ✕ half. | ✅ behoben: Ist die Kachel gesperrt, führt die Tour über die Post im Kopf zur Karte „Trikotsponsor wählen“ (`.sp-wahl`) |
+| IG2 | Mittel: Unter 900 px ist die Schnellwahl ausgeblendet. Ziel mit Größe 0, Scheinwerfer bei 0,0, alle Klicks gesperrt. | ✅ behoben: Ausgeblendete Ziele zählen nicht, und Aufstellung und Sponsoren gehen dann über die Kachel im Büro (`tourZumBuero`) |
+| IG3 | Niedrig: Einspaltig (unter 900 px) hatte die Karte des Vereins keine Höhe. | ✅ behoben: `.ein-vrechts{min-height:330px}` |
+| IG4 | Niedrig: „wechselt zu …“ mit `wechselZiel` an vier Stellen ohne Artikel. | ✅ behoben: `wechselZu` („zum VfL“, „ins Ausland“) |
+| IG5 | Niedrig: „✓ Gut!“ lief, während das Ergebnisfenster offen war, und war so nie zu sehen. | ✅ behoben: Die Zeit läuft erst, wenn kein Fenster mehr darüber liegt (`tourGutUhr`) |
+| IG6 | Niedrig: Nach dem Laden stand die Tour im Büro ohne Ziel. Alte Spielstände hatten die alte Nummerierung. | ✅ behoben: `tourNachLaden` beginnt den Schritt neu. `S.tour.v` beendet Touren der alten Fassung |
+| IG7 | Niedrig: Die Faustregel für Vereine aus dem Ausland lag oft daneben („beim AS Rom“, „bei OSC Lille“). | ✅ behoben: weitere Kürzel und Endungen. Alle Vereine aus `daten/ausland.js` sind durchgesehen |
+
+Im Browser geprüft (jslauf):
+- Die Tour läuft mit und ohne Lernstufen bis zu „👉 Klick auf Weiter“. Mit Lernstufen geht sie über die Post.
+- „✓ Gut!“ erscheint nach dem Schließen des Ergebnisfensters.
+- Die Vereinskarte ist bei 390 px 330 px hoch.
+
+## IH. Prüfung der Nachträge zu Welle 5f und der IG-Korrekturen (5. Dezember 2026, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde a00fbb8..9ca190f. Es gab keinen Fund mit hoher oder mittlerer Schwere. Ohne Befund blieben:
+- Die Uhr für „✓ Gut!“: höchstens ein Zeitgeber, kein doppelter Schritt, sicher bei ✕ und beim Tageswechsel.
+- Der Sponsor über die Post und das Ergebnisfenster. Alte Touren enden.
+- Der Test-Simulator, die Artikel aller Vereine aus dem Ausland, die Sätze der Zeitung, das CSS.
+- Wächter und Zeitgrenzen in `ui-zwei-saisons`.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IH1 | Niedrig: Die Meldung zum Transferfenster sagte noch „wechselt wie vereinbart zu VfL Wolfsburg“. | ✅ behoben: `wechselZu` |
+| IH2 | Niedrig: Schritt 1 der Tour (Kader) hatte unter 900 px kein Ziel. | ✅ behoben: `tourZumBuero('kader')` |
+| IH3 | Niedrig: Nach dem Laden über Code oder Datei begann die Tour ihren Schritt nicht neu. | ✅ behoben: `spielstandUebernehmen` ruft `tourNachLaden` |
+| IH4 | Niedrig (noch nicht zu sehen): „Der Hallescher FC“ und „den Hallescher FC“. | ✅ behoben: `nom` in `daten/vereine.js`, im Akkusativ gilt `dat` |
+
+## II. Prüfung von Vorschlägen im Vertrag, Spielersuche, Titelmusik, Taktiktafel und den IH-Korrekturen (5. Dezember 2026 nachts, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 9ca190f..61edd6f. Nichts stürzt ab, und die Node-Tests sind nicht betroffen. Ohne Befund blieben:
+- Es gibt keine doppelten Namen.
+- Die Musik spielt nicht im Spiel und nicht unter dem Intro. Sie startet nicht bei jedem Zeichnen neu, und jeder Oszillator wird gestoppt.
+- Die Laufzeit 3 ist ohne Abschlag. Die Tests setzen `ext` und `yrs` selbst.
+- In der Suche steht kein Spieler doppelt, und „Vertrag bis“ stimmt auch im Ausland.
+- Die Tafel nimmt keine Klicks und keine Zelle weg.
+- Die IH-Korrekturen stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| II1 | Mittel: Die Suche zeigte bei fremden Spielern den echten Marktwert (aus der wahren Stärke), die Spielerkarte zeigt die Schätzung. | ✅ behoben: `≈ wertSicht(p)`, nur bei eigenen `value(p)` |
+| II2 | Mittel: Die Stärke je Reihe lag über dem rechten Spieler (4 oder 5 in einer Reihe) und nahm dort auch das Ablegen weg. | ✅ behoben: eigener Rand rechts im Spielfeld |
+| II3 | Niedrig: Lautstärke von 0 hochgezogen: Die Titelmusik begann nicht. | ✅ behoben |
+| II4 | Niedrig: Die Zahl der Treffer wurde mit jeder Eingabe neu eingefügt, darum lasen Screenreader sie nicht vor. | ✅ behoben: `aria-live` am festen `#ps_erg` |

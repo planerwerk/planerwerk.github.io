@@ -27,6 +27,12 @@ out.gesicht=await pg.evaluate(()=>{const H=AUSSEHEN.haut.length,R={},info=Object
     bilderJeGeschlechtUndAlter:GESICHTER.tr.filter(e=>e[1]==='m'&&e[2]===55).length,hautstufenDerBilder:[...new Set(GESICHTER.tr.map(e=>e[3]))].length};
   R.fallDesNutzers={mann60_ton4:bild(0,{alter:60,haut:3,haar:7,fr:3,bart:0}),mann60_ton5:bild(0,{alter:60,haut:4,haar:7,fr:3,bart:0})};
   return R;});
+// A2 (popolupo, W5f1, 5.12.2026): Teil A misst weiter gesichtTrainerId (Gesichter der Computer-Trainer). Die Wahl im Einstieg geht seit W5f1 über einBilder:
+// passen Altersstufe und Haut zum Bild, ändert jeder Schritt beim Hautton das Bild?
+out.gesichtBilder=await pg.evaluate(()=>{if(typeof einBilder!=='function')return null;const info=Object.fromEntries(GESICHTER.tr.map(e=>[e[0],e])),R={};
+  for(const w of [0,1]){EIN.w=w;let n=0,falsch=0,hs=0,hg=0,min=99;for(let alter=30;alter<=65;alter+=5)for(let h=0;h<5;h++){EIN.aus={alter,h};const L=einBilder();min=Math.min(min,L.length);
+    for(let j=0;j<L.length;j++){EIN.bildNr=j;const id=einBild(),e=info[id];n++;if(e[1]!==(w?'w':'m')||e[2]!==einStufe(alter)||e[3]!==h+1)falsch++;if(h<4){hs++;EIN.aus={alter,h:h+1};if(einBild()===id)hg++;EIN.aus={alter,h};}}}
+    R[w?'frau':'mann']={wahlen:n,bildPasstNicht:falsch,hautSchritte:hs,hautSchrittOhneWirkung:hg,mindestensBilderJeWahl:min};}EIN.aus=null;EIN.bildNr=0;EIN.w=0;return R;});
 // Wahl im Einstieg: steht „Ton 4“ als Text da, bietet die Frau einen Bart an?
 out.gesichtWahl=await pg.evaluate(async()=>{const r={};EIN.w=0;einstieg(2);await new Promise(f=>setTimeout(f,200));
   r.tonAlsText=/Ton \d/.test(document.body.innerText);EIN.w=1;einstiegZeigen();await new Promise(f=>setTimeout(f,200));
@@ -54,7 +60,8 @@ out.begruessung=await pg.evaluate(()=>{const art=n=>{const t=n.replace(/^1\.\s*/
     if(/^(TSG|SG|SpVgg|SGS)\b/.test(t))return'bei der';
     if(/^(FC|SV|SC|VfL|VfB|VfR|TSV|FSV|SSV|BV|MSV|KFC|SSC|FV|BSV|TuS|SpVg|KSV|HSV)\b/.test(t)||/[a-zäöü]er (SV|SC|FC|FV|BC|TV)\b/.test(n))return'beim';return'bei';};
   const L=VEREINE.map(c=>[c.name,art(c.name)]),falsch=L.filter(x=>x[1]!=='bei');
-  return{vereine:L.length,brauchenBeimOderBeiDer:falsch.length,beispiele:falsch.slice(0,12).map(x=>`${x[1]} ${x[0]}`),code:'start.js: `Willkommen bei ${myT().name}` für alle Vereine'};});
+  return{vereine:L.length,brauchenBeimOderBeiDer:falsch.length,beispiele:falsch.slice(0,12).map(x=>`${x[1]} ${x[0]}`),code:'start.js: `Willkommen bei ${myT().name}` für alle Vereine',
+    jetzt:typeof mitVerein==='function'?{abweichend:L.filter(x=>!mitVerein('bei',x[0]).startsWith(x[1]+' ')).map(x=>mitVerein('bei',x[0])),beispiele:L.slice(0,8).map(x=>mitVerein('bei',x[0]))}:null};}); /* jetzt (popolupo, W5f5): was mitVerein daraus macht */
 
 // D. und E. Begrüßungsfenster und Tour in einem gestarteten Spiel (wie _design-audit.js: VfL Wolfsburg, erste Lizenz)
 await pg.evaluate(()=>{buildWorld(2911);S.my=S.teams.find(t=>/Wolfsburg/.test(t.name)).id;S.mgr='Test Person';setTarget();sponsOffers();S.lineup=bestXI(S.my,myT().form);
@@ -64,14 +71,16 @@ out.tour=await pg.evaluate(async()=>{const z=ms=>new Promise(f=>setTimeout(f,ms)
   const dlg=()=>{const d=document.querySelector('.ev-dlg');return!!(d&&d.getBoundingClientRect().height>20);},rest=()=>{const g=document.querySelector('.tut-spot,.tour-dim,.tour-schleier');return!!g;};
   const r={schritte:[]};tourStarten();await z(250);
   r.schritte.push({i:S.tour.i,blase:blase(),restAbgedunkelt:rest(),knoepfe:[...document.querySelectorAll('#tour button')].map(x=>x.innerText.trim())});
-  const klick=async()=>{const e=document.querySelector('.tour-ziel');if(e){e.click();}await z(300);return!!e;};
+  const warte=typeof TOUR_GUT_MS==='number'?TOUR_GUT_MS+300:300; /* nach jedem Schritt steht 1 s „✓ Gut!“ (K35f §3.5, W5f3) */
+  const klick=async()=>{const e=document.querySelector('.tour-ziel');if(e){e.click();}await z(warte);return!!e;};
   r.schritte[0].zielGeklickt=await klick();r.schritte.push({i:S.tour.i,tab:TAB,blase:blase()});
   r.schritte[1].zielGeklickt=await klick();r.schritte.push({i:S.tour.i,tab:TAB,blase:blase()});
   // Schritt 3: Ziel ist die Kachel Aufstellung; nach dem Klick bleibt der Text gleich?
   const vorText=blase();r.schritte[2].zielGeklickt=await klick();r.nachKlickAufstellung={i:S.tour.i,tab:TAB,blase:blase(),textGleich:blase()===vorText,zielJetzt:(document.querySelector('.tour-ziel')||{}).className||null};
   // Ein Tausch in der Aufstellung (so ruft es auch Ziehen und Ablegen auf): öffnet sich der Sponsor mitten in der Aufstellung?
-  const xi=myXI(),bank=squad(S.my).find(p=>!xi.includes(p.id)&&p.pos!=='TW');setSlot(5,bank.id);await z(300);
-  r.nachTausch={i:S.tour.i,tab:TAB,sponsorFensterOffen:dlg(),blase:blase()};return r;});
+  if(r.nachKlickAufstellung.i===3)r.schritt3b={blase:blase(),ziel:(document.querySelector('.tour-ziel')||{}).className||null,restAbgedunkelt:rest()}; /* seit W5f3 zwei Schritte: 3a Kachel, 3b Tausch */
+  const xi=myXI(),bank=squad(S.my).find(p=>!xi.includes(p.id)&&p.pos!=='TW');setSlot(5,bank.id);await z(warte);
+  r.nachTausch={i:S.tour.i,tab:TAB,sponsorFensterOffen:dlg(),blase:blase(),ziele:document.querySelectorAll('.tour-ziel').length,restAbgedunkelt:rest()};return r;});
 await pg.screenshot({path:O+'/tour_nach_tausch.png'});
 // Begrüßungsfenster: gibt es „Später reden“?
 out.praesident=await pg.evaluate(()=>{for(let i=0;i<10;i++){try{closeOv();}catch(e){}}try{if(typeof begruessungZeigen==='function')begruessungZeigen();else if(typeof ereignisOeffnen==='function')ereignisOeffnen('begruessung');}catch(e){return{fehler:String(e).slice(0,100)};}

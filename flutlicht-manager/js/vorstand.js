@@ -112,12 +112,12 @@ function zgTiefChance(n){const Z=RV.zielgespraech.tief,e=praesident(myT()).ehrge
 const zgZielGrenze=(lg,z)=>clamp(z,lg>=2?RV.ziel.unterhalbMindestens:1,RV.ziel.schlechtester[lg]||z);
 // d = 0: Vorschlag annehmen, d < 0: hochpokern um −d Plätze, d > 0: tiefstapeln um d Plätze. Gezählt werden die Plätze nach der Grenze (CX4).
 function zielVerhandeln(d){if(!darf('zielgespraech')||!zgOffen())return;const z=S.zg,Z=RV.zielgespraech,t=myT();if(Math.abs(d)>Z.maxPlaetze)return;
-  if(!d){z.fertig=1;news(`Zielgespräch: Du nimmst das Ziel des Vorstands an (${targetText(t.lg,S.target)}).`,'');save();render();return;}
+  if(!d){z.fertig=1;news(`Zielgespräch: Du nimmst das Ziel des Vorstands an (${zielPlatz(S.target)}).`,'');save();render();return;}
   const neu=zgZielGrenze(t.lg,S.target+d),n=Math.abs(neu-S.target);if(!n){toast('Weiter geht es in diese Richtung nicht.');return;}
-  if(d<0){z.stufe=neu-z.vorschlag;S.target=neu;z.fertig=1;news(`Zielgespräch: Du versprichst mehr (${targetText(t.lg,neu)}). Der Vorstand gibt ${Math.round((zgBudgetFaktor()/bgFaktor()-1)*100)} % mehr Transferbudget frei und erwartet, dass du lieferst.`,'good');}
+  if(d<0){z.stufe=neu-z.vorschlag;S.target=neu;z.fertig=1;news(`Zielgespräch: Du versprichst mehr (${zielPlatz(neu)}). Der Vorstand gibt ${Math.round((zgBudgetFaktor()/bgFaktor()-1)*100)} % mehr Transferbudget frei und erwartet, dass du lieferst.`,'good');}
   else if(mitStrom(strom('zielgespraech',S.season,S.my),()=>R())<zgTiefChance(n)){z.stufe=neu-z.vorschlag;S.target=neu;z.fertig=1;
-    news(`Zielgespräch: Der Vorstand lässt sich herunterhandeln (${targetText(t.lg,neu)}). Dafür gibt er ${Math.round((1-zgBudgetFaktor()/bgFaktor())*100)} % weniger Transferbudget frei.`,'');}
-  else{z.fertig=1;z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Vorstand lässt nicht mit sich handeln. Das Ziel bleibt (${targetText(t.lg,S.target)}), die Stimmung ist etwas abgekühlt.`,'bad');}
+    news(`Zielgespräch: Der Vorstand lässt sich herunterhandeln (${zielPlatz(neu)}). Dafür gibt er ${Math.round((1-zgBudgetFaktor()/bgFaktor())*100)} % weniger Transferbudget frei.`,'');}
+  else{z.fertig=1;z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Vorstand lässt nicht mit sich handeln. Das Ziel bleibt (${zielPlatz(S.target)}), die Stimmung ist etwas abgekühlt.`,'bad');}
   save();render();}
 // Kauf über dem Transferbudget (aktionen.js, vor der Zahlung): der Vorstand ist verstimmt, Vertrauen je angefangene 10 % der Ablöse über dem Budget
 function zgUeberBudget(fee){const Z=RV.zielgespraech,b=transferBudget(myT());if(!(fee>b))return;const k=Math.ceil((fee-b)/fee*10);
@@ -152,7 +152,7 @@ function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgV
     else{z.ziel=zgZielGrenze(t.lg,z.ziel-1);z.laune=clamp(z.laune+0.3,-1,1);z.satz=`Das gefällt mir! Dann gilt ${targetText(t.lg,z.ziel)}. Dafür gebe ich mehr Geld für Transfers frei, aus den Rücklagen.`;}}
   else if(art==='weniger'){if(!zgGeht(z,t.lg,1)){z.geduld--;nein=true;z.satz='Weiter runter gehe ich nicht.';}
     else{const neu=zgZielGrenze(t.lg,z.ziel+1),n=neu-z.vorschlag;
-      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;}
+      if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=n===0?`Gut, dann bleibt es bei meinem Vorschlag: ${targetText(t.lg,neu)}.`:n<0?`Na gut, dann gilt ${targetText(t.lg,neu)}. Etwas mehr Geld als vorgeschlagen gibt es trotzdem.`:`Na gut, dann gilt ${targetText(t.lg,neu)}. Aber dann gibt es weniger Geld für Transfers.`;} /* der Satz bezieht sich auf den Vorschlag (Lauf 37, T37.4) */
       else{z.geduld-=2;nein=true;z.laune=clamp(z.laune-0.45,-1,1);z.satz='Nein, darüber verhandle ich nicht.';}}}
   if(z.geduld<=0){zgAbschluss(nein?'genug':'ja');return;}
   if(z.runde>=3)z.satz=`${z.satz||''} Das ist mein letztes Wort.`.trim();
@@ -171,7 +171,7 @@ function zielgespraechKarte(){if(!zgOffen())return'';const z=zgVorbereiten(),t=m
   const sagt=z.satz||`Ich schlage vor: ${targetText(t.lg,z.ziel)}. Was meinen Sie?`;
   return`<div class="card zg"><h3 class="zg-titel">Zielgespräch</h3><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">„${esc(sagt)}“</p>
     <div class="zg-geduld" role="img" aria-label="Geduld des Vorstands: ${z.geduld} von ${ZG_GEDULD}"><span>Geduld</span>${[...Array(ZG_GEDULD)].map((_,i)=>`<i class="${i<z.geduld?'an':''}"></i>`).join('')}</div></div></div>
-    ${fr?`<div class="zg-knoepfe"><button class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button>${!letzt&&zgGeht(z,t.lg,-1)?`<button onclick="zgAntwort('mehr')" title="Mehr Geld für Transfers und mehr Ruf, wenn du lieferst. Das Ziel gilt dann aber.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button onclick="zgAntwort('weniger')" title="Weniger Druck, aber weniger Geld. Er sagt nicht immer ja.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}</div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`}
+    ${fr?`<div class="zg-knoepfe">${!letzt&&zgGeht(z,t.lg,-1)?`<button onclick="zgAntwort('mehr')" title="Mehr Geld für Transfers und mehr Ruf, wenn du lieferst. Das Ziel gilt dann aber.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button onclick="zgAntwort('weniger')" title="Weniger Druck, aber weniger Geld. Er sagt nicht immer ja.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}<button class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button></div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`}
     ${nebenzielTauschText()}</div>`;}
 // Nebenziel tauschen (U12p): je Nebenziel ein Knopf, solange noch nicht getauscht und ein anderes möglich ist; ohne Prozente (Leitlinie 12)
 function nebenzielTauschText(){const z=meinZg(),l=meineZiele();if(!z||z.nt||!l.length)return'';const m=nebenzieleMoeglich();if(!m.moegl.some(k=>!l.some(x=>x.k===k)))return'';
@@ -211,10 +211,10 @@ function zwischenbilanzKarte(){if(!zbAntragOffen())return'';const Z=RV.zwischenb
 
 // ---------- Rücktritt (K28 §5.3, §5.7, U12b, Bereich ruecktritt) ----------
 function ruecktrittFragen(){if(!darf('ruecktritt'))return;if(S.fired||S.phase!=='play'){toast('Zurücktreten geht nur während der Saison.');return;}
-  ov(`<h2>Zurücktreten?</h2><p>Du verlässt ${esc(myT().name)} sofort. Dein Ruf als Trainer sinkt um ${-RV.ruf.ruecktritt} (bei einer Entlassung wären es ${-RV.ruf.entlassung}). Danach bekommst du Jobangebote nach deinem Ruf.</p>
-    <div class="row"><button class="go" onclick="ruecktritt()">Ja, zurücktreten</button><button onclick="closeOv()">Abbrechen</button></div>`);}
+  ov(`<h2>Zurücktreten?</h2><p>Du verlässt ${esc(myT().name)} sofort. Dein Ruf als ${trainerIn('Trainer')} sinkt um ${-RV.ruf.ruecktritt} (bei einer Entlassung wären es ${-RV.ruf.entlassung}). Danach bekommst du Jobangebote nach deinem Ruf.</p>
+    <div class="row zg-knoepfe"><button onclick="closeOv()">Abbrechen</button><button class="go" onclick="ruecktritt()">Ja, zurücktreten</button></div>`);}
 function ruecktritt(){if(!darf('ruecktritt')||S.fired||S.phase!=='play')return;trainerVertragEnde(false);S.fired=1;S.ruecktritt=1;S.ult=null;rufAendern(RV.ruf.ruecktritt);
-  news(`Du trittst bei ${myT().name} zurück.`,'bad');mkJobs();closeOv();save();render();showFired();}
+  news(`Du trittst ${mitVerein('bei',myT().name)} zurück.`,'bad');mkJobs();closeOv();save();render();showFired();}
 
 // ---------- Ruf als Trainer (K28 §5.4) ----------
 const ruf=()=>S.ruf==null?RV.ruf.start:S.ruf;
@@ -231,7 +231,9 @@ function rufSaison(sm){const F=RV.ruf,me=S.my,soll=zgRufSoll(sm.target);let d=(F
 // S.tvt = {tid, bis (letzte Saison des Vertrags), geh (Gehalt je Saison), lg (Liga für die Ligaklausel), ab (Tag der Saison, bis zu dem das Gehalt schon in der Karriere steht)}.
 // Nur Statistik, es fließt kein Geld (vorläufig, K28 §5.5): Das Gehalt steht je Station in statS().st (geh, verd verdient, abf Abfindung) und je Saison in S.hist (geh). Ohne Zufall.
 function trainerGehalt(tid){const V=RV.vertrag,t=S.teams[tid];if(!t)return 0;
-  const g=V.basis*(V.liga[t.lg]||V.liga[3])*Math.exp(V.steigung*(t.rep-V.mitte))*Math.max(0,1+V.jeRuf*(ruf()-RV.ruf.start));return Math.max(V.runden,Math.round(g/V.runden)*V.runden);}
+  const g=V.basis*(V.liga[t.lg]||V.liga[3])*Math.exp(V.steigung*(t.rep-V.mitte))*Math.max(0,1+V.jeRuf*(ruf()-RV.ruf.start))*lizenzGehaltFaktor();return Math.max(V.runden,Math.round(g/V.runden)*V.runden);}
+// Mehr Gehalt mit jeder Lizenz (K35d-karriere §3.1), auch bei Verlängerung und neuem Vertrag (Prüfung IB5); ohne Lernstufen 1
+const lizenzGehaltFaktor=()=>S&&S.lizenz&&S.lizenz.an&&typeof RKR!=='undefined'?Math.pow(1+RKR.privat.lizenzPlus,Math.max(0,(S.lizenz.stufe||1)-1)):1;
 function vertragLaufzeit(tid){const L=RV.vertrag.laufzeit,F=RV.ruf,g=praesident(S.teams[tid]).geduld;return g<=F.ungeduldig?L.ungeduldig:g>=F.geduldig?L.geduldig:L.mittel;}
 // Neuer Vertrag (Spielbeginn, saison.js takeJob, alter Spielstand): nach dem Saisonende oder ab dem Winter zählt die laufende Saison nicht mit
 function vertragNeu(tid){const V=RV.vertrag,spiel=S.phase==='play',zaehlt=spiel&&S.tag<V.winterAb;
@@ -246,12 +248,12 @@ function gehaltBuchen(bis){const v=trainerVertrag(),a=offeneStation(),d=Math.max
 function trainerAbfindung(){const V=RV.vertrag,v=trainerVertrag(),rest=Math.max(0,v.bis-S.season)+(S.phase==='play'?Math.max(0,1-S.tag/V.saisonTage):0);return Math.round(v.geh*rest*V.abfindung/V.runden)*V.runden;}
 // Entlassung und Rücktritt (vor S.fired): Gehalt bis heute, nach dem Saisonende bis zum Ende der Saison; bei einer Entlassung die Abfindung. vertragEnde gibt es für Spieler (vertraege.js, DN2)
 function trainerVertragEnde(entlassung){gehaltBuchen(S.phase==='play'?S.tag:RV.vertrag.saisonTage);if(!entlassung)return;const b=trainerAbfindung(),a=offeneStation();
-  if(a&&b){a.abf=b;news(`Abfindung laut Vertrag: ${fmt(b)}.`);}}
+  if(a&&b){a.abf=b;news(`Abfindung laut Vertrag: ${fmt(b)}.`);}if(b&&typeof privatBuchen==='function')privatBuchen(Math.round(b*RKR.privat.netto/100)*100,'Abfindung');} /* netto aufs Privatkonto (K35d-karriere §4) */
 // Saisonende (saison.js seasonEndLauf, nach der Prüfung auf Entlassung): Gehalt der Saison, dann verlängert der Vorstand einen auslaufenden Vertrag.
 // Entlassen: Gehalt und Abfindung stehen schon (trainerVertragEnde), nur die Saisonzeile bekommt das Gehalt.
 function vertragSaisonende(){const V=RV.vertrag,h=S.hist[S.hist.length-1],v=trainerVertrag();if(h&&h.s===S.season)h.geh=v.geh;if(S.fired)return;gehaltBuchen(V.saisonTage);if(v.bis>S.season)return;
   if(S.trust>V.verlaengernAb){v.bis=S.season+V.verlaengern;v.geh=trainerGehalt(S.my);v.lg=myT().lg;stationVertrag();news(`Der Vorstand verlängert deinen Vertrag bis ${stSaison(v.bis)}, Gehalt ${fmt(v.geh)} je Saison.`,'good');}
-  else{v.bis=S.season+V.bewaehrung;news(`Der Vorstand verlängert deinen Vertrag nur um ${V.bewaehrung===1?'eine Saison':V.bewaehrung+' Saisons'}, zum alten Gehalt. Eine Bewährung.`,'bad');}}
+  else{v.bis=S.season+V.bewaehrung;news(`Der Vorstand verlängert deinen Vertrag nur um ${V.bewaehrung===1?'eine Saison':V.bewaehrung+' Saisons'}, zum alten Gehalt. Du musst dich erst bewähren.`,'bad');}}
 // Saisonwechsel (saison.js newSeasonLauf, nach Auf- und Abstieg): Ligaklausel, das Gehalt zählt ab dem 1. Juli
 function vertragNeueSaison(){if(S.fired)return;const V=RV.vertrag,v=trainerVertrag(),lg=myT().lg;v.ab=0;if(v.lg===lg)return;
   const f=(V.liga[lg]||V.liga[3])/(V.liga[v.lg]||V.liga[3]);v.geh=Math.max(V.runden,Math.round(v.geh*f/V.runden)*V.runden);v.lg=lg;stationVertrag();

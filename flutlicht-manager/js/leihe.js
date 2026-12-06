@@ -25,10 +25,10 @@ function verleihen(p,o){if(!p||p.team!==S.my||p.wech||istLeihe(p))return'Er kann
   if(!t||!leihVereine(p).includes(t))return`${t?t.name:'Der Verein'} hat keinen Bedarf.`;if(o.anteil>zahlBereit(p,t.id))return`${t.name} übernimmt höchstens ${Math.round(zahlBereit(p,t.id)*100)} % seines Gehalts.`;
   p.um=null;delete p.umE; /* Prüfung FB6: verliehen ohne Umschulung */
   kabineAbgang(p,S.my);S.offers=S.offers.filter(x=>x.pid!==p.id);p.leihe={von:S.my,anteil:o.anteil,rolle:o.rolle==='stamm'?'stamm':'rotation',rueckruf:!!o.rueckruf,option:o.option>0?o.option:0,start:absTag(S.tag)};
-  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende bei ${t.name} (${t.name} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
+  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende ${mitVerein('bei',t.name)} (${t.name} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
 // Zurückholen: im Winterfenster, wenn ein Rückruf vereinbart ist
 function zurueckholen(p){if(!istLeihe(p)||p.leihe.von!==S.my)return'Er ist nicht von dir verliehen.';if(!p.leihe.rueckruf)return'Ein Rückruf ist nicht vereinbart.';if(!fensterOffen())return'Zurückholen geht nur im Transferfenster.';
-  const von=p.team,l=p.leihe;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=S.my;kabineInit(p);rollenBerechnen(S.my);news(`${p.n} kommt vorzeitig von ${tn(von)} zurück.`);return null;}
+  const von=p.team,l=p.leihe;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=S.my;kabineInit(p);rollenBerechnen(S.my);news(`${p.n} kommt vorzeitig ${mitVerein('von',tn(von))} zurück.`);return null;}
 
 // ---------- Leihe holen ----------
 // Ein Verein gibt nur Spieler ab, die bei ihm nicht Stamm- oder Schlüsselspieler sind. Der Spieler will Einsatzzeit: bei dir mindestens Rotation.
@@ -40,7 +40,7 @@ function ausleihenGrund(p){if(transferSperre())return'Transfersperre wegen der L
   return null;}
 function ausleihen(p){const g=ausleihenGrund(p);if(g)return g;
   const von=p.team;kabineAbgang(p,von);p.leihe={von,anteil:1,rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};p.team=S.my;p.list=0;neuzugang(p,S.my);kabineInit(p);rollenBerechnen(S.my);
-  news(`Leihe: ${p.n} kommt bis zum Saisonende von ${tn(von)}. Du zahlst sein Gehalt.`,'good');return null;}
+  news(`Leihe: ${p.n} kommt bis zum Saisonende ${mitVerein('von',tn(von))}. Du zahlst sein Gehalt.`,'good');return null;}
 
 // ---------- Gehalt, Woche, Saisonende ----------
 // Dein Gehaltsanteil für verliehene (was der Leihverein nicht zahlt) und geliehene Spieler (alles), dazu Profis in der Zweiten
@@ -53,8 +53,8 @@ function leiheWoche(d){const L=RLE;S.pl.forEach(p=>{if(!p.leihe||p.leihe.von!==S
 function leiheEnde(){S.pl.forEach(p=>{if(!p.leihe)return;const l=p.leihe,bei=S.teams[p.team],heim=S.teams[l.von];
     if(l.von===S.my&&bei&&bei.id!==S.my)bezDuAendern(bei.id,l.gemeldet?RBZ.anlass.leiheSchlecht:RBZ.anlass.leiheGut,`Leihe von ${p.n}: Absprache ${l.gemeldet?'nicht ':''}gehalten`); // K17, U12c
     if(l.option&&bei&&aktiv(bei)&&bei.id!==l.von&&bei.cash>=l.option&&l.option<=vwKauf(p,bei.id)){if(l.von===S.my){money('Transfers',l.option);vertragEnde(p);}else if(heim)heim.cash+=l.option;bei.cash-=l.option;
-      delete p.leihe;p.ct=riA(RM.neuerVertrag)+1;p.seit=absTag(S.tag);p.seitLeihe=p.seit;p.abl=l.option;statTransfer(p,l.option,l.von,bei.id);if(l.von===S.my)news(`Kaufoption gezogen: ${p.n} bleibt für ${fmt(l.option)} bei ${bei.name}.`,'good');return;}
-    const von=p.team;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=l.von;if(heim)neuzugang(p,l.von,true); /* true: Rückkehr aus der Leihe, keine Heimkehr-Freude der Fans (K19e, Prüfung EP2) */if(l.von===S.my){kabineInit(p);news(`Leihe beendet: ${p.n} ist von ${tn(von)} zurück.`);}});}
+      delete p.leihe;p.ct=riA(RM.neuerVertrag)+1;p.seit=absTag(S.tag);p.seitLeihe=p.seit;p.abl=l.option;statTransfer(p,l.option,l.von,bei.id);if(l.von===S.my)news(`Kaufoption gezogen: ${p.n} bleibt für ${fmt(l.option)} ${mitVerein('bei',bei.name)}.`,'good');return;}
+    const von=p.team;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=l.von;if(heim)neuzugang(p,l.von,true); /* true: Rückkehr aus der Leihe, keine Heimkehr-Freude der Fans (K19e, Prüfung EP2) */if(l.von===S.my){kabineInit(p);news(`Leihe beendet: ${p.n} ist ${mitVerein('von',tn(von))} zurück.`);}});}
 
 // ---------- Profis in die Zweite (K08 §12 Nr. 29) ----------
 // Bis 23 Jahre: Er behält Vertrag und Gehalt, spielt in der Zweiten und sammelt Spielpraxis. Zurück mit „Aufrücken“ (Vertrag bleibt) oder automatisch mit 24.
@@ -70,13 +70,13 @@ function medizinBefund(p){const M=RLE.medizin,heute=absTag(S.tag),tage=(p.vh||[]
 const medizinAbschlag=p=>{const A=RLE.medizin.abschlag;return Math.round((A[0]+vtFrac((p.seed||0.5)*13)*(A[1]-A[0]))*100)/100;};
 
 // ---------- Anzeige ----------
-function leiheKarte(p){if(p.leihe&&p.leihe.von!==S.my&&p.team!==S.my)return`<div class="card"><h3>Leihe</h3><p>${esc(tn(p.team))} hat ihn bis zum Saisonende von ${esc(tn(p.leihe.von))} ausgeliehen.</p></div>`; // unter Computer-Vereinen (U11d1)
-  if(p.leihe){const l=p.leihe;return`<div class="card"><h3>Leihe</h3><p>${l.von===S.my?`Verliehen an ${esc(tn(p.team))}`:`Ausgeliehen von ${esc(tn(l.von))}`} bis zum Saisonende. ${l.von===S.my?`${esc(tn(p.team))} zahlt ${Math.round(l.anteil*100)} % seines Gehalts, vereinbart: ${l.rolle==='stamm'?'Stammspieler':'Rotation'}${l.option?`, Kaufoption ${fmt(l.option)}`:''}.`:'Du zahlst sein Gehalt.'}</p>
+function leiheKarte(p){if(p.leihe&&p.leihe.von!==S.my&&p.team!==S.my)return`<div class="card"><h3>Leihe</h3><p>${esc(tn(p.team))} hat ihn bis zum Saisonende ${esc(mitVerein('von',tn(p.leihe.von)))} ausgeliehen.</p></div>`; // unter Computer-Vereinen (U11d1)
+  if(p.leihe){const l=p.leihe;return`<div class="card"><h3>Leihe</h3><p>${l.von===S.my?`Verliehen an ${esc(tn(p.team))}`:`Ausgeliehen ${esc(mitVerein('von',tn(l.von)))}`} bis zum Saisonende. ${l.von===S.my?`${esc(tn(p.team))} zahlt ${Math.round(l.anteil*100)} % seines Gehalts, vereinbart: ${l.rolle==='stamm'?'Stammspieler':'Rotation'}${l.option?`, Kaufoption ${fmt(l.option)}`:''}.`:'Du zahlst sein Gehalt.'}</p>
     ${l.von===S.my&&l.rueckruf?`<button onclick="leiheZurueck(${p.id})"${lzAus('leihe')}>Im Winterfenster zurückholen</button>${lzHinweis('leihe')}`:''}</div>`;}
   if(p.team===S.my&&!p.wech){const V=leihVereine(p).slice(0,12);return`<div class="card"><h3>Verleihen</h3>${V.length?`<div class="form"><label>Verein <select id="le_tid">${V.map(t=>`<option value="${t.id}">${esc(t.name)} (zahlt bis ${Math.round(zahlBereit(p,t.id)*100)} %)</option>`).join('')}</select></label>
     <label>Gehaltsanteil des Leihvereins <select id="le_anteil">${RLE.anteile.map(a=>`<option value="${a}">${Math.round(a*100)} %</option>`).join('')}</select></label>
     <label>Einsatz <select id="le_rolle"><option value="stamm">als Stammspieler (60 % der Minuten)</option><option value="rotation" selected>Rotation (30 %)</option></select></label>
-    <label style="grid-auto-flow:column;align-items:center;gap:6px"><input id="le_rueck" type="checkbox"> Rückruf im Winter</label><label>Kaufoption (Mio €, leer = keine) <input id="le_option" type="number" step="0.1" min="0" value=""></label>
+    <label class="pick"><input id="le_rueck" type="checkbox"> Rückruf im Winter</label><label>Kaufoption (Mio €, leer = keine) <input id="le_option" type="number" step="0.1" min="0" value=""></label>
     <button onclick="verleihenUI(${p.id})"${lzAus('leihe')}>Verleihen</button></div>`:'<p class="dim">Kein Verein hat gerade Bedarf auf seiner Position.</p>'}${lzHinweis('leihe')}
     ${hatZweite()&&p.age<=RLE.zweiteBis?`<hr><p>In der Zweiten bekommt er Spielpraxis und behält Vertrag und Gehalt.</p><button onclick="inZweiteUI(${p.id})"${lzAus('zweitekader')}>In die Zweite</button>`:''}<p class="dim" data-falten>Leihen laufen bis zum Saisonende, nur im Transferfenster.</p></div>`;}
   if(p.team>=0&&!istAusland(p)&&!p.wech&&RLE.holenRollen.includes(kaderRolle(p)))return`<div class="card"><h3>Ausleihen</h3><p>${esc(tn(p.team))} würde ihn bis zum Saisonende abgeben, du zahlst sein Gehalt (${fmt(p.sal)} pro Jahr).</p><button onclick="ausleihenUI(${p.id})"${lzAus('leihe')}>Ausleihen</button>${lzHinweis('leihe')}</div>`;

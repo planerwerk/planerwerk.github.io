@@ -322,7 +322,7 @@ function verfahrenTag(d){const l=S.verfK;if(!l||!l.length)return;const h=absTag(
 // Text mit Platzhaltern, Varianten reihum
 function kartenText(t,b){const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
   return t.replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/\{verein\}/g,v?v.name:'ein Verein').replace(/\{praesident\}/g,'der Präsident')
-    .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${RST.rollen[x.r].name})`:'ein Mitarbeiter';}) /* K16c */
+    .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${stabRolle(x)})`:'ein Mitarbeiter';}) /* K16c */
     .replace(/\{geld:(-?\d+)\}/g,(m,x)=>fmt(Math.abs(kartenGeld(+x))))  // Betrag nach Liga (K23f)
     .replace(/\{anteil:(\d+)\}/g,(m,x)=>fmt(investorPreis(b,x/100)));} // Investor (L4): Preis für diesen Anteil aus der Bewertung b.wert
 // Investor (L4): Preis eines Anteils a (0 bis 1) aus der Bewertung beim Auslösen, auf 100.000 € gerundet. Redet mit ab RF.investor.mitspracheAb der Anteile.
@@ -403,7 +403,7 @@ function kartenWirkung(w,b,c){let wert=w.wert,txt='',erfolg=true;if(w.chance!=nu
   else if(w.art==='stabHolen'){const x=(S.stab||[]).find(y=>y.id===b.stab);if(x){if(!(wert>0))x.gefragt=1;else{ /* Lernstufe wie beim Einstellen von Hand (Prüfung EP1, EQ1: wie darf, ein freier Bereich in der Automatik gehört danach dir) */
     if(!frei('stab')){erfolg=false;txt='Den Trainerstab führt noch der Verein.';}else if(x.team>=0){x.gefragt=1;erfolg=false;txt=x.team===S.my?`${x.n} ist schon in deinem Trainerstab.`:`${x.n} hat inzwischen anderswo zugesagt.`;} /* ER6 */
     else if(stabVon(S.my,x.r).length>=RST.rollen[x.r].plaetze){erfolg=false;txt=`Der Platz als ${RST.rollen[x.r].name} ist inzwischen besetzt.`;}
-    else{if(S.lizenz&&S.lizenz.auto&&S.lizenz.auto.stab)delete S.lizenz.auto.stab;aufgabe('vertragOderStab');x.gefragt=1;stabAnstellen(x); /* Lizenz-Aufgabe zählt wie beim Einstellen von Hand (ER5) */txt=`${x.n} ist jetzt ${RST.rollen[x.r].name} (${fmt(x.sal)} pro Jahr).`;}}}} /* gefragt nur nach einer Antwort, die ihn nicht mehr betrifft (EQ1) */ /* K16e: wert 1 holt den Ex-Spieler in deinen Trainerstab wie stabEinstellen (zwei Jahre), wert 0 fragt nur; beides merkt x.gefragt */
+    else{if(S.lizenz&&S.lizenz.auto&&S.lizenz.auto.stab)delete S.lizenz.auto.stab;aufgabe('vertragOderStab');x.gefragt=1;stabAnstellen(x); /* Lizenz-Aufgabe zählt wie beim Einstellen von Hand (ER5) */txt=`${x.n} ist jetzt ${stabRolle(x)} (${fmt(x.sal)} pro Jahr).`;}}}} /* gefragt nur nach einer Antwort, die ihn nicht mehr betrifft (EQ1) */ /* K16e: wert 1 holt den Ex-Spieler in deinen Trainerstab wie stabEinstellen (zwei Jahre), wert 0 fragt nur; beides merkt x.gefragt */
   else if(w.art==='stabStreit'){if(wert>0)[b.stab,b.stab2].forEach(id=>{const x=(S.stab||[]).find(y=>y.id===id);if(x&&x.team===S.my)x.streitBis=absTag(S.tag)+wert;});} /* K16f: beide wert Tage schwächer (stabStreitFaktor) */
   else if(w.art==='fanGespraech'){if(!frei('fangespraech')){erfolg=false;txt='Das Gespräch mit den Fans führt noch der Verein.';}else if(!fanGespraechFrei()){erfolg=false;txt='Du warst erst vor kurzem bei den Fans.';}else txt=fanGespraechText(fanGespraechWirkung(myT()));} /* K27h: wie der Knopf im Stadion, Lernstufe wie dort */
   else if(w.art==='chefWeg'||w.art==='chefHalten'){const x=(S.stab||[]).find(y=>y.id===b.stab),v=b.verein!=null?S.teams[b.verein]:null;if(x&&x.team===S.my)karteChef(x,v,w.art==='chefWeg',wert);} /* K16g */
@@ -447,25 +447,25 @@ function karteVerpflichten(p,f){p.team=S.my;p.list=0;p.ct=1;p.sal=Math.round(mar
 // Talent aus deiner Jugend wechselt zum lockenden Verein (K08c): Ausbildungsentschädigung jugendPreis (kann 0 sein) vom Verein an dich, Vertrag wie ein Aufrücker. Er bleibt dein Eigengewächs (p.ej), und wie bei Abgängen aus der Jugend bist du am Weiterverkauf beteiligt (K19d, RJ.verkauf.anteil)
 function karteJugendWeg(p,v){const N=RS.nachwuchs,preis=Math.min(jugendPreis(p),Math.max(0,v.cash));S.jg=S.jg.filter(x=>x!==p);p.team=v.id;p.seit=absTag(S.tag);p.abl=preis;p.ej=S.my;p.wvb={tid:S.my,anteil:RJ.verkauf.anteil,von:v.id};p.ct=N.vertrag;p.sal=Math.round(marktGehalt(p)*N.gehalt/1000)*1000;
   p.sp=RP.startSpielpraxis;delete p.trf;delete p.ent;S.pl.push(p);PIX.set(p.id,p);if(preis){money('Jugend: Abgänge',preis);v.cash-=preis;}neuzugang(p,v.id);kabineInit(p);rollenBerechnen(v.id);
-  news(`${p.n} wechselt aus deiner Jugend zu ${v.name}${preis?`, Ausbildungsentschädigung ${fmt(preis)}`:''}.`,'tr');}
+  news(`${p.n} wechselt aus deiner Jugend ${mitVerein('zu',v.name)}${preis?`, Ausbildungsentschädigung ${fmt(preis)}`:''}.`,'tr');}
 // Mitarbeiter abgeworben (K16c): weg = er wechselt (Ablöse RKT.stab.abloese × Jahresgehalt vom Verein an dich, nur mit freiem Platz dort), sonst bleibt er mit wert mehr Gehalt
-function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=R0.name;
-  if(weg){if(R0.pflicht&&stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ihn hättest du keinen ${rolle} mehr.`,'');return;} /* Pflichtrolle erst beim Entscheiden prüfen (Prüfung ED4) */
-    if(v&&v.id===KARTEN_ZIEL){news(`${x.n} bleibt, du wechselst selbst zu ${v.name}.`,'');return;} /* Prüfung FA3 wie EZ3 */
+function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=stabRolle(x);
+  if(weg){if(R0.pflicht&&stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${R0.name} mehr.`,'');return;} /* Pflichtrolle erst beim Entscheiden prüfen (Prüfung ED4) */
+    if(v&&v.id===KARTEN_ZIEL){news(`${x.n} bleibt, du wechselst selbst ${mitVerein('zu',v.name)}.`,'');return;} /* Prüfung FA3 wie EZ3 */
     if(!v||!aktiv(v)||stabVon(v.id,x.r).length>=R0.plaetze){news(`${x.n} bleibt doch, ${v?v.name:'der Verein'} hat keinen Platz mehr.`,'');return;}
-    const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));x.team=v.id;x.wiv=0;if(a){money('Stab: Ablöse',a);v.cash-=a;}stabGeaendert();news(`${x.n} (${rolle}) wechselt zu ${v.name}${a?`, Ablöse ${fmt(a)}`:''}.`,'tr');return;}
+    const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));x.team=v.id;x.wiv=0;if(a){money('Stab: Ablöse',a);v.cash-=a;}stabGeaendert();news(`${x.n} (${rolle}) wechselt ${mitVerein('zu',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.`,'tr');return;}
   const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(!rahmenErlaubt(myT(),neu-x.sal)){news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');karteStab(x,v,true,0);return;} /* ED4 */
   x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');}
 // Co-Trainer wird Cheftrainer (K16g): weg = ziehen lassen (Ablöse wie K16c, er übernimmt den Verein, dessen Nachfolger geht zurück in den Pool),
 // sonst halten mit Gehalt + wert (Gehaltsrahmen; gibt der Vorstand es nicht frei, geht er doch). Ohne zweiten Co-Trainer oder ohne gültiges Angebot bleibt er.
-function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=RST.rollen[x.r].name;
+function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=stabRolle(x);
   if(!weg){const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(rahmenErlaubt(myT(),neu-x.sal)){x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');return;}
     news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');}
-  if(stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ihn hättest du keinen ${rolle} mehr.`,'');return;}
+  if(stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${RST.rollen[x.r].name} mehr.`,'');return;} /* nicht R0, das gibt es nur in karteStab (Prüfung IE1) */
   if(!v||v.id===S.my||!aktiv(v)||v.id===KARTEN_ZIEL){news(`${x.n} bleibt, das Angebot gilt nicht mehr.`,'');return;} /* EZ3: du wechselst selbst zu diesem Verein */
-  trainerS();const alt=trainerGeht(v,0),c=mitStrom(strom('trainerpool',S.season,S.tag,'co',x.id),()=>trainerNeu(v.rep-C.rufAbschlag,v.id));c.n=x.n;c.co=1;if(x.age!=null)c.alter=x.age;v.chef=c.id;v.stil=c.stil; /* EZ5: sein Alter */
+  trainerS();const alt=trainerGeht(v,0),c=mitStrom(strom('trainerpool',S.season,S.tag,'co',x.id),()=>trainerNeu(v.rep-C.rufAbschlag,v.id));c.n=x.n;c.co=1;if(x.w)c.w=1;if(x.age!=null)c.alter=x.age;v.chef=c.id;v.stil=c.stil; /* EZ5: sein Alter */
   const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));if(a){money('Stab: Ablöse',a);v.cash-=a;}S.stab=S.stab.filter(y=>y!==x);stabGeaendert();
-  news(`${x.n} wird Cheftrainer bei ${v.name}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
+  news(`${x.n} wird Cheftrainer ${mitVerein('bei',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
 function kartenLog(c,tag,wahl,auto,stumm){const K=karten();K.log.push({id:c.id,s:S.season,tag,wahl,auto});if(K.log.length>RKT.log)K.log.splice(0,K.log.length-RKT.log);if(!stumm)sammlungMerken(c);} /* FM7: stumme Karten sieht niemand, sie zählen nicht zur Sammlung */
 // ---------- Sammlung über alle Karrieren (K30 §5.4, K30h) ----------
 // Welche Karten du schon erlebt hast, im Browser unter RKT.sammlung.schluessel, getrennt vom Spielstand und über alle Karrieren: {id: Zahl}. Gezählt wird jede Karte,

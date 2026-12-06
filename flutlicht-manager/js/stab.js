@@ -38,7 +38,11 @@ const ausfallTage=(tid,wochen)=>Math.max(1,Math.round(wochen*7*stabFaktor(tid,'p
 // Gehalt nach Qualität und Liga (K16 §5.4)
 function stabGehalt(r,q,lg){const G=RST.gehalt,b=(G.basis[lg]||G.basis[3])*(RST.rollen[r].gehalt||1);return Math.round(b*Math.exp(G.steigung*(q-10))/G.runden)*G.runden;}
 let STAB_ID=1;
-function stabNeu(r,q,team,lg){const id=S.stabId=(S.stabId||0)+1;return{id,r,n:rname(),q:clamp(Math.round(q),1,20),team,age:riA(RST.alter),ct:riA(RST.vertrag),sal:stabGehalt(r,q,lg||3),wiv:0};}
+// Frauen im Stab (W5d14, Prüfung IC2): fest über hash32, die zwei Namenswürfe von rname bleiben, nur der Vorname wechselt
+const stabFrau=id=>hash32(['stabw',S.seed||0,id].join('|'))%100<(RST.frauen||0);
+const stabFrauName=(n,id)=>{const t=String(n).split(' ');return VORNAMEN_W[hash32('stabvn|'+(S.seed||0)+'|'+id)%VORNAMEN_W.length]+' '+t.slice(1).join(' ');};
+const stabRolle=x=>{const R=RST.rollen[x&&x.r]||{};return(x&&x.w&&R.nameW)||R.name||'';};
+function stabNeu(r,q,team,lg){const id=S.stabId=(S.stabId||0)+1,n0=rname(),w=stabFrau(id);return{id,r,n:w?stabFrauName(n0,id):n0,...(w?{w:1}:{}),q:clamp(Math.round(q),1,20),team,age:riA(RST.alter),ct:riA(RST.vertrag),sal:stabGehalt(r,q,lg||3),wiv:0};}
 // Start (K16 §4.1): jeder Verein hat einen Stab nach seinem Ansehen, dazu vereinslose Mitarbeiter
 function stabAufbau(){const A=RST.start;S.stab=[];S.stabId=0;
   S.teams.forEach(t=>{if(!aktiv(t))return;STAB_ROLLEN().filter(r=>r!=='scout'&&r!=='jugend').forEach(r=>{const ab=A.rolleAbAnsehen[r]||0;if(t.rep<ab&&!RST.rollen[r].pflicht)return;
@@ -49,14 +53,14 @@ function stabAufbau(){const A=RST.start;S.stab=[];S.stabId=0;
 function stabQText(x){if(x.team===S.my&&(x.wiv||0)>=RST.genauNachWochen)return String(x.q);const u=RST.unschaerfe,h=(x.id*2654435761>>>0)%(2*u+1)-u,m=clamp(x.q+h,1,20);return`${clamp(m-u,1,20)}–${clamp(m+u,1,20)}`;}
 // Woche: Zeit im Verein (für die genaue Qualität), Computer-Vereine besetzen den Co-Trainer nach, wenn er fehlt
 function stabWoche(){(S.stab||[]).forEach(x=>{if(x.team>=0)x.wiv=(x.wiv||0)+1;});
-  S.teams.forEach(t=>{if(!aktiv(t)||!stabMacht(t.id,'stab')||stabVon(t.id,'co').length)return;const neu=S.stab.filter(x=>x.team<0&&x.r==='co').sort((a,b)=>b.q-a.q)[0];if(neu){neu.team=t.id;neu.sal=stabGehalt('co',neu.q,t.lg);neu.ct=riA(RST.vertrag);stabGeaendert();if(t.id===S.my)stabMeldung(`Der Verein hat ${neu.n} als Co-Trainer eingestellt.`);}});}
+  S.teams.forEach(t=>{if(!aktiv(t)||!stabMacht(t.id,'stab')||stabVon(t.id,'co').length)return;const neu=S.stab.filter(x=>x.team<0&&x.r==='co').sort((a,b)=>b.q-a.q)[0];if(neu){neu.team=t.id;neu.sal=stabGehalt('co',neu.q,t.lg);neu.ct=riA(RST.vertrag);stabGeaendert();if(t.id===S.my)stabMeldung(`Der Verein hat ${neu.n} als ${stabRolle(neu)} eingestellt.`);}});}
 // Neue Saison: Verträge laufen aus. Computer-Vereine verlängern meist, eigene Mitarbeiter gehen, wenn du nicht verlängert hast.
 function stabSaison(){(S.stab||[]).forEach(x=>{x.age++;if(x.team<0)return;x.ct--;if(x.ct>0)return;
-    if(stabMacht(x.team,'stab')&&R()<RST.verlaengern){x.ct=riA(RST.vertrag);if(x.team===S.my)stabMeldung(`Der Verein hat den Vertrag von ${RST.rollen[x.r].name} ${x.n} verlängert.`);return;}if(x.team===S.my)news(`${RST.rollen[x.r].name} ${x.n} verlässt den Verein (Vertrag ausgelaufen).`,'bad');x.team=-1;});
+    if(stabMacht(x.team,'stab')&&R()<RST.verlaengern){x.ct=riA(RST.vertrag);if(x.team===S.my)stabMeldung(`Der Verein hat den Vertrag von ${stabRolle(x)} ${x.n} verlängert.`);return;}if(x.team===S.my)news(`${stabRolle(x)} ${x.n} verlässt den Verein (Vertrag ausgelaufen).`,'bad');x.team=-1;});
   /* Ex-Spieler ohne Job gehen nach exSpieler.freiSaisons und zählen beim Auffüllen nicht mit (K32c, Prüfung DP5) */
   S.stab=S.stab.filter(x=>x.team>=0||(x.age<RST.rente&&!(x.ex&&x.exS!=null&&S.season-x.exS>=RST.exSpieler.freiSaisons)));while(S.stab.filter(x=>x.team<0&&!x.ex).length<RST.vereinslos){const r=pick(STAB_ROLLEN());S.stab.push(stabNeu(r,riA(RST.start.vereinslosQ),-1,2));}stabGeaendert();auftraegeAufraeumen();}
 // Einstellen bei deinem Verein (aktionen.js stabEinstellen, Karte „Ehemaliger Kapitän“ K16e): Gehalt nach deiner Liga, Vertrag RST.einstellenJahre, mit Meldung (Prüfung EP1)
-function stabAnstellen(x){x.team=S.my;x.sal=stabGehalt(x.r,x.q,myT().lg);x.ct=RST.einstellenJahre;x.wiv=0;stabGeaendert();news(`${RST.rollen[x.r].name} ${x.n} kommt (${fmt(x.sal)} pro Jahr).`,'good');}
+function stabAnstellen(x){x.team=S.my;x.sal=stabGehalt(x.r,x.q,myT().lg);x.ct=RST.einstellenJahre;x.wiv=0;stabGeaendert();news(`${stabRolle(x)} ${x.n} kommt (${fmt(x.sal)} pro Jahr).`,'good');}
 // Ex-Spieler im Trainerstab (K32 §3.3b, K16 §10, K32c), Saisonwechsel nach dem Trainerpool (saison.js newSeasonLauf): Wer mit mindestens ab Ligaspielen aufhört und nicht gerade
 // Trainer im Pool geworden ist, kommt mit chance als vereinsloser Mitarbeiter dazu. Eigener Strom je Spieler. Rückgabe: Zahl der neuen Mitarbeiter.
 function stabExSpieler(abgaenge){if(!S.stab)return 0;const E=RST.exSpieler;let n=0;
@@ -72,14 +76,14 @@ function stabExSpieler(abgaenge){if(!S.stab)return 0;const E=RST.exSpieler;let n
 const mitnehmbar=()=>(S.stab||[]).filter(x=>x.team===S.my&&(x.wiv||0)>=RST.mitnehmen.wochen);
 function mitnehmenWahl(id,an){const l=(S.mitnehmen||[]).filter(x=>x!==id);if(an&&l.length<RST.mitnehmen.max&&mitnehmbar().some(x=>x.id===id))l.push(id);S.mitnehmen=l;save();showFired();}
 function mitnehmenText(){const l=mitnehmbar();if(!l.length)return'';const w=S.mitnehmen||[];
-  return`<div class="card"><h3>Trainerteam mitnehmen</h3><p class="dim">Bis zu ${RST.mitnehmen.max} Mitarbeiter, die mindestens ${RST.mitnehmen.wochen} Wochen bei dir waren, kommen mit. Beim neuen Verein gilt das Gehalt seiner Liga.</p><div class="form">${l.map(x=>`<label class="pick"><input type="checkbox" ${w.includes(x.id)?'checked':''} onchange="mitnehmenWahl(${x.id},this.checked)"> ${esc(RST.rollen[x.r].name)} ${esc(x.n)}</label>`).join('')}</div></div>`;}
+  return`<div class="card"><h3>Trainerteam mitnehmen</h3><p class="dim">Bis zu ${RST.mitnehmen.max} Mitarbeiter, die mindestens ${RST.mitnehmen.wochen} Wochen bei dir waren, kommen mit. Beim neuen Verein gilt das Gehalt seiner Liga.</p><div class="form">${l.map(x=>`<label class="pick"><input type="checkbox" ${w.includes(x.id)?'checked':''} onchange="mitnehmenWahl(${x.id},this.checked)"> ${esc(stabRolle(x))} ${esc(x.n)}</label>`).join('')}</div></div>`;}
 // takeJob (saison.js), nach dem Wechsel von S.my: die gewählten Mitarbeiter des alten Vereins ziehen um. Rückgabe: Zahl.
 // Seit Prüfung DU3: Mitgebrachte verdrängen sich nicht gegenseitig. DU4: Die übrigen Mitarbeiter des neuen Vereins beginnen bei 0 Wochen mit dir (wiv), so zählt „bei dir“ wirklich.
 function stabMitnehmen(altId){const w=(S.mitnehmen||[]).slice(0,RST.mitnehmen.max);S.mitnehmen=null;if(!S.stab)return 0;const lg=myT().lg,mit=new Set();let n=0;
   w.forEach(id=>{const x=S.stab.find(y=>y.id===id&&y.team===altId&&(y.wiv||0)>=RST.mitnehmen.wochen);if(!x)return;
     const da=S.stab.filter(y=>y.team===S.my&&y.r===x.r&&!mit.has(y.id)).sort((a,b)=>a.q-b.q),voll=S.stab.filter(y=>y.team===S.my&&y.r===x.r).length>=RST.rollen[x.r].plaetze;
-    if(voll&&da.length){da[0].team=-1;news(`${RST.rollen[x.r].name} ${da[0].n} muss bei ${myT().name} gehen, weil ${x.n} mitkommt.`);}
-    x.team=S.my;x.sal=stabGehalt(x.r,x.q,lg);x.ct=Math.max(1,x.ct||1);delete x.streitBis;mit.add(x.id); /* Prüfung EZ4: der Streit bleibt beim alten Verein */n++;news(`${RST.rollen[x.r].name} ${x.n} kommt mit zu ${myT().name}.`,'good');});
+    if(voll&&da.length){da[0].team=-1;news(`${stabRolle(da[0])} ${da[0].n} muss ${mitVerein('bei',myT().name)} gehen, weil ${x.n} mitkommt.`);}
+    x.team=S.my;x.sal=stabGehalt(x.r,x.q,lg);x.ct=Math.max(1,x.ct||1);delete x.streitBis;mit.add(x.id); /* Prüfung EZ4: der Streit bleibt beim alten Verein */n++;news(`${stabRolle(x)} ${x.n} kommt mit ${mitVerein('zu',myT().name)}.`,'good');});
   S.stab.forEach(y=>{if(y.team===S.my&&!mit.has(y.id))y.wiv=0;});stabGeaendert();return n;}
 // Jobangebot per Karte (karten.js karteJobwechsel, ohne Fenster zur Wahl): die mitnehmbaren Co-Trainer kommen mit (Prüfung DU5)
 function mitnehmenCoTrainer(){S.mitnehmen=mitnehmbar().filter(x=>x.r==='co').sort((a,b)=>b.q-a.q).slice(0,RST.mitnehmen.max).map(x=>x.id);}

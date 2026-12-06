@@ -114,3 +114,31 @@ Stand: 3.12.2026, Claude, Kurzkonzept. Wunsch des Nutzers aus dem zweiten Test:
 
 - **Familie:** Partnerin oder Partner und Kinder sind nicht vorgesehen, das wäre ein eigenes Paket.
 - **Größere Wirkungen des Privatlebens:** Der Vorschlag hält die Wirkungen bewusst klein. Wenn du mehr willst, sag es.
+
+## 8. Umgesetzt (3.12.2026, popolupo, vorläufig)
+
+- **§6 Nr. 1 Nebenquests** (`js/karriere.js`): elf aus dem Pool, jeweils mit Person, Satz und Frist: Gewinn das Derby, Bleib im Plus, Gib dem Jungen eine Chance, Die Null muss stehen, Probier was Neues, Ruhe in der Kabine, Wir wollen feiern, Zeig’s denen zu Hause, Pokalnacht, Volle Hütte, Hol einen hoch, Komm zum Sponsorentag.
+  - Noch nicht dabei: „Verkauf mit Gewinn“, „Einer von uns“ und „Bleib cool“. Für sie fehlt eine saubere Stelle im Code (Verkaufsabschluss, Region, Antwortarten der Pressekonferenz); sie kommen später.
+  - Das Angebot kommt als Ereignisfenster „Nebenquest“ mit Gesicht und Satz, Belohnung als Symbole, „Machen wir“ und „Lieber nicht“.
+  - Höchstens zwei sind aktiv. Das nächste Angebot kommt frühestens nach 14 Tagen, das erste eine Woche nach dem Start. Ein Angebot verfällt nach 7 Tagen. Es kommen nur Quests, deren Bereich frei ist.
+  - Geprüft wird nach jedem eigenen Liga- und Pokalspiel, wöchentlich (Fristen, Kabine, Konto) und nach Mannschaftsausflug, Aufrücken und Sponsorentag.
+  - Geschafft gibt es eine Feier und die Belohnung (`RKR.quests.lohn`). Verpasst gibt es einen Satz der Person und leise Folgen (`RKR.quests.aus`).
+  - Zufall nur im eigenen Strom `nebenquest`.
+  - Trainerkarte: Symbol der Person mit „1/3“. Questfenster: Bildkarten unter der Hauptquest, auch ohne Lernstufen und bei Pro.
+- **§6 Nr. 2 Privatkonto und Gehalt:**
+  - `S.privat` startet mit 50.000 €.
+  - Am Monatsersten kommt das Nettogehalt (`S.tvt.geh` / 12 × 0,55) dazu, die Abfindung nach einer Entlassung netto.
+  - Prämien aus Quests rechnen in Monatsgehältern.
+  - Eine neue Lizenz bessert das Gehalt um 10 % nach. Die Karte „Neue Lizenz“ zeigt „Gehalt alt → neu“.
+  - Die Trainerkarte zeigt das Sparschwein mit dem Kontostand.
+  - Prämien zum Saisonende (`privatSaison`): Saisonziel 2, Aufstieg 3, Meister oder Pokal je 4 Monatsgehälter netto. Die Saisonbilanz zeigt das Privatkonto. Noch offen: die Abschlussseite der Karriere (§6 Nr. 4, Priorität 2).
+- **§6 Nr. 3 Zuhause** (`js/zuhause.js`, Kachel „Zuhause“ am Ende der Wand): gezeichnetes Haus mit anklickbaren Stellen (Haustür, Garage, Koffer, Hobbyecke), das mit der Wohnstufe wächst; rechts je Bereich die Stufen als Bildkarten mit Preis und laufenden Kosten; Kauf mit Rückfrage und Ergebnis; Wechsel verkauft das Alte zur Hälfte; Urlaub nur in einer Pause; Spende an die Jugend. Wirkungen klein (`RKR.privat.zuhause.wirkung`): erstes Haus in der Stadt Fans +2, Elektroauto Fans +1, Urlaub Glaubwürdigkeit +2, Golf Vertrauen +2, Kochkurs Zusammenhalt +2, Angeln Glaubwürdigkeit +1, Oldtimer Fans +1. Noch nicht: Villa- und Sportwagen-Geschichten in der Presse bei Misserfolg.
+- **Test** `tests/karriere.js`, Nr. 1 bis 5 (Privatkonto, eigener Strom, Annahme und Fortschritt, verpasst, Gehalt mit Lizenz). **Nicht gelaufen.**
+- **Nachtrag 3.12.2026 (popolupo):** Die drei fehlenden Quests aus dem Pool sind gebaut, damit sind es vierzehn.
+  - „Einer von uns“ (Fans): ein Spieler aus der eigenen Jugend (`p.ej`) spielt. Kommt erst, wenn einer im Kader ist.
+  - „Bleib cool“ (Lokalzeitung): drei Pressekonferenzen ohne Ausraster und ohne Angriff auf die Medien; Belohnung 📰 Medienklima +5.
+  - „Verkauf mit Gewinn“ (Präsident): ein Verkauf über dem Marktwert, nur bei offenem Transferfenster und freiem Bereich Transfers; Belohnung 💰 ein Monatsgehalt.
+  - Dazu nach der Prüfung IB: Quests kommen nur, wenn sie noch zu schaffen sind, und zum Saisonende ist Schluss.
+- **§6 Nr. 4 Abschlussseite (3.12.2026 abends, popolupo, vorläufig):** „Karriere beenden …“ in den Einstellungen und nach einer Entlassung. Die Seite zeigt dein Gesicht, Saisons und Vereine, die Titel als Abzeichen, die Stationen mit Wappen, Privatkonto, Wert von Zuhause und Auto, das Vermögen und dein Haus. Dazu die Szene „Abschied“, wenn es das Bild gibt.
+  - Beenden ist umkehrbar: `S.karriereEnde` ist nur ein Merker. Beim Laden kommt die Seite wieder, mit „Doch weitermachen“ oder „Neue Karriere“. Nichts wird gelöscht.
+- **Geschichten zu Villa und Sportwagen (3.12.2026 abends):** ab drei Ligapleiten in Folge je einmal je Saison eine Meldung (Boulevard über die Villa, Spott über den Sportwagen), Fans −1 (`RKR.privat.zuhause.geschichten`). Damit ist §5 vollständig.

@@ -271,6 +271,10 @@ Sein Fazit zum Zielgespräch: „Das ist alles sehr verwirrend!“ Zum Lizenzweg
 
 ✅ **3.12. spät, W5d12 Teil 2** (vorläufig): Seit Prüfung HU faltet das Spiel nur echte Erklärungen (zwei Sätze oder ab 80 Zeichen); kurze Statuszeilen bleiben stehen. Damit sie nicht als Sätze zählen, stehen Leerstand und Status ohne Satzpunkt („Noch keine Tore“, „Noch kein Pflichtspiel“, „Forderung: etwa … pro Jahr“, „Keine Umschulung für Torhüter“); die Leihen-Regel steht im ⓘ. Neu gemessen mit `flutlicht-tools/textdichte.pl` bei 1280×720: alle Ansichten höchstens 3 Sätze (Büro, Fans, Pokal 3; Kader, Transfers, Training, Finanzen 2; die übrigen 0 bis 1), ausgenommen wie vorgesehen Spielplan (20) und Post (14).
 
+✅ **3.12. abends, N78 Halbzeit als Szene** (Lauf 37, vorläufig): Die Kabine ist ein Bild: Spinde mit Trikots in der Vereinsfarbe, Taktiktafel mit Spielzug, Holzbank. Darauf steht der Co-Trainer mit Sprechblase (seine Einschätzung), deine Spieler sitzen mit Gesicht auf der Bank, ihr Gesicht folgt der Ansprache. Die Ansprachen bleiben Bildkarten darunter.
+
+✅ **3.12. abends, N74 Stadion als Zeichnung** (Lauf 37, vorläufig): Das Stadion ist jetzt nach der Look-Studie (Bildschirm D) schräg von oben gezeichnet, mit Rängen voller Fans in der Vereinsfarbe (so dicht wie die Auslastung), Masten, Dach über der Gegengerade, Logen, Anzeigetafel, Fanshop und Imbiss; fehlende Teile stehen als „+ Tafel“, „+ Shop“, „+ Imbiss“ da. Ab 20.000 und 35.000 Plätzen kommen äußere Ränge dazu, die Sitzreihen wachsen mit den Plätzen. Bei einer Baustelle steht ein großer Kran mit Fortschritt im Bild. Die Teile öffnen den Bauantrag; vorher und nachher zeigen dieselbe Zeichnung.
+
 ✅ **3.12., W5d12 Teil 1, Text weg** (vorläufig):
 - Erklärende Absätze (`p.dim` mit ganzen Sätzen) wandern beim Zeichnen in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters (`erklaerungenFalten` nach `render`, `ov` und beim Erneuern eines Fensters). Ohne Überschrift steht das ⓘ an Ort und Stelle. Der Text erscheint als schwebendes Feld beim Überfahren und mit der Tastatur.
 - Weitere Erklärungen wurden zu solchen Absätzen oder in den Hinweis verschoben (Vorlagen im Training, Vertrag, Jugendarbeit, Jugendkader, zweite Mannschaft, Pokal, Europapokal, Dauerkarten, Sommer).
@@ -494,6 +498,28 @@ Stand 3.12.2026, Claude. Bau: popolupo. Bilder: der Nutzer mit ComfyUI. Test: Cl
 - Trikot in fünf Vereinsfarben (hell, dunkel, gelb, weiß, schwarz) ohne magentafarbene Ränder.
 - Spielerkarte, Kader, Aufstellung und Einstieg mit Bildschirmfoto, dazu die Ladezeit.
 
+### 7.7 Stand des Baus (3.12.2026, popolupo, vorläufig)
+
+- **Im Spiel gebaut** (`js/gesichter.js`), mit den Namen aus `gesichter_bauen.py`:
+  - `gesichtMerkmale` liefert den Schlüssel `h_f_Frisur_b`. Bei echten Spielern (13 Werte) rechnet es genau wie `schluessel()` im Python-Skript, bei erfundenen aus den Würfeln des gezeichneten Gesichts (`gesichtZuege`, eine Stelle für beides).
+  - Rückfall wie §7.3: ohne Bart, dann Frisur gröber (zum Beispiel locken → lockenkurz → kurz), dann Grau → hellbraun. Am Ende steht immer „kurz, ohne Bart“ oder die Glatze aus dem Grundraster. Die Haut bleibt.
+  - Fassung fest über den Namen; im selben Kader weicht ein Spieler auf die nächste freie Fassung aus.
+  - Trainer und Stab: gleiches Geschlecht, dann Haut, Alter und Kleidung (Präsident im Anzug). Die Bilder aus dem Nachtrag passen zur Herkunft: Ostasien nur für Ostasien, Nahost für Nahost, „schwarz“ für dunkle Haut.
+  - Das Bild ist ein SVG aus vier Feldern: Vereinsfarbe unter die Trikot-Maske, Kragen in der zweiten Farbe, Schatten, Gesicht, Wappen auf die Brust. Schalter `REGELN.darstellung.gesichtBilder`.
+- **Aufbereiten:** `konzepte/comfy/gesichter_webp.py` (popolupo, nicht gelaufen) macht aus `export/` die WebP-Streifen und schreibt `daten/gesichter.js` aus den Bildern, die es wirklich gibt.
+- **Abweichung von §7.4 und §7.5 (vorläufig):**
+  - Die Liste fürs Spiel schreibt `gesichter_webp.py`, nicht das Bauskript. So zeigt das Spiel nie ein fehlendes Bild.
+  - Umfärben ohne Canvas über SVG-Masken. Grund: Canvas kann Bilder aus `file://` je nach Electron-Einstellung nicht auslesen. Masken gehen immer und brauchen keinen Zwischenspeicher.
+  - Mein eigenes Bauskript (`gesichter_bauen.js`) ist zurückgenommen, es gilt das Python-Skript des Planers.
+- **Geprüft im Browser** (`flutlicht-tools/jslauf.pl`, Seed 4711, mit den ids aus beiden jsonl-Dateien):
+  - 1532 Spieler, alle mit Bild; alle 1008 echten Spieler treffen genau ihren Schlüssel.
+  - Kein Gesicht doppelt im Kader, solange Fassungen frei sind.
+  - Trainerwahl: Mann 44 → `tr_m_h3_a45_jacke`, Präsident → `…_anzug`, Japan → `tr_m_ostasien_a45_jacke`, Senegal (Frau) → `tr_w_schwarz_a45_jacke`.
+  - Bildschirmfoto mit Testbild in fünf Vereinsfarben, in Kader und Spielerkarte.
+- **Noch offen:**
+  - Erledigt nach Prüfung IC: Frauen im Stab (30 %, eigene Vornamen, „Co-Trainerin“), Wahl „Mann oder Frau“ beim Einstieg, Trainerbilder nach Haaren und Bart, Stimmung als kleines Gesicht. Präsidentinnen fehlen noch (alle Texte sagen „der Präsident“).
+  - Tests: `tests/gesichter-bild.js` (Node, nicht gelaufen).
+
 ## 8. Szenen und Überblendungen (W5d15, N85)
 
 Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber immer mal mit Szene oder Überblendung.“ Genannt: Stadion, Fans, Medien (Nachrichtensprecher bei Ereigniskarten), Vorstand feuert oder stellt ein, Spielende gewonnen, Meisterschale, Halbzeit als Schwenk durch die Kabine.
@@ -517,3 +543,79 @@ Stand 3.12.2026, Claude. Wunsch des Nutzers: „Mach das Spiel interaktiv, aber 
 
 - Jede Szene höchstens einmal je Woche als Vollbild, sonst nur als Kopfbild. Schalter in den Einstellungen: „Szenen zeigen“.
 - **Nachtrag Gesichter (N86):** Trainer mit dunkler Haut kamen mittelbraun und mit glatten Haaren heraus, Spieler mit Haut 5 ebenso zu hell. `gesichter_nachtrag.jsonl` ergänzt Trainer und Stab um schwarze, ostasiatische, südasiatische und nahöstliche Frauen und Männer (Zöpfe, Locs, Afro, Cornrows, Kopftuch) und rechnet die Spieler mit Haut 5 unter denselben ids neu. Einige Jacken kamen rot statt magenta: Im Nachtrag steht „vivid magenta pink“. Bei Spielern fehlt ein Merkmal für ostasiatische Gesichtszüge; dafür bräuchte die Aussehenstabelle einen Wert (offen).
+
+### 8.1 Stand des Baus (3.12.2026, popolupo, vorläufig)
+
+- **Gebaut** (`js/szenen.js`, `daten/szenen.js`, `konzepte/comfy/szenen_webp.py`):
+  - Szene als Vollbild über allem mit Überblendung und langsamem Zoom, „Weiter ▸“, Klick, Leertaste, Esc oder Enter beenden sie, nach 3,2 Sekunden geht sie von selbst.
+  - Jede Szene höchstens einmal je Woche als Vollbild (`S.szW`), Titel, Entlassung und neuer Job immer.
+  - Schalter „Szenen“ in den Einstellungen (Darstellung, je Gerät).
+  - Fassung je Tag fest über `hash32`, kein Spielzufall. Ohne Bilder passiert nichts.
+  - Umfärben wie bei den Gesichtern: Streifen aus drei Feldern (Bild mit Löchern, Schatten, Maske), Vereinsfarbe unter der Maske.
+- **Eingebaut an diesen Stellen:**
+  - Abpfiff in der Konferenz und im Live-Spiel (nicht bei Testspielen): Sieg, Unentschieden oder Niederlage.
+  - Saisonende: Meisterschale, Pokal, Aufstieg oder Abstieg, einmal je Saisonbilanz.
+  - Entlassung (`szene_vorstand_entlassung`), Rücktritt (`szene_abschied_karton`), neuer Job (`szene_vorstand_vertrag`).
+  - Halbzeit: das Kabinenpanorama als Bild mit Schwenk statt der Zeichnung, die Bildkarten zur Ansprache bleiben darunter.
+  - Fan-Seite: Kopfbild nach Stimmung (ab 60 Jubel, bis 35 Pfiffe, sonst Choreo).
+- **Geprüft** mit selbst gebauten Testbildern: Vollbild über der Fan-Seite in Dortmund-Gelb, Kopfbild der Fan-Seite.
+- **Teil 2 (3.12., popolupo):** Tor im Live-Spiel (1,1 Sekunden, nur eigene Tore), Anpfiff eines Heimspiels im Live-Spiel (Stadion bei Tag oder Nacht nach der Anstoßzeit, sonst der Bus), Neuzugang mit Namen, Pressekonferenz mit Saal als Kopfbild und deinem Gesicht am Pult.
+- **Teil 3 (3.12. abends):** Ereigniskarte im Fenster mit dem Nachrichtenstudio als Kopfbild (Sprecherin oder Sprecher fest je Tag), Bild und Titel der Karte auf dem Bildschirm rechts; Winterpause (`szene_stadion_winter`, wenn der Tag über den Beginn springt) und Sommerpause (`szene_sommerpause` beim Knopf) als Vollbild.
+- **Noch offen:**
+  - ~~Training als Kopfbild~~: Die Trainingsseite ist voll, darum kommt `szene_training` als kurze Überblendung zum Trainingsauftakt (siehe 8.3).
+  - Videos (`szenen_video.jsonl`), wenn sie da sind.
+
+### 8.2 Die Bilder des Nutzers sind im Spiel (3.12.2026 abends, popolupo)
+
+- **Da:** 430 Gesichter und 31 Szenen (Commit 6ecd7d0) als einfache WebP-Bilder, wie sie aus ComfyUI kommen.
+- **Ohne Zwischenschritt:** Das Spiel nimmt diese Bilder direkt. Ein SVG-Filter färbt Magenta in die Vereinsfarbe und behält die Helligkeit als Schatten. Python ist dafür nicht nötig.
+  - Die Streifen aus `gesichter_webp.py` und `szenen_webp.py` (freigestellt, mit Kragen) gehen weiter und haben Vorrang, wenn es sie gibt.
+- **Die Listen** `daten/gesichter.js` und `daten/szenen.js` schreibt `flutlicht-tools/bilderliste.pl` aus den Ordnern: 152 Schlüssel, 190 Spielerbilder, 240 Trainerbilder, 31 Szenen. Neue Bilder: in den Ordner legen, Skript laufen lassen.
+- **Geprüft:** Kader von Dortmund (gelbe Trikots mit Wappen, jeder Spieler mit eigenem Gesicht), Sieg-Szene in Freiburg-Rot.
+- **Gesehen:** Der Hintergrund der Gesichter bleibt hellblau (nicht freigestellt), das passt zur Karte. Runde 1 der Szenen färbt auch die versehentlich magentafarbenen Dinge (Vorstand, Presse) in die Vereinsfarbe, das ersetzt Runde 2.
+
+### 8.3 Szenen Runde 2 mit Wetter (3.12.2026 abends, popolupo)
+
+- **Da:** 475 Fassungen (Commit d5a16e4), zusammen 506 Szenenbilder. Endung `_{Wetter}{Winkel}`:
+  - Draußen (Sieg, Niederlage, Unentschieden, Tor, Fans, Training, Aufstieg, Bus, Reporter): Wetter 1 Sonne, 2 Flutlicht, 3 Regen, 4 Schnee, 5 Dämmerung, je fünf Blickwinkel.
+  - Drinnen: 1 und 2 sind nur zwei Fassungen je Blickwinkel.
+- **Runde 1 fällt weg**, sobald es Runde 2 gibt. Dort trugen Vorstand, Presse, Kiosk und Abschied fälschlich magenta.
+- **Wetter des Tages** (`szeneWetter`, fest je Tag, kein Spielzufall), damit Anpfiff, Tor und Abpfiff zusammenpassen:
+  - Flutlicht bei Anstoß ab 18 Uhr, von April bis September erst ab 20 Uhr (davor Abendsonne). Pokal, Relegation und Supercup ohne Uhrzeit gelten als Abendspiel.
+  - Schnee nur von November bis Februar (30 % der Tage), Regen im Winterhalbjahr 25 %, sonst 12 %.
+  - Dämmerung am späten Nachmittag im Winterhalbjahr.
+  - Werte in `REGELN.darstellung.szenen.wetter`.
+- **Anpfiff zu Hause:** bei Flutlicht das Stadion bei Nacht, bei Schnee das Stadion im Winter, sonst bei Tag.
+- **Trainingsauftakt:** `szene_training` als kurze Überblendung, einmal je Saison.
+- **Geprüft** im Browser über eine ganze Saison: 217 Tage Sonne, 18 Flutlicht, 58 Regen, 40 Schnee, 4 Dämmerung. Abendspiele im Winter mit Flutlicht. Sieg-Szene in Dortmund-Gelb.
+- **Gesehen:** Manche Fassungen zeigen das Wetter nicht. Beispiel: `szene_sieg_jubel_44` soll Schnee zeigen, ist aber sonnig. ComfyUI hat den Wetterteil des Prompts überhört. Bei einer Runde 3 hilft das Wetter vorn im Prompt oder ein höheres Gewicht, etwa `(light snow falling:1.3)`.
+
+### 8.4 Intro-Video und Clips (3.12.2026 abends, popolupo)
+
+- **Da** (Commit 7badb4c):
+  - `bilder/videos/intro.webm`, 46 s: Flutlicht, Tunnel, Schiri, Titel.
+  - 11 Clips zu je 5 s. Die Szenen-Clips haben Trikots in Magenta, die Intro-Clips nicht.
+- **Intro** (N45, W5d1), `introZeigen` in `js/szenen.js`:
+  - Läuft einmal je Programmstart vor dem Startbildschirm.
+  - Ton nach den Klang-Einstellungen, sonst stumm.
+  - Überspringen nach einer Sekunde mit Klick, Leertaste, Esc, Enter oder dem Knopf. Danach liegt der Fokus auf dem ersten Startknopf.
+  - Am Zahnrad: „Intro beim Start“ oder „Kein Intro“, dazu der Knopf „Intro ansehen“.
+  - Kein Intro bei „weniger Bewegung“, unter Testautomatik oder ohne Datei. Lädt das Video nicht, geht es sofort weiter.
+- **Clips statt Standbild** (`REGELN.darstellung.szenen.videos`):
+  - Sieg: nur bei Sonne, an 60 % der Tage.
+  - Anpfiff bei Nacht: an 60 % der Tage.
+  - Meisterschale: immer.
+  - Die Vereinsfarbe kommt über denselben SVG-Filter wie bei den Bildern, hier als CSS-Filter auf dem Video.
+  - Die Szene endet mit dem Clip. Lädt er nicht, kommt das Standbild.
+  - Stumm, nicht beim Tor (die Szene dauert nur 1,1 s) und nicht bei „weniger Bewegung“.
+- **Nicht genommen:**
+  - Studio: Publikum in Magenta, auf dem Bildschirm der Sprecherin Fantasieschrift.
+  - Kabine: 16:9 statt Panorama, und die Halbzeit zeichnet ständig neu.
+  - Fans: nur als Kopfbild, das bei jedem Zeichnen neu starten würde.
+  - Der Clip zum Entlassungsgespräch fehlt noch (LIESMICH).
+- **Geprüft** im Browser:
+  - Intro: läuft, ein Klick in der ersten Sekunde bleibt ohne Wirkung, Esc danach überspringt.
+  - Sieg-Clip: läuft 5,2 s und schließt dann.
+  - Standbild aus dem Clip mit Filter in Dortmund-Gelb.
+  - Zeile am Zahnrad.
+- **Offen:** Startbildschirm als Schleife aus dem Video. Der Startbildschirm bleibt vorerst die Zeichnung mit Nebel.

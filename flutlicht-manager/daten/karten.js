@@ -256,7 +256,7 @@ const KARTEN=[
   {id:'grueppchen',titel:'Grüppchenbildung',bereich:'K14',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'kabinenGruppe',sperrTage:120,
     texte:['In der Kabine hat sich eine Gruppe um {spieler} gebildet. Sie sitzt beim Essen für sich und lästert über die Aufstellung.','Der Kapitän warnt dich: Um {spieler} hat sich ein Grüppchen gebildet, das gegen den Rest der Mannschaft arbeitet.'],
     optionen:[{text:'Aussprache mit der Gruppe',wirkung:[{art:'gruppeStimmung',wert:4,chance:0.6,schlecht:-2,gut:'Die Gruppe fühlt sich ernst genommen.',schlechtText:'Die Aussprache bringt nichts, die Fronten bleiben.'}]},
-      {text:'Teamevent für alle',wirkung:[{art:'geld',wert:-8000},{art:'zusammenhalt',wert:3},{art:'gruppeStimmung',wert:2}],folge:'Ein Tag im Kletterpark. Die Grenzen verschwimmen ein wenig.'},
+      {text:'Mannschaftsausflug für alle',wirkung:[{art:'geld',wert:-8000},{art:'zusammenhalt',wert:3},{art:'gruppeStimmung',wert:2}],folge:'Ein Tag im Kletterpark. Die Grenzen verschwimmen ein wenig.'},
       {text:'Den Anführer auf die Transferliste setzen',wirkung:[{art:'transferliste',wert:1,dann:[{art:'stimmung',wert:-8},{art:'zusammenhalt',wert:2},{art:'glaub',wert:1}],gut:'Die Botschaft ist angekommen.'}],folge:''}],auto:0},
   // Presse (K29 §8, K29l, 22.11., popolupo): Anlasskarten (K30d). Neue Wirkung zurueckrudern. Werte vorläufig.
   {id:'spruchViral',titel:'Dein Spruch geht viral',bereich:'K29',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.4,ausloeser:'spruchViral',sperrTage:90,
@@ -315,8 +315,8 @@ const KARTEN=[
       {text:'Unter vier Augen reden',wirkung:[{art:'stimmung',wert:-1}],folge:'{spieler} verspricht, sich für den Rest des Lagers zurückzuhalten.'},
       {text:'Ignorieren',wirkung:[{art:'glaub',wert:-1},{art:'zusammenhalt',wert:-1}],folge:'Die anderen haben genau hingesehen.'}],auto:1},
   // Deadline-Day-Krimi (K20 §8, K20f, 25.11., popolupo, vorläufig): Folgekarte aus deadlineKrimi am letzten Fenstertag, ein Angebot über dem Marktwert, das nur heute gilt.
-  {id:'deadlineKrimi',titel:'Deadline-Day-Krimi',bereich:'K20',art:'info',stufe:'haeufig',nurKette:true,ausSpiel:true,ausloeser:'deadlineKrimi',sperrTage:60,immer:true,
-    texte:['Am letzten Tag des Fensters klingelt das Telefon: {verein} will {spieler} und bietet deutlich über dem Marktwert. Das Angebot gilt nur bis heute Abend.','Deadline Day: {verein} meldet sich in letzter Minute und will {spieler} unbedingt. Bis Mitternacht musst du dich entscheiden.'],
+  {id:'deadlineKrimi',titel:'Krimi am letzten Transfertag',bereich:'K20',art:'info',stufe:'haeufig',nurKette:true,ausSpiel:true,ausloeser:'deadlineKrimi',sperrTage:60,immer:true,
+    texte:['Am letzten Tag des Fensters klingelt das Telefon: {verein} will {spieler} und bietet deutlich über dem Marktwert. Das Angebot gilt nur bis heute Abend.','Letzter Transfertag: {verein} meldet sich in letzter Minute und will {spieler} unbedingt. Bis Mitternacht musst du dich entscheiden.'],
     wirkung:[{art:'angebot',wert:1.25,heute:1}]},
   // Freier Nachmittag im Lager (K11 §12 Nr. 11, K11j, 25.11., popolupo, vorläufig): am 3. Lagertag eines Lagers ab 7 Tagen (seit Prüfung FP7), einmal je Lager, Folgekarte aus dem Tageslauf.
   {id:'lagerFreizeit',titel:'Freier Nachmittag im Lager',bereich:'K11',art:'entscheidung',gross:false,stufe:'haeufig',nurKette:true,ausSpiel:true,ausloeser:'lagerFreizeit',sperrTage:30,
@@ -361,7 +361,7 @@ const KARTEN=[
       {text:'Zahlen und schweigen',wirkung:[{art:'geld',wert:-12000},{art:'vertrauen',wert:-1},{art:'zuschauer',wert:12000}],folge:'Bezahlt. Der Vorstand hätte sich ein deutlicheres Wort gewünscht.'},
       {text:'Einspruch einlegen',wirkung:[{art:'geld',wert:-4000,chance:0.3,schlecht:-16000,gut:'Das Sportgericht senkt die Strafe auf {geld:4000}.',schlechtText:'Der Einspruch scheitert, mit den Kosten werden es {geld:16000}.'},{art:'zuschauer',wert:12000}]}],auto:1},
   // Wurfgeschosse (K09 §4.4, K09h, 24.11., popolupo): nach einer Heimniederlage, Info-Karte mit Wirkung, zählt als Zuschauer-Vergehen. Fanarbeit senkt die Chance. Werte vorläufig.
-  {id:'wurf',titel:'Wurfgeschosse',bereich:'K09',art:'info',stufe:'haeufig',chance:0.05,ausloeser:'wurf',sperrTage:60,immer:true,fanarbeit:true, /* immer: die Strafe soll nicht still abgehen (wie Platzsturm, EX4) */
+  {id:'wurf',titel:'Fans werfen Gegenstände',bereich:'K09',art:'info',stufe:'haeufig',chance:0.05,ausloeser:'wurf',sperrTage:60,immer:true,fanarbeit:true, /* immer: die Strafe soll nicht still abgehen (wie Platzsturm, EX4) */
     texte:['Nach der Heimniederlage gegen {verein} flogen Becher und Feuerzeuge auf den Rasen. Das Sportgericht verhängt {geld:5000} Strafe.','Ein Feuerzeug trifft den Linienrichter, das Spiel gegen {verein} stand kurz vor dem Abbruch. Der DFB will {geld:5000}.'],
     wirkung:[{art:'geld',wert:-5000},{art:'zuschauer',wert:5000}]},
   // Integration (K03 §8, K11 §8, K03e, 24.11., popolupo): Heimweh (Entscheidung) und Traumtor des Neuzugangs im Testspiel (Info mit Wirkung). Beträge für die 3. Liga. Werte vorläufig.

@@ -48,7 +48,7 @@ function disziplinNachSpiel(r){const wb=wbVon(r),D=RD,G=D.gelbsperre[wb],mein=id
     p.vg=[...(p.vg||[]).filter(t=>absTag(tag)-t<=D.rot.wiederholungTage),absTag(tag)];
     const o=e.opfer!=null?PIX.get(e.opfer):null,folge=!!(o&&o.vl&&o.vl.t>=D.rot.verletzungAbTagen); // Verletzungsfolge beim Gegner (K09 §5.2, K10)
     S.verfahrenId=(S.verfahrenId||0)+1;(S.verfahren=S.verfahren||[]).push({id:S.verfahrenId,pid:p.id,team:p.team,wb,art:e.art||'grob',tag,antragAm:tag+riA(D.verfahren.antragTage),stand:'offen',gesessen:0,vor,folge});
-    if(mein(e.p))news(`Rote Karte für ${p.n} (${VERGEHEN[e.art||'grob']}): vorläufig gesperrt. Der Kontrollausschuss beantragt in ein bis zwei Tagen eine Strafe.`,'bad');});}
+    if(mein(e.p))news(`Rote Karte für ${p.n} (${VERGEHEN[e.art||'grob']}): vorläufig gesperrt. In ein bis zwei Tagen sagt der DFB, wie lange er gesperrt ist.`,'bad');});}
 const schwerer=(a,b)=>{const o=['notbremse','grob','unsportlich','taetlichkeit','schwer'];return o.indexOf(b)>o.indexOf(a)?b:a;};
 
 // Sperren absitzen: wbs enthält "Verein:Wettbewerb" für jedes heutige Spiel. Während eines Verfahrens bleibt die vorläufige Sperre stehen.
@@ -133,7 +133,7 @@ const trainerTribuene=()=>!!S.trainerK&&S.trainerK.heute!=null&&S.trainerK.heute
 function trainerSperre(n,grund){if(!(n>0))return;const K=trainerKS();K.sp+=n;K.w=grund;
   news(`${grund}: Du bist für ${K.sp===1?'das nächste Pflichtspiel':`die nächsten ${K.sp} Pflichtspiele`} gesperrt und sitzt auf der Tribüne. Zurufe gibt es dann nicht, die Halbzeitansprache hält der Co-Trainer.`,'bad');}
 // Gelbe Karte für dich: jede RD.trainer.sperreJe-te in der Saison sperrt für sperreSpiele Spiele (Bundesliga seit 2019/20: nach der vierten). Gibt die Zahl der Gelben zurück.
-function trainerGelb(){const T=RD.trainer,K=trainerKS();K.g++;if(K.g%T.sperreJe===0)trainerSperre(T.sperreSpiele,`${K.g}. Gelbe Karte als Trainer`);return K.g;}
+function trainerGelb(){const T=RD.trainer,K=trainerKS();K.g++;if(K.g%T.sperreJe===0)trainerSperre(T.sperreSpiele,`${K.g}. Gelbe Karte als ${trainerIn('Trainer')}`);return K.g;}
 // Vor dem Anpfiff deines Pflichtspiels (ablauf.js tagesSpieleVorbereiten): Gilt eine Sperre, sitzt du heute auf der Tribüne. Nicht beim Fortsetzen eines Live-Spiels
 // nach Neuladen (live.js liveFortsetzen, S.live dieses Tages): Was vor dem Anpfiff galt, steht schon in heute; eine Sperre aus diesem Spiel gilt erst ab dem nächsten (Prüfung FG1).
 function trainerVorSpiel(d){if(S.live&&S.live.tag===d)return;if(trainerGesperrt())S.trainerK.heute=absTag(d);}
@@ -143,7 +143,7 @@ function trainerNachSpiel(r,d){const K=S.trainerK;if(!r||r.test||!K||K.heute==nu
   if(!K.sp)news('Deine Sperre ist abgesessen. Beim nächsten Spiel stehst du wieder an der Seitenlinie.','good');}
 // Büro: Sperre oder eine Gelbe vor der Sperre
 function trainerKartenKarte(){const K=S.trainerK,T=RD.trainer;if(!K)return'';const g=K.s===S.season?K.g:0,vorSperre=g%T.sperreJe===T.sperreJe-1;if(!(K.sp>0)&&!vorSperre)return'';
-  return`<div class="card"><h3>Du als Trainer</h3>${K.sp>0?`<p class="bad">Gesperrt für ${K.sp===1?'das nächste Pflichtspiel':`${K.sp} Pflichtspiele`} (${esc(K.w)}). Du sitzt auf der Tribüne: keine Zurufe, die Halbzeitansprache hält der Co-Trainer.</p>`:''}
+  return`<div class="card"><h3>Du als ${trainerIn('Trainer')}</h3>${K.sp>0?`<p class="bad">Gesperrt für ${K.sp===1?'das nächste Pflichtspiel':`${K.sp} Pflichtspiele`} (${esc(K.w)}). Du sitzt auf der Tribüne: keine Zurufe, die Halbzeitansprache hält der Co-Trainer.</p>`:''}
     ${vorSperre?`<p>${g} Gelbe Karten in dieser Saison. Bei der nächsten bist du ein Spiel gesperrt.</p>`:''}</div>`;}
 
 // Saisonwechsel: Gelbe Karten und Gelbsperren verfallen, Rot- und Gelb-Rot-Sperren laufen weiter (K09 §3.2, auch im Pokal)

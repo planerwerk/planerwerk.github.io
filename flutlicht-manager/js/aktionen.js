@@ -17,9 +17,9 @@ function setTac(v){if(!darf(v==='SD'||v==='SO'?'ausrichtung5':'ausrichtung3','or
 // Trainerstab (K16): einstellen (sofort, Vertrag zwei Jahre), verlängern (zwei Jahre, 10 % mehr Gehalt), entlassen (Abfindung: halbes Restgehalt). Ein Co-Trainer ist Pflicht.
 function stabEinstellen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team>=0)return;const R0=RST.rollen[x.r];if(stabVon(S.my,x.r).length>=R0.plaetze){toast(`Für die Rolle ${R0.name} sind alle Plätze besetzt.`);return;}
   stabAnstellen(x);aufgabe('vertragOderStab');save();if(ovEl.querySelector&&ovEl.querySelector("#stabmarkt"))closeOv();render();} // Markt-Fenster nach dem Einstellen zu (K35c W5c13)
-function stabVerlaengern(id){if(!darf('stab','vertragOderStab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;x.ct+=RST.einstellenJahre;x.sal=Math.round(x.sal*RST.verlaengernGehalt/RST.gehalt.runden)*RST.gehalt.runden; /* Zahlen aus den Regeln seit Prüfung EQ7 */news(`${RST.rollen[x.r].name} ${x.n} verlängert bis ${S.season+x.ct} (${fmt(x.sal)} pro Jahr).`);save();render();}
+function stabVerlaengern(id){if(!darf('stab','vertragOderStab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;x.ct+=RST.einstellenJahre;x.sal=Math.round(x.sal*RST.verlaengernGehalt/RST.gehalt.runden)*RST.gehalt.runden; /* Zahlen aus den Regeln seit Prüfung EQ7 */news(`${stabRolle(x)} ${x.n} verlängert bis ${S.season+x.ct} (${fmt(x.sal)} pro Jahr).`);save();render();}
 function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;if(x.r==='co'&&stabVon(S.my,'co').length<=1){toast('Ein Co-Trainer ist Pflicht. Stell erst einen neuen ein.');return;}
-  const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${RST.rollen[x.r].name} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
+  const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${stabRolle(x)} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
 // Sommerpause (K12a): Urlaubslänge (auch im laufenden Urlaub änderbar) und Trainingsauftakt früher oder später
 function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;S.sommer=Object.assign({},S.sommer||{},{urlaub:w});const t=myT();
   if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end')showSummary();else render();}
@@ -72,9 +72,9 @@ function gegenAngebot(i){if(!darf('transfers','gespraechOderTransfer'))return;co
 function declineOffer(i){if(!darf('transfers'))return;const o=S.offers[i];if(o)versprechenAngebot(o.pid,o.amt);S.offers.splice(i,1);save();render();}
 function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transferSperre()?'Transfersperre wegen der Lizenzauflagen: In dieser Saison darfst du nicht kaufen.':'Die Transfersperre für die nächste Saison steht fest: Keine Käufe mehr, auch nicht für den Sommer.');return;}{const q=PIX.get(id);if(!darf('transfers','gespraechOderTransfer')||(q&&istAusland(q)&&!darf('ausland')))return;}const p=PIX.get(id),t=myT(),msg=document.getElementById('msg'),yrs=+document.getElementById('yrs').value||3,M=RM;
   if(squad(S.my).length>=M.kaderMax){msg.textContent=`Dein Kader ist voll (höchstens ${M.kaderMax} Spieler).`;return;}
-  const aus=istAusland(p),from=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null;if(p.wech){msg.textContent=`${p.n} wechselt schon zu ${wechselZiel(p.wech)}.`;return;}
+  const aus=istAusland(p),from=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null;if(p.wech){msg.textContent=`${p.n} wechselt schon ${wechselZu(p.wech)}.`;return;}
   // Interesse (K19 §5.3): Fehlt wenig, verlangt er mehr Geld, fehlt viel, will er nicht (U10b)
-  const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null){msg.textContent=`${p.n} hat kein Interesse an einem Wechsel zu ${t.name}.`;return;}
+  const F=gehaltMitInteresse(p,wechselInteresse(p));if(F==null){msg.textContent=`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',t.name)}.`;return;}
   const vorv=!!from&&p.ct===1&&vorvertragZeit(),o=vtPaket(p,F,yrs,!from);let fee=0,bonus=null,tausch=null; /* bonus: Teil der Ablöse als Bonus (K19i), tausch: eigener Spieler im Gegenzug (K19j) */
   if(!rahmenErlaubt(t,o.sal)){msg.textContent=`Der Vorstand gibt das Gehalt nicht frei: Mit ${p.n} lägen die Gehälter mehr als ${Math.round((RFP.budget.sperreAb-1)*100)} % über dem Rahmen von ${fmt(gehaltsRahmen(t))}. Erst verkaufen.`;return;} // Gehaltsrahmen (K23d)
   // Schritt 1: Ablöse mit dem Verein (K19 §5.2). Im letzten halben Jahr seines Vertrags geht es ohne Ablöse zum Sommer (Vorvertrag, K21 §4.3).
@@ -102,9 +102,9 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(tausch&&from&&!aus)tauschAbgeben(PIX.get(tausch.pid),from); // dein Spieler geht im Gegenzug (K19j)
  if(S.verh)delete S.verh[p.id];if(o.hg)money('Handgelder',-o.hg);beraterAbschluss(p,o.sal,fee,r2.runden); // Provision und Beziehung (K22)
   kaufSichtMerken(p);if(from&&(vorv||!fensterOffen())){wechselVormerken(p,S.my,Object.assign({ct:o.ct,sal:o.sal,preis:fee,vp:o.vp,ak:o.ak,lk:o.lk||0,zv:o.zv},vorv?{ab:tageDerSaison()}:{}));S.offers=S.offers.filter(x=>x.pid!==id); // Wechsel zum nächsten Fenster (K19 §5.6) oder zum Sommer (Vorvertrag)
-    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei von ${from.name} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} von ${from.name} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
+    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
   if(aus)ausDemAusland(p,S.my);else if(from)kabineAbgang(p,from.id);p.team=S.my;p.list=0;vtUnterschrift(p,Object.assign({},o,{hg:0}),true);p.abl=fee;S.offers=S.offers.filter(x=>x.pid!==id);neuzugang(p,S.my);versprechenKauf(p);if(from)statTransfer(p,fee,from.id,S.my); // Rekorde (K34 §5.6, U13)
-  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} von ${from.name}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);}
+  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
 // Prämien und Klauseln im Vertragsformular zeigen (K21, ab der A-Lizenz)
 function vertragDetails(id){if(!darf('praemien'))return;VT_DETAIL=1;openP(id);}
 // Leihe (K08 §5.5, K19 §4.3, U10d): verleihen, ausleihen, zurückholen. In die Zweite abstellen (K08 §12 Nr. 29).
@@ -133,7 +133,7 @@ function sgEinspruch(id){if(!darf('sportgericht','sportgericht'))return;const v=
 function medSpritzen(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||!i.spritzbar||!heuteMeinSpiel())return;
   // Arzt widerspricht (K16 §8, K16d): Bei mehr als arztAb Tagen in der angezeigten Spanne rät er ab. Seit K16i je nach seiner Haltung (arztAbTage). Erst ein zweiter Klick am selben Tag spritzt.
   if(i.rest[1]>arztAbTage()&&p.spritzeWarn!==absTag(S.tag)){p.spritzeWarn=absTag(S.tag);toast(`Der Mannschaftsarzt rät ab: ${p.n} fällt noch ${spanneText(i.rest)} aus, mit ${Math.round(RMD.spritzen.verschlimmerung*100)} % wird es danach schlimmer. Klick noch einmal, wenn du trotzdem spritzen willst.`);save();render();return;}
-  delete p.spritzeWarn;p.spritze=S.tag;p.spritzeAm=S.tag;news(`${p.n} wird für heute fit gespritzt.`);save();render();}
+  delete p.spritzeWarn;p.spritze=S.tag;p.spritzeAm=S.tag;news(`${p.n} bekommt eine Spritze und kann heute spielen.`);save();render();}
 // Zweite Meinung (K10 §5, K10c): einmal je Verletzung nach der Diagnose, Kosten nach Liga, eigener Strom je Spieler und Tag. Deckt eine Fehldiagnose auf (K10b).
 // besser: Rest der Ausfallzeit kürzer, schlechter: länger (wahre Dauer t, Zähler inj und Spanne gleich verschoben), sonst eine engere Spanne um die wahre Dauer.
 const medZweiteMoeglich=p=>{const i=p&&p.team===S.my?verletzungInfo(p):null;return!!i&&i.phase!=='verdacht'&&i.art!=='krankheit'&&!p.vl.zm;};
@@ -147,7 +147,7 @@ function medZweite(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id);
 function medFrueher(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||i.phase!=='aufbau'||i.pflicht)return;p.inj=0;medizinRueckkehr(p,RMD.frueher.frische);news(`${p.n} ist früher zurück, aber noch nicht bei voller Frische.`);save();render();}
 // Testspiele und Trainingslager (K11)
 function tsAnfragen(){if(!darf('testspiele'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
-  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} bei ${tn(g)} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
+  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
 function lagerBuchen(){if(!darf('lager'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
   const k=lagerBuchenLauf(o,v,n);aufgabe('sommerplan');news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
 // Zimmerbelegung (K11k): Art der Einteilung für ein gebuchtes Lager, nur bis zum ersten Lagertag
@@ -181,18 +181,18 @@ function gespraechDialog(id,thema){const p=PIX.get(id);if(!p||!darf('gespraeche'
 function gespraechAusfuehren(id,thema,haltung){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;if(RGS.versprechen[thema]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,thema,haltung);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();render();
   ov(`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>
-    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button><button type="button" onclick="closeOv()">Schließen</button></div>`);}
+    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" onclick="closeOv()">Schließen</button><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button></div>`);}
 function gespraechUI(id){const th=document.getElementById('gthema'),ha=document.getElementById('ghaltung');if(!th||!ha||!darf('gespraeche'))return;
   if(RGS.versprechen[th.value]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,th.value,ha.value);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();
   if(!r.ok){const m=document.getElementById('gmsg');if(m)m.textContent=r.text;return;}openP(id);render();const m=document.getElementById('gmsg');if(m)m.textContent=r.text;}
 function mansAnsprache(art){if(!darf('ansprache'))return;const r=mannschaftsAnsprache(art);save();render();toast(r.text);}
-function teameventUI(){if(!darf('versprechen','kaderrolleOderVersprechen'))return;teameventLauf();save();render();}
+function teameventUI(){if(!darf('versprechen','kaderrolleOderVersprechen'))return;teameventLauf();questEreignis('teamevent');save();render();}
 // Jugendarbeit: Stufe 1–5 (bis K08 gebaut ist)
 function setJugend(l){if(!darf('jugend'))return;myT().youth=clamp(Math.round(+l)||1,1,5);save();render();}
 // Jugend (K08): aufrücken, aus der Jugend verkaufen, Pate zuweisen
 function jugendAufruecken(id){if(!darf('jugendkader'))return;const p=PIX.get(id),A=RJ.aufruecken;if(!istJugend(p)||!jugendKader().includes(p))return;if(p.age<A.ab){toast(`Aufrücken geht ab ${A.ab} Jahren.`);return;}
-  if(squad(S.my).length>=RM.kaderMax){toast(`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`);return;}jugendHoch(p);news(`Aus der Jugend: ${p.n} (${p.pos}, ${p.age}) rückt in den Profikader auf. Talent ${stars(p)}.`,'good');save();closeOv();render();}
+  if(squad(S.my).length>=RM.kaderMax){toast(`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`);return;}jugendHoch(p);questEreignis('jugendHoch');news(`Aus der Jugend: ${p.n} (${p.pos}, ${p.age}) rückt in den Profikader auf. Talent ${stars(p)}.`,'good');save();closeOv();render();}
 function jugendVerkaufen(id){if(!darf('jugendkader'))return;const p=PIX.get(id);if(!istJugend(p)||!jugendKader().includes(p)||p.age<RJ.verkauf.ab)return;if(!jugendVerkauf(p)){toast('Kein Profiverein zahlt für ihn.');return;}save();closeOv();render();}
 // Zweite Mannschaft (K08 §5.6): Budget, aus der Jugend hinschicken, zu den Profis holen, verkaufen
 function setZweite(l){if(!darf('zweite'))return;if(!hatZweite()||zweiteSim())return;myT().zws=clamp(Math.round(+l)||1,1,5);save();render();}

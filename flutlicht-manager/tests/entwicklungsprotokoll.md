@@ -290,6 +290,264 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 5.12.2026 abends: Spielersuche, Titelmusik, Vorschläge im Vertrag (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5c10 Spielersuche (N26):**
+  - Die Lupe im Kopf und „🔍 Alle Spieler“ in den Transfers öffnen ein Fenster: Suche nach Name oder Verein, Filter für Position und Liga (dein Verein, 1. bis 3. Liga, Ausland, vereinslos).
+  - Die Tabelle zeigt Name, Position, Alter, Stärke (wie der Scout sie sieht), Verein, Liga, Marktwert und Vertrag. Es sind die 40 stärksten Treffer, deine Spieler sind gelb hinterlegt.
+  - Ein Klick öffnet die Spielerkarte, dort regelt die Lernstufe das Kaufen.
+  - Im Browser geprüft: Suche, Filter, Fokus, Öffnen, Knopf in den Transfers.
+- **W5c9 Titelmusik (N1):**
+  - Eine eigene kleine Hymne in G-Dur (8 Takte, 92 Schläge je Minute), erzeugt mit Web Audio wie die übrigen Klänge. Es gibt keine Datei und darum keine Lizenzfrage.
+  - Sie läuft leise als Schleife auf dem Startbildschirm und im Einstieg. Unter dem Intro, im laufenden Spiel und im versteckten Tab ist sie aus.
+  - In den Klang-Einstellungen gibt es den neuen Regler „Musik“ (`REGELN.klang.pegel.musik` 0,22).
+  - Im Browser geprüft, mit Ton ohne Bedienung wie in der Windows-App (`jslauf.pl --ton`): Sie läuft, blendet ein, hält im Einstieg, ist nach „Neues Spiel“ aus und am Startbildschirm wieder da. „Ton aus“ stoppt sie.
+- **K35e R4 Vorschläge im Vertrag:**
+  - Gehalt (`vtVorschlag`), Handgeld und Laufzeit sind gestrichelt markiert, solange du sie nicht änderst. ↺ stellt den Vorschlag wieder her.
+  - Die Laufzeit steht jetzt bei der Verlängerung und beim Kauf auf 3 Jahren (`vtLaufzeitVorschlag`). Ohne Abschlag für Junge und Ältere, vorher war es bei der Verlängerung 1 Jahr.
+  - Zahlenregler zeigen „Vorschlag“ klein darunter wie die Knöpfe.
+- **Taktiktafel (K35c N34):**
+  - Auf dem Spielfeld der Aufstellung zeigen gelbe Pfeile die Laufwege und weiße gestrichelte Pfeile die Pässe, je nach Spielweise (Pressing, Ballbesitz, Konter, Flügelspiel, Mauern) und Ausrichtung.
+  - Unter dem Feld sagt ein Satz, was das bedeutet. Rechts an jeder Reihe steht die Stärke des Mannschaftsteils (⚔ Angriff, ◆ Mittelfeld, 🛡 Abwehr, 🧤 Tor; Durchschnitt mit Frische und Form).
+  - Das ist nur Anzeige, die Rechnung im Spiel bleibt gleich.
+- **Prüfung IH:** 4 kleine Funde, alle behoben (siehe `_konsistenzpruefung.md`).
+- **Node-Tests nicht gelaufen.**
+
+### 5.12.2026: Lauf 39 ergänzt, T39.9 bis T39.12 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **T39.9 Weibliche Form:** mit W5f5 erledigt (Zeitung, Kopf, Statistik, Boulevard und weitere, siehe unten).
+- **T39.10 `ui-zwei-saisons` hängt:**
+  - Hier nicht nachstellbar. In Edge laufen Einstieg, Präsident, Meldungen und drei Halte mit denselben Klicks in 2 s durch.
+  - Der Test meldet jetzt jeden Schritt sofort auf stderr (`[ui-zwei-saisons 12 s] …`, alle 10 Halte). `page.evaluate` hat eine Zeitgrenze von 60 s, jede Aktion 45 s, und die Schleife über die Meldungen hat höchstens 30 Klicks.
+  - Der nächste Lauf zeigt damit, wo es hängt.
+- **T39.11 Lizenz auf dem Handy:**
+  - Die Karte „Neue Lizenz“ hatte eine Tabelle mit `td{white-space:nowrap}`, darum war das Fenster bei 390 px 1149 px breit.
+  - Jetzt bricht die Tabelle um (`fliess`), und `.ev-dlg` wird nie breiter als der Bildschirm.
+  - In 390 px gemessen (Büro, Lizenz mit und ohne Lernstufen, B-Lizenz): kein Überlauf.
+- **T39.12 Zahlenfelder:**
+  - Die Zahl zwischen − und + hat jetzt einen dunklen Rand, ist fett und mittig. Gemessen in Kader, Verträgen, beiden Spielerkarten und Trainervertrag: kein blasser Rand mehr.
+  - Der Regler in Finanzen hatte schon den dunklen Rand.
+  - „Rückruf im Winter“ steht als Häkchen in einer Zeile.
+
+### 5.12.2026: Welle 5f „Einstieg und Tour ohne Stolpern“ (K35f, W5f1 bis W5f5; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5f1 Gesicht aus Bildern (N97 bis N101):**
+  - Du wählst Mann oder Frau, das Alter (30 bis 65 in 5er-Schritten) und den Hautton als 5 Farbfelder ohne Text.
+  - Darunter stehen alle passenden Bilder zum Anklicken (4 bis 8). Haarfarbe, Frisur und Bart fallen weg, sie stecken im Bild. Für Frauen gibt es keinen Bart.
+  - Das Bild folgt der Altersstufe (bis 39 das Bild mit 35, bis 49 mit 45, bis 59 mit 55, ab 60 mit 65). Der Würfel nimmt ein zufälliges Bild, Alter und Haut folgen ihm.
+  - Das Spiel merkt sich das gewählte Bild (`S.mgrBild`). `S.mgrAus` hat Haar und Bart des Bildes für die gezeichnete Figur ohne Bilder.
+  - Gemessen (480 Wahlen): Altersstufe und Haut passen zu 100 %, jeder Schritt beim Hautton ändert das Bild (176 von 176). Es steht kein „Ton 4“ und kein Bart mehr da.
+- **W5f2 Vereinsauswahl (N102, N103):**
+  - Zwei Reiter (1. und 2. Bundesliga, mit Pfeiltasten) mit je 18 Vereinen in 4 Spalten.
+  - Rechts steht die Karte in fester Größe, vor der Wahl als grauer Platzhalter „Wähl einen Verein“. Sie zeigt das Wappen mit „gegr.“, ein Stadionbild mit 🏟️ Plätzen und 👥 Mitgliedern, die Erwartung als 🎯-Chip und einen Satz zur Lage.
+  - Gemessen in Edge bei 1280×720 (innen 628 px hoch), 1366×768 und 1920×1080: nichts zu scrollen, Sprung beim Auswählen 0 px, keine Karte zu hoch (alle 36 Vereine).
+- **W5f3 Tour (N107 bis N109):**
+  - Ein Scheinwerfer dunkelt alles außer dem Ziel ab. Nur echte Klicks auf das Ziel wirken, das Ziel winkt beim Klick daneben. Klicks aus dem Code (Download, Dateiwahl) bleiben frei.
+  - Die Blase steht mit einem Pfeil neben dem Ziel. Sie hat nur ein ✕ oben rechts, „Schritt überspringen“ fällt weg. Jeder Text beginnt mit „👉 Klick auf …“.
+  - Die Aufstellung kommt in zwei Schritten: erst die Kachel, dann „Zieh einen von der Bank auf eine Position in der Startelf“. Die Ansicht sagt jetzt „Position“ statt „Platz“.
+  - Nach jedem Schritt steht 1 s „✓ Gut!“ (`TOUR_GUT_MS`), erst dann kommt der nächste Schritt.
+  - Kein Schritt öffnet von selbst ein Fenster. Sponsoren und Vorstand klickst du selbst an, das Zielgespräch führst du auf der Seite des Vorstands.
+  - Im Browser mit Klicks bis Schritt 8 durchgespielt: Nach jedem Schritt gibt es genau ein Ziel, der Text ändert sich, und nach dem Tausch geht kein Sponsorenfenster auf.
+- **W5f4 Präsident (N106):** „Später reden“ fällt weg. Erst wählst du eine Antwort, dann kommt „Weiter ▶“ in Gelb unten rechts. „Auf gute Zusammenarbeit!“ sagt der Präsident in seinem letzten Satz. Die UI-Tests antworten jetzt beim Präsidenten (`#ag-antw-0`).
+- **W5f5 Artikel und weibliche Form (N104, N105):**
+  - `daten/vereine.js` hat je Verein `art`, die Hilfe `mitVerein` bildet daraus „beim“, „bei der“, „bei den“ oder „bei“ (ebenso „zu“ und „von“). Beispiele: „Willkommen beim VfL Wolfsburg“, „bei der TSG Hoffenheim“, „bei den Würzburger Kickers“, „vom Halleschen FC“.
+  - Vereine aus dem Ausland folgen einer Faustregel. 60 Texte nutzen die Hilfe.
+  - Spielst du eine Frau, heißt es überall „Trainerin“ und „Teamleiterin“, in der Zeitung „eine neue Cheftrainerin“, beim Boulevard „ihre Villa“.
+  - Suchlauf als Frau (Zeitung, Meldungen, alle Ansichten, 10 Tage): Es bleibt keine männliche Form, die dich meint.
+- **Prüfskript `konzepte/_einstieg-pruefung.js`:**
+  - Die Tour wartet jetzt `TOUR_GUT_MS` + 0,3 s je Schritt.
+  - Teil A2 misst die neue Bildwahl, Teil C zeigt, was `mitVerein` daraus macht.
+  - Teil A misst weiter `gesichtTrainerId`, also die Gesichter der Computer-Trainer, nicht mehr die Wahl im Einstieg.
+- **Node-Tests und das Prüfskript nicht gelaufen** (hier kein Node). Bitte `_einstieg-pruefung.js`, `ui-zugang`, `ui-lernstufen`, `ui-zwei-saisons` und `_design-audit.js` laufen lassen.
+
+### 4.12.2026 mittags: Intro mit neuer Szene 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Das neue Intro des Planers (43,2 s, Szene 3 mit dem Torwart, der sich streckt) ist eingespielt. Am Code ändert sich nichts, denn die Obergrenze `darstellung.intro.max` liegt bei 60 s. Nur der Kommentar in `js/szenen.js` nennt die neue Länge.
+- Im Browser geprüft (Bilder bei 29 bis 42,8 s): Szene 3 und das Titelbild sind da, die Länge stimmt. Zwei Fahnen erinnern noch an Länder: ein blaues Kreuz auf Weiß und Blau-Weiß-Blau quer.
+
+### 4.12.2026: Welle 5e „Eine Oberfläche aus einem Guss“ (K35e, alle Pakete W5e1 bis W5e8; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **W5e1 Hauptknopf (R1):**
+  - In Bauantrag, Angebot, Weiter zum Vertrag, Zielgespräch, Nebenquest, Karriere beenden, Kauf und „Trotzdem weiter“ steht der gelbe Knopf jetzt unten rechts. Die Nebenknöpfe stehen links daneben.
+  - Ist der Knopf gesperrt, steht der Grund als „🪙 fehlen 11,0 Mio €“ daneben.
+  - Beim Präsidenten steht „Später reden“ links.
+- **W5e3 „Weiter“ (R6):**
+  - Der Knopf heißt „Weiter ▶“. Darunter steht klein, bis wann es geht, zum Beispiel „bis Mo 6.7. · 🏃 Trainingsauftakt“ oder „bis morgen · 🤝 Gesprächswunsch“ (`HALT_SYM`).
+  - Am Spieltag heißt er „⚽ Zum Anpfiff“.
+  - Tour, Hilfe und Erinnerungen sind angepasst. `tests/ui-zugang.js` sucht den Knopf über `header .go`.
+- **W5e5 Kopf (R9):**
+  - Post, Spielstand und Einstellungen sind runde Symbolknöpfe mit 36 px, ohne Kachelrahmen.
+  - Die Kachel „Tabelle“ hat keine Ziffern mehr im Bild, darum heißt sie in der Leiste nicht mehr „1“.
+- **W5e6 Post (R8):**
+  - Jede Nachricht hat rechts ein 🗑, oben steht „🗑 Gelesene löschen“. Nach dem Löschen bleibt der Fokus in der Liste.
+  - Mit dem Öffnen der Post gelten alle Nachrichten als gelesen.
+  - Offene Entscheidungen stehen links als Ereigniskarten und lassen sich nicht löschen.
+- **W5e4 Erste Lizenz (R10):**
+  - Neu ist `REGELN.lizenz.kacheln`: Statistik, Finanzen und Europapokal sind als Kachel bis zur C-Lizenz grau.
+  - Der Europapokal ist früher offen, wenn dein Verein dort spielt.
+  - Die Meldung nennt bei diesen Kacheln keinen Trainerstab. Die Belohnung der Hauptquest nennt die Kacheln mit.
+  - Mit der ersten Lizenz offen: Kader, Aufstellung, Taktik, Kabine, Medizin, Tabelle, Spielplan, DFB-Pokal, Vorstand, Post, Zuhause. Das entspricht genau R10.
+  - Fanartikel sind schon gesperrt: Sie stecken im Marketing (ab B-Lizenz) und im Fanshop-Bau (Stadion, ab Pro-Lizenz). Einen eigenen Bereich habe ich darum nicht gebaut.
+  - In `tests/ui-lernstufen.js` steht die Finanzen jetzt bei „C-Lizenz“.
+- **W5e2 Bedienelemente (R4), allgemein in `js/regler.js` (`wahlAufbauen`):**
+  - Nach jedem Zeichnen (`render`, `ov`, `fensterInhaltSetzen`) wird jede Auswahlliste umgebaut:
+    - bis 6 kurze Möglichkeiten zu Knöpfen;
+    - sonst zu „◀ Wert ▾ ▶“ mit aufklappbarer Liste;
+    - mit `data-wahl="kurz"` nur „Wert ▾“, für die Rollen in der Startelf.
+  - Zahlenfelder und Schieberegler bekommen − und +.
+  - Die Liste selbst bleibt unsichtbar im Dokument (`.wahl-quelle`, 1 px, Deckkraft 0). `onchange`, Formulare und `selectOption` in den Tests arbeiten weiter mit ihr.
+  - `data-vorschlag` steuert die Anzeige:
+    - unverändert: gestrichelt, mit „Vorschlag“;
+    - geändert: voll, mit ● am Wert und ↺ zurück.
+  - Vorschläge gibt es bisher für die Rolle (Grundrolle des Platzes), den Kapitän (`kapitaenWahl`) und den Eintrittspreis (Richtpreis).
+  - Gesperrte Listen zeigen 🔒 und die Lizenz.
+  - Gemessen in allen Ansichten: keine sichtbare Auswahlliste mehr, nichts läuft über.
+- **W5e7 Ziel (R7):**
+  - Ausführlich steht das Ziel nur noch beim Vorstand (Saisonziel, Zielgespräch).
+  - In der Büro-Kachel, der Saisonnachricht, beim neuen Job, im Ergebnis des Zielgesprächs und in der Vorbereitung steht nur „🎯 Platz 2“ (`zielPlatz`).
+  - Im Büro steht das Ziel einmal, in der Post nur im offenen Zielgespräch.
+- **W5e8 Formate (R3):** `fmt()` und `zielPlatz` setzen geschützte Leerzeichen, darum trennt kein Umbruch die Zahl von der Einheit. Der abgeschnittene Zettel aus dem Bild ließ sich nicht nachstellen.
+- **Im Browser geprüft** (jslauf, Bildschirmfotos): Bauantrag, Kopf, Post, Lizenz, Rollen, Kapitän, Eintrittspreis und Spielplan. **Node-Tests nicht gelaufen.** Bitte zuerst `ui-zugang`, `ui-lernstufen`, `ui-zwei-saisons` und `lizenz` laufen lassen, dazu `_design-audit.js`.
+
+### 4.12.2026: Videos vom 4.12. und Lauf 38 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Videos:** Die Entlassung zeigt jetzt den Clip (`darstellung.szenen.videos.szene_vorstand_entlassung`, immer), das neue Intro (39,5 s) läuft ohne Änderung. Die Studio-Clips bleiben ohne Einsatz (Fantasieschrift). Im Browser geprüft: Clip spielt 5,2 s, danach die Entlassung.
+- **Zu Lauf 38:**
+  - **T38.1:** `tests/gesichter-bild.js` leert für „Ohne Bilder“ die Liste (`sp`, `st`, `tr`).
+  - **T38.2:** Positionsfeld in Transfers dunkler grün (`#1f7a43`, weiße Schrift 5,4 statt 3,4). Kader bei 115 %: Der Kasten um die Tabelle rollt nicht mehr selbst, die Kaderliste rollt (sie hat `tabindex`). Im Browser nachgemessen.
+  - **T38.3:** Kein Satz, sondern ein Fehlalarm der Prüfung: Der Knopf „🧤 Zu null“ der Bestenliste traf `\bnull\b`, die Ausnahme galt nur für kleines „zu“. `tests/pruefungen.js` und `tests/fuzz-karrieren.js` nehmen jetzt `[Zz]u null` aus.
+  - **T37.2** (Lizenz auf dem Handy +362): nicht nachgestellt. Mit 390 px Breite (per Zoom nachgebildet) läuft die Lizenz-Ansicht bei mir nicht über, weder mit noch ohne Lernstufen. Bitte, wenn es wieder auftritt, das breiteste Element nennen.
+- **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Prüfung IE behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karten.js` (Absturz in `karteChef`), `js/ablauf.js` (`agg` im Ergebnis).
+- `js/szenen.js`: Konferenz mit Gesamtergebnis, Wetter nach dem Eintragen, Choreo bei Regen, Fokus, Testautomatik nur für Vollbilder.
+- `konzepte/comfy/szenen_webp.py`, `tests/karten.js` (K16g mit einem Co-Trainer).
+- Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Intro-Video und Clips (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge der Videos vom Planer (7badb4c).
+- `js/szenen.js`:
+  - `introZeigen`: Intro beim Programmstart, überspringbar, Ton nach Klang.
+  - `szeneVideo` und `szeneVideoHtml`: Clips mit Vereinsfarbe als CSS-Filter.
+- `js/start.js` (Aufruf), `js/fenster.js` (Zahnrad: Intro), `css/spiel.css`, `daten/regeln.js` (`intro`, `szenen.videos`).
+- `daten/szenen.js` mit `vid`. Dazu `flutlicht-tools/bilderliste.pl` und `szenen_webp.py`.
+- Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Szenen Runde 2 mit Wetter (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge der 475 Szenenbilder vom Planer (d5a16e4). `daten/szenen.js` neu aus dem Ordner (31 Szenen, 506 Bilder).
+- `js/szenen.js`:
+  - `szeneWetter`: Wetter des Tages aus Anstoßzeit, Monat und hash32.
+  - `szeneId`: Runde 2 statt Runde 1, Fassung passend zum Wetter.
+  - Anpfiff zu Hause bei Schnee im Winterstadion.
+  - Trainingsauftakt als Szene.
+- `daten/regeln.js`: `darstellung.szenen.wetter`.
+- Im Browser über eine Saison geprüft, **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Prüfung ID behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`danach`, Fokus, Fehler abfangen, nur Browser ohne Automatik, Live mit Gesamtergebnis, Relegation, Auswärtsbus), `js/live.js`, `js/fenster.js` (Entlassung einmal je Tag, Konfetti und Lampe danach, `htmlOhneNr`), `js/ereignisse.js`, `js/saison.js`, `js/gesichter.js` (Maske aus zwei Kanälen, `st` wie Streifen bei alten Listen, `gesichtNaehe`, Frauen ohne Bart und Glatze), `js/stab.js`, `js/karten.js`, `js/start.js`, `daten/regeln.js`, `konzepte/comfy/gesichter_webp.py` und `szenen_webp.py` (`st`, Magenta enger), `tests/gesichter-bild.js`. Im Browser geprüft, **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: UI-Test zwei Saisons nimmt eine Nebenquest an und kauft ein Auto (K35d-karriere §6; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `tests/ui-zwei-saisons.js`: Knopf „Machen wir“ in der Post, dann Zuhause → Auto → Kleinwagen → Kaufen, prüft Privatkonto und Besitz. **Nicht gelaufen.**
+
+### 3.12.2026 abends: Geschichten zu Villa und Sportwagen (K35d-karriere §5; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` `privatGeschichten` nach jedem Ligaspiel (über `questSpiel`), Regeln `geschichten`. Im Browser geprüft. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Abschlussseite der Karriere (K35d-karriere §6 Nr. 4; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` (`karriereAbschluss`, `karriereBeenden`, `karriereWeiter`, `karriereNeu`, `karriereVermoegen`), Knopf in den Einstellungen und nach der Entlassung (`js/fenster.js`), Laden zeigt die Seite bei beendeter Karriere (`js/start.js`), CSS `.ka-*`. Bildschirmfoto geprüft. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: W5d15 Szenen Teil 3 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`szeneStudio`, `szenePause`), `js/ereignisse.js` (Ereigniskarte im Studio), `js/fenster.js` (Winter- und Sommerpause), CSS. Bildschirmfoto mit dem echten Studio-Bild. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026 abends: Die Bilder des Nutzers im Spiel (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge des Planers (6ecd7d0: 430 Gesichter, 31 Szenen; f4b3ba3: Video-Workflows). `js/gesichter.js` `gesichtFilter`: einfache Bilder per SVG-Filter umgefärbt, Streifen haben Vorrang (`GESICHTER.st`, `SZENEN.st`). `daten/gesichter.js` und `daten/szenen.js` aus den Ordnern (`flutlicht-tools/bilderliste.pl`). Bildschirmfotos: Kader Dortmund, Sieg-Szene Freiburg. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: W5d15 Szenen Teil 2 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/szenen.js` (`szeneAnpfiff`, `szeneNeuzugang`, `pkKopfbild`), Hooks in `js/live.js` (Anpfiff, eigenes Tor), `js/aktionen.js` (Unterschrift), `js/presse.js` (Kopfbild). Im Browser geprüft: Anpfiff nur bei Heimspielen, nicht im Testspiel, Wochenregel, Schalter aus. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: Prüfung IC behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/gesichter.js` (Merker je Liste, gleiche Haarfarbe zuerst, `GS_TR_HAAR`, Stimmung, eindeutige ids), `js/stab.js` (Frauen im Stab, `stabRolle`), `daten/namen.js` (`VORNAMEN_W`), `daten/regeln.js` (`RST.frauen`, `nameW`), `js/start.js` (Mann oder Frau), `js/karriere.js` (Einer von uns, Bleib cool), `js/saison.js` (Quests nach der Entlassungsprüfung), `js/ansichten.js` (Stadion), `js/szenen.js`, CSS. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: W5d15 Szenen und Überblendungen, Teil 1 (K35d §8; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neu: `js/szenen.js` (`szeneZeigen`, `szeneKopf`, `szeneAbpfiff`, `szeneSaison`, Schalter `szenenLesen`/`szenenSetzen`), `daten/szenen.js` (leer, bis Bilder da sind), `konzepte/comfy/szenen_webp.py` (nicht gelaufen), CSS `#szene`, `.sz-kopf`. Regeln `REGELN.darstellung.szenen`.
+- Anlässe: Abpfiff (Konferenz, Live), Saisonende, Entlassung, Rücktritt, neuer Job, Halbzeit-Panorama, Kopfbild Fans. Mit Testbildern geprüft, **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: W5d14 auf die Namen von `gesichter_bauen.py` umgestellt (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Merge des Planers (W5d15 Szenen, `gesichter_bauen.py`, Nachtrag). `js/gesichter.js`: Schlüssel `h_f_Frisur_b` wie im Python-Skript, Rückfall nach Frisurnamen, Trainer mit Phänotyp aus dem Nachtrag. `gesichter_webp.py` liest die neuen ids. Mein `gesichter_bauen.js` entfällt. `tests/gesichter-bild.js` angepasst. Im Browser geprüft (alle 1008 echten Spieler treffen ihren Schlüssel), **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: Drei weitere Nebenquests (K35d-karriere §3.2; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js`: „Einer von uns“, „Bleib cool“, „Verkauf mit Gewinn“, Belohnung Medienklima, `questEreignis(was,x)`. Hooks in `js/presse.js` (`pkAbschluss`) und `js/transfers.js` (`verkaufAbschluss`, Inland und Ausland). Regeln `RKR.quests.lohn`, `verkaufMinKader`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: Prüfung IB behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/karriere.js` (Quests nur, wenn machbar: `nqRest`, `nqHeimBis`, Frist in der Saison, `questSaisonEnde`; Feiern erst nach Annahme; Warnung bei Minus), `js/zuhause.js` (Urlaub einmal je Saison, Spende und Elektroauto einmal, Anzeige danach, ids), `js/vorstand.js` (`lizenzGehaltFaktor`), `js/lizenz.js`, `js/finanzen.js` und `js/start.js` (Juli-Gehalt), `js/saison.js` (Quests beim Vereinswechsel und Saisonende), `js/tour.js`, `js/kachelwand.js`, `tests/karriere.js`. Im Browser geprüft (jslauf), **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: W5d14 Gesichter als Bild aus ComfyUI (K35d §7; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/gesichter.js`: `gesichtZuege`, `gesichtMerkmale`, `gesichtKandidaten` (Rückfall), `gesichtFassung` (kein Gesicht doppelt im Kader), `gesichtTrainerId` (Trainer und Stab), `gesichtBild` (SVG mit vier Feldern, Vereinsfarbe, Kragen, Wappen); `gesicht()` nimmt das Bild, wenn es eins gibt. Schalter `REGELN.darstellung.gesichtBilder`.
+- Neu: `daten/gesichter.js` (leer, bis Bilder da sind), `konzepte/comfy/gesichter_bauen.js`, `konzepte/comfy/gesichter.jsonl` (374 Zeilen, ersetzt den Vorrat nach Raster), `konzepte/comfy/gesichter_webp.py` (nicht gelaufen), `tests/gesichter-bild.js` (nicht gelaufen). Anleitung in `konzepte/comfy/prompts.md` §5.
+- Im Browser geprüft (Seed 4711): alle 1532 Spieler mit Bild, kein Gesicht doppelt, 200 Gesichter in 5 ms. **Node-Tests nicht gelaufen.**
+
+### 3.12.2026: Statistik einer Saison auf einem Bildschirm (Lauf 37, offener Teil; Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/statistik.js` `stSaisonSchirm`: links die Bestenliste mit Knöpfen (Tore, Vorlagen, Scorer, Noten, Zu null) und den Europa-Torjägern, rechts der eigene Kader; beide Spalten scrollen für sich, die Seite nicht. Knöpfe für Saison und Liga im Kopf. Bild bei 1280×720 geprüft. **Tests nicht gelaufen.**
+
+### 3.12.2026: N74 Stadion als Zeichnung (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- `js/ansichten.js`: `stadionPlan` neu nach der Look-Studie (`stInnen`, `stFans`, `stPoly`, `stReihen`, `stKranGross`), Teile als `stTeil` wie bisher. **Tests nicht gelaufen.**
+
+### 3.12.2026: Prüfung IA behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Tests `ui-zwei-saisons` (Knöpfe statt Auswahllisten, Mannschaftsausflug, ⓘ aus dem Text) und `karten` (neuer Text). `js/tour.js` Schritt 5 nach dem Schließen der Hauptquest, `closeOv` zeichnet die Blase, `kartenWahl` ohne Klick auf Gewähltes, Restwörter in `finanzen.js`, `kabine.js`, `regeln.js`, `karten.js`. **Tests nicht gelaufen.**
+
+### 3.12.2026: W5d5 Teil 2b, Zuhause (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Neu `js/zuhause.js` (`ZH`, `zuhauseAnsicht`, `zuhauseBild`, `zhWahl`, `zhKaufen`, `zhSpende`, `zhLaufend`, `zhPause`), Ansicht `V.zuhause`, Tab `zuhause`, Kachel mit Bild, Regeln `RKR.privat.zuhause`; `privatMonat` zieht die laufenden Kosten ab. **Tests nicht gelaufen.**
+
+### 3.12.2026: W5d5 Teil 2a, Nebenquests und Privatkonto (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Neu:** `js/karriere.js` (`NQ`, `nqS`, `questSpiel`, `questWoche`, `questEreignis`, `nqAnnehmen`, `nqAblehnen`, `nqAngebotKarte`, `nqMini`, `nqListe`, `privatS`, `privatBuchen`, `privatMonat`, `monatNetto`, `privatMini`), in `index.html` nach `js/lizenz.js`. Regeln `REGELN.karriere` (`RKR`).
+- **Eingehängt in:**
+  - `ablauf.js`: Liga, Pokal, Woche.
+  - `finanzen.js`: Monatserster.
+  - `aktionen.js`: Mannschaftsausflug, Aufrücken.
+  - `werbung.js`: Sponsorentag.
+  - `vorstand.js`: Abfindung.
+  - `ereignisse.js`: Ereignis `nebenquest`.
+  - `kachelwand.js`: Trainerkarte.
+  - `lizenz.js`: Questfenster, Gehalt mit neuer Lizenz.
+  - `start.js`: Privatkonto beim Start.
+- **Neuer Test** `tests/karriere.js`. Stand in `konzepte/K35d-karriere.md` §8. **Tests nicht gelaufen.**
+
+### 3.12.2026: W5d7 Texte nach K35d-texte (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- Ersetzungen aus §3 bis §6 in `daten/presse.js`, `daten/karten.js`, `daten/regeln.js` und 13 Dateien unter `js/`; Stand in `konzepte/K35d-texte.md` §9. `tests/abwerben.js` Nr. 6 vergleicht mit „Letzter Transfertag“.
+- Neu `daten/begriffe.js` (in `index.html` nach `daten/texte.js`), `begriffeMarkieren` in `js/fenster.js`, aufgerufen nach `erklaerungenFalten` in `render`, `ov` und `fensterInhaltSetzen`. **Tests nicht gelaufen.**
+
+### 3.12.2026: Lauf 37, T37.1 bis T37.6 (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **T37.1:** „Nein danke“ hat die id `ag-nein`. `ui-zugang`, `ui-zwei-saisons` und `ui-lernstufen` wählen es, beenden die Tour, leeren `S.auf`; `tabClick` schließt auch Fenster mit `.ag-kopf` (Meldungen, Ereignisse, Ergebnis).
+- **T37.2:** Hauptquest am Handy einspaltig (`minmax(min(170px,100%),1fr)`).
+- **T37.3:** Tour Schritt 5 gilt mit dem Öffnen der Hauptquest (`tourMeldung('lizenz')` in `showLizenz`); über einem fremden Fenster blendet sich die Sprechblase aus.
+- **T37.4:** Zurück auf den Vorschlag sagt „Gut, dann bleibt es bei meinem Vorschlag“, dazwischen „Etwas mehr Geld als vorgeschlagen gibt es trotzdem“.
+- **T37.5:** Neuer Filter „💰 bezahlbar“ (`TF.bez`, am Anfang an): nur Spieler, deren Ablöse ins Transferbudget passt. „Alles zurücksetzen“ schaltet ihn aus. Chips kürzer (≤ 1 Mio, bis 21, 22–29, ab 30, auf der Liste), damit die Filter in einer Zeile bleiben.
+- **T37.6:** Will er nicht wechseln, steht in der Akte gleich „🚫 Will nicht wechseln“ (gesperrt). Im Gespräch steht der Schieber nie unter deinem letzten Gebot (`TG.letzt`).
+- **T37.7:** Lernziel, Umschulung und Kaderrolle sind Knopfgruppen (`kartenWahl` in `js/fenster.js`, gelb = gewählt, Hinweis beim Überfahren), Tribüne und „fest auf die Bank“ Umschaltknöpfe (ids `tribchk`, `bankchk` bleiben), „Eigenschaften: noch unbekannt“ mit Hinweis. Vertrag und Leihe behalten ihre Formularfelder (Tests nutzen `#yrs`, `#ext`). **Tests nicht gelaufen.**
+
 ### 3.12.2026: Prüfung HZ behoben (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - `js/vorbereitung.js` Teilung nur am Satzende, `js/ereignisse.js` kein Ergebnis für die Lizenzkarte und `ereignisFokus`, `js/lizenz.js` Fokus nach „Alles Freie selbst machen“. **Tests nicht gelaufen.**

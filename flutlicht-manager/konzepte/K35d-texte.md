@@ -106,3 +106,8 @@ Die Titel sind kurz und verständlich. Mit ⓘ erklären, weil Kinder sie kaum k
 1. Die Ersetzungen aus §3 bis §6 übernehmen. Gefundene Stellen tragen Datei und Zeile von f3da51a.
 2. `daten/begriffe.js` anlegen (§7). Beim ersten Auftreten eines Begriffs in einer Meldung, Karte oder Ansicht setzt das Spiel ein ⓘ mit dem Satz (wie `erklaerungenFalten`).
 3. Neue Texte gegen den Maßstab aus §1 prüfen. Claude misst bei jedem Lauf weiter die Sätze je Ansicht.
+
+## 9. Umgesetzt (3.12.2026, popolupo, vorläufig)
+
+- §3 bis §6 übernommen: „kritisiert scharf“, „schimpft über die Reporter“, „Wir spielen nicht, um zu verlieren“ (neutral für Heim und Auswärts statt zweier Fassungen), Ein- und Mehrzahl der Verträge, „Strafe für die Fans“, „Letzter Transfertag“ (Meldung, Ereignis, Halt, Karte, Erinnerung), Spritze, DFB statt Antrag des Kontrollausschusses, Dauerkarten, Wiederholung der Fans, Browser-Satz nur im Browser, „Pleite“ statt Insolvenz und Gläubiger, Lizenzprüfung als „Die Liga prüft das Geld“, 50+1-Regel, „nicht zeigen konnte, dass genug Geld da ist“, „schimpft über die Lage“, „ins Foto gesetzt“, „Du musst dich erst bewähren“, „unehrliche Geschäfte“, „Mannschaftsausflug“ in der Kabine (der Buchungsposten in den Finanzen bleibt „Teamevent“, sonst teilten sich alte Spielstände), Karte „Fans werfen Gegenstände“, „Bilanz ▲▼“ statt „Saldo“ in den Finanzen.
+- §7: `daten/begriffe.js` mit den 13 Begriffen und Joker, Choreo, Mäzen, Provisionsstreit, Rudelbildung, Charterflug. `begriffeMarkieren` (js/fenster.js) setzt beim ersten Auftreten in Ansicht oder Fenster ein ⓘ hinter das ganze Wort, nicht in Überschriften, Knöpfen, Feldern und Bildern.

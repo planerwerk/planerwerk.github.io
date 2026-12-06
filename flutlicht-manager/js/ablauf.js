@@ -9,6 +9,7 @@ function tagesSpieleVorbereiten(d,live){kartenAuto(d); // unbeantwortete Ereigni
   if((S.sponsOffers||werbungAusstehend())&&meinSpiel(d))werbungVorDemSpiel(); /* Trikot und Werbeflächen ohne Wahl: Trainerstab oder Vorstand, eine Meldung (K35d N56, Prüfung HT5) */ // freie Werbeflächen: erstes Angebot (K24a)
   const spiel=(h,a,o,meta,g)=>{const i=g.list.length;if(o.wichtig){kiSpritzen(h);kiSpritzen(a);} // fit spritzen nur in wichtigen Spielen (K10 §7)
     if(!o.test&&(h===S.my||a===S.my))trainerVorSpiel(d); /* gesperrt: heute auf der Tribüne (K09g) */
+    if(o.agg&&(h===S.my||a===S.my))meta=Object.assign({},meta,{agg:o.agg}); /* Hinspiel fürs Gesamtergebnis der Szene zum Abpfiff (Prüfung IE2) */
     if(meta.cup&&(h===S.my||a===S.my)){const bxi=pokalBezugsElf([[h,a]]);if(bxi)meta=Object.assign({},meta,{bxi});} /* Vergleichself der Pokal-Rotation vor dem Anpfiff, nach dem Fitspritzen (K13e, FD3, FF1) */
     if(live&&!G&&(!o.test||(testLiveAn()&&!meinSpiel(d)))&&(h===S.my||a===S.my)){ /* ein Live-Spiel je Tag; Testspiel nur ohne Pflichtspiel am selben Tag (Prüfung GZ A) */G=spielAnlegen(h,a,Object.assign({},o,{auto:[h!==S.my,a!==S.my]}));platz={meta,g,i};g.list.push(null);return;}g.list.push(Object.assign(sim(h,a,o),meta));};
   testspielHeute(d).forEach(x=>{const g={titel:'Testspiel',art:'test',e:{art:'test'},x,list:[]},hg=x.heim?[S.my,x.gegner]:[x.gegner,S.my];spiel(hg[0],hg[1],{test:1,wb:'test'},{test:1},g);out.gruppen.push(g);}); // Testspiele ohne Halt (K11)
@@ -44,12 +45,12 @@ function tagesSpieleAbschliessenLauf(out){const d=out.tag;S.gespielt=d;
   const t=myT(),m=out.mine;
   for(const g of out.gruppen){const e=g.e,mg=g.list.includes(m)?m:null;
     if(g.art==='liga'){g.list.forEach(r=>{S.res[e.lg].push([r.h,r.a,r.hg,r.ag,e.md]);bezDerbySpiel(r);fansDerby(r);});kiSchiriKritik(g.list,e.lg,e.md); // Derby mit Sieger: Rivalität wächst (K17, U12c)
-      if(mg){news(`${e.md+1}. Spieltag: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}`,(mg.h===S.my?mg.hg>mg.ag:mg.ag>mg.hg)?'good':(mg.hg===mg.ag?'':'bad'));finanzenLiga(mg);teampraemieSpiel(mg);durchschautMeldung(mg);vorstandLiga(e,mg);fansHeimspiel(mg);
-        if(e.md+1===RK.vertragsWarnungNachSpieltag){const x=squad(S.my).filter(p=>p.ct<=1);if(x.length)news(`Achtung: ${x.length} Vertrag/Verträge enden zum Saisonende (${x.slice(0,6).map(p=>p.n).join(', ')}${x.length>6?' …':''}). Verlängern: im Kader auf den Spieler klicken.`,'bad');}}
+      if(mg){news(`${e.md+1}. Spieltag: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}`,(mg.h===S.my?mg.hg>mg.ag:mg.ag>mg.hg)?'good':(mg.hg===mg.ag?'':'bad'));finanzenLiga(mg);teampraemieSpiel(mg);durchschautMeldung(mg);vorstandLiga(e,mg);fansHeimspiel(mg);questSpiel(mg,'liga');
+        if(e.md+1===RK.vertragsWarnungNachSpieltag){const x=squad(S.my).filter(p=>p.ct<=1);if(x.length)news(`Achtung: ${x.length===1?'1 Vertrag endet':`${x.length} Verträge enden`} zum Saisonende (${x.slice(0,6).map(p=>p.n).join(', ')}${x.length>6?' …':''}). Verlängern: im Kader auf den Spieler klicken.`,'bad');}}
       g.list.forEach(r=>[r.h,r.a].forEach(id=>{if(id!==S.my)kiFinanzenSpiel(S.teams[id],r);}));} // Computer-Vereine nach denselben Regeln wie du statt Pauschale (K23b)
     else if(g.art==='pokal'){const zeilen=g.list.map(r=>[r.h,r.a,r.hg,r.ag,r.pen]),sieger=g.list.map(winner); // geteilte Runde (T8.2): erst nach dem zweiten Tag eintragen
       if(pokalGeteilt(e.r)&&!e.spaet)S.cup.teil={r:e.r,z:zeilen,s:sieger};else{const T=S.cup.teil&&S.cup.teil.r===e.r?S.cup.teil:{z:[],s:[]};S.cup.hist.push(T.z.concat(zeilen));S.cup.alive=T.s.concat(sieger);delete S.cup.teil;}fansPokal(g.list);pokalSensationen(g.list);teampraemiePokal(g.list);
-      if(mg){const won=winner(mg)===S.my,opp=mg.h===S.my?mg.a:mg.h;news(`DFB-Pokal, ${POKAL_RUNDEN[e.r]}: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}${mg.pen?` (i.E. ${mg.pen[0]}:${mg.pen[1]})`:''} – ${won?(e.r===5?'POKALSIEG!':'weiter!'):'ausgeschieden.'}`,won?'good':'bad');
+      if(mg){questSpiel(mg,'pokal');const won=winner(mg)===S.my,opp=mg.h===S.my?mg.a:mg.h;news(`DFB-Pokal, ${POKAL_RUNDEN[e.r]}: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}${mg.pen?` (i.E. ${mg.pen[0]}:${mg.pen[1]})`:''} – ${won?(e.r===5?'POKALSIEG!':'weiter!'):'ausgeschieden.'}`,won?'good':'bad');
         if(!won)pokalRotation(mg); /* K13e */if(!won&&(opp>=1000||S.teams[opp].lg>t.lg))S.trust+=RV.pokalAus;if(won)S.trust+=RV.pokalWeiter;
         if(mg.h===S.my&&e.r!==5)heimspielEinnahmen(mg,true);money('Pokalprämien',RF.pokalPraemien[e.r]);}
       if(e.r===5){const cw=S.cup.alive[0];news(`${tn(cw)} gewinnt den DFB-Pokal!`,'good');if(cw===S.my){money('Pokalprämien',RF.pokalSieg);S.trust+=RV.pokalSieg;}}
@@ -91,7 +92,7 @@ function woechentlichLauf(d){if(!imUrlaub())mitStrom(strom('training',S.season,d
   mitStrom(strom('vorstandKI',S.season,d),kiVorstandWoche);mitStrom(strom('kiAbwerben',S.season,d),()=>kiAbwerbenWoche(d)); /* Computer-Vereine werben deine Spieler ab (K20 §7, K20e), nur ohne Automatik der Transfers */ // Vorstand und Trainerwechsel der Computer-Vereine (K31 §5.10, U11d2)
   if(+mmtt(d).slice(3)<=7){bezVergessen();statistikMonat();} // erster Montag des Monats: Beziehungen 5 % zurück zum Grundwert (K17 §4, U12c), Verlauf des eigenen Kaders (K34 §5.3, U13)
   fansWoche();presseWoche();spielerInterviewWoche();fremdeInterviewsWoche();mitStrom(strom('geruechte',S.season,d),geruechteWoche);mitStrom(strom('presse','ki',S.season,d),()=>kiSticheleienWoche(d));vorstandWoche();zwischenbilanzWoche(); // Zwischenbilanz im Winter (K28, U12f), Fanstimmung (K27, U16) vor dem Vorstand; träger Anteil des Vertrauens aus Bausteinen, Meldung bei Konto im Minus (K28 §5.1, U12a, js/vorstand.js)
-  S.trust=clamp(S.trust,0,100);vorstandPruefen();
+  S.trust=clamp(S.trust,0,100);vorstandPruefen();questWoche(d); /* Nebenquests (K35d-karriere), eigener Strom */
   mitStrom(strom('ereignisse',S.season,d),()=>kartenWoche(d));} // Ereigniskarten als Letztes der Woche (K30 §5.5, U12d, js/karten.js)
 
 function attendance(t,opp,cup){const Z=RF.zuschauer,ref=Z.refBasis+t.rep*Z.refJeAnsehen,pf=clamp(Math.pow(ref/t.price,Z.preisExponent),Z.preisMin,Z.preisMax),ff=Z.formBasis+Z.formJePunkt*formPts(t.id),of=Z.gegnerBasis+(opp?opp.rep:Z.gegnerOhne)/100*Z.gegnerFaktor,lf=t.lg===1?1:t.lg===2?Z.liga2:Z.liga3;return Math.round(Math.min(t.cap,t.fans*pf*ff*of*lf*(cup?Z.pokal:1)*(Z.zufallBasis+R()*Z.zufallSpanne)*fanFaktor(t)));} // Fanstimmung (K27 §5.4b, U16)
@@ -102,7 +103,7 @@ function heimspielEinnahmen(m,cup){const t=myT();if(autoB('preise'))t.price=clam
   if(S.ausschluss&&S.ausschluss.tid!==S.my)S.ausschluss=null;
   const A=S.ausschluss&&!m.eu?S.ausschluss:null,cap=A?Math.round(t.cap*(1-A.anteil)):t.cap;
   const att0=Math.min(cap,attendance(t,m.a>=AV0?avVon(m.a):m.a>=1000?null:S.teams[m.a],cup)),pz=t.price*zuschauerFaktor(t);
-  if(A){S.ausschluss=null;news(`Teilausschluss: Ein Block blieb leer, ${(t.cap-cap).toLocaleString('de-DE')} Plätze weniger.`,'');}
+  if(A){S.ausschluss=null;news(`Strafe für die Fans: Ein Block blieb leer, ${(t.cap-cap).toLocaleString('de-DE')} Plätze weniger.`,'');}
   /* Dauerkarten (K27b): in der Liga zählen alle Inhaber als Zuschauer und zahlen Preis × (1 − Rabatt), die übrige Nachfrage kauft Einzelkarten */
   const dk=cup?null:(dkAktuell()||dkVerkauf(t)),n=dk?Math.min(dk.n,cap):0,att=Math.max(att0,n);
   m.att=att;S.att[0]+=att;S.att[1]++;statZuschauer(m,att);if(n)money('Dauerkarten',Math.round(n*dkPreis(t,dk)));money('Zuschauer',Math.round(Math.max(0,att0-n)*pz));if(t.shop)money('Fanartikel',Math.round(att*RF.fanartikel[t.shop]*merchFaktor(t)));if(t.logen)money('VIP-Logen',t.logen*RF.loge);}

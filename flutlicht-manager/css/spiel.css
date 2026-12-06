@@ -93,6 +93,11 @@ table.fliess td{white-space:normal}
 .news{display:grid;gap:6px;max-height:460px;overflow:auto}
 .news div{padding:7px 10px;border-left:3px solid var(--rule);background:var(--night);border-radius:0 6px 6px 0;font-size:14px}
 .news small{color:var(--mist);margin-right:6px}
+.news .nw-z{display:flex;align-items:flex-start;gap:8px}
+.news .nw-z>span{flex:1;min-width:0}
+.nw-weg{flex:none;border:none;background:transparent;box-shadow:none;padding:0 4px;min-height:24px;font-size:15px;opacity:.65}
+.nw-weg:hover,.nw-weg:focus-visible{opacity:1}
+.nw-alle{font-size:13px;padding:3px 10px}
 .news .good{border-color:var(--good)} .news .bad{border-color:var(--bad)} .news .offer{border-color:var(--amber)} .news .tr{border-color:var(--blue)}
 .ov{position:fixed;inset:0;background:color-mix(in srgb,var(--night) 88%,transparent);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .ovb{background:var(--night);border:3px solid var(--kante);border-radius:18px;padding:18px;width:min(1000px,100%);display:grid;gap:14px;min-width:0;box-shadow:0 6px 0 var(--kante)}
@@ -119,7 +124,19 @@ table.fliess td{white-space:normal}
 .om.hot{background:color-mix(in srgb,var(--amber) 24%,transparent)}
 .om.me{outline:1px solid var(--amber)}
 .pitch{background:repeating-linear-gradient(180deg,#1f4d35 0 44px,#1b4530 44px 88px);border:2px solid #cfe3d6;border-radius:8px;padding:14px 8px;display:grid;gap:16px;color:#eef4ef}
-.prow{display:flex;justify-content:space-around;gap:4px}
+.prow{display:flex;justify-content:space-around;gap:4px;position:relative}
+/* Taktiktafel und Stärke je Mannschaftsteil (K35c N34) */
+.pitch{position:relative}
+.tafel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.pitch>.prow{z-index:1}
+.tafel line{stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.tafel line.lauf{stroke:#ffd54a;opacity:.85}
+.tafel line.pass{stroke:#ffffff;stroke-dasharray:5 4;opacity:.75}
+.tafel line.riegel{stroke:#ffd54a;stroke-dasharray:2 5;opacity:.6;stroke-width:3px}
+.tafel path.lauf{fill:#ffd54a}.tafel path.pass{fill:#ffffff}
+.pitch:has(.prow-st){padding-right:52px} /* Platz für die Stärke je Reihe, sie verdeckt sonst den rechten Spieler (Prüfung II2) */
+.prow-st{position:absolute;right:-48px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;background:rgba(8,30,18,.55);color:#eef4ef;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tok{display:grid;justify-items:center;gap:2px;font-size:12px;text-align:center;min-width:0;max-width:86px}
 .tok b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef4ef;color:#10221b;font-family:var(--f-disp);font-size:15px}
 .tok span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:86px;text-shadow:0 1px 2px #000}
@@ -513,7 +530,43 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .lz-i.ok{background:color-mix(in srgb,var(--good) 25%,#fff);border-color:var(--good);filter:none;opacity:1}
 .lz-quest small{color:var(--mist);font-weight:800}
 .ecke .postk{position:relative}
-.ecke .postk svg{width:34px;height:34px}
+.ecke .postk svg{width:100%;height:100%}
+/* K35e R9 (W5e5): Post, Spielstand und Einstellungen als runde Symbolknöpfe, 36 px, ohne Kachelrahmen; die Kachelleiste enthält nur Bereiche des Vereins */
+.ecke{align-items:center}
+/* K35e R4 (W5e2): Auswahl als Knöpfe oder Regler, Zahlen mit − und +; die Liste bleibt unsichtbar als Quelle (js/regler.js wahlAufbauen) */
+.wahl-quelle{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden}
+.wahl-feld{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;position:relative;max-width:100%;border-radius:10px;padding:2px}
+.wahl-feld button{min-height:30px;padding:2px 9px;border:2px solid var(--kante);border-radius:999px;background:#fff;font-weight:700;font-size:13px;box-shadow:none;white-space:nowrap}
+.wahl-feld .wahl-k[aria-pressed="true"]{background:var(--signal)}
+.wahl-feld .wahl-vor,.wahl-feld .wahl-nach,.wahl-feld .wahl-zurueck{padding:2px 7px}
+.wahl-feld .wahl-wert{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.wahl-regler:not(:has(.wahl-vor)) .wahl-wert{padding:2px 7px;min-height:26px}
+.wahl-liste{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(520px,80vw);max-height:280px;overflow:auto;background:#fff;border:2px solid var(--kante);border-radius:10px;padding:6px;box-shadow:0 4px 0 var(--kante)}
+.wahl-liste[hidden]{display:none}
+.wahl-feld.vorschlag,.wahl-zahl.vorschlag{outline:2px dashed var(--signal-dunkel,#c99700);outline-offset:1px}
+.wahl-feld.geaendert,.wahl-zahl.geaendert{outline:3px solid var(--signal);outline-offset:1px}
+.wahl-vs{flex-basis:100%;font-size:10px;font-weight:700;color:var(--mist);line-height:1;padding-left:4px}
+.wahl-feld.aus{opacity:.6}
+.wahl-schloss{font-size:12px;font-weight:700;color:var(--mist)}
+.wahl-zahl{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:10px}
+.wahl-zahl input{min-width:0}
+.wahl-zahl:has(>.wahl-vs:not([hidden])){flex-wrap:wrap}.wahl-zahl>.wahl-vs[hidden]{display:none}
+.wahl-zahl>input[type=number]{border:2px solid var(--kante);border-radius:8px;background:var(--turf);font-weight:800;text-align:center;box-shadow:none} /* Zahl zwischen − und + als Wert des Reglers, nicht als blasses Feld (K35e R4, Lauf 39 T39.12) */
+.wahl-zahl>.rg-fwrap{flex:1;min-width:0}
+.rg-fader>.wahl-zahl{width:100%} /* steht, wo sonst .rg-fwrap steht (css/regler.css) */
+.wahl-mp{flex:none;width:30px;height:30px;padding:0;border:2px solid var(--kante);border-radius:50%;background:#fff;font-weight:900;box-shadow:none;line-height:1}
+.ecke .rund{width:36px;height:36px;padding:3px;border:none;border-radius:50%;box-shadow:none;background:rgba(255,255,255,.75)}
+/* Spielersuche (K35c W5c10): Lupe im Kopf, Fenster mit Suchfeld, Filterknöpfen und Tabelle */
+.ecke .suchk{color:var(--kante);padding:6px}.ecke .suchk svg{width:100%;height:100%;display:block}
+.ps{display:grid;gap:10px}
+.ps-filter{display:grid;gap:8px}
+.ps-q input{max-width:340px}
+.ps-tw{max-height:min(56vh,520px);overflow:auto}
+.ps-tab td.r,.ps-tab th.r{text-align:right}
+.ps-tab tr.ps-du td{background:color-mix(in srgb,var(--signal) 18%,transparent)}
+.ps-n{background:none;border:0;box-shadow:none;padding:0;min-height:0;font-weight:800;color:var(--chalk);text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
+header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
 .bs .bk{padding:5px 5px 5px;gap:3px;border-radius:10px}
@@ -600,7 +653,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .zg-geduld{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mist)}
 .zg-geduld i{width:28px;height:10px;border-radius:5px;background:#e3e7ec;border:1px solid var(--rule)}
 .zg-geduld i.an{background:var(--good)}
-.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center} /* K35e R1: Hauptknopf (.go, im Code zuletzt) unten rechts, Nebenknöpfe links daneben */
 .zg-sym{font-size:12px;opacity:.85;margin-left:4px}
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
@@ -612,7 +665,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tg-rest{font-size:13px;font-weight:700;margin:4px 0 0;color:var(--mist)}
 .tg-rest.bad{color:var(--bad)}
 .tg-runde{margin-left:10px;font-weight:800}
-.zg-erg .zg-knoepfe{justify-content:center}
+.zg-erg .zg-knoepfe{justify-content:flex-end}
 .zg-erg .facts{justify-content:center;justify-items:center}
 .zg-bild{display:flex;justify-content:center;align-items:center;gap:12px}
 .zg-hand{font-size:56px}
@@ -621,11 +674,24 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 #tour{display:block;position:fixed;z-index:60;width:330px;max-width:calc(100vw - 24px);background:#fffdf3;border:3px solid var(--kante);border-radius:14px;box-shadow:0 6px 0 var(--kante);padding:10px 12px;font-size:14px}
 #tour .tour-kopf{display:flex;align-items:center;gap:8px}
 #tour .tour-kopf small{color:var(--mist);font-weight:700}
-#tour p{margin:6px 0 8px;font-weight:700}
+#tour .tour-x{margin-left:auto;align-self:flex-start;width:30px;height:30px;min-height:0;padding:0;font-size:14px} /* K35e R2: ✕ oben rechts */
+#tour p{margin:6px 0 8px;font-weight:700;font-size:15px}
+#tour p.tour-gut{font-size:20px;color:var(--good)}
 #tour .row{display:flex;gap:6px;justify-content:flex-end}
-.tour-ziel{outline:4px solid var(--amber)!important;outline-offset:3px;animation:tourPuls 1.2s ease-in-out infinite}
+.tour-ziel{outline:4px solid var(--signal)!important;outline-offset:3px;animation:tourPuls 1.2s ease-in-out infinite}
 @keyframes tourPuls{50%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){.tour-ziel{animation:none}}
+/* Scheinwerfer (K35f W5f3, N107): alles außer dem Ziel abgedunkelt, die Blase mit Pfeil zum Ziel */
+.tour-schleier{position:fixed;z-index:55;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,30,50,.5);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+.tour-schleier[hidden]{display:none}
+.tour-wink{animation:tourWink .45s ease-in-out 2}
+@keyframes tourWink{50%{outline-offset:9px}}
+#tour::before{content:"";position:absolute;width:16px;height:16px;background:#fffdf3;border:3px solid var(--kante);transform:rotate(45deg);display:none}
+#tour.p-unten::before{display:block;top:-11px;left:calc(var(--pfeil) - 11px);border-right:0;border-bottom:0}
+#tour.p-oben::before{display:block;bottom:-11px;left:calc(var(--pfeil) - 11px);border-left:0;border-top:0}
+#tour.p-rechts::before{display:block;left:-11px;top:calc(var(--pfeil) - 11px);border-top:0;border-right:0}
+#tour.p-links::before{display:block;right:-11px;top:calc(var(--pfeil) - 11px);border-bottom:0;border-left:0}
+@media (prefers-reduced-motion:reduce){.tour-schleier{transition:none}.tour-wink{animation:none}}
 .ag-sagt{font-style:italic}
 .ag-du{margin:6px 0;color:var(--mist);font-weight:700}
 .ag-antw{display:grid;gap:6px;margin:8px 0}
@@ -666,6 +732,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .kd-liste table{font-size:13px}
 .kd-liste th,.kd-liste td{padding:3px 5px}
 .kd-liste th{letter-spacing:0}
+.kd-liste>.tw{overflow:visible;width:max-content;min-width:100%} /* bei 115 % rollt die Liste selbst (mit Tastatur erreichbar), nicht der Kasten darin (Lauf 38, T38.2) */
 .kd-bad{color:var(--bad);font-weight:700} .kd-warn{color:var(--amber);font-weight:700}
 .as-wahl{display:flex;align-items:center;gap:6px}
 @media (max-width:1000px){.kd-schirm{grid-template-columns:1fr;height:auto}}
@@ -718,7 +785,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tm-chips{display:flex;flex-wrap:wrap;gap:5px}
 .tm-chip{border:2px solid var(--kante);border-radius:999px;background:#fff;padding:2px 8px;font-weight:800;font-size:12px;min-height:28px;white-space:nowrap;color:var(--chalk);box-shadow:none}
 .tm-chip[aria-pressed="true"]{background:var(--signal)}
-.tm-feld{display:grid;grid-template-columns:18% 28% 27% 27%;width:220px;height:30px;border:2px solid var(--kante);border-radius:8px;overflow:hidden;background:#2e9e57}
+.tm-feld{display:grid;grid-template-columns:18% 28% 27% 27%;width:220px;height:30px;border:2px solid var(--kante);border-radius:8px;overflow:hidden;background:#1f7a43} /* dunkler, weiße Schrift mit Kontrast 5,4 (Lauf 38, T38.2) */
 .tm-feld .tm-chip{border:none;border-right:2px dashed rgba(255,255,255,.7);border-radius:0;background:transparent;color:#fff;padding:0;min-height:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .tm-feld .tm-chip:last-child{border-right:none}
 .tm-feld .tm-chip[aria-pressed="true"]{background:var(--signal);color:var(--chalk);text-shadow:none}
@@ -788,7 +855,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
 /* Ereignisse als Fenster (K35c W5c5): Fenster mit Bild, Zeilen im Posteingang, „Offen“ in der Post */
 .ovb:has(> .ev-dlg){width:min(820px,100%);margin-top:5vh}
-.ev-dlg{display:grid;gap:12px}
+.ev-dlg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)} /* breiter Inhalt macht das Fenster nicht breiter als den Bildschirm (Lauf 39, T39.11) */
 .ev-inhalt>.card{box-shadow:none;border-width:2px}
 .ev-zeilen{display:grid;gap:4px;margin-bottom:8px}
 .ev-zeile{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:4px 10px;background:var(--notiz);border:2px solid var(--kante);border-radius:10px}
@@ -807,6 +874,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ag-text{font-size:18px;line-height:1.5;margin:0}
 .ag-liste{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
 .ag-nav{justify-content:flex-end}
+.ag-nav>button:not(.go):only-child{margin-right:auto} /* K35e R1: ein Nebenknopf allein („Später reden“) steht links, rechts ist der Platz des Hauptknopfs */
 /* Führung (W5c2, N2): Seite sichtbar, das gezeigte Element im Lichtkegel, das Fenster unten */
 .ov.tut{background:transparent;align-items:flex-end}
 .ov.tut .ovb{position:relative;z-index:1;margin:0 0 12px}
@@ -825,7 +893,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 /* Einstieg als Szene (K35c W5c1): ein Schritt je Bildschirm, große Knöpfe, Wappenraster, Zeitung zum Antritt */
 .start-wahl{display:flex;flex-wrap:wrap;gap:12px}
 .go.zweit{background:#fff}
-.start.einstieg{max-width:780px}
+.start.einstieg{max-width:780px;margin-top:2vh} /* alle Schritte gleich hoch oben, damit der Kopf beim Wechsel nicht springt (K35f W5f2) */
 .ein-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ein-schritte{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:1;justify-content:flex-end;flex-wrap:wrap}
 .ein-schritte li{font-size:14px;font-weight:800;padding:3px 11px;border-radius:999px;border:2px solid var(--rule);color:var(--mist);background:#fff}
@@ -836,15 +904,39 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-name{font-size:24px;padding:10px 14px;width:100%;max-width:440px}
 .ein-gesicht{display:flex;align-items:center;justify-content:center;gap:22px}
 .ein-gesicht .gs{background:var(--turf2);border:3px solid var(--kante);border-radius:16px}
-.ein-vereine{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-bottom:14px}
-.ein-verein{display:flex;align-items:center;gap:9px;text-align:left;padding:6px 9px;font-size:15px;line-height:1.15;font-weight:700}
+/* Vereinsauswahl (K35f W5f2): links Reiter je Liga mit 18 Vereinen in 4 Spalten, rechts die Karte in fester Größe; passt ohne Scrollen in 1280×720 */
+.start.einstieg.ein-breit{max-width:1140px}
+.ein-breit .ein-frage{margin-bottom:10px}
+.ein-breit .ein-nav{margin-top:12px}
+.ein-vwahl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:stretch}
+.ein-reiter{display:flex;gap:6px;margin-bottom:10px;border-bottom:3px solid var(--kante)}
+.ein-reiter [role=tab]{border-radius:10px 10px 0 0;border-bottom:0;box-shadow:none;margin-bottom:-3px;padding:7px 16px;background:var(--papier);color:var(--mist)}
+.ein-reiter [role=tab][aria-selected="true"]{background:var(--turf);color:var(--chalk);border-bottom:3px solid var(--turf)}
+.ein-vereine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ein-verein{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 8px;font-size:14px;line-height:1.15;font-weight:700;height:50px;min-height:0}
+.ein-vrechts{min-width:0;position:relative} /* die Karte bestimmt die Höhe nicht mit: Sie füllt die Höhe der Liste, darum springt beim Auswählen nichts */
+.ein-vrechts .ein-info{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;margin:0;padding:10px 12px;overflow:hidden}
+.ein-info-wp{display:grid;justify-items:center;gap:0;min-height:82px}
+.ein-vrechts .ein-info-name{font-size:19px;line-height:1.15}
+.ein-info-wp small{font-size:13px;font-weight:800;color:var(--mist)}
+.ein-info.leer{justify-content:center;color:var(--mist);background:var(--papier);border-style:dashed}
+.ein-info.leer .ein-info-wp{width:64px;height:74px;min-height:0;border-radius:12px;background:var(--spur2)}
+.ein-info.leer p{font-weight:800;font-size:17px}
+.ein-stadion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%}
+.ein-info.leer .ein-stadion{grid-template-columns:1fr}
+.ein-stadion-bild{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:8px;border:2px solid var(--kante);background:var(--spur2)}
+.ein-zahlen{display:grid;gap:6px;text-align:left;font-weight:800;font-size:15px;white-space:nowrap}
+.ein-zahlen small{display:block;font-size:12px;color:var(--mist);font-weight:700}
+.ein-erw{display:inline-block;background:var(--signal);border:2px solid var(--kante);border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px}
+.ein-vrechts .ein-info p{margin:0;font-size:15px}
+@media (max-width:900px){.ein-vwahl{grid-template-columns:1fr}.ein-vereine{grid-template-columns:repeat(2,minmax(0,1fr))}.ein-vrechts{min-height:330px}} /* einspaltig: die Karte braucht eine eigene Höhe (Prüfung IG3) */
 .ein-verein .wp{flex:none}
 .ein-verein span{min-width:0;overflow-wrap:break-word;hyphens:auto} /* „Mönchengladbach“ bleibt im Knopf */
 .ein-verein.an,.ein-gross.an{background:var(--signal);border-color:var(--kante)}
 .ein-info{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--papier);border:2px solid var(--kante);border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .ein-info p{margin:4px 0 0;font-size:16px}
 .ein-info-name{font-family:var(--f-disp);font-size:22px}
-.ein-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.ein-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px} /* vier Schwierigkeiten in einer Reihe, „Anpfiff!“ bleibt bei 1280×720 im Bild (K35e R1) */
 .ein-gross{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px}
 .ein-gross b{font-family:var(--f-disp);font-size:20px}
 .ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}
@@ -936,6 +1028,15 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ein-mk>span{font-size:13px;font-weight:800;color:var(--mist)}
 .ein-mk>b{display:flex;align-items:center;gap:6px;justify-content:center}
 .rund.klein{width:32px;height:32px;font-size:13px;padding:0}
+/* Gesicht aus Bildern (K35f W5f1): Hautton als 5 Farbfelder, die passenden Bilder als kleine Knöpfe */
+.ein-mk.ein-mk-frei{grid-template-columns:90px minmax(0,1fr)}
+.ein-mk.ein-mk-frei>span{align-self:start;padding-top:10px}
+.ein-haut,.ein-bilder{display:flex;flex-wrap:wrap;gap:8px}
+.ein-hf{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--kante);box-shadow:none}
+.ein-hf[aria-pressed="true"]{outline:4px solid var(--signal);outline-offset:2px}
+.ein-b{padding:2px;line-height:0;border-radius:10px;min-height:0}
+.ein-b[aria-pressed="true"]{background:var(--signal);outline:3px solid var(--kante);outline-offset:1px}
+.ein-b svg{display:block}
 .ein-farbe{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--kante)}
 #gs-wurf{justify-self:start;margin-top:4px}
 .ein-bildk{display:grid;justify-items:center;text-align:center;gap:2px}
@@ -962,8 +1063,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .start-laden .card{margin-top:10px}
 .start-neu .tagline{text-align:center}
 /* Hauptquest (K35d W5d5 Teil 1, N60): Schritte als Bildkarten mit Haken */
-.qs-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 12px}
-.qs-k{display:grid;justify-items:center;text-align:center;gap:6px;align-content:start;border:3px solid var(--kante);border-radius:14px;background:var(--papier);box-shadow:0 3px 0 var(--kante);padding:12px 10px}
+.qs-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:8px 0 12px}
+.qs-k{min-width:0;display:grid;justify-items:center;text-align:center;gap:6px;align-content:start;border:3px solid var(--kante);border-radius:14px;background:var(--papier);box-shadow:0 3px 0 var(--kante);padding:12px 10px}
 .qs-k.ok{background:#e3f4e8;border-color:var(--good)}
 .qs-sym{font-size:36px;line-height:1}
 .qs-haken{font-weight:900;color:var(--good)}
@@ -978,3 +1079,67 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ev-erg-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ev-erg-l li{display:flex;gap:10px;align-items:flex-start;background:var(--turf2);border:2px solid var(--kante);border-radius:10px;padding:8px 12px;font-weight:700}
 .ev-erg-l li.good{background:#e3f4e8}.ev-erg-l li.bad{background:#fbe3e3} /* Antwort auf eine Entscheidung (K35d N59) */
+.pk-wahl{display:grid;gap:4px;margin:8px 0}
+.pk-wahl>small{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)} /* Wahl als Knöpfe in der Spielerkarte (T37.7) */
+/* Nebenquests und Privatkonto (K35d-karriere) */
+.nq-minis{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nq-mini{font-size:11px;font-weight:900;background:var(--turf2);border:1px solid var(--rule);border-radius:8px;padding:0 5px}
+.tk-privat{font-weight:800}
+.nq-sym{display:inline-grid;place-items:center;line-height:1}
+.nq-zeile{margin:6px 0 0;font-size:14px}
+.nq-liste .qs-k small{color:var(--mist)}
+.lz-gehalt{font-size:16px}
+.zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px} /* Zuhause (K35d-karriere §5) */
+/* Halbzeit als Kabinen-Szene (K35d N78, Lauf 37): Bild der Kabine, darüber Co-Trainer und Spieler auf der Bank */
+.lv-kab-raum{position:relative;margin:4px 0 10px}
+.lv-kab-svg{width:100%;height:auto;display:block;border:2px solid var(--kante);border-radius:12px}
+.lv-kab-raum .lv-kab-co{position:absolute;left:3%;top:5%;max-width:66%;display:flex;gap:8px;align-items:flex-start}
+.lv-kab-raum .lv-kab-co .ag-sagt{margin:0;background:#fff;border:2px solid var(--kante);border-radius:12px;padding:6px 10px;font-size:14px}
+.lv-kab-raum .lv-kab-spieler{position:absolute;left:4%;right:4%;bottom:17%;margin:0;display:flex;justify-content:center;gap:4px}
+/* Statistik einer Saison auf einem Bildschirm (Lauf 37) */
+.st-seite .sa-schirm{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.sa-titel{font-size:18px;margin-right:6px}
+.sa-schirm .as-spalte>.tm-chips{margin-bottom:8px}
+.sa-schirm .as-spalte .card{border:none;box-shadow:none;padding:0;background:transparent}
+
+/* Szenen und Überblendungen (W5d15, K35d §8): Vollbild über allem, überspringbar; Kopfbilder in Ansichten */
+#szene{position:fixed;inset:0;z-index:9000;background:#0b1a2e;overflow:hidden;cursor:pointer;animation:szEin .35s ease-out both}
+#szene[hidden]{display:none}
+#szene .sz-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#szene.sz-mit-video .sz-bild{animation:none}
+#intro{position:fixed;inset:0;z-index:9500;background:#000;cursor:pointer;animation:szEin .4s ease-out both}
+#intro[hidden]{display:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#intro .intro-weiter{position:absolute;right:18px;bottom:18px;background:#ffc531;color:#23314a;border:3px solid #23314a;border-radius:12px;padding:8px 16px;font-weight:800}
+#szene .sz-bild{position:absolute;inset:0;width:100%;height:100%}
+#szene.sz-zoom .sz-bild{animation:szZoom 3.4s ease-out both}
+#szene.sz-blitz{animation:szEin .15s ease-out both}
+#szene.sz-schwenk .sz-bild{width:auto;height:100%;left:0;right:auto;animation:szSchwenk 4.5s ease-in-out both}
+#szene .sz-text{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);margin:0;padding:10px 26px;border-radius:14px;background:rgba(11,26,46,.78);color:#fff;font:900 clamp(22px,4vw,44px)/1.1 var(--f-disp,inherit);letter-spacing:.02em;white-space:nowrap}
+#szene .sz-karte{position:absolute;right:7%;top:14%;width:36%;max-height:60%;overflow:hidden;background:#fffbe0;border:3px solid #23314a;border-radius:12px;padding:12px;color:#23314a}
+#szene .sz-weiter{position:absolute;right:18px;bottom:18px;background:#ffc531;color:#23314a;border:3px solid #23314a;border-radius:12px;padding:8px 16px;font-weight:800}
+@keyframes szEin{from{opacity:0}to{opacity:1}}
+@keyframes szZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes szSchwenk{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+.sz-kopf-rahmen{height:170px;border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
+.sz-kopf{display:block;width:100%;height:100%}
+.lv-kab-raum:has(.lv-kab-pan){overflow:hidden;container-type:inline-size}
+.lv-kab-raum svg.lv-kab-pan{width:100%;min-width:690px;height:auto;max-width:none;animation:szSchwenkK 9s ease-in-out both}
+@keyframes szSchwenkK{from{transform:translateX(0)}to{transform:translateX(min(0px,calc(100cqw - 100%)))}}
+@media (prefers-reduced-motion:reduce){#szene,#szene .sz-bild,.lv-kab-raum svg.lv-kab-pan{animation:none}}
+@media (max-width:1000px){.st-seite .sa-schirm{grid-template-columns:1fr}} /* Prüfung IC8 */
+@media (max-width:700px){.lv-kab-raum .lv-kab-co,.lv-kab-raum .lv-kab-spieler{position:static;max-width:none;margin:8px 0}} /* Prüfung IC12: nichts überlappt auf schmalen Fenstern */
+.ein-w{margin-bottom:10px}
+.sz-pk{position:relative;height:150px}
+.sz-pk-gesicht{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)}
+.sz-studio{position:relative;height:180px}
+.sz-schirm{position:absolute;right:3%;top:12%;width:30%;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,251,224,.94);border:3px solid #23314a;border-radius:10px;color:#23314a;text-align:center}
+.sz-schirm-bild svg,.sz-schirm-bild img{width:64px;height:64px}
+/* Abschlussseite der Karriere (K35d-karriere §5) */
+.ka-kopf{display:flex;gap:14px;align-items:center;margin:10px 0}
+.ka-kopf>div{display:flex;flex-direction:column}
+.ka-name{font:900 24px/1.1 var(--f-disp,inherit)}
+.ka-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ka-titel{background:#fffbe0;border:2px solid var(--kante,#23314a);border-radius:12px;padding:4px 10px;font-weight:700}
+.ka-station{display:flex;gap:6px;align-items:center}
+.ka-zuhause svg{max-height:200px;width:100%}

@@ -78,7 +78,7 @@ function auslandSaison(){if(!S.ausland)return;const A=RW.ausland,V=S.ausland.v,w
     const kc=karriereChance(p,null);if(kc>=1||(kc>0&&R()<kc)||(p.age>=A.rausAbAlter&&p.str<base-A.raus)||(p.age>=A.altRaus.ab&&R()<(p.age-A.altRaus.ab+1)*A.altRaus.jeJahr)){weg.add(p.id);return;}
     p.sp=istTalent(p)?A.praxis.talent:A.praxis.stamm;if(--p.ct<=0){p.ct=riA(RS.vertrag.jahre);p.sal=salaryFor(p.str);} // Spielpraxis nach Rolle, Vertrag verlängert mit neuem Gehalt
     if(p.str>base+A.aufstieg.ab&&R()<A.aufstieg.chance){const ziel=V.filter(x=>x.rep>v.rep&&avStaerke(x)>=p.str-A.aufstieg.fenster&&avStaerke(x)<=p.str+A.aufstieg.fenster);
-      if(ziel.length){const z=pick(ziel);if((S.kenntnis||{})[p.id])news(`Wechsel im Ausland: ${p.n} geht von ${v.name} zu ${z.name}.`,'tr');p.team=z.id;}}});
+      if(ziel.length){const z=pick(ziel);if((S.kenntnis||{})[p.id])news(`Wechsel im Ausland: ${p.n} geht ${mitVerein('von',v.name)} ${mitVerein('zu',z.name)}.`,'tr');p.team=z.id;}}});
   // Kern je Verein nach Plan: Überzählige gehen, Lücken werden gefüllt
   const nach=new Map(V.map(v=>[v.id,[]]));S.ausland.pl.forEach(p=>{if(!weg.has(p.id))nach.get(p.team).push(p);});
   V.forEach(v=>kernKuerzen(v,nach.get(v.id),weg));
@@ -124,5 +124,5 @@ function auslandAbwanderung(vereine){if(!S.ausland)return[];const A=RW.ausland.a
   out.forEach(({p,von,preis,v})=>{const t=S.teams[von];if(von===S.my){money('Transfers',preis);vertragEnde(p);}else t.cash+=preis;
     kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);insAusland(p,v.id);statTransfer(p,preis,von,v.id);
     {const weg=new Set();kernKuerzen(v,avKader(v.id),weg);if(weg.size){S.ausland.pl=S.ausland.pl.filter(q=>!weg.has(q.id));weg.forEach(id=>PIX.delete(id));}} // Kern des Käufers auf Plan
-    news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} von ${t.name} zu ${v.name} (${gruppenName(avGruppe(v))}).`,'tr');if(von===S.my)stabMeldung(`Der Verein hat ${p.n} für ${fmt(preis)} an ${v.name} verkauft.`);});
+    news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} ${mitVerein('von',t.name)} ${mitVerein('zu',v.name)} (${gruppenName(avGruppe(v))}).`,'tr');if(von===S.my)stabMeldung(`Der Verein hat ${p.n} für ${fmt(preis)} an ${v.name} verkauft.`);});
   return out;}

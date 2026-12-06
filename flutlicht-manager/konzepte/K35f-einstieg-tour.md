@@ -159,3 +159,20 @@ Welle 5f kommt vor dem Rest von Welle 5e, weil der Nutzer ohne sie nicht weiter 
   1. Bevor eine neue Fassung an den Nutzer geht, laufen beide Skripte.
   2. Der Nutzer bekommt die Fassung erst, wenn die Ziele aus §3 erreicht sind.
   3. Was offen bleibt, steht vorher im Testprotokoll.
+
+## 6. Stand des Baus (popolupo, 5.12.2026)
+
+| Paket | Stand | Gemessen (Edge, jslauf) |
+|---|---|---|
+| W5f1 Gesicht aus Bildern | ✅ gebaut | 480 Wahlen: Altersstufe und Haut passen zu 100 %, jeder Hautschritt ändert das Bild, kein „Ton 4“, kein Bart bei Frauen |
+| W5f2 Vereinsauswahl | ✅ gebaut | 1280×720, 1366×768, 1920×1080: kein Scrollen, Sprung 0 px, keine Karte zu hoch |
+| W5f3 Tour | ✅ gebaut | mit Klicks bis Schritt 8: je Schritt genau ein Ziel, Text ändert sich, kein Fenster von selbst |
+| W5f4 Präsident | ✅ gebaut | ohne Antwort kein Knopf, danach „Weiter ▶“ unten rechts |
+| W5f5 Artikel und weibliche Form | ✅ gebaut | Artikel für alle 85 Vereine, Suchlauf als Frau ohne männliche Form, die dich meint |
+
+- **Vorläufig entschieden:**
+  - Das Alter geht in 5er-Schritten. Darum ändert nur jeder zweite Schritt das Bild, weil das Alter für das Spiel zählt (§3.1).
+  - Die Tour sperrt nur echte Klicks neben dem Ziel. Offene Fenster und die Blase bleiben frei.
+  - Das Zielgespräch zeigt die Tour auf der Seite des Vorstands, nicht als Fenster.
+- **Das Prüfskript ist angepasst:** Es wartet nach jedem Schritt der Tour 1,3 s („✓ Gut!“), und Teil A2 misst die neue Bildwahl.
+- **Noch nicht gelaufen:** `_einstieg-pruefung.js` und `_design-audit.js` mit Node und Playwright.

@@ -143,11 +143,11 @@ function kiStern(t,P,rest,kader){const J=RCV.sterneJagd;let best=null,bv=-Infini
 function kiWechsel(p,b,preis,art){const av=istAusland(p)?avVon(p.team):null,von=!av&&p.team>=0?S.teams[p.team]:null;
   // Kauf im Ausland (K32 §7): Die Ablöse geht ins Ausland, der Spieler zieht aus dem Pool in die Ligen (ausDemAusland, wie bei deinen Käufen dort)
   if(av){const avId=av.id;if(b.id===S.my)money('Transfers',-preis);else b.cash-=preis;S.offers=S.offers.filter(o=>o.pid!==p.id);ausDemAusland(p,b.id);
-    news(`Wechsel perfekt: ${p.n} kommt für ${fmt(preis)} von ${av.name} aus dem Ausland zu ${b.name}.`,'tr');
+    news(`Wechsel perfekt: ${p.n} kommt für ${fmt(preis)} ${mitVerein('von',av.name)} aus dem Ausland ${mitVerein('zu',b.name)}.`,'tr');
     p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);statTransfer(p,preis,avId,b.id);return;}
   if(von){if(b.id===S.my)money('Transfers',-preis);else b.cash-=preis;
     if(von.id===S.my){money('Transfers',preis);vertragEnde(p);}else von.cash+=preis;
-    kabineAbgang(p,von.id);S.offers=S.offers.filter(o=>o.pid!==p.id);news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} von ${von.name} zu ${b.name}.`,'tr');
+    kabineAbgang(p,von.id);S.offers=S.offers.filter(o=>o.pid!==p.id);news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} ${mitVerein('von',von.name)} ${mitVerein('zu',b.name)}.`,'tr');
     if(art==='stern'&&b.id!==S.my&&von.id!==S.my&&S.teams[S.my]&&b.lg===myT().lg)news(`Konkurrent rüstet auf: ${b.name} holt mit ${p.n} einen Star für ${fmt(preis)}. Die Zeitungen fragen, was du dagegenhältst.`,'tr'); /* K31 §8, K31c: nur Meldung, deine Liga */
     bezAendern(von.id,b.id,RBZ.anlass.kiWechsel,`Transfer ${p.n}`);} // zum Listenpreis, also fair (K17 §12 Nr. 8, U12c)
   else if(b.id===S.my)stabMeldung(`Der Verein hat den vereinslosen ${p.n} verpflichtet.`);
@@ -173,7 +173,7 @@ function kiLeihKandidat(t,n,senk,plan,z){if(!n.g||!RCV.leihe.gruende.includes(n.
 // wie beim Ausleihen von Hand (U10d), verleiht er einen, zahlt der andere Verein seinen Anteil. Beides meldet der Verein im Posteingang.
 function kiLeihe(p,b){const von=p.team;kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);
   p.leihe={von,anteil:b.id===S.my?1:zahlBereit(p,b.id),rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};p.team=b.id;p.list=0;p.ask=0;neuzugang(p,b.id);
-  if(b.id===S.my){kabineInit(p);rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende von ${tn(von)} ausgeliehen.`);}
+  if(b.id===S.my){kabineInit(p);rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende ${mitVerein('von',tn(von))} ausgeliehen.`);}
   else if(von===S.my){rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende an ${b.name} verliehen.`);}}
 
 // ---------- Vorstand und Trainerwechsel (K28 §7, K31 §5.5, §5.10, U11d2) ----------

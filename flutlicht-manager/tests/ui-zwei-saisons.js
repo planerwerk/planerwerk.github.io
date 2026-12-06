@@ -9,25 +9,37 @@ const TABS=['Büro','Kalender','Kader','Kabine','Aufstellung','Tabelle','Spielpl
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:900}});const pg=await ctx.newPage();
 pg.on('pageerror',e=>note('JS','PAGEERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')));
 pg.on('console',m=>{if(m.type()==='error')note('JS','CONSOLE '+m.text());});
+// Fortschritt sofort ausgeben und Zeitgrenzen (Lauf 39, T39.10: der Lauf hing ohne Ausgabe). page.evaluate kennt keine Zeitgrenze, darum mitZeit.
+let WO='Start',ZULETZT=Date.now();const T0=Date.now(),schritt=w=>{WO=w;ZULETZT=Date.now();console.error(`[ui-zwei-saisons ${Math.round((Date.now()-T0)/1000)} s] ${w}`);};
+// Wächter: 4 Minuten ohne Fortschritt heißt Hänger (etwa eine Endlosschleife im Spiel, dann kehrt kein page.evaluate zurück). Dann Stelle und Befunde ausgeben und beenden.
+setInterval(()=>{if(Date.now()-ZULETZT<240000)return;console.error(`HÄNGER: seit ${Math.round((Date.now()-ZULETZT)/1000)} s kein Fortschritt, zuletzt bei: ${WO}`);console.log('PROBLEME ('+problems.length+')\n'+([...new Set(problems)].slice(0,60).join('\n')||'keine'));process.exit(2);},10000).unref();
+const mitZeit=(p,was,ms=60000)=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('Zeitüberschreitung ('+ms/1000+' s): '+was)),ms))]);
+pg.setDefaultTimeout(45000);
 // Spielstände älterer Testversionen werden beim Start gelöscht
-await pg.goto(FILE);await pg.evaluate(()=>{localStorage.clear();localStorage.setItem('flutlicht-manager-v1','{"v":1}');localStorage.setItem('flutlicht-manager-v2','{"v":2}');});await pg.reload();
+schritt('Start');await pg.goto(FILE);schritt('Seite geladen');await mitZeit(pg.evaluate(()=>{localStorage.clear();localStorage.setItem('flutlicht-manager-v1','{"v":1}');localStorage.setItem('flutlicht-manager-v2','{"v":2}');}),'alte Spielstände setzen');await pg.reload();schritt('neu geladen');
 if(await pg.evaluate(()=>!!(localStorage.getItem('flutlicht-manager-v1')||localStorage.getItem('flutlicht-manager-v2'))))note('Start','alte Spielstände nicht gelöscht');
 if(await pg.$('button:text-is("Weiterspielen")'))note('Start','alter Spielstand wird zum Weiterspielen angeboten');
 // Dieser Lauf spielt „Alles frei“ (ohne Lernstufen), damit jede Funktion von Anfang an bedient werden kann. Die Lernstufen prüft tests/ui-lernstufen.js.
-await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');await pg.click('#losgehts');while(await pg.$('#ag-weiter'))await pg.click('#ag-weiter');await pg.evaluate(()=>{if(typeof tourEnde==='function')tourEnde();}); /* Tour zum Mitmachen (K35d N57) hier aus */ /* Einstieg als Szene seit K35c W5c1 */
-await pg.evaluate(PRUEFUNGEN);
+schritt('Einstieg');await pg.click('#neu');await pg.fill('#mgr','Testtrainer');await pg.click('#weiter');await pg.click('#weiter');await pg.click('[data-verein="SCF"]');await pg.click('#weiter');await pg.click('#ln-0');await pg.click('summary:text-is("Mehr")');await pg.fill('#seed','4711');await pg.click('#weiter');schritt('Anpfiff');await pg.click('#losgehts');schritt('Büro');
+for(let i=0;i<30&&await pg.$('#ag-weiter, #ag-antw-0');i++)await pg.click((await pg.$('#ag-nein'))?'#ag-nein':(await pg.$('#ag-antw-0'))?'#ag-antw-0':'#ag-weiter'); /* Präsident: erst antworten, dann Weiter (K35f W5f4); höchstens 30 Klicks */
+schritt('Meldungen weggeklickt');await mitZeit(pg.evaluate(()=>{if(typeof tourEnde==='function')tourEnde();if(S&&S.auf){delete S.auf;closeOv();}}),'Tour und Meldungen schließen'); /* „Nein danke“ statt Tour (Lauf 37, T37.1) */ /* Tour zum Mitmachen (K35d N57) hier aus */ /* Einstieg als Szene seit K35c W5c1 */
+await mitZeit(pg.evaluate(PRUEFUNGEN),'Prüfungen laden');schritt('Prüfungen geladen');
 if(await pg.evaluate(()=>S.seed)!==4711)note('Start','Seed aus dem Startbildschirm nicht übernommen');
 const st=()=>pg.evaluate(()=>({phase:S.phase,tag:S.tag,wk:Math.floor((S.tag-S.plan.start)/7),season:S.season,fired:S.fired,team:S.teams[S.my].name,datum:datumKurz(S.tag)}));
 // Ansicht öffnen wie ein Spieler (Kachelwand, 30.11.): zurück ins Büro, dann die Kachel; den Kalender über den Abreißkalender im Vereinsschild
-const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans'};
+const NAV={'Büro':null,'Kalender':'kal','Kader':'kader','Kabine':'kabine','Aufstellung':'aufstellung','Tabelle':'tabelle','Spielplan':'spielplan','Pokal':'pokal','Statistik':'statistik','Transfers':'transfers','Finanzen':'finanzen','Sponsoren':'sponsoren','Stadion':'stadion','Training & Jugend':'training','Stab':'stab','Vorstand':'vorstand','Presse':'presse','Post':'post','Ärzte':'medizin','Nachwuchs':'nachwuchs','Fans':'fans','Zuhause':'zuhause'};
 const evWeg=async()=>{for(let i=0;i<20&&await pg.$('#ev-spaeter, #ev-ok');i++)await pg.click('#ev-spaeter, #ev-ok');}; /* auch das Ergebnis einer Entscheidung (K35d N59) */ /* Ereignisfenster (K35c W5c5) mit „Später“ schließen */
-const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);await pg.evaluate(()=>{if(document.querySelector('#ov .ovb .x'))closeOv();});if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu')||!(await pg.$(s)))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
+const tabClick=async t=>{await evWeg();if(!(t in NAV))throw new Error('Ansicht unbekannt: '+t);await pg.evaluate(()=>{if(document.querySelector('#ov .ovb .x, #ov .ag-kopf'))closeOv();}); /* auch Meldungs- und Ereignisfenster ohne ✕ (T37.1) */if(await pg.$('.akopf .zurueck'))await pg.click('.akopf .zurueck');const n=NAV[t];if(n==='kal')await pg.click('header .kal');else if(n){const s=`.bk[data-nav="${n}"]`;if(await pg.$(s+'.zu')||!(await pg.$(s)))await pg.evaluate(x=>kachelOeffnen(x),n);else await pg.click(s);}await evWeg();};
 const closeModal=async()=>{const x=await pg.$('.ovb .x');if(x)await x.click();else await pg.evaluate(()=>closeOv());};
 const msgOrClosed=async()=>{await pg.waitForTimeout(60);const open=await pg.$('#msg');if(open){const m=(await open.innerText()).trim();if(m){await closeModal();return 'abgelehnt: '+m;}}return 'OK';}; /* ein leeres #msg der eingebetteten Karte zählt nicht (Prüfung HP4) */
 const once=k=>{if(done.has(k))return false;done.add(k);return true;};
 
 async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  await tabClick('Post'); /* offene Entscheidungen stehen seit K35c W5c5 oben in der Post (Prüfung HO7) */
+ // Karriere (K35d-karriere §6): eine Nebenquest annehmen und einmal ein Auto kaufen, vom Privatkonto
+ const nq=await pg.$('.nq-angebot button.go');if(nq&&once('nq'+yr)){await nq.click();await evWeg();const n=await pg.evaluate(()=>S.nq?S.nq.aktiv.length:0);if(!n)note(tag,'Nebenquest angenommen, aber keine aktiv');else actlog.push(tag+' Nebenquest angenommen');await tabClick('Post');}
+ if(yr===2026&&wk>=2&&once('auto')){await tabClick('Zuhause');await pg.click('#zh-r-auto');const k0=await pg.evaluate(()=>S.privat.konto);await pg.click('#zh-auto-0');await pg.click('#zh-ja');await closeModal();
+   const k1=await pg.evaluate(()=>S.privat.konto),a=await pg.evaluate(()=>S.privat.auto);if(!(k1<k0)||a!==0)note(tag,`Auto gekauft, aber Konto ${k0} → ${k1}, Auto ${a}`);else actlog.push(tag+' Kleinwagen gekauft');await tabClick('Post');}
  const sp=await pg.$$('.card:has(h3:text-is("Trikotsponsor wählen")) .opt');if(sp.length&&wk>=1){await sp[yr%3].click();actlog.push(tag+' Sponsor gewählt');}
  const acc=await pg.$$('button:text-is("Annehmen")');if(acc.length&&once(K+'angebot')){if(wk%3){await acc[0].click();actlog.push(tag+' Angebot angenommen');}else{await (await pg.$('button:text-is("Ablehnen")')).click();actlog.push(tag+' Angebot abgelehnt');}}
  if(yr===2026&&wk===1&&once(K+'taktik')){await tabClick('Aufstellung');await pg.click('[data-form="4-3-3"]');await pg.click('[data-tac="O"]');await pg.click('[data-ein="H"]'); /* Schalter seit K35c W5c13 */
@@ -72,10 +84,10 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  if(yr===2026&&wk===7&&once(K+'kabine')){await tabClick('Kabine');const opts=await pg.$$eval('#kapsel option',o=>o.map(x=>x.value));if(opts.length>1)await pg.selectOption('#kapsel',opts[1]);
    const kap=await pg.evaluate(()=>myT().kap);if(String(kap)!==opts[1])note(tag,'Kapitän nicht gesetzt');
    const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('[data-ans] >> nth=0'); /* Ansprache als Knöpfe seit K35c W5c13 */if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
-   const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button:has-text("Teamevent")');if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Teamevent ohne Kosten');
+   const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button:has-text("Mannschaftsausflug")');if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Mannschaftsausflug ohne Kosten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kabine: '+sc);
    const id=await pg.evaluate(()=>squad(S.my).filter(p=>p.inj<=0).sort((a,b)=>(a.ea||0)-(b.ea||0))[0].id);await pg.evaluate(i=>openP(i),id);
-   await pg.selectOption('#krsel','rotation');if(await pg.evaluate(i=>PIX.get(i).kr,id)!=='rotation')note(tag,'Kaderrolle nicht gesetzt');
+   await pg.click('#pk-kr-rotation');if(await pg.evaluate(i=>PIX.get(i).kr,id)!=='rotation')note(tag,'Kaderrolle nicht gesetzt');
    await pg.click('button:text-is("Gespräch führen")');await pg.click('[data-thema="rolle"]');await pg.click('[data-haltung="v"]'); /* Gespräch als Fenster seit K35c W5c7 */const m=(await pg.$eval('#gmsg',e=>e.textContent)).trim();if(!m)note(tag,'Gespräch ohne Antwort');
    const sc2=await pg.evaluate(()=>__scan());if(sc2)note(tag,'Spielerkarte mit Gespräch: '+sc2);await closeModal();actlog.push(tag+' Kabine: Kapitän, Ansprache, Teamevent, Rolle, Gespräch („'+m.slice(0,60)+'“)');}
  // Scouting (K18): Stärke fremder Spieler als Spanne, Beobachtung über die Spielerkarte, Suchauftrag im Transfermarkt
@@ -116,11 +128,11 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  // Bankzeit nach Grund (K14 §12, U8d): Ansprache „Rotation ankündigen“, Kaderrolle „spielt im Pokal“, Tribüne, Grund des letzten Bankplatzes auf der Spielerkarte
  if(yr===2026&&wk===9&&once(K+'bank')){await tabClick('Kabine');const an=await pg.$$eval('[data-ans]',o=>o.map(x=>x.textContent));if(!an.some(x=>/Rotation ankündigen/.test(x)))note(tag,'Ansprache „Rotation ankündigen“ fehlt');
    const b=await pg.evaluate(()=>{const sq=squad(S.my),r=sq.find(p=>p.pos!=='TW'&&p.krA==='rotation'&&!p.kr),g=sq.find(p=>p.bg&&BANK_GRUND[p.bg]);return{id:r?r.id:null,pokal:imPokal(S.my),gid:g?g.id:null,grund:g?BANK_GRUND[g.bg]:''};});
-   if(b.gid!=null){await pg.evaluate(i=>openP(i),b.gid);const txt=await pg.$eval('.ovb',x=>x.innerText);if(!txt.toLowerCase().includes(b.grund.toLowerCase()))note(tag,'Spielerkarte ohne Grund des letzten Bankplatzes: '+b.grund);await closeModal();}else note(tag,'Kein Spieler mit Grund des Bankplatzes nach neun Wochen');
-   if(b.id!=null){await pg.evaluate(i=>openP(i),b.id);const opt=await pg.$$eval('#krsel option',o=>o.map(x=>x.value));if(opt.includes('pokal')!==b.pokal)note(tag,'Rolle „spielt im Pokal“ wird falsch angeboten');
-     if(b.pokal){await pg.selectOption('#krsel','pokal');const r=await pg.evaluate(i=>{const p=PIX.get(i);return[p.kr,p.ea,erwartungEinsatz(p)];},b.id);if(r[0]!=='pokal'||r[1]!==r[2])note(tag,'Rolle „spielt im Pokal“ nicht gesetzt: '+r.join(' '));await pg.selectOption('#krsel','');}
-     await pg.check('#tribchk');const t1=await pg.evaluate(i=>[PIX.get(i).trib,bankWaehlen({id:S.my,xi:myXI()}).includes(i)],b.id);if(t1[0]!==1||t1[1])note(tag,'Tribüne nicht gesetzt oder trotzdem auf der Bank');
-     const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Tribüne: '+sc);await pg.uncheck('#tribchk');if(await pg.evaluate(i=>!!PIX.get(i).trib,b.id))note(tag,'Tribüne nicht zurückgenommen');await closeModal();actlog.push(tag+' Rolle Pokal und Tribüne geprüft');}}
+   if(b.gid!=null){await pg.evaluate(i=>openP(i),b.gid);const txt=await pg.$eval('.ovb',x=>x.innerText.replace(/ⓘ/g,''));if(!txt.toLowerCase().includes(b.grund.toLowerCase()))note(tag,'Spielerkarte ohne Grund des letzten Bankplatzes: '+b.grund);await closeModal();}else note(tag,'Kein Spieler mit Grund des Bankplatzes nach neun Wochen');
+   if(b.id!=null){await pg.evaluate(i=>openP(i),b.id);const opt=await pg.$$eval('.ovb [id^="pk-kr-"]',o=>o.map(x=>x.id.slice(6)));if(opt.includes('pokal')!==b.pokal)note(tag,'Rolle „spielt im Pokal“ wird falsch angeboten');
+     if(b.pokal){await pg.click('#pk-kr-pokal');const r=await pg.evaluate(i=>{const p=PIX.get(i);return[p.kr,p.ea,erwartungEinsatz(p)];},b.id);if(r[0]!=='pokal'||r[1]!==r[2])note(tag,'Rolle „spielt im Pokal“ nicht gesetzt: '+r.join(' '));await pg.click('#pk-kr-x');}
+     await pg.click('#tribchk');const t1=await pg.evaluate(i=>[PIX.get(i).trib,bankWaehlen({id:S.my,xi:myXI()}).includes(i)],b.id);if(t1[0]!==1||t1[1])note(tag,'Tribüne nicht gesetzt oder trotzdem auf der Bank');
+     const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Tribüne: '+sc);await pg.click('#tribchk');if(await pg.evaluate(i=>!!PIX.get(i).trib,b.id))note(tag,'Tribüne nicht zurückgenommen');await closeModal();actlog.push(tag+' Rolle Pokal und Tribüne geprüft');}}
  if(wk===24&&once(K+'vertrag')){const ids=await pg.evaluate(()=>squad(S.my).filter(p=>p.ct<=1&&!p.wech).map(p=>p.id)); /* wer schon verkauft ist oder woanders unterschrieben hat, hat kein Vertragsformular (U10a, U10b) */for(const id of ids.slice(0,8)){await pg.evaluate(i=>openP(i),id);await pg.selectOption('#ext','2');await pg.click('button:text-is("Verlängern")');await closeModal();}actlog.push(tag+` ${Math.min(8,ids.length)} Verträge verlängert`);}
  if(wk===26&&once(K+'edit')){const id=await pg.evaluate(()=>squad(S.my)[0].id);await pg.evaluate(i=>openP(i),id);
    if(await pg.$('summary:text-is("Spielerdaten bearbeiten")')||await pg.$('#e_s'))note(tag,'Bearbeiten im Spiel ist noch vorhanden');
@@ -128,10 +140,10 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    const rg=await pg.$$eval('.ovb .rg, .ovb .mb',x=>x.length);if(rg<3)note(tag,`Spielerkarte: ${rg} statt 3 Regler oder Balken`);await closeModal();actlog.push(tag+' Spielerkarte ohne Bearbeiten, mit Reglern geprüft');
    // Umschulung (K07, Entscheidung 12.11.): Ein junger Feldspieler bekommt nur erlaubte Ziele angeboten (nie Torwart), die Wahl wird angenommen. Ein Torwart hat keine Ziele.
    const um=await pg.evaluate(()=>{const p=squad(S.my).filter(x=>x.pos!=='TW'&&!x.um&&umschulungZiele(x).length).sort((a,b)=>a.age-b.age)[0],t=squad(S.my).find(x=>x.pos==='TW');return{id:p?p.id:null,tw:t?t.id:null};});
-   if(um.id!=null){await pg.evaluate(i=>openP(i),um.id);const sel='.ovb select[onchange^="setUmschulung"]',opt=await pg.$$eval(sel+' option',o=>o.map(x=>x.value).filter(Boolean));
-     if(!opt.length||opt.includes('TW'))note(tag,'Umschulung: falsche Ziele '+opt.join(','));else{await pg.selectOption(sel,opt[0]);if(!(await pg.evaluate(([i,z])=>PIX.get(i).um===z,[um.id,opt[0]])))note(tag,'Umschulung nicht angenommen');}
+   if(um.id!=null){await pg.evaluate(i=>openP(i),um.id);const opt=await pg.$$eval('.ovb [id^="pk-um-"]:not(#pk-um-x)',o=>o.map(x=>x.id.slice(6))); /* Knöpfe statt Auswahlliste seit Lauf 37, T37.7 */
+     if(!opt.length||opt.includes('TW'))note(tag,'Umschulung: falsche Ziele '+opt.join(','));else{await pg.click('#pk-um-'+opt[0]);if(!(await pg.evaluate(([i,z])=>PIX.get(i).um===z,[um.id,opt[0]])))note(tag,'Umschulung nicht angenommen');}
      const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte Umschulung: '+sc);await closeModal();actlog.push(tag+' Umschulung gewählt: '+opt[0]);}
-   if(um.tw!=null){await pg.evaluate(i=>openP(i),um.tw);const n=await pg.$$eval('.ovb select[onchange^="setUmschulung"] option',o=>o.filter(x=>x.value).length);if(n)note(tag,'Torwart hat Umschulungsziele');await closeModal();}}
+   if(um.tw!=null){await pg.evaluate(i=>openP(i),um.tw);const n=await pg.$$eval('.ovb [id^="pk-um-"]:not(#pk-um-x)',o=>o.length);if(n)note(tag,'Torwart hat Umschulungsziele');await closeModal();}}
  if(wk===30&&once(K+'frei')){const id=await pg.evaluate(()=>squad(S.my).sort((a,b)=>a.str-b.str)[0].id);await pg.evaluate(i=>openP(i),id);await pg.click('button:has-text("Vertrag auflösen")');actlog.push(tag+' Spieler freigestellt');}
  if(yr===2027&&wk===2&&once(K+'normal')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Co-Trainer entscheidet"))');await tabClick('Aufstellung');await pg.click('[data-form="3-5-2"]');await pg.click('[data-stil="konter"]');}
  // Seit U12a gibt es vor der Entlassung ein Ultimatum (K28 §5.6). Damit die Entlassung sicher kommt: Vertrauen 0 und ein abgelaufenes letztes Ultimatum.
@@ -169,11 +181,11 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
  const wo=s.season+':'+Math.floor((s.tag-s.start)/7);proWoche[wo]=(proWoche[wo]||0)+1;
  if(s.tag-t0>7&&!s.sp)note(tag,`Sprung über ${s.tag-t0} Tage`);}
 let guard=0;const t0=Date.now();
-while(guard++<330){const s=await st();if(s.season>=2028)break;const tag=`${s.season}/${String(s.season+1).slice(2)} ${s.datum} W${s.wk}`;
+while(guard++<330){const s=await st();if(s.season>=2028)break;const tag=`${s.season}/${String(s.season+1).slice(2)} ${s.datum} W${s.wk}`;WO=tag;ZULETZT=Date.now();
  try{const tabs=s.wk%4===0?TABS:[TABS[s.wk%TABS.length],TABS[(s.wk*3+1)%TABS.length]];for(const t of tabs){await tabClick(t);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,`Text in ${t}: ${sc}`);}
   if(s.phase==='play'&&!s.fired)await actions(s,tag);
   (await pg.evaluate(()=>__check())).forEach(m=>note(tag,m));
-  await advance(tag);stops++;}catch(e){note(tag,'TESTFEHLER '+e.message.split('\n')[0]);await pg.evaluate(()=>{if(LIVE){liveBisEnde();liveWeiter();}else if(CONF){confEnd();closeConf();}else closeOv();}).catch(()=>{});}}
+  await advance(tag);stops++;if(stops%10===0)schritt(`${stops} Halte, ${tag}`);}catch(e){note(tag,'TESTFEHLER '+e.message.split('\n')[0]);await pg.evaluate(()=>{if(LIVE){liveBisEnde();liveWeiter();}else if(CONF){confEnd();closeConf();}else closeOv();}).catch(()=>{});}}
 if(guard>=330)note('Ende','Zwei Saisons nicht in 330 Halten geschafft');
 // Handy-Breite: Überlauf prüfen
 await pg.setViewportSize({width:390,height:844});const ovf=[];

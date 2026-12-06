@@ -24,6 +24,13 @@ const REGELN={
     schrift:{schluessel:'flutlicht-schrift',standard:'schlicht',stufen:{schlicht:'Schlicht (Nunito)',kraeftig:'Kräftig (Lilita One)'}}, // Überschriften, Wunsch des Nutzers „eventuell nicht fett“ (vorläufig schlicht)
     groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
+    gesichtBilder:true,              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
+    szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,dauer:3200,
+      wetter:{flutlichtAb:18*60,flutlichtSommerAb:20*60,daemmerungAb:15*60,daemmerungWinterAb:13*60,schnee:30,regen:12,regenWinter:25},
+      // Clips aus ComfyUI (bilder/videos, 5 s) statt des Standbilds: je Szene das Wetter, zu dem der Clip passt (null: jedes), und der Anteil der Tage in Prozent.
+      // Nicht dabei: Studio (Publikum magenta, Fantasieschrift), Kabine (kein Panorama, Halbzeit zeichnet ständig neu), Tor (Szene dauert nur 1,1 s), Fans (nur Kopfbild).
+      videos:{szene_sieg_jubel:{wetter:[1],anteil:60},szene_stadion_nacht:{wetter:null,anteil:60},szene_meisterschale:{wetter:null,anteil:100},szene_vorstand_entlassung:{wetter:null,anteil:100}},videoMax:9000},
+    intro:{schluessel:'flutlicht-intro',standard:'an',stufen:{an:'Intro beim Start',aus:'Kein Intro'},datei:'bilder/videos/intro.webm',ueberspringenAb:1000,max:60000}, // W5d1, N45: Intro-Video einmal je Programmstart, Zahnrad schaltet es ab // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar); Wetter der Szenen aus Runde 2: Anstoß in Minuten, Schnee und Regen in Prozent der Tage (js/szenen.js szeneWetter)
     kachelbild:{schluessel:'flutlicht-kachelbild',standard:'zeichnung',stufen:{zeichnung:'Zeichnungen',bild:'Bilder'}}, // W5e13: Bilder auf den Kacheln (bilder/LIESMICH.md); Standard Zeichnung, bis alle Kacheln ein Bild haben (vorläufig)
     echteWappen:true,                // echte Vereinswappen aus bilder/wappen (daten/wappen.js), Wunsch des Nutzers 1.12.2026, nur private Alpha; false: erzeugte Wappen
     wappenSchluessel:'flutlicht-wappen', // eigene Wappen (K39 §3.1, W5e2): nur im Browser, nie im Spielstand
@@ -35,7 +42,7 @@ const REGELN={
   klang:{                            // Klang (K41, W5f), je Gerät im Browser, nicht im Spielstand; erzeugt in js/klang.js
     schluessel:'flutlicht-klang',
     an:true,laut:0.4,                // Voreinstellung: Ton an, leise (K41 §6)
-    pegel:{klick:0.15,brief:0.25,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4}, // Anteil an der Lautstärke je Klang
+    pegel:{klick:0.15,brief:0.25,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4,musik:0.22}, // Anteil an der Lautstärke je Klang; musik: Titelmusik auf dem Startbildschirm (W5c9, vorläufig)
     // Stadionatmosphäre (W5f2, vorläufig): pegel Anteil an der Lautstärke bei Stärke 1, weich Zeitkonstante in Sekunden. Stärke: grund plus groesse mal Wurzel aus
     // Plätzen durch voll (höchstens 1), mal rueckstand, wenn die Heimelf mit 2 oder mehr zurückliegt; dazu schluss ab Minute schlussAb bei knappem Stand
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.
@@ -69,7 +76,7 @@ const REGELN={
       2:{wochenende:[['Sa','20:30',1],['Fr','18:30',2],['So','13:30',3],['Sa','13:00',3]],mitte:[['Di','18:30',4],['Mi','18:30',5]],letzter:'15:30'},
       3:{wochenende:[['Sa','16:30',1],['Fr','19:00',1],['So','16:30',1],['So','19:30',1],['So','13:30',1],['Sa','14:00',5]],mitte:[['Di','19:00',5],['Mi','19:00',5]],letzter:'13:30'}},
     attraktivZufall:15,              // Zufall bei der Verteilung auf die Anstoßzeiten (in Ansehen-Punkten)
-    erinnerungen:{frist:'Angebot läuft heute ab',aufstellung:'Startelf hat Ausfälle',sponsor:'Kein Sponsor gewählt',vertrag:'Verträge laufen aus',versprechen:'Versprechen droht zu kippen',vorbereitung:'Punkte vor dem Saisonstart offen (höchstens einmal je Woche)',deadline:'Halt am letzten Tag des Transferfensters (Deadline Day)',gelbsperre:'Gelbsperre droht vor einem Derby oder Spitzenspiel',plan:'Trainingsplan passt nicht (englische Woche, Belastungssprung)',spielfrei:'Spielfreie Woche ohne Testspiel (in der Saison)',lernplatz:'Platz im Einzeltraining frei'} // abschaltbar im Menü; vorbereitung seit U14 (K12b)
+    erinnerungen:{frist:'Angebot läuft heute ab',aufstellung:'Startelf hat Ausfälle',sponsor:'Kein Sponsor gewählt',vertrag:'Verträge laufen aus',versprechen:'Versprechen droht zu kippen',vorbereitung:'Punkte vor dem Saisonstart offen (höchstens einmal je Woche)',deadline:'Halt am letzten Tag des Transferfensters',gelbsperre:'Gelbsperre droht vor einem Derby oder Spitzenspiel',plan:'Trainingsplan passt nicht (englische Woche, Belastungssprung)',spielfrei:'Spielfreie Woche ohne Testspiel (in der Saison)',lernplatz:'Platz im Einzeltraining frei'} // abschaltbar im Menü; vorbereitung seit U14 (K12b)
   },
 
   welt:{
@@ -921,13 +928,13 @@ const REGELN={
     vorschlag:[45,70], // Co-Trainer: ab Saisonbelastung 45 der Stammspieler drei Wochen, ab 70 vier
     belastung:{jeMinuten:45,urlaub:4,ab:50,erholung:0.004,risiko:0.01}},
   // Trainerstab (K16 §11, Welle 2): Rollen, Wirkungen, Gehälter, Start nach Ansehen. Gehälter sind Spielwerte (K16 §12 Nr. 5).
-  stab:{rollen:{co:{name:'Co-Trainer',plaetze:2,pflicht:true,gehalt:1,text:'Automatik, Lernen, Umschulung, Vertrautheit, Einzeltrainingsplätze, Einschätzungen'},
-      torwart:{name:'Torwarttrainer',plaetze:1,gehalt:0.5,text:'Entwicklung und Lernen der Torhüter'},athletik:{name:'Athletiktrainer',plaetze:1,gehalt:0.6,text:'weniger Trainingsverletzungen, mehr Kondition'},
-      arzt:{name:'Mannschaftsarzt',plaetze:1,gehalt:0.6,text:'Diagnosen (mit K10)'},physio:{name:'Physiotherapeut',plaetze:2,gehalt:0.4,text:'kürzere Ausfallzeiten'},
-      video:{name:'Videoanalyst',plaetze:1,gehalt:0.5,text:'Spielvorbereitung wirkt doppelt (ab Qualität 10)'},standard:{name:'Standardtrainer',plaetze:1,gehalt:0.4,text:'Standard-Einheiten wirken stärker'},
-      psycho:{name:'Sportpsychologe',plaetze:1,gehalt:0.5,text:'Selbstvertrauen erholt sich schneller, Nervenschwache leiden weniger'},
-      jugend:{name:'Jugendtrainer',plaetze:2,gehalt:0.35,text:'hebt das Talent der Jahrgänge und das Tempo der Entwicklung im Jugendkader (K08)'},
-      scout:{name:'Scout',plaetze:4,gehalt:0.35,text:'beobachtet Spieler und sucht Kandidaten (K18): schmalere Spannen, weniger Fehlkäufe. Im eigenen Gebiet (Inland, Jugend oder Ausland) lernt er schneller, außerhalb langsamer'}},
+  stab:{frauen:30, /* W5d14 (Prüfung IC2): so viele Prozent der neuen Stabsleute sind Frauen, fest über hash32, ohne Spielzufall */rollen:{co:{name:'Co-Trainer',nameW:'Co-Trainerin',plaetze:2,pflicht:true,gehalt:1,text:'Automatik, Lernen, Umschulung, Vertrautheit, Einzeltrainingsplätze, Einschätzungen'},
+      torwart:{name:'Torwarttrainer',nameW:'Torwarttrainerin',plaetze:1,gehalt:0.5,text:'Entwicklung und Lernen der Torhüter'},athletik:{name:'Athletiktrainer',nameW:'Athletiktrainerin',plaetze:1,gehalt:0.6,text:'weniger Trainingsverletzungen, mehr Kondition'},
+      arzt:{name:'Mannschaftsarzt',nameW:'Mannschaftsärztin',plaetze:1,gehalt:0.6,text:'Diagnosen (mit K10)'},physio:{name:'Physiotherapeut',nameW:'Physiotherapeutin',plaetze:2,gehalt:0.4,text:'kürzere Ausfallzeiten'},
+      video:{name:'Videoanalyst',nameW:'Videoanalystin',plaetze:1,gehalt:0.5,text:'Spielvorbereitung wirkt doppelt (ab Qualität 10)'},standard:{name:'Standardtrainer',nameW:'Standardtrainerin',plaetze:1,gehalt:0.4,text:'Standard-Einheiten wirken stärker'},
+      psycho:{name:'Sportpsychologe',nameW:'Sportpsychologin',plaetze:1,gehalt:0.5,text:'Selbstvertrauen erholt sich schneller, Nervenschwache leiden weniger'},
+      jugend:{name:'Jugendtrainer',nameW:'Jugendtrainerin',plaetze:2,gehalt:0.35,text:'hebt das Talent der Jahrgänge und das Tempo der Entwicklung im Jugendkader (K08)'},
+      scout:{name:'Scout',nameW:'Scoutin',plaetze:4,gehalt:0.35,text:'beobachtet Spieler und sucht Kandidaten (K18): schmalere Spannen, weniger Fehlkäufe. Im eigenen Gebiet (Inland, Jugend oder Ausland) lernt er schneller, außerhalb langsamer'}},
     wirkung:{co:[0.85,0.015],coPlaetze:{basis:3,jeQualitaet:0.2,max:10},athletik:{risiko:-0.01,kondition:0.005},torwart:[0.85,0.015],physio:{ausfall:-0.01,max:0.25},
       video:{ab:10,bonus:1},standard:0.015,psycho:{erholung:0.05,nervenschwach:-0.025}},
     ohne:3,gehalt:{basis:{1:300000,2:120000,3:50000},steigung:0.15,runden:5000},
@@ -1319,6 +1326,9 @@ const REGELN={
   lizenz:{
     start:true,                      // Voreinstellung beim Spielstart: mit Lernstufen
     namen:['Teamleiter','C-Lizenz','B-Lizenz','A-Lizenz','Pro-Lizenz'],
+    // Kacheln zum Ansehen, die mit der ersten Lizenz trotzdem grau bleiben (K35e R10, W5e4, N95): Kachel-ID → Lizenz, ab der sie offen ist.
+    // Der Europapokal ist auch vorher offen, wenn dein Verein dort spielt (js/kachelwand.js, offen). Fanartikel stecken im Marketing (ab B) und im Fanshop-Bau (Stadion).
+    kacheln:{statistik:2,finanzen:2,europa:2},
     bereiche:{
       aufstellung:{ab:1,name:'Aufstellung',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'stellt vor jedem Spiel die beste verfügbare Elf auf'},
       formation:{ab:1,name:'Grundordnung',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'prüft einmal im Monat, welche Grundordnung am besten zum Kader passt'},
@@ -1361,7 +1371,7 @@ const REGELN={
       leihe:{ab:3,name:'Leihen (abgeben, holen, zurückholen)',tab:'kader',auto:1,wer:'der Verein',tut:'leiht bei einem lange verletzten Stammspieler oder einer offenen Planstelle aus und gibt Überzählige bis 23 Jahre ab'}, // Automatik seit T1.1 (vorläufig, K36 Grundsatz 1)
       ausland:{ab:3,name:'Im Ausland beobachten und kaufen',tab:'transfer'},
       kaderrollen:{ab:3,name:'Kaderrollen',tab:'kabine',auto:1,wer:'der Co-Trainer',tut:'verteilt die Rollen nach der besten Elf'},
-      versprechen:{ab:3,name:'Zusagen und Teamevent',tab:'kabine'},
+      versprechen:{ab:3,name:'Zusagen und Mannschaftsausflug',tab:'kabine'},
       suchauftrag:{ab:4,name:'Suchauftrag für Scouts',tab:'transfer'},
       abwerben:{ab:4,name:'Spieler heimlich abwerben',tab:'transfer'}, // K20 §5.4, U15 (ohne Automatik: dein Verein wirbt nie von selbst ab)
       verlegung:{ab:4,name:'Spielverlegung beantragen',tab:'buero'}, // K13 §13, K13d (ohne Automatik: dein Verein beantragt nie von selbst)
@@ -1435,6 +1445,24 @@ const REGELN={
     zonenVertrauen:[{von:0,bis:12,art:'bad',text:'Ultimatum, danach droht die Entlassung'},{von:12,bis:30,art:'warn',text:'Der Vorstand ist unzufrieden'},
       {von:55,bis:100,art:'good',text:'Der Vorstand ist zufrieden'}],
     ausverkauftAb:0.95               // ab diesem Anteil der Plätze gilt ein Heimspiel als (fast) ausverkauft
+  },
+  // Karriere (konzepte/K35d-karriere.md, W5d5 Teil 2, 3.12.2026, popolupo, alle Zahlen vorläufig, gehören in die Kalibrierung):
+  // quests: höchstens max aktiv, abstand Tage zwischen zwei Angeboten, erste frühestens erstAb Tage nach dem Start, ein Angebot verfällt nach angebotTage, voll: Auslastung für „Volle Hütte“.
+  // lohn je Quest (geld in Monatsgehältern netto aufs Privatkonto, vertrauen, ruf, fans, zh Zusammenhalt, verein € für den Verein), aus: leise Folgen, wenn sie verpasst wird.
+  // privat: Start des Privatkontos, netto Anteil des Gehalts, lizenzPlus Gehaltserhöhung je neuer Lizenz, buchMax Zeilen im Kontoauszug.
+  karriere:{
+    quests:{max:2,abstand:14,erstAb:7,angebotTage:7,voll:0.9,verkaufMinKader:18,
+      lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000},einer:{fans:2},cool:{medien:5},verkauf:{geld:1}},
+      aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
+    // zuhause (§5): Stufen je Bereich mit Preis und laufenden Kosten je Monat, Spende, kleine Wirkungen; wiederverkauf: Anteil beim Wechsel, pauseTage: Urlaub nur ohne eigenes Spiel in so vielen Tagen
+    privat:{start:50000,netto:0.55,lizenzPlus:0.1,buchMax:30,wiederverkauf:0.5,pauseTage:10,praemien:{ziel:2,aufstieg:3,titel:4},
+      zuhause:{wohnen:[{n:'Wohnung',preis:0,monat:1500},{n:'Reihenhaus',preis:350000,monat:1200},{n:'Haus mit Garten',preis:750000,monat:2000},{n:'Villa',preis:2500000,monat:5000}],
+        auto:[{n:'Kleinwagen',preis:18000,monat:300},{n:'Kombi',preis:35000,monat:450},{n:'Elektroauto',k:'e',preis:55000,monat:400},{n:'Sportwagen',preis:180000,monat:1500}],
+        urlaub:[{n:'Ostsee',preis:3000},{n:'Berge',preis:6000},{n:'Mallorca',preis:9000},{n:'Karibik',preis:25000}],
+        hobby:[{n:'Angeln',k:'angeln',s:'🎣',preis:2000},{n:'Kochkurs',k:'kochen',s:'🍳',preis:3000},{n:'Golf',k:'golf',s:'⛳',preis:15000},{n:'Oldtimer schrauben',k:'oldtimer',s:'🔧',preis:60000}],
+        spende:{betrag:10000,fans:2,ruf:0.5},
+        geschichten:{serie:3,fans:-1}, // Villa oder Sportwagen: Geschichte in der Zeitung ab so vielen Ligapleiten in Folge, je einmal je Saison
+        wirkung:{hausFans:2,eAutoFans:1,urlaubGlaub:2,hobby:{golf:{vertrauen:2},kochen:{zh:2},angeln:{glaub:1},oldtimer:{fans:1}}}}}
   }
 };
 
@@ -1446,4 +1474,4 @@ const REGELN={
   const frieren=o=>{if(!offen.has(o))Object.freeze(o);Object.values(o).forEach(v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v)&&!offen.has(v))frieren(v);else if(offen.has(v))Object.values(v).forEach(w=>{if(w&&typeof w==='object')frieren(w);});});};
   if(!(typeof globalThis!=='undefined'&&globalThis.__REGELN_OFFEN))frieren(REGELN);})();
 // Kurzformen für den Code
-const RW=REGELN.welt,RP=REGELN.spieler,RF=REGELN.finanzen,RM=REGELN.markt,RT=REGELN.training,RE=REGELN.engine,RV=REGELN.vorstand,RS=REGELN.saison,RB=REGELN.stadion,RK=REGELN.kalender,RU=REGELN.ui,RL=REGELN.live,RTA=REGELN.taktik,RSO=REGELN.sommer,RST=REGELN.stab,RD=REGELN.disziplin,RMD=REGELN.medizin,RWB=REGELN.wettbewerbe,RTS=REGELN.testspiele,RLA=REGELN.lager,RKA=REGELN.kabine,RGS=REGELN.gespraeche,RSC=REGELN.scouting,RLZ=REGELN.lizenz,RJ=REGELN.jugend,RZ=REGELN.zweite,RTR=REGELN.transfers,RVT=REGELN.vertraege,RBE=REGELN.berater,RLE=REGELN.leihe,RCV=REGELN.computer,RBZ=REGELN.beziehungen,RKT=REGELN.karten,RSTAT=REGELN.statistik,RVB=REGELN.vorbereitung,RAW=REGELN.abwerben,RFS=REGELN.fanstimmung,RPK=REGELN.presse,RTP=REGELN.trainerpool,RGR=REGELN.geruechte,RFP=REGELN.finanzplan,RMK=REGELN.marketing,REU=REGELN.europa;
+const RW=REGELN.welt,RP=REGELN.spieler,RF=REGELN.finanzen,RM=REGELN.markt,RT=REGELN.training,RE=REGELN.engine,RV=REGELN.vorstand,RS=REGELN.saison,RB=REGELN.stadion,RK=REGELN.kalender,RU=REGELN.ui,RL=REGELN.live,RTA=REGELN.taktik,RSO=REGELN.sommer,RST=REGELN.stab,RD=REGELN.disziplin,RMD=REGELN.medizin,RWB=REGELN.wettbewerbe,RTS=REGELN.testspiele,RLA=REGELN.lager,RKA=REGELN.kabine,RGS=REGELN.gespraeche,RSC=REGELN.scouting,RLZ=REGELN.lizenz,RJ=REGELN.jugend,RZ=REGELN.zweite,RTR=REGELN.transfers,RVT=REGELN.vertraege,RBE=REGELN.berater,RLE=REGELN.leihe,RCV=REGELN.computer,RBZ=REGELN.beziehungen,RKT=REGELN.karten,RSTAT=REGELN.statistik,RVB=REGELN.vorbereitung,RAW=REGELN.abwerben,RFS=REGELN.fanstimmung,RPK=REGELN.presse,RTP=REGELN.trainerpool,RGR=REGELN.geruechte,RFP=REGELN.finanzplan,RMK=REGELN.marketing,REU=REGELN.europa,RKR=REGELN.karriere;

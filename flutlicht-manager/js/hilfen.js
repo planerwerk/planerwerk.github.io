@@ -3,11 +3,29 @@ const ri=(a,b)=>a+Math.floor(R()*(b-a+1)), riA=a=>ri(a[0],a[1]), pick=a=>a[Math.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function fmt(n){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toLocaleString('de-DE',{minimumFractionDigits:a>=1e7?1:2,maximumFractionDigits:a>=1e7?1:2})+' Mio €';if(a>=1e3)return Math.round(n/1e3).toLocaleString('de-DE')+' Tsd €';return Math.round(n)+' €';}
+// Artikel je Verein (K35f W5f5, N105, 5.12.2026, popolupo, vorläufig): „beim VfL Wolfsburg“, „bei der TSG Hoffenheim“, „bei den Stuttgarter Kickers“, „bei Hertha BSC“.
+// daten/vereine.js hat art je Verein (der, die, pl oder leer) und dat für einen Namen, der sich im Dativ ändert. Vereine aus dem Ausland und Zweite Mannschaften
+// nach einer Faustregel: FC, SV, AC und Co. vorn (oder „Hamburger SV“) mit Artikel der, TSG, SG und SpVgg mit die, „… Kickers“ mit -er davor in der Mehrzahl.
+const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu den','zu'],von:['vom','von der','von den','von'],mit:['mit dem','mit der','mit den','mit'],
+  nom:['der','die','die',''],akk:['den','die','die',''],dat:['dem','der','den','']}; /* nom, akk, dat: nur der Artikel („Der VfL Wolfsburg hat …“, „soll den VfL … führen“) */
+const VEREIN_DATIV={bei:1,zu:1,von:1,mit:1,dat:1};
+let VEREIN_ART=null;
+function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART={};if(typeof VEREINE!=='undefined')VEREINE.forEach(c=>{if(c&&c.art!=null)VEREIN_ART[c.name]={art:c.art,dat:c.dat,nom:c.nom};});}
+  if(VEREIN_ART[n])return VEREIN_ART[n];const t=n.replace(/^1\.\s*/,'');
+  if(/^(TSG|SG|SpVgg|SGS|AS|US|UD|AJ|SS|WSG)\b/.test(t))return{art:'die'}; /* AS, US, UD, AJ, SS: Associazione, Unione, Unión, Association, Società (Prüfung IG7) */
+  if(/^[A-ZÄÖÜ][a-zäöüß]+er Kickers\b/.test(t)||/^(Young Boys|Go Ahead Eagles)\b/.test(t))return{art:'pl'};
+  if(/^(FC|SV|SC|SCO|SCR|AC|SSC|RC|RSC|KRC|KAA|KV|KVC|OH|AZ|NEC|PEC|ADO|GD|AIK|LASK|CF|CFC|CD|CA|AFC|BFC|OSC|OGC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|AK|SpVgg)\b/.test(t)||/ (FC|SC|SV|AC|CF|SK|FK|IF|FF|GF|AIF)$/.test(t)||/\bClub\b/.test(t))return{art:'der'};
+  return{art:''};}
+function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
+  const pk=p.toLowerCase(),n=VEREIN_DATIV[pk]||(pk==='akk'&&a.art==='der')?a.dat||name:pk==='nom'&&a.art==='der'?a.nom||name:name,w=L[i];if(!w)return n; /* „der Hallesche FC“, „den Halleschen FC“ (Prüfung IH4) */return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
+// Weibliche Form, wenn du eine Frau spielst (K35f W5f5, N104): „Trainerin“, „Teamleiterin“. Nur für Wörter, die dich meinen.
+const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
+// Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)
+function fmt(n){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toLocaleString('de-DE',{minimumFractionDigits:a>=1e7?1:2,maximumFractionDigits:a>=1e7?1:2})+' Mio €';if(a>=1e3)return Math.round(n/1e3).toLocaleString('de-DE')+' Tsd €';return Math.round(n)+' €';}
 const de=(n,d=0)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 // S = Spielstand (wird gespeichert). Alles andere hier ist Zustand der Oberfläche.
 let S=null,PIX=new Map(),TAB='buero',CONF=null,LAST=null,SORT='pos',TLG=0,TDAY=null,BUSY=false;
-const TF={pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',sort:'st',ans:'karten',merk:0}; // Transfermarkt (K35d W5d9): Filter, Sortierung, Karten oder Liste, nur Beobachtete
+const TF={pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',sort:'st',ans:'karten',merk:0,bez:1}; /* bez: nur, was ins Transferbudget passt, am Anfang an (Lauf 37, T37.5) */ // Transfermarkt (K35d W5d9): Filter, Sortierung, Karten oder Liste, nur Beobachtete
 const app=document.getElementById('app'), ovEl=document.getElementById('ov');
 function reindex(){PIX=new Map(S.pl.map(p=>[p.id,p]));if(S.ausland)S.ausland.pl.forEach(p=>PIX.set(p.id,p));if(S.jg)S.jg.forEach(p=>PIX.set(p.id,p));if(S.zw)S.zw.forEach(p=>PIX.set(p.id,p));} // Ligaspieler, Auslandspool (K32), Jugend (K08) und Zweite (K08 §5.6)
 function addP(p){S.pl.push(p);PIX.set(p.id,p);return p;}

@@ -100,3 +100,40 @@ Was das Skript `comfy_stapel.py` macht:
 - Dann stellt es den Auftrag in die Warteschlange von ComfyUI (`/prompt`).
 - Es braucht nur Python, keine Zusatzpakete.
 - Getestet habe ich es hier mit nachgebauten Workflows (FLUX, klassisch mit KSampler, Wan Bild zu Video), nicht mit einem echten ComfyUI. Meldet es einen Fehler, schick mir die Ausgabe.
+
+## 5. Gesichter fürs Spiel aufbereiten (W5d14, K35d §7)
+
+Stand 3.12.2026, popolupo. Die Prompts kommen aus `gesichter_bauen.py` (Claude): `gesichter.jsonl` (190 Spieler, 160 Trainer und Stab) und `gesichter_nachtrag.jsonl` (80 Trainer und Stab nach Herkunft, die Spieler mit dunkelster Haut neu).
+
+1. **Bilder machen** (ComfyUI läuft, im Ordner `konzepte/comfy`):
+   ```bash
+   python comfy_stapel.py bild gesichter.jsonl
+   python comfy_stapel.py bild gesichter_nachtrag.jsonl
+   ```
+   Die Bilder kommen nach `export/`, zum Beispiel `sp_h1_f1_kurz_b0_v1.png`. Gibt es eine id zweimal (Nachtrag), nimmt Schritt 2 die neuere Datei.
+2. **Fürs Spiel aufbereiten (freiwillig, seit 3.12. abends):** Das Spiel nimmt die Bilder auch direkt aus `export` (nach `bilder/gesichter/` kopieren) und färbt das Magenta selbst um. Das Skript stellt zusätzlich frei und setzt den Kragen:
+   ```bash
+   python gesichter_webp.py
+   ```
+   Das Skript stellt jedes Gesicht frei, nimmt das magentafarbene Trikot heraus und schreibt je Gesicht eine WebP-Datei unter 20 KB nach `bilder/gesichter/`. Dazu schreibt es die Liste `daten/gesichter.js`. Ab dann zeigt das Spiel die Bilder, das Trikot in der Vereinsfarbe, mit Kragen und Wappen.
+3. **Hochladen:** den Ordner `bilder/gesichter` und die Datei `daten/gesichter.js`.
+
+Gut zu wissen:
+- **Nur einige zum Probieren:** `python comfy_stapel.py bild gesichter.jsonl --nur sp_h1_f1_kurz_b0_v1,tr_w_h2_a45_jacke_v1`, dann `python gesichter_webp.py`. Das Spiel nimmt, was da ist, und zeichnet den Rest wie bisher.
+- **Ein Bild gefällt nicht:** neu erzeugen und Schritt 2 noch einmal. Meldet Schritt 2 „kaum Trikot gefunden“, war das Trikot nicht magenta, dann ebenfalls neu erzeugen.
+- `gesichter_webp.py` ist auf meinem Rechner nicht gelaufen (dort gibt es kein Python). Meldet es einen Fehler, schick mir die Ausgabe. Die Anzeige im Spiel habe ich mit einem selbst gebauten Testbild geprüft.
+
+## 6. Szenen fürs Spiel aufbereiten (W5d15, K35d §8)
+
+Stand 3.12.2026, popolupo. Wie bei den Gesichtern, nur mit eigenem Skript:
+
+1. **Bilder machen:** `python comfy_stapel.py bild szenen.jsonl` und, wenn du magst, `python comfy_stapel.py bild szenen2.jsonl` (Fassungen nach Wetter und Blickwinkel).
+2. **Fürs Spiel aufbereiten:**
+   ```bash
+   python szenen_webp.py
+   ```
+   Das Skript nimmt die magentafarbenen Trikots, Schals und Fahnen heraus und schreibt je Szene eine WebP-Datei nach `bilder/szenen/`. Dazu schreibt es die Liste `daten/szenen.js`. Das Spiel färbt diese Flächen in die Vereinsfarbe.
+3. **Hochladen:** den Ordner `bilder/szenen` und die Datei `daten/szenen.js`.
+
+- Nur einige: `python szenen_webp.py --nur szene_tor,szene_sieg_jubel`.
+- `szenen_webp.py` ist auf meinem Rechner nicht gelaufen. Meldet es einen Fehler, schick mir die Ausgabe.

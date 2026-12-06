@@ -42,7 +42,7 @@ function W0(w){return w.ev('myT()').cash;}
 {const w=welt(false),{F,S,ev}=w;let letzter=null,drei=0;for(let d=S.tag;d<S.tag+120;d++){if(ev('deadlineTage')(d))drei++;if(ev('deadlineLetzter')(d)){letzter=d;break;}}
   const grund=letzter!=null?F.haltGrund(letzter):'';F.erinnerungAus('deadline',true);const aus=letzter!=null?F.haltGrund(letzter):'';F.erinnerungAus('deadline',false);
   const z0=JSON.stringify(S.zufall),t0=S.tag;S.tag=letzter;S.phase='play';let fehler='';try{F.deadlineTag(letzter);}catch(e){fehler=e.message;}const z1=JSON.stringify(S.zufall);S.tag=t0;
-  pruef(letzter!=null&&drei===3&&!!grund&&aus!=='Deadline Day'&&!fehler&&z0===z1,'Deadline Day: drei Tage, Halt am letzten Tag (außer an einem Spieltag), abschaltbar, Markttag mit eigenem Strom',
+  pruef(letzter!=null&&drei===3&&!!grund&&aus!=='Letzter Transfertag'&&!fehler&&z0===z1,'Deadline Day: drei Tage, Halt am letzten Tag (außer an einem Spieltag), abschaltbar, Markttag mit eigenem Strom',
     `letzter Tag ${letzter}, Tage ${drei}, Halt „${grund}“, abgeschaltet „${aus}“${fehler?', Fehler '+fehler:''}${z0!==z1?', Grundstrom verändert':''}`);}
 
 // 7. Bieterrunde: der niedrigere Bieter überbietet bis zu seiner Grenze, Fristen mindestens 2 Tage, nur einmal je Fenster
