@@ -1,0 +1,43 @@
+# K35h Test 4 des Nutzers (6.12.2026)
+
+Der Nutzer hat den Stand bb50d5d als Windows-Installer gespielt. Claude baut, popolupo pausiert.
+
+## 1. Rückmeldung
+
+| Nr. | Rückmeldung | Paket |
+|---|---|---|
+| N111 | Das Intro-Video wird neu gemacht. Bisher gibt es Gesänge ohne richtigen Text, Spieler tauchen plötzlich auf, und der Ball geht ins Tor, obwohl er sichtbar daneben fliegt. Gewünscht sind ein richtiger Intro-Song und ein mitreißendes Video. Priorität 2. | W5i8 |
+| N112 | Gesichtswahl Trainerin: Bei 50 und 55 Jahren ist es dasselbe Bild. Eine Wahl ohne eigenes Bild darf nicht wählbar sein. Solche Fehler prüft Claude selbst, dafür braucht es keinen Spieler. | W5i3 |
+| N113 | Die Startauswahl (Schwierigkeit, Lernstufen) ist übersichtlich und gefällt. Sie bleibt so. | – |
+| N114 | Nach dem Klick auf „Anpfiff!“ ertönt ein Pfiff. | W5i4 |
+| N115 | Das Zielgespräch ist das Erste, was man im Spiel tut. Es ist schlecht formatiert, die vier Knöpfe stehen verstreut. | W5i2 |
+| N116 | „Nebenziel tauschen“ ist unklar: Was ist ein Nebenziel, und wogegen tauscht man es? | W5i2 |
+| N117 | Der Tooltip „Er sagt nicht immer ja“ ist Wissen, das der Trainer nicht haben kann. Alle Seiten werden aus Rollenspiel-Sicht geprüft: Was kann man wissen, was nicht? | W5i6 |
+| N118 | „Abgemacht!“ ist schlecht formatiert und leer. Ein neues Fenster bricht die Geschichte. Das Ergebnis steht im selben Dialog: Das Gesicht des Präsidenten zeigt, wie es ausgegangen ist. | W5i2 |
+| N119 | ESC schließt das erste Zielgespräch. Ist das gewollt, muss man es nicht annehmen? Antwort: nein, das Gespräch muss man führen. | W5i2 |
+| N120 | Die Tour startet nicht mehr von selbst (seit W5g2 nur über ❓, das bemerkt man nicht). | W5i5 |
+| N121 | Medizin, dann zurück: Es geht „Trikotsponsor wählen“ auf. Fenster gehen grundlos auf, so ist das Spiel nicht spielbar. | W5i1 |
+| N122 | Ein Fenster geht nur auf, wenn es so geplant ist oder etwas Schlimmes passiert ist. Dann wird es mit Ton und Bild untermalt („Aktion erforderlich“). Vorerst nur als „vielleicht“ im Plan. | W5i7 |
+
+## 2. Regeln
+
+- **Fenster:** Es geht nur auf, was der Spieler selbst öffnet, was geplant ist (Zielgespräch, Zwischenbilanz, Pressekonferenz, neue Lizenz) oder was dringend ist (Ultimatum). Das gilt nur direkt nach „Weiter“, nie beim Wechsel der Ansicht. Alles andere liegt in der Post: mit Zahl am Umschlag und an der Kachel, dazu ein kurzer Brief-Ton. Fristen meldet der gelbe Knopf (W5g4).
+- **Wissen:** Texte nennen nur, was ein Trainer wissen kann: was er gesehen, gehört oder gelesen hat. Keine Wahrscheinlichkeiten, keine Regeln aus dem Code und keine Absichten anderer Personen als Gewissheit („Er sagt nicht immer ja“).
+- **Dialoge:** Ein Gespräch bleibt ein Fenster. Antworten stehen untereinander wie im Präsidentengespräch. Das Ergebnis zeigt sich am Gesicht und in einem Satz der anderen Person.
+
+## 3. Pakete (Welle 5i)
+
+| Paket | Inhalt | Priorität |
+|---|---|---|
+| W5i1 Keine Fenster ohne Grund | Entscheidungen öffnen sich nur nach „Weiter“ und nur die geplanten oder dringenden. Das erste Zielgespräch öffnet sich nach der Zeitung. Neue Einträge in der Post klingeln kurz. | 1 |
+| W5i2 Zielgespräch als ein Dialog | Präsident mit Gesicht, sein Satz, darunter die Antworten untereinander. Das Nebenziel steht als eigener, erklärter Absatz („Dein Nebenziel: … Du kannst es einmal gegen ein anderes tauschen“). Das Ergebnis erscheint im selben Fenster: Gesicht, Schlusssatz, Ziel, Budget vorher → nachher, „Weiter ▶“. Das erste Gespräch lässt sich nicht mit ESC schließen. | 1 |
+| W5i3 Gesichtswahl ohne Doppelte | Jede Wahl (Alter, Hautton, Haar, Bart), die kein anderes Bild ergibt, ist gesperrt. `_einstieg-pruefung.js` prüft alle Achsen für Mann und Frau. | 1 |
+| W5i4 Pfiff | Klick auf „Anpfiff!“ spielt den Pfiff. | 1 |
+| W5i5 Tour startet selbst | Die Tour beginnt nach dem ersten Zielgespräch von selbst und lässt sich mit ✕ beenden. ❓ startet sie neu. | 1 |
+| W5i6 Rollenspiel-Wissen | Alle Texte und Tooltips prüfen, ob der Trainer das wissen kann. Die Funde stehen in §4. | 2 |
+| W5i7 Aktion erforderlich (vielleicht) | Dringende Fenster mit Ton und rotem Rand. | 3 |
+| W5i8 Intro neu | Song mit echtem Text, Video ohne Fehler. Claude bereitet die Prompts vor. | 2 |
+
+## 4. Funde Rollenspiel-Wissen
+
+Wird beim Bau von W5i6 gefüllt.
