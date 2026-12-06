@@ -58,7 +58,7 @@ function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;con
     if(n0!=null&&(S.newsZ||0)>n0&&inh&&htmlOhneNr(inh.__h)!==htmlOhneNr(h)&&S.news&&S.news[0]){toast(S.news[0].t);d.__n0=S.newsZ;} /* teilweise entschieden: kurze Antwort (N59) */if(inh)fensterInhaltSetzen(inh,h);return;}
   const offen=offeneEreignisse(),keys=new Set(offen.map(e=>e[0]));Object.keys(g).forEach(k=>{if(!keys.has(k))delete g[k];});
   offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */
-  if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
+  if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim())||(typeof szeneOffen==='function'&&szeneOffen()))return; /* nicht unter einer Szene (W5g3): szeneWeg holt es nach */
   const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e)));if(neu)ereignisOeffnen(neu[0]);}
 // Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
 const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');

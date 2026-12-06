@@ -15,4 +15,6 @@ dateien.forEach(f=>{const zeilen=fs.readFileSync(path.join(ROOT,f),'utf8').split
 {const rg=fs.readFileSync(path.join(ROOT,'daten/regeln.js'),'utf8').match(/spielversion:'([^']*)'/),pk=JSON.parse(fs.readFileSync(path.join(ROOT,'desktop/package.json'),'utf8')).version;
   if(!rg||(rg[1]!==pk&&!rg[1].startsWith(pk+' ')))probleme.push(`Spielversion ${rg?rg[1]:'fehlt'} passt nicht zu desktop/package.json ${pk}`);}
 console.log(probleme.length?probleme.join('\n'):'✓ Kein Kommentar am Zeilenende verschluckt Code, Spielversion passt zum Installer');
-console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.length?'Kommentar am Zeilenende vor Code oder Spielversion':'keine'));process.exit(probleme.length?1:0);
+// Syntax aller Skripte (Lauf 41: eine fehlende Klammer in js/saison.js lief hier durch, das Spiel startete nicht)
+const vm=require('vm');[...dateien,...fs.readdirSync(path.join(ROOT,'daten')).filter(f=>f.endsWith('.js')).map(f=>'daten/'+f)].forEach(f=>{const src=fs.readFileSync(path.join(ROOT,f),'utf8');if(/^#!/.test(src))return;try{new vm.Script(f.startsWith('tests/')?`(async()=>{${src}\n})`:src,{filename:f});}catch(e){probleme.push(`${f}: Syntaxfehler: ${String(e.message).slice(0,120)}`);}});
+console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.length?'Kommentar am Zeilenende vor Code, Spielversion oder Syntax':'keine'));process.exit(probleme.length?1:0);

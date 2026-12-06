@@ -70,7 +70,9 @@ function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='und
     drin=!a||a===document.body||!!(el&&el.contains&&el.contains(a)); /* Fokus nur zurück, wenn ihn kein Fenster inzwischen genommen hat (Prüfung IE5) */
   if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}
   const f=SZ_FOKUS;SZ_FOKUS=null;if(drin&&f&&f.isConnected&&f.focus)try{f.focus();}catch(e){}
-  const d=SZ_DANACH;SZ_DANACH=null;if(d)try{d();}catch(e){if(typeof console!=='undefined')console.error(e);}}
+  const d=SZ_DANACH;SZ_DANACH=null;if(d)try{d();}catch(e){if(typeof console!=='undefined')console.error(e);}
+  else if(typeof ereignisNachRender==='function')try{ereignisNachRender();}catch(e){}} /* ein Ereignis, das während der Szene wartete, geht jetzt auf (K35g W5g3, T40.3) */
+const szeneOffen=()=>{const el=typeof document!=='undefined'&&document.getElementById&&document.getElementById('szene');return!!(el&&!el.hidden&&el.innerHTML);};
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const el=document.getElementById('szene');
   if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}},true);
 // Anlässe (K35d §8, Tabelle)

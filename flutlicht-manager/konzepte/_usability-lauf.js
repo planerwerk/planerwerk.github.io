@@ -12,7 +12,7 @@ await pg.goto('file://'+K+'/index.html');await pg.evaluate(()=>{localStorage.cle
 // Einspielungen mitschreiben
 await pg.addInitScript(()=>{});await pg.evaluate(()=>{window.__sz=[];const log=(art,name)=>{let ctx='';try{ctx=(document.querySelector('#ov h2,#ov h3')||{}).innerText||'';}catch(e){}
   let heim=null;try{const m=typeof meinSpiel==='function'&&S?meinSpiel(S.tag):null;if(m)heim=[m.h,m.heim].includes(S.my);}catch(e){}window.__sz.push({art,name,heim,datum:typeof datumKurz==='function'&&S?datumKurz(S.tag):'',tab:typeof TAB!=='undefined'?TAB:'',ctx:ctx.slice(0,60)});};
-  for(const f of ['szeneZeigen','szeneVideo'])if(typeof window[f]==='function'){const o=window[f];window[f]=function(n,...a){let ctx0='';try{ctx0=(document.querySelector('#ov h2,#ov h3')||{}).innerText||'';}catch(e){}const r=o.call(this,n,...a);if(r!==false){log(f,n);window.__sz[window.__sz.length-1].ctx=ctx0.slice(0,60);}return r;};} /* nur gezeigte Szenen zählen (Lauf 41) */
+  for(const f of ['szeneZeigen'])if(typeof window[f]==='function'){const o=window[f];window[f]=function(n,...a){let ctx0='';try{ctx0=(document.querySelector('#ov h2,#ov h3')||{}).innerText||'';}catch(e){}const r=o.call(this,n,...a);if(r!==false){log(f,n);window.__sz[window.__sz.length-1].ctx=ctx0.slice(0,60);}return r;};} /* nur gezeigte Szenen zählen (Lauf 41) */
   if(typeof introZeigen==='function'){const o=introZeigen;window.introZeigen=function(...a){log('intro','intro');return o.apply(this,a);};}});
 
 // Aufgabe 1: neues Spiel bis ins Büro
