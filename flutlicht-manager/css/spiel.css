@@ -253,6 +253,8 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-tab{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .k-tab th{color:var(--mist);font-weight:600;font-size:12px;text-align:left;padding:2px 6px}
 .k-tab td{padding:4px 6px}
+/* Ligatabelle auf einen Blick: bei niedrigem Fenster engere Zeilen, damit 18 Vereine ohne Scrollen passen (6.12.2026, popolupo) */
+@media (max-height:860px){.lg-tab td{padding:1px 6px;font-size:13px}.lg-tab th{padding:3px 6px}}
 .k-tab .num{text-align:right}
 .kachel .news{max-height:none}
 @media (max-width:1100px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -476,6 +478,9 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .schalter.an i::after{left:16px}
 .as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
+/* Scrollende Spalten halten versteckte, absolut gesetzte Teile (Auswahl hinter einem Regler .wahl-quelle, Text für Vorleser .sr) bei sich. Sonst ragen
+   sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
+.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
 .as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px}
 .as-spalte h3 .schalter i{width:26px;height:15px}
@@ -1121,7 +1126,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @keyframes szEin{from{opacity:0}to{opacity:1}}
 @keyframes szZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes szSchwenk{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
-.sz-kopf-rahmen{height:170px;border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
+.sz-kopf-rahmen{height:clamp(120px,calc(100vh - 560px),170px); /* bei 720 px Höhe 160, sonst scrollt Fans (6.12.2026) */border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
 .sz-kopf{display:block;width:100%;height:100%}
 .lv-kab-raum:has(.lv-kab-pan){overflow:hidden;container-type:inline-size}
 .lv-kab-raum svg.lv-kab-pan{width:100%;min-width:690px;height:auto;max-width:none;animation:szSchwenkK 9s ease-in-out both}
@@ -1149,3 +1154,7 @@ header .hinweise{position:relative;width:38px;height:38px;padding:0;margin-left:
 header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--signal);color:var(--kante);font-size:12px;font-weight:800;line-height:18px}
 /* Kein Scrollbalken ohne Grund (K35g W5g8, Lauf 40: fast jede Ansicht 26–35 px zu hoch): unten 12 statt 48 px, die Meldungen schweben ohnehin über dem Inhalt */
 @media (min-width:700px){body{padding-bottom:12px}}
+/* Schmales Fenster (Lauf 41 T41.4): einspaltige Bildschirme mit minmax(0,1fr) statt 1fr, sonst wächst die Spalte auf die Breite ihres breitesten Inhalts
+   (Kader +254 px, Kabine +459, Statistik +75 bei 390 px). Die Spalten scrollen dann selbst waagerecht, die Seite nicht (6.12.2026, popolupo) */
+@media (max-width:1000px){.as-schirm,.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
