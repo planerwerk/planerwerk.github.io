@@ -38,7 +38,7 @@ const kartenWahl=(label,kz,items,klick)=>`<div class="pk-wahl"><small>${esc(labe
 // Gleicher Inhalt trotz neuer Masken-ids (gm-, gk-, gf-, szm- mit Zähler, Prüfung ID5)
 const htmlOhneNr=h=>String(h).replace(/((?:gm|gk|gf|szm)-[^"#)\s]*?)-\d+(?=["\)])/g,'$1');
 function fensterInhaltSetzen(el,h){if(el.__h!=null&&htmlOhneNr(el.__h)===htmlOhneNr(h))return;const a=document.activeElement,drin=!!a&&el.contains(a),id=drin?a.id:'';el.innerHTML=h;el.__h=h;erklaerungenFalten(el);begriffeMarkieren(el);wahlAufbauen(el);if(!drin)return;
-  const n=id&&document.getElementById(id);if(n&&n.focus)n.focus();else if(!(document.activeElement&&document.activeElement!==el&&el.contains(document.activeElement))){const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}} /* schon im Fenster (Auswahl als Knöpfe): bleibt (Prüfung IF4) */
+  const n=(id&&document.getElementById(id))||el.querySelector('#ev-ok');if(n&&n.focus)n.focus();else if /* neues Ergebnis im selben Fenster: Fokus auf „Weiter ▶“ (Prüfung IL6, Zielgespräch) */(!(document.activeElement&&document.activeElement!==el&&el.contains(document.activeElement))){const o=ovEl.querySelector('.ovb');if(o&&o.focus)o.focus();}} /* schon im Fenster (Auswahl als Knöpfe): bleibt (Prüfung IF4) */
 // Meldungen, die aufgehen (K35c W5c2, Wunsch des Nutzers 1.12.): S.auf ist eine Liste {von, titel, t oder liste}. Jede geht als Fenster auf und wird mit „Weiter“ weggeklickt.
 // Danach gelten sie als gelesen. Am ersten Tag: Vorstand, Co-Trainer, gesammelt der Trainerstab (js/start.js newGame). Das Fenster hat kein Kreuz: Jede Meldung wird mit „Weiter“ weggeklickt, die Führung lässt sich beenden.
 const vorstandLaune=()=>clamp((S.trust-50)/35,-1,1);

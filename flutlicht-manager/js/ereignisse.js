@@ -60,8 +60,8 @@ function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;con
   offen.forEach(e=>{const k=e[0],an=ereignisAnlass(e);if(g[k]!=null&&!ereignisNeu(g[k],an))g[k]=an;}); /* nur Weggefallenes: den kleineren Anlass merken */
   if(TAB!=='buero')EV_WEITER=0; /* wer weggeklickt hat, bekommt beim Zurückkommen kein Fenster (N121) */
   if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim())||(typeof szeneOffen==='function'&&szeneOffen()))return; /* nicht unter einer Szene (W5g3): szeneWeg holt es nach */
-  const nachWeiter=EV_WEITER;EV_WEITER=0; /* nur direkt nach „Weiter“, nie beim Wechsel der Ansicht (K35h W5i1, N121) */
-  const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e))&&((e[0]==='zielgespraech'&&S.zgGruss)||(nachWeiter&&EV_SELBST.has(e[0]))));if(neu)ereignisOeffnen(neu[0]);}
+  const nachWeiter=EV_WEITER; /* nur direkt nach „Weiter“, nie beim Wechsel der Ansicht (K35h W5i1, N121). Bleibt, bis kein dringendes mehr neu ist: zwei am selben Tag gehen nacheinander auf (Prüfung IL5) */
+  const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e))&&((e[0]==='zielgespraech'&&S.zgGruss)||(nachWeiter&&EV_SELBST.has(e[0]))));if(neu)ereignisOeffnen(neu[0]);else EV_WEITER=0;}
 // Von selbst gehen nur geplante oder dringende Entscheidungen auf (K35h §2). Der Rest liegt in der Post, mit Zahl am Umschlag und an der Kachel.
 const EV_SELBST=new Set(['lizenz','presse','zielgespraech','zwischenbilanz','ultimatum']);
 var EV_WEITER=0;function ereignisWeiter(){EV_WEITER=1;if(S&&S.zgErg)delete S.zgErg;}

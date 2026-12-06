@@ -1348,7 +1348,7 @@ const REGELN={
       zielgespraech:{ab:1,name:'Zielgespräch mit dem Vorstand',tab:'vorstand'}, // K28 §5.2, U12e: ohne Automatik, ohne Entscheidung gilt der Vorschlag
       ereignisse:{ab:1,name:'Entscheidungen in Ereigniskarten',tab:'buero',auto:1,wer:'der Co-Trainer',tut:'wählt bei jeder Karte die vorsichtige Voreinstellung'}, // K30 §5.5, U12d
       statistik:{ab:1,name:'Statistik und Historie',tab:'statistik'}, // K34 §5.9, U13 (steuert nichts, darum ohne Automatik)
-      stimmung:{ab:1,name:'Stimmung und Kabine ansehen',tab:'kabine'},
+      stimmung:{ab:1,name:'Stimmung der Mannschaft ansehen',tab:'kabine'}, /* die Kachel heißt seit W5i10 „Mannschaft“ */
       stil:{ab:2,name:'Spielstil',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'wählt den Stil gegen jeden Gegner neu'},
       zurufe:{ab:2,name:'Zurufe und Halbzeitansprache',tab:'buero'},
       vorlage:{ab:2,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
@@ -1410,7 +1410,7 @@ const REGELN={
       zuruf:['zurufe','Im Live-Spiel einen Zuruf geben oder in der Halbzeit zur Mannschaft sprechen.'],gespraechOderTransfer:['gespraeche','Mit einem Spieler ein Einzelgespräch führen oder ein Transferangebot abgeben.'],
       rolleOderSchuetze:['rollen','In der Aufstellung eine Rolle oder einen Standardschützen festlegen.'],lernziel:['lernziel','Einem Spieler ein Lernziel oder eine Umschulung geben.'],
       sommerplan:['testspiele','Ein Testspiel anfragen, ein Trainingslager buchen oder die Urlaubslänge wählen.'],vertragOderStab:['vertraege','Einen Vertrag verlängern oder einen Mitarbeiter einstellen.'],
-      kaderrolleOderVersprechen:['kaderrollen','In der Kabine eine Kaderrolle vergeben oder eine Zusage machen.'],sportgericht:['sportgericht','Bei einem Verfahren selbst annehmen oder Einspruch einlegen.'],
+      kaderrolleOderVersprechen:['kaderrollen','In der Mannschaft eine Kaderrolle vergeben oder eine Zusage machen.'],sportgericht:['sportgericht','Bei einem Verfahren selbst annehmen oder Einspruch einlegen.'],
       medizin:['medizin','Einen Verletzten fit spritzen oder früher zurückholen.'],sponsorOderPreis:['preise','Einen Werbevertrag oder den Eintrittspreis selbst wählen.']},
     ohneGelegenheit:['sportgericht','medizin'], // zählen als erledigt, wenn es seit dem Aufstieg bis zur Mindestzeit keine Gelegenheit gab
     testspieleAuto:2,testspielAbstand:6          // Automatik: so viele Testspiele je Vorbereitung, mit mindestens so vielen Tagen Abstand
