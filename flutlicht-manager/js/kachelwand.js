@@ -77,6 +77,8 @@ const kwKacheln=()=>KACHELWAND.flatMap(([,kl,l])=>l.map(k=>Object.assign({kl},k)
 const kwLz=()=>!!(S&&S.lizenz&&S.lizenz.an);
 const kwNeu=k=>!!k.spaet&&kwLz()&&!(S.kwNeu&&S.kwNeu[k.id]);
 function kwSichtbar(){const l=kwKacheln().filter(k=>(!k.nurWenn||k.nurWenn())&&!(k.spaet&&kwLz()&&kwSperre(k)));return kwLz()?l:[...l.filter(k=>!k.spaet),...l.filter(k=>k.spaet)];}
+// Offene Kacheln zuerst, gesperrte gesammelt dahinter, beide in der Reihenfolge der Farbgruppen (K35g W5g5, Lauf 40: gesperrte standen verstreut zwischen den offenen)
+const kwGeordnet=()=>{const l=kwSichtbar();return[...l.filter(k=>!kwSperre(k)),...l.filter(k=>kwSperre(k))];};
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
 const kwNurAnsehen=k=>!!(RLZ.kacheln&&RLZ.kacheln[k.id]); // Sperre nur über die Kachel (K35e R10): nichts zu erledigen, also auch kein Trainerstab, der es macht
 function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln&&RLZ.kacheln[k.id];if(a)return S.lizenz.stufe<a&&!(k.offen&&k.offen())?a:0;if(!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
@@ -105,16 +107,16 @@ function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Le
   // ohne Legende der Farbgruppen (K35c W5c3, N8); Transferfenster als Band an der Kachel Transfers (N11)
   const fe=typeof fensterEnde==='function'?fensterEnde(S.tag):null;
   return`<section class="wand${klein?' klein':''}${mitBildern(klein)?' mitbild':''}" aria-label="Kachelwand: alle Bereiche deines Vereins">
-  <div class="bks">${kwSichtbar().map(k=>{const ab=kwSperre(k),neu=kwNeu(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
+  <div class="bks">${kwGeordnet().map(k=>{const ab=kwSperre(k),neu=kwNeu(k),z=ab?0:kwZahl(k.id),band=k.id==='transfers'&&!ab&&fe!=null?`Fenster offen bis ${datumVon(fe).getUTCDate()}.${datumVon(fe).getUTCMonth()+1}.`:'';
     return`<button type="button" class="bk ${k.kl}${ab?' zu':''}" data-nav="${k.id}" onclick="kachelOeffnen('${k.id}')"${ab?' aria-disabled="true"':''} aria-label="${esc(k.name)}${ab?`, kommt mit der ${esc(lizenzName(ab))}${kwNurAnsehen(k)?'':', bis dahin macht es der Trainerstab'}`:''}${band?`, ${band}`:''}${z?`, ${z} offen`:''}${neu?', neu':''}"><span class="bild">${kachelBild(k.id,klein)}</span><span class="nm">${esc(k.name)}</span>${ab?`<span class="ab">ab ${esc(lizenzName(ab))}</span><span class="schloss" aria-hidden="true">🔒</span>`:''}${band?`<span class="band" aria-hidden="true">${esc(band)}</span>`:''}${z?`<b class="neu" aria-hidden="true">${z}</b>`:''}${neu?'<span class="kneu" aria-hidden="true">Neu!</span>':''}</button>`;}).join('')}</div></section>`;}
 // Symbole der Lizenzaufgaben auf der Trainerkarte (K35d N63: nur noch die nächste Lizenz, ohne Liste)
 const AUFGABE_ICON={startelf:'👕',liveBisEnde:'📺',wechsel:'🔁',ordnung:'📋',stil:'🎯',vorlage:'🏃',zuruf:'📣',gespraechOderTransfer:'💬',rolleOderSchuetze:'🥅',lernziel:'📚',sommerplan:'☀️',
   vertragOderStab:'✍️',kaderrolleOderVersprechen:'🤝',sportgericht:'⚖️',medizin:'💉',sponsorOderPreis:'💰'};
 // Kachelwand füllt die freie Fläche im Büro (K35d N63): Spaltenzahl und Kachelgröße nach Breite und Höhe der rechten Spalte, ohne Scrollen. Aufruf nach render und bei Größenänderung.
 function wandAnpassen(){if(typeof document==='undefined'||!document.querySelector)return;const r=document.querySelector('.bs-rechts'),b=r&&r.querySelector('.wand .bks');if(!b||!b.children)return;
-  const n=b.children.length;if(!n)return;const rest=[...r.children].filter(x=>!x.contains(b)).reduce((s,x)=>s+x.getBoundingClientRect().height+10,0),W=r.clientWidth-12,H=r.clientHeight-rest-18,g=8;
+  const n=b.children.length;if(!n)return;b.style.gridTemplateColumns=''; /* erst zurücksetzen, sonst misst die Spalte ihre eigene alte Breite (T39.11) */const rest=[...r.children].filter(x=>!x.contains(b)).reduce((s,x)=>s+x.getBoundingClientRect().height+10,0),W=r.clientWidth-12,H=r.clientHeight-rest-18,g=8;
   let best=null;for(let c=4;c<=12;c++){const z=Math.ceil(n/c),s=Math.min(W/c-g,((H-(z-1)*g)/z-34)/0.69);if(!best||s>best.s)best={c,s};}
-  if(best&&best.s>70)b.style.gridTemplateColumns=`repeat(${best.c},${Math.floor(Math.min(best.s,230))}px)`;}
+  b.style.gridTemplateColumns=best&&best.s>70?`repeat(${best.c},${Math.floor(Math.min(best.s,230))}px)`:'';} /* sonst blieben nach dem Verkleinern die alten Spalten stehen und die Seite lief über (T39.11: +362 px auf dem Handy) */
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('resize',()=>{if(typeof S!=='undefined'&&S&&TAB==='buero')wandAnpassen();});
 // Post als Umschlag im Kopf (K35d N63): Zahl der ungelesenen Nachrichten und offenen Entscheidungen
 function postKnopf(){const n=kwZahl('post');return`<button type="button" class="rund postk" onclick="kachelOeffnen('post')" aria-label="Post${n?`, ${n} neu`:''}" title="Post">${bild('post')}${n?`<b class="neu" aria-hidden="true">${n}</b>`:''}</button>`;}

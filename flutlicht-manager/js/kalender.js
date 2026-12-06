@@ -9,7 +9,7 @@ function tagAusDatum(iso,saison,schieben=0){const[y,m,d]=iso.split('-').map(Numb
 const datumVon=(tag,saison)=>new Date(saisonNull(saison==null?S.season:saison)+tag*TAG_MS);
 const wochentag=tag=>datumVon(tag).getUTCDay();
 const datumKurz=tag=>{const d=datumVon(tag);return`${WT[d.getUTCDay()]} ${d.getUTCDate()}.${d.getUTCMonth()+1}.`;};
-const datumMittel=tag=>{const d=datumVon(tag);return`${WT[d.getUTCDay()]} ${d.getUTCDate()}. ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;};
+const datumMittel=tag=>datumKurz(tag); // ein Datumsformat im Spiel (K35g W5g7): „Do 20.8.“; das Jahr steht nur in datumLang (Tooltips, Kalenderkopf)
 const datumLang=tag=>{const d=datumVon(tag);return`${WTL[d.getUTCDay()]}, ${d.getUTCDate()}. ${MONL[d.getUTCMonth()]} ${d.getUTCFullYear()}`;};
 const uhr=min=>`${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`;
 const minute=hhmm=>{const[h,m]=hhmm.split(':').map(Number);return h*60+m;};

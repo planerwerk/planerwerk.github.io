@@ -332,7 +332,7 @@ function euListeKarte(){const wb=euMeinWb();if(!wb||!S.eu[wb].t.includes(S.my))r
 // ---------- Ansicht ----------
 // Karte für dein nächstes Europapokalspiel (ansichten.js spielKarte)
 function euSpielKarte(e,f,wann){const home=f[0]===S.my,oid=home?f[1]:f[0],v=avVon(oid),land=v?(nation(v.land)||{name:v.land}).name:null;
-  return`<div class="vs"><span>${wann} · ${esc(euSpielName(e))} · ${e.runde==='fin'?'Finale auf neutralem Platz':home?'Heimspiel':'Auswärtsspiel'}</span><b>${esc(tn(oid))}</b><span>${v?`${esc(land)} · Teamstärke ${de(euStaerke(oid)/REU.staerke.faktor,1)}`:`${S.teams[oid].lg}. Liga · Kaderstärke ${teamLevel(oid).toFixed(1)}`} (deine: ${teamLevel(S.my).toFixed(1)})${e.runde!=='lp'&&(e.leg===1||e.runde==='fin')?' · mit Verlängerung und Elfmeterschießen':''}</span></div>`;}
+  return`<div class="vs"><span>${wann} · ${esc(euSpielName(e))} · ${e.runde==='fin'?'Finale auf neutralem Platz':home?'Heimspiel':'Auswärtsspiel'}</span><b>${esc(tn(oid))}</b><span>${v?`${esc(land)} · Kaderstärke ${Math.round(euStaerke(oid)/REU.staerke.faktor)}`:`${S.teams[oid].lg}. Liga · Kaderstärke ${Math.round(teamLevel(oid))}`} (deine: ${Math.round(teamLevel(S.my))})${e.runde!=='lp'&&(e.leg===1||e.runde==='fin')?' · mit Verlängerung und Elfmeterschießen':''}</span></div>`;}
 // Kalendertag (ansichten.js kalTermin)
 function euKalTermin(d){const x=euMeineSpiele().find(y=>y.tag===d);if(!x)return null;const home=x.h===S.my,o=home?x.a:x.h,r={kurz:`${REU.wb[x.wb].kurz} ${o>=AV0?(avVon(o).name.split(' ').pop()).slice(0,6):S.teams[o].sh}`,cls:'sp pk',titel:euSpielName(x)+`: ${home?'gegen':'bei'} ${tn(o)}`};
   if(x.hg!=null){const gf=home?x.hg:x.ag,ga=home?x.ag:x.hg;r.erg=`${x.hg}:${x.ag}${x.pen?' i.E.':''}`;r.cls+=gf>ga?' win':gf<ga?' loss':' draw';}return r;}
