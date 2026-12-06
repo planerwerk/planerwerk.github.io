@@ -3,6 +3,8 @@
 .rgs{display:grid;gap:12px;container-type:inline-size}
 /* Anzeige-Regler */
 .rg{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.rg.rg-ohne{grid-template-columns:minmax(92px,150px) minmax(0,1fr)} /* ohne Zahl (K35h N124) */
+.kb-rgs .rg.rg-ohne{grid-template-columns:1fr}.kb-rgs .rg.rg-ohne>*{grid-column:1}
 .rg-lbl{font-size:14px;color:var(--chalk)}
 .rg-lbl small{display:block;color:var(--mist);font-size:12px}
 .rg-val{font-family:var(--f-led);font-size:26px;line-height:1;color:var(--led);font-variant-numeric:tabular-nums;text-align:right;min-width:3.2ch;text-shadow:0 0 10px var(--glow-led)}

@@ -46,7 +46,7 @@ const KACHELWAND=[
     {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation']},
     {id:'taktik',name:'Taktik',tab:'aufst',anker:'Formation',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
     {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
-    {id:'kabine',name:'Kabine',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
+    {id:'kabine',name:'Mannschaft',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
     {id:'medizin',name:'Medizin',tab:'aerzte',ber:['verletzte','medizin']}, /* eigene Seiten Ärzte, Nachwuchs, Fans seit W5h3 */
     {id:'nachwuchs',name:'Nachwuchs',tab:'nachwuchs',ber:['jugend','jugendkader','zweite','zweitekader'],spaet:1}]], /* braucht man am Anfang nicht (K35d N69): kwSichtbar */
