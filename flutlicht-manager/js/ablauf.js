@@ -20,7 +20,7 @@ function tagesSpieleVorbereiten(d,live){kartenAuto(d); // unbeantwortete Ereigni
     else if(e.art==='supercup'){const x=S.supercup,g={titel:'Supercup',art:'supercup',e,list:[]};spiel(x.h,x.a,{wb:'pokal',ko:1,elfDirekt:1,wichtig:true},{supercup:1,min:e.min},g);out.gruppen.push(g);}
     else if(e.art==='eu'){const L=euSpieleAm(e);if(!L.length)continue;const g={titel:euSpielName(e),art:'eu',e,list:[],kurz:[]}; // Europapokal (K37, U19a): Ausland gegen Ausland als Kurzrechnung im eigenen Strom
       mitStrom(strom('eukurz',S.season,d,e.wb,e.runde,e.leg,e.md==null?-1:e.md),()=>L.forEach(m=>{if(!euDe(m.h)&&!euDe(m.a))g.kurz.push(Object.assign(euKurz(m.h,m.a,m.o),{i:m.i}));}));
-      L.forEach(m=>{if(euDe(m.h)||euDe(m.a))spiel(m.h,m.a,m.o,{eu:e.wb,euI:m.i,min:e.min},g);});out.gruppen.push(g);}
+      L.forEach(m=>{if(euDe(m.h)||euDe(m.a))spiel(m.h,m.a,m.o,Object.assign({eu:e.wb,euI:m.i,min:e.min},m.o&&m.o.ko?{ko:1}:{}),g); /* ko: Rückspiel und Finale, für die Szene zum Abpfiff (Prüfung IK6) */});out.gruppen.push(g);}
     else if(e.art==='rel'||e.art==='rel2'){const sp=S[e.art==='rel'?'relSp':'relSp2'];if(!relBereit(e.art)||sp[e.leg])continue;const[h,a]=e.leg===0?relTeams(e.art).reverse():relTeams(e.art);const g={titel:`Relegation${e.art==='rel2'?' 2./3. Liga':''} · ${e.leg?'Rückspiel':'Hinspiel'}`,art:e.art,e,list:[]};spiel(h,a,e.leg===1&&sp[0]?{wichtig:true,ko:1,agg:[sp[0].ag,sp[0].hg]}:{wichtig:true},{rel:1,min:e.min},g);out.gruppen.push(g);}
   }
   if(G)S.gespielt=vorher; // erst nach dem Abpfiff gilt der Tag als gespielt (Neuladen mitten im Spiel)

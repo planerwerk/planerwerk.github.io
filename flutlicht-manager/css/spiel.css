@@ -470,7 +470,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ib-zeitung{font-family:Georgia,"Times New Roman",serif;font-size:15px;margin:10px 0 0}
 /* Aufstellung und Taktik auf einem Bildschirm (K35c W5c13): drei Spalten, jede scrollt für sich, die Seite nicht */
 .as-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.as-kopf button{padding:5px 10px;font-size:14px}.as-kopf .schalter{gap:6px} /* etwas schmaler: in der Kabine passen drei AUTO-Schalter und vier Knöpfe in eine Zeile (6.12.2026) */
+.as-kopf>button:not(.tm-chip){padding:5px 10px;font-size:14px}.as-kopf .schalter{gap:6px} /* nur die Knöpfe der Leiste, nicht die Chips der Statistik (Prüfung IK5) */ /* etwas schmaler: in der Kabine passen drei AUTO-Schalter und vier Knöpfe in eine Zeile (6.12.2026) */
 .as-geg{flex:1;min-width:150px; /* 150 statt 220: der Satz bricht lieber in sich um, als die Knöpfe in eine zweite Zeile zu schieben (Kabine, 6.12.2026) */display:flex;align-items:center;gap:6px;font-size:15px}
 .schalter{display:inline-flex;align-items:center;gap:8px}
 .schalter i{width:32px;height:18px;border-radius:999px;background:var(--spur2);position:relative;border:2px solid var(--kante);flex:none}
@@ -511,7 +511,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .fb{width:46px;height:34px;display:block}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{padding:4px 8px;font-size:13px;font-weight:700}
-@media (max-width:980px){.as-schirm{grid-template-columns:1fr;height:auto}.as-spalte{overflow:visible}}
+@media (max-width:980px){.as-schirm{grid-template-columns:minmax(0,1fr);height:auto}.as-spalte{overflow:visible}} /* minmax: T41.4; bleibt bei 980 px, sonst stapeln sich 981 bis 1000 px die Spalten in fester Höhe (Prüfung IK1) */
 /* Büro auf einem Bildschirm (K35c W5c13 Teil 2): zwei Spalten, jede scrollt für sich, die Seite nicht */
 .buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 146px);min-height:560px}
 .bs-links,.bs-rechts{display:grid;gap:10px;align-content:start;overflow:auto;min-height:0;padding:2px 4px 6px 2px}
@@ -1158,7 +1158,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 @media (min-width:700px){body{padding-bottom:12px}}
 /* Schmales Fenster (Lauf 41 T41.4): einspaltige Bildschirme mit minmax(0,1fr) statt 1fr, sonst wächst die Spalte auf die Breite ihres breitesten Inhalts
    (Kader +254 px, Kabine +459, Statistik +75 bei 390 px). Die Spalten scrollen dann selbst waagerecht, die Seite nicht (6.12.2026, popolupo) */
-@media (max-width:1000px){.as-schirm,.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}}
 /* Pokal- und Europapokalrunden zum Aufklappen, Spiele in zwei Spalten mit fester Ergebnisspalte (6.12.2026, popolupo) */
 .rd-runde{margin-top:10px;border:2px solid var(--rule);border-radius:12px;padding:6px 10px;background:var(--turf)}

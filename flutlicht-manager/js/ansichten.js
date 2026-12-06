@@ -374,7 +374,8 @@ V.pokal=()=>{const done=S.cup.hist.length>=6,alive=imPokal(S.my); /* imPokal ken
 // Runden zum Aufklappen (6.12.2026, popolupo, Usability): Pokal und Europapokal zeigten alle Runden untereinander, mitten in der Saison fast 3000 px.
 // Offen ist die jüngste Runde, die älteren zeigen in der Zeile dein Ergebnis. Was du auf- oder zuklappst, bleibt beim nächsten Zeichnen so (RD_AUF, nur bis zum Neuladen).
 const RD_AUF={};
-function rundeKlappe(id,offen,kopf,inhalt){const auf=RD_AUF[id]!=null?RD_AUF[id]:offen;return`<details class="rd-runde"${auf?' open':''} ontoggle="RD_AUF['${id}']=this.open"><summary>${kopf}</summary>${inhalt}</details>`;}
+/* Gemerkt wird nur, was vom Vorschlag abweicht: Ein offenes <details> meldet beim Zeichnen schon ein toggle (Prüfung IK2). Der Schlüssel trägt die Saison. */
+function rundeKlappe(id,offen,kopf,inhalt){const k=S.season+':'+id,auf=RD_AUF[k]!=null?RD_AUF[k]:offen;return`<details class="rd-runde"${auf?' open':''} ontoggle="if(this.open!==${!!offen})RD_AUF['${k}']=this.open;else delete RD_AUF['${k}']"><summary>${kopf}</summary>${inhalt}</details>`;}
 // Transfermarkt als Markt, keine Tabelle (K35d W5d9, N70, N71, §6.1, 3.12.2026, popolupo, vorläufig). Kopf: Fenster als Uhr, Budget als Geldbörse mit Balken
 // (Anteil am Kontostand, den du für Ablösen ausgeben darfst), Kaderplätze als Trikot, Knöpfe. Filter als Knöpfe: Position als kleines Spielfeld, Preis, Alter, Herkunft,
 // im Ausland das Land, nur Transferliste, Suche; noch einmal klicken hebt die Wahl auf. Mitte: Spielerkarten im Raster (scrollt für sich), sortiert nach Stärke, Preis
