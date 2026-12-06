@@ -128,7 +128,7 @@ function vhBieten(f,i){const o=(werbListe(f)||[])[i];if(!o||!vhDarf(f))return;co
       const fak=1+V.laufzeit*Math.abs(q.f.yrs-q.y0),g0=vhGeld(o),g1=vhGeld(q.f),t=g1>g0?clamp((ziel/fak-g0)/(g1-g0),0,1):0;
       o.base=r1000(o.base+(q.f.base-o.base)*t);o.win=r1000((o.win||0)+(q.f.win-(o.win||0))*t);if(t>0)o.yrs=q.f.yrs; /* ohne Bewegung beim Geld bleibt auch ihre Laufzeit, sonst läge das Gegenangebot über ihrer Grenze (Prüfung IL4) */
       q.laune=clamp(2*q.g/q.g0-1+(u('laune')-0.5)*0.3,-0.95,0.8);q.satz=q.laune>0.3?'entgegen':q.laune>-0.3?'knapp':'geduld';}}
-  save();render();vhFenster(f,i);}
+  save();render();vhFenster(f,i,1);} /* 1: Antwort der Firma, wird auch vorgelesen, wenn der Satz gleich bleibt (Prüfung IM4) */
 function vhUnterschreiben(f,i){const o=(werbListe(f)||[])[i];if(!o||!vhDarf(f))return;const q=o.vq,V=VH();
   if(q&&!q.ab){const plus=vhGeld(o)/vhGeld({base:q.b0,win:q.w0})-1;if(plus>=V.lernen.gutAb)vhLernen(V.lernen.gut);else if(plus>=V.lernen.okAb)vhLernen(V.lernen.ok);} /* nur ein kluger Abschluss macht besser */
   delete o.vq;closeOv();if(f==='brust'){sponsorWaehlen(i);if(typeof tourMeldung==='function')tourMeldung('sponsor');toast(`Unterschrieben: ${S.spons.name}, ${fmt(S.spons.base)} je Spieltag.`);}else werbungWaehlen(f,i);save();render();}
@@ -137,7 +137,7 @@ function vhAblehnen(f,i){const l=werbListe(f)||[],o=l[i];if(!o||!o.vq||!vhDarf(f
 const VH_SATZ={start:'Das ist unser Angebot.',gern:'Gern, so machen wir es.',ja:'Einverstanden.',entgegen:'Da kommen wir Ihnen etwas entgegen.',knapp:'Viel mehr ist nicht drin.',geduld:'Sie strapazieren meine Geduld.',ab:'Jetzt reicht es. Das ist unser letztes Angebot.'};
 const vhSaisons=y=>`${y} ${y===1?'Saison':'Saisons'}`;
 // Läuft die Verhandlung schon, tauscht nur der Inhalt: Gesicht, Satz und Tabelle. Der Fokus bleibt auf dem Knopf (ids), der Satz wird vorgelesen (Prüfung IL6).
-function vhFenster(f,i){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}const q=vhStart(f,o),h=hash32('vhp|'+o.name),aus=vhAus(f),ab=!!q.ab;
+function vhFenster(f,i,ansage){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}const q=vhStart(f,o),h=hash32('vhp|'+o.name),aus=vhAus(f),ab=!!q.ab;
   const zelle=(feld,txt,wert)=>ab?'':`<td class="vh-ford"><button type="button" id="vh-${feld}-m" onclick="vhSchritt('${f}',${i},'${feld}',-1)" aria-label="${txt}: weniger fordern"${aus}>−</button><b>${wert}</b><button type="button" id="vh-${feld}-p" onclick="vhSchritt('${f}',${i},'${feld}',1)" aria-label="${txt}: mehr fordern"${aus}>+</button></td>`;
   const pfeil=(a,b)=>a>b?' <span class="vh-hoch" aria-label="mehr als zuerst">▲</span>':a<b?' <span class="vh-runter" aria-label="weniger als zuerst">▼</span>':'';
   const bild=gesicht({n:o.name+'|vh',nat:'GER',age:32+h%28,w:h%3===0?1:0,laune:q.laune,zeichnen:1},150),satz=`„${VH_SATZ[q.satz]||''}“`;
@@ -147,7 +147,7 @@ function vhFenster(f,i){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}c
   <tr><th>Laufzeit</th><td>${vhSaisons(o.yrs)}</td>${zelle('yrs','Laufzeit',vhSaisons(q.f.yrs))}</tr></tbody></table>
   <div class="row vh-knoepfe">${ab?(q.fest?'':`<button type="button" id="vh-ab" onclick="vhAblehnen('${f}',${i})"${aus}>Ablehnen</button>`):`<button type="button" id="vh-raus" onclick="closeOv()">Aussteigen</button><button type="button" id="vh-bieten" onclick="vhBieten('${f}',${i})"${aus}>Verhandeln</button>`}<button type="button" class="go" id="vh-unter" onclick="vhUnterschreiben('${f}',${i})"${aus}>Unterschreiben</button></div>`;
   const da=typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector(`.vh-tisch[data-vh="${f}:${i}"]`);
-  if(da){const g=ovEl.querySelector('.vh-gesicht'),s=da.querySelector('.vh-satz'),inh=da.querySelector('.vh-inhalt');if(g)g.innerHTML=bild;if(s&&s.textContent!==satz)s.textContent=satz;if(inh){fensterInhaltSetzen(inh,tisch);return;}}
+  if(da){const g=ovEl.querySelector('.vh-gesicht'),s=da.querySelector('.vh-satz'),inh=da.querySelector('.vh-inhalt');if(g)g.innerHTML=bild;if(s&&(ansage||s.textContent!==satz)){s.textContent='';setTimeout(()=>{s.textContent=satz;},60);}if(inh){fensterInhaltSetzen(inh,tisch);return;}}
   ov(`<div class="phead"><h2>Verhandlung · ${esc(werbTitel(f))}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
   <div class="vh"><div class="vh-person"><span class="vh-gesicht">${bild}</span><b>${esc(o.name)}</b>${f==='stadion'?`<small>${esc(stadionName(o))}</small>`:''}${istUmstritten(o)?'<span class="tag warn">umstritten</span>':''}</div>
   <div class="vh-tisch" data-vh="${f}:${i}"><p class="vh-satz" role="status" aria-live="polite">${esc(satz)}</p><div class="vh-inhalt">${tisch}</div></div></div>`);}

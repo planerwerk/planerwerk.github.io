@@ -3970,3 +3970,14 @@ Geprüft wurde bb50d5d..eceae04 (Welle 5i) und 7a55675..9b34865. Das zusammengef
 | IL6 | Niedrig: Jedes − / + baute das Verhandlungsfenster neu, der Fokus sprang auf ✕, der Satz wurde nicht vorgelesen. Das Ergebnis des Zielgesprächs hatte keinen Fokus auf „Weiter ▶“. | ✅ behoben: Nur der Inhalt wird getauscht, die Knöpfe haben ids. `fensterInhaltSetzen` fokussiert `#ev-ok`. Im Browser geprüft |
 | IL7 | Niedrig: Die Siegprämie zählte immer zu 35 %, ein Spitzenverein holte darüber fast das Doppelte der Grenze. | ✅ behoben (vorläufig): Siegquote nach Ansehen, mindestens 35 %. `tests/werbung.js` 28 rechnet mit `vhSiegQuote` |
 | IL8 | Niedrig: Reste. „Die Zusage ist eine Schätzung“ ohne Prozente, zwei Aufgaben sagten noch „Kabine“, der Ausflug kostete Geld, ohne den Betrag zu zeigen. | ✅ behoben: Satz weg, „Mannschaft“, Kosten auf dem Bildknopf |
+
+## IM. Prüfung der Änderungen vom 6.12. abends (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 9b34865..0d75fb5. Kein Laufzeitfehler, alle Aufrufe von `vhDarf` und `vhAus` geben die Fläche mit. `EV_WEITER` wird spätestens beim nächsten Zeichnen ohne neues Ereignis oder beim Wechsel der Ansicht zurückgesetzt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IM1 | Niedrig: Bei 390 px brach „− Betrag +“ in der Verhandlung um, weil `.vh-tab td{white-space:normal}` stärker war als `.vh-ford`. | ✅ behoben, im Browser geprüft: alle drei in einer Zeile |
+| IM2 | Niedrig: Im Europapokal stand der Sieger einer Paarung nur fett, das liest ein Screenreader nicht vor. | ✅ behoben: „(weiter)“ für Vorleser |
+| IM3 | Niedrig: Runde und Hin- oder Rückspiel standen in „Deine Spiele“ nur im Tooltip. | ✅ behoben: sichtbar neben dem Datum |
+| IM4 | Niedrig: Sagte die Firma zweimal denselben Satz, las der Screenreader die zweite Antwort nicht vor. | ✅ behoben: Nach „Verhandeln“ wird der Satz immer neu gesetzt |

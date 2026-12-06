@@ -1187,10 +1187,11 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .rd-sp .rd-e{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rd-sp .rd-e small{color:var(--mist)}
 .rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px}
-.rd-sp.mit-tag{grid-template-columns:58px minmax(0,1fr) minmax(104px,auto) minmax(0,1fr)}
+.rd-sp.mit-tag{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(104px,auto) minmax(0,1fr)}
+.rd-sp .rd-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rd-sp .rd-t{color:var(--mist)}
 .rd-spiele:has(.mit-tag){grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))} /* mit Datum zwei statt drei Spalten, sonst „FC Bayern Mü…“ */
-@media (max-width:640px){.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:6px 4px;white-space:normal}.vh-liste button{padding:4px 8px;font-size:13px}.opts:has(>.vh-liste){overflow-x:auto}} /* Verhandlung in der Post: bei 390 px liefen 12 px über (6.12.2026) */
+@media (max-width:640px){.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:6px 4px;white-space:normal}.vh-tab td.vh-ford{white-space:nowrap}.vh-liste button{padding:4px 8px;font-size:13px}.opts:has(>.vh-liste){overflow-x:auto}} /* Verhandlung in der Post: bei 390 px liefen 12 px über (6.12.2026) */
 
 /* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
 .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
