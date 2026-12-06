@@ -70,6 +70,17 @@ def anpassen(wf,z,laenge,dauer=0):
                     ein[feld]=z['prompt'];geaendert.append(f'positive→{i}')
                     if isinstance(ein.get('negative_prompt'),str) and z.get('negativ') is not None:ein['negative_prompt']=z['negativ'];geaendert.append(f'negative→{i}')
                     break
+    # Musik (ACE-Step 1.5, K35h W5i8): Stil in „tags“, Text in „lyrics“, dazu Tempo, Tonart, Sprache und Länge
+    for i,k in wf.items():
+        ein=k.get('inputs',{})
+        if isinstance(ein.get('tags'),str) and (z.get('tags') is not None or z.get('lyrics') is not None):
+            if z.get('tags') is not None:ein['tags']=z['tags']
+            if z.get('lyrics') is not None and isinstance(ein.get('lyrics'),str):ein['lyrics']=z['lyrics']
+            for feld,schl in (('bpm','bpm'),('keyscale','keyscale'),('language','sprache')):
+                if z.get(schl) is not None and feld in ein and not ist_ref(ein[feld]):ein[feld]=z[schl]
+            if z.get('sekunden') and 'duration' in ein and not ist_ref(ein['duration']):ein['duration']=float(z['sekunden'])
+            geaendert.append(f'positive→{i}')
+        if z.get('sekunden') and 'seconds' in ein and not ist_ref(ein['seconds']):ein['seconds']=float(z['sekunden']);geaendert.append(f'länge→{i}')
     for i,k in wf.items():
         ein=k.get('inputs',{});typ=k.get('class_type','')
         for kk in ('seed','noise_seed'):
@@ -188,6 +199,7 @@ def main():
     a.add_argument('--laenge',type=int,default=0,help='Bilder je Video (zum Beispiel 121 bei 24 fps = 5 s), nur für Video')
     a.add_argument('--dauer',type=float,default=0,help='Sekunden je Video für Knoten mit „duration“ (Pika, MiniMax …)')
     a.add_argument('--probe',action='store_true',help='nichts schicken, nur zeigen, was geändert würde')
+    a.add_argument('--fehlende',action='store_true',help='nur ids, zu denen es im Zielordner noch keine Datei gibt (zum Weitermachen nach einem Abbruch)')
     x=a.parse_args()
     if x.info:info(x.server);return
     if x.holen:holen(x.server,x.ziel);return
@@ -200,11 +212,14 @@ def main():
     if 'nodes' in wf and 'links' in wf:sys.exit('Das ist das normale Workflow-Format. Bitte in ComfyUI „Workflow → Export (API)“ speichern.')
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
     zeilen=[z for z in lade_jsonl(x.prompts) if not nur or z['id'] in nur]
+    if x.fehlende and os.path.isdir(x.ziel):
+        da={os.path.splitext(n)[0] for n in os.listdir(x.ziel)};vorher=len(zeilen);zeilen=[z for z in zeilen if z['id'] not in da]
+        if vorher-len(zeilen):print(f'{vorher-len(zeilen)} schon fertig, übersprungen')
     print(f'{len(zeilen)} Aufträge an {x.server}');auftraege={}
     for z in zeilen:
         if z.get('bild') and not x.probe and any(k.get('class_type')=='LoadImage' for k in wf.values()):
             p=finde_bild(z['bild'],x.ziel)
-            if not p:sys.exit(f'{z["id"]}: Startbild {z["bild"]} nicht gefunden (gesucht hier und in {x.ziel}).')
+            if not p:print(f'{z["id"]}: Startbild {z["bild"]} nicht gefunden (gesucht hier und in {x.ziel}), übersprungen.');continue
             try:z=dict(z,bild=hochladen(x.server,p))
             except Exception as e:sys.exit(f'{z["id"]}: Hochladen des Startbilds ging nicht ({e}).')
         neu,g=anpassen(wf,z,x.laenge,x.dauer)

@@ -49,6 +49,7 @@ Alle Werte stehen in `REGELN.finanzen.werbung.verhandlung`.
 
 ## 4. Offen
 
-- **Gesichter:** Die Bilder aus ComfyUI haben keinen Ausdruck. Für die Verhandlung ist das Gesicht deshalb gezeichnet (`gesicht({...,zeichnen:1})`), mit stärkeren Zügen. Später kann es je Gegenüber 5 Bilder mit Ausdruck geben (froh, neutral, skeptisch, verärgert, wütend); dafür sind ComfyUI-Prompts nötig.
+- **Gesichter:** Das Spiel nimmt Bilder mit Ausdruck aus `daten/verhandlung.js` (`VH_GESICHTER`, Bilder in `bilder/verhandlung/<id>_e1..e6.webp`). Je Firma eine feste Person (hash32 des Namens); die Laune wählt den Ausdruck: ab 0,7 e1 strahlend, ab 0,25 e2 freundlich, ab −0,15 e3 neutral, ab −0,45 e4 skeptisch, ab −0,8 e5 verärgert, darunter e6 wütend und rot. Solange die Liste leer ist, zeichnet das Spiel das Gesicht (`zeichnen:1`).
+- **Prompts:** `konzepte/comfy/verhandlung_bauen.py` schreibt 576 Prompts (48 Personen in den Rollen Sponsor, Verein, Berater, etwa ein Drittel Frauen, je 2 Seeds × 6 Ausdrücke). `verhandlung_webp.py` nimmt je Person den Seed, dessen 6 Bilder außerhalb des Gesichts am ähnlichsten sind, und schreibt die webp-Dateien und `daten/verhandlung.js`. Das Paket mit `START.bat` und `paket.py` läuft ohne Eingriff durch (6.12.2026 an den Nutzer geschickt). Verein und Berater sind für spätere Verhandlungen (Ablöse, Vertrag) vorgesehen.
 - **Dieselbe Verhandlung für Transfers (Ablöse) und Spielerverträge:** Beispiel des Nutzers ist eine Ablöseverhandlung mit Verhandlungspartner und „Verhandeln“. Danach gilt der Trainerwert für alle Verhandlungen.
 - **Zielgespräch:** Es hat schon eine sichtbare Geduld. Ob es den Trainerwert nutzt, ist noch offen.

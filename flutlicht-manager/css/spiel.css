@@ -1161,7 +1161,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 /* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
 .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
 .vh-person{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:170px}
-.vh-person .gs{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-person .gs,.vh-person .vh-bild{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
 .vh-satz{font-size:17px;font-style:italic;margin:0 0 10px;min-height:1.5em}
 .vh-tab,.vh-liste{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
