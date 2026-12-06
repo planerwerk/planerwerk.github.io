@@ -470,7 +470,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ib-zeitung{font-family:Georgia,"Times New Roman",serif;font-size:15px;margin:10px 0 0}
 /* Aufstellung und Taktik auf einem Bildschirm (K35c W5c13): drei Spalten, jede scrollt für sich, die Seite nicht */
 .as-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.as-geg{flex:1;min-width:220px;display:flex;align-items:center;gap:6px;font-size:15px}
+.as-kopf button{padding:5px 10px;font-size:14px}.as-kopf .schalter{gap:6px} /* etwas schmaler: in der Kabine passen drei AUTO-Schalter und vier Knöpfe in eine Zeile (6.12.2026) */
+.as-geg{flex:1;min-width:150px; /* 150 statt 220: der Satz bricht lieber in sich um, als die Knöpfe in eine zweite Zeile zu schieben (Kabine, 6.12.2026) */display:flex;align-items:center;gap:6px;font-size:15px}
 .schalter{display:inline-flex;align-items:center;gap:8px}
 .schalter i{width:32px;height:18px;border-radius:999px;background:var(--spur2);position:relative;border:2px solid var(--kante);flex:none}
 .schalter i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid var(--kante)}
@@ -973,6 +974,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zt-seite .zt-titel{font-size:24px}
 .zt-meldung{break-inside:avoid;margin:0 0 8px;font-size:14px;line-height:1.35;font-weight:700;text-align:left}
 .zt-meldung small{display:block;font-weight:400;font-style:italic;font-size:11px;color:#555}
+.zt-unter{margin:-4px 0 10px;font-style:italic;font-size:14px;color:#444} /* Anlass unter der Schlagzeile (6.12.2026) */
 .zt-lauf .zt-spalten{column-count:1}
 @media (max-width:700px){.zt-lauf{grid-template-columns:1fr}.zt-spalten{column-count:1}}
 /* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
@@ -1157,4 +1159,15 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 /* Schmales Fenster (Lauf 41 T41.4): einspaltige Bildschirme mit minmax(0,1fr) statt 1fr, sonst wächst die Spalte auf die Breite ihres breitesten Inhalts
    (Kader +254 px, Kabine +459, Statistik +75 bei 390 px). Die Spalten scrollen dann selbst waagerecht, die Seite nicht (6.12.2026, popolupo) */
 @media (max-width:1000px){.as-schirm,.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
+@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}}
+/* Pokal- und Europapokalrunden zum Aufklappen, Spiele in zwei Spalten mit fester Ergebnisspalte (6.12.2026, popolupo) */
+.rd-runde{margin-top:10px;border:2px solid var(--rule);border-radius:12px;padding:6px 10px;background:var(--turf)}
+.rd-runde>summary{font-size:15px;padding:3px 0}
+.rd-runde>summary .dim{font-weight:400;font-size:13px}
+.rd-spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:18px;margin-top:6px}
+.rd-sp{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);font-size:13px}
+.rd-sp .rd-h,.rd-sp .rd-a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-sp .rd-h{text-align:right}
+.rd-sp .rd-e{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rd-sp .rd-e small{color:var(--mist)}
+.rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
