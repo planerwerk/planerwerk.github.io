@@ -52,6 +52,33 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 42, 6.12.2026: Welle 5i Teil 1 (Claude)
+
+- **Stand:** 22c2b2a und der Commit danach.
+- **Gebaut:**
+  - W5i1: keine Fenster ohne Grund.
+  - W5i2: Zielgespräch als ein Dialog.
+  - W5i5: Tour startet selbst.
+  - W5i9: Sponsor-Verhandlung (K35i).
+  - W5i10: Mannschaft statt Kabine, ohne Zahlen neben den Leisten, mit Bildknöpfen.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Zielgespräch im Browser | ✅ ESC schließt das erste nicht, Antworten untereinander, Ergebnis im selben Fenster, keine doppelte Meldung, danach startet die Tour |
+| Verhandlung im Browser (1280 und 390 breit) | ✅ Gegenangebote steigen, das Gesicht wird mürrisch und rot, nach 6 Runden Abbruch mit Notangebot (80 %) |
+| werbung.js (4 neue Verhandlungstests) | ✅ 0 Probleme |
+| ui-zugang, ui-lernstufen, ui-zwei-saisons | ✅ 0 Probleme (die Tour wird im Test beendet) |
+| vorstand, ansichten-rauch, marketing, finanzen, beziehungen | ✅ 0 Probleme |
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T42.1 | `tests/kabine.js`: „Bedeutungslose Spiele“ meldet 2,0 und −3,0 statt +2 und −2. | offen, schon vor Welle 5i (HEAD~1 geprüft) |
+| T42.2 | `tests/lizenz.js`: Gleichschritt nur 67 von 150 Tagen. | offen, schon vor Welle 5i |
+| T42.3 | `tests/seed.js`: Neuladen nach Halt 33 ergibt einen anderen Verlauf. | offen, schon vor Welle 5i |
+| T42.4 | werbung.js 3 und 21 erwarteten die Automatik sofort, seit K35d N56 wählt sie vor dem ersten Spiel. | ✅ Test angepasst |
+| T42.5 | Gesichtswahl (W5i3): `konzepte/_gesichtswahl-pruefung.js` geht für Mann und Frau jeden Hautton und jede Altersstufe durch. Ergebnis: 4 Altersstufen je Hautton, alle mit eigenen Bildern, keine zwei gleich; dazu keine byte-gleichen Bilddateien. | ✅ |
+| T42.6 | Pfiff (W5i4): Klick auf „Anpfiff!“ spielt `klang('pfiff')`, im Browser geprüft. | ✅ |
+
 ## Lauf 41, 6.12.2026: Welle 5g selbst gebaut und geprüft (Claude, popolupo pausiert)
 
 - **Stand:** a33b1fa auf `claude/eager-tesla-glelt2`, gebaut sind W5g1 bis W5g8 und T39.11 (K35g §8).

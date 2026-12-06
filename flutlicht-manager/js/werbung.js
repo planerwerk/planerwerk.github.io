@@ -94,29 +94,57 @@ function sponsorenTag(k='gross'){if(!darf('sponsor','sponsorOderPreis'))return;c
   const u=mitStrom(strom('sponsorentag',S.season),()=>R()),plus=St.plus[0]+u*(St.plus[1]-St.plus[0]),text=T.texte[Math.min(T.texte.length-1,Math.floor(u*T.texte.length))];
   const hoch=o=>{o.base=Math.round(o.base*(1+plus)/1000)*1000;if(o.win)o.win=Math.round(o.win*(1+plus)/1000)*1000;};(S.sponsOffers||[]).forEach(hoch);Object.values(S.werbOffers||{}).forEach(l=>l.forEach(hoch));
   S.sponsorTag=S.season;S.sponsorTagErg={s:S.season,k,stufe:Math.min(T.texte.length-1,Math.floor(u*T.texte.length))};news(`${text} (${St.adj} Sponsorentag, ${fmt(kosten)})`,'good');questEreignis('sponsortag');save();render();}
-// Nachverhandeln (K24e, 26.11.): Forderung +5 bis +20 % auf ein offenes, normales Angebot (nicht umstritten, keine Verlängerung). Verdeckter Spielraum je Saison,
-// Fläche und Firma im eigenen Strom, Rückzug je Runde ebenso: Neuladen bringt keinen neuen Wurf. Zusage heißt sofort unterschrieben.
-const werbListe=f=>f==='brust'?S.sponsOffers:(S.werbOffers||{})[f];
-const werbSpielraum=(f,o)=>{const V=RF.werbung.verhandeln;return mitStrom(strom('werbVerh',S.season,f,o.name),()=>V.spielraum[0]+R()*(V.spielraum[1]-V.spielraum[0]));};
-const werbVerhandelbar=o=>!!o&&!istUmstritten(o)&&!o.ver&&!o.fest;
-function werbVerhandeln(f,i,k){if(!darf('sponsor','sponsorOderPreis'))return null;const V=RF.werbung.verhandeln,l=werbListe(f),o=l&&l[i],p=V.stufen[k];
-  if(!werbVerhandelbar(o)||p==null)return null;const sp=werbSpielraum(f,o),pz=Math.round(p*100);
-  if(p<=sp+1e-9){const r=v=>Math.round(v*(1+p)/1000)*1000;o.base=r(o.base);if(o.win)o.win=r(o.win);o.info=`nachverhandelt (+${pz} %): ${o.info}`;const name=o.name;
-    if(f==='brust')sponsorWaehlen(i);else werbungWaehlen(f,i);return{ok:true,text:`${name} sagt zu: ${pz} % mehr. Der Vertrag (${werbTitel(f)}) ist unterschrieben.`};}
-  o.vh=(o.vh||0)+1;const A=V.absprung,weg=o.vh>=V.runden||mitStrom(strom('werbVerhWeg',S.season,f,o.name,o.vh),()=>R()<(p-sp<=A.grenze?A.nah:A.weit));
-  if(weg){const andere=l.some((x,j)=>j!==i&&!istUmstritten(x));
-    if(andere){l.splice(i,1);news(`${o.name} zieht das Angebot (${werbTitel(f)}) zurück und sucht sich einen anderen Verein.`,'bad');return{weg:true,text:`${o.name} zieht das Angebot zurück.`};}
-    o.fest=1;return{text:`${o.name} lehnt ab und bleibt beim ursprünglichen Angebot. Weiter verhandeln lässt sich nicht.`};}
-  return{text:`${o.name} lehnt ${pz} % mehr ab (Runde ${o.vh} von ${V.runden}). So viel ist nicht drin.`};}
-// Fenster zum Nachverhandeln: alle offenen Flächen samt Brust, je normales Angebot die Stufen als Knöpfe
-let WERB_VERH_TEXT='';
-function werbungVerhandlungsFenster(){const V=RF.werbung.verhandeln,fl=werbFlaechenAlle().filter(f=>(werbListe(f)||[]).length);
-  ov(`<div class="phead"><h2>Sponsoren nachverhandeln</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-  <p class="dim">Fordere mehr als angeboten. Liegt die Forderung im Spielraum der Firma, unterschreibt sie sofort zum höheren Betrag. Sonst lehnt sie ab, und je dreister die Forderung, desto eher zieht sie ihr Angebot zurück. Nach ${V.runden} Absagen ist Schluss. Umstrittene Geldgeber und Verlängerungen verhandeln nicht.</p>
-  <p role="status" aria-live="polite"${WERB_VERH_TEXT?'':' class="dim"'}>${esc(WERB_VERH_TEXT||'Noch keine Forderung gestellt.')}</p>
-  ${fl.length?fl.map(f=>`<h3>${esc(werbTitel(f))}</h3>${werbListe(f).map((o,i)=>werbVerhandelbar(o)?`<div class="row" style="flex-wrap:wrap;gap:6px;margin:4px 0"><span><b>${esc(o.name)}</b>${f==='stadion'?` (${esc(stadionName(o))})`:''}: ${fmt(o.base)} pro Spieltag${o.win?` + ${fmt(o.win)} pro Sieg`:''}${o.vh?` · Absagen ${o.vh} von ${V.runden}`:''}</span>${V.stufen.map((p,k)=>`<button onclick="werbVerhandelnKlick('${f}',${i},${k})" aria-label="${esc(o.name)}: ${Math.round(p*100)} Prozent mehr fordern"${lzAus('sponsor')}>+${Math.round(p*100)} %</button>`).join('')}</div>`:'').join('')}`).join(''):'<p>Keine offenen Angebote.</p>'}`);}
-function werbVerhandelnKlick(f,i,k){const r=werbVerhandeln(f,i,k);if(!r)return;WERB_VERH_TEXT=r.text;save();render();werbungVerhandlungsFenster();}
-function werbungVerhandlungOeffnen(){WERB_VERH_TEXT='';werbungVerhandlungsFenster();}
+// ---------- Verhandlung (K35i, 6.12.2026): Angebot gegen Forderung in einer Tabelle, das Gesicht des Gegenübers zeigt die Laune ----------
+// Jede Firma hat eine verdeckte Grenze (o.vq.max, Anteil über dem Erstangebot) und eine verdeckte Geduld (o.vq.g0 Runden über der Grenze). Beides hängt am Verein (vhVerein),
+// am versteckten Verhandlungswert des Trainers (S.vhSkill) und am Glück im eigenen Strom je Saison, Fläche und Firma: Neuladen bringt keinen neuen Wurf, S.zufall bleibt unberührt.
+// Liegt die Forderung unter der Grenze, sagt die Firma zu. Sonst kommt ein Gegenangebot ein Stück näher, und die Geduld sinkt (doppelt bei großer Gier).
+// Ist sie aufgebraucht, bricht die Firma ab und bietet einmal ein deutlich niedrigeres Notangebot. Lehnt man ab, ist sie weg; das letzte normale Angebot einer Fläche bleibt stehen.
+const VH=()=>RF.werbung.verhandlung,werbListe=f=>f==='brust'?S.sponsOffers:(S.werbOffers||{})[f],r1000=v=>Math.max(0,Math.round(v/1000)*1000);
+function vhSkill(){const V=VH();if(S.vhSkill==null)S.vhSkill=Math.round(mitStrom(strom('vhSkill',S.mgr||''),()=>V.skillStart[0]+R()*(V.skillStart[1]-V.skillStart[0])));return S.vhSkill;}
+function vhLernen(d){const k=vhSkill();S.vhSkill=clamp(k+(d>0?d*(1-k/100):d),0,VH().skillMax);} /* je besser schon, desto langsamer; nirgends angezeigt */
+function vhVerein(t=myT()){const V=VH().verein,u=hash32('vhVerein|'+t.name)/4294967296;return clamp((t.rep-V.ab)/(V.bis-V.ab)+(u-0.5)*V.streu,0,1);} /* Ansehen plus fester Wurf je Verein */
+const vhGeld=x=>x.base+(x.win||0)*VH().siegAnteil;
+const vhKosten=(x,q)=>vhGeld(x)*(1+VH().laufzeit*Math.abs(x.yrs-q.y0)); /* eine andere Laufzeit als ihre macht der Firma das Paket teurer */
+function vhStart(f,o){if(o.vq)return o.vq;const V=VH(),G=V.geduld,sk=vhSkill()/100,vm=vhVerein(),w=k=>mitStrom(strom('vh',S.season,f,o.name,k),R);
+  const max=V.raum[0]+(V.raum[1]-V.raum[0])*clamp(0.4*vm+0.25*sk+0.35*w('raum'),0,1),g0=Math.max(1,Math.round(G.basis+G.skill*sk+G.verein*vm+G.glueck*w('geduld')));
+  o.vq={b0:o.base,w0:o.win||0,y0:o.yrs,max,g0,g:g0,r:0,laune:0.4,satz:'start',f:{base:o.base,win:o.win||0,yrs:o.yrs}};return o.vq;}
+const vhDarf=()=>darf('sponsor','sponsorOderPreis');
+function vhSchritt(f,i,feld,d){const o=(werbListe(f)||[])[i];if(!o||!vhDarf())return;const V=VH(),q=vhStart(f,o);if(q.ab)return;
+  if(feld==='yrs')q.f.yrs=clamp(q.f.yrs+d,1,3);else q.f[feld]=r1000(q.f[feld]+d*(feld==='base'?q.b0*V.schritt.fix:Math.max(q.w0,q.b0*0.5)*V.schritt.sieg));
+  vhFenster(f,i);}
+function vhBieten(f,i){const o=(werbListe(f)||[])[i];if(!o||!vhDarf())return;const V=VH(),q=vhStart(f,o);if(q.ab)return;
+  const u=k=>mitStrom(strom('vh',S.season,f,o.name,k,q.r),R);q.r++;
+  const grenze=vhGeld({base:q.b0,win:q.w0})*(1+q.max),kd=vhKosten(q.f,q),ka=vhKosten(o,q);
+  if(kd<=Math.max(ka,grenze)){o.base=q.f.base;o.win=q.f.win;o.yrs=q.f.yrs;q.satz=kd<=ka?'gern':'ja';q.laune=Math.max(q.laune,kd<=ka?0.9:0.6);}
+  else{q.g-=kd>grenze*(1+V.gier)?2:1;
+    if(q.g<=0){const n=V.notfall[0]+(V.notfall[1]-V.notfall[0])*u('not');o.base=r1000(q.b0*n);o.win=r1000(q.w0*n);o.yrs=q.y0;q.ab=1;q.satz='ab';q.laune=-1;vhLernen(V.lernen.abbruch);}
+    else{const nach=V.nachgeben[0]+(V.nachgeben[1]-V.nachgeben[0])*clamp(0.6*vhSkill()/100+0.4*u('nach'),0,1),ziel=ka+(grenze-ka)*nach;
+      // Gegenangebot zu deiner Laufzeit: die Beträge rücken auf der Linie vom Angebot zur Forderung vor, bis die Kosten der Firma ihr Ziel erreichen
+      const fak=1+V.laufzeit*Math.abs(q.f.yrs-q.y0),g0=vhGeld(o),g1=vhGeld(q.f),t=g1>g0?clamp((ziel/fak-g0)/(g1-g0),0,1):0;
+      o.base=r1000(o.base+(q.f.base-o.base)*t);o.win=r1000((o.win||0)+(q.f.win-(o.win||0))*t);o.yrs=q.f.yrs;
+      q.laune=clamp(2*q.g/q.g0-1+(u('laune')-0.5)*0.3,-0.95,0.8);q.satz=q.laune>0.3?'entgegen':q.laune>-0.3?'knapp':'geduld';}}
+  save();render();vhFenster(f,i);}
+function vhUnterschreiben(f,i){const o=(werbListe(f)||[])[i];if(!o||!vhDarf())return;const q=o.vq,V=VH();
+  if(q&&!q.ab){const plus=vhGeld(o)/vhGeld({base:q.b0,win:q.w0})-1;if(plus>=V.lernen.gutAb)vhLernen(V.lernen.gut);else if(plus>=V.lernen.okAb)vhLernen(V.lernen.ok);} /* nur ein kluger Abschluss macht besser */
+  delete o.vq;closeOv();if(f==='brust')sponsorWaehlen(i);else werbungWaehlen(f,i);save();render();}
+function vhAblehnen(f,i){const l=werbListe(f)||[],o=l[i];if(!o||!o.vq||!vhDarf())return;
+  if(l.some((x,j)=>j!==i&&!istUmstritten(x))){l.splice(i,1);news(`${o.name} ist raus (${werbTitel(f)}).`,'bad');}else o.vq.fest=1;closeOv();save();render();}
+const VH_SATZ={start:'Das ist unser Angebot.',gern:'Gern, so machen wir es.',ja:'Einverstanden.',entgegen:'Da kommen wir Ihnen etwas entgegen.',knapp:'Viel mehr ist nicht drin.',geduld:'Sie strapazieren meine Geduld.',ab:'Jetzt reicht es. Das ist unser letztes Angebot.'};
+const vhSaisons=y=>`${y} ${y===1?'Saison':'Saisons'}`;
+function vhFenster(f,i){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}const q=vhStart(f,o),h=hash32('vhp|'+o.name),aus=lzAus('sponsor'),ab=!!q.ab;
+  const zelle=(feld,txt,wert)=>ab?'':`<td class="vh-ford"><button type="button" onclick="vhSchritt('${f}',${i},'${feld}',-1)" aria-label="${txt}: weniger fordern"${aus}>−</button><b>${wert}</b><button type="button" onclick="vhSchritt('${f}',${i},'${feld}',1)" aria-label="${txt}: mehr fordern"${aus}>+</button></td>`;
+  const pfeil=(a,b)=>a>b?' <span class="vh-hoch" aria-label="mehr als zuerst">▲</span>':a<b?' <span class="vh-runter" aria-label="weniger als zuerst">▼</span>':'';
+  ov(`<div class="phead"><h2>Verhandlung · ${esc(werbTitel(f))}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
+  <div class="vh"><div class="vh-person">${gesicht({n:o.name+'|vh',nat:'GER',age:32+h%28,w:h%3===0?1:0,laune:q.laune,zeichnen:1},150)}<b>${esc(o.name)}</b>${f==='stadion'?`<small>${esc(stadionName(o))}</small>`:''}${istUmstritten(o)?'<span class="tag warn">umstritten</span>':''}</div>
+  <div class="vh-tisch"><p class="vh-satz" role="status" aria-live="polite">„${esc(VH_SATZ[q.satz]||'')}“</p>
+  <table class="vh-tab"><thead><tr><th></th><th>${ab?'Letztes Angebot':'Angebot'}</th>${ab?'':'<th>Deine Forderung</th>'}</tr></thead><tbody>
+  <tr><th>Pro Spieltag</th><td>${fmt(o.base)}${pfeil(o.base,q.b0)}</td>${zelle('base','Pro Spieltag',fmt(q.f.base))}</tr>
+  <tr><th>Pro Sieg</th><td>${o.win?fmt(o.win):'–'}${pfeil(o.win||0,q.w0)}</td>${zelle('win','Pro Sieg',q.f.win?fmt(q.f.win):'–')}</tr>
+  <tr><th>Laufzeit</th><td>${vhSaisons(o.yrs)}</td>${zelle('yrs','Laufzeit',vhSaisons(q.f.yrs))}</tr></tbody></table>
+  <div class="row vh-knoepfe">${ab?(q.fest?'':`<button type="button" onclick="vhAblehnen('${f}',${i})"${aus}>Ablehnen</button>`):`<button type="button" onclick="closeOv()">Aussteigen</button><button type="button" onclick="vhBieten('${f}',${i})"${aus}>Verhandeln</button>`}<button type="button" class="go" onclick="vhUnterschreiben('${f}',${i})"${aus}>Unterschreiben</button></div></div></div>`);}
+// Angebote einer Fläche als Tabelle (Firma, Beträge, Laufzeit), je Zeile „Verhandeln“; ersetzt die Knöpfe mit Erklärtext (K35i)
+function vhListe(f){const l=werbListe(f)||[];if(!l.length)return'';const aus=lzAus('sponsor');
+  return`<div class="opts"><table class="vh-liste"><thead><tr><th>Firma</th><th>Pro Spieltag</th><th>Pro Sieg</th><th>Laufzeit</th><th></th></tr></thead><tbody>${l.map((o,i)=>`<tr><td><b>${esc(o.name)}</b>${f==='stadion'?` <span class="dim">${esc(stadionName(o))}</span>`:''}${istUmstritten(o)?' <span class="tag warn" title="Die Fans mögen diesen Geldgeber nicht.">umstritten</span>':''}${o.ver?' <span class="tag good">bisheriger Partner</span>':''}${o.vq&&o.vq.ab?' <span class="tag bad">letztes Angebot</span>':''}</td><td>${fmt(o.base)}</td><td>${o.win?fmt(o.win):'–'}</td><td>${vhSaisons(o.yrs)}</td><td><button type="button" onclick="vhFenster('${f}',${i})" aria-label="Mit ${esc(o.name)} verhandeln"${aus}>Verhandeln</button></td></tr>`).join('')}</tbody></table></div>`;}
 // Jobwechsel: Die Verträge gehören dem alten Verein
 function werbungNeuerVerein(){S.werbung={};S.werbOffers={};S.werbAlt={};delete S.stadionBehalten;delete S.stadionZuletzt;} // Traditionsname und alter Name galten für den alten Verein (Prüfung GL2)
 // Geld je eigenem Spiel (finanzenLiga): Fixum und Siegprämie wie bei der Brust
@@ -125,8 +153,8 @@ function werbungSpieltag(m){Object.entries(S.werbung||{}).forEach(([f,w])=>{cons
 const werbungSumme=()=>(S.spons?S.spons.base:0)+Object.values(S.werbung||{}).reduce((a,w)=>a+w.base,0);
 
 // Büro: Angebote für freie Flächen (die Brust zeigt ansichten.js wie bisher)
-function werbungAngebotsKarte(){if(!werbungAusstehend()&&!S.sponsOffers)return'';const T=RF.werbung.sponsorentag,tag=S.sponsorTag===S.season;
-  return`<div class="card"><h3>Werbeflächen vergeben</h3><p class="dim">Neben der Trikotbrust: Ausrüster, Ärmel und Stadionname. Ohne Wahl unterschreibt vor dem ersten Pflichtspiel der Vorstand das erste Angebot, den Stadionnamen verkauft niemand ohne dich. Umstrittene Geldgeber zahlen mehr, kosten aber Fanstimmung und können in einen Skandal geraten.</p><div class="row" style="margin:6px 0;flex-wrap:wrap;gap:6px">${Object.keys(T.stufen).map(k=>`<button onclick="sponsorenTag('${k}')"${tag?' disabled':''}${lzAus('sponsor')}>Sponsorentag ${esc(T.stufen[k].name)} (${fmt(sponsorTagKosten(k))})</button>`).join('')}<button onclick="werbungVerhandlungOeffnen()"${lzAus('sponsor')}>Nachverhandeln</button><span class="dim">${tag?'In dieser Saison schon veranstaltet.':'Einmal je Saison: Du lädst Partner ins Stadion, danach werden die offenen Angebote besser. Je größer der Tag, desto mehr ist drin.'}</span></div>${Object.keys(S.werbOffers||{}).map(f=>`<h4 style="margin:10px 0 4px">${esc(werbTitel(f))}</h4><div class="opts">${f==='stadion'?`<p class="dim">Ein verkaufter Name kostet Fanstimmung (bei deinem Verein ${String(Math.round(stadionFans()*10)/10).replace('.',',')}, je stärker die Fankultur, desto mehr). Behältst du den Traditionsnamen, fehlt das Geld des Namenssponsors bis zur nächsten Saison. <button onclick="stadionBehalten()"${lzAus('sponsor')}>Traditionsnamen behalten</button></p>`:''}${S.werbOffers[f].map((o,i)=>`<button class="opt" onclick="pickWerbung('${f}',${i})"${lzAus('sponsor')}><b>${esc(o.name)}</b>${f==='stadion'?` (${esc(stadionName(o))})`:''}${istUmstritten(o)?' <span class="tag warn">umstritten</span>':''}${o.ver?' <span class="tag good">Verlängerung</span>':''}<span>${fmt(o.base)} pro Spieltag${o.win?` + ${fmt(o.win)} pro Sieg`:''} · ${esc(o.info)}</span></button>`).join('')}</div>`).join('')}</div>`;}
+function werbungAngebotsKarte(){if(!werbungAusstehend()&&!S.sponsOffers)return'';
+  return`<div class="card"><h3>Werbeflächen vergeben</h3>${Object.keys(S.werbOffers||{}).map(f=>`<h4 style="margin:10px 0 4px">${esc(werbTitel(f))}</h4>${vhListe(f)}${f==='stadion'?`<button type="button" onclick="stadionBehalten()"${lzAus('sponsor')}>Traditionsnamen behalten</button>`:''}`).join('')}</div>`;} /* Tabelle statt Erklärtext (K35i) */
 // Finanzen: alle laufenden Werbeverträge
 function werbungVertraege(){const z=(f,w)=>`<p><b>${esc(werbTitel(f))}:</b> ${!w&&f==='stadion'&&S.stadionBehalten===S.season?'Traditionsname, in dieser Saison nicht verkauft':w?`${f==='stadion'?`${esc(stadionName(w))}, `:''}${esc(w.name)}${istUmstritten(w)?` <span class="tag warn">${w.skandal?'Skandal':'umstritten'}</span>`:''}, ${fmt(w.base)} pro Spieltag${w.win?` + ${fmt(w.win)} pro Sieg`:''}, Laufzeit noch ${w.yrs} Saison(s), Zufriedenheit ${w.z!=null?w.z:RF.werbung.zufriedenheit.start}${w.skandal?` <button onclick="werbungKuendigen('${f}')"${lzAus('sponsor')}>Kostenlos kündigen</button>`:''}`:'frei'}</p>`;
   return werbFlaechenAlle().map(f=>z(f,werbVertrag(f))).join('')+`<p class="dim">Zusammen fest: ${fmt(werbungSumme())} pro Spieltag.</p>`;}

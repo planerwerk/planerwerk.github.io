@@ -6,16 +6,16 @@
 const rgPct=(v,min,max)=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));
 const rgBreite=(a,b,min,max)=>Math.max(1.2,rgPct(b,min,max)-rgPct(a,min,max));
 // Anzeige-Regler: Wert zwischen min und max, optional Talent (Schraffur), Marker, Warnzonen, Verlauf
-function rgAnzeige(o){const{label,sub='',min,max,wert,einheit='',talent,marker=[],zonen=[],trend,art='',dez=0}=o;
+function rgAnzeige(o){const{label,sub='',min,max,wert,einheit='',talent,marker=[],zonen=[],trend,art='',dez=0,zahl=true}=o; /* zahl:false: nur die Leiste, ohne Zahl und Skala (K35h N124) */
   const z=zonen.map(q=>`<div class="rg-zone ${q.art}" style="left:${rgPct(q.von,min,max)}%;width:${rgPct(q.bis,min,max)-rgPct(q.von,min,max)}%"></div>`).join('');
   const pot=talent?`<div class="rg-pot" style="left:${rgPct(talent[0],min,max)}%;width:${rgBreite(talent[0],talent[1],min,max)}%" title="erreichbares Maximum (Talent)"></div>`:'';
   const mk=marker.map(m=>`<div class="rg-mk" style="left:calc(${rgPct(m.v,min,max)}% - 1px)" title="${esc(m.t)}"></div>`).join('');
   const mkl=marker.map(m=>`<span class="rg-mkl" style="left:${rgPct(m.v,min,max)}%">${esc(m.t)}</span>`).join('');
   const zt=zonen.filter(q=>q.text&&wert>=q.von&&wert<=q.bis).map(q=>q.text)[0];
-  return`<div class="rg"><div class="rg-lbl">${label}${sub?`<small>${sub}</small>`:''}</div>
+  return`<div class="rg${zahl?'':' rg-ohne'}"><div class="rg-lbl">${label}${sub?`<small>${sub}</small>`:''}</div>
     <div class="rg-track" role="meter" aria-label="${esc(label)}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${+(+wert).toFixed(dez)}">${pot}<div class="rg-fill ${art}" style="width:${rgPct(wert,min,max)}%"></div>${z}${mk}</div>
-    <div class="rg-val">${de(wert,dez)}${einheit?`<small>${einheit}</small>`:''}</div>
-    <div class="rg-scale"><span>${de(min)}</span>${mkl}<span>${de(max)}</span></div>${zt?`<div class="rg-note">${esc(zt)}</div>`:''}${trend&&trend.length>1?rgSpark(trend):''}</div>`;}
+    ${zahl?`<div class="rg-val">${de(wert,dez)}${einheit?`<small>${einheit}</small>`:''}</div>
+    <div class="rg-scale"><span>${de(min)}</span>${mkl}<span>${de(max)}</span></div>`:''}${zt?`<div class="rg-note">${esc(zt)}</div>`:''}${trend&&trend.length>1?rgSpark(trend):''}</div>`;}
 function rgSpark(vals){const w=160,h=22,step=w/(vals.length-1),min=Math.min(...vals)-1,max=Math.max(...vals)+1;
   const pts=vals.map((v,i)=>`${(i*step).toFixed(1)},${(h-3-(v-min)/(max-min)*(h-6)).toFixed(1)}`),l=pts[pts.length-1].split(',');
   return`<svg class="rg-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--mist)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="3" fill="var(--led)"/></svg>`;}
@@ -26,7 +26,7 @@ function rgUnscharf(o){const{label,sub='',min,max,spanne,einheit='',f=de}=o;
   const val=spanne?(f(spanne[0])===f(spanne[1])?f(spanne[0]):`<small>ca.</small> ${f(spanne[0])}–${f(spanne[1])}`):'?';
   return`<div class="rg"><div class="rg-lbl">${label}${sub?`<small>${sub}</small>`:''}</div><div class="rg-track" role="img" aria-label="${esc(label)}">${inner}</div><div class="rg-val rg-klein">${val}${einheit?`<small>${einheit}</small>`:''}</div><div class="rg-scale"><span>${f(min)}</span><span>${f(max)}</span></div></div>`;}
 // Mini-Regler für Tabellen
-const rgMini=(v,min,max,art='',dez=0)=>`<div class="rg-mini"><div class="rg-track"><div class="rg-fill ${art}" style="width:${rgPct(v,min,max)}%"></div></div><span class="rg-n">${de(v,dez)}</span></div>`;
+const rgMini=(v,min,max,art='',dez=0,zahl=true)=>`<div class="rg-mini" role="img" aria-label="${de(v,dez)} von ${de(max)}"><div class="rg-track"><div class="rg-fill ${art}" style="width:${rgPct(v,min,max)}%"></div></div>${zahl?`<span class="rg-n">${de(v,dez)}</span>`:''}</div>`; /* zahl:false nur die Leiste (K35h N124) */
 // Stell-Regler (Mischpult-Fader) mit optionaler Empfehlung als Band
 function rgFader(o){const{id,label,sub='',min,max,step=1,wert,einheit='',empf,unscharf=false,enden,oninput='',onchange='',vorschlag}=o; /* vorschlag: Wert für „Vorschlag“ und „geändert“ (K35e R4) */
   const rec=empf?`<div class="rg-rec${unscharf?' fuzzy':''}" style="left:${rgPct(empf[0],min,max)}%;width:${rgBreite(empf[0],empf[1],min,max)}%"></div>`:'';

@@ -12,6 +12,7 @@ const THEMA_HILFE={rolle:'Er sieht sich höher, als du ihn einsetzt. Erklären h
 const HALTUNGEN={v:'verständnisvoll',s:'sachlich',b:'bestimmt'};
 THEMA_HILFE.schuetzen='Für junge Spieler nach einem schweren Spiel oder bei zu viel Last: senkt das Risiko eines Knacks und baut Selbstvertrauen auf (K08).';
 const M_ANSPRACHEN={rueckendeckung:'Rückendeckung',weckruf:'Weckruf',ziel:'Ziel neu setzen',endspiel:'Endspiel-Rede',rotation:'Rotation ankündigen'};
+const M_ANSPRACHE_BILD={rueckendeckung:'🫂',weckruf:'⏰',ziel:'🎯',endspiel:'🔥',rotation:'🔄'}; /* Bildknöpfe (K35h N124) */
 const M_ANSPRACHE_HILFE={rueckendeckung:'passt nach einer Niederlagenserie: Selbstvertrauen und Stimmung aller steigen',weckruf:'passt bei schwachen Ergebnissen trotz guter Lage: die nächsten zwei Spiele zählen für die Form stärker, Kämpfer mögen das, Diven nicht',
   ziel:'passt zum Saisonstart und in der Winterpause: Stimmung aller etwas besser',endspiel:'passt vor einem Pokalfinale, der Relegation oder dem letzten Spieltag: wirkt im Spiel, nur Nervenschwache verkrampfen',
   rotation:'passt vor einer englischen Woche: sieben Tage lang nimmt kein Stammspieler eine Pause auf der Bank übel, bis zu drei Spiele in Folge'};

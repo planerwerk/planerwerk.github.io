@@ -664,6 +664,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
 .zg-neben button{font-size:12px;padding:3px 8px}
+.zg-antw{display:grid;gap:8px;margin-top:12px} /* K35h W5i2: Antworten untereinander, Einverstanden oben */
+.zg-antw button{text-align:left;width:100%}
+.zg-folge{font-size:14px;color:var(--mist);font-weight:700;margin:6px 0 0}
+.zg-neben{display:block;border-top:1px solid var(--rule);padding-top:8px}
+.zg-neben ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.zg-neben li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.zg-ende .zg-sagt{margin-bottom:4px}
+.ev-dlg[data-ev="zielgespraech"]:has(.zg-ende) #ev-spaeter{display:none}
 .zg-erg{text-align:center}
 .tg-gebot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;font-weight:800}
 .tg-gebot input{width:100%;accent-color:var(--signal-dunkel)}
@@ -1159,7 +1167,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 /* Schmales Fenster (Lauf 41 T41.4): einspaltige Bildschirme mit minmax(0,1fr) statt 1fr, sonst wächst die Spalte auf die Breite ihres breitesten Inhalts
    (Kader +254 px, Kabine +459, Statistik +75 bei 390 px). Die Spalten scrollen dann selbst waagerecht, die Seite nicht (6.12.2026, popolupo) */
 @media (max-width:1000px){.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}}
+@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
 /* Pokal- und Europapokalrunden zum Aufklappen, Spiele in zwei Spalten mit fester Ergebnisspalte (6.12.2026, popolupo) */
 .rd-runde{margin-top:10px;border:2px solid var(--rule);border-radius:12px;padding:6px 10px;background:var(--turf)}
 .rd-runde>summary{font-size:15px;padding:3px 0}
@@ -1170,4 +1178,30 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .rd-sp .rd-h{text-align:right}
 .rd-sp .rd-e{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rd-sp .rd-e small{color:var(--mist)}
-.rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
+.rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px}
+
+/* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.vh-person{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:170px}
+.vh-person .gs{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-satz{font-size:17px;font-style:italic;margin:0 0 10px;min-height:1.5em}
+.vh-tab,.vh-liste{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
+.vh-tab th:first-child,.vh-liste td:first-child,.vh-liste th:first-child{text-align:left}
+.vh-tab thead th,.vh-liste thead th{font-size:12px;color:var(--mist);text-transform:uppercase;letter-spacing:.04em}
+.vh-ford{white-space:nowrap}
+.vh-ford b{display:inline-block;min-width:96px;text-align:center}
+.vh-ford button{width:30px;height:30px;padding:0;font-size:18px;line-height:1}
+.vh-hoch{color:var(--good)}
+.vh-runter{color:var(--bad)}
+.vh-knoepfe{justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}}
+.vh-tab tbody th{text-transform:none;letter-spacing:0;font-size:15px;color:inherit;font-weight:700}
+/* Bildknöpfe (K35h N124) */
+.bkn-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bkn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:8px 10px 6px;font-size:13px;font-weight:700}
+.bkn-bild{font-size:28px;line-height:1.1}
+.bkn-zahl{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center;padding:0 4px}
+.bkn-passt .bkn-zahl{background:var(--good)}
+.bkn:disabled{opacity:.45}
+.ein-hf:disabled{opacity:.25;cursor:not-allowed;background-image:linear-gradient(135deg,transparent 46%,var(--kante) 46% 54%,transparent 54%)} /* kein Bild zu diesem Hautton (W5i3) */

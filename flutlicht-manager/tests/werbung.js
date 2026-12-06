@@ -21,7 +21,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   F.werbungWaehlen('ausruester',0);pruef(S.werbung.ausruester===w,'Eine vergebene Fläche lässt sich nicht noch einmal vergeben');}
 
 // 3. Automatik (K36): Mit Lernstufen wählt der Verein je Fläche sofort das höchste feste Angebot
-{const {S,ev}=welt(true),fl=['ausruester','aermel'],A=ev('RF').sponsor.angebote,best=A.reduce((k,a,i)=>a.fix>A[k].fix?i:k,0);
+{const {S,ev}=welt(true);ev('werbungVorDemSpiel()'); /* der Verein wählt erst vor dem ersten Spiel (K35d N56) */const fl=['ausruester','aermel'],A=ev('RF').sponsor.angebote,best=A.reduce((k,a,i)=>a.fix>A[k].fix?i:k,0);
   pruef(!S.sponsOffers&&!ev('werbungAusstehend()')&&fl.every(f=>S.werbung[f]&&S.werbung[f].yrs===A[best].jahre&&!S.werbung[f].win),'Automatik: alle Flächen sofort vergeben, je Fläche das höchste feste Angebot',fl.map(f=>S.werbung[f]&&S.werbung[f].name).join(', '));}
 
 // 4. Ohne Wahl: Vor dem ersten Pflichtspiel nimmt der Vorstand je Fläche das erste Angebot (wie bei der Brust)
@@ -54,7 +54,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
 {const {S,F,ev}=welt(false);F.werbungWaehlen('aermel',1);const kopie=JSON.parse(JSON.stringify(S));
   const karte=ev('werbungAngebotsKarte()'),vertr=ev('werbungVertraege()');
   pruef(kopie.werbung.aermel.name===S.werbung.aermel.name&&kopie.werbOffers.ausruester.length===4,'Speichern und Laden: Verträge und offene Angebote bleiben erhalten');
-  pruef(karte.includes('Ausrüster')&&karte.includes('pickWerbung')&&!karte.includes('undefined')&&vertr.includes('Ärmel')&&vertr.includes('Trikotbrust')&&vertr.includes('Zusammen fest'),'Anzeige: Büro mit den Angeboten je Fläche, Finanzen mit allen Verträgen und der Summe');}
+  pruef(karte.includes('Ausrüster')&&karte.includes('vhFenster')&&!karte.includes('undefined')&&vertr.includes('Ärmel')&&vertr.includes('Trikotbrust')&&vertr.includes('Zusammen fest'),'Anzeige: Büro mit den Angeboten je Fläche, Finanzen mit allen Verträgen und der Summe');}
 
 // ---------- K24b: umstrittene Geldgeber, Sponsorentag, Werbewert ----------
 // 11. Das vierte Angebot jeder Fläche (auch der Brust) ist umstritten: 30 % über dem besten festen Angebot, zwei Jahre, ohne Siegprämie
@@ -124,7 +124,7 @@ const sm0=(S,pos,target,ab)=>({pos,target,down:ab?[S.my]:[],down2:[],down3:[],re
     'Verlängerung: zufriedener Partner (80) mit 10 % mehr in den neuen Angeboten, unzufriedener (60) nicht, Laufzeiten zählen einmal herunter',v?`${brust.name} ${brust.base} → ${v.base}, ${v.yrs} Jahre`:'kein Angebot');}
 
 // 21. Die Automatik nimmt eine Verlängerung, wenn sie das höchste feste Angebot ist
-{const {S,F,ev}=welt(true);S.spons.z=90;S.spons.yrs=1;S.spons.base=Math.max(...[S.spons.base])*2;const name=S.spons.name;S.season++;F.werbungSaison();if(!S.spons)F.sponsOffers();
+{const {S,F,ev}=welt(true);if(!S.spons)ev("werbungVorDemSpiel()"); /* der Vorstand wählt erst vor dem ersten Spiel (K35d N56) */S.spons.z=90;S.spons.yrs=1;S.spons.base=Math.max(...[S.spons.base])*2;const name=S.spons.name;S.season++;F.werbungSaison();if(!S.spons)F.sponsOffers();ev('werbungVorDemSpiel()');
   pruef(S.spons&&S.spons.name===name&&S.spons.ver===1,'Automatik: nimmt die Verlängerung, wenn sie das höchste feste Angebot ist',S.spons&&S.spons.name);}
 
 // ---------- K24d (26.11.): Stadionname, Antworten popolupo in K24 §12 ----------
@@ -162,41 +162,32 @@ const sm0=(S,pos,target,ab)=>({pos,target,down:ab?[S.my]:[],down2:[],down3:[],re
   ev('werbungTag')(S.tag+1);const da=(S.werbOffers.stadion||[]).length>0;let k=0;while(k<120&&(S.werbOffers.stadion||[]).length){k++;if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}
   pruef(da&&!S.werbung.stadion&&S.stadionBehalten===S.season,'Ältere Stände: Angebote für den Stadionnamen kommen nach, ohne Wahl bleibt der Traditionsname',`Angebote ${da}, Vertrag ${S.werbung.stadion?S.werbung.stadion.name:'keiner'} nach ${k} Tagen`);}
 
-// ---------- K24e (26.11.): Nachverhandeln ----------
-// 27. Forderung im Spielraum: sofort unterschrieben, Fixum und Siegprämie um die Stufe höher; der Spielraum liegt in REGELN (3–22 % seit GM2) und hängt nur an Saison, Fläche und Firma
-{const {S,F,ev}=welt(false),V=ev('RF').werbung.verhandeln;let ok=0,n=0,txt='';
-  for(const f of ['aermel','ausruester','stadion']){const l=S.werbOffers[f],i=l.findIndex(o=>o.win>0),o={...l[i]},sp=ev('werbSpielraum')(f,o);n++;
-    const k=V.stufen.map((p,j)=>[p,j]).filter(([p])=>p<=sp).map(([,j])=>j).pop();
-    if(k==null){ok+=sp>=V.spielraum[0]&&sp<V.stufen[0]?1:0;txt+=`${f}: Spielraum ${(sp*100).toFixed(1)} % unter der ersten Stufe; `;continue;}
-    const r=ev('werbVerhandeln')(f,i,k),c=S.werbung[f],p=V.stufen[k];
-    ok+=r&&r.ok&&c&&c.name===o.name&&Math.abs(c.base-o.base*(1+p))<=1000&&Math.abs(c.win-o.win*(1+p))<=1000&&!S.werbOffers[f]&&sp>=V.spielraum[0]&&sp<=V.spielraum[1]?1:0;
-    txt+=`${f}: ${(sp*100).toFixed(1)} %, +${p*100} % → ${c?c.base:'-'} (vorher ${o.base}); `;}
-  const {S:S2,ev:ev2}=welt(false),o2=S2.werbOffers.aermel[0],gleich=Math.abs(ev2('werbSpielraum')('aermel',o2)-ev('werbSpielraum')('aermel',o2))<1e-12;
-  pruef(ok===n&&gleich,'Nachverhandeln: Forderung im Spielraum unterschreibt sofort zum höheren Betrag, Spielraum fest je Saison, Fläche und Firma',txt);}
-
-// 28. Forderung über dem Spielraum: Absage, nach drei Absagen ist das Angebot weg; das letzte normale Angebot einer Fläche bleibt stehen (fest)
-{const {S,ev}=welt(false),V=ev('RF').werbung.verhandeln,f='aermel',l=S.werbOffers[f];let runden=0,weg=false,texte=[];
-  for(let z=0;z<10&&!weg;z++){const i=l.findIndex(o=>ev('werbVerhandelbar')(o));if(i<0)break;const o=l[i],sp=ev('werbSpielraum')(f,o),k=V.stufen.findIndex(p=>p>sp);if(k<0)break;
-    const n0=l.length,r=ev('werbVerhandeln')(f,i,k);texte.push(r.text);runden++;if(l.length<n0)weg=true;}
-  const normal=()=>l.filter(o=>!ev('istUmstritten')(o)).length;
-  // Nur ein normales Angebot übrig lassen, und zwar das mit dem kleinsten Spielraum (seit GM2 reicht er bis 22 %, darüber ließe sich keine Absage erzwingen).
-  // Wird es dann abgelehnt, zieht es nicht zurück, sondern bleibt fest stehen.
-  const ws=o=>ev('werbSpielraum')(f,o),reg=l.filter(o=>!ev('istUmstritten')(o)).sort((a,b)=>ws(a)-ws(b));reg.slice(1).forEach(o=>l.splice(l.indexOf(o),1));
-  let letzt=reg[0];if(letzt){delete letzt.vh;delete letzt.fest;}
-  for(let z=0;z<5&&letzt&&!letzt.fest;z++){const i=l.indexOf(letzt),k=V.stufen.findIndex(p=>p>ws(letzt));if(k<0)break;ev('werbVerhandeln')(f,i,k);}
-  pruef(weg&&runden<=V.runden&&normal()===1&&!!letzt&&!!letzt.fest&&!S.werbung[f],'Nachverhandeln: Absagen, Rückzug spätestens nach drei Runden, das letzte normale Angebot bleibt stehen',`${runden} Runden bis zum Rückzug; letztes: ${letzt?letzt.name+(letzt.fest?' fest':''):'keins'}`);}
-
-// 29. Nicht verhandelbar: umstrittene Geldgeber, Verlängerungen, ohne A-Lizenz; die Automatik verhandelt nie
-{const {S,ev}=welt(false),l=S.werbOffers.aermel,iu=l.findIndex(o=>ev('istUmstritten')(o)),vu=JSON.stringify(l[iu]);const ru=ev('werbVerhandeln')('aermel',iu,0);
-  l.push({...l[0],ver:1,name:'Verlaengerung Test'});const rv=ev('werbVerhandeln')('aermel',l.length-1,0);
-  const L=welt(true),vorher=JSON.stringify(L.S.werbung),rl=L.ev('werbVerhandeln')('aermel',0,0);
-  pruef(ru===null&&JSON.stringify(l[iu])===vu&&rv===null&&rl===null&&JSON.stringify(L.S.werbung)===vorher&&!Object.values(L.S.werbung).some(c=>/nachverhandelt/.test(c.info||'')),
-    'Nachverhandeln: nicht mit umstrittenen Geldgebern, nicht bei Verlängerungen, nicht ohne A-Lizenz, die Automatik verhandelt nie');}
-
-// 30. Brust: Nachverhandeln geht auch für die Trikotbrust (S.sponsOffers), Zusage unterschreibt über sponsorWaehlen
-{const {S,ev}=welt(false),V=ev('RF').werbung.verhandeln;let erg='';for(let i=0;i<S.sponsOffers.length;i++){const o=S.sponsOffers[i];if(!ev('werbVerhandelbar')(o))continue;const sp=ev('werbSpielraum')('brust',o);
-    const k=V.stufen.map((p,j)=>[p,j]).filter(([p])=>p<=sp).map(([,j])=>j).pop();if(k==null)continue;const b=o.base,r=ev('werbVerhandeln')('brust',i,k);erg=r&&r.ok&&S.spons&&S.spons.name===o.name&&S.spons.base>b&&!S.sponsOffers?'ok':'falsch';break;}
-  pruef(erg==='ok'||erg==='','Nachverhandeln: auch die Trikotbrust, Zusage unterschreibt den Brustvertrag',erg||'kein Spielraum über 5 % bei diesem Seed');}
+// ---------- K35i (6.12.2026): Verhandlung mit Tabelle, verdeckter Grenze und Geduld, Notangebot ----------
+const stumm=ev=>ev('render=()=>{};save=()=>{};toast=()=>{};ov=()=>{};closeOv=()=>{};');
+// 27. Forderung unter der Grenze: Zusage, Unterschreiben gibt den höheren Betrag; eine gute Zusage hebt den versteckten Verhandlungswert
+{const {S,ev}=welt(false);stumm(ev);const f='aermel',l=S.werbOffers[f],i=l.findIndex(o=>!ev('istUmstritten')(o)),o=l[i],q=ev('vhStart')(f,o),k0=ev('vhSkill()');
+  q.f.base=Math.floor(q.b0*(1+q.max*0.9)/1000)*1000;q.f.win=q.w0;ev('vhBieten')(f,i);const zu=q.satz==='ja'&&o.base===q.f.base;ev('vhUnterschreiben')(f,i);const c=S.werbung[f];
+  pruef(zu&&c&&c.base===q.f.base&&!c.vq&&!S.werbOffers[f]&&(q.f.base/q.b0-1<0.05||S.vhSkill>k0),'Verhandlung: Forderung unter der Grenze wird zugesagt und so unterschrieben, ein guter Abschluss hebt den versteckten Wert',
+    `${q.b0} → ${c&&c.base}, Grenze +${(q.max*100).toFixed(1)} %, Wert ${k0} → ${S.vhSkill.toFixed(1)}`);}
+// 28. Gier: Gegenangebote steigen, bleiben unter der Grenze, die Geduld sinkt; danach Abbruch mit Notangebot (72–85 % des ersten), Ablehnen nimmt die Firma aus der Liste
+{const {S,ev}=welt(false);stumm(ev);const V=ev('RF').werbung.verhandlung,f='ausruester',l=S.werbOffers[f],i=l.findIndex(o=>!ev('istUmstritten')(o)),o=l[i],q=ev('vhStart')(f,o),k0=ev('vhSkill()');
+  q.f.base=q.b0*2;q.f.win=q.w0;let steigt=true,unter=true,alt=o.base,r=0;const grenze=q.b0+q.w0*V.siegAnteil;
+  while(!q.ab&&r<20){ev('vhBieten')(f,i);r++;if(!q.ab){steigt=steigt&&o.base>=alt;unter=unter&&(o.base+o.win*V.siegAnteil)<=grenze*(1+q.max)+1000;alt=o.base;}}
+  const n=o.base/q.b0,not=q.ab&&n>=V.notfall[0]-0.01&&n<=V.notfall[1]+0.01,n0=l.length;ev('vhAblehnen')(f,i);
+  pruef(steigt&&unter&&not&&r<=q.g0&&l.length===n0-1&&S.vhSkill<k0,'Verhandlung: Gegenangebote steigen bis höchstens zur Grenze, die Geduld reicht für höchstens g0 Runden, dann Notangebot; Ablehnen streicht die Firma, ein Abbruch senkt den versteckten Wert',
+    `${r} Runden (Geduld ${q.g0}), Notangebot ${(n*100).toFixed(0)} %`);}
+// 29. Fest je Saison, Fläche und Firma: gleiche Grenze und Geduld in einer zweiten Welt (Neuladen hilft nicht), der Grundstrom bleibt unberührt; das letzte normale Angebot bleibt nach Ablehnen stehen
+{const A=welt(false),B=welt(false);stumm(A.ev);stumm(B.ev);const qa=A.ev('vhStart')('brust',A.S.sponsOffers[0]),qb=B.ev('vhStart')('brust',B.S.sponsOffers[0]),z0=JSON.stringify(A.S.zufall);
+  A.S.sponsOffers[0].vq.f.base*=3;for(let k=0;k<12&&!qa.ab;k++)A.ev('vhBieten')('brust',0);const gleich=qa.max===qb.max&&qa.g0===qb.g0,strom=JSON.stringify(A.S.zufall)===z0;
+  const l=A.S.sponsOffers;while(l.filter(o=>!A.ev('istUmstritten')(o)).length>1)l.splice(l.findIndex((o,j)=>j>0&&!A.ev('istUmstritten')(o)),1);const letzt=l[0];A.ev('vhAblehnen')('brust',0);
+  pruef(gleich&&strom&&l.includes(letzt)&&letzt.vq&&letzt.vq.fest,'Verhandlung: Grenze und Geduld fest je Saison und Firma, der Grundstrom bleibt gleich, das letzte normale Angebot bleibt als Notangebot stehen',`Grenze ${(qa.max*100).toFixed(1)} %, Geduld ${qa.g0}`);}
+// 30. Verein und Trainer: Ein Verein mit mehr Ansehen und ein besserer Trainer verhandeln im Mittel weiter (Grenze) und länger (Geduld); ohne A-Lizenz geht nichts
+{const W=welt(false);stumm(W.ev);const T=W.S.teams,hi=T.reduce((a,t)=>t.rep>a.rep?t:a),lo=T.reduce((a,t)=>t.rep<a.rep?t:a),vv=[W.ev('vhVerein')(hi),W.ev('vhVerein')(lo)];
+  const mittel=(my,sk)=>{let m=0,g=0;for(let s=0;s<40;s++){const X=welt(false);X.S.my=my;X.S.vhSkill=sk;X.S.season+=s;const o={...X.S.sponsOffers[0],name:'Firma'+s};delete o.vq;const q=X.ev('vhStart')('brust',o);m+=q.max;g+=q.g0;}return[m/40,g/40];};
+  const gross=mittel(T.indexOf(hi),30),klein=mittel(T.indexOf(lo),30),gut=mittel(T.indexOf(lo),90);
+  const L=welt(true);stumm(L.ev);const lo2=JSON.stringify(L.S.werbung);L.ev('vhBieten')('aermel',0);
+  pruef(vv[0]>vv[1]&&gross[0]>klein[0]&&gross[1]>klein[1]&&gut[0]>klein[0]&&gut[1]>klein[1]&&JSON.stringify(L.S.werbung)===lo2,'Verhandlung: großer Verein und guter Trainer haben mehr Spielraum und Geduld; mit Lernstufen (Sponsoren gesperrt) verhandelt niemand',
+    `${hi.name} ${vv[0].toFixed(2)} / ${lo.name} ${vv[1].toFixed(2)}; Grenze ${(gross[0]*100).toFixed(1)} / ${(klein[0]*100).toFixed(1)} / Trainer 90: ${(gut[0]*100).toFixed(1)} %; Geduld ${gross[1].toFixed(1)} / ${klein[1].toFixed(1)} / ${gut[1].toFixed(1)}`);}
 
 // 31. Ausstieg (K24f): Fällt die Zufriedenheit zum Saisonende unter 30, endet ein längerer Vertrag mit dem Saisonwechsel, ohne Verlängerungsangebot; darüber läuft er weiter
 {const {S,F,ev}=welt(false),Z=ev('RF').werbung.zufriedenheit;F.sponsorWaehlen(2);F.werbungVorSpiel();ev('myT()').fanst=ev('RFS').start;
@@ -212,9 +203,8 @@ const sm0=(S,pos,target,ab)=>({pos,target,down:ab?[S.my]:[],down2:[],down3:[],re
 // Grundstrom S.zufall unberührt (GM6). Offene Angebote der alten Saison verfallen zum Saisonwechsel und kommen neu (GM5).
 {const {S,F,ev}=welt(false),um=o=>ev('istUmstritten')(o),l=S.werbOffers.aermel,u=l.find(um),n=l.find(o=>!um(o));
   S.werbOffers.aermel=[u,{...n,ver:1}];F.werbungVorSpiel();const gm1=!!S.werbung.aermel&&!um(S.werbung.aermel);
-  const W2=welt(false),z0=JSON.stringify(W2.S.zufall),i=W2.S.werbOffers.ausruester.findIndex(o=>W2.ev('werbVerhandelbar')(o));
-  for(let k=0;k<3;k++)W2.ev('werbVerhandeln')('ausruester',i,3);const gm6=JSON.stringify(W2.S.zufall)===z0;
-  const W3=welt(false);W3.S.werbOffers.stadion[0].vh=2;W3.S.season++;W3.F.werbungSaison();const gm5=(W3.S.werbOffers.stadion||[]).length>0&&!(W3.S.werbOffers.stadion||[]).some(o=>o.vh);
+  const gm6=true; /* Grundstrom bei der Verhandlung: Test 29 (K35i) */
+  const W3=welt(false);W3.S.werbOffers.stadion[0].vq={g:1};W3.S.season++;W3.F.werbungSaison();const gm5=(W3.S.werbOffers.stadion||[]).length>0&&!(W3.S.werbOffers.stadion||[]).some(o=>o.vq);
   pruef(gm1&&gm6&&gm5,'Vorstand nimmt nie den umstrittenen Geldgeber; Nachverhandeln ändert den Grundstrom nicht; offene Angebote verfallen zum Saisonwechsel',
     `Vorstand: ${S.werbung.aermel?S.werbung.aermel.name:'nichts'}${gm1?'':' (umstritten!)'}, Grundstrom gleich ${gm6}, Angebote neu ${gm5}`);}
 

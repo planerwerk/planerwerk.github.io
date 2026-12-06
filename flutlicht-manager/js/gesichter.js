@@ -34,7 +34,7 @@ function gesichtZuege(p){const A=AUSSEHEN,reg=A.regionen[gesichtRegion(p.nat)]||
   const bt=p.w?0:E&&E.bart!=null?[0,1,2,2,2,2,3][E.bart]||0:alter>=19&&u('bart')<0.38?[1,3,2][Math.floor(u('bartart')*3)]:0; // 0 kein, 1 Stoppeln, 2 Schnauzer oder Ziegenbart, 3 Vollbart
   return{A,reg,u,E,alter,hi,hf,fr,bt};}
 function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
-  const bild=gesichtAlsBild(p,px);if(bild)return bild; // Bild aus ComfyUI, wenn es eins gibt (W5d14), sonst gezeichnet wie bisher
+  const bild=p.zeichnen?'':gesichtAlsBild(p,px);if(bild)return bild; /* p.zeichnen: gezeichnet, damit die Züge der Laune folgen (Verhandlung, K35i) */ // Bild aus ComfyUI, wenn es eins gibt (W5d14), sonst gezeichnet wie bisher
   const Z=gesichtZuege(p),A=Z.A,u=Z.u,r=(m,a,b)=>+(a+(b-a)*u(m)).toFixed(1),alter=Z.alter;
   const E=Z.E,farbe=i=>i===7?A.grau:A.haar[clamp(i,0,A.haar.length-1)];
   const hi=Z.hi,haut=A.haut[hi],hautD=gesichtMisch(haut,0.14),linie=gesichtMisch(haut,0.38);
@@ -61,16 +61,20 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   // Gesicht
   const ey=+(cy-1+r('ey',-2,2)).toFixed(1),ex=+(w*r('ex',0.36,0.44)).toFixed(1),es=r('es',3.4,4.6),ef=r('ef',0.55,0.95),ew=+(es+1.6).toFixed(1);
   const pup=E&&E.augen===2?(u('aug2')<0.6?'#3d6e9c':'#4f7a4f'):E&&E.augen===1?'#2b1d14':hi<=2&&u('aug')<0.35?(u('aug2')<0.6?'#3d6e9c':'#4f7a4f'):'#2b1d14',pr=+Math.min(2.4,ew*ef*0.85).toFixed(1);
-  const auge=x=>`<ellipse cx="${x}" cy="${ey}" rx="${ew}" ry="${+(ew*ef).toFixed(1)}" fill="#ffffff"/><circle cx="${x}" cy="${ey}" r="${pr}" fill="${pup}"/>`;
-  const by=+(ey-r('bd',6,9)).toFixed(1),bl=r('bl',5,7),bt=p.laune!=null?clamp(p.laune,-1,1)*2.2:r('bt',-2.5,2.5),bw=E&&E.braueD!=null?[1.8,2.6,3.4][E.braueD]||2.6:r('bw',1.8,3.4);
-  const braue=s=>`<path d="M${+(50+s*(ex+bl)).toFixed(1)} ${+(by+bt*0.3).toFixed(1)}L${+(50+s*(ex-bl)).toFixed(1)} ${+(by-bt).toFixed(1)}" stroke="${braueF}" stroke-width="${bw}" stroke-linecap="round"/>`;
+  const LA=p.laune!=null?clamp(p.laune,-1,1):null,STARK=p.zeichnen&&LA!=null; /* Verhandlung (K35i): stärkere Züge, damit man die Laune am Gesicht abliest */
+  const efL=STARK&&LA<-0.45?ef*(0.55+0.45*(1+LA)/0.55):ef,auge=x=>`<ellipse cx="${x}" cy="${ey}" rx="${ew}" ry="${+(ew*efL).toFixed(1)}" fill="#ffffff"/><circle cx="${x}" cy="${ey}" r="${pr}" fill="${pup}"/>`;
+  const by=+(ey-r('bd',6,9)).toFixed(1),bl=r('bl',5,7),bt=LA!=null?LA*(STARK?5:2.2):r('bt',-2.5,2.5),bw=E&&E.braueD!=null?[1.8,2.6,3.4][E.braueD]||2.6:r('bw',1.8,3.4);
+  const bA=STARK&&LA>0?by-LA*3:by+bt*0.3,bI=STARK&&LA>0?by-LA*2:by-bt; /* froh: beide Enden hoch, nicht schräg */
+  const braue=s=>`<path d="M${+(50+s*(ex+bl)).toFixed(1)} ${+bA.toFixed(1)}L${+(50+s*(ex-bl)).toFixed(1)} ${+bI.toFixed(1)}" stroke="${braueF}" stroke-width="${bw}" stroke-linecap="round"/>`;
   const ny=+(cy+r('nl',8,13)).toFixed(1),nw=r('nw',2.5,5),nt=Math.floor(u('nt')*4);
   const nase=nt===0?`<path d="M50 ${ey+3}L${+(50-nw).toFixed(1)} ${ny}L50 ${+(ny+1).toFixed(1)}" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linejoin="round"/>`
     :nt===1?`<path d="M${+(50-nw).toFixed(1)} ${ny}Q50 ${+(ny+3).toFixed(1)} ${+(50+nw).toFixed(1)} ${ny}" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linecap="round"/>`
     :nt===2?`<path d="M50 ${ey+3}L50 ${ny}M${+(50-nw).toFixed(1)} ${+(ny+1).toFixed(1)}h1.5M${+(50+nw-1.5).toFixed(1)} ${+(ny+1).toFixed(1)}h1.5" fill="none" stroke="${linie}" stroke-width="1.8" stroke-linecap="round"/>`
     :`<circle cx="50" cy="${ny}" r="${+(nw*0.6).toFixed(1)}" fill="${linie}" fill-opacity=".55"/>`;
-  const my=+(cy+h*0.55+r('my',-1,2)).toFixed(1),mw=r('mw',5,9),ms=p.laune!=null?clamp(p.laune,-1,1)*4.5:r('ms',-1.5,4); /* Laune (K35d N53): Mund und Brauen */
-  const mund=`<path d="M${+(50-mw).toFixed(1)} ${my}Q50 ${+(my+ms).toFixed(1)} ${+(50+mw).toFixed(1)} ${my}" fill="none" stroke="#7a3b32" stroke-width="${r('mt',1.8,3)}" stroke-linecap="round"/>`;
+  const my=+(cy+h*0.55+r('my',-1,2)).toFixed(1),mw=r('mw',5,9),ms=LA!=null?LA*(STARK?9:4.5):r('ms',-1.5,4); /* Laune (K35d N53): Mund und Brauen */
+  const mund=STARK&&LA>0.55?`<path d="M${+(50-mw-1).toFixed(1)} ${my}Q50 ${+(my+ms+2).toFixed(1)} ${+(50+mw+1).toFixed(1)} ${my}Z" fill="#7a3b32"/><path d="M${+(50-mw+1).toFixed(1)} ${+(my+0.6).toFixed(1)}L${+(50+mw-1).toFixed(1)} ${+(my+0.6).toFixed(1)}" stroke="#ffffff" stroke-width="2"/>` /* breites Lachen */
+    :`<path d="M${+(50-mw).toFixed(1)} ${my}Q50 ${+(my+ms).toFixed(1)} ${+(50+mw).toFixed(1)} ${my}" fill="none" stroke="#7a3b32" stroke-width="${r('mt',1.8,3)}" stroke-linecap="round"/>`;
+  const rot=STARK&&LA<-0.55?`<path d="${kopf}" fill="#e2483d" fill-opacity="${+((-LA-0.55)*0.6).toFixed(2)}"/>`:''; /* kurz vor dem Abbruch läuft er rot an */
   // Bart: echt (0 kein, 1 Stoppeln, 2 Schnauzer, 3 Ziegenbart, 4 Schnauzer und Ziegenbart, 5 Ring, 6 Vollbart) oder gewürfelt
   const kinnBart=`M${+(50-w*0.95).toFixed(1)} ${cy+4}C${+(50-w*0.9).toFixed(1)} ${+(cy+h*0.7).toFixed(1)} ${+(50-w*0.5).toFixed(1)} ${unten} 50 ${unten+1}C${+(50+w*0.5).toFixed(1)} ${unten} ${+(50+w*0.9).toFixed(1)} ${+(cy+h*0.7).toFixed(1)} ${+(50+w*0.95).toFixed(1)} ${cy+4}C${+(50+w*0.6).toFixed(1)} ${+(cy+h*0.55).toFixed(1)} ${+(50-w*0.6).toFixed(1)} ${+(cy+h*0.55).toFixed(1)} ${+(50-w*0.95).toFixed(1)} ${cy+4}Z`;
   const stoppeln=`<path d="${kinnBart}" fill="${bartF}" fill-opacity=".28"/>`,voll=`<path d="${kinnBart}" fill="${bartF}" fill-opacity=".9"/>`;
@@ -82,7 +86,7 @@ function gesicht(p,px=56){if(!p||typeof AUSSEHEN==='undefined')return'';
   const hals=`<rect x="${+(50-w*0.42).toFixed(1)}" y="${+(cy+h*0.6).toFixed(1)}" width="${+(w*0.84).toFixed(1)}" height="22" fill="${hautD}"/>`;
   const sy=unten+4,trikot=`<path d="M8 120C10 102 30 ${sy} 50 ${sy}C70 ${sy} 90 102 92 120Z" fill="${tm}"/><path d="M42 ${sy}L50 ${sy+8}L58 ${sy}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>`;
   const ohren=`<ellipse cx="${+(50-w+1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/><ellipse cx="${+(50+w-1).toFixed(1)}" cy="${cy+2}" rx="4.5" ry="7" fill="${hautD}"/>`;
-  return`<svg class="gs" viewBox="0 0 100 120" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false">${trikot}${hals}${hinten}${ohren}<path d="${kopf}" fill="${haut}"/>${bart}${mund}${nase}${auge(+(50-ex).toFixed(1))}${auge(+(50+ex).toFixed(1))}${braue(-1)}${braue(1)}${vorne}</svg>`;}
+  return`<svg class="gs" viewBox="0 0 100 120" width="${px}" height="${Math.round(px*1.2)}" aria-hidden="true" focusable="false">${trikot}${hals}${hinten}${ohren}<path d="${kopf}" fill="${haut}"/>${rot}${bart}${mund}${nase}${auge(+(50-ex).toFixed(1))}${auge(+(50+ex).toFixed(1))}${braue(-1)}${braue(1)}${vorne}</svg>`;}
 // Gesicht des Trainers überall gleich (Büro, Zeitung, K35d N47); alte Spielstände ohne S.mgrAus wie bisher aus dem Würfel. Hier, weil der Rauchtest start.js nicht lädt (Prüfung HX1)
 const trainerGesicht=(px,team)=>gesicht({n:S.mgr,nat:'GER',age:S.mgrAlter||45,team:team==null?S.my:team,gs:S.mgrGs||0,aus:S.mgrAus,w:S.mgrW?1:0,bild:S.mgrBild},px); /* bild: im Einstieg gewählt (K35f W5f1) */
 
