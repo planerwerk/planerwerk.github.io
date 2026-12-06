@@ -982,6 +982,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zt-seite .zt-titel{font-size:24px}
 .zt-meldung{break-inside:avoid;margin:0 0 8px;font-size:14px;line-height:1.35;font-weight:700;text-align:left}
 .zt-meldung small{display:block;font-weight:400;font-style:italic;font-size:11px;color:#555}
+/* Medien (6.12.2026): Interview am Spielfeldrand über die ganze Breite mit den Antworten nebeneinander, Exklusivinterviews in einer Zeile */
+.grid>.ifr-karte{grid-column:1/-1}
+/* Bildknöpfe in der Kopfzeile (Mannschaft): kompakter als in einer eigenen Reihe */
+.as-kopf .bkn-reihe{margin:0;gap:6px}
+.as-kopf .bkn{min-width:62px;padding:2px 8px 1px;font-size:12px;gap:0}
+.as-kopf .bkn-bild{font-size:18px}
+.ifr-karte .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.exkl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
 .zt-unter{margin:-4px 0 10px;font-style:italic;font-size:14px;color:#444} /* Anlass unter der Schlagzeile (6.12.2026) */
 .zt-lauf .zt-spalten{column-count:1}
 @media (max-width:700px){.zt-lauf{grid-template-columns:1fr}.zt-spalten{column-count:1}}
@@ -1173,12 +1181,16 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .rd-runde>summary{font-size:15px;padding:3px 0}
 .rd-runde>summary .dim{font-weight:400;font-size:13px}
 .rd-spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:18px;margin-top:6px}
-.rd-sp{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);font-size:13px}
+.rd-sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto) minmax(0,1fr);align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);font-size:13px}
 .rd-sp .rd-h,.rd-sp .rd-a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rd-sp .rd-h{text-align:right}
 .rd-sp .rd-e{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rd-sp .rd-e small{color:var(--mist)}
 .rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px}
+.rd-sp.mit-tag{grid-template-columns:58px minmax(0,1fr) minmax(104px,auto) minmax(0,1fr)}
+.rd-sp .rd-t{color:var(--mist)}
+.rd-spiele:has(.mit-tag){grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))} /* mit Datum zwei statt drei Spalten, sonst „FC Bayern Mü…“ */
+@media (max-width:640px){.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:6px 4px;white-space:normal}.vh-liste button{padding:4px 8px;font-size:13px}.opts:has(>.vh-liste){overflow-x:auto}} /* Verhandlung in der Post: bei 390 px liefen 12 px über (6.12.2026) */
 
 /* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
 .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
