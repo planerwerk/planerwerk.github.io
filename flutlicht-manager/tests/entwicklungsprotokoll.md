@@ -298,6 +298,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - Fans: Die doppelte Überschrift ist weg, das Kopfbild ist bei niedrigem Fenster etwas flacher.
   - Tabelle: Bei niedrigem Fenster sind die Zeilen enger und die Liga-Knöpfe kleiner, alle 18 Vereine passen.
   - Danach scrollt keine der 24 Ansichten mehr. Die 3. Liga mit 20 Vereinen ist knapp darüber.
+- **Mitten in der Saison (21.11., nachgemessen):**
+  - Pokal: 2854 px zu hoch. Die Runden lassen sich jetzt aufklappen, offen ist nur die jüngste. Ältere Runden zeigen dein Ergebnis in der Kopfzeile, die Spiele stehen in Spalten mit fester Ergebnisspalte. Europapokal genauso. Ist dein Verein nicht dabei, bleibt alles zu.
+  - Tabelle: 345 px zu hoch wegen 15 zweizeiliger Torjäger. Jetzt hat jeder Torjäger eine Zeile, der Verein steht als Wappen davor.
+  - Medien: 74 px zu hoch. Die Zeitung zeigt die Gerüchte nicht mehr, die schon in der Gerüchteküche daneben stehen. Der Anlass („Der Co-Trainer geht hin.“) steht unter der Schlagzeile statt in der roten Dachzeile. Die Medienpolitik ist ein Umschalter wie überall: Vorher war der gewählte Knopf größer als die anderen.
+  - Kabine: Die Kopfleiste mit drei AUTO-Schaltern und vier Knöpfen passt in eine Zeile.
+  - Danach scrollt nur noch Pokal, weil der Europapokal darunter steht.
 - **Schmales Fenster (T41.4):** Bei 390 px liefen Kader (+254 px), Kabine (+459) und Statistik (+75) seitlich über. Jetzt passen alle 24 Ansichten, die Kaderliste rollt in ihrem Kasten.
 - **Fachwörter:** In wörtlicher Rede steht kein ⓘ mehr, vorher etwa im Fanforum.
 - **Prüfung IJ, 7 Funde, alle behoben** (Details in `_konsistenzpruefung.md`):
