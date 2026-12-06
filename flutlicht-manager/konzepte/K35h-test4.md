@@ -44,4 +44,16 @@ Der Nutzer hat den Stand bb50d5d als Windows-Installer gespielt. Claude baut, po
 
 ## 4. Funde Rollenspiel-Wissen
 
-Wird beim Bau von W5i6 gefüllt.
+Geprüft am 6.12.2026 mit einer Suche über alle sichtbaren Texte nach Chance, Zusage, Risiko, Prozent und Zufall.
+
+| Nr. | Stelle | Was der Trainer nicht wissen kann | Stand |
+|---|---|---|---|
+| R1 | Zielgespräch, Nebenziel | „Er sagt nicht immer ja“ | ✅ weg (W5i2) |
+| R2 | Testspiele, Gegnerliste | „Zusage etwa 40 %“ je Gegner | ✅ weg |
+| R3 | Zwischenbilanz | „Zusage etwa x %“, Vertrauensverlust als Zahl | ✅ weg, nur noch die Bitte und die Frist |
+| R4 | Budgetgespräch | „Zusage etwa x %“ bei Transferbudget und Gehaltsrahmen | ✅ weg (der beantragte Zuschlag bleibt, den kennt er) |
+| R5 | Präsidentenwahl | „Dein Ruf verschiebt die Chance um n Punkte“, Vertrauen ± als Zahl | ✅ weg, jetzt „Wer verliert, vergisst das nicht.“ |
+| R6 | Verhandlung (K35i) | Geduld und Grenze des Gegenübers | ✅ verdeckt, nur das Gesicht |
+| R7 | Stadion, Trainingsanlage „Verletzungen −x %“; Belastungsquote | kennt der Verein aus Bauplan und Messung | bleibt |
+
+Noch offen: Die Texte der Ereigniskarten zeigen keine Prozente. Ob ihre Folgen als Zahl dastehen dürfen, prüfe ich mit dem nächsten Rundgang über alle Ansichten.
