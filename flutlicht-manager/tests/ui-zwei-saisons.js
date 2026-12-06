@@ -175,7 +175,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
     niveauBL:+(lv.reduce((a,b)=>a+b,0)/18).toFixed(1)+' ('+Math.min(...lv).toFixed(1)+'–'+Math.max(...lv).toFixed(1)+')',vereinslose:S.pl.filter(p=>p.team===-1).length,spieler:S.pl.length,kader:my.length,
     konto:fmt(me.cash),kredit:fmt(S.loan),zuschauer:avgAtt()+' / '+me.cap,bilanz:Object.fromEntries(Object.entries(S.fin).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,fmt(v)]))};}));
    const j=await pg.$('.ovb button.go:text-is("Jobangebote ansehen")');if(j){await j.click();continue;}await pg.click('.ovb button.go:text-is("Weiter in die Sommerpause")');continue;}
-   if(await pg.$('#ev-spaeter, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go')){await pg.click('#ev-spaeter, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go');continue;} /* erstes Zielgespräch ohne „Später“ (W5g2): Einverstanden */ /* Ereignis (K35c W5c5): später in der Post */
+   if(await pg.$('#ev-spaeter, #ev-ok, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go')){await pg.click('#ev-spaeter, #ev-ok, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go');continue;} /* erstes Zielgespräch ohne „Später“ (W5g2): Einverstanden */ /* Ereignis (K35c W5c5): später in der Post */
   note(tag,'Unbekanntes Fenster: '+ov.slice(0,80));await pg.evaluate(()=>closeOv());break;}
  const s=await pg.evaluate(()=>({tag:S.tag,start:S.plan.start,season:S.season,sp:sommerSprung()||S.phase==='end'||myT().urlaub>0||!!myT().urlaubFertig}));
  const wo=s.season+':'+Math.floor((s.tag-s.start)/7);proWoche[wo]=(proWoche[wo]||0)+1;
