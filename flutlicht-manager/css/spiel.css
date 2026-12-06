@@ -658,6 +658,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
 .zg-neben button{font-size:12px;padding:3px 8px}
+.zg-antw{display:grid;gap:8px;margin-top:12px} /* K35h W5i2: Antworten untereinander, Einverstanden oben */
+.zg-antw button{text-align:left;width:100%}
+.zg-folge{font-size:14px;color:var(--mist);font-weight:700;margin:6px 0 0}
+.zg-neben{display:block;border-top:1px solid var(--rule);padding-top:8px}
+.zg-neben ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.zg-neben li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.zg-ende .zg-sagt{margin-bottom:4px}
+.ev-dlg[data-ev="zielgespraech"]:has(.zg-ende) #ev-spaeter{display:none}
 .zg-erg{text-align:center}
 .tg-gebot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;font-weight:800}
 .tg-gebot input{width:100%;accent-color:var(--signal-dunkel)}
@@ -1149,3 +1157,21 @@ header .hinweise{position:relative;width:38px;height:38px;padding:0;margin-left:
 header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--signal);color:var(--kante);font-size:12px;font-weight:800;line-height:18px}
 /* Kein Scrollbalken ohne Grund (K35g W5g8, Lauf 40: fast jede Ansicht 26–35 px zu hoch): unten 12 statt 48 px, die Meldungen schweben ohnehin über dem Inhalt */
 @media (min-width:700px){body{padding-bottom:12px}}
+
+/* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.vh-person{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:170px}
+.vh-person .gs{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-satz{font-size:17px;font-style:italic;margin:0 0 10px;min-height:1.5em}
+.vh-tab,.vh-liste{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
+.vh-tab th:first-child,.vh-liste td:first-child,.vh-liste th:first-child{text-align:left}
+.vh-tab thead th,.vh-liste thead th{font-size:12px;color:var(--mist);text-transform:uppercase;letter-spacing:.04em}
+.vh-ford{white-space:nowrap}
+.vh-ford b{display:inline-block;min-width:96px;text-align:center}
+.vh-ford button{width:30px;height:30px;padding:0;font-size:18px;line-height:1}
+.vh-hoch{color:var(--good)}
+.vh-runter{color:var(--bad)}
+.vh-knoepfe{justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}}
+.vh-tab tbody th{text-transform:none;letter-spacing:0;font-size:15px;color:inherit;font-weight:700}

@@ -326,7 +326,14 @@ const REGELN={
       // Das letzte normale Angebot einer Fläche bleibt immer stehen (dann ohne weitere Verhandlung), damit nie nur der umstrittene Geldgeber übrig ist.
       // spielraum seit Prüfung GM2 3–22 % statt 3–15 %: Mit 15 % Obergrenze konnten +15 % und +20 % nie gelingen. Jetzt gelingen etwa +5 % zu 89 %, +10 % zu 63 %,
       // +15 % zu 37 %, +20 % zu 11 %. Den höchsten Erwartungswert hat +10 %, mehr ist ein Wagnis (vorläufig).
-      verhandeln:{stufen:[0.05,0.10,0.15,0.20],spielraum:[0.03,0.22],runden:3,absprung:{nah:0.15,weit:0.5,grenze:0.05}},
+      verhandlung:{skillStart:[20,50],skillMax:95,lernen:{ok:2,gut:4,okAb:0.05,gutAb:0.12,abbruch:-1,saison:1}, // K35i: versteckter Verhandlungswert des Trainers, Start gewürfelt, wächst mit klugen Abschlüssen und je Saison
+        verein:{ab:40,bis:90,streu:0.3},  // versteckter Wert des Vereins: Ansehen 40 gibt 0, 90 gibt 1, dazu ein fester Wurf je Verein
+        raum:[0.04,0.28],                  // so viel mehr als das Erstangebot zahlt die Firma höchstens (Verein, Trainer, Glück)
+        geduld:{basis:1.5,skill:2.5,verein:2,glueck:2}, // so viele Runden über ihrer Grenze erträgt die Firma
+        gier:0.12,nachgeben:[0.25,0.6],    // mehr als 12 % über der Grenze kostet doppelt Geduld; je Runde rückt sie so weit Richtung Grenze
+        notfall:[0.72,0.85],               // nach dem Abbruch: Notangebot in diesem Anteil des Erstangebots
+        siegAnteil:0.35,laufzeit:0.06,     // so rechnet die Firma: Siegprämie zählt zu 35 %, jede Saison Abweichung von ihrer Laufzeit kostet sie 6 %
+        schritt:{fix:0.05,sieg:0.1}},      // Knöpfe: 5 % des Erstangebots je Spieltag, 10 % je Sieg
       namen:{ausruester:['Falkner Sport','Sprintwerk','Kranich Teamwear','Nordlicht Athletics','Bergfalke Sport','Tiedemann Sportswear'],
         aermel:['Moorland Versicherung','Weserblick Immobilien','Albtrauf Software','Uferwerk Logistik','Sonnhalde Energie','Grünfeld Mobilfunk'],
         stadion:['Kesselberg Energie','Lindenhof Versicherung','Brückner Bau','Talgrund Bank','Möwenwerk Logistik','Sternquell Telekom']},

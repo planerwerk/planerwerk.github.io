@@ -76,7 +76,7 @@ function fuehrungSchritte(){const lz=S.lizenz&&S.lizenz.an,s=[
   return s.map((x,k)=>Object.assign({von:'co',tut:k+1},x));}
 function fuehrungStarten(){if(!S)return;closeOv();TAB='buero';render();window.scrollTo(0,0);S.auf=fuehrungSchritte();S.aufN=S.auf.length;aufgehenZeigen();}
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector('.ovb .x')){e.preventDefault();closeOv();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector('.ovb .x')&&!(S&&S.zgGruss&&ovEl.querySelector('.ev-dlg[data-ev="zielgespraech"]'))){e.preventDefault();closeOv();}}); /* das erste Zielgespräch muss man führen (W5i2, N119) */
 // Spielerprofil neu (K35c W5c6, N14 bis N20, N24): Kopf in einer Zeile, Leistungsdaten je Wettbewerb mit Symbolen, schmale farbige Balken, Zustand als farbige Marken.
 // Erklärungen stehen im Hinweis beim Überfahren (title) als ganzer Satz, nicht als Untertitel. Reine Anzeige, ohne Zufall und ohne Wirkung.
 const PK_IC={sp:'<path d="M7 4l-4 3 2 3 2-1v11h10V9l2 1 2-3-4-3h-3q-1 2-3 0z"/>',t:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',v:'<path d="M4 17h9l7-7M15 10h5v5"/>',
@@ -164,9 +164,9 @@ function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if
   weiterUI();}
 // Brief-Ton (K41, W5f3): nach „Weiter“ ein kurzer Ton, wenn eine neue Ereigniskarte oder ein neues Angebot für einen deiner Spieler wartet. Nur Klang.
 // Verglichen werden die Objekte, nicht die Anzahl: fällt eine alte Karte weg und kommt eine neue dazu, klingt er trotzdem (Prüfung GE4).
-const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[])];
+const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[]),...(typeof offeneEreignisse==='function'?offeneEreignisse().map(e=>e[0]):[])]; /* auch neue Entscheidungen in der Post klingeln (W5i1) */
 function weiterUI(){if(typeof tourTag==='function')tourTag(); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7); die Tour endet dann (HU5) */const vor=new Set(briefStand()),t0=S.tag;BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
-  closeOv();TAB='buero';if(typeof szenePause==='function')szenePause(t0); /* Szene vor dem Zeichnen, damit kein Ereignisfenster darunter aufgeht (W5g3, T40.3) */render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
+  closeOv();TAB='buero';if(typeof ereignisWeiter==='function')ereignisWeiter();if(typeof szenePause==='function')szenePause(t0); /* Szene vor dem Zeichnen, damit kein Ereignisfenster darunter aufgeht (W5g3, T40.3) */render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   if(!S.fired&&S.phase!=='end'&&briefStand().some(x=>!vor.has(x)))klang('brief');} /* Winterpause als Szene (W5d15): steht seit W5g3 vor render() */
 function zeigeErinnerungen(E,nurAnsehen){ov(`<h2>${nurAnsehen?'💡 Hinweise':'Sicher? Du kannst noch …'}</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>
   <div class="row zg-knoepfe" style="margin-top:12px"><button onclick="closeOv()">Abbrechen</button><button class="go" id="trotzdem" onclick="closeOv();tagBeenden(1)">${nurAnsehen?'Weiter ▶':'Trotzdem weiter ▶'}</button></div>`);}

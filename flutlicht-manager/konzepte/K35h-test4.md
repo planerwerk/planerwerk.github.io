@@ -18,6 +18,8 @@ Der Nutzer hat den Stand bb50d5d als Windows-Installer gespielt. Claude baut, po
 | N120 | Die Tour startet nicht mehr von selbst (seit W5g2 nur über ❓, das bemerkt man nicht). | W5i5 |
 | N121 | Medizin, dann zurück: Es geht „Trikotsponsor wählen“ auf. Fenster gehen grundlos auf, so ist das Spiel nicht spielbar. | W5i1 |
 | N122 | Ein Fenster geht nur auf, wenn es so geplant ist oder etwas Schlimmes passiert ist. Dann wird es mit Ton und Bild untermalt („Aktion erforderlich“). Vorerst nur als „vielleicht“ im Plan. | W5i7 |
+| N123 | Sponsor: unübersichtlich, sinnlose Erklärungen („weniger Fixum“). Wo ist die Verhandlung? Angebote verhandeln, bis der andere abbricht und ein deutlich niedrigeres Notangebot macht. Wie weit es geht: versteckter Trainerwert (wächst mit klugem Verhandeln und langem Spielen), versteckter Vereinswert (Bayern verhandelt besser als Bielefeld), etwas Glück. Daten als Tabelle, nicht als Prosa, Gesicht mit wechselnden Zügen. | W5i9 |
+| N124 | Die Kachel „Kabine“ ist außerhalb des Spiels komisch, in die Kabine geht man nur während des Spiels. Die Zahl 67 neben der Stimmungsleiste sieht schlimm aus und muss weg, die Kästchen reichen. Stimmung und Co. sind wieder Textknöpfe ohne Bild. Text weg, wo es geht. | W5i10 |
 
 ## 2. Regeln
 
@@ -37,6 +39,8 @@ Der Nutzer hat den Stand bb50d5d als Windows-Installer gespielt. Claude baut, po
 | W5i6 Rollenspiel-Wissen | Alle Texte und Tooltips prüfen, ob der Trainer das wissen kann. Die Funde stehen in §4. | 2 |
 | W5i7 Aktion erforderlich (vielleicht) | Dringende Fenster mit Ton und rotem Rand. | 3 |
 | W5i8 Intro neu | Song mit echtem Text, Video ohne Fehler. Claude bereitet die Prompts vor. | 2 |
+| W5i9 Sponsor-Verhandlung | Konzept K35i: Angebotstabelle je Fläche, Verhandlung mit Tabelle Angebot gegen Forderung und Gesicht, verdeckte Grenze und Geduld, Notangebot, versteckter Trainer- und Vereinswert. | 1 |
+| W5i10 Kabine und Mannschaft | Kachel „Kabine“ heißt außerhalb des Spiels „Mannschaft“; Zahl neben der Stimmungsleiste weg; Textknöpfe durch Bildknöpfe ersetzen. | 1 |
 
 ## 4. Funde Rollenspiel-Wissen
 
