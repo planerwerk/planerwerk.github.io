@@ -290,6 +290,23 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Changelog
 
+### 6.12.2026 mittags: Welle 5g übernommen, Scrollbalken und schmales Fenster, Prüfung IJ (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Übernommen:** Welle 5g des Planers (bb50d5d, Lauf 41), ohne Konflikt vorgespult. Alle statischen Prüfungen sind grün.
+- **Kein Scrollbalken ohne Grund (W5g8, nachgemessen im Browser bei 1280 × 720):**
+  - Kader scrollte um 2059 px, Training um 256 und Kabine um 37 als ganze Seite. Ursache war die unsichtbare Auswahl hinter den Reglern: Sie ragte aus den scrollenden Spalten heraus. Diese Spalten halten sie jetzt bei sich.
+  - Fans: Die doppelte Überschrift ist weg, das Kopfbild ist bei niedrigem Fenster etwas flacher.
+  - Tabelle: Bei niedrigem Fenster sind die Zeilen enger und die Liga-Knöpfe kleiner, alle 18 Vereine passen.
+  - Danach scrollt keine der 24 Ansichten mehr. Die 3. Liga mit 20 Vereinen ist knapp darüber.
+- **Schmales Fenster (T41.4):** Bei 390 px liefen Kader (+254 px), Kabine (+459) und Statistik (+75) seitlich über. Jetzt passen alle 24 Ansichten, die Kaderliste rollt in ihrem Kasten.
+- **Fachwörter:** In wörtlicher Rede steht kein ⓘ mehr, vorher etwa im Fanforum.
+- **Prüfung IJ, 7 Funde, alle behoben** (Details in `_konsistenzpruefung.md`):
+  - 💡-Hinweise verschwanden nach dem ersten Zeichnen.
+  - „Weiter“ aus 💡 übersprang „Sicher?“.
+  - Derby- und Pokal-Szenen wurden nicht erkannt.
+  - Kleinere Punkte zu Vorlesen, Fokus und einem Zeitungstext.
+- **Nicht gelaufen:** Node-Tests und die Playwright-Skripte des Planers. Hier gibt es kein Node.
+
 ### 5.12.2026 abends: Spielersuche, Titelmusik, Vorschläge im Vertrag (Zweig `mitarbeit/popolupo-w5c-daten`)
 
 - **W5c10 Spielersuche (N26):**

@@ -3917,3 +3917,23 @@ Geprüft wurde 9ca190f..61edd6f. Nichts stürzt ab, und die Node-Tests sind nich
 | II2 | Mittel: Die Stärke je Reihe lag über dem rechten Spieler (4 oder 5 in einer Reihe) und nahm dort auch das Ablegen weg. | ✅ behoben: eigener Rand rechts im Spielfeld |
 | II3 | Niedrig: Lautstärke von 0 hochgezogen: Die Titelmusik begann nicht. | ✅ behoben |
 | II4 | Niedrig: Die Zahl der Treffer wurde mit jeder Eingabe neu eingefügt, darum lasen Screenreader sie nicht vor. | ✅ behoben: `aria-live` am festen `#ps_erg` |
+
+## IJ. Prüfung von Taktiktafel, Titelmusik, Suche und Welle 5g des Planers (6. Dezember 2026 mittags, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 61edd6f..bb50d5d mit Welle 5g (K35g). Es stürzt nichts ab. Bei 1280 × 720 und 390 px fand die Prüfung keinen CSS-Bruch.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IJ1 | Hoch: Die 💡-Hinweise (Plan, Lernplatz, spielfreie Woche, Vorbereitung) merkten sich schon beim Zeichnen des Kopfs „heute gezeigt“. Ein Klick auf 💡 öffnete dann ein leeres Fenster, nach dem nächsten Zeichnen war 💡 weg und der Hinweis sieben Tage gesperrt. | ✅ behoben: 💡 und „Sicher?“ sehen nur nach (`erinnerungenAnsehen`). Gemerkt wird erst, wenn der Tag weitergeht (`tagBeenden`). Im Browser geprüft: 💡 bleibt nach zweimal Zeichnen |
+| IJ2 | Mittel: „Weiter ▶“ im 💡-Fenster übersprang „Sicher?“ (`tagBeenden(1)`), etwa bei einem Angebot, das heute abläuft. | ✅ behoben: ohne Argument. Dazu „Schließen“ statt „Abbrechen“ und ✕, Escape schließt |
+| IJ3 | Mittel: Derby-Szenen kamen nie, weil nur Europapokal-Termine h und a tragen. Pokal-Szenen ohne Live-Spiel fehlten auch: Nach dem Abpfiff kennt `meinSpiel` das Pokalspiel nicht mehr, und K.o. stand nicht im Ergebnis. | ✅ behoben: Der Gegner kommt aus `paarung` oder aus dem Spiel selbst, der Wettbewerb aus `cup`, `supercup`, `eu` und `rel`. Pokal und Supercup gelten als K.o. |
+| IJ4 | Niedrig: Die Suche las bei jedem Tastendruck die ganze Tabelle vor (`aria-live` am Ergebnis). | ✅ behoben: eine feste Zeile `#ps_ansage` nur mit der Trefferzahl |
+| IJ5 | Niedrig: Nach dem Karriereende lag der Fokus auf „Doch weitermachen“, und oben stand „Weiter ▶ bis morgen“, obwohl der Knopf den Abschluss zeigt. | ✅ behoben: Fokus auf ✕ wie in jedem Fenster, Knopf „Karriere-Abschluss ▶“ |
+| IJ6 | Niedrig: Die Zeitung schrieb, der Vorstand wolle das Saisonziel „in den nächsten Tagen“ besprechen. Seit W5g2 geht das Gespräch sofort auf. | ✅ behoben: „gleich nach der Vorstellung“ |
+| IJ7 | Niedrig: Nach „Abgemacht!“ ging der Fokus verloren, wenn kein weiteres Fenster aufging. | ✅ behoben: `ereignisFokus()` |
+
+**Usability-Nachtrag (popolupo, gemessen im Browser):**
+- **Scrollbalken bei 1280 × 720:** Kader (+2059 px), Training (+256) und Kabine (+37) scrollten als ganze Seite. Ursache war die unsichtbare Auswahl hinter einem Regler (`.wahl-quelle`, absolut gesetzt): Sie ragte aus den scrollenden Spalten heraus. Behoben mit `position:relative` an allen scrollenden Spalten.
+- **Fans und Tabelle:** Fans hatte die Überschrift doppelt, das Kopfbild ist bei niedrigem Fenster etwas flacher. Die Tabelle hat bei niedrigem Fenster engere Zeilen und kleine Liga-Knöpfe, alle 18 Vereine passen jetzt.
+- **Schmales Fenster (390 px, T41.4):** Kader (+254 px), Kabine (+459) und Statistik (+75) liefen seitlich über. Einspaltige Bildschirme nutzen jetzt `minmax(0,1fr)`, die Kaderliste rollt in ihrem Kasten. Alle 24 Ansichten passen.
+- **Fachwörter:** In wörtlicher Rede („…“) setzt das Spiel kein ⓘ mehr, vorher etwa im Fanforum „Ich halt das Transferfenster ⓘ kaum aus“.
