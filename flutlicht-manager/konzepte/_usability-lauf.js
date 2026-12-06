@@ -5,13 +5,14 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 (async()=>{const K=path.resolve(process.argv[2]),O=process.argv[3];fs.mkdirSync(O,{recursive:true});
 const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1280,height:720}}),R={fehler:[],klicks:{},schritte:[]};pg.setDefaultTimeout(6000);
 pg.on('pageerror',e=>R.fehler.push(String(e).slice(0,160)));
+if(process.env.ECHT)await pg.addInitScript(()=>{try{Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});}catch(e){}}); // ECHT=1: Szenen wirklich zeigen, damit die Regeln aus W5g3 greifen (Lauf 41)
 let klicks=0;const k=async(sel,opt)=>{await pg.click(sel,opt);klicks++;await pg.waitForTimeout(120);};
 const sichtbar=async sel=>{const e=await pg.$(sel);if(!e)return false;const bb=await e.boundingBox();return!!(bb&&bb.width>2&&bb.height>2&&bb.y<720&&bb.y+bb.height>0);};
 await pg.goto('file://'+K+'/index.html');await pg.evaluate(()=>{localStorage.clear();try{localStorage.setItem('flutlicht-intro','aus');}catch(e){}});await pg.reload();await pg.waitForTimeout(500);
 // Einspielungen mitschreiben
 await pg.addInitScript(()=>{});await pg.evaluate(()=>{window.__sz=[];const log=(art,name)=>{let ctx='';try{ctx=(document.querySelector('#ov h2,#ov h3')||{}).innerText||'';}catch(e){}
   let heim=null;try{const m=typeof meinSpiel==='function'&&S?meinSpiel(S.tag):null;if(m)heim=[m.h,m.heim].includes(S.my);}catch(e){}window.__sz.push({art,name,heim,datum:typeof datumKurz==='function'&&S?datumKurz(S.tag):'',tab:typeof TAB!=='undefined'?TAB:'',ctx:ctx.slice(0,60)});};
-  for(const f of ['szeneZeigen','szeneVideo'])if(typeof window[f]==='function'){const o=window[f];window[f]=function(n,...a){log(f,n);return o.call(this,n,...a);};}
+  for(const f of ['szeneZeigen','szeneVideo'])if(typeof window[f]==='function'){const o=window[f];window[f]=function(n,...a){let ctx0='';try{ctx0=(document.querySelector('#ov h2,#ov h3')||{}).innerText||'';}catch(e){}const r=o.call(this,n,...a);if(r!==false){log(f,n);window.__sz[window.__sz.length-1].ctx=ctx0.slice(0,60);}return r;};} /* nur gezeigte Szenen zählen (Lauf 41) */
   if(typeof introZeigen==='function'){const o=introZeigen;window.introZeigen=function(...a){log('intro','intro');return o.apply(this,a);};}});
 
 // Aufgabe 1: neues Spiel bis ins Büro
