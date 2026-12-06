@@ -131,7 +131,7 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
     <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
     <div class="ka-zuhause">${zuhauseBild()}</div>
-    <div class="zg-knoepfe">${ende?`<button type="button" id="ka-neu" onclick="karriereNeu()">Neue Karriere</button><button type="button" class="go" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
+    <div class="zg-knoepfe">${ende?`<button type="button" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" class="go" id="ka-neu" onclick="karriereNeu()">Neue Karriere ▶</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
   const b=document.getElementById(ende?'ka-weiter':'ka-nein');if(b&&b.focus)b.focus();}
 function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
 function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}

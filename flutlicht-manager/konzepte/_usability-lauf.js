@@ -69,7 +69,7 @@ const start=await spieleZaehlen();
 while(guard++<500){const offen=await pg.evaluate(()=>{const ov=document.querySelector('#ov');const live=document.querySelector('.live, #live, .lv');
     const kn=[...document.querySelectorAll('#ov button, .live button, #szene button, .ev-dlg button')].filter(e=>e.offsetParent&&!e.disabled).map(e=>({id:e.id,t:e.innerText.trim().slice(0,30),go:e.classList.contains('go')}));
     return{ov:!!(ov&&ov.innerText.trim()),titel:ov?((ov.querySelector('h2,h3,b')||{}).innerText||'').trim().slice(0,50):'',kn,live:!!live,tab:TAB,datum:datumKurz(S.tag)};});
-  if(offen.ov||offen.kn.length){const w=offen.kn.find(x=>x.go)||offen.kn.find(x=>/Weiter|Anpfiff|Abpfiff|Ende|Fertig|OK|Verstanden|Annehmen|Einverstanden|Nein danke|Überspringen|Später/i.test(x.t))||offen.kn[0];
+  if(offen.ov||offen.kn.length){const w=offen.kn.find(x=>x.go)||offen.kn.find(x=>/Weiter|Anpfiff|Abpfiff|^Ende|Fertig|OK|Verstanden|Annehmen|Einverstanden|Nein danke|Überspringen|Später/i.test(x.t))||offen.kn[0];
     if(!w){await pg.evaluate(()=>{try{closeOv();}catch(e){}});continue;}unterbr.push({datum:offen.datum,titel:offen.titel||offen.tab,knopf:w.t});
     await pg.evaluate(t=>{const e=[...document.querySelectorAll('#ov button, .live button, #szene button, .ev-dlg button')].find(x=>x.offsetParent&&!x.disabled&&x.innerText.trim().slice(0,30)===t);if(e)e.click();},w.t);await pg.waitForTimeout(80);}
   else{const go=await pg.$('header .go');if(!go){R.fehler.push('kein Weiter-Knopf: '+(await pg.evaluate(()=>((document.querySelector('header')||{}).innerText||'').slice(0,80))));break;}await go.click();await pg.waitForTimeout(120);}

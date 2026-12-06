@@ -156,6 +156,7 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
   <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
 function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
+  if(S.karriereEnde){karriereAbschluss(true);return;} /* Karriere beendet: „Weiter“ zeigt den Abschluss, nicht wieder Saisonbilanz und Jobangebote (Lauf 40, T40.1, W5g1) */
   if(S.phase==='end'){showSummary();return;}if(S.fired){showFired();return;}
   if(!ohneErinnerung){const e=erinnerungen();if(e.length){zeigeErinnerungen(e);return;}}
   if(heuteMeinSpiel()){showPre(meinSpiel(S.tag));return;}
