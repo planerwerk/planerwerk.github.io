@@ -1173,7 +1173,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .vh-hoch{color:var(--good)}
 .vh-runter{color:var(--bad)}
 .vh-knoepfe{justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
-@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}}
+@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}.vh-liste th,.vh-liste td{padding:6px 4px}.vh-liste thead th{letter-spacing:0}}
 .vh-tab tbody th{text-transform:none;letter-spacing:0;font-size:15px;color:inherit;font-weight:700}
 /* Bildknöpfe (K35h N124) */
 .bkn-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
