@@ -36,7 +36,7 @@ const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):
 function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
   const studio=k==='karten'&&typeof szeneStudio==='function'?szeneStudio(bild(e[2]),e[1]):''; /* Ereigniskarte im Nachrichtenstudio (W5d15) */
   ov(`<div class="ev-dlg" data-ev="${k}">${studio}<div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Entscheidung</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
-    <div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render();ereignisFokus()">Später</button></div></div>`);
+    ${k==='zielgespraech'&&S.zgGruss?'':'<div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render();ereignisFokus()">Später</button></div>'}</div>`); /* das erste Zielgespräch mit der Begrüßung hat kein „Später“ (W5g2, Test 3 des Nutzers) */
   const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(d)d.__n0=S.newsZ||0;const b=document.getElementById('ev-spaeter');if(b)b.focus();}
 // Antwort auf eine Entscheidung (K35d N59, Leitlinie 10, 3.12.2026, popolupo, vorläufig): Verschwindet ein Ereignis nach deinem Klick, zeigt ein kurzes Ergebnis mit dem Bild
 // des Ereignisses, was daraus geworden ist: die Meldungen, die die Entscheidung erzeugt hat (höchstens drei). Ohne Meldung: „Erledigt“ als kurze Einblendung.

@@ -108,7 +108,7 @@ const monatNetto=()=>S.tvt&&!S.fired?Math.round(S.tvt.geh/12*RKR.privat.netto/10
 function privatBuchen(b,text){if(!b)return;const P=privatS();P.konto+=b;P.buch.unshift([S.tag,S.season,b,text]);if(P.buch.length>RKR.privat.buchMax)P.buch.length=RKR.privat.buchMax;}
 // Am Monatsersten (finanzen.js finanzenTag): Nettogehalt aufs Privatkonto
 function privatMonat(){if(!S||S.fired)return;const b=monatNetto();if(b>0)privatBuchen(b,'Gehalt');const l=typeof zhLaufend==='function'?zhLaufend():0;if(l>0)privatBuchen(-l,'Wohnen und Auto');if(privatS().konto<0)news('Dein Privatkonto ist im Minus. Wohnen und Auto kosten jeden Monat, ein kleineres Zuhause hilft.','bad');} /* laufende Kosten von Zuhause (§5) */
-const privatMini=()=>S&&S.privat?`<small class="tk-privat" title="Dein Privatkonto (getrennt vom Vereinskonto)">🐷 ${fmt(S.privat.konto)}</small>`:'';
+const privatMini=()=>S&&S.privat?`<small class="tk-privat" title="Dein Privatkonto (getrennt vom Vereinskonto)">🐷 Privat ${fmt(S.privat.konto)}</small>`:'';
 // Prämien zum Saisonende (§4, saison.js nach rufSaison): Saisonziel erreicht, Aufstieg, Meister, Pokal in Monatsgehältern netto (RKR.privat.praemien)
 function privatSaison(sm){if(!S||S.fired||!sm)return;const me=S.my,Pm=RKR.privat.praemien,teile=[];
   if(sm.ok)teile.push(['Saisonziel',Pm.ziel]);

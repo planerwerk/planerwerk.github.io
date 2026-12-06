@@ -35,8 +35,8 @@ const a=welt(false);rundgang('Erster Tag',a);
   pruefe('Kachelwand klein mit Bildern',()=>{const h=F.kachelwand(true);if(/<img/.test(h))melde('Kachelwand klein mit Bildern','zeigt Bilder statt Zeichnungen');return h;});
   pruefe('Einstellungen mit Bildern',()=>{F.menu('einst');return a.ov();});
   W.ev("localStorage.removeItem(REGELN.darstellung.kachelbild.schluessel)");}
-// Wochenleiste mit Ausblick (K35c W5c4): am ersten Tag (Vorbereitung) die vier Wochen danach, ohne Spiel in dieser Woche der Hinweis „kein Gegner“
-pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(!/class="ausblick"/.test(h))melde('Wochenleiste','Ausblick fehlt');if(!/class="wt[^"]*\bsp\b/.test(h)&&!/kein Gegner/.test(h))melde('Wochenleiste','weder Spiel noch „kein Gegner“');return h;});
+// Wochenleiste mit Ausblick (K35c W5c4): ohne Spiel in dieser Woche der Hinweis „kein Gegner“. Wochen ohne Spiel fallen seit W5g6 weg (K35g §4), also kein leerer Kasten
+pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(/class="aw leer"|<i>(Vorbereitung|spielfrei|Sommerpause)<\/i><\/div>/.test(h))melde('Wochenleiste','leerer Wochenkasten');if(!/class="wt[^"]*\bsp\b/.test(h)&&!/kein Gegner/.test(h))melde('Wochenleiste','weder Spiel noch „kein Gegner“');return h;});
 // Meldungen, die aufgehen (K35c W5c2): eine nach der anderen, danach gelesen und weg
 {const {W,F}=a,S=W.S;S.auf=[{von:'vorstand',titel:'Der Vorstand',t:'Willkommen'},{von:'co',titel:'Co-Trainer',t:'Tipp'},{von:'stab',titel:'Stab',liste:['eins','zwei']}];S.aufN=3;
   pruefe('Meldung 1 von 3',()=>{F.aufgehenZeigen();const h=a.ov();if(!/Nachricht 1 von 3/.test(h))melde('Meldungen','Zähler fehlt');return h;});

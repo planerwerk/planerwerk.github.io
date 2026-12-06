@@ -157,7 +157,7 @@ function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgV
   if(z.geduld<=0){zgAbschluss(nein?'genug':'ja');return;}
   if(z.runde>=3)z.satz=`${z.satz||''} Das ist mein letztes Wort.`.trim();
   save();render();}
-function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;if(z.t0==null)z.t0=S.trust;z.b0=transferBudget(t);
+function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;delete S.zgGruss;if(z.t0==null)z.t0=S.trust;z.b0=transferBudget(t);
   if(z.ziel!=null){S.target=z.ziel;z.stufe=z.ziel-z.vorschlag;}
   if(art==='genug'){z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Präsident hat genug verhandelt. Es gilt ${targetText(t.lg,S.target)}.`,'bad');}
   else news(`Zielgespräch: Ihr habt euch geeinigt. Es gilt ${targetText(t.lg,S.target)}.`,z.stufe<0?'good':'');
@@ -166,10 +166,10 @@ function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)retu
 function zgErgebnisZeigen(art){const z=meinZg();if(!z)return;const t=myT(),b1=transferBudget(t),tv=S.trust-(z.t0!=null?z.t0:S.trust);
   ov(`<div class="phead"><h2>${art==='genug'?'Gespräch beendet':'Abgemacht!'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg">
     <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${art==='genug'?'😤':'🤝'}</span>${aufgehenBild('vorstand',z.laune)}</div><p class="zg-ziel">${esc(targetText(t.lg,S.target))}</p>
-    <div class="facts">${fact('Transferbudget',`${fmt(z.b0!=null?z.b0:b1)} → ${fmt(b1)}`)}${fact('Vertrauen',tv>0?'▲ gestiegen':tv<0?'▼ gesunken':'▶ gleich')}</div></div>`);}
+    <div class="facts">${fact('Transferbudget',`${fmt(z.b0!=null?z.b0:b1)} → ${fmt(b1)}`)}${fact('Vertrauen',tv>0?'▲ gestiegen':tv<0?'▼ gesunken':'▶ gleich')}</div></div><div class="row ag-nav"><button type="button" class="go" id="ev-ok" onclick="closeOv();render()">Weiter ▶</button></div>`);const b=document.getElementById('ev-ok');if(b&&b.focus)b.focus();} /* gelber Knopf wie beim Ergebnis anderer Entscheidungen (N59), W5g2 */
 function zielgespraechKarte(){if(!zgOffen())return'';const z=zgVorbereiten(),t=myT(),fr=frei('zielgespraech'),letzt=z.runde>=3;
   const sagt=z.satz||`Ich schlage vor: ${targetText(t.lg,z.ziel)}. Was meinen Sie?`;
-  return`<div class="card zg"><h3 class="zg-titel">Zielgespräch</h3><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">„${esc(sagt)}“</p>
+  return`<div class="card zg"><h3 class="zg-titel">Zielgespräch</h3><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div><small>Präsident ${esc(praesidentName(t))}</small>${S.zgGruss&&!z.runde?`<p class="zg-sagt zg-gruss">„${esc(S.zgGruss)}“</p>`:''}<p class="zg-sagt">„${esc(sagt)}“</p>
     <div class="zg-geduld" role="img" aria-label="Geduld des Vorstands: ${z.geduld} von ${ZG_GEDULD}"><span>Geduld</span>${[...Array(ZG_GEDULD)].map((_,i)=>`<i class="${i<z.geduld?'an':''}"></i>`).join('')}</div></div></div>
     ${fr?`<div class="zg-knoepfe">${!letzt&&zgGeht(z,t.lg,-1)?`<button onclick="zgAntwort('mehr')" title="Mehr Geld für Transfers und mehr Ruf, wenn du lieferst. Das Ziel gilt dann aber.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button onclick="zgAntwort('weniger')" title="Weniger Druck, aber weniger Geld. Er sagt nicht immer ja.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}<button class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button></div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`}
     ${nebenzielTauschText()}</div>`;}

@@ -3,4 +3,4 @@
 // Aufruf: await require('./vor-tag-ende')(pg) direkt vor pg.click('header .go'). Kein eigener Test.
 module.exports=async(pg,lz)=>{
   await pg.evaluate(()=>{const o=document.querySelector('#ov .ovb');if(typeof TAB!=='undefined'&&TAB!=='buero'&&(!o||document.querySelector('.ev-dlg, .ev-erg')))tab('buero');});
-  for(let i=0;i<20&&await pg.$('#ev-spaeter, #ev-ok');i++){if(lz&&await pg.$('.lzkarte'))break;await pg.click('#ev-spaeter, #ev-ok');}}; /* auch das Ergebnis einer Entscheidung (K35d N59) */
+  for(let i=0;i<20&&await pg.$('#ev-spaeter, #ev-ok, #ov .ev-dlg .zg button.go');i++){if(lz&&await pg.$('.lzkarte'))break;await pg.click('#ev-spaeter, #ev-ok, #ov .ev-dlg .zg button.go');}}; /* auch das Ergebnis einer Entscheidung (K35d N59) */

@@ -108,3 +108,14 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
   - kein Fenster kehrt mehr als zweimal hintereinander wieder;
   - ein Datumsformat, Komma als Dezimaltrenner.
 - **Als Nächstes:** das Live-Spiel (Tor, Halbzeit), die Entlassung und die Handy-Größe.
+
+## 8. Stand des Baus (Claude, 6.12.2026)
+
+| Paket | Stand | Was gebaut ist |
+|---|---|---|
+| W5g1 | ✅ 58b8932 | Nach dem Karriereende führt der gelbe Knopf „Neue Karriere ▶“ weiter. „Weiter“ zeigt den Abschluss statt wieder die Saisonbilanz. |
+| W5g2 | ✅ | Kein eigenes Fenster für den Präsidenten mehr. Seine Begrüßung steht als erster Satz im Zielgespräch, das nach der Zeitung von selbst aufgeht, ohne „Später“. Co-Trainer und Stab stehen in der Post, die Tour startet über ❓ im Kopf. Gemessen: 10 Klicks bis ins Büro (vorher 19). Das Ergebnis „Abgemacht!“ hat jetzt einen gelben Knopf „Weiter ▶“. |
+| W5g3 | ✅ 42df5e0 | Vollbild nur zu besonderen Spielen: Derby, Pokal, Europapokal, Flutlicht oder Schnee zu Hause. Höchstens eins je Spieltag, dieselbe Szene höchstens alle 28 Tage, nie über einem offenen Fenster. |
+| W5g4 | ✅ 42df5e0 | „Sicher?“ nur bei Frist, Versprechen oder auslaufendem Vertrag. Alle anderen Hinweise liegen hinter 💡 neben „Weiter“. |
+| W5g6 | ✅ | Im Kopf und in der Tabellen-Karte steht kein Platz vor dem 1. Spieltag („Platz –“, „1. Spieltag am …“). Die Vorstand-Karte zeigt ein Wort statt der Zahl aus dem Kopf. Das nächste Spiel steht nur einmal. Wochen ohne Spiel und sieben gleiche Urlaubstage fallen weg, das Wort für eine Pause steht nur am ersten Tag. Neue Beschriftung: „🐷 Privat …“ und „0 von 3 Aufgaben · noch 4 Spiele“. |
+| W5g5, W5g7, W5g8 | offen | |

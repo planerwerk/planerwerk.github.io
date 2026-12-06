@@ -156,13 +156,12 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   // Seit K35d (N53, N54, N57): Der Präsident begrüßt dich im Gespräch und nennt nur ungefähr, was er erwartet; das Ziel kommt im Zielgespräch. Der Co-Trainer stellt sich vor.
   // Danach die Frage nach der Tour zum Mitmachen (js/tour.js). Vor dem Start ist nichts unterschrieben (N56).
   const pn=praesidentName(myT()),grob=ERWARTUNG_GROB[zielKurz(myT().lg,S.target,(VEREINE[id]||{}).vor)]||'eine ordentliche Saison';
-  // Einstieg kürzer (K35g W5g2, Lauf 40: 19 Klicks bis ins Büro): eine Nachricht des Präsidenten statt zwei, das genaue Ziel folgt gleich im Zielgespräch.
-  const dialog=[{sagt:`Willkommen ${mitVerein('bei',myT().name)}, ${name}! Wir erwarten${grob.startsWith('dass')?',':''} ${grob}. Das genaue Ziel besprechen wir gleich.`,antworten:[['Das bekommen wir hin.',1,'Genau das will ich hören. Auf gute Zusammenarbeit!'],['Ich will mehr erreichen.',0,'Ehrgeiz! Darüber reden wir gleich.'],['Das wird schwer.',-1,'Dafür haben wir Sie geholt.']]}];
+  // Einstieg kürzer (K35g W5g2, Lauf 40: 19 Klicks bis ins Büro): Der Präsident begrüßt dich im Zielgespräch, das nach der Zeitung von selbst aufgeht. Kein eigenes Fenster mehr.
+  S.zgGruss=`Willkommen ${mitVerein('bei',myT().name)}, ${name}! Wir erwarten${grob.startsWith('dass')?',':''} ${grob}.`; /* steht im Zielgespräch als erster Satz (W5g2): Begrüßung und Ziel in einem Fenster */
   if(stabListe.length)news(`Der Trainerstab hat zum Start schon erledigt: ${stabListe.join(' ')}`);
   news(`Präsident ${pn} begrüßt dich und bespricht mit dir das Saisonziel.`,'good');
   // Co-Trainer und Trainerstab stehen in den Meldungen, die Tour startet über ❓ oben rechts (W5g2): im Einstieg nur noch der Präsident
   news(`${coR}${co?' '+co:''}: Schön, dass du da bist, Boss! Ich hab mich schon um die Trainingspläne für die Vorbereitung gekümmert. Soll ich dir alles zeigen? Klick oben rechts auf ❓.`);
-  S.auf=[{von:'vorstand',titel:`Präsident ${pn}`,dialog,laune:0.4}];S.aufN=S.auf.length;
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.
