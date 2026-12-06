@@ -3937,3 +3937,21 @@ Geprüft wurde 61edd6f..bb50d5d mit Welle 5g (K35g). Es stürzt nichts ab. Bei 1
 - **Fans und Tabelle:** Fans hatte die Überschrift doppelt, das Kopfbild ist bei niedrigem Fenster etwas flacher. Die Tabelle hat bei niedrigem Fenster engere Zeilen und kleine Liga-Knöpfe, alle 18 Vereine passen jetzt.
 - **Schmales Fenster (390 px, T41.4):** Kader (+254 px), Kabine (+459) und Statistik (+75) liefen seitlich über. Einspaltige Bildschirme nutzen jetzt `minmax(0,1fr)`, die Kaderliste rollt in ihrem Kasten. Alle 24 Ansichten passen.
 - **Fachwörter:** In wörtlicher Rede („…“) setzt das Spiel kein ⓘ mehr, vorher etwa im Fanforum „Ich halt das Transferfenster ⓘ kaum aus“.
+
+## IK. Prüfung der Usability-Änderungen vom 6.12. und der IJ-Korrekturen (6. Dezember 2026 nachmittags, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde bb50d5d..7a55675. Es stürzt nichts ab. Ohne Befund blieben:
+- die Merkzeiten in `erinnerungenAnsehen`, auch ohne `S.vb`;
+- die harten Erinnerungen;
+- `ztSchlag` und der Gerüchtefilter der Zeitung;
+- die Ansage der Trefferzahl;
+- `position:relative` an den Spalten (geprüft gegen jede absolut gesetzte Regel; `.wahl-liste` hängt weiter an `.wahl-feld`).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IK1 | Mittel: Zwischen 981 und 1000 px Breite war die Aufstellung schon einspaltig, aber noch in fester Höhe. Drei Spalten zu je etwa 150 px scrollten einzeln. | ✅ behoben: `.as-schirm` bleibt bei der Grenze 980 px, dort mit `minmax(0,1fr)` |
+| IK2 | Mittel: Ein offenes `<details>` meldet schon beim Zeichnen ein `toggle`. Darum blieb jede einmal vorgeschlagene Runde offen, auch in der nächsten Saison. | ✅ behoben: Gemerkt wird nur, was vom Vorschlag abweicht. Der Schlüssel enthält die Saison |
+| IK3 | Niedrig: Die 💡-Hinweise galten schon als gesehen, wenn man am Spieltag „Weiter“ drückte und im Vorbericht „Aufstellung ändern“ wählte. | ✅ behoben: Markiert wird erst in `weiterUI`, wenn der Tag wirklich weitergeht |
+| IK4 | Niedrig: Das ✕ im 💡-Fenster stand als breiter Balken über der Überschrift. | ✅ behoben: Kopfzeile `.phead` wie in jedem Fenster |
+| IK5 | Niedrig: Die schmaleren Knöpfe der Kopfleiste machten die Chips der Statistik größer. | ✅ behoben: nur `.as-kopf>button:not(.tm-chip)` |
+| IK6 | Niedrig: Wer das Europapokalfinale ohne Live-Spiel verlor, sah keine Szene zur Niederlage. | ✅ behoben: Rückspiel und Finale tragen `ko` im Ergebnis |

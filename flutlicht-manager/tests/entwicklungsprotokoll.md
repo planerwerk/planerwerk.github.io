@@ -311,6 +311,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - „Weiter“ aus 💡 übersprang „Sicher?“.
   - Derby- und Pokal-Szenen wurden nicht erkannt.
   - Kleinere Punkte zu Vorlesen, Fokus und einem Zeitungstext.
+- **Prüfung IK, 6 Funde, alle behoben:**
+  - Aufstellung bei 981 bis 1000 px Breite.
+  - Aufgeklappte Pokalrunden blieben offen.
+  - 💡-Hinweise wurden schon im Vorbericht als gesehen gezählt.
+  - ✕ im 💡-Fenster.
+  - Chips der Statistik.
+  - Szene zum verlorenen Europapokalfinale.
 - **Nicht gelaufen:** Node-Tests und die Playwright-Skripte des Planers. Hier gibt es kein Node.
 
 ### 5.12.2026 abends: Spielersuche, Titelmusik, Vorschläge im Vertrag (Zweig `mitarbeit/popolupo-w5c-daten`)
