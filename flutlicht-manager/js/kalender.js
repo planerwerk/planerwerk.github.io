@@ -118,7 +118,10 @@ function sommerpause(){if(S.phase==='end'&&!S.fired){S.phase='sommer';save();}}
 const erinnerungAn=k=>!(S.einst&&S.einst.aus&&S.einst.aus[k]);
 // Nur was echte Folgen hat, hält „Weiter“ mit einem Fenster auf (Frist heute, Versprechen kippt, Verträge laufen aus). Der Rest steht als 💡 neben „Weiter“ (K35g W5g4, Lauf 40: 47 Nachfragen je Saison).
 const ERINNERUNG_HART=new Set(['frist','versprechen','vertrag']);
-const erinnerungenHart=()=>erinnerungen().filter(e=>ERINNERUNG_HART.has(e.art)),erinnerungenWeich=()=>erinnerungen().filter(e=>!ERINNERUNG_HART.has(e.art));
+// Die Erinnerungen „höchstens einmal je Woche“ merken sich den Tag, an dem sie kamen (S.planEr, S.lpEr, S.tsEr, S.vb.er). 💡 und „Sicher?“ sehen nur nach,
+// gemerkt wird erst, wenn der Tag mit dem Hinweis wirklich weitergeht (tagBeenden). Sonst verbrauchte schon das Zeichnen des Kopfs den Hinweis (Prüfung IJ1).
+function erinnerungenAnsehen(){const alt=[S.planEr,S.lpEr,S.tsEr,S.vb&&S.vb.er];try{return erinnerungen();}finally{S.planEr=alt[0];S.lpEr=alt[1];S.tsEr=alt[2];if(S.vb)S.vb.er=alt[3];}}
+const erinnerungenHart=()=>erinnerungenAnsehen().filter(e=>ERINNERUNG_HART.has(e.art)),erinnerungenWeich=()=>erinnerungenAnsehen().filter(e=>!ERINNERUNG_HART.has(e.art));
 function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot ${esc(mitVerein('von',tn(o.tid)))} für ${esc(p.n)} (${esc(angebotBetrag(o))}) gilt nur noch heute.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
   if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});

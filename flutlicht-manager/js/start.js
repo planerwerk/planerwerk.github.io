@@ -126,7 +126,7 @@ function geschichteZeigen(){const t=myT(),c=VEREINE[S.my]||{},z=zielKurz(t.lg,S.
     <div class="zt-lauf"><figure class="zt-foto"><div class="zt-wand" aria-hidden="true">${Array.from({length:18},()=>wappen(S.my,26)).join('')}</div><div class="zt-person">${trainerGesicht(150)}</div><div class="zt-tisch" aria-hidden="true"><span>🎤</span><span>🎤</span></div>
       <figcaption>${esc(S.mgr)} bei der Vorstellung im Stadion. Foto: Kurier</figcaption></figure>
     <div class="zt-spalten"><p class="zt-text">${esc(mitVerein('Nom',t.name))} ${vereinArtikel(t.name).art==='pl'?'haben':'hat'} ${S.mgrW?'eine neue Cheftrainerin':'einen neuen Cheftrainer'}: ${esc(S.mgr)} übernimmt zur Saison ${S.season}/${String((S.season+1)%100).padStart(2,'0')}. ${lage}${pr?` „Wir sind überzeugt, dass das passt“, sagt Präsident ${esc(pr)}.`:''}</p>
-    <p class="zt-ziel">Das genaue Saisonziel will der Vorstand in den nächsten Tagen mit ${esc(last(S.mgr))} besprechen.</p></div></div></article>
+    <p class="zt-ziel">Das genaue Saisonziel will der Vorstand gleich nach der Vorstellung mit ${esc(last(S.mgr))} besprechen.</p></div></div></article>
     <button type="button" class="go" id="losgehts" onclick="TAB='buero';render();window.scrollTo(0,0);aufgehenZeigen()">Los geht's: ab ins Büro</button></div>`;
   const b=document.getElementById('losgehts');if(b)b.focus();}
 // Startbildschirm (K35d W5d1, N44, N45, 3.12.2026, popolupo, vorläufig): das Stadion bei Nacht groß mit Logo darüber, leichter Nebel im Flutlicht,
