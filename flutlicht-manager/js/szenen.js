@@ -43,7 +43,9 @@ let SZ_T=null,SZ_DANACH=null,SZ_FOKUS=null;
 function szeneZeigen(name,o={}){try{return szeneZeigenLauf(name,o);}catch(e){if(typeof console!=='undefined')console.error(e);return false;}}
 function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLElement==='undefined'||!document.body||!document.body.appendChild)return false;
   if(typeof navigator!=='undefined'&&navigator.webdriver)return false; /* unter Testautomatik (Playwright) keine Vollbilder, die Klicks abfangen (ID10); Kopfbilder bleiben, damit die UI-Tests sie sehen (Prüfung IE7) */const id=szeneId(name,o.wahl);if(!id||!S)return false;
-  if(!o.immer){const W=S.szW||(S.szW={}),heute=absTag(S.tag);if(W[name]!=null&&heute-W[name]<RSZ().proWoche)return false;W[name]=heute;}
+  if(!o.immer&&!o.spiel&&typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())return false; /* nie über einem offenen Fenster (K35g W5g3) */
+  if(!o.immer){const W=S.szW||(S.szW={}),heute=absTag(S.tag),ab=RSZ().abstand||RSZ().proWoche;if(W[name]!=null&&heute-W[name]<ab)return false;
+    if(o.spiel){if(S.szSpielTag===heute)return false;S.szSpielTag=heute;} /* höchstens ein Vollbild je Spieltag (W5g3) */W[name]=heute;}
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
   const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o),still=szeneSvg(name,id,farbe,'sz-bild');
   el.className=`sz sz-${o.art||'zoom'}${vid?' sz-mit-video':''}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
@@ -73,12 +75,17 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}},true);
 // Anlässe (K35d §8, Tabelle)
 // Abpfiff: Sieg, Unentschieden oder Niederlage, drei Sekunden, danach das Ergebnis darunter
-function szeneAbpfiff(sieg,remis){return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
+// Welle 5g (K35g W5g3, Lauf 40: zwei Vollbilder je Spiel, über 100 je Saison): Vollbilder zum Spiel nur zu besonderen Anlässen.
+// Besonders: Pokal und Europapokal, Derby; zum Anpfiff außerdem Flutlicht und Schnee bei Heimspielen. Ergebnis: Sieg in Pokal, Europapokal oder Derby, Niederlage nur, wenn sie das Aus bedeutet.
+function szeneSpielArt(){try{const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null;if(!e)return{};const geg=[e.h,e.a].find(x=>typeof x==='number'&&x!==S.my);
+  return{wettbewerb:!!e.art&&e.art!=='liga',derby:geg!=null&&typeof istDerby==='function'&&istDerby(S.my,geg)};}catch(x){return{};}}
+function szeneAbpfiffBesonders(sieg,remis,ko){const a=szeneSpielArt();return(sieg&&(a.wettbewerb||a.derby))||(!sieg&&!remis&&ko&&a.wettbewerb)||(remis&&a.derby);}
+function szeneAbpfiff(sieg,remis,ko){if(!szeneAbpfiffBesonders(sieg,remis,ko))return false;return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,spiel:1,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
 // Live: wie abpfiffSequenz (Elfmeterschießen, im Rückspiel das Gesamtergebnis G.o.agg, Prüfung ID7)
-function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];return szeneAbpfiff(d>0,d===0);}catch(e){return false;}}
+function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];return szeneAbpfiff(d>0,d===0,!!(G.o&&G.o.ko));}catch(e){return false;}}
 function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.my?1:-1;if(s<0||m.test)return;
   const sc=[m.hg,m.ag],A=m.agg,d=m.pen?m.pen[s]-m.pen[1-s]:A?(sc[s]+A[s])-(sc[1-s]+A[1-s]):sc[s]-sc[1-s]; /* wie szeneAbpfiffLive: Elfmeterschießen, sonst im Rückspiel das Gesamtergebnis (Prüfung IE2) */
-  szeneAbpfiff(d>0,d===0);}catch(e){}}
+  szeneAbpfiff(d>0,d===0,!!(m.ko||A||m.pen));}catch(e){}}
 // Saisonende: Meister, Pokal, Aufstieg, Abstieg (die größte Nachricht zuerst)
 function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
   const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me))||(sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me); /* auch die verlorene Relegation (Prüfung ID7) */
@@ -86,10 +93,10 @@ function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
   return k?szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true,danach}):false;}
 // Anpfiff im Live-Spiel (kein Testspiel): Heimspiel im Stadion bei Tag oder Nacht nach der Anstoßzeit, Auswärtsspiel mit dem Mannschaftsbus (Prüfung ID13).
 // danach startet das Spiel erst, wenn die Szene zu ist (ID1).
-function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
-  if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach});
+function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;const sa=szeneSpielArt(),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
+  if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});
   const w=szeneWetter(); /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
-  return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':w===1?'szene_stadion_tag':'szene_fans_choreo',{text:'Heimspiel',danach});} /* Regen, Dämmerung: Choreo im passenden Wetter (Prüfung IE4) */
+  return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':w===1?'szene_stadion_tag':'szene_fans_choreo',{text:'Heimspiel',danach,spiel:1});} /* Regen, Dämmerung: Choreo im passenden Wetter (Prüfung IE4) */
 // Neuzugang: einmal je Woche, mit Namen
 function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
 // Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)

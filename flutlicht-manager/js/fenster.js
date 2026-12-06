@@ -158,7 +158,7 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
 function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.karriereEnde){karriereAbschluss(true);return;} /* Karriere beendet: „Weiter“ zeigt den Abschluss, nicht wieder Saisonbilanz und Jobangebote (Lauf 40, T40.1, W5g1) */
   if(S.phase==='end'){showSummary();return;}if(S.fired){showFired();return;}
-  if(!ohneErinnerung){const e=erinnerungen();if(e.length){zeigeErinnerungen(e);return;}}
+  if(!ohneErinnerung){const e=erinnerungenHart();if(e.length){zeigeErinnerungen(e);return;}}
   if(heuteMeinSpiel()){showPre(meinSpiel(S.tag));return;}
   if(heuteTestLive()){showPreTest();return;} /* Testspiel live ansehen (K11) */
   weiterUI();}
@@ -168,8 +168,8 @@ const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[])];
 function weiterUI(){if(typeof tourTag==='function')tourTag(); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7); die Tour endet dann (HU5) */const vor=new Set(briefStand()),t0=S.tag;BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
   closeOv();TAB='buero';render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   if(!S.fired&&S.phase!=='end'&&briefStand().some(x=>!vor.has(x)))klang('brief');if(typeof szenePause==='function')szenePause(t0);} /* Winterpause als Szene (W5d15) */
-function zeigeErinnerungen(E){ov(`<h2>Sicher? Du kannst noch …</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>
-  <div class="row zg-knoepfe" style="margin-top:12px"><button onclick="closeOv()">Abbrechen</button><button class="go" id="trotzdem" onclick="closeOv();tagBeenden(1)">Trotzdem weiter ▶</button></div>`);}
+function zeigeErinnerungen(E,nurAnsehen){ov(`<h2>${nurAnsehen?'💡 Hinweise':'Sicher? Du kannst noch …'}</h2><div class="opts">${E.map(e=>`<div class="card"><p>${e.text}</p><div class="row between"><button onclick="closeOv();${e.ev?`ereignisOeffnen('${e.ev}')`:`tab('${e.tab}')`}">${e.knopf}</button><label class="pick"><input type="checkbox" onchange="erinnerungAus('${e.art}',this.checked)"> nicht mehr erinnern</label></div></div>`).join('')}</div>
+  <div class="row zg-knoepfe" style="margin-top:12px"><button onclick="closeOv()">Abbrechen</button><button class="go" id="trotzdem" onclick="closeOv();tagBeenden(1)">${nurAnsehen?'Weiter ▶':'Trotzdem weiter ▶'}</button></div>`);}
 function erinnerungAus(art,aus){S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};if(aus)S.einst.aus[art]=1;else delete S.einst.aus[art];save();}
 function showPre(e){const t=myT(),f=paarung(e),out=squad(S.my).filter(p=>!avail(p));
   ov(`<h2>${esc(spielName(e))} · ${spielZeit(e)} Uhr</h2>${f?`<div class="board"><div class="t">${esc(tn(f[0]))}</div><div class="score">–:–</div><div class="t">${esc(tn(f[1]))}</div></div>${tauziehenNaechstes()}`:'<p>Der Gegner wird jetzt ausgelost.</p>'}

@@ -116,6 +116,9 @@ function sommerpause(){if(S.phase==='end'&&!S.fired){S.phase='sommer';save();}}
 
 // Erinnerungen vor „Tag beenden“: nur, wenn wirklich etwas offen ist. Jede Art ist im Menü abschaltbar. ev: öffnet das Ereignisfenster statt einer Seite (Prüfung HO6).
 const erinnerungAn=k=>!(S.einst&&S.einst.aus&&S.einst.aus[k]);
+// Nur was echte Folgen hat, hält „Weiter“ mit einem Fenster auf (Frist heute, Versprechen kippt, Verträge laufen aus). Der Rest steht als 💡 neben „Weiter“ (K35g W5g4, Lauf 40: 47 Nachfragen je Saison).
+const ERINNERUNG_HART=new Set(['frist','versprechen','vertrag']);
+const erinnerungenHart=()=>erinnerungen().filter(e=>ERINNERUNG_HART.has(e.art)),erinnerungenWeich=()=>erinnerungen().filter(e=>!ERINNERUNG_HART.has(e.art));
 function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot ${esc(mitVerein('von',tn(o.tid)))} für ${esc(p.n)} (${esc(angebotBetrag(o))}) gilt nur noch heute.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
   if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});

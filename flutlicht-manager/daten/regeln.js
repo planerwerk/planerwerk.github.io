@@ -25,7 +25,7 @@ const REGELN={
     groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
     gesichtBilder:true,              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
-    szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,dauer:3200,
+    szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,abstand:28,dauer:3200,
       wetter:{flutlichtAb:18*60,flutlichtSommerAb:20*60,daemmerungAb:15*60,daemmerungWinterAb:13*60,schnee:30,regen:12,regenWinter:25},
       // Clips aus ComfyUI (bilder/videos, 5 s) statt des Standbilds: je Szene das Wetter, zu dem der Clip passt (null: jedes), und der Anteil der Tage in Prozent.
       // Nicht dabei: Studio (Publikum magenta, Fantasieschrift), Kabine (kein Panorama, Halbzeit zeichnet ständig neu), Tor (Szene dauert nur 1,1 s), Fans (nur Kopfbild).
