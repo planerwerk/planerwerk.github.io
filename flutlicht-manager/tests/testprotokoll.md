@@ -76,6 +76,8 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 | T42.2 | `tests/lizenz.js`: Gleichschritt nur 67 von 150 Tagen. | offen, schon vor Welle 5i |
 | T42.3 | `tests/seed.js`: Neuladen nach Halt 33 ergibt einen anderen Verlauf. | offen, schon vor Welle 5i |
 | T42.4 | werbung.js 3 und 21 erwarteten die Automatik sofort, seit K35d N56 wählt sie vor dem ersten Spiel. | ✅ Test angepasst |
+| T42.5 | Gesichtswahl (W5i3): `konzepte/_gesichtswahl-pruefung.js` geht für Mann und Frau jeden Hautton und jede Altersstufe durch. Ergebnis: 4 Altersstufen je Hautton, alle mit eigenen Bildern, keine zwei gleich; dazu keine byte-gleichen Bilddateien. | ✅ |
+| T42.6 | Pfiff (W5i4): Klick auf „Anpfiff!“ spielt `klang('pfiff')`, im Browser geprüft. | ✅ |
 
 ## Lauf 41, 6.12.2026: Welle 5g selbst gebaut und geprüft (Claude, popolupo pausiert)
 

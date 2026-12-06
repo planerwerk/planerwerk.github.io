@@ -38,12 +38,20 @@ const einBild=()=>{const L=einBilder();return L.length?L[Math.min(EIN.bildNr||0,
 const EIN_TR_FARBE=[0,1,3,4,5,6,7],EIN_TR_FRISUR={glatze:0,rasiert:1,kurz:3,lockenkurz:4,locken:4,mittel:5,iro:6,afro:7,lang:8,zoepfe:8,tuch:8,dutt:9},EIN_TR_BART=[0,1,2,4];
 function einMerkmale(){const a=einAusStart(),id=einBild(),H=id?gesichtTrHaar(id):null;
   return{alter:a.alter,haut:EIN_HAUT[a.h],haar:H?EIN_TR_FARBE[H.f]:a.alter>=55?7:1,fr:H&&EIN_TR_FRISUR[H.s]!=null?EIN_TR_FRISUR[H.s]:3,bart:H&&!EIN.w?EIN_TR_BART[H.b]||0:0};}
-function einMerkmal(k,d){const a=einAusStart();if(k==='alter'){const[lo,hi,st]=EIN_ALTER;let v=a.alter+d*st;if(v>hi)v=lo;if(v<lo)v=hi;a.alter=v;einstiegZeigen(`mk-alter-${d<0?'z':'v'}`);return;}
-  if(k==='h'){a.h=clamp(d,0,EIN_HAUT.length-1);einstiegZeigen(`ein-h-${a.h}`);}}
+// Nur Wahlen mit eigenem Bild (K35h W5i3, N113): Alter springt zwischen den Altersstufen, zu denen es Bilder gibt; Hauttöne ohne Bild sind gesperrt
+const EIN_STUFEN=[35,45,55,65],einTr=()=>gesichtBilderDa()&&GESICHTER.tr?GESICHTER.tr:null;
+const einStufenDa=(g,h)=>{const L=einTr();return L?EIN_STUFEN.filter(st=>L.some(e=>e[1]===g&&e[2]===st&&e[3]===h+1)):[];};
+const einHautDa=(g,st)=>{const L=einTr();return L?EIN_HAUT.map((_,i)=>i).filter(i=>L.some(e=>e[1]===g&&e[2]===st&&e[3]===i+1)):[];};
+function einPassen(){const a=einAusStart(),g=EIN.w?'w':'m';if(!einTr())return;let B=einStufenDa(g,a.h);
+  if(!B.length){const h=EIN_HAUT.map((_,i)=>i).find(i=>einStufenDa(g,i).length);if(h==null)return;a.h=h;B=einStufenDa(g,h);}
+  const st=einStufe(a.alter);a.alter=B.includes(st)?st:B.reduce((x,y)=>Math.abs(y-st)<Math.abs(x-st)?y:x);}
+function einMerkmal(k,d){const a=einAusStart();if(k==='alter'&&einTr()){einPassen();const B=einStufenDa(EIN.w?'w':'m',a.h),i=B.indexOf(a.alter);a.alter=B[(i+d+B.length)%B.length];einstiegZeigen(`mk-alter-${d<0?'z':'v'}`);return;}
+  if(k==='alter'){const[lo,hi,st]=EIN_ALTER;let v=a.alter+d*st;if(v>hi)v=lo;if(v<lo)v=hi;a.alter=v;einstiegZeigen(`mk-alter-${d<0?'z':'v'}`);return;}
+  if(k==='h'){a.h=clamp(d,0,EIN_HAUT.length-1);einPassen();einstiegZeigen(`ein-h-${a.h}`);}}
 function einBildWahl(j){EIN.bildNr=j;einstiegZeigen(`ein-b-${j}`);}
 // Würfel: ein zufälliges Bild des gewählten Geschlechts, Alter und Haut folgen dem Bild
 function einMerkmalWurf(){const z=n=>Math.floor(Math.random()*n),a=einAusStart(),g=EIN.w?'w':'m',L=gesichtBilderDa()&&GESICHTER.tr?GESICHTER.tr.filter(e=>e[1]===g):[];EIN.gs=z(1000);
-  if(L.length){const e=L[z(L.length)];a.h=clamp(e[3]-1,0,EIN_HAUT.length-1);a.alter=clamp(e[2]-5*z(2),EIN_ALTER[0],EIN_ALTER[1]);EIN.bildNr=Math.max(0,einBilder().indexOf(e[0]));}
+  if(L.length){const e=L[z(L.length)];a.h=clamp(e[3]-1,0,EIN_HAUT.length-1);a.alter=e[2];EIN.bildNr=Math.max(0,einBilder().indexOf(e[0]));}
   else{a.alter=EIN_ALTER[0]+EIN_ALTER[2]*z((EIN_ALTER[1]-EIN_ALTER[0])/EIN_ALTER[2]+1);a.h=z(EIN_HAUT.length);}
   einstiegZeigen('gs-wurf');}
 // Name (N46): zwei leere Felder mit Beispiel als Platzhalter; ohne Nachnamen geht es nicht weiter, der Würfel schlägt einen Namen vor
@@ -53,7 +61,7 @@ function einNameWurf(){const V=einListe(VORNAMEN),N=einListe(NACHNAMEN).filter(x
   const v=document.getElementById('mgr-vor'),n=document.getElementById('mgr');if(v)v.value=V[Math.floor(Math.random()*V.length)]||'';if(n)n.value=N[Math.floor(Math.random()*N.length)]||'';einNameGeaendert();if(n)n.focus();}
 const EIN_SCHRITTE=['Name','Gesicht','Verein','Spielweise'];
 function einstieg(s){if(EIN.stufe==null)EIN.stufe=REGELN.schwierigkeit.standard;if(EIN.lern==null)EIN.lern=RLZ.start?1:0;EIN.s=Math.max(0,Math.min(4,s));renderStart();window.scrollTo(0,0);}
-function einstiegWeiter(){const s=EIN.s;
+function einstiegWeiter(){const s=EIN.s;if(s===4&&typeof klang==='function')try{klang('pfiff');}catch(e){} /* Anpfiff! mit Pfiff (K35h W5i4) */
   if(s===1){einNameGeaendert();if(!EIN.nach.trim()){const n=document.getElementById('mgr');if(n)n.focus();return;}EIN.name=`${EIN.vor.trim()} ${EIN.nach.trim()}`.trim().slice(0,40);}
   if(s===3&&EIN.club==null)return;
   if(s===4){newGame();return;}
@@ -94,11 +102,11 @@ function einstiegZeigen(fokus){const s=EIN.s;if(!s)return renderStart();
   let inhalt='',weiter=true;
   if(s===1){weiter=!!EIN.nach.trim();const ent=`onkeydown="if(event.key==='Enter')einstiegWeiter()" oninput="einNameGeaendert()"`;
     inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie heißt du?</h2><div class="ein-namen"><input id="mgr-vor" class="ein-name" value="${esc(EIN.vor)}" maxlength="18" autocomplete="off" placeholder="Vorname, etwa Jonas" aria-label="Vorname" ${ent}><input id="mgr" class="ein-name" value="${esc(EIN.nach)}" maxlength="21" autocomplete="off" placeholder="Nachname, etwa Brandt" aria-label="Nachname" ${ent}><button type="button" class="rund" id="name-wurf" onclick="einNameWurf()" aria-label="Zufälliger Name" title="Zufälliger Name">🎲</button></div>`;}
-  else if(s===2){const a=einAusStart(),L=einBilder(),id=einBild(),nH=EIN_HAUT.length;
+  else if(s===2){einPassen();const a=einAusStart(),L=einBilder(),id=einBild(),nH=EIN_HAUT.length;
     inhalt=`<h2 class="ein-frage" id="ein-frage" tabindex="-1">Wie siehst du aus?</h2><div class="ein-aussehen"><div class="ein-bild">${gesicht({n:EIN.name,nat:'GER',age:a.alter,team:-1,gs:EIN.gs,aus:einAus(einMerkmale()),w:EIN.w?1:0,bild:id},170)}</div><div class="ein-merkmale">
       <div class="tm-chips ein-w" role="group" aria-label="Du bist">${[[0,'Mann'],[1,'Frau']].map(([v,n])=>`<button type="button" class="tm-chip" id="ein-w-${v}" aria-pressed="${(EIN.w?1:0)===v}" onclick="EIN.w=${v};einstiegZeigen('ein-w-${v}')">${n}</button>`).join('')}</div>
       <div class="ein-mk"><span>Alter</span><button type="button" class="rund klein" id="mk-alter-z" onclick="einMerkmal('alter',-1)" aria-label="Alter: jünger">◀</button><b>${a.alter} Jahre</b><button type="button" class="rund klein" id="mk-alter-v" onclick="einMerkmal('alter',1)" aria-label="Alter: älter">▶</button></div>
-      <div class="ein-mk ein-mk-frei"><span>Hautton</span><div class="ein-haut" role="group" aria-label="Hautton, links hell, rechts dunkel">${EIN_HAUT.map((x,i)=>`<button type="button" class="ein-hf" id="ein-h-${i}" style="background:${AUSSEHEN.haut[x]}" aria-pressed="${a.h===i}" aria-label="Hautton ${i+1} von ${nH}${i===0?', am hellsten':i===nH-1?', am dunkelsten':''}" onclick="einMerkmal('h',${i})"></button>`).join('')}</div></div>
+      <div class="ein-mk ein-mk-frei"><span>Hautton</span><div class="ein-haut" role="group" aria-label="Hautton, links hell, rechts dunkel">${EIN_HAUT.map((x,i)=>`<button type="button" class="ein-hf" id="ein-h-${i}" style="background:${AUSSEHEN.haut[x]}" aria-pressed="${a.h===i}" aria-label="Hautton ${i+1} von ${nH}${i===0?', am hellsten':i===nH-1?', am dunkelsten':''}" onclick="einMerkmal('h',${i})"${einTr()&&!einHautDa(EIN.w?'w':'m',einStufe(a.alter)).includes(i)?' disabled':''}></button>`).join('')}</div></div>
       ${L.length>1?`<div class="ein-mk ein-mk-frei"><span>Bild</span><div class="ein-bilder" role="group" aria-label="Bild wählen">${L.map((x,j)=>`<button type="button" class="ein-b" id="ein-b-${j}" aria-pressed="${x===id}" aria-label="Bild ${j+1} von ${L.length}" onclick="einBildWahl(${j})">${gesichtBild(x,46,'#2e9e57',null)}</button>`).join('')}</div></div>`:''}
       <button type="button" id="gs-wurf" onclick="einMerkmalWurf()">🎲 Zufall</button></div></div>`;} /* kein „Ton 4“ als Text, kein Bart, keine Frisur (K35f §3.1) */
   else if(s===3){weiter=EIN.club!=null;if(EIN.liga!==1&&EIN.liga!==2)EIN.liga=EIN.club!=null&&VEREINE[EIN.club].liga===2?2:1;const lg=EIN.liga; /* Reiter je Liga, Karte rechts in fester Größe (K35f W5f2): kein Scrollen, kein Springen */
