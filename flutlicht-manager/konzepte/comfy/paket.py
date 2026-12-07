@@ -33,6 +33,27 @@ def modelle(server,ordner):
     try:return set(hole(server,f'/models/{ordner}'))
     except Exception:return set()
 
+def auswahl(oi,knoten,feld):
+    # Dateiliste eines Lade-Knotens aus /object_info (genauer als /models, enthält Unterordner)
+    try:
+        art=oi[knoten]['input']['required'][feld]
+        return set(art[0] if isinstance(art[0],list) else art[1].get('options',[]))
+    except Exception:return set()
+
+def pillow_da():
+    return subprocess.run([sys.executable,'-c','import PIL'],capture_output=True).returncode==0
+
+def pillow_holen():
+    if pillow_da():return True
+    sag('Pillow fehlt in diesem Python, ich installiere es nach (pip install pillow) …')
+    for befehl in ([sys.executable,'-m','pip','install','--quiet','pillow'],[sys.executable,'-m','pip','install','--quiet','--user','pillow'],[sys.executable,'-m','ensurepip','--user']):
+        try:subprocess.run(befehl,capture_output=True,timeout=600)
+        except Exception:pass
+        if pillow_da():sag('Pillow ist jetzt da.');return True
+    try:subprocess.run([sys.executable,'-m','pip','install','--quiet','--user','pillow'],capture_output=True,timeout=600)
+    except Exception:pass
+    return pillow_da()
+
 def stapel(server,wf,jsonl,*extra):
     befehl=[sys.executable,'-u',os.path.join(HIER,'comfy_stapel.py'),wf,os.path.join(HIER,jsonl),'--server',server,'--ziel',EXPORT,'--fehlende',*extra]
     sag(f'\n=== {jsonl} ===')
@@ -66,9 +87,11 @@ def main():
     server=finde_server()
     if not server:return 1
     sag('ComfyUI gefunden:',server)
-    try:knoten=set(hole(server,'/object_info',120))
-    except Exception as e:knoten=set();sag(f'Knotenliste nicht lesbar ({e}), ich versuche trotzdem alles.')
-    unets=modelle(server,'diffusion_models')|modelle(server,'unet');ckpts=modelle(server,'checkpoints')
+    try:oi=hole(server,'/object_info',120)
+    except Exception as e:oi={};sag(f'Knotenliste nicht lesbar ({e}), ich versuche trotzdem alles.')
+    knoten=set(oi)
+    unets=modelle(server,'diffusion_models')|modelle(server,'unet')|auswahl(oi,'UNETLoader','unet_name')
+    ckpts=modelle(server,'checkpoints')|auswahl(oi,'CheckpointLoaderSimple','ckpt_name')
     erg={}
     # 1. Gesichter
     if hat(unets,ZIMAGE):erg['Gesichter']=stapel(server,'bild','verhandlung.jsonl')
@@ -84,6 +107,12 @@ def main():
     else:sag('MiniMax H3 (Bild zu Video) fehlt, die Intro-Videos fallen aus.');erg['Intro-Videos']=False
     # 5. Umwandeln
     sag('\n=== Gesichter umwandeln ===')
+    if not pillow_holen():
+        # dann die Rohbilder mitschicken, Claude wandelt sie um
+        roh=os.path.join(FERTIG,'gesichter_roh');os.makedirs(roh,exist_ok=True);n=0
+        for d in (sorted(os.listdir(EXPORT)) if os.path.isdir(EXPORT) else []):
+            if d.startswith('vh_') and d.endswith('.png'):shutil.copy2(os.path.join(EXPORT,d),os.path.join(roh,d));n+=1
+        sag(f'Pillow ließ sich nicht installieren. {n} Gesichter gehen als PNG mit, Claude wandelt sie um.')
     r=subprocess.run([sys.executable,'-u',os.path.join(HIER,'verhandlung_webp.py'),'--quelle',EXPORT,'--ziel',FERTIG],cwd=HIER,capture_output=True,text=True,encoding='utf-8',errors='replace')
     for z in (r.stdout+r.stderr).splitlines()[-60:]:sag(z)
     # 6. Einpacken

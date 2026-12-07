@@ -30,17 +30,32 @@ SZENEN=[  # id, Startbild, Bewegung
  ('s10_jubel','the packed home stand at night, fans in blue and white already in place, floodlights above',
   'The fans jump and cheer with their arms in the air, blue and white paper confetti rains down, the camera slowly pulls back and rises. The same crowd the whole time, no new people appear.'),
 ]
+# Nachtrag 7.12.: s01 bis s03 kamen im Anime-Stil, der Rest flach wie das Spiel; in s03 stand ein Ventilator im Bild („fans“). Varianten c und d mit festem Stil.
+STIL2='flat vector illustration, clean geometric shapes, flat colors with simple soft shading, modern sports poster style, dark navy night sky, no anime, no manga, no text, no letters, no logos, no watermark, no national flags'
+NEG2=', anime, manga, cel shading, big eyes, electric fan, desk fan, ventilator, cartoon children'
+NACHTRAG=[
+ ('s01_daemmerung','a small German town at dusk seen from a hill, a football stadium at the edge of town, four tall floodlight masts still dark, purple and orange evening sky, wide establishing shot, no people',SZENEN[0][2]),
+ ('s02_lampen','close-up of one big rectangular stadium floodlight bank with three rows of round lamps, all lamps dark, night sky behind',SZENEN[1][2]),
+ ('s03_schals','close-up of the home terrace at night seen slightly from the side, a row of adult football supporters in blue and white jackets already standing in the frame, all holding plain blue and white striped scarves above their heads, floodlights glowing above the stand',
+  'The supporters stretch their scarves above their heads and sway them left and right in rhythm. Exactly the same supporters the whole time, nobody enters or leaves the frame. The camera slowly pans to the right.'),
+]
 SCHLUSS=('s11_schluss','start_stadion_an.png','The camera slowly drifts upward into the night sky above the floodlit stadium, the floodlights glow, a gentle haze moves. Nothing else changes.')
 with open('intro4_bilder.jsonl','w',encoding='utf-8') as f:
     f.write('# Startbilder fürs Intro (intro4_bauen.py). python comfy_stapel.py bild intro4_bilder.jsonl\n')
     for i,(sid,bild,_) in enumerate(SZENEN):
         for v,seed in (('a',101+i),('b',211+i)):
             f.write(json.dumps({'id':f'intro4_{sid}_{v}','seed':seed,'breite':1280,'hoehe':720,'prompt':f'{bild}, {STIL}','negativ':NEG_B},ensure_ascii=False)+'\n')
+    for i,(sid,bild,_) in enumerate(NACHTRAG):
+        for v,seed in (('c',331+i),('d',457+i)):
+            f.write(json.dumps({'id':f'intro4_{sid}_{v}','seed':seed,'breite':1280,'hoehe':720,'prompt':f'{bild}, {STIL2}','negativ':NEG_B+NEG2},ensure_ascii=False)+'\n')
 with open('intro4_video.jsonl','w',encoding='utf-8') as f:
     f.write('# Intro-Videos aus den Startbildern (intro4_bauen.py). python comfy_stapel.py videobild intro4_video.jsonl --dauer 5\n')
     for sid,_,beweg in SZENEN:
         for v in 'ab':
             f.write(json.dumps({'id':f'intro4_{sid}_{v}_video','seed':7+ord(v),'breite':1280,'hoehe':720,'bild':f'intro4_{sid}_{v}.png','prompt':f'{beweg} One continuous shot, no cuts. {STIL}','negativ':NEG_V},ensure_ascii=False)+'\n')
+    for sid,_,beweg in NACHTRAG:
+        for v in 'cd':
+            f.write(json.dumps({'id':f'intro4_{sid}_{v}_video','seed':7+ord(v),'breite':1280,'hoehe':720,'bild':f'intro4_{sid}_{v}.png','prompt':f'{beweg} One continuous shot, no cuts. {STIL2}','negativ':NEG_V+NEG2},ensure_ascii=False)+'\n')
     sid,bild,beweg=SCHLUSS
     for v,seed in (('a',31),('b',57)):
         f.write(json.dumps({'id':f'intro4_{sid}_{v}_video','seed':seed,'breite':1280,'hoehe':720,'bild':bild,'prompt':f'{beweg} One continuous shot, no cuts.','negativ':NEG_V},ensure_ascii=False)+'\n')

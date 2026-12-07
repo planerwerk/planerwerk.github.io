@@ -21,3 +21,14 @@ an Claude schicken. Den Song und das Intro schneidet Claude daraus.
 
 Wenn etwas fehlt, steht es in paket_log.txt (zum Beispiel ein fehlendes
 Modell). Die Datei bitte dann mitschicken.
+
+NACHTRAG 7.12.2026 (zweiter Lauf)
+---------------------------------
+Dieses Paket einfach über den alten Ordner entpacken und alles ersetzen,
+dann START.bat noch einmal klicken. Der Ordner export bleibt, fertige
+Gesichter und Clips werden übersprungen. Neu gemacht werden nur:
+  - der Song (das Skript gleicht jetzt Modellnamen mit deinem ComfyUI ab
+    und schreibt bei einer Ablehnung den genauen Grund ins Log)
+  - Pillow wird bei Bedarf nachinstalliert, dann werden die Gesichter umgewandelt
+  - 6 neue Startbilder und Clips für Dämmerung, Lampen und Schals
+    (flacher Zeichenstil wie der Rest, ohne Ventilator)
