@@ -10,7 +10,7 @@ LOG=open(os.path.join(HIER,'paket_log.txt'),'a',encoding='utf-8')
 def sag(*t):
     s=' '.join(str(x) for x in t);print(s,flush=True);LOG.write(s+'\n');LOG.flush()
 ACE='ace_step_1.5_turbo_aio.safetensors'
-ACE_URL='https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/'+ACE
+ACE_URL=os.environ.get('ACE_URL') or 'https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/'+ACE
 ZIMAGE='z_image_turbo_int8_convrot.safetensors'
 MINIMAX='minimax_h3_fl2va_pruned_int8_convrot.safetensors'
 
@@ -82,6 +82,9 @@ def lade_ace(server):
     except Exception as e:
         sag(f'Download abgebrochen ({e}). Beim nächsten Start geht es an derselben Stelle weiter.');return False
 
+NUR={a.lower() for a in sys.argv[1:] if not a.startswith('http')}
+def mache(schritt):return not NUR or schritt in NUR
+
 def main():
     sag(f'\n##### Flutlicht-Paket {time.strftime("%d.%m.%Y %H:%M")} #####')
     server=finde_server()
@@ -94,37 +97,52 @@ def main():
     ckpts=modelle(server,'checkpoints')|auswahl(oi,'CheckpointLoaderSimple','ckpt_name')
     erg={}
     # 1. Gesichter
-    if hat(unets,ZIMAGE):erg['Gesichter']=stapel(server,'bild','verhandlung.jsonl')
+    if not mache('gesichter'):pass
+    elif hat(unets,ZIMAGE):erg['Gesichter']=stapel(server,'bild','verhandlung.jsonl')
     else:sag(f'Z-Image ({ZIMAGE}) fehlt, Gesichter und Startbilder fallen aus.');erg['Gesichter']=False
     # 2. Song
-    if knoten and 'TextEncodeAceStepAudio1.5' not in knoten:sag('Dein ComfyUI kennt ACE-Step 1.5 noch nicht. Bitte ComfyUI aktualisieren, dann START.bat noch einmal.');erg['Song']=False
+    if not mache('song'):pass
+    elif knoten and 'TextEncodeAceStepAudio1.5' not in knoten:sag('Dein ComfyUI kennt ACE-Step 1.5 noch nicht. Bitte ComfyUI aktualisieren, dann START.bat noch einmal.');erg['Song']=False
     else:
-        if ckpts and not hat(ckpts,ACE):lade_ace(server);ckpts=modelle(server,'checkpoints')
-        erg['Song']=stapel(server,'song','song.jsonl') if hat(ckpts,ACE) else False
+        # Die Liste aus /object_info ist verlässlich, auch wenn sie leer ist (7.12.: leerer Ordner checkpoints, das Modell wurde nicht geladen)
+        bekannt=bool(ckpts) or 'CheckpointLoaderSimple' in oi
+        if bekannt and not (ckpts and hat(ckpts,ACE)):
+            lade_ace(server)
+            try:oi['CheckpointLoaderSimple']=hole(server,'/object_info/CheckpointLoaderSimple',60)['CheckpointLoaderSimple']
+            except Exception:pass
+            ckpts=modelle(server,'checkpoints')|auswahl(oi,'CheckpointLoaderSimple','ckpt_name')
+        if bekannt and not (ckpts and hat(ckpts,ACE)):sag(f'Das Musikmodell {ACE} fehlt weiter. Bitte von {ACE_URL} laden und in ComfyUI/models/checkpoints legen, dann SONG.bat.');erg['Song']=False
+        else:erg['Song']=stapel(server,'song','song.jsonl')
     # 3. und 4. Intro
-    if hat(unets,ZIMAGE):erg['Intro-Bilder']=stapel(server,'bild','intro4_bilder.jsonl')
-    if (not knoten or 'MiniMaxH3ImageToVideo' in knoten) and hat(unets,MINIMAX):erg['Intro-Videos']=stapel(server,'videobild','intro4_video.jsonl','--dauer','5')
+    if not mache('intro'):pass
+    elif hat(unets,ZIMAGE):erg['Intro-Bilder']=stapel(server,'bild','intro4_bilder.jsonl')
+    if not mache('intro'):pass
+    elif (not knoten or 'MiniMaxH3ImageToVideo' in knoten) and hat(unets,MINIMAX):erg['Intro-Videos']=stapel(server,'videobild','intro4_video.jsonl','--dauer','5')
     else:sag('MiniMax H3 (Bild zu Video) fehlt, die Intro-Videos fallen aus.');erg['Intro-Videos']=False
     # 5. Umwandeln
     sag('\n=== Gesichter umwandeln ===')
-    if not pillow_holen():
+    if not mache('gesichter'):sag('übersprungen')
+    elif not pillow_holen():
         # dann die Rohbilder mitschicken, Claude wandelt sie um
         roh=os.path.join(FERTIG,'gesichter_roh');os.makedirs(roh,exist_ok=True);n=0
         for d in (sorted(os.listdir(EXPORT)) if os.path.isdir(EXPORT) else []):
             if d.startswith('vh_') and d.endswith('.png'):shutil.copy2(os.path.join(EXPORT,d),os.path.join(roh,d));n+=1
         sag(f'Pillow ließ sich nicht installieren. {n} Gesichter gehen als PNG mit, Claude wandelt sie um.')
-    r=subprocess.run([sys.executable,'-u',os.path.join(HIER,'verhandlung_webp.py'),'--quelle',EXPORT,'--ziel',FERTIG],cwd=HIER,capture_output=True,text=True,encoding='utf-8',errors='replace')
-    for z in (r.stdout+r.stderr).splitlines()[-60:]:sag(z)
+    if mache('gesichter'):
+      r=subprocess.run([sys.executable,'-u',os.path.join(HIER,'verhandlung_webp.py'),'--quelle',EXPORT,'--ziel',FERTIG],cwd=HIER,capture_output=True,text=True,encoding='utf-8',errors='replace')
+      for z in (r.stdout+r.stderr).splitlines()[-60:]:sag(z)
     # 6. Einpacken
     intro=os.path.join(FERTIG,'intro');os.makedirs(intro,exist_ok=True)
     if os.path.isdir(EXPORT):
         for n in os.listdir(EXPORT):
-            if n.startswith(('song_','intro4_')):shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
+            if n.startswith(('song_',) if NUR=={'song'} else ('song_','intro4_')):shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
     LOG.flush();shutil.copy2(os.path.join(HIER,'paket_log.txt'),os.path.join(FERTIG,'paket_log.txt'))
     zipname=os.path.join(HIER,'FERTIG_fuer_Claude.zip')
     with zipfile.ZipFile(zipname,'w',zipfile.ZIP_DEFLATED) as z:
         for wurzel,_,dateien in os.walk(FERTIG):
-            for d in dateien:p=os.path.join(wurzel,d);z.write(p,os.path.relpath(p,FERTIG))
+            for d in dateien:
+                if NUR=={'song'} and not d.startswith(('song_','paket_log')):continue  # SONG.bat: nur der Song, die ZIP bleibt klein
+                p=os.path.join(wurzel,d);z.write(p,os.path.relpath(p,FERTIG))
     sag('\n##### Ergebnis #####')
     for k,v in erg.items():sag(f'  {k}: {"ok" if v else "fehlt oder Fehler, siehe oben"}')
     sag(f'\nFertig: {zipname} ({os.path.getsize(zipname)>>20} MB). Diese Datei bitte an Claude schicken.')

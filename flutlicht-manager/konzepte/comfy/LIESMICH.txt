@@ -32,3 +32,10 @@ Gesichter und Clips werden übersprungen. Neu gemacht werden nur:
   - Pillow wird bei Bedarf nachinstalliert, dann werden die Gesichter umgewandelt
   - 6 neue Startbilder und Clips für Dämmerung, Lampen und Schals
     (flacher Zeichenstil wie der Rest, ohne Ventilator)
+
+NACHTRAG 2 (nur der Song)
+-------------------------
+Über den Ordner vom zweiten Lauf entpacken, alles ersetzen, dann
+SONG.bat doppelklicken. Das Skript lädt das Musikmodell (einmalig,
+mehrere GB) in ComfyUI/models/checkpoints und macht die 12 Songs.
+Die FERTIG_fuer_Claude.zip enthält dann nur die Songs.
