@@ -327,6 +327,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - Vorher stand dort „Dein Verein spielt in der Champions League“, auch nach dem Aus als 35. der Ligaphase. Jetzt nennt der Satz Runde oder Platz (neu `euMeinAus`) bzw. den Titel.
   - Der Knopf „UEFA-Liste“ im Kader verschwindet nach dem Aus.
 - **Schmales Fenster:** Alle 24 Ansichten bei 390 px auch spät in der Saison ohne Querscrollen. Die Kopfzeile der Finanzen bricht jetzt um, Bayerns Beträge liefen 8 px über.
+- **Kleinigkeiten:**
+  - Die Vorstand-Kachel im Büro sagt „🎯 Ziel: Platz 1“. Vorher las sich das wie der Tabellenplatz, dazu kam „unzufrieden … Der Vorstand ist unzufrieden“.
+  - Die Kreditknöpfe heißen „+1 Mio € leihen“. `ui-zwei-saisons.js` klickt den neuen Text.
+- **Prüfung IN, 3 Funde, alle behoben** (Details in `_konsistenzpruefung.md`):
+  - Aus in der Qualifikation zum Europapokal.
+  - Gerüchteküche mit der Tastatur erreichbar.
+  - Elfmeterschießen auch in Relegation, Aufstiegsspielen, Kalender und „Letztes Spiel“ einheitlich.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `werbung.js`, `ui-zugang.js` (Interview-Karte, Europapokal-Satz) und `ui-zwei-saisons.js`.
 
 ### 6.12.2026 abends: Welle 5i übernommen, Lauf 42, Prüfung IL, 1. und 3. Liga (Zweig `mitarbeit/popolupo-w5c-daten`)

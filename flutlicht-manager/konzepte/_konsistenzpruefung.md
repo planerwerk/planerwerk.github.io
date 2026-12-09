@@ -3981,3 +3981,15 @@ Geprüft wurde 9b34865..0d75fb5. Kein Laufzeitfehler, alle Aufrufe von `vhDarf` 
 | IM2 | Niedrig: Im Europapokal stand der Sieger einer Paarung nur fett, das liest ein Screenreader nicht vor. | ✅ behoben: „(weiter)“ für Vorleser |
 | IM3 | Niedrig: Runde und Hin- oder Rückspiel standen in „Deine Spiele“ nur im Tooltip. | ✅ behoben: sichtbar neben dem Datum |
 | IM4 | Niedrig: Sagte die Firma zweimal denselben Satz, las der Screenreader die zweite Antwort nicht vor. | ✅ behoben: Nach „Verhandeln“ wird der Satz immer neu gesetzt |
+
+## IN. Prüfung der Änderungen vom 9.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 17c1a73..8d78249: das Zusammenführen mit dem Planer 07affa4 (Gesichter in `vhFenster`) und die Usability spät in der Saison.
+- Kein Laufzeitfehler.
+- In Ordnung: `euMeinAus` (alle K.-o.-Runden samt Play-offs, Finale, Ligaphase erst nach `euLigaFertig`), `elfText` und die CSS-Wahl. `.pk-schirm`, `.lg-tab`, `.as-geg` und `.grid:has(>.ifr-karte)` greifen nur dort, wo sie sollen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IN1 | Mittel: Nach dem Aus in der Play-off-Runde der Qualifikation hieß es „Dein Verein ist diese Saison nicht im Europapokal“. Die Karte zeigte die Champions League, deine beiden Spiele fehlten. `euMeinAus` kannte das Aus in der Qualifikation nicht. | ✅ behoben: Die Karte bleibt beim Wettbewerb der Qualifikation. Im Browser nachgestellt: „Dein Verein ist in der Conference League ausgeschieden (Play-off-Runde der Qualifikation)“, „Deine Spiele · 2“, keine UEFA-Liste. `euMeinWb` bleibt unverändert, Kaderliste und Nebenziel hängen daran |
+| IN2 | Niedrig: Die Gerüchteküche scrollt bei offenem Interview, war mit der Tastatur aber nicht erreichbar (axe: scrollable-region-focusable). | ✅ behoben: dann `tabindex="0" role="region"` wie Spielplan und Nachrichten |
+| IN3 | Niedrig: Das Elfmeterschießen stand noch an vier Stellen anders da: Relegation in der Saisonbilanz, Aufstiegsspiele der Regionalliga, Kalender bei der Relegation (ohne „i.E.“), „Letztes Spiel“ (ohne Elfmeterschießen). | ✅ behoben: überall `elfText`, im Kalender „i.E.“ |

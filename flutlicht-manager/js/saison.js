@@ -27,7 +27,7 @@ function seasonEndLauf(){
   T[3].forEach(r=>{S.teams[r.id].ewig3=(S.teams[r.id].ewig3||0)+r.p;});
   // Relegation (K13 §3.3): fehlt ein Spiel, wird es nachgerechnet, das Rückspiel mit Verlängerung und Elfmeterschießen. Ein Los gibt es nur noch für alte Spielstände.
   const ergebnis=(sp,paar)=>{const a=sp[0]||sim(paar[1],paar[0],{wichtig:true}),b=sp[1]||sim(paar[0],paar[1],{wichtig:true,ko:1,agg:[a.ag,a.hg]}),g0=a.ag+b.hg,g1=a.hg+b.ag,s=relegationSieger([a,b],paar);
-    return{sieger:s!=null?s:(R()<RS.relegationLos?paar[0]:paar[1]),text:`Hinspiel ${tn(a.h)} – ${tn(a.a)} ${a.hg}:${a.ag}, Rückspiel ${tn(b.h)} – ${tn(b.a)} ${b.hg}:${b.ag}${b.pen?`, Elfmeterschießen ${b.pen[0]}:${b.pen[1]}`:''}`};};
+    return{sieger:s!=null?s:(R()<RS.relegationLos?paar[0]:paar[1]),text:`Hinspiel ${tn(a.h)} – ${tn(a.a)} ${a.hg}:${a.ag}, Rückspiel ${tn(b.h)} – ${tn(b.a)} ${b.hg}:${b.ag}${elfText(b.pen)}`};}; /* wie überall „1:1 (4:3 i.E.)“ (Prüfung IN3) */
   // Relegation 1./2. Liga und 2./3. Liga (Zweitmannschaften der 3. Liga dürfen nicht aufsteigen)
   const reihe=aufstiegsReihe3(),rel=[T[1][15].id,T[2][2].id],rel2=[T[2][15].id,reihe[2]],e1=ergebnis(S.relSp,rel),e2=ergebnis(S.relSp2,rel2);
   const rl=regionalligaAufsteiger(),ts=topScorers(1)[0];
@@ -63,7 +63,7 @@ function regionalligaAufsteiger(){const G=RS.regionalliga,meister={},ids=[],txt=
   G.direkt.concat([wechsel]).forEach(r=>{if(meister[r]!=null){ids.push(meister[r]);txt.push(`${tn(meister[r])} (Meister ${r})`);}});
   const spiel=G.wechsel.filter(r=>r!==wechsel&&meister[r]!=null).map(r=>meister[r]);
   if(spiel.length===2){const[a,b]=spiel,h1=kleinesSpiel(a,b),h2=kleinesSpiel(b,a),ga=h1[0]+h2[1],gb=h1[1]+h2[0];let w=ga>gb?a:gb>ga?b:null,zusatz='';
-    if(w==null){const e=shootout();w=e[0]>e[1]?b:a;zusatz=`, Elfmeterschießen ${e[0]}:${e[1]}`;}
+    if(w==null){const e=shootout();w=e[0]>e[1]?b:a;zusatz=elfText(e);} /* e aus Sicht von b wie das zweite Spiel (Prüfung IN3) */
     ids.push(w);txt.push(`Aufstiegsspiele ${tn(a)} – ${tn(b)} ${h1[0]}:${h1[1]} und ${h2[0]}:${h2[1]}${zusatz} → ${tn(w)}`);}
   else spiel.forEach(id=>ids.push(id));
   while(ids.length<RS.abstieg3){const c=S.teams.filter(t=>t.lg===4&&!ids.includes(t.id)&&zweiteDarfAufsteigen(t)).sort((a,b)=>b.rep-a.rep)[0];if(!c)break;ids.push(c.id);}

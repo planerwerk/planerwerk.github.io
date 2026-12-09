@@ -181,7 +181,9 @@ function euSieger(k){if(k.length===3){const e=k[2];return e?winner({h:k[0],a:k[1
 // Vorher hieß es nach dem Aus weiter „Dein Verein spielt in der Champions League“.
 function euMeinAus(wb){const W=S.eu[wb],me=S.my;if(!W)return null;
   for(const r of EU_KO.slice().reverse()){const k=(W.ko[r]||[]).find(x=>x[0]===me||x[1]===me);if(k){const s=euSieger(k);return s==null?null:s!==me?EU_RUNDE[r]:r==='fin'?'sieger':null;}}
-  const i=euTabelle(wb).findIndex(x=>x.id===me);return i>=24&&euLigaFertig(wb)?`${EU_RUNDE.lp}, Platz ${i+1}`:null;}
+  const i=euTabelle(wb).findIndex(x=>x.id===me);if(i>=24&&euLigaFertig(wb))return`${EU_RUNDE.lp}, Platz ${i+1}`;
+  if(W.q&&W.q.includes(me)){const s=euSieger(W.q);if(s!=null&&s!==me)return EU_RUNDE.q;} /* Aus in der Qualifikation (Prüfung IN1) */
+  return null;}
 // Play-offs: 9/10 gegen 23/24, 11/12 gegen 21/22, 13/14 gegen 19/20, 15/16 gegen 17/18, gelost nur innerhalb der Platzpaare, der besser Platzierte hat das Rückspiel zu Hause
 function euPlayoffsLosen(wb){const W=S.eu[wb],tb=euTabelle(wb).map(r=>r.id),T=[];
   for(let j=0;j<4;j++){const u=shuffle([tb[23-2*j],tb[22-2*j]]);T.push([tb[8+2*j],u[0],null,null],[tb[9+2*j],u[1],null,null]);}
@@ -346,7 +348,7 @@ function euWertungText(){const l=euLaenderwertung(S.eu),i=l.findIndex(x=>x.land=
   return`<p class="dim">Länderwertung dieser Saison: ${zeig.map(x=>`${l.indexOf(x)+1}. ${esc(euLandName(x.land))} ${de(x.w,2)}`).join(' · ')}. Die besten ${REU.wertung.plaetze} bekommen nächste Saison einen Platz mehr in der Champions League.${S.eu.plus&&S.eu.plus.length?` Diese Saison: ${S.eu.plus.map(x=>esc(euLandName(x))).join(' und ')}.`:''}</p>`;}
 // Karte im Reiter Pokal: deutsche Starter, dein Wettbewerb mit Tabelle der Ligaphase, K.-o.-Runden und deinen Spielen
 // K.-o.-Paarung wie im Pokal (6.12.2026): Heim, Ergebnis (zwei Spiele: Hinspiel · Rückspiel, beide aus Sicht des ersten Vereins), Gast; wer weiterkommt, steht fett
-function europaKarte(){if(!euAktiv())return'';const mein=euMeinWb(),wb=mein||'cl',W=S.eu[wb],tb=euTabelle(wb),zeile=k=>{const s=euSieger(k),f=(a,b)=>`${a}:${b}`,ie=x=>elfText(x,1);
+function europaKarte(){if(!euAktiv())return'';const mein=euMeinWb(),qw=mein?null:EU_WB.find(w=>S.eu[w].q&&S.eu[w].q.includes(S.my))||null,dabei=mein||qw,wb=dabei||'cl',W=S.eu[wb] /* qw: in der Qualifikation ausgeschieden, die Karte bleibt bei diesem Wettbewerb (Prüfung IN1) */,tb=euTabelle(wb),zeile=k=>{const s=euSieger(k),f=(a,b)=>`${a}:${b}`,ie=x=>elfText(x,1);
     const erg=k.length===3?(k[2]?`<b>${f(k[2][0],k[2][1])}</b>${ie(k[2][2])}`:'–:–'):`${k[2]?f(k[2][1],k[2][0]):'–:–'} · ${k[3]?`<b>${f(k[3][0],k[3][1])}</b>${ie(k[3][2])}`:'–:–'}`,n=i=>s===k[i]?`<b>${esc(tn(k[i]))}</b><span class="sr"> (weiter)</span>`:esc(tn(k[i])); /* fett allein liest kein Screenreader vor (Prüfung IM2) */
     return`<div class="rd-sp${k[0]===S.my||k[1]===S.my?' me':''}"><span class="rd-h" title="${esc(tn(k[0]))}">${n(0)}</span><span class="rd-e">${erg}</span><span class="rd-a" title="${esc(tn(k[1]))}">${n(1)}</span></div>`;};
   const starter=EU_WB.map(w=>`${euName(w)}: ${S.eu[w].t.filter(euDe).concat(S.eu[w].q&&!S.eu[w].t.includes(S.eu[w].q[0])?[S.eu[w].q[0]]:[]).map(id=>esc(tn(id))).join(', ')||'–'}`).join(' · ');
@@ -355,10 +357,10 @@ function europaKarte(){if(!euAktiv())return'';const mein=euMeinWb(),wb=mein||'cl
   /* Deine Spiele in Zeilen wie die Runden, offen, solange noch eins aussteht (6.12.2026; vorher eine Aufzählung in ganzen Sätzen) */
   const rund=x=>euSpielName(x).slice(euName(x.wb).length+2); /* „3. Spieltag“, „Achtelfinale, Hinspiel“: sichtbar, nicht nur im Tooltip (Prüfung IM3) */
   const sl=euMeineSpiele().filter(x=>x.wb===wb),sp=sl.map(x=>`<div class="rd-sp mit-tag"><small class="rd-t" title="${esc(rund(x))}">${esc(datumKurz(x.tag))} · ${esc(rund(x))}</small><span class="rd-h">${esc(tn(x.h))}</span><span class="rd-e">${x.hg!=null?`<b>${x.hg}:${x.ag}</b>${elfText(x.pen,1)}`:'–:–'}</span><span class="rd-a">${esc(tn(x.a))}</span></div>`).join('');
-  const aus=mein&&euMeinAus(mein);
+  const aus=dabei&&euMeinAus(dabei);
   const q=W.q&&(W.q[0]===S.my||W.q[1]===S.my)?rundeKlappe(`eu${wb}q`,!koR.length&&!tb.length,`<b>${EU_RUNDE.q}</b>`,`<div class="rd-spiele">${zeile(W.q)}</div>`):'';
-  return`<div class="card"><h2>Europapokal ${S.season}/${(S.season+1)%100}</h2><p>${!mein?'Dein Verein ist diese Saison nicht im Europapokal.':aus==='sieger'?`Dein Verein hat die <b>${euName(mein)}</b> gewonnen.`:aus?`Dein Verein ist in der <b>${euName(mein)}</b> ausgeschieden (${aus}).`:`Dein Verein spielt in der <b>${euName(mein)}</b>.`}</p><p class="dim">Deutsche Starter: ${starter}.</p>
-    ${mein&&sp?rundeKlappe(`eu${wb}mein`,sl.some(x=>x.hg==null),`<b>Deine Spiele</b><span class="dim"> · ${sl.length}</span>`,`<div class="rd-spiele">${sp}</div>`):''}${mein?'':`<p class="dim">Hier: ${euName(wb)}.</p>`}${ko}${q}${lp}
+  return`<div class="card"><h2>Europapokal ${S.season}/${(S.season+1)%100}</h2><p>${!dabei?'Dein Verein ist diese Saison nicht im Europapokal.':aus==='sieger'?`Dein Verein hat die <b>${euName(dabei)}</b> gewonnen.`:aus?`Dein Verein ist in der <b>${euName(dabei)}</b> ausgeschieden (${aus}).`:`Dein Verein spielt in der <b>${euName(dabei)}</b>.`}</p><p class="dim">Deutsche Starter: ${starter}.</p>
+    ${dabei&&sp?rundeKlappe(`eu${wb}mein`,sl.some(x=>x.hg==null),`<b>Deine Spiele</b><span class="dim"> · ${sl.length}</span>`,`<div class="rd-spiele">${sp}</div>`):''}${dabei?'':`<p class="dim">Hier: ${euName(wb)}.</p>`}${ko}${q}${lp}
     ${euWertungText()}
-    ${mein?`<p>Prämien dieser Saison: <b>${fmt((S.eu.geld&&S.eu.geld[S.my])||0)}</b> <span class="dim">(Startgeld, Wertsäule, Siege, Runden, gebucht als „Europapokal“)</span></p>`:''}
+    ${dabei?`<p>Prämien dieser Saison: <b>${fmt((S.eu.geld&&S.eu.geld[S.my])||0)}</b> <span class="dim">(Startgeld, Wertsäule, Siege, Runden, gebucht als „Europapokal“)</span></p>`:''}
     <p class="dim">Modus seit 2024/25: 36 Vereine in einer Ligaphase (Conference League 6, sonst 8 Spiele), danach Hin- und Rückspiel bis zum Halbfinale und ein Finale. Prämien nach den echten Beträgen 2025/26${REU.geld.faktor!==1?`, im Spielgeld mal ${de(REU.geld.faktor,1)}`:''} (K37 §5.3).</p></div>`;}
