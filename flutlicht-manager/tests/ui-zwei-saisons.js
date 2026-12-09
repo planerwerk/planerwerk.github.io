@@ -50,7 +50,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await pg.click('button:text-is("Schützen")');const el=await pg.$$('.ovb .schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}else note(tag,'Schützen: keine Auswahl im Fenster');await closeModal(); /* Schützen als Fenster seit K35c W5c13 (Prüfung HO7) */
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
-   await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
+   await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio € leihen")');
    await tabClick('Stadion');await pg.click('button[data-bau="cap"]');{const j=await pg.$('#ba-ja:not([disabled])');if(j)await j.click();else note(tag,'Bauantrag Tribüne ohne „Bauen lassen“');await closeModal();} /* Bau nur über den Bauantrag (K35d N73) */
    actlog.push(tag+' Training hart, Jugend 4, Preis 38, Kredit, Tribüne');
    // Zweite Mannschaft (K08 §5.6, U9d): Budget, ein Jugendspieler in die Zweite, Spielerkarte eines Amateurs, Aufrücken
