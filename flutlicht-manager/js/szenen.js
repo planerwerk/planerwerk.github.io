@@ -109,7 +109,7 @@ function szeneStudio(bildHtml,titel){const w=hash32(['studio',S?S.seed:0,S?S.tag
 // Winterpause: einmal, wenn der Tag über den Beginn der Winterpause springt (fenster.js weiterUI)
 function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});
   else{const A=typeof auftaktTag==='function'?auftaktTag(myT()):null;if(A!=null&&t0<A&&S.tag>=A)szeneZeigen('szene_training',{text:'Trainingsauftakt',immer:true});}} /* Training als kurze Überblendung zum Auftakt, die Trainingsseite hat keinen Platz für ein Kopfbild */
-// Intro-Video (K35d W5d1, N45; 3.12.2026, popolupo, vorläufig): einmal je Programmstart vor dem Startbildschirm, 43 Sekunden aus ComfyUI (4.12. neu geschnitten, Szene 3 mit Torwart ohne Nationalflaggen; reicht unter darstellung.intro.max von 60 s) (bilder/videos/intro.webm).
+// Intro-Video (K35d W5d1, N45; 3.12.2026, popolupo, vorläufig): einmal je Programmstart vor dem Startbildschirm, 46 Sekunden aus ComfyUI mit Intro-Song (9.12., W5i8: 11 Einstellungen, Song b_23; bleibt unter darstellung.intro.max von 60 s) (bilder/videos/intro.webm).
 // Ton nach den Klang-Einstellungen (sonst stumm), überspringbar nach einer Sekunde (Klick, Leertaste, Esc, Enter, Knopf), am Zahnrad abschaltbar und dort noch einmal
 // anzusehen. Nicht bei „weniger Bewegung“, nicht unter Testautomatik, nicht ohne Datei; lädt es nicht, geht es sofort weiter zum Startbildschirm.
 const RIN=()=>REGELN.darstellung.intro;
