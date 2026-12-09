@@ -167,7 +167,7 @@ function postNachLoeschen(p){save();render();if(typeof document!=='undefined'&&d
 function postLoeschen(i){if(!S||!S.news||!S.news[i]||S.news[i].weg)return;const p=S.news.slice(0,i).filter(n=>!n.weg).length;S.news[i].weg=1;postNachLoeschen(p);}
 function postAlleLoeschen(){if(!S||!S.news||!S.news.some(n=>!n.weg))return;S.news.forEach(n=>{n.weg=1;});postNachLoeschen(0);toast('Gelesene Nachrichten gelöscht.');}
 // Eigene Seiten Medizin (bis K35c N41 „Ärzte“), Nachwuchs und Fans (W5h3, 30.11.2026, popolupo, ohne Testlauf): die Karten standen vorher in Kader, Training und Stadion.
-V.aerzte=()=>{S.medGesehen=absTag(S.tag);return`<div class="grid">${verletztenKarte()}</div>`;}; // Besuch merkt sich den Tag: die Zahl an der Kachel zählt nur Neue (Test 5 N156)
+V.aerzte=()=>{const mg=absTag(S.tag);if(S.medGesehen!==mg){S.medGesehen=mg;save();} /* gesehen merken und sichern, sonst nach dem Neuladen wieder alt (ui-zwei-saisons) */return`<div class="grid">${verletztenKarte()}</div>`;}; // Besuch merkt sich den Tag: die Zahl an der Kachel zählt nur Neue (Test 5 N156)
 // Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11, 3.12.2026, popolupo, vorläufig): drei Spalten, die für sich scrollen. Links die Jugendarbeit, Mitte der
 // Jugendkader, rechts die zweite Mannschaft und die Talente bis 21. Die Karten bleiben (Sprungziele der Kacheln, Tests suchen ihre Überschriften).
 V.nachwuchs=()=>{const tal=squad(S.my).filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot);
