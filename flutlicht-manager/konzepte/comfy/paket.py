@@ -55,7 +55,7 @@ def pillow_holen():
     return pillow_da()
 
 def stapel(server,wf,jsonl,*extra):
-    befehl=[sys.executable,'-u',os.path.join(HIER,'comfy_stapel.py'),wf,os.path.join(HIER,jsonl),'--server',server,'--ziel',EXPORT,'--fehlende',*extra]
+    befehl=[sys.executable,'-u',os.path.join(HIER,'comfy_stapel.py'),wf,os.path.join(HIER,jsonl),'--server',server,'--ziel',EXPORT,'--fehlende','--nur',','.join(offen(jsonl)),*extra]
     sag(f'\n=== {jsonl} ===')
     p=subprocess.Popen(befehl,cwd=HIER,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
     for z in p.stdout:sag(z.rstrip())
@@ -83,11 +83,29 @@ def lade_ace(server):
         sag(f'Download abgebrochen ({e}). Beim nächsten Start geht es an derselben Stelle weiter.');return False
 
 NUR={a.lower() for a in sys.argv[1:] if not a.startswith('http')}
-def mache(schritt):return not NUR or schritt in NUR
-PRAEFIX=tuple(x for x,s in (('song_','song'),('klang_','klang'),('intro4_','intro')) if mache(s)) if NUR else ('song_','intro4_')
+# Ein Klick für alles (9.12.2026): bei_claude.txt nennt alle Aufträge, deren Ergebnis Claude schon hat. START.bat macht nur den Rest und packt nur das Neue ein,
+# egal in welchem Ordner das Paket liegt. SCHRITTE: welche Auftragslisten zu welchem Schritt gehören.
+SCHRITTE={'gesichter':['verhandlung.jsonl'],'song':['song.jsonl'],'klang':['klang.jsonl'],'intro':['intro4_bilder.jsonl','intro4_video.jsonl']}
+def _bei_claude():
+    try:return {z.strip() for z in open(os.path.join(HIER,'bei_claude.txt'),encoding='utf-8') if z.strip() and not z.startswith('#')}
+    except OSError:return set()
+BEI=_bei_claude()
+def offen(jsonl):
+    ids=[]
+    try:
+        for z in open(os.path.join(HIER,jsonl),encoding='utf-8'):
+            z=z.strip()
+            if z.startswith('{'):
+                i=json.loads(z).get('id')
+                if i and i not in BEI:ids.append(i)
+    except OSError:pass
+    return ids
+def mache(schritt):return (not NUR or schritt in NUR) and any(offen(j) for j in SCHRITTE[schritt])
 
 def main():
     sag(f'\n##### Flutlicht-Paket {time.strftime("%d.%m.%Y %H:%M")} #####')
+    shutil.rmtree(FERTIG,ignore_errors=True)  # jedes Mal frisch, damit nur Neues in die ZIP kommt
+    for s,js in SCHRITTE.items():sag(f'{s}: {sum(len(offen(j)) for j in js)} neue Aufträge')
     server=finde_server()
     if not server:return 1
     sag('ComfyUI gefunden:',server)
@@ -102,7 +120,7 @@ def main():
     elif hat(unets,ZIMAGE):erg['Gesichter']=stapel(server,'bild','verhandlung.jsonl')
     else:sag(f'Z-Image ({ZIMAGE}) fehlt, Gesichter und Startbilder fallen aus.');erg['Gesichter']=False
     # 2. Song
-    if not (mache('song') or (NUR and mache('klang'))):pass
+    if not (mache('song') or mache('klang')):pass
     elif knoten and 'TextEncodeAceStepAudio1.5' not in knoten:sag('Dein ComfyUI kennt ACE-Step 1.5 noch nicht. Bitte ComfyUI aktualisieren, dann START.bat noch einmal.');erg['Song']=False
     else:
         # Die Liste aus /object_info ist verlässlich, auch wenn sie leer ist (7.12.: leerer Ordner checkpoints, das Modell wurde nicht geladen)
@@ -112,10 +130,10 @@ def main():
             try:oi['CheckpointLoaderSimple']=hole(server,'/object_info/CheckpointLoaderSimple',60)['CheckpointLoaderSimple']
             except Exception:pass
             ckpts=modelle(server,'checkpoints')|auswahl(oi,'CheckpointLoaderSimple','ckpt_name')
-        if bekannt and not (ckpts and hat(ckpts,ACE)):sag(f'Das Musikmodell {ACE} fehlt weiter. Bitte von {ACE_URL} laden und in ComfyUI/models/checkpoints legen, dann SONG.bat.');erg['Song']=False
+        if bekannt and not (ckpts and hat(ckpts,ACE)):sag(f'Das Musikmodell {ACE} fehlt weiter. Bitte von {ACE_URL} laden und in ComfyUI/models/checkpoints legen, dann START.bat noch einmal.');erg['Song']=False
         else:
             if mache('song'):erg['Song']=stapel(server,'song','song.jsonl')
-            if mache('klang') and NUR:erg['Klang']=stapel(server,'song','klang.jsonl') # Klang-Paket 9.12.: nur mit KLANG.bat
+            if mache('klang'):erg['Klang']=stapel(server,'song','klang.jsonl')
     # 3. und 4. Intro
     if not mache('intro'):pass
     elif hat(unets,ZIMAGE):erg['Intro-Bilder']=stapel(server,'bild','intro4_bilder.jsonl')
@@ -138,13 +156,12 @@ def main():
     intro=os.path.join(FERTIG,'intro');os.makedirs(intro,exist_ok=True)
     if os.path.isdir(EXPORT):
         for n in os.listdir(EXPORT):
-            if n.startswith(PRAEFIX):shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
+            if n.startswith(('song_','klang_','intro4_')) and os.path.splitext(n)[0] not in BEI:shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
     LOG.flush();shutil.copy2(os.path.join(HIER,'paket_log.txt'),os.path.join(FERTIG,'paket_log.txt'))
     zipname=os.path.join(HIER,'FERTIG_fuer_Claude.zip')
     with zipfile.ZipFile(zipname,'w',zipfile.ZIP_DEFLATED) as z:
         for wurzel,_,dateien in os.walk(FERTIG):
             for d in dateien:
-                if NUR and NUR<={'song','klang'} and not d.startswith(PRAEFIX+('paket_log',)):continue  # SONG.bat, KLANG.bat: nur die Töne, die ZIP bleibt klein
                 p=os.path.join(wurzel,d);z.write(p,os.path.relpath(p,FERTIG))
     sag('\n##### Ergebnis #####')
     for k,v in erg.items():sag(f'  {k}: {"ok" if v else "fehlt oder Fehler, siehe oben"}')
