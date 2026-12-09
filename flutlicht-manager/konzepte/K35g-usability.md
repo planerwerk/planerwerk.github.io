@@ -122,3 +122,9 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
 | W5g7 | ✅ e3ba84a | Ein Datumsformat „Do 20.8.“, das Jahr nur noch in Tooltips und im Kalenderkopf. Kaderstärke heißt überall gleich und steht ohne Nachkommastelle („79 (deine: 76)“). Die Begriffe bleiben: Kondition ist der trainierbare Wert, Frische der Tageszustand. „Boss“ sagt nur der Co-Trainer. |
 | W5g8 | ✅ e3ba84a | Unten 12 statt 48 px, Bildschirme mit fester Höhe 6 px kürzer. Bei 1280 × 720 scrollen nur noch Kader, Verträge und Tabelle (Listen) sowie Training 135 px, Pokal 97, Fans 48, Vorstand 45 und Kabine 37. |
 | T39.11 | ✅ e3ba84a | Der Überlauf auf dem Handy kam nicht aus der Lizenz-Ansicht, sondern aus der Kachelwand dahinter: Nach dem Verkleinern blieben die alten Spalten stehen (`repeat(8, 93px)` bei 390 px). `wandAnpassen` setzt jetzt zuerst zurück und misst dann. |
+
+**Nachtrag 9.12.2026 (popolupo):** Spät in der Saison (8.3.) bei 1280 × 720 für FCB (1. Liga, Europapokal) und RWE (3. Liga) gemessen. Jetzt scrollt keine Ansicht mehr die Seite. Listen scrollen in ihrer Karte.
+- Pokal und Europapokal stehen nebeneinander.
+- Die Tabelle der 3. Liga hat eine einzeilige Legende und flachere Zeilen.
+- Medien mit Interview: „Ausschalten“ in der Kopfzeile, die Gerüchteküche scrollt in der Karte.
+- Formate: Elfmeterschießen überall „1:1 (3:0 i.E.)“, die Zeitung ohne doppelte Schlagzeile, „II“ bei Zweitmannschaften nur einmal.

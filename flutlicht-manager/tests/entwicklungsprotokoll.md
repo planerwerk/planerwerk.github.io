@@ -264,6 +264,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Antworten zu offenen Funden
 
+**Zu Lauf 43 (6.12. abends, übernommen am 9.12.):**
+- T43.1 bis T43.10 hat der Planer selbst an Tests oder Spiel angeglichen. Von mir ist nichts mehr offen.
+- Zu T42.1 und T42.2 stehen jetzt beide Korrekturen in den Tests, sie widersprechen sich nicht:
+  - `kabine.js` 17 setzt `rz` zurück und erlaubt zusätzlich den Abzug des Rivalen.
+  - `seed.js` nimmt `lpEr` aus. Seit IJ1 setzt das Zeichnen es ohnehin nicht mehr.
+
 **Zu Lauf 42 (6.12., Zweig `mitarbeit/popolupo-w5c-daten`, im Browser nachgestellt, Node nicht gelaufen):**
 - **T42.3 (Seed, Neuladen nach Halt 33):** Auf dfc74f1 gleich, im Browser mit Iframe und echtem Neuladen nachgestellt.
   - Ursache war, dass das Zeichnen den Spielstand veränderte. Nach `loadLocal()` zeichnete das Spiel den Kopf, die 💡-Prüfung setzte dabei `S.lpEr`, und im Lauf ohne Neuladen fehlte das.
@@ -300,6 +306,28 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 ---
 
 ## Changelog
+
+### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Zusammengeführt:** Planer 07affa4. Darin: Lauf 43, Gesichter aus ComfyUI, Tests zu T42 und T43. Zwei Konflikte:
+  - `vhFenster`: Meine Fassung behalten. Sie tauscht nur den Inhalt aus, der Fokus bleibt (IL6). Für das Gesicht nimmt sie jetzt `vhGesicht` des Planers. Im Browser geprüft:
+    - Das Bild lädt.
+    - Der Ausdruck wechselt mit der Laune: e2, nach dem Verhandeln e4, dann e6.
+    - Der Fokus bleibt auf „Verhandeln“.
+    - Bei 390 px stehen „−“, Betrag und „+“ in einer Zeile.
+  - `tests/lizenz.js` 5a: Der Code ist auf beiden Seiten gleich, mein Kommentar bleibt.
+- **Spät in der Saison bei 1280×720** (8.3., FCB und RWE gemessen): Keine Ansicht scrollt mehr die Seite.
+  - **Pokal:** DFB-Pokal und Europapokal stehen nebeneinander, jede Karte scrollt für sich (`.pk-schirm`). Vorher scrollte die Seite um 310 bis 476 px.
+  - **3. Liga:** Die Legende steht in einer Zeile wie bei der 1. und 2. Liga, und die Zeilen sind bei niedrigen Fenstern ohne Innenabstand. Vorher 57 px zu hoch. Hoffenheim II und Stuttgart II hießen „II (II)“. Die Markierung steht jetzt nur, wenn der Name nicht schon auf „II“ endet.
+  - **Medien mit Interview:** „Interviews ausschalten“ steht in der Kopfzeile, der Hinweis im ⓘ. Die Gerüchteküche scrollt in ihrer Karte, solange ein Interview offen ist. Vorher 152 px zu hoch.
+- **Einheitlich:**
+  - Elfmeterschießen heißt überall „1:1 (3:0 i.E.)“ (neu `elfText`). Vorher gab es vier Schreibweisen, im Europapokal fehlte das Ergebnis ganz. Kalender und Konferenz zeigen aus Platzgründen weiter nur „i.E.“.
+  - Dieselbe Schlagzeile an zwei Tagen steht in der Zeitung nur einmal, wie bei den Gerüchten.
+- **Europapokal nach dem Aus:**
+  - Vorher stand dort „Dein Verein spielt in der Champions League“, auch nach dem Aus als 35. der Ligaphase. Jetzt nennt der Satz Runde oder Platz (neu `euMeinAus`) bzw. den Titel.
+  - Der Knopf „UEFA-Liste“ im Kader verschwindet nach dem Aus.
+- **Schmales Fenster:** Alle 24 Ansichten bei 390 px auch spät in der Saison ohne Querscrollen. Die Kopfzeile der Finanzen bricht jetzt um, Bayerns Beträge liefen 8 px über.
+- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `werbung.js`, `ui-zugang.js` (Interview-Karte, Europapokal-Satz) und `ui-zwei-saisons.js`.
 
 ### 6.12.2026 abends: Welle 5i übernommen, Lauf 42, Prüfung IL, 1. und 3. Liga (Zweig `mitarbeit/popolupo-w5c-daten`)
 

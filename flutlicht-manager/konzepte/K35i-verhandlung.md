@@ -62,3 +62,4 @@ Alle Werte stehen in `REGELN.finanzen.werbung.verhandlung`.
 - **Sponsorentag:** Er hebt auch die Grundlage einer laufenden Verhandlung.
 - **Gegenangebot:** Rückt die Firma beim Geld nicht vor, bleibt auch ihre Laufzeit.
 - **Bedienung:** − / + und „Verhandeln“ tauschen nur den Inhalt des Fensters. Der Fokus bleibt auf dem Knopf, und der Satz des Gegenübers wird vorgelesen.
+- **Gesichter mit Ausdruck (9.12.2026, nach dem Zusammenführen):** Beim Tausch tauscht auch das Bild (`vhGesicht`, Hülle `.vh-gesicht`). Der neue Ausdruck ist vorab geladen, darum gibt es kein Flackern. Im Browser geprüft: e2 zu Beginn, e4 nach 12× „+“ und „Verhandeln“, e6 beim letzten Angebot.
