@@ -19,14 +19,17 @@ const startKonto=rep=>{const K=RW.konto;return Math.round(K.basis*Math.exp(K.ste
 // Grundbetrag der Werbung je Ligaspiel (K23c): Grundlage der Angebote für Brust, Ausrüster und Ärmel, der weiteren Partner und der Werbung der Computer-Vereine
 const sponsorBasis=t=>{const P=RF.sponsor;return Math.round(P.basis*Math.exp(P.steigung*(t.rep-P.mitte))*(P.liga[t.lg]||P.liga[3]));}; // gerundet, damit Kontostände ganze Euro bleiben
 // Schwierigkeit (K02 §5.4): Spielstände ohne Angabe gelten als „Normal“
-const stufe=()=>REGELN.schwierigkeit.stufen[S.stufe]||REGELN.schwierigkeit.stufen[REGELN.schwierigkeit.standard];
-function stufeAnwenden(k){const M=REGELN.schwierigkeit.mitwachsend;if(k==='mitwachsend'&&M){S.mitw={e:0,s:0,verlauf:[]};k=M.basis;}else delete S.mitw; // K43 §5
+const STUFE_MITW={};
+const stufe=()=>{const St=REGELN.schwierigkeit.stufen,s=St[S.stufe]||St[REGELN.schwierigkeit.standard];return S.mitw&&s.ohneCL?(STUFE_MITW[S.stufe]||(STUFE_MITW[S.stufe]=Object.assign({},s,{ohneCL:false}))):s;}; // Mitwachsend auf „leicht“: mit Champions League (W5j11)
+function stufeAnwenden(k,lizenzAn){const M=REGELN.schwierigkeit.mitwachsend;if(k==='mitwachsend'&&M){S.mitw={e:0,s:0,verlauf:[]};k=lizenzAn&&M.lizenz?M.lizenz[0]:M.basis;}else delete S.mitw; // K43 §5, mit Lernstufen beginnt es leicht (W5j11)
   S.stufe=REGELN.schwierigkeit.stufen[k]?k:REGELN.schwierigkeit.standard;const St=stufe(),t=myT();t.cash=Math.round(t.cash*St.konto);
   if(!St.erinnerungen){S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};Object.keys(RK.erinnerungen).forEach(e=>S.einst.aus[e]=1);}
   if(typeof euOhneClStart==='function')euOhneClStart(); // Leicht: keine Champions League, auch nicht in der ersten Saison (K43); vor setTarget, sonst Nebenziel „Champions League“ (Prüfung GD1)
   setTarget();}
 // Mitwachsend (K43 §5, Fassung vom 26.11. abends, vorläufig): Ausschlag s von −1 (Durststrecke, etwas leichter) bis +1 (Erfolg, etwas anspruchsvoller), sonst 0.
 // Wirkt nur über kleine Hebel (Gehaltsforderungen, Vorstand, Saisonziel, Glück bei Karten, Abwerbeversuche, Zuschuss eines Partners), nie über Spielstärke, Würfel oder Spielerwerte.
+// Mitwachsend mit Lernstufen: jede neue Lizenz setzt die Stufe nach REGELN.schwierigkeit.mitwachsend.lizenz (W5j11). Ohne Meldung: Was schwer ist, muss der Spieler nicht wissen.
+function stufeNachLizenz(){const M=REGELN.schwierigkeit.mitwachsend,k=S.mitw&&S.lizenz&&M&&M.lizenz&&M.lizenz[Math.min(M.lizenz.length,S.lizenz.stufe)-1];if(k&&REGELN.schwierigkeit.stufen[k])S.stufe=k;}
 const mitwachsWert=()=>typeof S!=='undefined'&&S&&S.mitw?(S.mitw.s||0):0;
 const entlassGrenze=()=>stufe().entlassenUnter+Math.round(((REGELN.schwierigkeit.mitwachsend||{}).wirkung||{vorstand:0}).vorstand*mitwachsWert()); // Vorstand (vorstand.js)
 // Zonen der Vertrauensanzeige (RU.zonenVertrauen) mit der echten Grenze statt der von „Normal“: Leicht, Schwer und „Mitwachsend“ (Hinweis aus Prüfung GH)

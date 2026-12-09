@@ -1308,3 +1308,4 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .gi-form-bild svg{width:90px;height:auto}
 .gi-wort{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-weight:800;font-size:12px}
 .gi-wort.sicher{background:#e3f3e9;color:var(--good)}.gi-wort.vermutlich{background:#fff4d6;color:#7a5600}.gi-wort.offen{background:#fde8e6;color:var(--bad)}
+.gi-bes{grid-column:1/-1}.gi-bes p{margin:0 0 0 8px;align-self:center}

@@ -40,7 +40,7 @@ function aufstiegStand(){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.lengt
     spaet=ks>Sp.saison||(ks===Sp.saison&&S.tag>=tag);spaetText=juli?`am 1. Juli ${jahr}`:`am 1. Januar ${jahr+1}`;}
   return{naechste:L.stufe+1,A,spiele:L.spiele,mindest,ab,abText:A.abSaison?(A.abSaison===2?'frühestens in deiner zweiten Saison':'frühestens nach deiner zweiten Saison'):'',liste,erledigt,aufgabenOk:erledigt>=A.noetig,spaet,spaetText,
     reif:spaet||(mindest&&ab&&erledigt>=A.noetig)};}
-function lizenzAufstieg(wie){const L=S.lizenz;if(!L||L.stufe>=RLZ.namen.length)return;const alt=L.stufe;L.stufe++;L.spiele=0;L.gel={};L.merk=null; /* gemerkte Aufgabe gehört zur alten Lizenz (K36d) */
+function lizenzAufstieg(wie){const L=S.lizenz;if(!L||L.stufe>=RLZ.namen.length)return;const alt=L.stufe;L.stufe++;stufeNachLizenz();L.spiele=0;L.gel={};L.merk=null; /* gemerkte Aufgabe gehört zur alten Lizenz (K36d) */
   // Neu freie Bereiche bleiben zuerst in der Automatik, bis du eingreifst (K36 §4 Nr. 4)
   const neu=Object.keys(RLZ.bereiche).filter(b=>RLZ.bereiche[b].ab===L.stufe);neu.forEach(b=>{if(RLZ.bereiche[b].auto)L.auto[b]=1;});
   L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie});L.karte={stufe:L.stufe,wie,tag:S.tag,s:S.season};

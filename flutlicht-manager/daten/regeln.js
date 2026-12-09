@@ -1215,8 +1215,9 @@ const REGELN={
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
   // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
-  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3},
-  schwierigkeit:{standard:'normal',
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5}},
+  schwierigkeit:{standard:'normal',startWahl:'mitwachsend', // startWahl: vorgewählt beim Spielstart (Test 5 N130)
+    
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),
     // gemessen am eigenen Anspruch in der eigenen Liga: Platz gegen Saisonziel (zielJePlatz je Platz, höchstens zielMax), Meister der eigenen Liga (auch 3. Liga),
     // dazu je Punkt Vorsprung über abstandAb abstandJe (höchstens abstandMax), Aufstieg, Pokal, Europapokal, Abstieg (negativ).
@@ -1224,7 +1225,9 @@ const REGELN={
     // unter totzone 0, bei voll ±1. wirkung: kleine Hebel je Einheit von s (gehalt: Gehaltsforderungen, vorstand: Entlassungsgrenze in Punkten, ziel: ab diesem Ausschlag ein Platz
     // strenger oder leichter, glueck: Glück bei Karten (nur bei Durststrecke, als Zuschlag), abwerben: Abwerbeversuche anderer Vereine (nur bei Erfolg)). partner: einmal je
     // abstand Saisons bei Ausschlag bis ab ein Zuschuss in Höhe von spiele Ligaspielen Werbung. Nie an Spielstärke, Würfeln oder Spielerwerten.
-    mitwachsend:{name:'Mitwachsend',text:'das Spiel reagiert leicht auf deinen Erfolg: nach guten Jahren etwas anspruchsvoller, in einer Durststrecke etwas Rückenwind',basis:'normal',
+    mitwachsend:{name:'Mitwachsend',text:'beginnt leicht und wird mit jeder Lizenz anspruchsvoller; dazu nach guten Jahren etwas anspruchsvoller, in einer Durststrecke etwas Rückenwind',basis:'normal',
+      lizenz:['leicht','leicht','normal','normal','schwer'], // Test 5 N130 (W5j11, vorläufig): Stufe je Lizenz (Teamleiter bis Pro), nur mit Lernstufen; ohne Lernstufen gilt basis. Auf „leicht“ hier mit Champions League.
+
       erfolg:{zielJePlatz:0.5,zielMax:3,meister:2,abstandAb:5,abstandJe:0.2,abstandMax:2,aufstieg:2,pokal:1,europa:2,abstieg:-2,gedaechtnis:0.6,grenze:8},
       wirkung:{totzone:1.5,voll:6,gehalt:0.06,vorstand:3,ziel:0.6,glueck:0.08,abwerben:0.3,partner:{ab:-0.5,abstand:4,spiele:6}}},
     // Seit K43 (26.11.2026, popolupo, vorläufig), je Stufe: sponsor als Faktor auf deine Sponsorangebote, kartenGlueck als Zuschlag auf die Chance des guten Ausgangs

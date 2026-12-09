@@ -1,6 +1,6 @@
 # K44 Gegner-Infos (9.12.2026, Claude, aus Test 5 N135)
 
-**Stand:** Erste Fassung gebaut (Knopf „Gegner“ in der Aufstellung, Regeln `REGELN.gegnerinfo`). Die erwartete Aufstellung ist noch „zuletzt gespielt“. Die echte Umstell-Neigung in `kiOrdnung`, „Besonderes“ und `tests/gegnerinfo.js` folgen.
+**Stand:** Gebaut: Knopf „Gegner“ in der Aufstellung und im Spielplan, Umstell-Neigung (`kiUmstellen`, `seiteKi`), „Besonderes“ als Erkältung eines der fünf Besten (wahr: er fehlt), Zeile „Der Gegner hat umgestellt“ in der Spieltagsmeldung, `tests/gegnerinfo.js` mit allen Zielwerten aus §8. Statt „Stil eine Stufe defensiver“ wird die Ausrichtung eine Stufe defensiver, weil die Stile keine Reihenfolge haben. Offen: Streit zweier Spieler, Stärken und Schwächen mit Videoanalyst.
 
 ## 1. Ziel
 
