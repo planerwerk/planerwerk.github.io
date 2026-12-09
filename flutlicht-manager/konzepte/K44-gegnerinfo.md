@@ -1,5 +1,7 @@
 # K44 Gegner-Infos (9.12.2026, Claude, aus Test 5 N135)
 
+**Stand:** Erste Fassung gebaut (Knopf „Gegner“ in der Aufstellung, Regeln `REGELN.gegnerinfo`). Die erwartete Aufstellung ist noch „zuletzt gespielt“. Die echte Umstell-Neigung in `kiOrdnung`, „Besonderes“ und `tests/gegnerinfo.js` folgen.
+
 ## 1. Ziel
 
 Vor jedem Spiel weißt du so viel über den Gegner, wie ein echter Trainer wüsste, und kannst daraus etwas machen. Das Wissen ist nicht immer richtig. Mit besserem Stab wird es genauer. Die Mechanik dahinter gibt es schon: Stil schlägt Stil (K06 §5) und Angriff gegen Abwehr (K04). Die Infos machen sie nur sichtbar.

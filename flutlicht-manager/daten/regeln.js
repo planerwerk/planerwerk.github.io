@@ -1214,6 +1214,8 @@ const REGELN={
   // Schwierigkeit (K02 §5.4, K43): ändert Bedingungen, Information, Hilfen und Geld. Spielerwerte sind auf allen Stufen gleich, gewürfelt wird gleich oft,
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
+  // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3},
   schwierigkeit:{standard:'normal',
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),
     // gemessen am eigenen Anspruch in der eigenen Liga: Platz gegen Saisonziel (zielJePlatz je Platz, höchstens zielMax), Meister der eigenen Liga (auch 3. Liga),

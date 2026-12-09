@@ -1293,3 +1293,18 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 
 /* Mannschaftsfenster (Prämie, Zusagen, Beziehungen) schmal statt volle Breite (Test 5 N143, N144) */
 .ovb:has([data-dlg^="kabine:"]){width:min(600px,100%);margin-top:10vh}
+
+/* Gegner-Infos (K44) */
+.ovb:has(> .gi){width:min(760px,100%)}
+.gi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gi .card{margin:0}.gi h3{margin:0 0 8px}
+.gi-form{display:flex;gap:8px}
+.gi-kreis{width:22px;height:22px;border-radius:50%;border:2px solid var(--kante)}
+.gi-kreis.good{background:var(--good)}.gi-kreis.warn{background:var(--gelb)}.gi-kreis.bad{background:var(--bad)}
+.gi-ausl{display:flex;flex-wrap:wrap;gap:8px}
+.gi-aus{display:grid;justify-items:center;position:relative;font-size:12px}
+.gi-aus i{position:absolute;top:-4px;right:-4px;font-style:normal;color:var(--bad)}
+.gi-form-bild{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}
+.gi-form-bild svg{width:90px;height:auto}
+.gi-wort{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-weight:800;font-size:12px}
+.gi-wort.sicher{background:#e3f3e9;color:var(--good)}.gi-wort.vermutlich{background:#fff4d6;color:#7a5600}.gi-wort.offen{background:#fde8e6;color:var(--bad)}
