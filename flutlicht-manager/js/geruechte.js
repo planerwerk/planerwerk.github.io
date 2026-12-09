@@ -59,4 +59,4 @@ function gerPruefen(){const G=RGR,P=gerS(),heute=absTag(S.tag);
 const gerRufWort=v=>v>=70?'trifft meist':v>=50?'trifft oft':v>=35?'trifft manchmal':'trifft selten';
 // Karte im Büro
 function gerKarte(){const P=gerS(),l=[];P.l.slice().reverse().forEach(g=>{if(l.length<RGR.anzeige&&!l.some(x=>x.text===g.text))l.push(g);});if(!l.length)return''; /* dasselbe Gerücht aus zwei Blättern nur einmal, das jüngste (6.12.2026) */
-  return`<div class="card"><h3>Gerüchteküche</h3>${l.map(g=>`<p>${g.mein?'<b>':''}„${esc(g.text)}“${g.mein?'</b>':''}<br><span class="dim">${esc(PRESSE.medien[g.m].name)} (${gerRufWort(P.ruf[g.m])})${g.ok?(g.r?' · trat ein':' · stimmte nicht'):''}</span></p>`).join('')}</div>`;}
+  return`<div class="card ger-karte"><h3>Gerüchteküche</h3>${l.map(g=>`<p>${g.mein?'<b>':''}„${esc(g.text)}“${g.mein?'</b>':''}<br><span class="dim">${esc(PRESSE.medien[g.m].name)} (${gerRufWort(P.ruf[g.m])})${g.ok?(g.r?' · trat ein':' · stimmte nicht'):''}</span></p>`).join('')}</div>`;}

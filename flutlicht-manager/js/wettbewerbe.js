@@ -136,7 +136,7 @@ function supercupPraemie(r,w){const P=RWB.supercup.praemie;[r.h,r.a].forEach(id=
 // Pokalmeldungen (K13 §8, K13c), nur Meldungen, ohne Würfel. Pokalsensation: ein Erstligist (nicht dein Verein) scheidet gegen einen Amateurverein oder einen Verein ab der 3. Liga aus.
 // Los des Jahres: bei der Auslosung ein Erstligist mit Ansehen ab RWB.pokal.losTopAb gegen einen Amateurverein.
 function pokalSensationen(list){(list||[]).forEach(r=>{const w=winner(r),l=w===r.h?r.a:r.h;if(l==null||l>=1000||l===S.my||!S.teams[l]||S.teams[l].lg!==1||!amateur(w))return;
-  news(`Pokalsensation: ${tn(w)} wirft ${tn(l)} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, i.E. ${r.pen[0]}:${r.pen[1]}`:''}).`,'');});}
+  news(`Pokalsensation: ${tn(w)} wirft ${tn(l)} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, ${r.pen[0]}:${r.pen[1]} i.E.`:''}).`,'');});}
 // Prüfung EE4: nicht in der 1. Runde (dort ziehen alle Profis Amateure), höchstens einmal je Saison (S.cup ist je Saison neu)
 function pokalLosDesJahres(paare,r){if(r===0||(S.cup&&S.cup.losJahr))return null;const p=(paare||[]).find(x=>x.some(id=>id!=null&&id<1000&&S.teams[id]&&S.teams[id].lg===1&&S.teams[id].rep>=RWB.pokal.losTopAb)&&x.some(id=>id>=1000));
   if(p){if(S.cup)S.cup.losJahr=1;news(`Pokal-Los des Jahres: ${tn(p[0])} gegen ${tn(p[1])}.`,'');}return p||null;}

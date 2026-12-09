@@ -22,6 +22,8 @@ function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=
 const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
 // Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)
 function fmt(n){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toLocaleString('de-DE',{minimumFractionDigits:a>=1e7?1:2,maximumFractionDigits:a>=1e7?1:2})+' Mio €';if(a>=1e3)return Math.round(n/1e3).toLocaleString('de-DE')+' Tsd €';return Math.round(n)+' €';}
+// Elfmeterschießen überall gleich (9.12.2026, vorher vier Schreibweisen): „1:1 (3:0 i.E.)“, in Ergebniszeilen klein. Kalender und Konferenz zeigen aus Platzgründen nur „i.E.“
+const elfText=(p,klein)=>!p?'':klein?` <small>(${p[0]}:${p[1]} i.E.)</small>`:` (${p[0]}:${p[1]} i.E.)`;
 const de=(n,d=0)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 // S = Spielstand (wird gespeichert). Alles andere hier ist Zustand der Oberfläche.
 let S=null,PIX=new Map(),TAB='buero',CONF=null,LAST=null,SORT='pos',TLG=0,TDAY=null,BUSY=false;

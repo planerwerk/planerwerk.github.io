@@ -182,8 +182,9 @@ function spielfeldrandAntwort(art){if(!ifrOffen()||!IFR_ARTEN.includes(art)||!da
   news(`Interview am Spielfeldrand: ${PRESSE.arten[art].name}.`);save();render();}
 function spielfeldrandAus(an){S.einst=S.einst||{aus:{}};S.einst.ifrAus=an?0:1;if(!an)S.ifr=null;save();render();}
 function spielfeldrandKarte(){if(!ifrOffen())return'';const x=S.ifr,c=ifrKontext(),Z=PRESSE.spielfeldrand,l=Z[x.e||(x.gf>x.ga?'sieg':x.gf<x.ga?'niederlage':'remis')]||Z.offen,frage=pkText(l[x.tag%l.length],c);
-  return`<div class="card ifr-karte"><h3>Interview am Spielfeldrand</h3><p><b>„${esc(frage)}“</b></p><div class="opts">${IFR_ARTEN.map((art,i)=>`<button class="opt" onclick="spielfeldrandAntwort('${art}')"${lzAus('presse')}><b>${PRESSE.arten[art].ton} ${esc(PRESSE.arten[art].name)}</b><span>„${esc(pkWahl(PRESSE.antworten[art].filter(z=>!z.includes('{spieler}')),c,x.tag+i))}“</span></button>`).join('')}</div>
-    <p class="dim">Kurz und freiwillig, die Wirkung ist halb so groß wie in einer Pressekonferenz. Ohne Antwort passiert nichts. <button onclick="spielfeldrandAus(false)">Interviews ausschalten</button></p></div>`;}
+  /* „Interviews ausschalten“ in der Kopfzeile, der Hinweis ins ⓘ: die Karte ist eine Zeile niedriger (9.12.2026, Medien scrollten bei 1280×720 um 152 px) */
+  return`<div class="card ifr-karte"><div class="row ifr-kopf"><h3>Interview am Spielfeldrand</h3><button type="button" class="ifr-aus" onclick="spielfeldrandAus(false)">Interviews ausschalten</button></div><p><b>„${esc(frage)}“</b></p><div class="opts">${IFR_ARTEN.map((art,i)=>`<button class="opt" onclick="spielfeldrandAntwort('${art}')"${lzAus('presse')}><b>${PRESSE.arten[art].ton} ${esc(PRESSE.arten[art].name)}</b><span>„${esc(pkWahl(PRESSE.antworten[art].filter(z=>!z.includes('{spieler}')),c,x.tag+i))}“</span></button>`).join('')}</div>
+    <p class="dim">Kurz und freiwillig, die Wirkung ist halb so groß wie in einer Pressekonferenz. Ohne Antwort passiert nichts.</p></div>`;}
 
 // ---------- Interviews deiner Spieler und Maulkorb (K29 §6, K29i) ----------
 // S.maulkorb = 1: keine Interviews, Mitteilsame verlieren je Woche Stimmung. Montags (presseWoche), nicht in der Automatik, eigener Strom je Saison und Tag.

@@ -255,6 +255,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-tab td{padding:4px 6px}
 /* Ligatabelle auf einen Blick: bei niedrigem Fenster engere Zeilen, damit 18 Vereine ohne Scrollen passen (6.12.2026, popolupo) */
 @media (max-height:860px){.lg-tab td{padding:1px 6px;font-size:13px}.lg-tab th{padding:3px 6px}}
+@media (max-height:780px){.lg-tab td{padding:0 6px;line-height:1.3}} /* 3. Liga mit 20 Vereinen bei 1280×720 ohne Scrollen (9.12.2026, vorher 57 px zu hoch) */
 .k-tab .num{text-align:right}
 .kachel .news{max-height:none}
 @media (max-width:1100px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -472,6 +473,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .as-kopf>button:not(.tm-chip){padding:5px 10px;font-size:14px}.as-kopf .schalter{gap:6px} /* nur die Knöpfe der Leiste, nicht die Chips der Statistik (Prüfung IK5) */ /* etwas schmaler: in der Kabine passen drei AUTO-Schalter und vier Knöpfe in eine Zeile (6.12.2026) */
 .as-geg{flex:1;min-width:150px; /* 150 statt 220: der Satz bricht lieber in sich um, als die Knöpfe in eine zweite Zeile zu schieben (Kabine, 6.12.2026) */display:flex;align-items:center;gap:6px;font-size:15px}
+@media (max-width:640px){.as-geg{flex-wrap:wrap;row-gap:2px}} /* Finanzen bei 390 px: Beträge wie „172,4 Mio €“ trennen sich nicht, die Zeile lief 8 px über (9.12.2026) */
 .schalter{display:inline-flex;align-items:center;gap:8px}
 .schalter i{width:32px;height:18px;border-radius:999px;background:var(--spur2);position:relative;border:2px solid var(--kante);flex:none}
 .schalter i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid var(--kante)}
@@ -481,7 +483,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
 /* Scrollende Spalten halten versteckte, absolut gesetzte Teile (Auswahl hinter einem Regler .wahl-quelle, Text für Vorleser .sr) bei sich. Sonst ragen
    sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
-.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
+.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.pk-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
 .as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px}
 .as-spalte h3 .schalter i{width:26px;height:15px}
@@ -717,6 +719,13 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
 @media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card{overflow:visible}}
+/* Pokal (9.12.2026): DFB-Pokal und Europapokal nebeneinander unter den Kacheln, jede Karte scrollt für sich; ohne Europapokal eine Karte über die ganze Breite */
+.pk-schirm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:14px;height:calc(100vh - 366px);min-height:300px}
+.pk-schirm>.card{overflow:auto;min-height:0;margin:0}
+/* Medien mit offenem Interview (9.12.2026): Kopfzeile mit „Interviews ausschalten“ rechts, die Gerüchteküche scrollt in ihrer Karte */
+.ifr-kopf{margin-bottom:4px}.ifr-kopf h3{margin:0}.ifr-kopf .ifr-aus{margin-left:auto;padding:4px 10px;font-size:13px}
+@media (min-width:1001px){.grid:has(>.ifr-karte)>.ger-karte{max-height:calc(100vh - 400px);overflow:auto;min-height:220px}}
+@media (max-width:1000px){.pk-schirm{grid-auto-flow:row;height:auto}.pk-schirm>.card{overflow:visible}}
 /* Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11): drei Spalten aus Karten, jede scrollt für sich */
 .nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
 .nw-sp{overflow:auto;min-height:0;display:grid;gap:10px;align-content:start}
