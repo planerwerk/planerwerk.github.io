@@ -10,7 +10,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
 const zust=(F,k)=>(F.vorbereitungPunkte().find(x=>x.k===k)||{}).zust;
 // Spielt bis nach dem ersten Pflichtspieltag deines Vereins
 function bisNachStart(w,mitSponsor){const {W,F}=w,erster=F.ersterPflichttag(W.S.my);let n=0;
-  while(W.S.tag<=erster&&n<400){n++;const S=W.S;if(mitSponsor&&S.sponsOffers)F.sponsorWaehlen(0);if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}return erster;}
+  while(W.S.tag<=Math.max(erster,F.ersterPflichttag(W.S.my)??erster)&&n<400){ /* nach der Pokalauslosung kann es der zweite Tag der 1. Runde sein (K13l, T43.9) */n++;const S=W.S;if(mitSponsor&&S.sponsOffers)F.sponsorWaehlen(0);if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();}return F.ersterPflichttag(W.S.my)??erster;}
 
 // 1. Liste am Spielstart: aktiv, sieben Punkte, Sponsor offen bis zur Wahl
 {const {F,S}=welt(false),P=F.vorbereitungPunkte(),a=zust(F,'sponsor');F.sponsorWaehlen(0);const b0=zust(F,'sponsor');F.werbungVorSpiel();const b=zust(F,'sponsor'); /* seit K24a gehören Ausrüster und Ärmel dazu */

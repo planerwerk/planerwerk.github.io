@@ -25,7 +25,7 @@ const fremd=w=>w.S.pl.find(p=>p.team>=0&&p.team!==VEREIN&&w.S.teams[p.team].lg==
   const f0=ev('forderungDu')(p);F.gerVeroeffentlichen({art:'verhandlung',tid:p.team,klub:VEREIN,pid:p.id,w:1});S.pk=null;const f1=ev('forderungDu')(p);
   const r=ev('squad')(VEREIN)[2],b=S.teams.find(x=>x.lg===1&&x.id!==VEREIN),mit=ev('mitStrom'),sm=ev('strom'),g0=mit(sm('t','g'),()=>F.gebotFuer(b,r,null));
   F.gerVeroeffentlichen({art:'interesse',tid:VEREIN,pid:r.id,w:0.5});S.pk=null;const g1=mit(sm('t','g'),()=>F.gebotFuer(b,r,null));
-  pruef(st(q)===47&&S.trust===48&&nah(f1/f0,1.1,0.02)&&nah(g1.amt/g0.amt,1.15,0.03),'Wirkung: Stimmung −3, Vertrauen −2, Forderung ×1,1, Gebot ×1,15',`${st(q)}, ${S.trust}, ${(f1/f0).toFixed(3)}, ${(g1.amt/g0.amt).toFixed(3)}`);}
+  pruef(st(q)===47&&S.trust===48&&nah(f1/f0,1.1,0.02)&&Math.abs(g1.amt-g0.amt*1.15)<=ev("RM").runden, /* Gebote sind auf RM.runden gerundet: bei kleinen Summen weicht das Verhältnis ab (T43.7) */'Wirkung: Stimmung −3, Vertrauen −2, Forderung ×1,1, Gebot ×1,15',`${st(q)}, ${S.trust}, ${(f1/f0).toFixed(3)}, ${(g1.amt/g0.amt).toFixed(3)}`);}
 
 // 4. Gerücht über deinen Verein bringt die Pressekonferenz „Gerüchte“ mit dem Medium in der Frage
 {const w=welt(),{F,S}=w,q=w.ev('squad')(VEREIN)[0];F.gerVeroeffentlichen({art:'absprung',tid:VEREIN,pid:q.id,w:0});

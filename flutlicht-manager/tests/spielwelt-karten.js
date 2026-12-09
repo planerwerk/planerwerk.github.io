@@ -12,7 +12,7 @@ const entscheide=(w,id,b,i)=>w.F.kartenEntscheiden({id,tag:w.S.tag,s:w.S.season,
 {const w=welt(),{S,ev,im,A,t}=w;while(ev('squad')(VEREIN).length>=ev('RS').kaderMax)ev('squad')(VEREIN)[0].team=-1;
   const p=S.pl.find(x=>x.team>=0&&x.team!==VEREIN&&x.age<=31);p.team=-1;p.age=33;p.str=Math.round(ev('teamLevel')(VEREIN)+2);const b=im('alt',()=>A.altstar());t.fanU=0;
   const pick=b?S.pl.find(x=>x.id===b.spieler):null;if(pick)entscheide(w,'altstar',b,0);
-  pruef(!!pick&&pick.team===VEREIN&&pick.ct===1&&pick.age>=32&&nah(pick.sal,Math.round(ev('salaryFor')(pick.str)*0.6/1000)*1000,0.01)&&t.fanU===3,'Altstar: ein Vereinsloser ab 32 unterschreibt für ein Jahr zu 60 % des Gehalts, Fans +3',pick?`${pick.n}, ${pick.age} Jahre, Gehalt ${pick.sal}`:'kein Kandidat');}
+  pruef(!!pick&&pick.team===VEREIN&&pick.ct===1&&pick.age>=32&&nah(pick.sal,Math.round(ev('marktGehalt')(pick)*0.6/1000)*1000,0.01) /* Marktgehalt wie im Spiel (T43.9) */&&t.fanU===3,'Altstar: ein Vereinsloser ab 32 unterschreibt für ein Jahr zu 60 % des Gehalts, Fans +3',pick?`${pick.n}, ${pick.age} Jahre, Gehalt ${pick.sal}`:'kein Kandidat');}
 
 // 2. Abschiedsspiel: ein Ehemaliger mit vielen Spielen für deinen Verein, Text mit Namen, 150.000 € und Fans +4
 {const w=welt(),{S,F,ev,A,t}=w;F.statS();S.stat.ehem.push({id:-77,n:'Test Legende',pos:'MF',von:S.season-8,bis:S.season-1,sp:240,t:30,v:20,no:300,ver:{[VEREIN]:180},ehr:0});
