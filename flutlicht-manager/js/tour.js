@@ -2,32 +2,32 @@
 // auf eine Stelle und wartet, bis du dort klickst. Im Spielstand: S.tour={i} (aktueller Schritt). „Tour beenden“ geht jederzeit, am Zahnrad startet sie neu.
 // Ersetzt die fünf Lesefenster der Führung aus K35c W5c2. Meldungen aus dem Spiel über tourMeldung: spieler, aufstellung, sponsor, tag.
 // Seit K35f W5f3 (N107 bis N109, 5.12.2026, popolupo, vorläufig): Scheinwerfer (alles außer dem Ziel abgedunkelt, nur das Ziel klickbar), eine Handlung je Schritt
-// mit 👉, nur ein kleines ✕ zum Beenden, die Aufstellung in zwei Schritten, nach jedem Schritt kurz „✓ Gut!“, und kein Schritt öffnet von selbst ein Fenster.
+// ohne Fingersymbol (Test 5 N132), mit Grund (N134), nur ein kleines ✕ zum Beenden, die Aufstellung in zwei Schritten, nach jedem Schritt kurz „✓ Gut!“, und kein Schritt öffnet von selbst ein Fenster.
 const TOUR_GUT_MS=1000,TOUR_V=2;let TOUR_GUT=null,TOUR_GUT_AB=0; // „✓ Gut!“ so lange, dann der nächste Schritt; TOUR_GUT ist der erledigte Schritt, TOUR_GUT_AB der Beginn der sichtbaren Zeit (nicht im Spielstand, damit nichts hängen bleibt)
 const tourNav=id=>TAB==='buero'?`.bk[data-nav="${id}"]`:`.schnell [data-nav="${id}"]`; // Kachel im Büro, sonst die Schnellwahl im Kopf der Ansicht
 const tourSichtbar=sel=>{if(typeof document==='undefined'||!document.querySelector)return false;const e=document.querySelector(sel);return!!e&&!!e.getClientRects&&e.getClientRects().length>0;};
 const tourZumBuero=id=>{if(TAB!=='buero'&&!tourSichtbar(`.schnell [data-nav="${id}"]`))tab('buero');}; // unter 900 px ist die Schnellwahl ausgeblendet: dann zur Kachel im Büro (Prüfung IG2)
 const tourGesperrt=id=>{if(typeof kwKacheln!=='function'||typeof kwSperre!=='function')return false;const k=kwKacheln().find(x=>x.id===id);return!!k&&!!kwSperre(k);};
 const tourFremd=()=>typeof ovEl!=='undefined'&&!!ovEl&&!!ovEl.innerHTML&&!!ovEl.innerHTML.trim();
-const tourSpPost=()=>TAB==='post'&&tourSichtbar('main .sp-wahl .opts'); // Trikotsponsor als Karte in der Post (mit Lernstufen ist die Kachel Sponsoren gesperrt)
+const tourSpPost=()=>(TAB==='post'||TAB==='sponsoren')&&tourSichtbar('main .sp-wahl'); /* auch auf der Seite Sponsoren (Test 5 N136) */ // Trikotsponsor als Karte in der Post (mit Lernstufen ist die Kachel Sponsoren gesperrt)
 const tourDlg=k=>typeof ovEl!=='undefined'&&!!ovEl&&!!ovEl.querySelector&&!!ovEl.querySelector(`.ev-dlg[data-ev="${k}"]`);
 const tourKap=()=>{const k=PIX.get(myT().kap);return k&&k.team===S.my?k:squad(S.my)[0];};
 // Die Schritte: t ist der Text der Blase (auch als Funktion, wenn er vom Stand abhängt), ziel der Selektor, vorher wechselt höchstens die Ansicht (öffnet kein Fenster),
 // fertig sagt, ob die Handlung getan ist (auch mit der Meldung aus dem Spiel), knopf ist ein eigener Knopf in der Blase (nur zum Lesen).
 function tourSchritte(){const lz=!!(S.lizenz&&S.lizenz.an),k=tourKap(),kap=!!k&&k.id===myT().kap;return[
-  {t:'👉 Klick auf Kader. Dort stehen deine Spieler.',ziel:()=>tourNav('kader'),vorher:()=>tourZumBuero('kader'),fertig:()=>TAB==='kader'},
-  {t:`👉 Klick auf ${k?k.n:'einen Spieler'}${kap?', unseren Kapitän':''}.`,ziel:()=>k?`.kd-liste tr[data-pid="${k.id}"]`:'.kd-liste tr',vorher:()=>{if(TAB!=='kader')tab('kader');},fertig:e=>e==='spieler'},
-  {t:'👉 Klick auf Aufstellung. Da legst du fest, wer am Samstag spielt.',ziel:()=>tourNav('aufstellung'),vorher:()=>tourZumBuero('aufstellung'),fertig:()=>TAB==='aufst'}, /* 3a: erst die Kachel (N108) */
-  {t:'Tausch einen Spieler: Zieh einen von der Bank auf eine Position in der Startelf.',ziel:'.as-liste',vorher:()=>{if(TAB!=='aufst')tab('aufst');},
+  {t:'Erst mal der Kader: Da siehst du, wer fit ist und wer in Form. Klick auf Kader.',ziel:()=>tourNav('kader'),vorher:()=>tourZumBuero('kader'),fertig:()=>TAB==='kader'},
+  {t:`Klick auf ${k?k.n:'einen Spieler'}${kap?', unseren Kapitän':''}. Achte auf Form und Frische: Ein Spieler in Form bringt mehr als einer, der nur stark ist.`,ziel:()=>k?`.kd-liste tr[data-pid="${k.id}"]`:'.kd-liste tr',vorher:()=>{if(TAB!=='kader')tab('kader');},fertig:e=>e==='spieler'},
+  {t:'Jetzt die Aufstellung: Da legst du fest, wer am Samstag spielt. Klick auf Aufstellung.',ziel:()=>tourNav('aufstellung'),vorher:()=>tourZumBuero('aufstellung'),fertig:()=>TAB==='aufst'}, /* 3a: erst die Kachel (N108) */
+  {t:'Bring einen Spieler in Form von der Bank: Zieh ihn auf eine Position in der Startelf. Gelb oder Rot heißt, er spielt dort nicht auf seiner Position.',ziel:'.as-liste',vorher:()=>{if(TAB!=='aufst')tab('aufst');},
     fertig:e=>e==='aufstellung'||(typeof frei==='function'&&!frei('aufstellung'))}, /* 3b: das Wort „Platz“ fällt weg; ohne freie Aufstellung (Lernstufe) übersprungen */
-  {t:()=>tourDlg('sponsor')||tourSpPost()?'Such dir einen Trikotsponsor aus.':tourGesperrt('sponsoren')?'👉 Klick auf die Post: Dort wartet der Trikotsponsor.':'👉 Klick auf Sponsoren. Der Verein braucht einen Trikotsponsor.',
-    ziel:()=>tourDlg('sponsor')?'.ev-dlg .opts':tourSpPost()?'main .sp-wahl .opts':tourGesperrt('sponsoren')?'header .postk':tourNav('sponsoren'),
-    vorher:()=>{if(!tourGesperrt('sponsoren'))tourZumBuero('sponsoren');},fertig:()=>!S.sponsOffers}, /* der Spieler öffnet das Fenster selbst (N109); mit Lernstufen ist die Kachel gesperrt, dann über die Post im Kopf (Prüfung IG1) */
-  {t:lz?'👉 Klick auf deine Trainerkarte: Dort steht, wie du zur C-Lizenz kommst. Bis dahin kümmere ich mich um den Rest.':'👉 Klick auf deine Trainerkarte: Dort steht deine Laufbahn.',
+  {t:()=>tourDlg('sponsor')||tourSpPost()?'Der Verein braucht Geld: Such dir einen Trikotsponsor aus.':tourGesperrt('sponsoren')?'Der Verein braucht einen Trikotsponsor. Das Angebot liegt in der Post: Klick drauf.':'Der Verein braucht einen Trikotsponsor. Klick auf Sponsoren.',
+    ziel:()=>tourDlg('sponsor')?'.ev-dlg .opts':tourSpPost()?'main .sp-wahl':tourGesperrt('sponsoren')?'header .postk':tourNav('sponsoren'),
+    vorher:()=>{if(!tourGesperrt('sponsoren'))tourZumBuero('sponsoren');},fertig:()=>!S.sponsOffers||(typeof frei==='function'&&!frei('sponsor'))}, /* auf einer Lizenz, auf der du nicht wählen darfst, fällt der Schritt weg (Test 5 N137) */ /* der Spieler öffnet das Fenster selbst (N109); mit Lernstufen ist die Kachel gesperrt, dann über die Post im Kopf (Prüfung IG1) */
+  {t:lz?'Auf deiner Trainerkarte steht, wie du zur C-Lizenz kommst. Bis dahin kümmere ich mich um den Rest. Klick drauf.':'Auf deiner Trainerkarte steht deine Laufbahn. Klick drauf.',
     ziel:'.trainer',vorher:()=>{if(S.tour)S.tour.lz=0;if(TAB!=='buero')tab('buero');},knopf:'Verstanden',fertig:()=>!!(S.tour&&S.tour.lz)&&!(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())} /* Hauptquest angesehen und wieder zu (Lauf 37, T37.3; Prüfung IA3) */,
-  {t:()=>tourDlg('zielgespraech')||TAB==='vorstand'?'Sag dem Präsidenten, was du vom Saisonziel hältst.':'👉 Klick auf Vorstand. Er will mit dir über das Saisonziel reden.', /* das Zielgespräch steht auf der Seite des Vorstands */
+  {t:()=>tourDlg('zielgespraech')||TAB==='vorstand'?'Sag dem Präsidenten, was du vom Saisonziel hältst.':'Der Präsident will mit dir über das Saisonziel reden. Klick auf Vorstand.', /* das Zielgespräch steht auf der Seite des Vorstands */
     ziel:()=>tourDlg('zielgespraech')?'.ev-dlg':TAB==='vorstand'?'main .card.zg':tourNav('vorstand'),vorher:()=>{if(TAB!=='buero'&&TAB!=='vorstand')tab('buero');},fertig:()=>typeof zgOffen!=='function'||!zgOffen()},
-  {t:'👉 Klick auf Weiter. Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
+  {t:'Das war’s fürs Erste. Klick auf Weiter: Das Spiel läuft dann bis zum nächsten Termin.',ziel:'header .go',vorher:()=>{if(TAB!=='buero')tab('buero');},fertig:e=>e==='tag'}];}
 function tourStarten(){if(!S)return;closeOv();TOUR_GUT=null;S.tour={i:0,v:TOUR_V};tourSchrittBeginn();} /* v: Fassung der Schritte, eine Tour aus einem älteren Spielstand endet (Prüfung IG6) */
 // Nach dem Laden: den Schritt neu beginnen, damit die Ansicht stimmt (Laden öffnet immer das Büro)
 function tourNachLaden(){if(!S||!S.tour)return false;if(S.tour.v!==TOUR_V){delete S.tour;return false;}TOUR_GUT=null;tourSchrittBeginn();return true;}
