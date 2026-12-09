@@ -21,7 +21,7 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
   const ohne=Object.keys(B).filter(b=>B[b].ab>1&&!mitSperre.has(b));
   pruef(!ohne.length,'Jeder Bereich ab der C-Lizenz hat eine Sperre an seiner Aktion',ohne.length?'ohne Sperre: '+ohne.join(', '):`${mitSperre.size} Bereiche mit Sperre`);
   // Aktionen des Spielers: jede Funktion in js/aktionen.js prüft ihren Bereich (Ausnahmen: Helfer ohne Entscheidung)
-  const helfer=['tab','bauLabel','bauKosten','bauWochen','bauVoll','abfindung','sgVerfahren','aufDrag','aufDrop'],fehlt=[]; /* aufDrag, aufDrop (K35c, Prüfung FT1): setSlot prüft den Bereich */
+  const helfer=['tab','bauLabel','bauKosten','bauWochen','bauVoll','abfindung','sgVerfahren','aufDrag','aufDrop','aufstWahl','aufstSpieler','openPHalten'],fehlt=[]; /* aufDrag, aufDrop (K35c, Prüfung FT1), aufstWahl und aufstSpieler (T35.5): setSlot prüft den Bereich; openPHalten öffnet nur die Spielerkarte neu (T42.2) */
   for(const m of code['aktionen.js'].matchAll(/^function (\w+)\([^)]*\)\{(.*)$/gm)){if(!helfer.includes(m[1])&&!/darf\(/.test(m[2]))fehlt.push(m[1]);}
   pruef(!fehlt.length,'Jede Aktion in js/aktionen.js prüft ihren Bereich',fehlt.join(', ')||null);
   const live=['liveZuruf','liveSpielerZuruf','liveTaktik','liveRein','liveAnsprache','liveReihe'].filter(f=>{const m=code['live.js'].match(new RegExp('^function '+f+'\\([^)]*\\)\\{(.*)$','m'));return !m||!(/darf\(/.test(m[1])||f==='liveRein');});
@@ -101,7 +101,8 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
 // (dein Verein hat echte Buchhaltung, Computer-Vereine bekommen Einnahmen nach Formel) und damit über den Transfermarkt.
 // Ebenfalls ausgenommen: die Gerüchteküche (U17b). Sie wählt jede Woche gezielt ein Gerücht über deinen Verein, das die Stimmung drückt, Computer-Vereine bekommen keins (T1.1).
 // Und die Ereigniskarten (U12d): Viele treffen gezielt deinen Verein (etwa „Ein Spieler heiratet“), im anderen Lauf also einen anderen Verein (T5.1).
-{const TAGE=150,mach=mein=>{const {W,F}=neueWelt();F.buildWorld(SEED+10);const S=W.S;S.my=mein;S.mgr='Sim';F.setTarget();F.lizenzStart(false);allesAuto(S,W.ev,true);delete S.lizenz.auto.testspiele;W.ev('geruechteWoche=()=>{}');W.ev('kartenWoche=()=>{}');F.sponsOffers();S.lineup=F.bestXI(mein,W.ev('myT()').form);return{W,F};};
+// Und die Belastung junger Spieler (K08 §5.4): Sie gilt nur bei deinem Verein (−2 Stimmung pro Woche über der Grenze), also nicht beim selben Verein als Computer-Verein (T42.1).
+{const TAGE=150,mach=mein=>{const {W,F}=neueWelt();F.buildWorld(SEED+10);const S=W.S;S.my=mein;S.mgr='Sim';F.setTarget();F.lizenzStart(false);allesAuto(S,W.ev,true);delete S.lizenz.auto.testspiele;W.ev('geruechteWoche=()=>{}');W.ev('kartenWoche=()=>{}');W.ev('belastungJung=()=>null');F.sponsOffers();S.lineup=F.bestXI(mein,W.ev('myT()').form);return{W,F};};
   const a=mach(6),b=mach(30),bild=x=>JSON.stringify(x.W.S.pl.filter(p=>p.team===6).map(p=>[p.id,p.str,p.fit,p.ko,p.form,p.sp,p.st,p.inj,p.sv,p.ww,p.ea]))+JSON.stringify([x.W.S.teams[6].form,x.W.S.teams[6].zh,x.W.S.res[1].filter(r=>r[0]===6||r[1]===6)]);
   const schritt=x=>{const S=x.W.S;if(S.sponsOffers)x.F.sponsorWaehlen(0);if(S.fired){S.fired=0;S.trust=60;S.ruf=null;}x.W.ev('tagEnde')(S.tag);S.tag++;S.gespielt=-1;x.W.ev('tagBeginn')(S.tag);};
   let gleich=0;for(let i=0;i<TAGE;i++){schritt(a);schritt(b);if(bild(a)!==bild(b))break;gleich++;}
