@@ -100,7 +100,7 @@ Offen: Musik (§2, erst mit klarer Lizenz).
 - **Einbau:** `konzepte/comfy/klang_einbau.py` macht daraus Opus in WebM unter `bilder/ton/`, Lautheit angeglichen, Stille am Ende weg, weich ein- und ausgeblendet, und schreibt die Liste `daten/klang.js` (`KLANG_DATEIEN`).
 - **Im Spiel (`js/klang.js`):** Titelmusik aus Datei statt der erzeugten Hymne (Regler „Musik“). Jingle nach jedem eigenen Pflichtspiel und bei Meister, Pokal, Aufstieg oder Abstieg (Regler „Musik“). Im Live-Spiel ein Fangesang alle 55 Sekunden, nach einem eigenen Tor sofort „Tor“, bei 2 Toren Rückstand ab Minute 60 „Unmut“ (Regler „Stadion“). Fassungen der Reihe nach, kein Zufall, keine Wirkung aufs Spiel. Pegel in `REGELN.klang.datei`.
 - **Ohne Dateien** bleibt alles wie vorher: Die Liste ist leer, dann klingt der erzeugte Klang.
-- **Offen:** Jingle „Saisonstart“ ist erzeugt, aber noch nicht eingehängt.
+- Jingle „Saisonstart“ beim Anpfiff des ersten eigenen Pflichtspiels der Saison im Live-Spiel.
 
 ## Quellen
 

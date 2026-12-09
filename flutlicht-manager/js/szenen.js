@@ -97,7 +97,9 @@ function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
   return k?szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true,danach}):false;}
 // Anpfiff im Live-Spiel (kein Testspiel): Heimspiel im Stadion bei Tag oder Nacht nach der Anstoßzeit, Auswärtsspiel mit dem Mannschaftsbus (Prüfung ID13).
 // danach startet das Spiel erst, wenn die Szene zu ist (ID1).
-function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;const sa=szeneSpielArt(),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
+function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
+  try{if(typeof jingle==='function'&&typeof ersterPflichttag==='function'&&S.tag===ersterPflichttag(S.my))jingle('saisonstart');}catch(e){} /* erstes Pflichtspiel der Saison (Klang-Paket) */
+const sa=szeneSpielArt(),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
   if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});
   const w=szeneWetter(); /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
   return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':w===1?'szene_stadion_tag':'szene_fans_choreo',{text:'Heimspiel',danach,spiel:1});} /* Regen, Dämmerung: Choreo im passenden Wetter (Prüfung IE4) */
