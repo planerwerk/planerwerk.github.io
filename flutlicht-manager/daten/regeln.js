@@ -1215,7 +1215,7 @@ const REGELN={
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
   // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
-  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5}},
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4}},
   schwierigkeit:{standard:'normal',startWahl:'mitwachsend', // startWahl: vorgewählt beim Spielstart (Test 5 N130)
     
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),

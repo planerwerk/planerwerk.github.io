@@ -4,7 +4,7 @@ let fehler=0;const pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}
 // 1. Drei Saisons: vor jedem eigenen Spiel den Bericht lesen, danach mit dem Spiel vergleichen
 const st={sicher:[0,0],vermutlich:[0,0],offen:[0,0]};let besN=0,besFalsch=0,ausFalsch=0,ausN=0,um=0,spiele=0;
 saisons({n:3,seed:44,verein:6,vorher:(F,W)=>{const orig=F.tagesSpiele;F.tagesSpiele=function(d){
-  const g=W.ev('heuteMeinSpiel()?naechsterGegner():null'),L=g&&W.ev(`(()=>{const L=gegnerLage(${g.o});return{wort:L.wort,form:L.t.form,aus:L.aus.map(p=>p.id),bes:L.bes&&L.bes.wahr?L.bes.p.id:null}})()`);
+  const g=W.ev('heuteMeinSpiel()?naechsterGegner():null'),L=g&&W.ev(`(()=>{const L=gegnerLage(${g.o});return{wort:L.wort,form:L.t.form,aus:L.aus.map(p=>p.id),bes:L.bes&&L.bes.wahr&&L.bes.art==='erkaeltet'?L.bes.p.id:null}})()`);
   const o=orig(d);const m=g&&o&&o.list.find(m=>(m.h===W.S.my||m.a===W.S.my)&&(m.h===g.o||m.a===g.o)&&m.taktik);
   if(m){const s=m.h===g.o?0:1,t=m.taktik[s];spiele++;if(t.um)um++;st[L.wort][1]++;if(!t.um)st[L.wort][0]++; /* Startformation: im Spiel darf er später noch wechseln */
     const xi=new Set(m.xi[s]);if(L.bes!=null){besN++;if(xi.has(L.bes))besFalsch++;}L.aus.forEach(id=>{ausN++;if(xi.has(id))ausFalsch++;});}
@@ -35,9 +35,10 @@ pruef(ausN>0&&ausFalsch===0,'Gemeldete Ausfälle stehen nie in der Startelf',`${
   pruef(u&&mf(u.form)>mf(f0)&&['SD','D','N','O'].indexOf(u.tac)>=0,'Ohne Stürmer: mehr Mittelfeld, Ausrichtung defensiver',u&&`${f0} → ${u.form}, ${u.tac}`);}
 // 4. Besonderes: etwa 15 % der Spiele, Zeitung 50 bis 70 % wahr, Scout 70 bis 90 %; wahr heißt, er fehlt im Spiel
 {const {W,F}=neueWelt();F.buildWorld(44);const S=W.S;S.my=6;const ids=S.teams.filter(t=>t.lg===S.teams[6].lg&&t.id!==6).map(t=>t.id);
-  const lauf=()=>{let n=0,b=0,w=0;ids.forEach(o=>{for(let d=1;d<=60;d++){n++;const x=W.ev(`(()=>{const b=gegnerBesonderes(${o},${d});return b&&{w:b.wahr,q:b.quelle}})()`);if(x){b++;if(x.w)w++;}}});return{a:b/n,w:w/Math.max(1,b)};};
+  const lauf=()=>{let n=0,b=0,w=0,st=0;ids.forEach(o=>{for(let d=1;d<=60;d++){n++;const x=W.ev(`(()=>{const b=gegnerBesonderes(${o},${d});return b&&{w:b.wahr,q:b.quelle,a:b.art}})()`);if(x){b++;if(x.w)w++;if(x.a==='streit')st++;}}});return{a:b/n,w:w/Math.max(1,b),st:st/Math.max(1,b)};};
   const sc=lauf();W.ev("S.stab=S.stab.filter(x=>!(x.team===S.my&&x.r==='scout'))");const ze=lauf();
   pruef(sc.a>0.1&&sc.a<0.2,'Besonderes in etwa 15 % der Spiele',pz(sc.a));
+  pruef(sc.st>0.25&&sc.st<0.55,'Etwa 40 % der Meldungen sind Streit zweier Spieler',pz(sc.st));
   pruef(ze.w>=0.5&&ze.w<=0.7,'Zeitungsgerüchte sind in 50 bis 70 % wahr',pz(ze.w));
   pruef(sc.w>=0.7&&sc.w<=0.9,'Meldungen des Scouts sind in 70 bis 90 % wahr',pz(sc.w));}
 console.log(`PROBLEME (${fehler})`);process.exitCode=fehler?1:0;

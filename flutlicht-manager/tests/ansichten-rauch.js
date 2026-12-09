@@ -70,9 +70,9 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(/class="aw
   pruefe('Spielerkarte mit echten Daten',()=>{F.openP(sv.id);const h=a.ov();if(!/Geboren/.test(h)||!/1,86 m/.test(h)||!/Im Verein seit/.test(h))melde('Echte Daten: Spielerkarte','Geburtsdatum, Größe oder „im Verein seit“ fehlt');return h;});}
 tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
 const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
-// Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie
+// Schlösser: Mit Lernstufen am Anfang sind Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie. Training ist seit Test 5 (N153) ab der ersten Stufe offen (Trainingsvorlage).
 {const {W}=b,K=W.ev('kwKacheln()'),zu=id=>W.ev('kwSperre')(K.find(k=>k.id===id));
-  const soll={training:2,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
+  const soll={training:0,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
 console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);
 if(CI)console.log(`::notice title=Rauchtest Oberfläche::${n} Prüfungen, ${probleme.length} Probleme`); // Zusammenfassung immer als Anmerkung, damit man sieht, dass er gelaufen ist
 process.exit(probleme.length?1:0);

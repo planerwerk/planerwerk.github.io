@@ -88,20 +88,24 @@ function umstellNeigung(o,wb){const G=REGELN.gegnerinfo,U=G.umstellen,t=S.teams[
   const n=Math.round(Math.min(0.95,Math.max(U.min,U.basis+U.jeSieg*serie+(zweiN?U.zweiNiederlagen:0)+U.jeAusfall*fehlt.length))*100)/100,fG=g=>fehlt.filter(p=>teil(p)===g).length;
   return{n,form,aus,fehlt,fG,serie,zweiN};}
 // Stellt er um? Würfel aus Saison, Tag und Verein (kein Zufallsstrom). Fehlen Stürmer: mehr Mittelfeld, Ausrichtung eine Stufe defensiver. Fehlen Abwehrspieler: Fünferkette. Sonst die zweitbeste Formation.
-function kiUmstellen(t,wb){const L=umstellNeigung(t.id,wb);if(hash32(['umstellen',S.season,S.tag,t.id].join('|'))/4294967296>=L.n)return null;
+// Würfel ohne Zufallsstrom: FNV-Hash mit Nachmischung, sonst hängen die Würfel ähnlicher Schlüssel zusammen
+const wuerfelGi=k=>{let x=hash32(k);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return (x>>>0)/4294967296;};
+function kiUmstellen(t,wb){const L=umstellNeigung(t.id,wb);if(wuerfelGi(['umstellen',S.season,S.tag,t.id].join('|'))>=L.n)return null;
   const W=kiOrdnungWerte(t).map(x=>x[0]).filter(f=>f!==t.form),z=f=>f.split(' ')[0].split('-').map(Number),mf=f=>z(f).slice(1,-1).reduce((a,b)=>a+b,0),A=['SD','D','N','O','SO'];
   let f=null,tac=null;
   if(L.fG('ST')){f=W.find(k=>mf(k)>mf(t.form))||null;const i=A.indexOf(RE.ausrichtung[t.tac]?t.tac:'N');tac=A[Math.max(0,i-1)];}
   else if(L.fG('AB'))f=W.find(k=>z(k)[0]>=5)||null;
   if(!f)f=W[0]||null;return f?{form:f,tac}:null;}
 // Besonderes vor dem Spiel gegen dich (K44 §4.5): mit 15 % eine Meldung, dass einer der besten Spieler erkältet ist. Würfel aus Saison, Tag und Verein.
-// Die Quelle ist dein Scout, sonst die Zeitung; davon hängt ab, wie oft die Meldung stimmt. Stimmt sie, fällt er aus. (Streit zweier Spieler folgt.)
-function gegnerBesonderes(o,tag){const B=REGELN.gegnerinfo.besonderes,h=k=>hash32(['besonderes',k,S.season,tag,o].join('|'))/4294967296;if(h('ob')>=B.chance)return null;
+// Oder (streitAnteil) zwei von ihnen hatten Streit. Die Quelle ist dein Scout, sonst die Zeitung; davon hängt ab, wie oft die Meldung stimmt. Stimmt sie, fällt der Erkältete aus, ein Streit kostet Zusammenhalt.
+function gegnerBesonderes(o,tag){const B=REGELN.gegnerinfo.besonderes,h=k=>wuerfelGi(['besonderes',k,S.season,tag,o].join('|'));if(h('ob')>=B.chance)return null;
   const sq=squad(o).filter(p=>!(p.inj>0)).sort((a,b)=>b.str-a.str).slice(0,B.auswahl);if(!sq.length)return null;
-  const scout=typeof meineScouts==='function'&&meineScouts().length>0;return{p:sq[Math.floor(h('wer')*sq.length)],quelle:scout?'scout':'zeitung',wahr:h('wahr')<(scout?B.wahrScout:B.wahrZeitung)};}
+  const scout=typeof meineScouts==='function'&&meineScouts().length>0,i=Math.floor(h('wer')*sq.length),streit=sq.length>=2&&h('art')<B.streitAnteil;
+  return{art:streit?'streit':'erkaeltet',p:sq[i],q:streit?sq[(i+1+Math.floor(h('wer2')*(sq.length-1)))%sq.length]:null,quelle:scout?'scout':'zeitung',wahr:h('wahr')<(scout?B.wahrScout:B.wahrZeitung)};}
 // Seite eines Spiels: dein Gegner stellt vielleicht um (K44 §3). Nur in Pflichtspielen gegen dich, nur für Computer-Vereine.
 function seiteKi(tid,oid,home,neutral,kader,o){const t=tid<1000?S.teams[tid]:null,gg=t&&!o.test&&oid===S.my&&tid!==S.my,u=gg?kiUmstellen(t,o.wb||'liga'):null,b=gg?gegnerBesonderes(tid,S.tag):null;
-  if(b&&b.wahr)kader=(kader||squad(tid)).filter(p=>p.id!==b.p.id); /* erkältet: fällt aus */
+  if(b&&b.wahr&&b.art==='erkaeltet')kader=(kader||squad(tid)).filter(p=>p.id!==b.p.id); /* erkältet: fällt aus */
+  if(b&&b.wahr&&b.art==='streit'&&t.streitTag!==S.tag){zusammenhaltAendern(t,RKA.zusammenhalt.streit);t.streitTag=S.tag;} /* Streit: einmal je Spieltag */
   if(!u)return side(tid,home,neutral,kader);const f0=t.form,a0=t.tac;t.form=u.form;if(u.tac)t.tac=u.tac;try{const sd=side(tid,home,neutral,kader);sd.umgestellt=1;return sd;}finally{t.form=f0;t.tac=a0;}}
 // Profil-Stil eines Computer-Vereins (bis K31)
 function profilStil(){return waehleGewichtet(Object.assign({},RTA.ki.profil));}
