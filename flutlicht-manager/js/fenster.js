@@ -82,6 +82,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector(
 const PK_IC={sp:'<path d="M7 4l-4 3 2 3 2-1v11h10V9l2 1 2-3-4-3h-3q-1 2-3 0z"/>',t:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',v:'<path d="M4 17h9l7-7M15 10h5v5"/>',
   ge:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#f5c400;stroke:#8a6d00"/>',ro:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#d23a3a;stroke:#7a1d1d"/>',min:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'};
 const pkIc=(k,titel)=>`<svg class="pk-ic" viewBox="0 0 24 24" role="img" aria-label="${titel}"><title>${titel}</title>${PK_IC[k]}</svg>`;
+// Sprachstand als Stufe des Europäischen Referenzrahmens statt Zahl bis 100 (Test 5 N149)
+const gerStufe=w=>w<15?'kaum':w<30?'A1':w<45?'A2':w<60?'B1':w<75?'B2':w<90?'C1':'C2';
 function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${art?' '+art:''}"${titel?` title="${esc(titel)}"`:''}>${esc(txt)}</span>`,l=[],kt=p.kt||{},G=RD.gelbsperre||{};
   if(p.inj>0)l.push(c(`${p.vl&&p.vl.art==='krankheit'?'Krank':'Verletzt'}: ${verletzungText(p)||p.inj+' Tage'}`,'bad'));
   const sp=sperrText(p);if(sp)l.push(c(sp.replace(/^gesperrt \(/,'Gesperrt: ').replace(/\)$/,''),'bad'));
@@ -91,7 +93,7 @@ function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${ar
   l.push(c(`Selbstvertrauen ${svWort(p.sv)}`,p.sv>=1?'good':p.sv<=-1?'warn':'','Selbstvertrauen wächst mit guten Spielen und sinkt mit Fehlern und Pfiffen.'));
   if(!mine&&p.ww>=3)l.push(c('will weg','warn','Er hat offiziell um seinen Wechsel gebeten.'));
   if(p.int!=null)l.push(c(`Integration ${Math.round(p.int)} %`,p.int<50?'warn':'','Wie gut er sich im Verein eingelebt hat.'));
-  if(deutschVon(p)<100)l.push(c(`Deutsch ${Math.round(deutschVon(p))}`,'','Seine Deutschkenntnisse, sie helfen beim Einleben.'));
+  if(deutschVon(p)<100)l.push(c(`Deutsch ${gerStufe(deutschVon(p))}`,'','Seine Deutschkenntnisse nach dem Europäischen Referenzrahmen (A1 Anfänger bis C2 fast wie Muttersprache). Sie helfen beim Einleben.')); /* Stufe statt Zahl (Test 5 N149) */
   l.push(c(`Berater: ${beraterText(p)}`));if(p.lastG)l.push(c(`Letzte Note ${p.lastG.toFixed(1).replace('.',',')}`));
   if((p.vh||[]).length){const n=p.vh.filter(x=>x.art!=='krankheit').length;if(n)l.push(c(`${n} ${n===1?'Verletzung':'Verletzungen'} in 2 Jahren`,n>=3?'warn':''));}
   return l.join('');}
