@@ -110,10 +110,10 @@ function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=st
   return`<div class="card band g-spiel"><h3>Leistung ${stSaison(S.season)}</h3><div class="tw"><table class="pk-leist"><thead><tr><th scope="col">Wettbewerb</th><th class="num" scope="col">${pkIc('sp','Spiele')}</th><th class="num" scope="col">${pkIc('t','Tore')}</th><th class="num" scope="col">${pkIc('v','Vorlagen')}</th><th class="num" scope="col">${pkIc('ge','Gelbe Karten')}</th><th class="num" scope="col">${pkIc('ro','Rote Karten')}</th><th class="num" scope="col">${pkIc('min','Minuten')}</th></tr></thead>
     <tbody>${z('Liga',liga)}${pok[0]||pok[3]?z('DFB-Pokal',pok):''}</tbody><tfoot>${z('Gesamt',sum)}</tfoot></table></div>
     <p class="dim">${a.sp||a.ps?`Seit Spielbeginn ${a.sp} Ligaspiele, ${a.t} Tore, ${a.v} Vorlagen, Notenschnitt ${stNote(a.n)}.`:'Noch kein Pflichtspiel'}</p></div>`;}
-// Fähigkeiten und Zustand eigener Spieler (N14): schmale Balken dicht untereinander, Farbe nach Höhe, der Satz dazu im Hinweis
+// Fähigkeiten und Fitness eigener Spieler (N14): schmale Balken dicht untereinander, Farbe nach Höhe, der Satz dazu im Hinweis
 function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art,titel,anz)=>`<div class="mb" title="${esc(titel)}"><span class="mb-l">${lbl}</span><span class="mb-bar"><i class="${art}" style="width:${Math.max(3,Math.min(100,w/max*100)).toFixed(0)}%"></i></span><b>${anz}</b></div>`;
   const fit=Math.round(p.fit),ko=Math.round(p.ko),sp=Math.round(p.sp),lq=p.team>=0?Math.round(lastQuote(p)*100)/100:null,kd=kad?Math.round(kad):null;
-  return`<div class="card band g-mannschaft"><h3>Fähigkeiten und Zustand</h3><div class="mbs">
+  return`<div class="card band g-mannschaft"><h3>Fähigkeiten und Fitness</h3><div class="mbs">
     ${zeile('Stärke',s,99,kd==null?'':s>=kd?'good':s>=kd-5?'warn':'bad',`Stärke ${s} von 99${kd!=null?`, der Schnitt der besten 14 im Kader liegt bei ${kd}`:''}.`,s)}
     ${zeile('Form',p.form,20,p.form>=RP.form.mitte+2?'good':p.form<=RP.form.mitte-2?'bad':'warn','Form: Leistung gegenüber der Erwartung, Mitte ist 10. Gute Form beschleunigt die Entwicklung.',String(Math.round(p.form)))}
     ${zeile('Frische',fit,100,fit>=85?'good':fit>=70?'warn':'bad','Frische wirkt direkt auf die Stärke im Spiel. Unter 70 % fehlt spürbar Kraft.',fit+' %')}

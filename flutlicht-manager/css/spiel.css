@@ -1281,3 +1281,15 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 :root{--gelb:#e0a200}
 .rg-track .rg-fill.warn,.rg-fill.warn.rg-fill{background:repeating-linear-gradient(90deg,var(--gelb) 0 6px,color-mix(in srgb,var(--gelb) 78%,#000) 6px 7px)}
 .as-fremd{color:var(--gelb)}
+
+/* Knopf oder Merkmal (Test 5 N146): Merkmale sind flache, eckige Etiketten ohne Rand, nur Knöpfe haben Rand und Schatten */
+.pk-chip{border:0;border-radius:6px;background:#eef2f5;padding:3px 8px;cursor:default}
+.pk-chip.good{background:#e3f3e9;color:var(--good)}
+.pk-chip.warn{background:#fff4d6;color:#7a5600}
+.pk-chip.bad{background:#fde8e6;color:var(--bad)}
+.pk-chip.info{background:#e6f0fa;color:var(--blue)}
+.tm-chip{box-shadow:0 2px 0 var(--kante);cursor:pointer}
+.tm-chip[aria-pressed="true"]{box-shadow:none;transform:translateY(2px)}
+
+/* Mannschaftsfenster (Prämie, Zusagen, Beziehungen) schmal statt volle Breite (Test 5 N143, N144) */
+.ovb:has([data-dlg^="kabine:"]){width:min(600px,100%);margin-top:10vh}
