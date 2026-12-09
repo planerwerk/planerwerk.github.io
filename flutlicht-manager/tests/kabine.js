@@ -30,12 +30,12 @@ const tage=(F,S,n)=>{for(let i=0;i<n;i++){F.tagEnde(S.tag);S.tag++;S.gespielt=-1
   const ab=[...sf.values()].map(l=>m(l)),wmin=Math.min(...ab),wmax=Math.max(...ab);
   pruef(wmin>=0.99&&wmax<=1.01,'Leistung: Stimmung verschiebt die Stärke der Startelf im Saisonschnitt höchstens um ±1 % (Näherung für ±3 Punkte)',`${f2((wmin-1)*100)} % bis +${f2((wmax-1)*100)} %`);}
 
-// 2. Bankplatz (K14 §10): ehrgeizig, sieht sich als Stammspieler, spielt zwölf Wochen keine Minute → Gesprächswunsch in 60–80 % der Fälle
+// 2. Bankplatz (K14 §10): ehrgeizig, sieht sich als Stammspieler, spielt zwölf Wochen keine Minute → Gesprächswunsch in 80–100 % der Fälle (K14, seit 9.12.2026)
 {const {S,F,ev}=welt();tage(F,S,ev('auftaktTag(myT())')+40-S.tag);const kand=S.pl.filter(p=>p.team>=0&&S.teams[p.team].lg<=3&&(p.krA==='stamm'||p.krA==='schluessel')&&p.inj<=0).slice(0,400);
   kand.forEach(p=>{p.ch.ehr=16;p.max=0;});let d=S.tag;ev('kiGespraech=function(){}'); /* Computer-Trainer reden sofort mit ihm (T31.2) und setzen den Wunsch zurück, bevor er hier gezählt wird (T42.1) */
   for(let w=0;w<12;w++){d+=7;S.tag=d;kand.forEach(p=>{p.ea=0;});F.kabineWoche(d);kand.forEach(p=>{p.max=Math.max(p.max,p.ww);});}
   const q=kand.filter(p=>p.max>=2).length/kand.length,q8=kand.filter(p=>p.max>=1).length/kand.length;
-  pruef(q>=0.6&&q<=0.8,'Bankplatz: ehrgeiziger Stammspieler ohne Einsatz erreicht in zwölf Wochen den Gesprächswunsch in 60–80 % der Fälle',`${pc(q)} von ${kand.length} (Grummeln: ${pc(q8)})`);}
+  pruef(q>=0.8,'Bankplatz: ehrgeiziger Stammspieler ohne Einsatz erreicht in zwölf Wochen den Gesprächswunsch in 80–100 % der Fälle',`${pc(q)} von ${kand.length} (Grummeln: ${pc(q8)})`);}
 
 // 3. Zusammenhalt (K14 §10): sechs neue Stammspieler → etwa −2 %, Erholung in 8–12 Wochen (stabile Elf, 40 % Siege)
 {const {S,F,ev}=welt();const t=ev('myT()');t.zh=50;for(let i=0;i<6;i++)F.zusammenhaltAendern(t,ev('RKA').zusammenhalt.neuer);const f0=ev('kabineFaktor')(S.my).f;

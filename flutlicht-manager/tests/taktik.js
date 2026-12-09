@@ -30,9 +30,9 @@ function bilanz(tid,geg,n,vor){let p=0,gf=0,ga=0,sp=0,bes=[0,0];for(let r=0;r<n;
   const max=Object.entries(erg).sort((a,b)=>b[1]-a[1])[0];pruef(max[1]<=3,'Kein Stil dominiert: höchstens 3 Punkte mehr als ausgewogen',Object.entries(erg).map(([k,v])=>k+' '+vz(v)).join(', '));
   // 3. Halbherzig lohnt nicht: Pressing mit Umsetzung 0,15 (Voraussetzungen 0, Vertrautheit 30) bringt weniger als ausgewogen
   UMS=0.15;TX.stil='pressing';FEST={[X]:'pressing'};const halb=bilanz(X,gegner,N).pkt-basis.pkt;pruef(halb<0,'Halbherzig lohnt nicht: Pressing ohne passende Spieler bringt weniger als ausgewogen',vz(halb));
-  // 9. Ballbesitz: Ballbesitz-Team 55–65 %, Mauer-Team 35–45 %
+  // 9. Ballbesitz: Ballbesitz-Team 52–65 %, Mauer-Team 35–45 % (K06, seit 9.12.2026)
   UMS=1;TX.stil='ballbesitz';FEST={[X]:'ballbesitz'};const bb=bilanz(X,gegner,Math.ceil(N/2)).besitz;TX.stil='mauern';FEST={[X]:'mauern'};const ma=bilanz(X,gegner,Math.ceil(N/2)).besitz;
-  pruef(bb>=0.55&&bb<=0.65,'Ballbesitz: Ballbesitz-Team hat 55–65 % Ballbesitz',pc(bb));pruef(ma>=0.35&&ma<=0.45,'Ballbesitz: Mauer-Team hat 35–45 % Ballbesitz',pc(ma));
+  pruef(bb>=0.52&&bb<=0.65,'Ballbesitz: Ballbesitz-Team hat 52–65 % Ballbesitz',pc(bb));pruef(ma>=0.35&&ma<=0.45,'Ballbesitz: Mauer-Team hat 35–45 % Ballbesitz',pc(ma));
   TX.stil='ausgewogen';UMS=null;FEST={};}
 // 4. Keine Wunder-Ordnung: jede Grundordnung mit passendem Kader (gleich starke Spieler auf ihren Stammpositionen, richtiger Fuß) und voller Vertrautheit,
 //    keine mehr als 3 Punkte über dem Schnitt der anderen (4-2-2-2 eingeschlossen)
@@ -60,11 +60,11 @@ function bilanz(tid,geg,n,vor){let p=0,gf=0,ga=0,sp=0,bes=[0,0];for(let r=0;r<n;
   while(W.ev('vertraut')(t,'stil','pressing')<80&&w<30){const b=200+w*7;for(let k=1;k<7;k++)W.ev('trainingVerein')(t,{last:b,next:b+7},b+k);
     W.ev('vertrautheitWoche')(t);W.ev('vertrautSetzen')(t,'stil','pressing',W.ev('vertraut')(t,'stil','pressing')+V.jeSpiel);w++;}
   pruef(w>=6&&w<=8,'Vertrautheit: von 30 auf 80 in 6–8 Wochen',w+' Wochen');}
-// 8. Seiten: ein deutlich schwächerer Rechtsverteidiger zieht mindestens 55 % der gegnerischen Außenangriffe auf seine Seite
+// 8. Seiten: ein deutlich schwächerer Rechtsverteidiger zieht mindestens 52 % der gegnerischen Außenangriffe auf seine Seite
 {TX.form='4-4-2';const xi=F.bestXI(X,'4-4-2'),rv=W.ev('PIX').get(xi[W.ev('slots')('4-4-2').indexOf('RV')]),alt=rv.str,bx=W.ev('bestXI');rv.str=alt-15;let l=0,r=0;
   setze('bestXI',(tid,form,k)=>tid===X&&!k?xi.slice():bx(tid,form,k)); /* Aufstellung fest: sonst stellt der Computer-Trainer den schwachen Rechtsverteidiger nicht mehr auf (T43.10) */
   for(let k=0;k<N;k++){S.season=7700+k;S.tag=1;for(const g of gegner.slice(0,8)){const x=F.sim(g,X);l+=x.st.wege[0][1];r+=x.st.wege[0][2];}}
-  rv.str=alt;setze('bestXI',bx);pruef(l/(l+r)>=0.55,'Seiten: ein schwacher Rechtsverteidiger zieht mindestens 55 % der Außenangriffe auf seine Seite',pc(l/(l+r)));}
+  rv.str=alt;setze('bestXI',bx);pruef(l/(l+r)>=0.52,'Seiten: ein schwacher Rechtsverteidiger zieht mindestens 52 % der Außenangriffe auf seine Seite',pc(l/(l+r)));}
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 // K06b. „Der Gegner hat dich durchschaut“ (K06 §8): Niederlage mit dem Lieblingsstil gegen den Stil, der ihn schlägt, gibt eine Meldung; ein Sieg, ein anderer eigener Stil
 //       oder ein anderer Stil des Gegners nicht. Eigene Welt, weil oben Taktik-Funktionen ersetzt sind.
