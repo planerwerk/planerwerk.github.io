@@ -39,3 +39,14 @@ NACHTRAG 2 (nur der Song)
 SONG.bat doppelklicken. Das Skript lädt das Musikmodell (einmalig,
 mehrere GB) in ComfyUI/models/checkpoints und macht die 12 Songs.
 Die FERTIG_fuer_Claude.zip enthält dann nur die Songs.
+
+NACHTRAG 3 (Klang, 9.12.2026)
+-----------------------------
+Über den alten Ordner entpacken, alles ersetzen, dann KLANG.bat
+doppelklicken. Das Musikmodell ist schon da. Es entstehen 26 Stücke:
+  - Titelmusik für den Startbildschirm ohne Gesang (6 x 90 s)
+  - kurze Jingles für Sieg, Niederlage, Unentschieden, Aufstieg,
+    Abstieg und Saisonstart (12 x 10 s)
+  - Fangesänge nur mit Stimmen für das Live-Spiel (8 x 25 s)
+Dauert etwa so lange wie die 12 Songs. Die FERTIG_fuer_Claude.zip
+enthält dann nur diese Stücke und das Log.

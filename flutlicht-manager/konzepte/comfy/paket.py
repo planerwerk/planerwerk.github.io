@@ -84,6 +84,7 @@ def lade_ace(server):
 
 NUR={a.lower() for a in sys.argv[1:] if not a.startswith('http')}
 def mache(schritt):return not NUR or schritt in NUR
+PRAEFIX=tuple(x for x,s in (('song_','song'),('klang_','klang'),('intro4_','intro')) if mache(s)) if NUR else ('song_','intro4_')
 
 def main():
     sag(f'\n##### Flutlicht-Paket {time.strftime("%d.%m.%Y %H:%M")} #####')
@@ -101,7 +102,7 @@ def main():
     elif hat(unets,ZIMAGE):erg['Gesichter']=stapel(server,'bild','verhandlung.jsonl')
     else:sag(f'Z-Image ({ZIMAGE}) fehlt, Gesichter und Startbilder fallen aus.');erg['Gesichter']=False
     # 2. Song
-    if not mache('song'):pass
+    if not (mache('song') or (NUR and mache('klang'))):pass
     elif knoten and 'TextEncodeAceStepAudio1.5' not in knoten:sag('Dein ComfyUI kennt ACE-Step 1.5 noch nicht. Bitte ComfyUI aktualisieren, dann START.bat noch einmal.');erg['Song']=False
     else:
         # Die Liste aus /object_info ist verlässlich, auch wenn sie leer ist (7.12.: leerer Ordner checkpoints, das Modell wurde nicht geladen)
@@ -112,7 +113,9 @@ def main():
             except Exception:pass
             ckpts=modelle(server,'checkpoints')|auswahl(oi,'CheckpointLoaderSimple','ckpt_name')
         if bekannt and not (ckpts and hat(ckpts,ACE)):sag(f'Das Musikmodell {ACE} fehlt weiter. Bitte von {ACE_URL} laden und in ComfyUI/models/checkpoints legen, dann SONG.bat.');erg['Song']=False
-        else:erg['Song']=stapel(server,'song','song.jsonl')
+        else:
+            if mache('song'):erg['Song']=stapel(server,'song','song.jsonl')
+            if mache('klang') and NUR:erg['Klang']=stapel(server,'song','klang.jsonl') # Klang-Paket 9.12.: nur mit KLANG.bat
     # 3. und 4. Intro
     if not mache('intro'):pass
     elif hat(unets,ZIMAGE):erg['Intro-Bilder']=stapel(server,'bild','intro4_bilder.jsonl')
@@ -135,13 +138,13 @@ def main():
     intro=os.path.join(FERTIG,'intro');os.makedirs(intro,exist_ok=True)
     if os.path.isdir(EXPORT):
         for n in os.listdir(EXPORT):
-            if n.startswith(('song_',) if NUR=={'song'} else ('song_','intro4_')):shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
+            if n.startswith(PRAEFIX):shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
     LOG.flush();shutil.copy2(os.path.join(HIER,'paket_log.txt'),os.path.join(FERTIG,'paket_log.txt'))
     zipname=os.path.join(HIER,'FERTIG_fuer_Claude.zip')
     with zipfile.ZipFile(zipname,'w',zipfile.ZIP_DEFLATED) as z:
         for wurzel,_,dateien in os.walk(FERTIG):
             for d in dateien:
-                if NUR=={'song'} and not d.startswith(('song_','paket_log')):continue  # SONG.bat: nur der Song, die ZIP bleibt klein
+                if NUR and NUR<={'song','klang'} and not d.startswith(PRAEFIX+('paket_log',)):continue  # SONG.bat, KLANG.bat: nur die Töne, die ZIP bleibt klein
                 p=os.path.join(wurzel,d);z.write(p,os.path.relpath(p,FERTIG))
     sag('\n##### Ergebnis #####')
     for k,v in erg.items():sag(f'  {k}: {"ok" if v else "fehlt oder Fehler, siehe oben"}')
