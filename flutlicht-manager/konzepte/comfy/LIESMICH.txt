@@ -15,5 +15,4 @@ klicken, fertige Teile werden übersprungen.
 Wenn etwas schiefgeht, steht es in paket_log.txt. Das Log ist immer in der
 ZIP dabei.
 
-Stand 9.12.2026: neu sind 26 Klang-Stücke (Titelmusik, Jingles,
-Fangesänge). Gesichter, Song und Intro hat Claude schon.
+Stand 9.12.2026: Claude hat alles (Gesichter, Song, Intro, Klang).

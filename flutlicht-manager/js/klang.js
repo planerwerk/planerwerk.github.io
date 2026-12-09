@@ -68,7 +68,7 @@ function musikStart(){const e=klangEinst(),P=REGELN.klang.pegel;if(KLANG_MUSIK||
   if(typeof S!=='undefined'&&S)return; // nur vor dem Spiel
   const iv=document.getElementById('intro');if(iv&&!iv.hidden)return; // das Intro hat eigenen Ton
   const c=klangCtx();if(!c||c.state!=='running')return; // im Browser erst nach der ersten Bedienung (siehe frei unten)
-  const f=klangDatei('musik','titel');if(f){const a=klangAudio(f,0,true);if(a){KLANG_MUSIK={a};musikPegel();return;}} // Titelmusik aus ComfyUI, sonst die erzeugte Hymne
+  const f=klangDatei('musik',KLANG_N%2?'ruhig':'titel')||klangDatei('musik','titel');if(f){const a=klangAudio(f,0,true);if(a){KLANG_MUSIK={a};musikPegel();return;}} // Titelmusik aus ComfyUI, abwechselnd rockig und ruhig, sonst die erzeugte Hymne
   const aus=c.createGain();aus.gain.value=0.0001;aus.connect(c.destination);aus.gain.setTargetAtTime(e.laut*e.musik*P.musik,c.currentTime,0.8);
   KLANG_MUSIK={c,aus,t:null,bis:c.currentTime+0.1};musikPlanen();}
 // Einen Durchgang vorausplanen, kurz vor seinem Ende den nächsten
