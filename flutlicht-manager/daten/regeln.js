@@ -1461,7 +1461,7 @@ const REGELN={
   // lohn je Quest (geld in Monatsgehältern netto aufs Privatkonto, vertrauen, ruf, fans, zh Zusammenhalt, verein € für den Verein), aus: leise Folgen, wenn sie verpasst wird.
   // privat: Start des Privatkontos, netto Anteil des Gehalts, lizenzPlus Gehaltserhöhung je neuer Lizenz, buchMax Zeilen im Kontoauszug.
   karriere:{
-    quests:{max:2,abstand:14,erstAb:7,angebotTage:7,voll:0.9,verkaufMinKader:18,
+    quests:{max:2,abstand:14,erstAb:7,nachStart:14,angebotTage:7,voll:0.9,verkaufMinKader:18,
       lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000},einer:{fans:2},cool:{medien:5},verkauf:{geld:1}},
       aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
     // zuhause (§5): Stufen je Bereich mit Preis und laufenden Kosten je Monat, Spende, kleine Wirkungen; wiederverkauf: Anteil beim Wechsel, pauseTage: Urlaub nur ohne eigenes Spiel in so vielen Tagen

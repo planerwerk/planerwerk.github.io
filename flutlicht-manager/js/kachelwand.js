@@ -85,7 +85,7 @@ function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln
 // Zahl am Rand der Kachel: etwas wartet auf dich
 function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
-  if(id==='medizin')return sq.filter(p=>p.inj>0).length;
+  if(id==='medizin')return sq.filter(p=>p.inj>0&&p.vl&&p.vl.ab>(S.medGesehen==null?-1:S.medGesehen)).length; // nur neue seit dem letzten Besuch (Test 5 N156)
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
   if(id==='post')return postNeu()+offeneEreignisse().filter(e=>e[4]).length; // ungelesene Nachrichten (Prüfung HK11) und offene Entscheidungen (W5c5)
   if(id==='vorstand')return (wahlEmpfOffen()?1:0)+(ultimatumText()?1:0); // Wahlempfehlung möglich, Ultimatum läuft (Prüfung HK2)
