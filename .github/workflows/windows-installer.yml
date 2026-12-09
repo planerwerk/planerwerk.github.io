@@ -59,4 +59,4 @@ jobs:
           name: Flutlicht-Manager-Windows-Installer
           path: flutlicht-manager/desktop/dist/*.exe
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
