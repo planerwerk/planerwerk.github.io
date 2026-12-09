@@ -156,7 +156,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
 //       Provisionsstreit nur bei einem Neuzugang mit Berater
 {const {S,ev}=welt(),A=ev('AUSLOESER'),V=ev('RKT').vertrag,sq=ev('squad')(S.my),sf=ev('salaryFor'),heute=ev('absTag')(S.tag);
   sq.forEach(p=>{ev('stimmung')(p);p.st=80;p.sal=Math.round(sf(p.str)*0.5);delete p.seit;}); /* alle niedrig, damit der Gehaltsrahmen die Erhöhung sicher erlaubt (ED7) */const p=sq[0];p.sal=Math.round(sf(p.str)*0.5);const zufrieden=A.gehaltsneid();p.st=V.neidStimmung-10;const neid=A.gehaltsneid();
-  const s0=p.sal,neu=Math.round(sf(p.str)*0.9/1000)*1000;ev('kartenWirkung')({art:'gehaltAnpassen',wert:0.9},{spieler:p.id},{titel:'Test'});const ok=p.sal===neu;
+  const s0=p.sal,neu=Math.round(ev('marktGehalt')(p)*0.9/1000)*1000; /* das Spiel rechnet seit K21c mit dem Marktgehalt (T43.8) */ev('kartenWirkung')({art:'gehaltAnpassen',wert:0.9},{spieler:p.id},{titel:'Test'});const ok=p.sal===neu;
   const keinNeu=A.provision(),q=sq.find(x=>!!ev('beraterVon')(x));if(q)q.seit=heute-5;const prov=q?A.provision():{spieler:null};let bzOk=true;if(q){const bz0=ev('beraterVon')(q).bz;ev('kartenWirkung')({art:'beraterBez',wert:5},{spieler:q.id},{titel:'Test'});bzOk=ev('beraterVon')(q).bz===Math.min(100,bz0+5);}
   /* Prüfung EE6: „Zahlen“ gibt die Beziehung zum Berater nur, wenn bezahlt wird (dann) */let zahlOk=true;
   if(q){const c=ev('karteVon')('provision'),w=c.optionen[0].wirkung[0],bz=()=>ev('beraterVon')(q).bz,f=()=>S.fin.Ereignisse||0;let b0=bz(),f0=f();ev('kartenWirkung')(w,{spieler:q.id},c);const mitZ=f()<f0&&bz()===Math.min(100,b0+5);
@@ -201,7 +201,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
 //       Seit Prüfung EE5 nur unter dem Marktgehalt; „Nachgeben“ gibt Beziehung und Stimmung nur mit Erhöhung (dann), sonst nennt die Karte den Grund.
 {const {S,ev}=welt(),A=ev('AUSLOESER'),sq=ev('squad')(S.my),bv=ev('beraterVon'),sf=ev('salaryFor');sq.forEach(p=>{p.ct=3;p.sal=Math.round(sf(p.str)*0.5);});const ohne=A.beraterDroht(); /* EF5: sicher im Gehaltsrahmen */
   const g=sq.find(p=>(bv(p)||{}).prof==='gierig'),a=sq.find(p=>bv(p)&&bv(p).prof!=='gierig');if(g)g.ct=1;if(a)a.ct=1;let gut=null,mit=null,dann=null,ohneErh=null;
-  if(g){g.sal=sf(g.str)*2;gut=A.beraterDroht();g.sal=Math.round(sf(g.str)*0.8/1000)*1000;mit=A.beraterDroht();
+  if(g){const mg=ev('marktGehalt');g.sal=mg(g)*2;gut=A.beraterDroht();g.sal=Math.round(mg(g)*0.8/1000)*1000;mit=A.beraterDroht(); /* Auslöser vergleicht mit dem Marktgehalt (Prüfung EE5, T43.8) */
     const c=ev('karteVon')('beraterDroht'),w=c.optionen[0].wirkung[0],b0=bv(g).bz,s0=g.sal;const t=ev('kartenWirkung')(w,{spieler:g.id},c);dann=g.sal>s0&&bv(g).bz-b0===5&&!!t;
     const b1=bv(g).bz;const t2=ev('kartenWirkung')(w,{spieler:g.id},c);ohneErh=bv(g).bz===b1&&/verdient schon/.test(t2);}
   else mit=A.beraterDroht();

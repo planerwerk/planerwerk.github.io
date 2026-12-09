@@ -84,7 +84,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
  if(yr===2026&&wk===7&&once(K+'kabine')){await tabClick('Kabine');const opts=await pg.$$eval('#kapsel option',o=>o.map(x=>x.value));if(opts.length>1)await pg.selectOption('#kapsel',opts[1]);
    const kap=await pg.evaluate(()=>myT().kap);if(String(kap)!==opts[1])note(tag,'Kapitän nicht gesetzt');
    const vor=await pg.evaluate(()=>(myT().mans||[]).length);await pg.click('[data-ans] >> nth=0'); /* Ansprache als Knöpfe seit K35c W5c13 */if(await pg.evaluate(()=>(myT().mans||[]).length)!==vor+1)note(tag,'Mannschaftsansprache nicht gehalten');
-   const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button:has-text("Mannschaftsausflug")');if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Mannschaftsausflug ohne Kosten');
+   const kosten=await pg.evaluate(()=>myT().cash);await pg.click('button.bkn[aria-label^="Mannschaftsausflug"]'); /* Bildknopf „Ausflug“ seit W5i10 */if(await pg.evaluate(()=>myT().cash)>=kosten)note(tag,'Mannschaftsausflug ohne Kosten');
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Kabine: '+sc);
    const id=await pg.evaluate(()=>squad(S.my).filter(p=>p.inj<=0).sort((a,b)=>(a.ea||0)-(b.ea||0))[0].id);await pg.evaluate(i=>openP(i),id);
    await pg.click('#pk-kr-rotation');if(await pg.evaluate(i=>PIX.get(i).kr,id)!=='rotation')note(tag,'Kaderrolle nicht gesetzt');

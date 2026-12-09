@@ -61,9 +61,10 @@ function bilanz(tid,geg,n,vor){let p=0,gf=0,ga=0,sp=0,bes=[0,0];for(let r=0;r<n;
     W.ev('vertrautheitWoche')(t);W.ev('vertrautSetzen')(t,'stil','pressing',W.ev('vertraut')(t,'stil','pressing')+V.jeSpiel);w++;}
   pruef(w>=6&&w<=8,'Vertrautheit: von 30 auf 80 in 6–8 Wochen',w+' Wochen');}
 // 8. Seiten: ein deutlich schwächerer Rechtsverteidiger zieht mindestens 55 % der gegnerischen Außenangriffe auf seine Seite
-{TX.form='4-4-2';const xi=F.bestXI(X,'4-4-2'),rv=W.ev('PIX').get(xi[W.ev('slots')('4-4-2').indexOf('RV')]),alt=rv.str;rv.str=alt-15;let l=0,r=0;
+{TX.form='4-4-2';const xi=F.bestXI(X,'4-4-2'),rv=W.ev('PIX').get(xi[W.ev('slots')('4-4-2').indexOf('RV')]),alt=rv.str,bx=W.ev('bestXI');rv.str=alt-15;let l=0,r=0;
+  setze('bestXI',(tid,form,k)=>tid===X&&!k?xi.slice():bx(tid,form,k)); /* Aufstellung fest: sonst stellt der Computer-Trainer den schwachen Rechtsverteidiger nicht mehr auf (T43.10) */
   for(let k=0;k<N;k++){S.season=7700+k;S.tag=1;for(const g of gegner.slice(0,8)){const x=F.sim(g,X);l+=x.st.wege[0][1];r+=x.st.wege[0][2];}}
-  rv.str=alt;pruef(l/(l+r)>=0.55,'Seiten: ein schwacher Rechtsverteidiger zieht mindestens 55 % der Außenangriffe auf seine Seite',pc(l/(l+r)));}
+  rv.str=alt;setze('bestXI',bx);pruef(l/(l+r)>=0.55,'Seiten: ein schwacher Rechtsverteidiger zieht mindestens 55 % der Außenangriffe auf seine Seite',pc(l/(l+r)));}
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 // K06b. „Der Gegner hat dich durchschaut“ (K06 §8): Niederlage mit dem Lieblingsstil gegen den Stil, der ihn schlägt, gibt eine Meldung; ein Sieg, ein anderer eigener Stil
 //       oder ein anderer Stil des Gegners nicht. Eigene Welt, weil oben Taktik-Funktionen ersetzt sind.

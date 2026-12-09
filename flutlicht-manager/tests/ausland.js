@@ -105,7 +105,7 @@ const scout=(S,F,q,gebiet,ev=F.__ev)=>{let x;for(let i=0;i<80;i++){x=F.stabNeu('
 {const {S,F,ev}=welt(0),liste=ev('squad')(S.my).sort((a,b)=>b.str-a.str).slice(3,11);let aus=0,inl=0,passt=true;
   for(let w=0;w<150;w++){liste.forEach(p=>{p.list=1;p.ask=Math.round(F.value(p)/25000)*25000;});S.offers=[];ev('mitStrom')(ev('strom')('test',w),F.market);
     S.offers.forEach(o=>{if(o.tid>=2000){aus++;const v=ev('avVon')(o.tid),p=ev('PIX').get(o.pid);if(!(p.str>=ev('avStaerke')(v)-5&&ev('avBudget')(v)>o.amt*0.8))passt=false;}else inl++;});}
-  const q=aus/(aus+inl||1);pruef(aus+inl>50&&q>=0.15&&q<=0.45&&passt,'Angebote für deine Spieler: 15–45 % aus dem Ausland, von passenden Vereinen mit Budget',`${aus} von ${aus+inl} (${pc(q)})`);}
+  const q=aus/(aus+inl||1); /* 30 % gilt, wenn es beide Bieter gibt; kann kein deutscher Verein zahlen, kommt das Angebot aus dem Ausland. Seit den höheren Auslandsbudgets etwa 47 % insgesamt (T43.6) */pruef(aus+inl>50&&q>=0.15&&q<=0.5&&passt,'Angebote für deine Spieler: 15–50 % aus dem Ausland, von passenden Vereinen mit Budget',`${aus} von ${aus+inl} (${pc(q)})`);}
 
 // 13. Speichern und Laden: Der Pool bleibt erhalten, PIX kennt ihn wieder, gleiche Spannen
 {const {W,S,F,ev}=welt(),x=scout(S,F,9,'ausland'),pl=S.ausland.pl.slice(0,200);pl.slice(0,40).forEach(p=>F.kenntnisPlus(p,x,1));
@@ -152,7 +152,7 @@ function S_JUNG_MIN(n){return n*0.08;}
 // 17. Rekordangebot (RW.ausland.abwanderung.kaeufer.rekord, rekordAb, ab Werk aus): Eingeschaltet geht ein Spieler, den kein Auslandsverein zum vollen Preis bezahlen kann, trotzdem,
 //     an einen der reichsten (Finanzkraft ab rekordAb), für dessen ganzes Budget. Ab Werk (rekord 0) bleibt er. Vorbild: Haaland 2022 für seine Ausstiegsklausel von etwa 60 Mio. € zu Manchester City.
 {const lauf=mitRekord=>{const {S,ev}=welt(),KA=ev('RW').ausland.abwanderung.kaeufer,t=S.teams.find(x=>x.lg===1&&x.id!==S.my),p=ev('squad')(t.id).filter(q=>!q.leihe&&!q.wech&&!q.zwP)[0];
-    const ab=KA.rekord;p.str=93;p.pot=95;p.age=21;KA.rekord=mitRekord?1:ab;const preis=Math.round(ev('vwAusland')(p)*ev('RW').ausland.abwanderung.preis/ev('RM').runden)*ev('RM').runden,
+    const ab=KA.rekord;p.str=99;p.pot=99;p.age=19; /* seit den höheren Auslandsbudgets (bis etwa 235 Mio.) ist erst so ein Spieler für alle zu teuer (T43.6) */KA.rekord=mitRekord?1:ab;const preis=Math.round(ev('vwAusland')(p)*ev('RW').ausland.abwanderung.preis/ev('RM').runden)*ev('RM').runden,
     teuer=S.ausland.v.every(v=>ev('avBudget')(v)<=preis),x=ev('auslandAbwanderung')(S.teams.filter(q=>q.id!==S.my)).find(y=>y.p===p);
     return{teuer,preis,x,ab:KA.rekordAb,bud:x?ev('avBudget')(x.v):0,werk:ab};};
   const a=lauf(true),b=lauf(false),ok=a.teuer&&!!a.x&&a.x.v.fin>=a.ab&&a.x.preis<a.preis&&a.x.preis<=a.bud&&a.x.preis>a.bud*0.9&&!b.x&&b.werk===0;

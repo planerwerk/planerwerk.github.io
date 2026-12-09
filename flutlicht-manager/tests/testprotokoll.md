@@ -52,6 +52,32 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 43, 6.12.2026 abends: alle Tests nach dem ComfyUI-Paket (Claude)
+
+- **Stand:** c790b44 (Verhandlungsgesichter mit Ausdruck, Paket für ComfyUI) und die Korrekturen danach.
+- **Umfang:** 52 Node-Tests ohne die Sweeps und den Langlauf, dazu 9 Browser-Tests einzeln nacheinander.
+- **Vergleich:** Jeder rote Test lief noch einmal auf a901ef4, dem Stand vor Welle 5i.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Node-Tests | 42 von 52 grün. Die 10 roten waren vor Welle 5i schon genauso rot (Zahlen gleich) |
+| Browser-Tests | 8 von 9 grün: ui-zugang, ui-lernstufen, ui-zwei-saisons, ui-sicherung, live-neuladen, offline, desktop (mit `xvfb-run`), fuzz-karrieren. Rot: seed (T42.3) |
+| werbung, code, schwierigkeit nach den Korrekturen | ✅ 0 Probleme |
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T43.1 | `ui-zwei-saisons.js` suchte den Knopf „Mannschaftsausflug“; seit W5i10 steht dort nur „Ausflug“ als Bildknopf. | ✅ Test sucht jetzt über `aria-label` |
+| T43.2 | Angebotsliste (`.vh-liste`) im Postfach 2 px zu breit bei 390 px. | ✅ schmalere Zellen auf dem Handy |
+| T43.3 | `schwierigkeit.js` prüft die Reihenfolge im Saisonwechsel über den Quelltext (`setTarget();werbungSaison()`). Die neue Zeile für den Verhandlungs-Skill stand dazwischen. | ✅ Zeile hinter `werbungSaison()` gesetzt |
+| T43.4 | `desktop.js` braucht einen Bildschirm, ohne `xvfb-run` bricht Electron ab. | kein Fehler im Spiel, mit `xvfb-run -a node tests/desktop.js` grün |
+| T43.5 | `akzeptanz.js`: nur das Tempo rot (5,22 ms je Spiel, Grenze 4 ms), Browser-Tests liefen gleichzeitig. | Last, kein Fehler im Spiel |
+| T43.6 | `ausland.js`: Anteil der Angebote aus dem Ausland 47 % (Grenze 45 %); Rekordangebot geht auch ab Werk (rekord 0) an Real Madrid. | offen, schon vor Welle 5i |
+| T43.7 | `geruechte.js`: Gebot steigt bei bekanntem Interesse um ×1,2 statt ×1,15. | offen, schon vor Welle 5i |
+| T43.8 | `karten.js`: Vertragskarten (Gehaltsneid ohne zufriedenen Fall) und „Berater droht“ (Auslöser null, Nachgeben mit Erhöhung false). | offen, schon vor Welle 5i |
+| T43.9 | `presse.js`: Interviews anderer Vereine. `spielwelt-karten.js`: Altstar. `vorbereitung.js`: Saisoneröffnung. | offen, schon vor Welle 5i |
+| T43.10 | `taktik.js`: Ballbesitz-Team 53,8 % (Ziel 55–65 %); schwacher Rechtsverteidiger zieht nur 48,8 % der Außenangriffe (Ziel ab 55 %). | offen, schon vor Welle 5i |
+| T42.1–T42.3 | kabine, lizenz, seed | weiter offen, unverändert |
+
 ## Lauf 42, 6.12.2026: Welle 5i Teil 1 (Claude)
 
 - **Stand:** 22c2b2a und der Commit danach.

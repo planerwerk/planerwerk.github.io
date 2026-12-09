@@ -22,7 +22,7 @@
 #   - Startbild (Bild zu Video): LoadImage.image, wenn die Zeile „bild“ hat; das Skript lädt die Datei aus export selbst hoch
 #   - Kurznamen: bild (Z-Image), video (Text zu Video, MiniMax H3 mit Pika), videobild (dasselbe mit Startbild)
 #   - Dateiname: filename_prefix der Speicher-Knoten = „flutlicht/<id>“
-import json,sys,argparse,urllib.request,urllib.parse,uuid,copy,os,time
+import json,sys,argparse,urllib.request,urllib.error,urllib.parse,uuid,copy,os,time
 
 def lade_jsonl(pfad):
     zeilen=[]
@@ -70,6 +70,17 @@ def anpassen(wf,z,laenge,dauer=0):
                     ein[feld]=z['prompt'];geaendert.append(f'positive→{i}')
                     if isinstance(ein.get('negative_prompt'),str) and z.get('negativ') is not None:ein['negative_prompt']=z['negativ'];geaendert.append(f'negative→{i}')
                     break
+    # Musik (ACE-Step 1.5, K35h W5i8): Stil in „tags“, Text in „lyrics“, dazu Tempo, Tonart, Sprache und Länge
+    for i,k in wf.items():
+        ein=k.get('inputs',{})
+        if isinstance(ein.get('tags'),str) and (z.get('tags') is not None or z.get('lyrics') is not None):
+            if z.get('tags') is not None:ein['tags']=z['tags']
+            if z.get('lyrics') is not None and isinstance(ein.get('lyrics'),str):ein['lyrics']=z['lyrics']
+            for feld,schl in (('bpm','bpm'),('keyscale','keyscale'),('language','sprache')):
+                if z.get(schl) is not None and feld in ein and not ist_ref(ein[feld]):ein[feld]=z[schl]
+            if z.get('sekunden') and 'duration' in ein and not ist_ref(ein['duration']):ein['duration']=float(z['sekunden'])
+            geaendert.append(f'positive→{i}')
+        if z.get('sekunden') and 'seconds' in ein and not ist_ref(ein['seconds']):ein['seconds']=float(z['sekunden']);geaendert.append(f'länge→{i}')
     for i,k in wf.items():
         ein=k.get('inputs',{});typ=k.get('class_type','')
         for kk in ('seed','noise_seed'):
@@ -103,10 +114,53 @@ def finde_bild(name,ziel):
         if os.path.isfile(p):return p
     return None
 
+class Abgelehnt(Exception):pass
+
 def schicke(server,wf):
     daten=json.dumps({'prompt':wf,'client_id':str(uuid.uuid4())}).encode('utf-8')
     anf=urllib.request.Request(server.rstrip('/')+'/prompt',data=daten,headers={'Content-Type':'application/json'})
-    with urllib.request.urlopen(anf,timeout=30) as r:return json.loads(r.read().decode('utf-8'))
+    try:
+        with urllib.request.urlopen(anf,timeout=30) as r:return json.loads(r.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        # ComfyUI sagt bei 400 genau, welcher Knoten welchen Wert nicht mag: das ins Log schreiben
+        try:j=json.loads(e.read().decode('utf-8','replace'))
+        except Exception:raise Abgelehnt(f'HTTP {e.code}')
+        teile=[(j.get('error') or {}).get('message','')]
+        for k,ne in (j.get('node_errors') or {}).items():
+            for f in ne.get('errors',[]):teile.append(f"Knoten {k} {ne.get('class_type','')}: {f.get('message','')} {f.get('details','')}".strip())
+        raise Abgelehnt(' | '.join(t for t in teile if t))
+
+def abgleichen(server,wf):
+    # Werte an das anpassen, was dieses ComfyUI kennt: Modellname mit Unterordner, Groß/Klein in Listen, Zahlen in den Grenzen, fehlende Eingänge mit Standardwert
+    hinweise=[];cache={}
+    for k,n in wf.items():
+        typ=n.get('class_type')
+        if typ not in cache:
+            try:
+                with urllib.request.urlopen(server.rstrip('/')+'/object_info/'+urllib.parse.quote(typ),timeout=60) as r:cache[typ]=(json.loads(r.read().decode('utf-8')).get(typ) or {}).get('input',{})
+            except Exception:cache[typ]=None
+        spec=cache[typ]
+        if not spec:continue
+        ein=n.setdefault('inputs',{})
+        for teil in ('required','optional'):
+            for feld,art in (spec.get(teil) or {}).items():
+                if not isinstance(art,list) or not art:continue
+                opt=art[1] if len(art)>1 and isinstance(art[1],dict) else {}
+                liste=art[0] if isinstance(art[0],list) else (opt.get('options') if art[0]=='COMBO' else None)
+                if feld not in ein:
+                    if teil=='required' and 'default' in opt:ein[feld]=opt['default'];hinweise.append(f'{feld}={opt["default"]}')
+                    continue
+                w=ein[feld]
+                if isinstance(w,list):continue  # Verbindung zu einem anderen Knoten
+                if liste and w not in liste:
+                    ws=str(w).replace('\\','/').lower()
+                    treffer=[o for o in liste if str(o).replace('\\','/').lower()==ws] or [o for o in liste if str(o).replace('\\','/').lower().split('/')[-1]==ws.split('/')[-1]]
+                    if treffer:ein[feld]=treffer[0];hinweise.append(f'{feld}→{treffer[0]}')
+                elif isinstance(w,(int,float)) and not isinstance(w,bool):
+                    lo,hi=opt.get('min'),opt.get('max')
+                    if lo is not None and w<lo:ein[feld]=lo;hinweise.append(f'{feld}→{lo}')
+                    if hi is not None and w>hi:ein[feld]=hi;hinweise.append(f'{feld}→{hi}')
+    return hinweise
 
 def info(server,ziel='comfy_info.json'):
     # Knoten, Eingänge und Modelldateien aus /object_info, dazu Grafikkarte aus /system_stats. Keine Bilder, keine persönlichen Daten außer Dateinamen der Modelle.
@@ -188,6 +242,7 @@ def main():
     a.add_argument('--laenge',type=int,default=0,help='Bilder je Video (zum Beispiel 121 bei 24 fps = 5 s), nur für Video')
     a.add_argument('--dauer',type=float,default=0,help='Sekunden je Video für Knoten mit „duration“ (Pika, MiniMax …)')
     a.add_argument('--probe',action='store_true',help='nichts schicken, nur zeigen, was geändert würde')
+    a.add_argument('--fehlende',action='store_true',help='nur ids, zu denen es im Zielordner noch keine Datei gibt (zum Weitermachen nach einem Abbruch)')
     x=a.parse_args()
     if x.info:info(x.server);return
     if x.holen:holen(x.server,x.ziel);return
@@ -200,21 +255,31 @@ def main():
     if 'nodes' in wf and 'links' in wf:sys.exit('Das ist das normale Workflow-Format. Bitte in ComfyUI „Workflow → Export (API)“ speichern.')
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
     zeilen=[z for z in lade_jsonl(x.prompts) if not nur or z['id'] in nur]
-    print(f'{len(zeilen)} Aufträge an {x.server}');auftraege={}
+    if x.fehlende and os.path.isdir(x.ziel):
+        da={os.path.splitext(n)[0] for n in os.listdir(x.ziel)};vorher=len(zeilen);zeilen=[z for z in zeilen if z['id'] not in da]
+        if vorher-len(zeilen):print(f'{vorher-len(zeilen)} schon fertig, übersprungen')
+    print(f'{len(zeilen)} Aufträge an {x.server}');auftraege={};gemeldet=False;fehler=0;abgelehnt=0
     for z in zeilen:
         if z.get('bild') and not x.probe and any(k.get('class_type')=='LoadImage' for k in wf.values()):
             p=finde_bild(z['bild'],x.ziel)
-            if not p:sys.exit(f'{z["id"]}: Startbild {z["bild"]} nicht gefunden (gesucht hier und in {x.ziel}).')
+            if not p:print(f'{z["id"]}: Startbild {z["bild"]} nicht gefunden (gesucht hier und in {x.ziel}), übersprungen.');continue
             try:z=dict(z,bild=hochladen(x.server,p))
             except Exception as e:sys.exit(f'{z["id"]}: Hochladen des Startbilds ging nicht ({e}).')
         neu,g=anpassen(wf,z,x.laenge,x.dauer)
         if not any(s.startswith('positive') for s in g):sys.exit(f'{z["id"]}: Keinen Prompt-Knoten am Sampler gefunden. Ist das ein Text-zu-Bild- oder Text-zu-Video-Workflow?')
         if not any(s.startswith('datei') for s in g):print(f'  Achtung: kein Speicher-Knoten mit filename_prefix gefunden, {z["id"]} wird eventuell nicht gespeichert.')
         if x.probe:print(z['id'],', '.join(g));continue
-        try:r=schicke(x.server,neu);print(z['id'],'in der Warteschlange');auftraege[r.get('prompt_id','')]=z['id']
+        h=abgleichen(x.server,neu)
+        if h and not gemeldet:print('  an dein ComfyUI angepasst:',', '.join(h));gemeldet=True
+        try:r=schicke(x.server,neu);print(z['id'],'in der Warteschlange');auftraege[r.get('prompt_id','')]=z['id'];fehler=0
+        except Abgelehnt as e:
+            print(f'{z["id"]}: von ComfyUI abgelehnt: {e}');fehler+=1;abgelehnt+=1
+            if fehler>=3:print('Dreimal hintereinander abgelehnt, der Rest dieser Liste fällt aus.');break
         except Exception as e:sys.exit(f'{z["id"]}: ComfyUI antwortet nicht ({e}). Läuft es unter {x.server}?')
     if x.probe:return
+    if not auftraege and abgelehnt:sys.exit(1)
     if x.nicht_abholen or not auftraege:print('In der Warteschlange. Abholen später mit --holen.');return
     abholen(x.server,auftraege,x.ziel)
+    if abgelehnt:sys.exit(1)
 
 if __name__=='__main__':main()

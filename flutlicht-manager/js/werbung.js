@@ -134,13 +134,18 @@ function vhUnterschreiben(f,i){const o=(werbListe(f)||[])[i];if(!o||!vhDarf(f))r
   delete o.vq;closeOv();if(f==='brust'){sponsorWaehlen(i);if(typeof tourMeldung==='function')tourMeldung('sponsor');toast(`Unterschrieben: ${S.spons.name}, ${fmt(S.spons.base)} je Spieltag.`);}else werbungWaehlen(f,i);save();render();}
 function vhAblehnen(f,i){const l=werbListe(f)||[],o=l[i];if(!o||!o.vq||!vhDarf(f))return;
   if(l.some((x,j)=>j!==i&&!istUmstritten(x))){l.splice(i,1);news(`${o.name} ist raus (${werbTitel(f)}).`,'bad');}else o.vq.fest=1;closeOv();save();render();}
+// Gesicht des Gegenübers: Bilder aus ComfyUI mit sechs Ausdrücken (daten/verhandlung.js, K35i §4), sonst gezeichnet. Fest je Firma (hash32), die Laune wählt den Ausdruck.
+const vhAusdruck=l=>l>=0.7?1:l>=0.25?2:l>=-0.15?3:l>=-0.45?4:l>=-0.8?5:6;
+function vhGesicht(name,laune,rolle='sponsor',px=150){const L=(typeof VH_GESICHTER!=='undefined'?VH_GESICHTER:[]).filter(p=>p.rolle===rolle),h=hash32('vhp|'+name);
+  if(L.length){const p=L[h%L.length],q=e=>`bilder/verhandlung/${p.id}_e${e}.webp`;return`<img class="vh-bild" src="${q(vhAusdruck(laune))}" width="${px}" height="${px}" alt="">${[1,2,3,4,5,6].map(e=>`<link rel="prefetch" href="${q(e)}">`).join('')}`;}
+  return gesicht({n:name+'|vh',nat:'GER',age:32+h%28,w:h%3===0?1:0,laune,zeichnen:1},px);}
 const VH_SATZ={start:'Das ist unser Angebot.',gern:'Gern, so machen wir es.',ja:'Einverstanden.',entgegen:'Da kommen wir Ihnen etwas entgegen.',knapp:'Viel mehr ist nicht drin.',geduld:'Sie strapazieren meine Geduld.',ab:'Jetzt reicht es. Das ist unser letztes Angebot.'};
 const vhSaisons=y=>`${y} ${y===1?'Saison':'Saisons'}`;
 // Läuft die Verhandlung schon, tauscht nur der Inhalt: Gesicht, Satz und Tabelle. Der Fokus bleibt auf dem Knopf (ids), der Satz wird vorgelesen (Prüfung IL6).
-function vhFenster(f,i,ansage){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}const q=vhStart(f,o),h=hash32('vhp|'+o.name),aus=vhAus(f),ab=!!q.ab;
+function vhFenster(f,i,ansage){const o=(werbListe(f)||[])[i];if(!o){closeOv();return;}const q=vhStart(f,o),aus=vhAus(f),ab=!!q.ab;
   const zelle=(feld,txt,wert)=>ab?'':`<td class="vh-ford"><button type="button" id="vh-${feld}-m" onclick="vhSchritt('${f}',${i},'${feld}',-1)" aria-label="${txt}: weniger fordern"${aus}>−</button><b>${wert}</b><button type="button" id="vh-${feld}-p" onclick="vhSchritt('${f}',${i},'${feld}',1)" aria-label="${txt}: mehr fordern"${aus}>+</button></td>`;
   const pfeil=(a,b)=>a>b?' <span class="vh-hoch" aria-label="mehr als zuerst">▲</span>':a<b?' <span class="vh-runter" aria-label="weniger als zuerst">▼</span>':'';
-  const bild=gesicht({n:o.name+'|vh',nat:'GER',age:32+h%28,w:h%3===0?1:0,laune:q.laune,zeichnen:1},150),satz=`„${VH_SATZ[q.satz]||''}“`;
+  const bild=vhGesicht(o.name,q.laune),satz=`„${VH_SATZ[q.satz]||''}“`;
   const tisch=`<table class="vh-tab"><thead><tr><th></th><th>${ab?'Letztes Angebot':'Angebot'}</th>${ab?'':'<th>Deine Forderung</th>'}</tr></thead><tbody>
   <tr><th>Pro Spieltag</th><td>${fmt(o.base)}${pfeil(o.base,q.b0)}</td>${zelle('base','Pro Spieltag',fmt(q.f.base))}</tr>
   <tr><th>Pro Sieg</th><td>${o.win?fmt(o.win):'–'}${pfeil(o.win||0,q.w0)}</td>${zelle('win','Pro Sieg',q.f.win?fmt(q.f.win):'–')}</tr>

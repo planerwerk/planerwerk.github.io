@@ -32,7 +32,7 @@ const tage=(F,S,n)=>{for(let i=0;i<n;i++){F.tagEnde(S.tag);S.tag++;S.gespielt=-1
 
 // 2. Bankplatz (K14 §10): ehrgeizig, sieht sich als Stammspieler, spielt zwölf Wochen keine Minute → Gesprächswunsch in 60–80 % der Fälle
 {const {S,F,ev}=welt();tage(F,S,ev('auftaktTag(myT())')+40-S.tag);const kand=S.pl.filter(p=>p.team>=0&&S.teams[p.team].lg<=3&&(p.krA==='stamm'||p.krA==='schluessel')&&p.inj<=0).slice(0,400);
-  kand.forEach(p=>{p.ch.ehr=16;p.max=0;});let d=S.tag;
+  kand.forEach(p=>{p.ch.ehr=16;p.max=0;});let d=S.tag;ev('kiGespraech=function(){}'); /* Computer-Trainer reden sofort mit ihm (T31.2) und setzen den Wunsch zurück, bevor er hier gezählt wird (T42.1) */
   for(let w=0;w<12;w++){d+=7;S.tag=d;kand.forEach(p=>{p.ea=0;});F.kabineWoche(d);kand.forEach(p=>{p.max=Math.max(p.max,p.ww);});}
   const q=kand.filter(p=>p.max>=2).length/kand.length,q8=kand.filter(p=>p.max>=1).length/kand.length;
   pruef(q>=0.6&&q<=0.8,'Bankplatz: ehrgeiziger Stammspieler ohne Einsatz erreicht in zwölf Wochen den Gesprächswunsch in 60–80 % der Fälle',`${pc(q)} von ${kand.length} (Grummeln: ${pc(q8)})`);}
@@ -149,6 +149,7 @@ const bankWelt=verein=>{const w=welt(verein),{S,F,ev}=w;F.englischeWoche=()=>fal
   a.vl={art:Object.keys(ev('RMD').arten)[0],q:'foul',ab:ev('absTag')(S.tag)-30,t:30,sd:[30,30],sv:[30,30],dg:0};ev('medizinRueckkehr')(a);a.fit=100;const ea=a.ea;bank(a);const g=a.bg,e1=a.ea;S.tag+=22;bank(a);
   pruef(g==='aufbau'&&e1===ea&&a.ea<ea&&!a.rue,'Aufbau nach Verletzung: drei Wochen lang zählt die Bank nicht, danach wieder',`Einsatzzeit ${pc(ea)} → ${pc(e1)} → ${pc(a.ea)}`);
   // Formkrise: die Bank zählt halb (Diven voll)
+  [b,c,d].forEach(q=>{q.ct=3;delete q.seit;}); /* ohne Vertragsdruck (Vertragsjahr ×1,5), damit nur die Formkrise wirkt (T42.1) */
   const eb=b.ea;b.n5=[4.5,4,4.5,4,5];bank(b);const halb=eb-b.ea,gb=b.bg,ec=c.ea;bank(c);const voll=ec-c.ea;typ(d,'diva');d.n5=[4.5,4,4.5,4,5];const ed=d.ea;bank(d);
   pruef(gb==='form'&&Math.abs(halb/eb-ev('RKA').einsatzTempo*B.formkrise.faktor)<1e-6&&Math.abs(voll/ec-ev('RKA').einsatzTempo)<1e-6&&Math.abs((ed-d.ea)/ed-ev('RKA').einsatzTempo)<1e-6,'Formkrise (Notenschnitt ab 4,0): Die Bank zählt halb, bei einer Diva voll',`${pc(halb/eb)} gegen ${pc(voll/ec)} der Einsatzzeit`);
   // Offizieller Wechselwunsch: Die Bank versteht er. Erstes Spiel nach einer Sperre: kein Anspruch, Hitzköpfe trotzig.
@@ -192,7 +193,7 @@ const bankWelt=verein=>{const w=welt(verein),{S,F,ev}=w;F.englischeWoche=()=>fal
   const res=rest.find(q=>q.krA==='rotation'&&q.pos!=='TW'&&q!==v),res2=rest.find(q=>q.krA==='rotation'&&q!==res&&q.pos!=='TW'&&q!==v);res.ppk=res2.ppk=100;res.eig=[];res2.eig=[];F.saisonEntschieden=()=>true;
   res.rz=res2.rz=0; /* T42.1: nach sechs Spielen hinter einem Konkurrenten gälte dessen Abzug (−3) statt −2 (Lauf 31, T31.1). Hier zählt nur „bedeutungslos“ */
   const r1=res.st,r2=res2.st,raus=sq.find(q=>q.id===xi[6]);buch(xi,{lg,ein:[[res.id,60,raus.id]],bank:[res2.id]});
-  pruef(ent&&!knapp&&res.st-r1===B.bedeutungslos.plus&&res2.st-r2===B.bedeutungslos.minus,'Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne)',`${f1(res.st-r1)} und ${f1(res2.st-r2)}`);}
+  pruef(ent&&!knapp&&res.st-r1===B.bedeutungslos.plus&&[B.bedeutungslos.minus,B.rivale.proSpiel].includes(res2.st-r2) /* hat er einen Rivalen, gilt nur dessen Abzug, nie beide (T31.1, T42.1) */,'Bedeutungslose Spiele: Ist die Saison entschieden, erwarten Reservisten Chancen (+2 mit Einsatz, −2 ohne, mit Rivale nur dessen Abzug)',`${f1(res.st-r1)} und ${f1(res2.st-r2)}`);}
 
 // 18. Eine Saison im Ablauf: Die Fälle kommen im Spiel wirklich vor, Zähler und Felder bleiben im Rahmen
 {const zahl={},fehler=[];let spiele=0,pok=0;

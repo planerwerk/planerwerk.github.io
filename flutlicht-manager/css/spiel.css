@@ -1196,7 +1196,8 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 /* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
 .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
 .vh-person{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:170px}
-.vh-person .gs{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-person .gs,.vh-person .vh-bild{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-gesicht{display:block;line-height:0} /* Hülle zum Austauschen des Gesichts (IL6): ohne Lücke unter dem Bild */
 .vh-satz{font-size:17px;font-style:italic;margin:0 0 10px;min-height:1.5em}
 .vh-tab,.vh-liste{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
@@ -1208,7 +1209,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .vh-hoch{color:var(--good)}
 .vh-runter{color:var(--bad)}
 .vh-knoepfe{justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
-@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}}
+@media (max-width:640px){.vh{grid-template-columns:1fr}.vh-person{max-width:none;flex-direction:row}.vh-ford b{min-width:70px}.vh-liste th:nth-child(4),.vh-liste td:nth-child(4){display:none}.vh-liste th,.vh-liste td{padding:6px 4px}.vh-liste thead th{letter-spacing:0}}
 .vh-tab tbody th{text-transform:none;letter-spacing:0;font-size:15px;color:inherit;font-weight:700}
 /* Bildknöpfe (K35h N124) */
 .bkn-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
