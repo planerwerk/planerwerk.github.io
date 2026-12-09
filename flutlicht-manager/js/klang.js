@@ -68,7 +68,7 @@ function musikStart(){const e=klangEinst(),P=REGELN.klang.pegel;if(KLANG_MUSIK||
   if(typeof S!=='undefined'&&S)return; // nur vor dem Spiel
   const iv=document.getElementById('intro');if(iv&&!iv.hidden)return; // das Intro hat eigenen Ton
   const c=klangCtx();if(!c||c.state!=='running')return; // im Browser erst nach der ersten Bedienung (siehe frei unten)
-  const f=klangDatei('musik',KLANG_N%2?'ruhig':'titel')||klangDatei('musik','titel');if(f){const a=klangAudio(f,0,true);if(a){KLANG_MUSIK={a};musikPegel();return;}} // Titelmusik aus ComfyUI, abwechselnd rockig und ruhig, sonst die erzeugte Hymne
+  if(musikDateiStart())return; // Titelmusik aus ComfyUI als Folge mit Überblendung, sonst die erzeugte Hymne
   const aus=c.createGain();aus.gain.value=0.0001;aus.connect(c.destination);aus.gain.setTargetAtTime(e.laut*e.musik*P.musik,c.currentTime,0.8);
   KLANG_MUSIK={c,aus,t:null,bis:c.currentTime+0.1};musikPlanen();}
 // Einen Durchgang vorausplanen, kurz vor seinem Ende den nächsten
@@ -102,6 +102,16 @@ let KLANG_N=0,KLANG_FANS=null;
 const klangVol=v=>Math.max(0,Math.min(1,+v||0));
 function klangDatei(gruppe,art){const D=typeof KLANG_DATEIEN!=='undefined'?KLANG_DATEIEN:null,L=D&&D[gruppe]&&D[gruppe][art]||[];return L.length?`bilder/ton/${L[(KLANG_N++)%L.length]}.webm`:null;}
 function klangAudio(src,vol,loop){if(typeof Audio==='undefined')return null;try{const a=new Audio(src);a.loop=!!loop;a.volume=klangVol(vol);const p=a.play();if(p&&p.catch)p.catch(()=>{});return a;}catch(x){return null;}}
+// Menümusik als Folge (Test 5 N128, 9.12.): erst die ruhigen Titel, dann die rockigen, kein Wiederholen desselben Stücks.
+// Kurz vor dem Ende blendet das nächste Stück über blende Sekunden ein und das alte aus.
+let KLANG_LISTE_I=0;
+function musikListe(){const D=typeof KLANG_DATEIEN!=='undefined'&&KLANG_DATEIEN.musik||{};return[...(D.ruhig||[]),...(D.titel||[])];}
+const musikZiel=()=>{const e=klangEinst();return klangVol(e.an?e.laut*e.musik*REGELN.klang.datei.musik:0);};
+function musikDateiStart(){const L=musikListe();if(!L.length)return false;const a=klangAudio(`bilder/ton/${L[KLANG_LISTE_I++%L.length]}.webm`,0,false);if(!a)return false;
+  const M={a},bl=REGELN.klang.datei.blende;KLANG_MUSIK=M;klangEinblenden(a,bl*1000,musikZiel);
+  const naechstes=()=>{if(KLANG_MUSIK!==M||M.weiter)return;M.weiter=1;klangAusblenden(a,bl*1000);musikDateiStart();};
+  a.addEventListener('timeupdate',()=>{if(a.duration&&a.duration-a.currentTime<=bl)naechstes();});a.addEventListener('ended',naechstes);return true;}
+function klangEinblenden(a,ms,ziel){const n=20;let i=0;const t=setInterval(()=>{i++;if(KLANG_MUSIK&&KLANG_MUSIK.a!==a){clearInterval(t);return;}a.volume=klangVol(ziel()*i/n);if(i>=n)clearInterval(t);},ms/n);}
 function klangAusblenden(a,ms){if(!a)return;if(!ms){try{a.pause();}catch(x){}return;}const v0=a.volume,n=10;let i=0;const t=setInterval(()=>{i++;a.volume=klangVol(v0*(1-i/n));if(i>=n){clearInterval(t);try{a.pause();}catch(x){}}},ms/n);}
 const klangDarf=teil=>{const e=klangEinst();return e.an&&e.laut>0&&e[teil]>0&&typeof document!=='undefined'&&!document.hidden;};
 // Jingle nach dem Abpfiff eines eigenen Pflichtspiels und am Saisonende (sieg, niederlage, unentschieden, aufstieg, abstieg, saisonstart). Hängt am Regler „Musik“.

@@ -60,7 +60,7 @@ Der Nutzer hat den Windows-Installer mit Intro, Song und Klang gespielt, bis in 
 | Paket | Inhalt | Priorität |
 |---|---|---|
 | W5j0 Versionsnummer | Der Installer zählt mit: 0.2.Laufnummer. | 1 |
-| W5j1 Menümusik | Ruhige Titel zuerst, die Stücke laufen nacheinander und werden überblendet, kein Wiederholen desselben Stücks. | 1 |
+| W5j1 Menümusik | Ruhige Titel zuerst, die Stücke laufen nacheinander und werden überblendet, kein Wiederholen desselben Stücks. ✅ 9.12. | 1 |
 | W5j2 Fenstergrößen | Zielgespräch mit fester Größe, normaler „Weiter“-Knopf, Co-Trainer-Vorschlag als kleines Fenster, Erklärung unter den Knöpfen ohne Springen. | 1 |
 | W5j3 Tour mit Grund | Co-Trainer erklärt, warum (Form, Stärke, Gegner). Kein Fingersymbol. Schritte, die auf der aktuellen Lizenz nicht gehen, fallen weg. | 1 |
 | W5j4 Aufstellung zeigt Fehler | Spieler auf fremder Position gelb, auf ganz falscher rot, Feldspieler im Tor mit Hinweis. Kapitän im Profil sichtbar. | 1 |
@@ -72,6 +72,6 @@ Der Nutzer hat den Windows-Installer mit Intro, Song und Klang gespielt, bis in 
 | W5j10 Freischaltung | Training ab der ersten Stufe (eingeschränkt). Finanzen und Transfermarkt zusammen frei. Geld reicht bei mittlerem Abschneiden. | 1 |
 | W5j11 Mitwachsende Schwierigkeit | Schwierigkeit ohne Untertitel. Neue Standardwahl „mitwachsend“: Sie beginnt leicht und steigt mit jeder Lizenz. | 2 |
 | W5j12 Gegner-Infos | Nach K44. | 2 |
-| W5j13 Verletzungen | Nicht mehr als zwei bis drei Verletzte gleichzeitig in der Vorbereitung. | 1 |
+| W5j13 Verletzungen | Nicht mehr als zwei bis drei Verletzte gleichzeitig in der Vorbereitung. ✅ 9.12.: Lastsprung höchstens dreifach, Schonung ab 3 Verletzten, `tests/verletzt-auftakt.js`. | 1 |
 | W5j14 Bilder | Intro ohne den Schuss aus einem Meter. Stadien mit eigenen Wahrzeichen als nächstes ComfyUI-Paket. | 3 |
 | W5j15 Live-Spiel | Ein Bildschirm ohne Scrollen, Taktik in Untermenüs. Rote Karte, Verletzung und Tor halten an und öffnen ein Ereignis mit Bild, Grund und Wechselvorschlag. Wann das Spiel anhält, steht in den Einstellungen. „2. Halbzeit“ unten rechts. | 1 |

@@ -101,7 +101,7 @@ Offen: Musik (§2, erst mit klarer Lizenz).
 - **Im Spiel (`js/klang.js`):** Titelmusik aus Datei statt der erzeugten Hymne (Regler „Musik“). Jingle nach jedem eigenen Pflichtspiel und bei Meister, Pokal, Aufstieg oder Abstieg (Regler „Musik“). Im Live-Spiel ein Fangesang alle 55 Sekunden, nach einem eigenen Tor sofort „Tor“, bei 2 Toren Rückstand ab Minute 60 „Unmut“ (Regler „Stadion“). Fassungen der Reihe nach, kein Zufall, keine Wirkung aufs Spiel. Pegel in `REGELN.klang.datei`.
 - **Ohne Dateien** bleibt alles wie vorher: Die Liste ist leer, dann klingt der erzeugte Klang.
 - Jingle „Saisonstart“ beim Anpfiff des ersten eigenen Pflichtspiels der Saison im Live-Spiel.
-- **Stand 9.12.:** alle 26 Stücke eingebaut (9,7 MB). Der Startbildschirm wechselt bei jedem Start zwischen rockiger und ruhiger Titelmusik. Je Jingle und je Gesang gibt es zwei Fassungen, sie wechseln sich ab.
+- **Stand 9.12.:** alle 26 Stücke eingebaut (9,7 MB). Der Startbildschirm spielt die Titel nacheinander, erst die ruhigen, dann die rockigen, und blendet über 6 Sekunden ins nächste Stück (Test 5 N128). Je Jingle und je Gesang gibt es zwei Fassungen, sie wechseln sich ab.
 
 ## Quellen
 

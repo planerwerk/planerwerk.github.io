@@ -48,8 +48,8 @@ const REGELN={
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.
     atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6},
     // Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026, Claude, vorläufig): Anteil an der Lautstärke. musik und jingle hängen am Regler „Musik“, fans am Regler „Stadion“.
-    // fans: ein Gesang alle abstand Sekunden im Live-Spiel (erster nach erster), unmut, wenn die eigene Elf ab Minute unmutAb mit 2 oder mehr zurückliegt; jingleNach: Millisekunden nach dem Abpfiff.
-    datei:{musik:0.35,jingle:0.45,fans:0.3,abstand:55,erster:12,unmutAb:60,jingleNach:2500}
+    // fans: ein Gesang alle abstand Sekunden im Live-Spiel (erster nach erster), unmut, wenn die eigene Elf ab Minute unmutAb mit 2 oder mehr zurückliegt; jingleNach: Millisekunden nach dem Abpfiff; blende: Sekunden, über die ein Menütitel in den nächsten überblendet (Test 5 N128).
+    datei:{musik:0.35,jingle:0.45,fans:0.3,abstand:55,erster:12,unmutAb:60,jingleNach:2500,blende:6}
   },
   // Neue Regeln ausprobieren (K02 §4.4, K02a, 24.11., popolupo, vorläufig): Schalter, die noch aus sind, weil sie die Kalibrierung aller Vereine verschieben.
   // Im Menü je Spielstand einschaltbar (S.einst.exp). pfad: Objekt in REGELN mit dem Feld an.
@@ -852,7 +852,7 @@ const REGELN={
       tempo:[[19,1.25],[23,1],[27,0.8],[30,0.6]],tempoSonst:0.4,
       maxAlter:[[23,0],[27,-2],[30,-5]],maxAlterSonst:-8,
       positionen:1,positionenVielseitig:2},
-    verletzung:{basis:0.0016,sprungAb:1.3,sprungJe01:1.5,frischeAb:80,frischeJePunkt:0.05}, // Art und Dauer aus REGELN.medizin (K10)
+    verletzung:{basis:0.0022,sprungAb:1.3,sprungJe01:1.5,sprungMax:3,frischeAb:80,frischeJePunkt:0.05,schonung:{ab:[3,5],f:[0.5,0.2]}}, // sprungMax: Lastsprung erhöht das Risiko höchstens auf das Dreifache; schonung: ab 3 Verletzten halbes, ab 5 ein Fünftel Trainingsrisiko (Test 5 N155, 9.12.) // Art und Dauer aus REGELN.medizin (K10)
     last:{akut:7,chronisch:28,grund:2}, // grund: gewohnte Last mindestens 2 pro Tag
     planErinnerung:{vorschau:7,sprungAb:1.5,spielerAb:3,abstandTage:7}, // Erinnerung „Plan passt nicht“ (K07 §5 Nr. 4, K07b, 22.11., GESCHÄTZT)
     lernplatzErinnerung:{abstandTage:7}, // Erinnerung „Lernplatz frei“ (K07 §8, K07d, 22.11.): höchstens einmal je abstandTage
