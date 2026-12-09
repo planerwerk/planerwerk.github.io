@@ -83,6 +83,10 @@ const PK_IC={sp:'<path d="M7 4l-4 3 2 3 2-1v11h10V9l2 1 2-3-4-3h-3q-1 2-3 0z"/>'
   ge:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#f5c400;stroke:#8a6d00"/>',ro:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#d23a3a;stroke:#7a1d1d"/>',min:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'};
 const pkIc=(k,titel)=>`<svg class="pk-ic" viewBox="0 0 24 24" role="img" aria-label="${titel}"><title>${titel}</title>${PK_IC[k]}</svg>`;
 // Sprachstand als Stufe des Europäischen Referenzrahmens statt Zahl bis 100 (Test 5 N149)
+// Muttersprache mit Flagge (Test 5 N149): Name und Land für die Flagge je Sprachkürzel aus daten/nationen.js
+const SPRACHE={es:['Spanisch','ES'],fr:['Französisch','FR'],en:['Englisch','GB'],pt:['Portugiesisch','PT'],ar:['Arabisch','SA'],nl:['Niederländisch','NL'],de:['Deutsch','DE'],bks:['Bosnisch, Kroatisch, Serbisch','HR'],it:['Italienisch','IT'],ja:['Japanisch','JP'],no:['Norwegisch','NO'],da:['Dänisch','DK'],fa:['Persisch','IR'],tr:['Türkisch','TR'],ko:['Koreanisch','KR'],sv:['Schwedisch','SE'],ru:['Russisch','RU'],uk:['Ukrainisch','UA'],pl:['Polnisch','PL'],hu:['Ungarisch','HU'],el:['Griechisch','GR'],sk:['Slowakisch','SK'],cs:['Tschechisch','CZ'],sl:['Slowenisch','SI'],ro:['Rumänisch','RO'],uz:['Usbekisch','UZ'],sq:['Albanisch','AL'],mk:['Mazedonisch','MK'],is:['Isländisch','IS'],ka:['Georgisch','GE'],fi:['Finnisch','FI'],he:['Hebräisch','IL'],bg:['Bulgarisch','BG'],th:['Thai','TH'],zh:['Chinesisch','CN'],vi:['Vietnamesisch','VN'],tg:['Tadschikisch','TJ'],ky:['Kirgisisch','KG'],hy:['Armenisch','AM'],et:['Estnisch','EE'],az:['Aserbaidschanisch','AZ'],lv:['Lettisch','LV'],am:['Amharisch','ET'],lt:['Litauisch','LT'],id:['Indonesisch','ID']};
+const flaggeLand=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'';
+const mutterSprache=p=>{const n=nation(p.nat),x=n&&SPRACHE[n.sprache];return x?{name:x[0],flagge:flaggeLand(x[1])}:null;};
 const gerStufe=w=>w<15?'kaum':w<30?'A1':w<45?'A2':w<60?'B1':w<75?'B2':w<90?'C1':'C2';
 function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${art?' '+art:''}"${titel?` title="${esc(titel)}"`:''}>${esc(txt)}</span>`,l=[],kt=p.kt||{},G=RD.gelbsperre||{};
   if(p.inj>0)l.push(c(`${p.vl&&p.vl.art==='krankheit'?'Krank':'Verletzt'}: ${verletzungText(p)||p.inj+' Tage'}`,'bad'));
@@ -93,6 +97,7 @@ function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${ar
   l.push(c(`Selbstvertrauen ${svWort(p.sv)}`,p.sv>=1?'good':p.sv<=-1?'warn':'','Selbstvertrauen wächst mit guten Spielen und sinkt mit Fehlern und Pfiffen.'));
   if(!mine&&p.ww>=3)l.push(c('will weg','warn','Er hat offiziell um seinen Wechsel gebeten.'));
   if(p.int!=null)l.push(c(`Integration ${Math.round(p.int)} %`,p.int<50?'warn':'','Wie gut er sich im Verein eingelebt hat.'));
+  {const m=mutterSprache(p);if(m)l.push(c(`${m.flagge} ${m.name}`,'',`Muttersprache: ${m.name}`));}
   if(deutschVon(p)<100)l.push(c(`Deutsch ${gerStufe(deutschVon(p))}`,'','Seine Deutschkenntnisse nach dem Europäischen Referenzrahmen (A1 Anfänger bis C2 fast wie Muttersprache). Sie helfen beim Einleben.')); /* Stufe statt Zahl (Test 5 N149) */
   l.push(c(`Berater: ${beraterText(p)}`));if(p.lastG)l.push(c(`Letzte Note ${p.lastG.toFixed(1).replace('.',',')}`));
   if((p.vh||[]).length){const n=p.vh.filter(x=>x.art!=='krankheit').length;if(n)l.push(c(`${n} ${n===1?'Verletzung':'Verletzungen'} in 2 Jahren`,n>=3?'warn':''));}

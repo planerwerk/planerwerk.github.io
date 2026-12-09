@@ -149,8 +149,8 @@ function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT
       :`<button onclick="vertragDetails(${p.id})"${lzAus('praemien')}>Prämien und Klauseln</button>${lzHinweis('praemien')}`}
     ${pr?`<p class="dim">Laufende Prämien: bei einer üblichen Saison etwa ${fmt(Math.round(pr.erw/1000)*1000)}, höchstens ${fmt(Math.round(pr.max/1000)*1000)}.</p>`:''}`;}
 // Zeile in der Spielerkarte: was im Vertrag steht
-function vertragText(p){const l=[];if(p.vp){const v=p.vp;if(v.a)l.push(`Auflauf ${fmt(v.a)}`);if(v.p)l.push(`Punkt ${fmt(v.p)}`);if(v.t)l.push(`Tor ${fmt(v.t)}`);if(v.z)l.push(`Zu-Null ${fmt(v.z)}`);}
-  if(p.ak)l.push(`Ausstiegsklausel ${fmt(p.ak)}`);{const k=ligaklauselVon(p);if(k>0)l.push(`Ligaklausel −${Math.round(k*100)} %${p.lk==null?' (üblich)':''}`);} // ohne ausgehandelte Klausel die übliche (K21 §12 Nr. 20)
+function vertragText(p){const l=[],pr=[];if(p.vp){const v=p.vp;if(v.a)pr.push(`Auflauf ${fmt(v.a)}`);if(v.p)pr.push(`Punkt ${fmt(v.p)}`);if(v.t)pr.push(`Tor ${fmt(v.t)}`);if(v.z)pr.push(`Zu-Null ${fmt(v.z)}`);}
+  l.push(`Prämien: ${pr.length?pr.join(', '):'keine'}`);l.push(`Ausstiegsklausel: ${p.ak?fmt(p.ak):'keine'}`); /* immer zeigen, was es gibt (Test 5 N148) */{const k=ligaklauselVon(p);if(k>0)l.push(`Ligaklausel −${Math.round(k*100)} %${p.lk==null?' (üblich)':''}`);} // ohne ausgehandelte Klausel die übliche (K21 §12 Nr. 20)
   if(lkGueltig(p))l.push(`nach dem Abstieg gekürzt, bis zum Wiederaufstieg (vorher ${fmt(p.lkAlt.sal)})`);
   if(p.zv)l.push(`Zielvorgabe: Gehalt +${Math.round(p.zv.plus*100)} % nach ${p.zv.n} Pflichtspielen (noch ${Math.max(0,p.zv.n-(vereinsSpiele(p,S.my)-(p.zv.st||0)))})`);
-  return l.length?`<p class="dim">${l.join(' · ')}</p>`:'';}
+  return`<ul class="vt-liste">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;}
