@@ -1256,3 +1256,19 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .ek-kopf h3{margin:0 0 4px}.ek-kopf p{margin:0 0 4px}
 .ek-offen{border-color:var(--amber)}
 .ek-ergebnis{border-color:var(--good)}
+
+/* Fenstergrößen (Test 5 N131, N140): Zielgespräch bleibt gleich groß, „Weiter“ ist ein normaler Knopf rechts; der Vorschlag des Co-Trainers ist ein kleines Fenster */
+.ev-dlg[data-ev="zielgespraech"] .zg{min-height:362px;display:flex;flex-direction:column}
+.zg-ende .zg-antw{margin-top:auto;display:flex;justify-content:flex-end}
+.zg-ende .zg-antw .go{width:auto;font-size:16px;padding:8px 22px;min-height:0}
+.ovb:has([data-dlg="aufst:vorschlag"]){width:min(480px,100%);margin-top:14vh}
+[data-dlg="aufst:vorschlag"]>.card>h3{display:none}
+
+/* Aufstellung zeigt falsche Positionen (Test 5 N139), Kapitän im Profil (N133) */
+.as-slot.fit-gelb .as-sp{border-color:var(--amber);background:#fff6dc}
+.as-slot.fit-rot .as-sp{border-color:var(--bad);background:#fde8e6}
+.as-fremd.rot{color:var(--bad)}
+.tok.fit-gelb b{box-shadow:0 0 0 3px var(--amber)}
+.tok.fit-rot b{box-shadow:0 0 0 3px var(--bad)}
+.as-warn{margin:0 0 8px;padding:6px 10px;border:2px solid var(--bad);border-radius:10px;background:#fde8e6;font-weight:700}
+.pk-kap{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold,#f5c542);border:2px solid var(--kante);font-weight:800;font-size:13px;vertical-align:middle}

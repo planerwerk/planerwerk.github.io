@@ -98,7 +98,7 @@ function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${ar
 function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.fp]||p.pos,fuss=hatMk(p,'beidfuessig')&&RP.merkmaleWirksam.includes('beidfuessig')?'beidfüßig':p.fuss==='L'?'Linksfuß':'Rechtsfuß';
   const zeile=[esc(natName(p)),`${p.age} Jahre`,p.cm?(p.cm/100).toFixed(2).replace('.',',')+' m':'',fuss].filter(Boolean).join(' · '),seit=p.imV&&p.team>=0&&p.team===p.imVT&&p.seit==null?` · seit ${String(p.imV).slice(0,4)}`:'';
   return`<div class="pkopf"><div class="pk-bild">${gesicht(p,96)}</div>
-    <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2></div>
+    <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2>${p.team>=0&&S.teams[p.team]&&S.teams[p.team].kap===p.id?'<span class="pk-kap" title="Kapitän der Mannschaft">Ⓒ Kapitän</span>':''}</div>
       <p class="pk-zeile">${esc(pos)} · ${zeile}${jung?` · <span class="sterne" title="Geschätztes Talent: so weit kann er sich noch entwickeln">${stars(p)}</span>`:''}</p>
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
