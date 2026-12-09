@@ -288,7 +288,7 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
   <div class="row">${S?'<button onclick="saveDatei()">Erst den aktuellen Stand als Datei sichern</button>':''}<button id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button><button id="laden-nein" onclick="${ab()}">Abbrechen</button></div>`);}
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;
-  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
+  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
     reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();window.scrollTo(0,0);if(typeof TOUR_GUT!=='undefined')TOUR_GUT=null;if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* oben anfangen (AC4); eine laufende Tour beginnt ihren Schritt neu (Prüfung IH3) */
   catch(e){S=alt;STAB_IX=null;try{if(S){reindex();render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
   save();toast('Spielstand geladen.');if(S.live)liveFortsetzen();}

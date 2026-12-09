@@ -68,19 +68,20 @@ function musikStart(){const e=klangEinst(),P=REGELN.klang.pegel;if(KLANG_MUSIK||
   if(typeof S!=='undefined'&&S)return; // nur vor dem Spiel
   const iv=document.getElementById('intro');if(iv&&!iv.hidden)return; // das Intro hat eigenen Ton
   const c=klangCtx();if(!c||c.state!=='running')return; // im Browser erst nach der ersten Bedienung (siehe frei unten)
+  const f=klangDatei('musik','titel');if(f){const a=klangAudio(f,0,true);if(a){KLANG_MUSIK={a};musikPegel();return;}} // Titelmusik aus ComfyUI, sonst die erzeugte Hymne
   const aus=c.createGain();aus.gain.value=0.0001;aus.connect(c.destination);aus.gain.setTargetAtTime(e.laut*e.musik*P.musik,c.currentTime,0.8);
   KLANG_MUSIK={c,aus,t:null,bis:c.currentTime+0.1};musikPlanen();}
 // Einen Durchgang vorausplanen, kurz vor seinem Ende den nächsten
-function musikPlanen(){const M=KLANG_MUSIK;if(!M)return;const {c,aus}=M,sch=60/MUSIK_TEMPO,t0=Math.max(M.bis,c.currentTime+0.05),hz=n=>440*Math.pow(2,(n-69)/12);
+function musikPlanen(){const M=KLANG_MUSIK;if(!M||M.a)return;const {c,aus}=M,sch=60/MUSIK_TEMPO,t0=Math.max(M.bis,c.currentTime+0.05),hz=n=>440*Math.pow(2,(n-69)/12);
   const ton=(n,von,dauer,typ,g)=>{const o=c.createOscillator(),v=c.createGain();o.type=typ;o.frequency.value=hz(n);v.gain.setValueAtTime(0.0001,von);v.gain.exponentialRampToValueAtTime(g,von+0.03);
     v.gain.setTargetAtTime(g*0.6,von+0.05,0.2);v.gain.setTargetAtTime(0.0001,von+dauer*0.92,0.08);o.connect(v);v.connect(aus);o.start(von);o.stop(von+dauer+0.6);};
   let x=t0;MUSIK_MEL.forEach(([n,b])=>{ton(n,x,b*sch,'triangle',0.5);ton(n+12,x,b*sch,'sine',0.08);x+=b*sch;});
   MUSIK_AKK.forEach((a,i)=>{const v=t0+i*4*sch;ton(a[0]-12,v,4*sch,'sine',0.35);a.forEach(n=>ton(n,v,4*sch,'triangle',0.06));ton(a[0],v+2*sch,2*sch,'sine',0.12);});
   M.bis=t0+34*sch; // zwei Schläge Pause zwischen den Durchgängen
   clearTimeout(M.t);M.t=setTimeout(()=>{if(KLANG_MUSIK===M)musikPlanen();},Math.max(1000,(M.bis-c.currentTime-1.5)*1000));}
-function musikStop(sofort){const M=KLANG_MUSIK;if(!M)return;KLANG_MUSIK=null;clearTimeout(M.t);const t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(0.0001,t,sofort?0.05:0.5);
+function musikStop(sofort){const M=KLANG_MUSIK;if(!M)return;KLANG_MUSIK=null;if(M.a){klangAusblenden(M.a,sofort?0:800);return;}clearTimeout(M.t);const t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(0.0001,t,sofort?0.05:0.5);
   setTimeout(()=>{try{M.aus.disconnect();}catch(x){}},sofort?400:3000);}
-function musikPegel(){const M=KLANG_MUSIK;if(!M)return;const e=klangEinst(),t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(Math.max(0.0001,e.an?e.laut*e.musik*REGELN.klang.pegel.musik:0),t,0.2);}
+function musikPegel(){const M=KLANG_MUSIK;if(!M)return;if(M.a){const e=klangEinst();M.a.volume=klangVol(e.an?e.laut*e.musik*REGELN.klang.datei.musik:0);return;}const e=klangEinst(),t=M.c.currentTime;atmoHalten(M.aus.gain,t);M.aus.gain.setTargetAtTime(Math.max(0.0001,e.an?e.laut*e.musik*REGELN.klang.pegel.musik:0),t,0.2);}
 // Karte in den Einstellungen (Zahnrad oben rechts). Der Stumm-Knopf in der Kopfzeile ist mit der Kachelwand entfallen (30.11.), stumm schaltet weiter die Taste M.
 function klangKarte(){const e=klangEinst();return`<div class="card"><h3>Klang</h3><p class="dim">Pfiffe, Torjubel und Stadionatmosphäre im Live-Spiel, erzeugt im Browser. Gilt für dieses Gerät. Stumm auch mit der Taste M.</p>
   <div class="form"><label class="pick"><input type="checkbox" class="klang-an" ${e.an?'checked':''} onchange="klangSetzen(this.checked)"> Ton an</label><label>Lautstärke <input type="range" min="0" max="100" step="5" value="${Math.round(e.laut*100)}" onchange="klangLautSetzen(this.value)" aria-label="Lautstärke"></label>
@@ -91,5 +92,25 @@ function klangKarte(){const e=klangEinst();return`<div class="card"><h3>Klang</h
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
   const ARTEN=['click','keydown','touchend'],frei=()=>{if(!klangEinst().an)return;const c=klangCtx();if(c&&c.state==='running'){ARTEN.forEach(a=>document.removeEventListener(a,frei,true));musikStart();}else if(c&&typeof c.resume==='function')c.resume().then(()=>musikStart()).catch(()=>{});}; /* Titelmusik beginnt mit der ersten Bedienung (W5c9) */ // echte Nutzeraktivierung, auch auf Touch-Geräten (Prüfung FX2)
   ARTEN.forEach(a=>document.addEventListener(a,frei,true));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){atmoStop(true);musikStop(true);}else{atmoNachziehen();musikStart();}}); // versteckter Tab: Atmosphäre aus, zurück im Tab gleich wieder an (Prüfung GE3)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){atmoStop(true);musikStop(true);fansStop();}else{atmoNachziehen();musikStart();}}); // versteckter Tab: Atmosphäre aus, zurück im Tab gleich wieder an (Prüfung GE3)
   document.addEventListener('keydown',e=>{const z=e.target||{};if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(z.tagName)&&!z.isContentEditable&&typeof S!=='undefined'&&S){e.preventDefault();klangUmschalten();}});}
+
+// ---------- Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026) ----------
+// Titelmusik, Jingles und Fangesänge als Opus in bilder/ton, Liste in daten/klang.js. Fehlt die Liste oder eine Art, bleibt der erzeugte Klang.
+// Die Fassung wechselt der Reihe nach (Zähler, kein Zufall), keine Wirkung aufs Spiel. Abspielen über ein Audio-Element, das auch unter file:// klingt.
+let KLANG_N=0,KLANG_FANS=null;
+const klangVol=v=>Math.max(0,Math.min(1,+v||0));
+function klangDatei(gruppe,art){const D=typeof KLANG_DATEIEN!=='undefined'?KLANG_DATEIEN:null,L=D&&D[gruppe]&&D[gruppe][art]||[];return L.length?`bilder/ton/${L[(KLANG_N++)%L.length]}.webm`:null;}
+function klangAudio(src,vol,loop){if(typeof Audio==='undefined')return null;try{const a=new Audio(src);a.loop=!!loop;a.volume=klangVol(vol);const p=a.play();if(p&&p.catch)p.catch(()=>{});return a;}catch(x){return null;}}
+function klangAusblenden(a,ms){if(!a)return;if(!ms){try{a.pause();}catch(x){}return;}const v0=a.volume,n=10;let i=0;const t=setInterval(()=>{i++;a.volume=klangVol(v0*(1-i/n));if(i>=n){clearInterval(t);try{a.pause();}catch(x){}}},ms/n);}
+const klangDarf=teil=>{const e=klangEinst();return e.an&&e.laut>0&&e[teil]>0&&typeof document!=='undefined'&&!document.hidden;};
+// Jingle nach dem Abpfiff eines eigenen Pflichtspiels und am Saisonende (sieg, niederlage, unentschieden, aufstieg, abstieg, saisonstart). Hängt am Regler „Musik“.
+function jingle(art){if(!klangDarf('musik'))return;const f=klangDatei('jingle',art);if(!f)return;const e=klangEinst(),R=REGELN.klang.datei;
+  setTimeout(()=>{if(klangDarf('musik'))klangAudio(f,e.laut*e.musik*R.jingle,false);},art==='sieg'||art==='niederlage'||art==='unentschieden'?R.jingleNach:0);}
+// Fangesänge im Live-Spiel: alle abstand Sekunden einer, nach einem eigenen Tor sofort „tor“, bei klarem Rückstand spät „unmut“. Hängt am Regler „Stadion“.
+function fansLage(L){try{const G=L&&L.G;if(!G)return'anfeuern';const d=G.sc[L.s]-G.sc[1-L.s];return d<=-2&&(G.m||0)>=REGELN.klang.datei.unmutAb?'unmut':(KLANG_N%2?'kurve':'anfeuern');}catch(x){return'anfeuern';}}
+function fansSingen(art){if(!klangDarf('stadion'))return;const f=klangDatei('fans',art);if(!f)return;const e=klangEinst();
+  if(KLANG_FANS&&KLANG_FANS.a)klangAusblenden(KLANG_FANS.a,600);const a=klangAudio(f,e.laut*e.stadion*REGELN.klang.datei.fans,false);if(KLANG_FANS)KLANG_FANS.a=a;}
+function fansStart(){if(KLANG_FANS||typeof KLANG_DATEIEN==='undefined'||!Object.keys(KLANG_DATEIEN.fans||{}).length)return;const R=REGELN.klang.datei;
+  KLANG_FANS={a:null,t:null};const takt=()=>{if(!KLANG_FANS)return;fansSingen(fansLage(typeof LIVE!=='undefined'?LIVE:null));KLANG_FANS.t=setTimeout(takt,R.abstand*1000);};KLANG_FANS.t=setTimeout(takt,R.erster*1000);}
+function fansStop(){const F=KLANG_FANS;if(!F)return;KLANG_FANS=null;clearTimeout(F.t);klangAusblenden(F.a,800);}

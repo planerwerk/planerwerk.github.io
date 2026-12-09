@@ -46,7 +46,10 @@ const REGELN={
     // Stadionatmosphäre (W5f2, vorläufig): pegel Anteil an der Lautstärke bei Stärke 1, weich Zeitkonstante in Sekunden. Stärke: grund plus groesse mal Wurzel aus
     // Plätzen durch voll (höchstens 1), mal rueckstand, wenn die Heimelf mit 2 oder mehr zurückliegt; dazu schluss ab Minute schlussAb bei knappem Stand
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.
-    atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6}
+    atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6},
+    // Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026, Claude, vorläufig): Anteil an der Lautstärke. musik und jingle hängen am Regler „Musik“, fans am Regler „Stadion“.
+    // fans: ein Gesang alle abstand Sekunden im Live-Spiel (erster nach erster), unmut, wenn die eigene Elf ab Minute unmutAb mit 2 oder mehr zurückliegt; jingleNach: Millisekunden nach dem Abpfiff.
+    datei:{musik:0.35,jingle:0.45,fans:0.3,abstand:55,erster:12,unmutAb:60,jingleNach:2500}
   },
   // Neue Regeln ausprobieren (K02 §4.4, K02a, 24.11., popolupo, vorläufig): Schalter, die noch aus sind, weil sie die Kalibrierung aller Vereine verschieben.
   // Im Menü je Spielstand einschaltbar (S.einst.exp). pfad: Objekt in REGELN mit dem Feld an.

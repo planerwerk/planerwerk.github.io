@@ -82,7 +82,8 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
 function szeneSpielArt(){try{const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null;if(!e)return{};const geg=[e.h,e.a].find(x=>typeof x==='number'&&x!==S.my);
   return{wettbewerb:!!e.art&&e.art!=='liga',derby:geg!=null&&typeof istDerby==='function'&&istDerby(S.my,geg)};}catch(x){return{};}}
 function szeneAbpfiffBesonders(sieg,remis,ko){const a=szeneSpielArt();return(sieg&&(a.wettbewerb||a.derby))||(!sieg&&!remis&&ko&&a.wettbewerb)||(remis&&a.derby);}
-function szeneAbpfiff(sieg,remis,ko){if(!szeneAbpfiffBesonders(sieg,remis,ko))return false;return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,spiel:1,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
+function szeneAbpfiff(sieg,remis,ko){try{if(typeof jingle==='function')jingle(sieg?'sieg':remis?'unentschieden':'niederlage');}catch(e){} /* Jingle nach jedem eigenen Pflichtspiel, wenn es Dateien gibt (Klang-Paket) */
+  if(!szeneAbpfiffBesonders(sieg,remis,ko))return false;return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,spiel:1,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
 // Live: wie abpfiffSequenz (Elfmeterschießen, im Rückspiel das Gesamtergebnis G.o.agg, Prüfung ID7)
 function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];return szeneAbpfiff(d>0,d===0,!!(G.o&&G.o.ko));}catch(e){return false;}}
 function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.my?1:-1;if(s<0||m.test)return;
@@ -92,6 +93,7 @@ function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.
 function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
   const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me))||(sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me); /* auch die verlorene Relegation (Prüfung ID7) */
   const k=sm.champ===me?['szene_meisterschale','Meister!']:sm.cup===me?['szene_pokal','Pokalsieger!']:auf?['szene_aufstieg','Aufstieg!']:ab?['szene_abstieg','Abgestiegen']:null;
+  try{if(k&&typeof jingle==='function')jingle(ab&&k[0]==='szene_abstieg'?'abstieg':'aufstieg');}catch(e){}
   return k?szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true,danach}):false;}
 // Anpfiff im Live-Spiel (kein Testspiel): Heimspiel im Stadion bei Tag oder Nacht nach der Anstoßzeit, Auswärtsspiel mit dem Mannschaftsbus (Prüfung ID13).
 // danach startet das Spiel erst, wenn die Szene zu ist (ID1).
