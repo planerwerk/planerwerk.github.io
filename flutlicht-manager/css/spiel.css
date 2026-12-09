@@ -1184,3 +1184,52 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .bkn-passt .bkn-zahl{background:var(--good)}
 .bkn:disabled{opacity:.45}
 .ein-hf:disabled{opacity:.25;cursor:not-allowed;background-image:linear-gradient(135deg,transparent 46%,var(--kante) 46% 54%,transparent 54%)} /* kein Bild zu diesem Hautton (W5i3) */
+
+/* Live-Spiel ohne Scrollen (Test 5 N160, W5j15): kleine Tafel, Inhalt mit fester Höhe, Steuerleiste unten mit Hauptknopf rechts */
+.lv-rahmen{display:flex;flex-direction:column;gap:6px}
+.lv-rahmen #lv-tafel .board{padding:6px 14px}
+.lv-rahmen #lv-tafel .score{font-size:40px}
+.lv-rahmen #lv-tafel .board .t{font-size:20px}
+.lv-rahmen .lv-tabs{margin:0}
+.lv-inhalt{min-height:330px}
+.lv-steuer{justify-content:space-between;flex-wrap:nowrap}
+.lv-links{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lv-links .lv-klein{font-size:12px;padding:3px 8px;box-shadow:none;opacity:.85}
+.lv-steuer > .go,.lv-steuer > #lv-pause-btn{margin-left:auto}
+.lv-wechsel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lv-wechsel2 h4,.lv-taktik h4,.lv-rufe h4{margin:4px 0}
+.lv-sp2{display:grid;grid-template-columns:24px 34px minmax(0,1fr) 56px;gap:6px;align-items:center;width:100%;padding:2px 6px;min-height:30px;text-align:left;font-size:13px;box-shadow:none}
+.lv-wechsel2 > div:last-child .lv-sp2{grid-template-columns:24px 34px minmax(0,1fr) 28px}
+.lv-sp2.sel,.lv-sp2[aria-pressed=true]{background:var(--signal);border-color:var(--kante)}
+.lv-sp2 .meter{height:8px;margin:0}
+.lv-sp2 .gs{width:24px;height:29px}
+.lv-str{font-weight:800;text-align:right}
+.lv-sp2.blink .lv-warn{animation:lvBlink 1s steps(2) infinite}
+.lv-form{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lv-form svg{width:44px;height:auto}
+.lv-taktik .seg{flex-wrap:wrap}
+.lv-gegner{margin:6px 0 0;font-size:13px;color:var(--mist)}
+.lv-rufe-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.lv-rs{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:4px;align-items:center;font-size:13px}
+.lv-rs button{padding:1px 6px;font-size:14px;box-shadow:none}
+.lv-rs .gs{width:22px;height:26px}
+.lv-konf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.lv-ek{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:3px solid var(--kante);border-radius:14px;background:#fff}
+.lv-ek.wir{border-color:var(--good)}.lv-ek.die{border-color:#c62828}
+.lv-ek-bild{position:relative;display:grid;place-items:center}
+.lv-ek-sym{position:absolute;right:-4px;bottom:-4px;font-size:30px;line-height:1}
+.lv-ek-text h3{margin:0 0 4px;font-size:24px}
+.lv-ek-text p{margin:0 0 10px}
+.lv-ek-min{font-weight:800;color:var(--mist)}
+.lv-ek-vorschlag{display:inline-flex;gap:6px;align-items:center;background:var(--signal)}
+@media (max-width:560px){.lv-wechsel2,.lv-konf{grid-template-columns:1fr}.lv-rufe-sp{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-form{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-ek{grid-template-columns:64px minmax(0,1fr)}}
+/* kompakter (Test 5 N160): elf Zeilen und die Halbzeit passen ohne Scrollen auf 1366 × 768 */
+.lv-rahmen #lv-tafel .board{padding:4px 12px}
+.lv-rahmen #lv-tafel .score{font-size:34px}
+.lv-rahmen .lv-elf{gap:2px}
+.lv-sp2{min-height:26px;padding:1px 6px}
+.lv-sp2 .meter{width:auto}
+.lv-sp2 .gs{width:20px;height:24px}
+.lv-rahmen .lv-kab-raum{max-width:520px;margin:0 auto 6px}
+.lv-rahmen .lv-hz h3,.lv-rahmen .lv-hz h4{margin:0 0 4px}
+.lv-inhalt:empty{min-height:0}

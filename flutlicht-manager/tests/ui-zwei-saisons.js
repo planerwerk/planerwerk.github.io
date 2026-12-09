@@ -160,7 +160,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
    else{await pg.click('#kick');
      if(z<0.4){await pg.click('.ovb button:text-is("Bis zur Halbzeit")',{timeout:4000});await pg.click('#lv-tab-elf');const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Halbzeit: '+sc);
        await pg.click('.lv-ansp button >> nth=1');const raus=await pg.$('.lv-akt button:text-is("raus")');if(raus){await raus.click();const rein=await pg.$('.lv-akt button:text-is("rein"):not([disabled])');if(rein)await rein.click();}
-       await pg.click('#lv-tab-taktik');await pg.click('.ovb button:text-is("Ruhe bewahren!")');}
+       await pg.click('#lv-tab-rufe');await pg.click('.ovb button:text-is("Ruhe bewahren!")');}
      await pg.click('.ovb button:text-is("Zum Abpfiff")',{timeout:4000});}
    await pg.waitForSelector('#cf-next, #lv-weiter',{timeout:6000});const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spiel: '+sc);
    if(await pg.$('#lv-weiter'))await pg.click('#lv-weiter');

@@ -74,4 +74,4 @@ Der Nutzer hat den Windows-Installer mit Intro, Song und Klang gespielt, bis in 
 | W5j12 Gegner-Infos | Nach K44. | 2 |
 | W5j13 Verletzungen | Nicht mehr als zwei bis drei Verletzte gleichzeitig in der Vorbereitung. ✅ 9.12.: Lastsprung höchstens dreifach, Schonung ab 3 Verletzten, `tests/verletzt-auftakt.js`. | 1 |
 | W5j14 Bilder | Intro ohne den Schuss aus einem Meter. Stadien mit eigenen Wahrzeichen als nächstes ComfyUI-Paket. | 3 |
-| W5j15 Live-Spiel | Ein Bildschirm ohne Scrollen, Taktik in Untermenüs. Rote Karte, Verletzung und Tor halten an und öffnen ein Ereignis mit Bild, Grund und Wechselvorschlag. Wann das Spiel anhält, steht in den Einstellungen. „2. Halbzeit“ unten rechts. | 1 |
+| W5j15 Live-Spiel | Ein Bildschirm ohne Scrollen, Taktik in Untermenüs. Rote Karte, Verletzung und Tor halten an und öffnen ein Ereignis mit Bild, Grund und Wechselvorschlag. Wann das Spiel anhält, steht in den Einstellungen. „2. Halbzeit“ unten rechts. ✅ 9.12.: Ereigniskarte mit Grund und Wechselvorschlag, sechs Reiter ohne Scrollen, Hauptknopf unten rechts, Anhalten in den Einstellungen. | 1 |
