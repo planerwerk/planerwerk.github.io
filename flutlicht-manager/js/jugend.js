@@ -159,8 +159,10 @@ function openJ(p){const A=RJ.aufruecken,eig=eigenschaften(p).filter(k=>RP.eigens
   <div class="card"><h3>Verkaufen</h3>${p.age<RJ.verkauf.ab?`<p class="dim">Verkaufen geht ab ${RJ.verkauf.ab} Jahren.</p>`:jugendPreis(p)?`<p>Ein Profiverein zahlt ${fmt(jugendPreis(p))}. Bei einem späteren Weiterverkauf bist du mit ${Math.round(RJ.verkauf.anteil*100)} % beteiligt.</p><button onclick="jugendVerkaufen(${p.id})"${lzAus('jugendkader')}>Verkaufen</button>`:'<p class="dim">Kein Profiverein zahlt für ihn. Verlässt er den Verein, geht er zu den Amateuren.</p>'}</div></div>`);}
 // Regler „Belastung“ auf der Spielerkarte deiner Spieler bis 21 Jahre
 function belastungRegler(p){const b=belastungJung(p);if(!b||p.team!==S.my)return'';const max=1.5;
-  return rgAnzeige({label:'Belastung (junger Spieler)',sub:`Anteil der Minuten${b.druckspiele?` plus ${b.druckspiele} Druckspiel${b.druckspiele>1?'e':''}`:''}. Über der Grenze drohen Knacks, Verletzung und Frust (K08)`,min:0,max,wert:Math.min(max,Math.round(b.wert*100)/100),dez:2,
-    zonen:[{von:0,bis:b.grenze,art:'good',text:'im Rahmen'},{von:b.grenze,bis:max,art:'bad',text:'er wird verheizt'}],marker:[{v:b.grenze,t:'Grenze'}]});}
+  /* wie alle Leisten: grün im Rahmen, rot darüber, ohne Zahl, Grenze und Untertitel; die Erklärung im ⓘ (Test 5 N150) */
+  const erkl=`Anteil seiner Minuten${b.druckspiele?` plus ${b.druckspiele} Druckspiel${b.druckspiele>1?'e':''}`:''}. Über der Grenze drohen Knacks, Verletzung und Frust.`;
+  return rgAnzeige({label:`Belastung <span class="erkl-i" tabindex="0" role="note" data-tip="${esc(erkl)}" aria-label="${esc(erkl)}">ⓘ</span>`,min:0,max,wert:Math.min(max,Math.round(b.wert*100)/100),dez:2,zahl:false,
+    zonen:[{von:0,bis:b.grenze,art:'good',text:'im Rahmen'},{von:b.grenze,bis:max,art:'bad',text:'er wird verheizt'}]});}
 // Hinweise und Pate in der Karte „Stimmung und Gespräch“
 function jugendHinweis(p){const P=RJ.praegung,Pa=RJ.pate;if(p.age>P.bisAlter||p.team!==S.my)return'';const l=[];
   if(p.prO)l.push(`<p><b>Prägendes Spiel:</b> ${esc(p.prO.an.map(a=>PRAEGUNG_NAME[a]).join(' und '))}. Dein Umgang bis ${esc(datumKurz(S.tag+Math.max(0,p.prO.bis-absTag(S.tag))))} zählt${p.prO.um?` (bisher: ${esc(THEMEN[p.prO.um])})`:''}.</p>`);

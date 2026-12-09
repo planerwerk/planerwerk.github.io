@@ -1254,7 +1254,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .ek-kopf{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
 .ek-bild{display:block;width:72px}.ek-bild svg,.ek-bild img{width:100%;height:auto;display:block}
 .ek-kopf h3{margin:0 0 4px}.ek-kopf p{margin:0 0 4px}
-.ek-offen{border-color:var(--amber)}
+.ek-offen{border-color:var(--gelb)}
 .ek-ergebnis{border-color:var(--good)}
 
 /* Fenstergrößen (Test 5 N131, N140): Zielgespräch bleibt gleich groß, „Weiter“ ist ein normaler Knopf rechts; der Vorschlag des Co-Trainers ist ein kleines Fenster */
@@ -1265,10 +1265,19 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 [data-dlg="aufst:vorschlag"]>.card>h3{display:none}
 
 /* Aufstellung zeigt falsche Positionen (Test 5 N139), Kapitän im Profil (N133) */
-.as-slot.fit-gelb .as-sp{border-color:var(--amber);background:#fff6dc}
+.as-slot.fit-gelb .as-sp{border-color:var(--gelb);background:#fff6dc}
 .as-slot.fit-rot .as-sp{border-color:var(--bad);background:#fde8e6}
 .as-fremd.rot{color:var(--bad)}
-.tok.fit-gelb b{box-shadow:0 0 0 3px var(--amber)}
+.tok.fit-gelb b{box-shadow:0 0 0 3px var(--gelb)}
 .tok.fit-rot b{box-shadow:0 0 0 3px var(--bad)}
 .as-warn{margin:0 0 8px;padding:6px 10px;border:2px solid var(--bad);border-radius:10px;background:#fde8e6;font-weight:700}
 .pk-kap{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold,#f5c542);border:2px solid var(--kante);font-weight:800;font-size:13px;vertical-align:middle}
+
+/* Leisten einheitlich grün, gelb, rot ohne Zahlen und Zonenstriche (Test 5 N142, N150) */
+.rg-ohne .rg-zone{display:none}
+.pk-kap.klein{margin-left:4px;padding:0 6px;font-size:11px}
+
+/* Echtes Gelb für „mittel“ (Test 5 N142): --warn ist ein Braun, --amber ein Blau */
+:root{--gelb:#e0a200}
+.rg-track .rg-fill.warn,.rg-fill.warn.rg-fill{background:repeating-linear-gradient(90deg,var(--gelb) 0 6px,color-mix(in srgb,var(--gelb) 78%,#000) 6px 7px)}
+.as-fremd{color:var(--gelb)}

@@ -1354,7 +1354,7 @@ const REGELN={
       stimmung:{ab:1,name:'Stimmung und Kabine ansehen',tab:'kabine'},
       stil:{ab:2,name:'Spielstil',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'wählt den Stil gegen jeden Gegner neu'},
       zurufe:{ab:2,name:'Zurufe und Halbzeitansprache',tab:'buero'},
-      vorlage:{ab:2,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
+      vorlage:{ab:1,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
       transfers:{ab:2,name:'Transfers',tab:'transfer',auto:1,wer:'der Verein',tut:'kauft und verkauft nach den Regeln der Computer-Vereine'},
       gespraeche:{ab:2,name:'Einzelgespräche',tab:'kabine',auto:1,wer:'der Co-Trainer',tut:'spricht mit Spielern, die reden wollen'},
       ansprache:{ab:2,name:'Mannschaftsansprache',tab:'kabine'},

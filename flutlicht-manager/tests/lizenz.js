@@ -32,8 +32,9 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
 
 // 2. Sperren und Automatik im Einzelnen
 {const {S,F,ev}=welt(true),t=ev('myT()'),stil=t.stil,vorlage=t.vorlage,preis=t.price,kap=t.kap,cap=t.cap;
-  F.setStil('pressing');F.setVorlage('schonen');F.setPrice(99);F.startBuild('cap');F.loan(5);F.setEinstellung('saison');F.setTac('SO');
-  pruef(t.stil===stil&&t.vorlage===vorlage&&t.price===preis&&!S.constr&&S.loan===0&&(t.einstellung||'normal')==='normal'&&t.tac!=='SO','Gesperrte Aktionen ändern nichts (Stil, Vorlage, Preis, Ausbau, Kredit, Einstellung, sehr offensiv)');
+  F.setStil('pressing');F.setPrice(99);F.startBuild('cap');F.loan(5);F.setEinstellung('saison');F.setTac('SO');
+  pruef(t.stil===stil&&t.price===preis&&!S.constr&&S.loan===0&&(t.einstellung||'normal')==='normal'&&t.tac!=='SO','Gesperrte Aktionen ändern nichts (Stil, Preis, Ausbau, Kredit, Einstellung, sehr offensiv)');
+  F.setVorlage('schonen');pruef(t.vorlage==='schonen'&&vorlage!=='schonen','Training geht schon auf der ersten Stufe: die Trainingsvorlage ist wählbar (Test 5 N153)',`${vorlage} → ${t.vorlage}`);
   F.setTac('O');F.setForm('4-3-3');pruef(t.tac==='O'&&t.form==='4-3-3'&&S.lizenz.aufgaben.ordnung===1,'Als Teamleiter frei: Grundordnung und Ausrichtung in drei Stufen, die Aufgabe zählt');
   pruef(!!S.sponsOffers&&!S.spons,'Sponsor: Beim Start ist nichts unterschrieben, den Trikotsponsor wählst du (K35d N56)',S.spons&&S.spons.name);
   const frei=ev('frei'),autoB=ev('autoB');
