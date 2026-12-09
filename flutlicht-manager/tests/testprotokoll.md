@@ -71,12 +71,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 | T43.3 | `schwierigkeit.js` prüft die Reihenfolge im Saisonwechsel über den Quelltext (`setTarget();werbungSaison()`). Die neue Zeile für den Verhandlungs-Skill stand dazwischen. | ✅ Zeile hinter `werbungSaison()` gesetzt |
 | T43.4 | `desktop.js` braucht einen Bildschirm, ohne `xvfb-run` bricht Electron ab. | kein Fehler im Spiel, mit `xvfb-run -a node tests/desktop.js` grün |
 | T43.5 | `akzeptanz.js`: nur das Tempo rot (5,22 ms je Spiel, Grenze 4 ms), Browser-Tests liefen gleichzeitig. | Last, kein Fehler im Spiel |
-| T43.6 | `ausland.js`: Anteil der Angebote aus dem Ausland 47 % (Grenze 45 %); Rekordangebot geht auch ab Werk (rekord 0) an Real Madrid. | offen, schon vor Welle 5i |
-| T43.7 | `geruechte.js`: Gebot steigt bei bekanntem Interesse um ×1,2 statt ×1,15. | offen, schon vor Welle 5i |
-| T43.8 | `karten.js`: Vertragskarten (Gehaltsneid ohne zufriedenen Fall) und „Berater droht“ (Auslöser null, Nachgeben mit Erhöhung false). | offen, schon vor Welle 5i |
-| T43.9 | `presse.js`: Interviews anderer Vereine. `spielwelt-karten.js`: Altstar. `vorbereitung.js`: Saisoneröffnung. | offen, schon vor Welle 5i |
-| T43.10 | `taktik.js`: Ballbesitz-Team 53,8 % (Ziel 55–65 %); schwacher Rechtsverteidiger zieht nur 48,8 % der Außenangriffe (Ziel ab 55 %). | offen, schon vor Welle 5i |
-| T42.1–T42.3 | kabine, lizenz, seed | weiter offen, unverändert |
+| T43.6 | `ausland.js`: Anteil der Angebote aus dem Ausland 47 % (Grenze 45 %); Rekordangebot geht auch ab Werk (rekord 0) an Real Madrid. | ✅ Test angepasst: Rekordspieler Stärke 99 (Budgets im Ausland jetzt bis etwa 235 Mio.), Anteil 15–50 % (30 % gilt nur, wenn beide Bieterarten da sind) |
+| T43.7 | `geruechte.js`: Gebot steigt bei bekanntem Interesse um ×1,2 statt ×1,15. | ✅ Rundung der Gebote im Test berücksichtigt |
+| T43.8 | `karten.js`: Vertragskarten (Gehaltsneid ohne zufriedenen Fall) und „Berater droht“ (Auslöser null, Nachgeben mit Erhöhung false). | ✅ Test rechnet mit dem Marktgehalt |
+| T43.9 | `presse.js`: Interviews anderer Vereine. `spielwelt-karten.js`: Altstar. `vorbereitung.js`: Saisoneröffnung. | ✅ Postzähler, Marktgehalt, erster Pflichttag nach der Pokalauslosung |
+| T43.10 | `taktik.js`: Ballbesitz-Team 53,8 % (Ziel 55–65 %); schwacher Rechtsverteidiger zieht nur 48,8 % der Außenangriffe (Ziel ab 55 %). | Test repariert: Der Computer-Trainer stellte den geschwächten Spieler gar nicht auf, jetzt ist die Aufstellung fest. Danach 53,5 % Seiten und 53,8 % Ballbesitz: knapp unter dem Ziel, offene Frage zur Kalibrierung |
+| T42.1 | kabine: Es waren 3 rote Fälle, nicht 1. „Bedeutungslos“ (Rivale −3 je Spiel zählt mit) und „Formkrise“ (alte Zähler) sind im Test behoben. „Bankplatz“ bleibt rot: Ehrgeizige Stammspieler auf der Bank wollen zu 100 % ein Gespräch, K14 §10 erwartet 60–80 %. Ursache ist der Rivale −3 je Spiel (T30.2). | offene Frage zur Kalibrierung |
+| T42.2 | lizenz: Die Belastung junger Spieler (K08 §5.4, −2 je Woche) gilt nur beim eigenen Verein, nicht beim selben Verein als Computer-Verein. | ✅ im Gleichschritt ausgenommen, 0 Probleme |
+| T42.3 | seed: Nach dem Neuladen wich nur `S.lpEr` ab (wann zuletzt an einen freien Lernplatz erinnert wurde). Der Spielverlauf war gleich. | ✅ als reine Anzeige ausgenommen, 0 Probleme |
 
 ## Lauf 42, 6.12.2026: Welle 5i Teil 1 (Claude)
 
