@@ -356,7 +356,20 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Die Enden passen zur Spanne.
     - Der Brief-Ton erklingt nicht mehr zugleich mit dem Gong.
     - Die letzten acht Doppelpunkte nach einem Datum sind weg.
-- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder), `vorstand.js`, `schwierigkeit.js` (Ultimatum) und `ansichten-rauch.js`.
+- **Textprüfung über alle Spieltexte (366f866, 31 Funde, alle umgesetzt):**
+  - **Einzahl bei 1:** neu `nWort(n,'Tag','Tage')` in `js/hilfen.js`. Vorher gab es zum Beispiel „1 Tage“, „noch 1 Ligaspiele“, „1 Saison(s)“ oder „1 Verletzungen“. Am Saisonende heißt es „keine Ligaspiele mehr“.
+  - **Keine doppelten Klammern:** Zwischenbilanz („weit hinter dem Ziel: Platz 4 oder besser (Champions League)“), Versprechen, Beziehungen und Angebotsfrist.
+  - **Fehlermeldungen auf Deutsch** (`fehlerToast`): „Etwas ist schiefgegangen. Bitte den Spielstand sichern und den Fehler melden“, die technische Meldung steht dahinter.
+  - **In der Windows-App** steht „auf diesem Rechner“ statt „in diesem Browser“ (`speicherOrt`). Bei einem zu neuen Spielstand heißt es dort „Installiere die neueste Version des Spiels“.
+  - **Trainerin:** Sperre, Spott über das Auto und die Sätze des Präsidenten passen sich an. Die Fan-Sätze sind neutral.
+  - **Einheitliche Begriffe:**
+    - „1. Bundesliga“ und „2. Bundesliga“ in der Legende der Tabelle, „zweite Mannschaft“.
+    - „Eintrittspreis“, „Plätze im Einzeltraining“ statt „Lernplätze“, „Torwarte“ statt „Torhüter“, „Post“ statt „Posteingang“.
+    - „Gehalt pro Jahr“, „Vertrag bis Juni 2029“ (auch beim Trainervertrag), „≤ 5 Mio €“.
+    - Das Datum am Transferband mit Wochentag, „Bis zum 31. Mai“, „Weiter ▶“, „Dafür reicht dein Kontostand nicht“.
+  - **Kleinigkeiten:** Dezimalkomma bei der Stärke der Testspielgegner und bei der Last. Letzte Konzeptkürzel entfernt (Europapokal, Kartensammlung).
+  - **Achtung Tests:** `tests/medizin.js` K10d prüft „${b.n} Verletzungen, …“. Das stimmt, solange es mehr als eine Verletzung gibt, wie in der Simulation.
+- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js` und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
 
