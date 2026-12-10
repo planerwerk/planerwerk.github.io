@@ -1215,7 +1215,10 @@ const REGELN={
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
   // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
-  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4}},
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4},
+    // Stärken und Schwächen (K44 §4.4): profil = übliche Abweichung jeder Reihe vom Mittel ihres Mannschaftsteils (Startelf, Saison 2026/27 gemessen), angriff/abwehr/torwart: Schwellen in Punkten,
+    // kopfball [stark, schwach], standards, tempo [schnell, langsam]: Spieler mit dem Merkmal in der Startelf; jeSpieler: Gewicht zum Sortieren; rauschen: Würfel bei Qualität 0 (bei 20 keiner); vollAb: Videoanalyst ab dann drei Punkte
+    staerken:{profil:{AL:-3.5,AM:5.9,AR:-3.1,DL:-3,DM:5.9,DR:-2.7,TW:10.2},angriff:5,abwehr:3.5,torwart:4,kopfball:[3,2],standards:3,tempo:[3,2],jeSpieler:2,rauschen:3,vollAb:10}},
   schwierigkeit:{standard:'normal',startWahl:'mitwachsend', // startWahl: vorgewählt beim Spielstart (Test 5 N130)
     
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),

@@ -102,6 +102,21 @@ function gegnerBesonderes(o,tag){const B=REGELN.gegnerinfo.besonderes,h=k=>wuerf
   const sq=squad(o).filter(p=>!(p.inj>0)).sort((a,b)=>b.str-a.str).slice(0,B.auswahl);if(!sq.length)return null;
   const scout=typeof meineScouts==='function'&&meineScouts().length>0,i=Math.floor(h('wer')*sq.length),streit=sq.length>=2&&h('art')<B.streitAnteil;
   return{art:streit?'streit':'erkaeltet',p:sq[i],q:streit?sq[(i+1+Math.floor(h('wer2')*(sq.length-1)))%sq.length]:null,quelle:scout?'scout':'zeitung',wahr:h('wahr')<(scout?B.wahrScout:B.wahrZeitung)};}
+// Stärken und Schwächen des Gegners (K44 §4.4): höchstens drei, nur mit Videoanalyst oder Scout. Gemessen wird das Profil seiner Startelf gegen ein übliches Profil (REGELN.gegnerinfo.staerken.profil):
+// stärkste Angriffsseite, schwächste Abwehrseite, Torwart, Kopfball, Standards, Tempo. Videoanalyst ab Qualität vollAb: drei Punkte, sonst zwei. Je schlechter die Quelle, desto mehr Rauschen (Würfel ohne Zufallsstrom).
+function gegnerStaerken(o,e){const G=REGELN.gegnerinfo.staerken,vid=stabVon(S.my,'video').length>0,sc=typeof meineScouts==='function'&&meineScouts().length>0;if(!vid&&!sc)return null;
+  const q=vid?stabQ(S.my,'video'):stabQ(S.my,'scout'),n=vid&&q>=G.vollAb?3:2,home=e?paarung(e)[0]===o:true,neu=!!e&&((e.art==='pokal'&&e.r===5)||(e.art==='eu'&&e.runde==='fin'));
+  const sd=mitWettbewerb(naechsterWb(),()=>side(o,home,neu)),w=sd.w,xi=(sd.xi||[]).map(x=>typeof x==='object'?x:PIX.get(x)).filter(Boolean);if(xi.length<11||!w)return null;
+  const P=G.profil,am=(w.AL+w.AM+w.AR)/3,dm=(w.DL+w.DM+w.DR)/3,z=k=>xi.filter(p=>hatMk(p,k)).length,rs=G.rauschen*(1-clamp(q,0,20)/20),h=k=>(wuerfelGi(['staerken',k,S.season,e?e.tag:S.tag,o].join('|'))-0.5)*2*rs,c=[];
+  const at=[['AL','über links'],['AM','durch die Mitte'],['AR','über rechts']].map(([k,t])=>({k,t,d:w[k]-am-P[k]+h(k)})).sort((a,b)=>b.d-a.d)[0];
+  if(at.d>=G.angriff)c.push({k:'angriff',s:1,m:at.d,t:`gefährlich ${at.t}`});
+  const ab=[['DL','hinten links','deine rechte Seite'],['DM','hinten in der Mitte','deine Mitte'],['DR','hinten rechts','deine linke Seite']].map(([k,t,f])=>({k,t,f,d:w[k]-dm-P[k]+h(k)})).sort((a,b)=>a.d-b.d)[0];
+  if(-ab.d>=G.abwehr)c.push({k:'abwehr',s:-1,m:-ab.d,t:`anfällig ${ab.t}`,f:ab.f});
+  const tw=w.TW-(am+dm)/2-P.TW+h('TW');if(Math.abs(tw)>=G.torwart)c.push({k:'torwart',s:tw>0?1:-1,m:Math.abs(tw),t:tw>0?'starker Torwart':'wackliger Torwart'});
+  const kb=z('kopfballstark')-z('kopfballschwach')+h('kb')/2;if(kb>=G.kopfball[0])c.push({k:'kopfball',s:1,m:kb*G.jeSpieler,t:'kopfballstark'});else if(-kb>=G.kopfball[1])c.push({k:'kopfball',s:-1,m:-kb*G.jeSpieler,t:'schwach bei Kopfbällen'});
+  const st=z('flankengeber')+z('freistoss')+h('st')/2;if(st>=G.standards)c.push({k:'standards',s:1,m:st*G.jeSpieler*0.75,t:'gefährlich bei Standards'});
+  const te=z('schnell')+h('te')/2,la=z('langsam')+h('la')/2;if(te>=G.tempo[0])c.push({k:'tempo',s:1,m:te*G.jeSpieler*0.75,t:'schnell im Umschalten'});else if(la>=G.tempo[1])c.push({k:'tempo',s:-1,m:la*G.jeSpieler,t:'langsam, anfällig für Konter'});
+  return{quelle:vid?'video':'scout',q,n,liste:c.sort((a,b)=>b.m-a.m).slice(0,n)};}
 // Seite eines Spiels: dein Gegner stellt vielleicht um (K44 §3). Nur in Pflichtspielen gegen dich, nur für Computer-Vereine.
 function seiteKi(tid,oid,home,neutral,kader,o){const t=tid<1000?S.teams[tid]:null,gg=t&&!o.test&&oid===S.my&&tid!==S.my,u=gg?kiUmstellen(t,o.wb||'liga'):null,b=gg?gegnerBesonderes(tid,S.tag):null;
   if(b&&b.wahr&&b.art==='erkaeltet')kader=(kader||squad(tid)).filter(p=>p.id!==b.p.id); /* erkältet: fällt aus */

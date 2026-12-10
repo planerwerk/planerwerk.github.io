@@ -1459,7 +1459,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .gi-form-bild svg{width:90px;height:auto}
 .gi-wort{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-weight:800;font-size:12px}
 .gi-wort.sicher{background:#e3f3e9;color:var(--good)}.gi-wort.vermutlich{background:#fff4d6;color:#7a5600}.gi-wort.offen{background:#fde8e6;color:var(--bad)}
-.gi-bes{grid-column:1/-1}.gi-bes p{margin:0 0 0 8px;align-self:center}
+.gi-bes,.gi-voll{grid-column:1/-1}.gi-sw{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gi-sw li{display:flex;gap:8px;align-items:baseline;font-weight:700}.gi-sw i{font-style:normal;font-size:13px}.gi-sw .plus i{color:var(--bad)}.gi-sw .minus i{color:var(--good)}.gi-bes p{margin:0 0 0 8px;align-self:center}
 .vt-liste{margin:4px 0 8px;padding-left:18px}.vt-liste li{margin:2px 0}
 /* Windows „Animationen anzeigen: aus“: alle übrigen Bewegungen kurz und einmalig, auch die ohne eigene Regel (10.12.2026). Kein Skript wartet auf animationend oder transitionend. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

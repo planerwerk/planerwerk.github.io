@@ -41,4 +41,24 @@ pruef(ausN>0&&ausFalsch===0,'Gemeldete Ausfälle stehen nie in der Startelf',`${
   pruef(sc.st>0.25&&sc.st<0.55,'Etwa 40 % der Meldungen sind Streit zweier Spieler',pz(sc.st));
   pruef(ze.w>=0.5&&ze.w<=0.7,'Zeitungsgerüchte sind in 50 bis 70 % wahr',pz(ze.w));
   pruef(sc.w>=0.7&&sc.w<=0.9,'Meldungen des Scouts sind in 70 bis 90 % wahr',pz(sc.w));}
+// 5. Stärken und Schwächen (K44 §4.4): nur mit Videoanalyst oder Scout, höchstens drei (Analyst ab Qualität 10), sonst zwei; Rauschen je nach Qualität
+{const {W,F}=neueWelt();F.buildWorld(44);const S=W.S;S.my=6;const ids=S.teams.filter(t=>t.lg===S.teams[6].lg&&t.id!==6).map(t=>t.id);
+  const liste=()=>ids.map(o=>W.ev(`(()=>{const x=gegnerStaerken(${o},null);return x&&{n:x.n,q:x.quelle,l:x.liste.map(i=>i.t)}})()`));
+  const vq=q=>W.ev(`stabVon(S.my,'video').forEach(x=>{x.q=${q};x.streitBis=0;})`);
+  W.ev("S.stab=S.stab.filter(x=>!(x.team===S.my&&x.r==='video'))");
+  if(W.ev("!stabVon(S.my,'video').length&&!meineScouts().length"))pruef(false,'Ausgangslage: Verein 6 hat Scouts');
+  const sc=liste();pruef(sc.every(x=>x&&x.q==='scout'&&x.n===2&&x.l.length<=2),'Nur Scout: höchstens zwei Punkte');
+  W.ev("S.stab=S.stab.filter(x=>!(x.team===S.my&&x.r==='scout'))");const oh=liste();
+  pruef(oh.every(x=>x==null),'Ohne Videoanalyst und Scout: keine Analyse');
+  W.ev("S.stab.push({id:999901,team:S.my,r:'video',q:20,n:'Test Analyst'});stabGeaendert()");const v20=liste();
+  pruef(v20.every(x=>x&&x.q==='video'&&x.n===3&&x.l.length<=3),'Videoanalyst (Qualität 20): höchstens drei Punkte');
+  const arten=new Set(v20.flatMap(x=>x.l)),leer=v20.filter(x=>!x.l.length).length;
+  pruef(arten.size>=6,'Abwechslung: mindestens sechs verschiedene Hinweise in der Liga',arten.size);
+  pruef(leer<=ids.length*0.2,'Höchstens jeder fünfte Gegner ohne Auffälligkeiten',`${leer} von ${ids.length}`);
+  pruef(JSON.stringify(liste())===JSON.stringify(v20),'Gleicher Tag, gleicher Gegner: gleiche Analyse (ohne Zufallsstrom)');
+  W.ev("REGELN.gegnerinfo.staerken.rauschen=0");const ex=liste();W.ev("REGELN.gegnerinfo.staerken.rauschen=3");
+  pruef(JSON.stringify(ex)===JSON.stringify(v20),'Qualität 20: kein Rauschen');
+  vq(1);const v1=liste(),ab=v1.reduce((k,x,i)=>k+x.l.filter(t=>!ex[i].l.includes(t)).length,0),alle=v1.reduce((k,x)=>k+x.l.length,0);
+  pruef(v1.every(x=>x.n===2),'Videoanalyst unter Qualität 10: zwei Punkte');
+  pruef(alle&&ab/alle<=0.35,'Qualität 1: höchstens ein Drittel der Punkte weicht vom genauen Bild ab',`${ab} von ${alle}`);}
 console.log(`PROBLEME (${fehler})`);process.exitCode=fehler?1:0;
