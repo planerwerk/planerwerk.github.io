@@ -7,7 +7,7 @@ let OV_VON=null,OV_ALT=null; /* OV_ALT: Ursprung eines eben geschlossenen Fenste
 function aktionsListe(oc,w){const r=w||(typeof document!=='undefined'?document:null);return oc&&r&&r.querySelectorAll?[...r.querySelectorAll('[onclick]')].filter(x=>x.getAttribute('onclick')===oc):[];}
 function aktionsNr(el,w){const oc=el&&el.getAttribute?el.getAttribute('onclick'):'';return oc?Math.max(0,aktionsListe(oc,w).indexOf(el)):0;}
 // Kam der Klick von der Tastatur (Enter oder Leertaste) aus einer Tabellenzeile? Dann bleibt der Fokus in der Liste (Prüfung IX4)
-function perTaste(){const e=typeof window!=='undefined'&&window.event,a=typeof document!=='undefined'&&document.activeElement;return!!(e&&e.type==='click'&&e.detail===0&&a&&a.closest&&a.closest('tr.click'));}
+function perTaste(){const e=typeof window!=='undefined'&&window.event,a=typeof document!=='undefined'&&document.activeElement,z=e&&e.type==='click'&&e.detail===0&&a&&a.closest?a.closest('tr.click'):null;return!!(z&&e.target&&e.target.closest&&e.target.closest('tr.click')===z);} /* nur wenn der Klick die Zeile mit dem Fokus traf (Prüfung IY2) */
 function ovVonMerken(){if(typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body&&ovEl.contains&&!ovEl.contains(a))OV_VON={el:a,id:a.id||'',oc:(a.getAttribute&&a.getAttribute('onclick'))||'',on:aktionsNr(a)};else if(!ovEl.innerHTML)OV_VON=OV_ALT;}
 function fokusZurueck(v){if(!v||ovEl.innerHTML||typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body)return;
   const el=v.el&&v.el.isConnected?v.el:(v.id&&document.getElementById(v.id))||(v.oc?(l=>l[v.on||0]||l[0])(aktionsListe(v.oc)):null);
@@ -350,9 +350,13 @@ const einstLesen=(k,ok,std)=>{try{const v=localStorage.getItem(k);return v!=null
 function themaLesen(){const D=REGELN.darstellung;return einstLesen(D.schluessel,v=>!!D.themen[v],D.standard);}
 function schriftLesen(){const D=REGELN.darstellung.schrift;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
 // Welche Größen passen in diesem Fenster nicht mehr auf eine Seite? Nur in der Windows-App, dort ändert der Zoom die Breite, nach der sich die Anordnung richtet (10.12.2026)
-function groesseHinweis(){const D=REGELN.darstellung.groesse,P=D.passt,A=typeof window!=='undefined'&&window.flutlichtApp;if(!P||!A||typeof A.zoom!=='function'||typeof innerWidth==='undefined')return'';
-  const f=groesseLesen()/100,b=innerWidth*f,h=innerHeight*f,zu=g=>b*100/g<P.breite||h*100/g<P.hoehe;if(zu(100))return'';const l=D.stufen.filter(zu);
-  return l.length?`<p class="dim" data-bleibt style="margin:4px 0 0">Mit ${l.map(g=>g+' %').join(' und ')} passt in diesem Fenster nicht mehr alles auf eine Seite, dann wird gerollt.</p>`:'';}
+// Gerechnet wird mit dem wirklich gesetzten Zoom (auch Strg+Plus) und erst nach dem Zoomwechsel: der kommt mit einem resize, vorher sind innerWidth und Stufe nicht zueinander passend (Prüfung IY1)
+function groesseHinweis(){const D=REGELN.darstellung.groesse,P=D.passt,A=typeof window!=='undefined'&&window.flutlichtApp,leer='<p id="gr-hinweis" data-bleibt hidden></p>';if(!P||!A||typeof A.zoom!=='function'||typeof innerWidth==='undefined'||groesseHinweis.warte)return leer;
+  let f=groesseLesen()/100;try{if(typeof A.zoomJetzt==='function'){const z=+A.zoomJetzt();if(z>0)f=z;}}catch(e){}
+  const b=innerWidth*f,h=innerHeight*f,zu=g=>b*100/g<P.breite||h*100/g<P.hoehe;if(zu(100))return leer;const l=D.stufen.filter(zu);
+  return l.length?`<p id="gr-hinweis" class="dim" data-bleibt style="margin:4px 0 0">Mit ${l.map(g=>g+' %').join(' und ')} passt in diesem Fenster nicht mehr alles auf eine Seite, dann wird gerollt.</p>`:leer;}
+function groesseHinweisNeu(){groesseHinweis.warte=false;const p=typeof document!=='undefined'&&document.getElementById&&document.getElementById('gr-hinweis');if(p)p.outerHTML=groesseHinweis();}
+if(typeof addEventListener==='function')addEventListener('resize',groesseHinweisNeu); /* Zoomwechsel und Fenstergröße */
 function groesseLesen(){const D=REGELN.darstellung.groesse;return +einstLesen(D.schluessel,v=>D.stufen.includes(+v),D.standard);}
 function themaAnwenden(){if(typeof document==='undefined')return;const r=document.documentElement,g=groesseLesen();r.removeAttribute('data-thema');
   if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');const A=typeof window!=='undefined'&&window.flutlichtApp; /* in der Windows-App echter Seitenzoom, dann gelten auch die Umbrüche für schmale Fenster (Prüfung HJ10) */
@@ -363,7 +367,7 @@ function ansichtLesen(){const D=REGELN.darstellung.ansicht;return einstLesen(D.s
 function ansichtSetzen(v){if(!REGELN.darstellung.ansicht.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.ansicht.schluessel,v);}catch(e){}if(S)render();}
 function kachelbildLesen(){const D=REGELN.darstellung.kachelbild;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Kacheln mit Bild oder Zeichnung (W5e13)
 function kachelbildSetzen(v){if(!REGELN.darstellung.kachelbild.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.kachelbild.schluessel,v);}catch(e){}if(S)render();}
-function groesseSetzen(v){if(!REGELN.darstellung.groesse.stufen.includes(+v))return;try{localStorage.setItem(REGELN.darstellung.groesse.schluessel,String(+v));}catch(e){}themaAnwenden();}
+function groesseSetzen(v){if(!REGELN.darstellung.groesse.stufen.includes(+v))return;if(+v!==groesseLesen()){groesseHinweis.warte=true;setTimeout(()=>{if(groesseHinweis.warte)groesseHinweisNeu();},800);}try{localStorage.setItem(REGELN.darstellung.groesse.schluessel,String(+v));}catch(e){}themaAnwenden();}
 
 // ---------- Eigene Wappen (K39 §3.1, W5e2): Echte Wappen liefert das Spiel nicht mit (Urheber- und Markenrecht). Wer sie will, lädt Bilder selbst. ----------
 // Dateiname ohne Endung = Kürzel des Vereins (etwa FCK.png, Groß- und Kleinschreibung egal). Die Bilder werden auf REGELN.darstellung.wappenPx verkleinert
