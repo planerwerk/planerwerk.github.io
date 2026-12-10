@@ -165,7 +165,8 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
      await pg.click('.ovb button:text-is("Zum Abpfiff")',{timeout:4000});}
    await pg.waitForSelector('#cf-next, #lv-weiter',{timeout:6000});const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spiel: '+sc);
    if(await pg.$('#lv-weiter'))await pg.click('#lv-weiter');
-   const bad=await pg.evaluate(u=>{const m=new Map(u.map(x=>[x[0],x]));return LAST.list.flatMap(r=>{const w=wbVon(r);return[...r.xi.flat(),...(r.ein||[]).flat()].filter(id=>{const x=m.get(id),p=PIX.get(id);return x&&((x[1]&&!(p&&p.spritzeAm===LAST.tag))||(w==='liga'?x[2]:w==='eu'?x[4]:x[3]));});}).length;},unav);if(bad)note(tag,bad+' gesperrte/verletzte Spieler eingesetzt');
+   const bad=await pg.evaluate(u=>{const m=new Map(u.map(x=>[x[0],x]));return LAST.list.flatMap(r=>{const w=wbVon(r);return[...r.xi.flat(),...(r.ein||[]).flat()].filter(id=>{const x=m.get(id),p=PIX.get(id);return x&&((x[1]&&!(p&&p.spritzeAm===LAST.tag))||(w==='liga'?x[2]:w==='eu'?x[4]:x[3]));}).map(id=>{const x=m.get(id),p=PIX.get(id); /* T46.1: genug für die Suche, falls es wieder vorkommt */
+     return`${p?p.n:id} (${p?tn(p.team):'?'}, ${r.rel?'Relegation':r.supercup?'Supercup':w}, ${tn(r.h)}–${tn(r.a)}, ${x[1]?'verletzt '+(p?p.inj:''):'gesperrt'}${(r.ein||[]).flat().includes(id)?', eingewechselt':''}${r.h===S.my||r.a===S.my?', eigenes Spiel':''})`;});});},unav);if(bad.length)note(tag,bad.length+' gesperrte/verletzte Spieler eingesetzt: '+bad.join('; '));
    if(await pg.$('#cf-next'))await pg.click('#cf-next');continue;}
   if(ov.includes('Entlassen!')){actlog.push(tag+' ENTLASSEN – nehme Job');await pg.click('.ovb .opt');continue;}
   if(ov.includes('Saisonbilanz')){const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Bilanz: '+sc);
