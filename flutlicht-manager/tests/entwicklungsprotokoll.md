@@ -390,6 +390,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Rückfragen nach K35e R1:** „Doch nicht“ links statt „Abbrechen“ (Laden, Neues Spiel, Rücktritt). „Laden und ersetzen“ und „Weiter in die Sommerpause“ als gelber Hauptknopf rechts. „Weiter ▶“ mit Pfeil wie überall. `tests/ui-sicherung.js` nennt den Knopf jetzt „Doch nicht“, klickt aber weiter `#laden-nein`.
   - **Gemessen bei 1280×720:** jedes Ereignis einer Saison bei FCB, RWE und KSV und die zweite Saison bei FCB. Keines rollt.
   - **Prüfung IR, 4 Funde, alle behoben:** Ausklapplisten in der 3. Spalte, Lernstufen-Tabelle in den Einstellungen, Vereinsnamen mit `title`, Fokus in der Saisonbilanz.
+  - **Weitere Fenster passen jetzt bei 1280×720:**
+    - Menü „Spielstand“ in der App: die Karten nebeneinander, 549 statt 749 px.
+    - „Vereinslose Mitarbeiter“: nach Rollen in drei Spalten, je Rolle die besten drei. „alle N ›“ öffnet die Rolle, „◀ Alle Rollen“ führt zurück. 654 statt 2918 px.
+    - „Was die Rollen tun“: ohne Querrollen.
+    - Karriere-Abschluss: das Haus neben den Angaben, 623 statt 915 px. Der Fokus auf „Weitermachen“ rollt nicht mehr ans Ende.
+  - **Gemessen und ohne Rollen:** Gegnerbericht, Spielersuche, Sponsorentag, alle Bauanträge, Zuhause, Stab-Markt je Rolle, Erinnerungen, Jobangebote, Werbeverhandlung je Fläche, Nachwuchsspieler.
+  - **Bewusst gelassen:** Die Spielerkarte (eigen 1153 px, fremd 1214 px) bleibt rollbar. Beim fremden Spieler ist allein das Transferangebot 1034 px hoch. Kürzer ginge es nur durch Zerteilen oder Zuklappen des wichtigsten Formulars.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
