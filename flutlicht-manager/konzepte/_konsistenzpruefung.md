@@ -4213,5 +4213,6 @@ In Ordnung:
   - Tabelle und Stab sind etwas enger.
   - Fenster: Rahmen schmaler, Ereignisse oben, Pokal-Auslosung und Lizenzkarten enger.
     - Tabellen in Fenstern sind enger.
-    - Bei 1113×626 rollen innen nur noch Werbung (+22), Lizenz Stufe 2 (+39) und die Einstellungen.
+    - Das Lizenz-Fenster passt in Stufe 1 bis 4.
+    - Bei 1113×626 rollen innen nur noch Werbung (+22), die Einstellungen und 3 Nebenquests zugleich in Stufe 2.
     - Diese Fenster rollen nur innen, die Seite nicht.

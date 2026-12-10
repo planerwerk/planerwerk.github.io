@@ -427,7 +427,8 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Fenster bei 1280×720 mit 115 %** (innen 1113×626): Bis 650 px Höhe haben Fenster einen schmaleren Rahmen. Ereignisse stehen oben, Pokal-Auslosung und Lizenzkarten sind enger.
     - Jetzt passen: Menü, Suche, Berater, Kartenverkauf, Pokal-Auslosung, Lizenz Stufe 3.
     - Tabellen in Fenstern haben dort engere Zeilen (1.2). Damit passen auch Stab-Rollen, Monate und Prognose und alle 15 gemessenen seltenen Fenster.
-    - Weiter innen rollen: Werbung (+22), Lizenz Stufe 2 (+39) und die Einstellungen.
+    - Das Lizenz-Fenster ist dort noch enger (Belohnungen, Schritte, leere Nebenquests). Stufe 1 bis 4 passen.
+    - Weiter innen rollen: Werbung (+22) und die Einstellungen; 3 Nebenquests zugleich in Stufe 2 (+92, bei 1256×720 +69).
   - **Prüfung IX behoben** (Abschnitt IX in `konzepte/_konsistenzpruefung.md`):
     - Die Transferliste hat keine doppelten Tab-Halte mehr.
     - In Kader und Transfers bleibt der Fokus mit der Tastatur in der Liste.
