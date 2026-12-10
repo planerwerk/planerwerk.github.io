@@ -117,6 +117,9 @@ function gegnerStaerken(o,e){const G=REGELN.gegnerinfo.staerken,vid=stabVon(S.my
   const st=z('flankengeber')+z('freistoss')+h('st')/2;if(st>=G.standards)c.push({k:'standards',s:1,m:st*G.jeSpieler*0.75,t:'gefährlich bei Standards'});
   const te=z('schnell')+h('te')/2,la=z('langsam')+h('la')/2;if(te>=G.tempo[0])c.push({k:'tempo',s:1,m:te*G.jeSpieler*0.75,t:'schnell im Umschalten'});else if(la>=G.tempo[1])c.push({k:'tempo',s:-1,m:la*G.jeSpieler,t:'langsam, anfällig für Konter'});
   return{quelle:vid?'video':'scout',q,n,liste:c.sort((a,b)=>b.m-a.m).slice(0,n)};}
+// Kurzfassung für den Vorbericht: eine Zeile mit den Punkten der Analyse (nur gegen Vereine mit Kader, nur mit Videoanalyst oder Scout)
+function gegnerStaerkenText(o,e){if(o==null||o>=1000||!S.teams[o])return'';const sw=gegnerStaerken(o,e);if(!sw||!sw.liste.length)return'';
+  return` <span class="gi-sw-zeile">${sw.quelle==='video'?'Videoanalyse':'Scout'}: ${sw.liste.map(x=>`<b class="${x.s>0?'plus':'minus'}"><i aria-hidden="true">${x.s>0?'▲':'▼'}</i> ${esc(x.t)}</b>`).join(' · ')}.</span>`;}
 // Seite eines Spiels: dein Gegner stellt vielleicht um (K44 §3). Nur in Pflichtspielen gegen dich, nur für Computer-Vereine.
 function seiteKi(tid,oid,home,neutral,kader,o){const t=tid<1000?S.teams[tid]:null,gg=t&&!o.test&&oid===S.my&&tid!==S.my,u=gg?kiUmstellen(t,o.wb||'liga'):null,b=gg?gegnerBesonderes(tid,S.tag):null;
   if(b&&b.wahr&&b.art==='erkaeltet')kader=(kader||squad(tid)).filter(p=>p.id!==b.p.id); /* erkältet: fällt aus */
