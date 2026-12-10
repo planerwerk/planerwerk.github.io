@@ -20,6 +20,8 @@ function welt(lernstufen){const {W,F}=neueWelt();let ovHtml='';F.ov=h=>{ovHtml=h
 function rundgang(name,{W,F,ov}){
   pruefe(`${name}: Vereinsschild`,()=>F.hdr());
   for(const k of Object.keys(W.ev('V')))pruefe(`${name}: Ansicht ${k}`,()=>{W.ev(`TAB='${k}'`);return W.ev(`V['${k}']()`)+(k==='buero'?'':F.ansichtKopf());});
+  {const GLEICH_OK={testspiele:'Testspiele, Sommerpause und Lager sind eigene Termine auf der Trainingsseite',europa:'eigener Wettbewerb, nur sichtbar mit Europapokal, auf der Pokalseite unter dem DFB-Pokal'},K=W.ev('kwKacheln()'),seite={}; /* doppelte Kacheln (Test 5 N141): zwei Kacheln für dieselbe Seite nur mit Grund */
+    K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));
   pruefe(`${name}: Büro als Szene`,()=>F.bueroSzene());pruefe(`${name}: Trainerkarte`,()=>F.trainerKarte());
   pruefe(`${name}: Spielstand`,()=>{F.menu();return ov();});pruefe(`${name}: Einstellungen`,()=>{F.menu('einst');return ov();});
@@ -68,9 +70,9 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(/class="aw
   pruefe('Spielerkarte mit echten Daten',()=>{F.openP(sv.id);const h=a.ov();if(!/Geboren/.test(h)||!/1,86 m/.test(h)||!/Im Verein seit/.test(h))melde('Echte Daten: Spielerkarte','Geburtsdatum, Größe oder „im Verein seit“ fehlt');return h;});}
 tage(a,TAGE);rundgang(`Nach ${TAGE} Tagen`,a);
 const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
-// Schlösser: Mit Lernstufen am Anfang sind Training, Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie
+// Schlösser: Mit Lernstufen am Anfang sind Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie. Training ist seit Test 5 (N153) ab der ersten Stufe offen (Trainingsvorlage).
 {const {W}=b,K=W.ev('kwKacheln()'),zu=id=>W.ev('kwSperre')(K.find(k=>k.id===id));
-  const soll={training:2,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
+  const soll={training:0,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
 console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);
 if(CI)console.log(`::notice title=Rauchtest Oberfläche::${n} Prüfungen, ${probleme.length} Probleme`); // Zusammenfassung immer als Anmerkung, damit man sieht, dass er gelaufen ist
 process.exit(probleme.length?1:0);

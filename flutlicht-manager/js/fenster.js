@@ -82,6 +82,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl.querySelector(
 const PK_IC={sp:'<path d="M7 4l-4 3 2 3 2-1v11h10V9l2 1 2-3-4-3h-3q-1 2-3 0z"/>',t:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',v:'<path d="M4 17h9l7-7M15 10h5v5"/>',
   ge:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#f5c400;stroke:#8a6d00"/>',ro:'<rect x="7" y="4" width="10" height="16" rx="1.5" style="fill:#d23a3a;stroke:#7a1d1d"/>',min:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'};
 const pkIc=(k,titel)=>`<svg class="pk-ic" viewBox="0 0 24 24" role="img" aria-label="${titel}"><title>${titel}</title>${PK_IC[k]}</svg>`;
+// Sprachstand als Stufe des Europäischen Referenzrahmens statt Zahl bis 100 (Test 5 N149)
+// Muttersprache mit Flagge (Test 5 N149): Name und Land für die Flagge je Sprachkürzel aus daten/nationen.js
+const SPRACHE={es:['Spanisch','ES'],fr:['Französisch','FR'],en:['Englisch','GB'],pt:['Portugiesisch','PT'],ar:['Arabisch','SA'],nl:['Niederländisch','NL'],de:['Deutsch','DE'],bks:['Bosnisch, Kroatisch, Serbisch','HR'],it:['Italienisch','IT'],ja:['Japanisch','JP'],no:['Norwegisch','NO'],da:['Dänisch','DK'],fa:['Persisch','IR'],tr:['Türkisch','TR'],ko:['Koreanisch','KR'],sv:['Schwedisch','SE'],ru:['Russisch','RU'],uk:['Ukrainisch','UA'],pl:['Polnisch','PL'],hu:['Ungarisch','HU'],el:['Griechisch','GR'],sk:['Slowakisch','SK'],cs:['Tschechisch','CZ'],sl:['Slowenisch','SI'],ro:['Rumänisch','RO'],uz:['Usbekisch','UZ'],sq:['Albanisch','AL'],mk:['Mazedonisch','MK'],is:['Isländisch','IS'],ka:['Georgisch','GE'],fi:['Finnisch','FI'],he:['Hebräisch','IL'],bg:['Bulgarisch','BG'],th:['Thai','TH'],zh:['Chinesisch','CN'],vi:['Vietnamesisch','VN'],tg:['Tadschikisch','TJ'],ky:['Kirgisisch','KG'],hy:['Armenisch','AM'],et:['Estnisch','EE'],az:['Aserbaidschanisch','AZ'],lv:['Lettisch','LV'],am:['Amharisch','ET'],lt:['Litauisch','LT'],id:['Indonesisch','ID']};
+const flaggeLand=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'';
+const mutterSprache=p=>{const n=nation(p.nat),x=n&&SPRACHE[n.sprache];return x?{name:x[0],flagge:flaggeLand(x[1])}:null;};
+const gerStufe=w=>w<15?'kaum':w<30?'A1':w<45?'A2':w<60?'B1':w<75?'B2':w<90?'C1':'C2';
 function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${art?' '+art:''}"${titel?` title="${esc(titel)}"`:''}>${esc(txt)}</span>`,l=[],kt=p.kt||{},G=RD.gelbsperre||{};
   if(p.inj>0)l.push(c(`${p.vl&&p.vl.art==='krankheit'?'Krank':'Verletzt'}: ${verletzungText(p)||p.inj+' Tage'}`,'bad'));
   const sp=sperrText(p);if(sp)l.push(c(sp.replace(/^gesperrt \(/,'Gesperrt: ').replace(/\)$/,''),'bad'));
@@ -91,14 +97,15 @@ function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${ar
   l.push(c(`Selbstvertrauen ${svWort(p.sv)}`,p.sv>=1?'good':p.sv<=-1?'warn':'','Selbstvertrauen wächst mit guten Spielen und sinkt mit Fehlern und Pfiffen.'));
   if(!mine&&p.ww>=3)l.push(c('will weg','warn','Er hat offiziell um seinen Wechsel gebeten.'));
   if(p.int!=null)l.push(c(`Integration ${Math.round(p.int)} %`,p.int<50?'warn':'','Wie gut er sich im Verein eingelebt hat.'));
-  if(deutschVon(p)<100)l.push(c(`Deutsch ${Math.round(deutschVon(p))}`,'','Seine Deutschkenntnisse, sie helfen beim Einleben.'));
+  {const m=mutterSprache(p);if(m)l.push(c(`${m.flagge} ${m.name}`,'',`Muttersprache: ${m.name}`));}
+  if(deutschVon(p)<100)l.push(c(`Deutsch ${gerStufe(deutschVon(p))}`,'','Seine Deutschkenntnisse nach dem Europäischen Referenzrahmen (A1 Anfänger bis C2 fast wie Muttersprache). Sie helfen beim Einleben.')); /* Stufe statt Zahl (Test 5 N149) */
   l.push(c(`Berater: ${beraterText(p)}`));if(p.lastG)l.push(c(`Letzte Note ${p.lastG.toFixed(1).replace('.',',')}`));
   if((p.vh||[]).length){const n=p.vh.filter(x=>x.art!=='krankheit').length;if(n)l.push(c(`${n} ${n===1?'Verletzung':'Verletzungen'} in 2 Jahren`,n>=3?'warn':''));}
   return l.join('');}
 function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.fp]||p.pos,fuss=hatMk(p,'beidfuessig')&&RP.merkmaleWirksam.includes('beidfuessig')?'beidfüßig':p.fuss==='L'?'Linksfuß':'Rechtsfuß';
   const zeile=[esc(natName(p)),`${p.age} Jahre`,p.cm?(p.cm/100).toFixed(2).replace('.',',')+' m':'',fuss].filter(Boolean).join(' · '),seit=p.imV&&p.team>=0&&p.team===p.imVT&&p.seit==null?` · seit ${String(p.imV).slice(0,4)}`:'';
   return`<div class="pkopf"><div class="pk-bild">${gesicht(p,96)}</div>
-    <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2></div>
+    <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2>${p.team>=0&&S.teams[p.team]&&S.teams[p.team].kap===p.id?'<span class="pk-kap" title="Kapitän der Mannschaft">Ⓒ Kapitän</span>':''}</div>
       <p class="pk-zeile">${esc(pos)} · ${zeile}${jung?` · <span class="sterne" title="Geschätztes Talent: so weit kann er sich noch entwickeln">${stars(p)}</span>`:''}</p>
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
@@ -110,10 +117,10 @@ function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=st
   return`<div class="card band g-spiel"><h3>Leistung ${stSaison(S.season)}</h3><div class="tw"><table class="pk-leist"><thead><tr><th scope="col">Wettbewerb</th><th class="num" scope="col">${pkIc('sp','Spiele')}</th><th class="num" scope="col">${pkIc('t','Tore')}</th><th class="num" scope="col">${pkIc('v','Vorlagen')}</th><th class="num" scope="col">${pkIc('ge','Gelbe Karten')}</th><th class="num" scope="col">${pkIc('ro','Rote Karten')}</th><th class="num" scope="col">${pkIc('min','Minuten')}</th></tr></thead>
     <tbody>${z('Liga',liga)}${pok[0]||pok[3]?z('DFB-Pokal',pok):''}</tbody><tfoot>${z('Gesamt',sum)}</tfoot></table></div>
     <p class="dim">${a.sp||a.ps?`Seit Spielbeginn ${a.sp} Ligaspiele, ${a.t} Tore, ${a.v} Vorlagen, Notenschnitt ${stNote(a.n)}.`:'Noch kein Pflichtspiel'}</p></div>`;}
-// Fähigkeiten und Zustand eigener Spieler (N14): schmale Balken dicht untereinander, Farbe nach Höhe, der Satz dazu im Hinweis
+// Fähigkeiten und Fitness eigener Spieler (N14): schmale Balken dicht untereinander, Farbe nach Höhe, der Satz dazu im Hinweis
 function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art,titel,anz)=>`<div class="mb" title="${esc(titel)}"><span class="mb-l">${lbl}</span><span class="mb-bar"><i class="${art}" style="width:${Math.max(3,Math.min(100,w/max*100)).toFixed(0)}%"></i></span><b>${anz}</b></div>`;
   const fit=Math.round(p.fit),ko=Math.round(p.ko),sp=Math.round(p.sp),lq=p.team>=0?Math.round(lastQuote(p)*100)/100:null,kd=kad?Math.round(kad):null;
-  return`<div class="card band g-mannschaft"><h3>Fähigkeiten und Zustand</h3><div class="mbs">
+  return`<div class="card band g-mannschaft"><h3>Fähigkeiten und Fitness</h3><div class="mbs">
     ${zeile('Stärke',s,99,kd==null?'':s>=kd?'good':s>=kd-5?'warn':'bad',`Stärke ${s} von 99${kd!=null?`, der Schnitt der besten 14 im Kader liegt bei ${kd}`:''}.`,s)}
     ${zeile('Form',p.form,20,p.form>=RP.form.mitte+2?'good':p.form<=RP.form.mitte-2?'bad':'warn','Form: Leistung gegenüber der Erwartung, Mitte ist 10. Gute Form beschleunigt die Entwicklung.',String(Math.round(p.form)))}
     ${zeile('Frische',fit,100,fit>=85?'good':fit>=70?'warn':'bad','Frische wirkt direkt auf die Stärke im Spiel. Unter 70 % fehlt spürbar Kraft.',fit+' %')}
@@ -234,7 +241,7 @@ function menu(teil){if(teil==='einst'){einstellungen();return;}let j='',size='';
   <div class="card"><h3>Spielstand sichern (${size})</h3><div class="row" style="margin-bottom:8px"><button onclick="saveDatei()">Als Datei sichern</button><button onclick="dateiWaehlen()">Datei laden</button>${dateiFeld()}</div><p class="dim">Oder als Text-Code zum Kopieren:</p><textarea id="exp" readonly aria-label="Spielstand als Text zum Kopieren">${esc(j)}</textarea><div class="row" style="margin-top:8px"><button onclick="copyExp()">Code kopieren</button></div></div>
   <div class="card"><h3>Spielstand-Code laden</h3><textarea id="imp" placeholder="Code hier einfügen"></textarea><div class="row" style="margin-top:8px"><button onclick="importSave()">Laden</button></div></div>
   ${S.hist.length?`<div class="card"><h3>Deine Karriere</h3>${S.hist.map(h=>`<p>${h.s}/${(h.s+1)%100}: ${esc(h.team)}, ${h.lg}. Liga, Platz ${h.pos} ${h.ok?'✓':''}</p>`).join('')}</div>`:''}
-  <p class="dim">Flutlicht Manager ${esc(REGELN.spielversion||'')} · Schwierigkeit: ${stufe().name}${S.mitw?' (mitwachsend: reagiert leicht auf deinen Erfolg)':''} · Startwert für den Zufall (Seed): ${S.seed} · Spielstand-Version ${S.v}</p>
+  <p class="dim">Flutlicht Manager ${esc(REGELN.spielversion||'')} · Schwierigkeit: ${stufe().name}${S.mitw?' (mitwachsend)':''} · Startwert für den Zufall (Seed): ${S.seed} · Spielstand-Version ${S.v}</p>
   <div class="row"><button onclick="fehlerberichtKopieren()" title="Version, Seed, Datum und Ansicht zum Einfügen in eine Fehlermeldung">Angaben für eine Fehlermeldung kopieren</button><button onclick="confirmNew()">Neues Spiel beginnen</button></div>
   <textarea id="fehlerbericht" readonly hidden aria-label="Angaben für eine Fehlermeldung">${esc(fehlerberichtText())}</textarea>`);}
 // Einstellungen (Zahnrad oben rechts): Schrift, Größe und Animationen gelten je Gerät; Erinnerungen, Meldungsdichte und neue Regeln gehören zum Spielstand
@@ -254,7 +261,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
     <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}
     <p class="dim" style="margin-top:12px">Kurze Animationen bei Toren und großen Momenten (aus, wenn dein Gerät „weniger Bewegung“ will):</p><div class="form">${Object.entries(D.sequenzen.stufen).map(([k,l])=>`<label class="pick"><input type="radio" name="sequenzen" ${sequenzStufe()===k?'checked':''} onchange="sequenzSetzen('${k}')"> ${esc(l)}</label>`).join('')}</div></div>
   ${S?`<div class="card"><h3>Tour mit dem Co-Trainer</h3><p class="dim">Er zeigt dir Kader, Aufstellung, Sponsor und „Weiter“. Du klickst selbst.</p><button type="button" onclick="tourStarten()">Tour starten</button></div>`:''}
-  ${klangKarte()}${S?eigeneWappenKarte():''}
+  ${klangKarte()}${S?liveAnhaltenKarte():''}${S?eigeneWappenKarte():''}
   ${S?`<div class="card"><h3>Erinnerungen vor „Weiter“</h3><p class="dim" data-falten>Sie erscheinen nur, wenn wirklich etwas offen ist.</p><div class="form">${Object.entries(RK.erinnerungen).map(([k,l])=>`<label class="pick"><input type="checkbox" ${erinnerungAn(k)?'checked':''} onchange="erinnerungAus('${k}',!this.checked)"> ${l}</label>`).join('')}</div></div>
   <div class="card"><h3>Meldungsdichte</h3><p class="dim">Wie oft dich Ereigniskarten mit einer Entscheidung anhalten. Was darüber hinausgeht, entscheidet der Co-Trainer, die Karten selbst kommen gleich oft (K30).</p><div class="form">${Object.entries(RKT.dichte.stufen).map(([k,o])=>`<label class="pick"><input type="radio" name="dichte" ${kartenDichteStufe()===k?'checked':''} onchange="kartenDichteSetzen('${k}')"> ${esc(o.name)}</label>`).join('')}</div></div>
   <div class="card"><h3>Neue Regeln ausprobieren</h3><p class="dim">Diese Regeln sind fertig, aber noch nicht vermessen. Sie gelten für alle Vereine und nur in diesem Spielstand. Du kannst sie jederzeit wieder ausschalten.</p><div class="form">${(REGELN.experimente||[]).map(x=>`<label class="pick"><input type="checkbox" ${experimentAn(x.k)?'checked':''} onchange="experimentSetzen('${x.k}',this.checked)"> <b>${esc(x.name)}</b> <span class="dim">${esc(x.text)}</span></label>`).join('')}</div></div>
@@ -288,7 +295,7 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
   <div class="row">${S?'<button onclick="saveDatei()">Erst den aktuellen Stand als Datei sichern</button>':''}<button id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button><button id="laden-nein" onclick="${ab()}">Abbrechen</button></div>`);}
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;
-  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
+  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
     reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();window.scrollTo(0,0);if(typeof TOUR_GUT!=='undefined')TOUR_GUT=null;if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* oben anfangen (AC4); eine laufende Tour beginnt ihren Schritt neu (Prüfung IH3) */
   catch(e){S=alt;STAB_IX=null;try{if(S){reindex();render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
   save();toast('Spielstand geladen.');if(S.live)liveFortsetzen();}

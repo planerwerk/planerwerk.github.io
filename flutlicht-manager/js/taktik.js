@@ -75,10 +75,38 @@ function kiStilWahl(sd,op){const K=RTA.ki,t=S.teams[sd.id],q=op.am?2:(sd.A+sd.D)
   const kreis=k=>op.am?0:RTA.kreislauf[k]===op.stil?1:RTA.kreislauf[op.stil]===k?-1:0,wahl=l=>l.map(k=>[k,umsetzung(sd,k)+K.kreislaufGewicht*kreis(k)]).sort((a,b)=>b[1]-a[1])[0][0];
   if(q<K.aussenseiter)return wahl(['mauern','konter']);if(q>K.favorit)return wahl(['ballbesitz','pressing']);return STILE.includes(t.stil)?t.stil:'ausgewogen';}
 // Grundordnung der Computer-Vereine (K06 §7): die mit den höchsten Teamwerten, mit Vorliebe für die vertraute
-function kiOrdnung(t){let best=t.form,bv=-1;const kader=squad(t.id);if(!kader.length)return;
+function kiOrdnungWerte(t){const kader=squad(t.id),erg=[];if(!kader.length)return erg;
   for(const f of Object.keys(RE.formationen)){const xi=bestXI(t.id,f,kader),sl=slots(f),xp=[];xi.forEach((id,i)=>{const p=id!=null?PIX.get(id):null;if(p)xp.push({p,pos:sl[i]});});
-    const w=teamWerte({xp,tac:'N',ein:'N'}),v=(0.5*w.AM+0.25*(w.AL+w.AR)+0.4*w.DM+0.2*(w.DL+w.DR)+0.2*w.TW+0.3*w.K)*ordnungFaktor(t,f)*(f===t.form?RTA.ki.ordnungTreue:1);if(v>bv){bv=v;best=f;}}
-  t.form=best;}
+    const w=teamWerte({xp,tac:'N',ein:'N'}),v=(0.5*w.AM+0.25*(w.AL+w.AR)+0.4*w.DM+0.2*(w.DL+w.DR)+0.2*w.TW+0.3*w.K)*ordnungFaktor(t,f)*(f===t.form?RTA.ki.ordnungTreue:1);erg.push([f,v]);}
+  return erg.sort((a,b)=>b[1]-a[1]);} /* stabil: bei Gleichstand gilt die Reihenfolge der Formationen wie früher */
+function kiOrdnung(t){const w=kiOrdnungWerte(t);if(w.length)t.form=w[0][0];}
+// Neigung des Computer-Trainers zum Umstellen vor dem Spiel gegen dich (K44 §3), ohne Würfel. Auch für den Gegner-Bericht.
+function umstellNeigung(o,wb){const G=REGELN.gegnerinfo,U=G.umstellen,t=S.teams[o],res=((S.res&&S.res[t.lg])||[]).filter(r=>r[0]===o||r[1]===o).slice(-5),erg=r=>{const h=r[0]===o,a=h?r[2]:r[3],b=h?r[3]:r[2];return a>b?'S':a<b?'N':'U';};
+  const form=res.map(r=>({e:erg(r),r})),sq=squad(o),aus=sq.filter(p=>p.inj>0||gesperrt(p,wb)),teil=p=>{const g=posGruppe(p.fp||STD_POS[p.pos]);return g==='TW'?'TW':g;};
+  const stamm=new Set();['AB','MF','ST'].forEach(g=>sq.filter(p=>teil(p)===g).sort((a,b)=>b.str-a.str).slice(0,G.stammJeTeil).forEach(p=>stamm.add(p.id)));
+  const fehlt=aus.filter(p=>stamm.has(p.id));let serie=0;for(let i=form.length-1;i>=0&&form[i].e==='S';i--)serie++;const zweiN=form.length>=2&&form.slice(-2).every(x=>x.e==='N');
+  const n=Math.round(Math.min(0.95,Math.max(U.min,U.basis+U.jeSieg*serie+(zweiN?U.zweiNiederlagen:0)+U.jeAusfall*fehlt.length))*100)/100,fG=g=>fehlt.filter(p=>teil(p)===g).length;
+  return{n,form,aus,fehlt,fG,serie,zweiN};}
+// Stellt er um? Würfel aus Saison, Tag und Verein (kein Zufallsstrom). Fehlen Stürmer: mehr Mittelfeld, Ausrichtung eine Stufe defensiver. Fehlen Abwehrspieler: Fünferkette. Sonst die zweitbeste Formation.
+// Würfel ohne Zufallsstrom: FNV-Hash mit Nachmischung, sonst hängen die Würfel ähnlicher Schlüssel zusammen
+const wuerfelGi=k=>{let x=hash32(k);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return (x>>>0)/4294967296;};
+function kiUmstellen(t,wb){const L=umstellNeigung(t.id,wb);if(wuerfelGi(['umstellen',S.season,S.tag,t.id].join('|'))>=L.n)return null;
+  const W=kiOrdnungWerte(t).map(x=>x[0]).filter(f=>f!==t.form),z=f=>f.split(' ')[0].split('-').map(Number),mf=f=>z(f).slice(1,-1).reduce((a,b)=>a+b,0),A=['SD','D','N','O','SO'];
+  let f=null,tac=null;
+  if(L.fG('ST')){f=W.find(k=>mf(k)>mf(t.form))||null;const i=A.indexOf(RE.ausrichtung[t.tac]?t.tac:'N');tac=A[Math.max(0,i-1)];}
+  else if(L.fG('AB'))f=W.find(k=>z(k)[0]>=5)||null;
+  if(!f)f=W[0]||null;return f?{form:f,tac}:null;}
+// Besonderes vor dem Spiel gegen dich (K44 §4.5): mit 15 % eine Meldung, dass einer der besten Spieler erkältet ist. Würfel aus Saison, Tag und Verein.
+// Oder (streitAnteil) zwei von ihnen hatten Streit. Die Quelle ist dein Scout, sonst die Zeitung; davon hängt ab, wie oft die Meldung stimmt. Stimmt sie, fällt der Erkältete aus, ein Streit kostet Zusammenhalt.
+function gegnerBesonderes(o,tag){const B=REGELN.gegnerinfo.besonderes,h=k=>wuerfelGi(['besonderes',k,S.season,tag,o].join('|'));if(h('ob')>=B.chance)return null;
+  const sq=squad(o).filter(p=>!(p.inj>0)).sort((a,b)=>b.str-a.str).slice(0,B.auswahl);if(!sq.length)return null;
+  const scout=typeof meineScouts==='function'&&meineScouts().length>0,i=Math.floor(h('wer')*sq.length),streit=sq.length>=2&&h('art')<B.streitAnteil;
+  return{art:streit?'streit':'erkaeltet',p:sq[i],q:streit?sq[(i+1+Math.floor(h('wer2')*(sq.length-1)))%sq.length]:null,quelle:scout?'scout':'zeitung',wahr:h('wahr')<(scout?B.wahrScout:B.wahrZeitung)};}
+// Seite eines Spiels: dein Gegner stellt vielleicht um (K44 §3). Nur in Pflichtspielen gegen dich, nur für Computer-Vereine.
+function seiteKi(tid,oid,home,neutral,kader,o){const t=tid<1000?S.teams[tid]:null,gg=t&&!o.test&&oid===S.my&&tid!==S.my,u=gg?kiUmstellen(t,o.wb||'liga'):null,b=gg?gegnerBesonderes(tid,S.tag):null;
+  if(b&&b.wahr&&b.art==='erkaeltet')kader=(kader||squad(tid)).filter(p=>p.id!==b.p.id); /* erkältet: fällt aus */
+  if(b&&b.wahr&&b.art==='streit'&&t.streitTag!==S.tag){zusammenhaltAendern(t,RKA.zusammenhalt.streit);t.streitTag=S.tag;} /* Streit: einmal je Spieltag */
+  if(!u)return side(tid,home,neutral,kader);const f0=t.form,a0=t.tac;t.form=u.form;if(u.tac)t.tac=u.tac;try{const sd=side(tid,home,neutral,kader);sd.umgestellt=1;return sd;}finally{t.form=f0;t.tac=a0;}}
 // Profil-Stil eines Computer-Vereins (bis K31)
 function profilStil(){return waehleGewichtet(Object.assign({},RTA.ki.profil));}
 

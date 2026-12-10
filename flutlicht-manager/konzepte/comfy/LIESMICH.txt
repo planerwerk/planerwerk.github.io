@@ -1,41 +1,18 @@
 FLUTLICHT-PAKET FÜR COMFYUI
 ===========================
 
+Immer gleich, bei jedem Paket:
 1. ComfyUI starten (wie immer).
-2. Diesen Ordner irgendwo entpacken.
-3. START.bat doppelklicken. Fertig.
+2. Die ZIP irgendwo entpacken (neuer Ordner oder über den alten, egal).
+3. START.bat doppelklicken.
+4. Am Ende öffnet sich der Ordner: FERTIG_fuer_Claude.zip an Claude schicken.
 
-Das Skript findet ComfyUI selbst, lädt bei Bedarf das Musikmodell
-(ACE-Step 1.5, einmalig einige GB) und arbeitet dann alles ab:
+START.bat macht nur, was Claude noch nicht hat (Liste in bei_claude.txt),
+und packt auch nur das Neue in die ZIP. Fehlt ein Modell, lädt das Skript
+es selbst, wo es geht. Abbrechen ist kein Problem: START.bat noch einmal
+klicken, fertige Teile werden übersprungen.
 
-  - 576 Gesichter für die Verhandlung (48 Personen x 2 Varianten x 6 Ausdrücke)
-  - 12 Varianten des Intro-Songs „Flutlicht an“ (je 56 Sekunden)
-  - 20 Startbilder und 22 Clips für das neue Intro (je 5 Sekunden)
+Wenn etwas schiefgeht, steht es in paket_log.txt. Das Log ist immer in der
+ZIP dabei.
 
-Das dauert je nach Grafikkarte mehrere Stunden. Abbrechen ist kein Problem:
-START.bat noch einmal klicken, fertige Teile werden übersprungen.
-
-Am Ende öffnet sich der Ordner. Bitte die Datei
-  FERTIG_fuer_Claude.zip
-an Claude schicken. Den Song und das Intro schneidet Claude daraus.
-
-Wenn etwas fehlt, steht es in paket_log.txt (zum Beispiel ein fehlendes
-Modell). Die Datei bitte dann mitschicken.
-
-NACHTRAG 7.12.2026 (zweiter Lauf)
----------------------------------
-Dieses Paket einfach über den alten Ordner entpacken und alles ersetzen,
-dann START.bat noch einmal klicken. Der Ordner export bleibt, fertige
-Gesichter und Clips werden übersprungen. Neu gemacht werden nur:
-  - der Song (das Skript gleicht jetzt Modellnamen mit deinem ComfyUI ab
-    und schreibt bei einer Ablehnung den genauen Grund ins Log)
-  - Pillow wird bei Bedarf nachinstalliert, dann werden die Gesichter umgewandelt
-  - 6 neue Startbilder und Clips für Dämmerung, Lampen und Schals
-    (flacher Zeichenstil wie der Rest, ohne Ventilator)
-
-NACHTRAG 2 (nur der Song)
--------------------------
-Über den Ordner vom zweiten Lauf entpacken, alles ersetzen, dann
-SONG.bat doppelklicken. Das Skript lädt das Musikmodell (einmalig,
-mehrere GB) in ComfyUI/models/checkpoints und macht die 12 Songs.
-Die FERTIG_fuer_Claude.zip enthält dann nur die Songs.
+Stand 9.12.2026: Claude hat alles (Gesichter, Song, Intro, Klang).

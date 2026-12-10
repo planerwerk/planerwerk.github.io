@@ -49,8 +49,9 @@ function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitu
   const wer=x=>{if(!x.b)return'läuft von selbst';const B=RLZ.bereiche[x.b];return B&&B.auto?`erledigt ${B.wer}`:'Standard';};
   const teil=s=>{s=s||'';const m=/^(.*?[a-zäöüß)“])\.\s+(?=[A-ZÄÖÜ„])([\s\S]+)$/.exec(s);return m?[m[1],m[2]]:[s.replace(/([a-zäöüß)“])\.$/,'$1'),''];}; /* Status sichtbar, Erklärung im ⓘ (K35d W5d12); geteilt nur nach einem Satzende vor einem Großbuchstaben, Daten wie „6. Juli“ oder „Aug.“ bleiben ganz (Prüfung HZ1) */
   const ti=s=>s?` <span class="erkl-i" tabindex="0" role="note" data-tip="${esc(s)}" aria-label="${esc(s)}">ⓘ</span>`:'';
-  return`<div class="card"><h3>Vor dem Saisonstart</h3><p class="dim" data-bleibt>Erstes Pflichtspiel ${datumMittel(d)} · ${offen?`${offen} offen, nichts davon ist Pflicht`:'alles erledigt'}</p>
-    <table class="fliess"><tbody>${P.map(x=>{const[a,b]=teil(x.text);return`<tr><td><b>${esc(x.name)}</b><br><span class="dim">${esc(a)}</span>${ti(b)}</td><td>${x.zust==='auto'?`<span class="dim">${esc(wer(x))}</span>`:x.zust==='ja'?'✓ erledigt':'<b>offen</b>'}</td><td>${x.zust==='offen'?`<button onclick="tab('${x.tab}')">Hingehen</button>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;}
+  const L=P.filter(x=>x.zust==='offen');if(!L.length)return''; /* nur was du tun kannst; was Verein oder Co-Trainer erledigen, steht nicht da (Test 5 N138) */
+  return`<div class="card vb-offen"><h3>Vor dem Saisonstart ${ti(`Erstes Pflichtspiel ${datumMittel(d)}. Nichts davon ist Pflicht, ohne deine Wahl gilt der Standard.`)}</h3>
+    <div class="vb-liste">${L.map(x=>{const[a]=teil(x.text);return`<button type="button" class="vb-punkt" onclick="tab('${x.tab}')"><b>${esc(x.name)}</b><span class="dim">${esc(a)}</span><span class="vb-pfeil" aria-hidden="true">▶</span></button>`;}).join('')}</div></div>`;}
 // Erinnerung vor „Tag beenden“ (kalender.js erinnerungen): höchstens einmal je erinnerungTage, nur bei offenen Punkten
 function vorbereitungErinnerung(){if(!vorbereitungAktiv())return null;const P=vorbereitungPunkte().filter(x=>x.zust==='offen');if(!P.length)return null;
   const heute=absTag(S.tag),vb=S.vb||(S.vb={});if(vb.er!=null&&heute-vb.er<RVB.erinnerungTage)return null;vb.er=heute;

@@ -342,10 +342,12 @@ function kartenZeigen(c,b,d,halt,stumm){const K=karten(),i=K.v[c.id]||0,text=kar
 function kartenEntscheiden(k,i,auto){const c=karteVon(k.id),o=c&&c.optionen&&c.optionen[i];if(!o)return;const K=karten();K.offen=K.offen.filter(x=>x!==k);
   const zus=mitStrom(strom('ereignisse',k.s,k.tag,k.id),()=>{const z=o.wirkung.map(w=>kartenWirkung(w,k.b,c)).filter(Boolean);if(o.kette)kartenKetteLegen(o.kette,k.b,k);return z;}); /* Folgekarte (K30c) nach den Wirkungen, im selben Strom */
   const folge=[o.folge?kartenText(o.folge,k.b):'',...zus.map(t=>kartenText(t,k.b))].filter(Boolean).join(' ');
+  if(!auto)K.ergebnis={id:k.id,titel:c.titel,wahl:o.text,folge,tag:S.tag};
   news(`${c.titel}: ${auto?`${auto===true?'Der Co-Trainer entscheidet':'Ohne deine Antwort entscheidet der Co-Trainer'}: „${o.text}“.`:`Du entscheidest: „${o.text}“.`}${folge?' '+folge:''}`,auto?'':'good');
   kartenLog(c,k.tag,i,!!auto);}
 // Deine Wahl im Büro
 function karteWaehlen(n,i){const k=karten().offen[n];if(!k)return;if(!darf('ereignisse'))return;kartenEntscheiden(k,i,false);save();render();}
+// Ergebnis der eigenen Antwort für die Anzeige (Test 5 N159): kartenEntscheiden legt es in K.ergebnis ab
 // Offene Karten bis zum Tag d: vor den Spielen des Tages (tagesSpieleVorbereiten) und am nächsten Morgen (taeglichLauf). So entscheidet die Automatik vor dem Anpfiff,
 // wie in einer Welt, in der der Co-Trainer gleich entschieden hätte (Gleichschritt in tests/lizenz.js).
 function kartenAuto(d){const K=S.karten;if(!K||!K.offen.length)return;K.offen.filter(k=>k.tag<=d||k.s!==S.season).forEach(k=>{const c=karteVon(k.id);if(c)kartenEntscheiden(k,c.auto,'spaet');else K.offen=K.offen.filter(x=>x!==k);});}
@@ -482,5 +484,10 @@ function sammlungAnsicht(){const m=sammlungLaden(),N=RKT.sammlung.stufen,st=c=>c
 
 // ---------- Anzeige im Büro ----------
 function kartenKarte(){const K=S.karten;if(!K||!K.offen.length||S.fired)return'';
-  return K.offen.map((k,n)=>{const c=karteVon(k.id);if(!c)return'';return`<div class="card"><h2>${esc(c.titel)}</h2><p>${esc(k.text)}</p><div class="opts">${c.optionen.map((o,i)=>`<button class="opt" onclick="karteWaehlen(${n},${i})"${lzAus('ereignisse')}><b>${esc(o.text)}</b>${i===c.auto?'<span>Voreinstellung des Co-Trainers</span>':''}</button>`).join('')}</div>
-    <p class="dim">Ohne deine Antwort entscheidet der Co-Trainer vor dem nächsten Spieltag.</p>${lzHinweis('ereignisse')}</div>`;}).join('');}
+  const erg=K.ergebnis&&K.ergebnis.tag===S.tag?K.ergebnis:null; /* Ergebnis deiner Antwort bleibt bis zum nächsten Tag stehen (Test 5 N159) */
+  return (erg?`<div class="card ek-karte ek-ergebnis"><div class="ek-kopf">${karteBild(erg.id)}<div><h3>${esc(erg.titel)}</h3><p><b>Du:</b> „${esc(erg.wahl)}“</p>${erg.folge?`<p>${esc(erg.folge)}</p>`:''}</div></div></div>`:'')+K.offen.map((k,n)=>{const c=karteVon(k.id);if(!c)return'';
+    return`<div class="card ek-karte ek-offen"><div class="ek-kopf">${karteBild(k.id)}<div><h3>❗ ${esc(c.titel)} ${`<span class="erkl-i" tabindex="0" role="note" data-tip="Ohne deine Antwort entscheidet der Co-Trainer vor dem nächsten Spieltag. Er würde „${esc(c.optionen[c.auto]?c.optionen[c.auto].text:'')}“ wählen." aria-label="Ohne deine Antwort entscheidet der Co-Trainer vor dem nächsten Spieltag.">ⓘ</span>`}</h3><p>${esc(k.text)}</p></div></div>
+    <div class="opts">${c.optionen.map((o,i)=>`<button class="opt" onclick="karteWaehlen(${n},${i})"${lzAus('ereignisse')}><b>${esc(o.text)}</b></button>`).join('')}</div>${lzHinweis('ereignisse')}</div>`;}).join('');}
+// Bild zur Ereigniskarte: das Kachelbild ihres Bereichs (Trainerstab, Kabine, Medizin, Vorstand, Presse), sonst die Post
+const KARTE_BEREICH_BILD={K16:'stab',K14:'kabine',K15:'kabine',K17:'kabine',K10:'medizin',K28:'vorstand',K29:'presse',K27:'fans',K23:'finanzen',K24:'sponsoren',K26:'stadion',K08:'nachwuchs',K07:'training'};
+function karteBild(id){const c=karteVon(id),k=c&&KARTE_BEREICH_BILD[String(c.bereich||'').slice(0,3)]||'post';try{return`<span class="ek-bild" aria-hidden="true">${kachelBild(k,true)}</span>`;}catch(x){return'';}}

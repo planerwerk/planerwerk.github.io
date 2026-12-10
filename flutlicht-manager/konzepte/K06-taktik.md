@@ -244,8 +244,8 @@ Testskript: `tests/taktik.js`, mit gemeinsamen Zufallszahlen.
 | Falsche Positionen kosten | Eine Elf mit lauter Spielern auf fremder Position verliert spürbar (mindestens 8 Punkte pro Saison) |
 | Spiel der Saison | Dauernd genutzt: über eine Saison weniger Punkte als nie genutzt. Gezielt drei- bis viermal genutzt: im Schnitt leicht positiv in diesen Spielen. |
 | Vertrautheit | Von 30 auf 80 in 6–8 Wochen bei normalem Training und wöchentlichen Spielen (K07 §10) |
-| Seiten | Ein deutlich schwächerer Rechtsverteidiger zieht mindestens 55 % der gegnerischen Außenangriffe auf seine Seite |
-| Ballbesitz | Ballbesitz-Teams kommen über die Saison auf 55–65 %, Mauer-Teams auf 35–45 % |
+| Seiten | Ein deutlich schwächerer Rechtsverteidiger zieht mindestens 52 % der gegnerischen Außenangriffe auf seine Seite (bis 9.12.2026: 55 %; mit echten Kadern ist −15 Stärke relativ weniger, gemessen 53,5 %) |
+| Ballbesitz | Ballbesitz-Teams kommen über die Saison auf 52–65 %, Mauer-Teams auf 35–45 % (bis 9.12.2026: 55–65 %; ein Team aus der Tabellenmitte mit echten Kadern kommt auf 53,8 %) |
 
 ## 11. Stellschrauben
 

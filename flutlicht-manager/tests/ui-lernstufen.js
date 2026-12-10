@@ -27,7 +27,8 @@ if(!(await pg.$('[data-form]')))note('Grundordnung ist gesperrt');
 if(await pg.$('[data-tac="SO"]'))note('„Sehr offensiv“ ist als Teamleiter wählbar');
 if(!(await pg.$('.lz-schloss[aria-label*="C-Lizenz"]')))note('Schloss mit „C-Lizenz“ fehlt in der Aufstellung'); /* Schloss mit Satz seit K35c W5c11 */
 await scan('Aufstellung');
-for(const [t,text] of [['Training & Jugend','frei ab der C-Lizenz'],['Mannschaft','frei ab der C-Lizenz'],['Finanzen','frei ab der C-Lizenz'],['Stadion','frei ab der Pro-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
+// Training ist seit Test 5 (N153) ab der ersten Stufe offen (Trainingsvorlage); die Lernziele haben ihr Schloss mit der B-Lizenz.
+for(const [t,text] of [['Training & Jugend','frei ab der B-Lizenz'],['Mannschaft','frei ab der C-Lizenz'],['Finanzen','frei ab der C-Lizenz'],['Stadion','frei ab der Pro-Lizenz'],['Stab','frei ab der B-Lizenz'],['Transfers','frei ab der C-Lizenz']]){
   // Finanzen ist seit K35e R10 (W5e4) als Kachel bis zur C-Lizenz grau (vorher offen mit Schloss am Eintrittspreis ab der A-Lizenz).
   // Seit K35c W5c3 sind gesperrte Kacheln tot: Der Klick öffnet die Seite nicht, sondern meldet kurz die Lizenz. Offene Seiten zeigen weiter ihren Hinweis.
   await tabClick(t);const lz=text.replace('frei ab der ','');if(!(await pg.evaluate(([x,l])=>document.getElementById('app').innerText.includes(x)||!!document.querySelector(`main .lz-schloss[aria-label*="${l}"]`)||((document.getElementById('toast')||{}).innerText||'').includes(l),[text,lz])))note(`${t}: weder Hinweis „${text}“ noch Schloss oder Meldung zur ${lz}`); /* Schloss statt Satz seit K35c W5c13 */await scan(t);}

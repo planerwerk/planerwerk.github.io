@@ -128,6 +128,7 @@ table.fliess td{white-space:normal}
 /* Taktiktafel und Stärke je Mannschaftsteil (K35c N34) */
 .pitch{position:relative}
 .tafel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.as-tafel{position:relative;height:112px;margin:8px 0 4px;background:repeating-linear-gradient(180deg,#1f4d35 0 28px,#1b4530 28px 56px);border:2px solid #cfe3d6;border-radius:8px} /* Taktiktafel neben den Taktik-Knöpfen (9.12.) */
 .pitch>.prow{z-index:1}
 .tafel line{stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .tafel line.lauf{stroke:#ffd54a;opacity:.85}
@@ -1228,3 +1229,129 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .bkn-passt .bkn-zahl{background:var(--good)}
 .bkn:disabled{opacity:.45}
 .ein-hf:disabled{opacity:.25;cursor:not-allowed;background-image:linear-gradient(135deg,transparent 46%,var(--kante) 46% 54%,transparent 54%)} /* kein Bild zu diesem Hautton (W5i3) */
+
+/* Live-Spiel ohne Scrollen (Test 5 N160, W5j15): kleine Tafel, Inhalt mit fester Höhe, Steuerleiste unten mit Hauptknopf rechts */
+.lv-rahmen{display:flex;flex-direction:column;gap:6px}
+.lv-rahmen #lv-tafel .board{padding:6px 14px}
+.lv-rahmen #lv-tafel .score{font-size:40px}
+.lv-rahmen #lv-tafel .board .t{font-size:20px}
+.lv-rahmen .lv-tabs{margin:0}
+.lv-inhalt{min-height:330px}
+.lv-steuer{justify-content:space-between;flex-wrap:nowrap}
+.lv-links{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lv-links .lv-klein{font-size:12px;padding:3px 8px;box-shadow:none;opacity:.85}
+.lv-steuer > .go,.lv-steuer > #lv-pause-btn{margin-left:auto}
+.lv-wechsel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lv-wechsel2 h4,.lv-taktik h4,.lv-rufe h4{margin:4px 0}
+.lv-sp2{display:grid;grid-template-columns:24px 34px minmax(0,1fr) 56px;gap:6px;align-items:center;width:100%;padding:2px 6px;min-height:30px;text-align:left;font-size:13px;box-shadow:none}
+.lv-wechsel2 > div:last-child .lv-sp2{grid-template-columns:24px 34px minmax(0,1fr) 28px}
+.lv-sp2.sel,.lv-sp2[aria-pressed=true]{background:var(--signal);border-color:var(--kante)}
+.lv-sp2 .meter{height:8px;margin:0}
+.lv-sp2 .gs{width:24px;height:29px}
+.lv-str{font-weight:800;text-align:right}
+.lv-sp2.blink .lv-warn{animation:lvBlink 1s steps(2) infinite}
+.lv-form{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lv-form svg{width:44px;height:auto}
+.lv-taktik .seg{flex-wrap:wrap}
+.lv-gegner{margin:6px 0 0;font-size:13px;color:var(--mist)}
+.lv-rufe-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.lv-rs{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:4px;align-items:center;font-size:13px}
+.lv-rs button{padding:1px 6px;font-size:14px;box-shadow:none}
+.lv-rs .gs{width:22px;height:26px}
+.lv-konf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.lv-ek{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:3px solid var(--kante);border-radius:14px;background:#fff}
+.lv-ek.wir{border-color:var(--good)}.lv-ek.die{border-color:#c62828}
+.lv-ek-bild{position:relative;display:grid;place-items:center}
+.lv-ek-sym{position:absolute;right:-4px;bottom:-4px;font-size:30px;line-height:1}
+.lv-ek-text h3{margin:0 0 4px;font-size:24px}
+.lv-ek-text p{margin:0 0 10px}
+.lv-ek-min{font-weight:800;color:var(--mist)}
+.lv-ek-vorschlag{display:inline-flex;gap:6px;align-items:center;background:var(--signal)}
+@media (max-width:560px){.lv-wechsel2,.lv-konf{grid-template-columns:1fr}.lv-rufe-sp{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-form{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-ek{grid-template-columns:64px minmax(0,1fr)}}
+/* kompakter (Test 5 N160): elf Zeilen und die Halbzeit passen ohne Scrollen auf 1366 × 768 */
+.lv-rahmen #lv-tafel .board{padding:4px 12px}
+.lv-rahmen #lv-tafel .score{font-size:34px}
+.lv-rahmen .lv-elf{gap:2px}
+.lv-sp2{min-height:26px;padding:1px 6px}
+.lv-sp2 .meter{width:auto}
+.lv-sp2 .gs{width:20px;height:24px}
+.lv-rahmen .lv-kab-raum{max-width:520px;margin:0 auto 6px}
+.lv-rahmen .lv-hz h3,.lv-rahmen .lv-hz h4{margin:0 0 4px}
+.lv-inhalt:empty{min-height:0}
+
+/* Post (Test 5 N154): ungelesen fett mit Punkt, Art als Symbol statt Farbstrich */
+.news .nw-z{border-left-color:var(--rule)}
+.news .nw-art{flex:none;width:22px;text-align:center}
+.news .nw-neu{font-weight:700;background:#fff}
+.news .nw-neu small::before{content:'● ';color:var(--bad)}
+.nw-liste{margin:4px 0 0;padding-left:18px;font-weight:400}
+.news details summary{cursor:pointer}
+/* Zahl an der Kachel nicht abschneiden (Test 5 N156) */
+.bks{padding-top:12px;padding-right:8px}
+
+/* „Vor dem Saisonstart“ nur offene Punkte als Sprungknöpfe (Test 5 N138) */
+.vb-liste{display:grid;gap:6px}
+.vb-punkt{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;width:100%}
+.vb-punkt b{grid-column:1}.vb-punkt .dim{grid-column:1;font-weight:400}
+.vb-pfeil{grid-column:2;grid-row:1/3;align-self:center}
+
+/* Ereigniskarten mit Bild und Ergebnis (Test 5 N157, N159) */
+.ek-kopf{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+.ek-bild{display:block;width:72px}.ek-bild svg,.ek-bild img{width:100%;height:auto;display:block}
+.ek-kopf h3{margin:0 0 4px}.ek-kopf p{margin:0 0 4px}
+.ek-offen{border-color:var(--gelb)}
+.ek-ergebnis{border-color:var(--good)}
+
+/* Fenstergrößen (Test 5 N131, N140): Zielgespräch bleibt gleich groß, „Weiter“ ist ein normaler Knopf rechts; der Vorschlag des Co-Trainers ist ein kleines Fenster */
+.ev-dlg[data-ev="zielgespraech"] .zg{min-height:362px;display:flex;flex-direction:column}
+.zg-ende .zg-antw{margin-top:auto;display:flex;justify-content:flex-end}
+.zg-ende .zg-antw .go{width:auto;font-size:16px;padding:8px 22px;min-height:0}
+.ovb:has([data-dlg="aufst:vorschlag"]){width:min(480px,100%);margin-top:14vh}
+[data-dlg="aufst:vorschlag"]>.card>h3{display:none}
+
+/* Aufstellung zeigt falsche Positionen (Test 5 N139), Kapitän im Profil (N133) */
+.as-slot.fit-gelb .as-sp{border-color:var(--gelb);background:#fff6dc}
+.as-slot.fit-rot .as-sp{border-color:var(--bad);background:#fde8e6}
+.as-fremd.rot{color:var(--bad)}
+.tok.fit-gelb b{box-shadow:0 0 0 3px var(--gelb)}
+.tok.fit-rot b{box-shadow:0 0 0 3px var(--bad)}
+.as-warn{margin:0 0 8px;padding:6px 10px;border:2px solid var(--bad);border-radius:10px;background:#fde8e6;font-weight:700}
+.pk-kap{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold,#f5c542);border:2px solid var(--kante);font-weight:800;font-size:13px;vertical-align:middle}
+
+/* Leisten einheitlich grün, gelb, rot ohne Zahlen und Zonenstriche (Test 5 N142, N150) */
+.rg-ohne .rg-zone{display:none}
+.pk-kap.klein{margin-left:4px;padding:0 6px;font-size:11px}
+
+/* Echtes Gelb für „mittel“ (Test 5 N142): --warn ist ein Braun, --amber ein Blau */
+:root{--gelb:#e0a200}
+.rg-track .rg-fill.warn,.rg-fill.warn.rg-fill{background:repeating-linear-gradient(90deg,var(--gelb) 0 6px,color-mix(in srgb,var(--gelb) 78%,#000) 6px 7px)}
+.as-fremd{color:var(--gelb)}
+
+/* Knopf oder Merkmal (Test 5 N146): Merkmale sind flache, eckige Etiketten ohne Rand, nur Knöpfe haben Rand und Schatten */
+.pk-chip{border:0;border-radius:6px;background:#eef2f5;padding:3px 8px;cursor:default}
+.pk-chip.good{background:#e3f3e9;color:var(--good)}
+.pk-chip.warn{background:#fff4d6;color:#7a5600}
+.pk-chip.bad{background:#fde8e6;color:var(--bad)}
+.pk-chip.info{background:#e6f0fa;color:var(--blue)}
+.tm-chip{box-shadow:0 2px 0 var(--kante);cursor:pointer}
+.tm-chip[aria-pressed="true"]{box-shadow:none;transform:translateY(2px)}
+
+/* Mannschaftsfenster (Prämie, Zusagen, Beziehungen) schmal statt volle Breite (Test 5 N143, N144) */
+.ovb:has([data-dlg^="kabine:"]){width:min(600px,100%);margin-top:10vh}
+
+/* Gegner-Infos (K44) */
+.ovb:has(> .gi){width:min(760px,100%)}
+.gi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gi .card{margin:0}.gi h3{margin:0 0 8px}
+.gi-form{display:flex;gap:8px}
+.gi-kreis{width:22px;height:22px;border-radius:50%;border:2px solid var(--kante)}
+.gi-kreis.good{background:var(--good)}.gi-kreis.warn{background:var(--gelb)}.gi-kreis.bad{background:var(--bad)}
+.gi-ausl{display:flex;flex-wrap:wrap;gap:8px}
+.gi-aus{display:grid;justify-items:center;position:relative;font-size:12px}
+.gi-aus i{position:absolute;top:-4px;right:-4px;font-style:normal;color:var(--bad)}
+.gi-form-bild{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}
+.gi-form-bild svg{width:90px;height:auto}
+.gi-wort{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-weight:800;font-size:12px}
+.gi-wort.sicher{background:#e3f3e9;color:var(--good)}.gi-wort.vermutlich{background:#fff4d6;color:#7a5600}.gi-wort.offen{background:#fde8e6;color:var(--bad)}
+.gi-bes{grid-column:1/-1}.gi-bes p{margin:0 0 0 8px;align-self:center}
+.vt-liste{margin:4px 0 8px;padding-left:18px}.vt-liste li{margin:2px 0}

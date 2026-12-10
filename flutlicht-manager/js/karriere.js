@@ -84,6 +84,7 @@ function questWoche(d){if(!S||S.fired||S.phase!=='play')return;const N=nqS(),heu
   N.aktiv.slice().forEach(q=>{const def=NQ[q.k];let r=def&&def.woche?def.woche(q):0;if(!r&&heute>q.bis)r=-1;nqPruefen(q,r);});
   if(N.angebot&&heute-N.angebot.tag>=Q.angebotTage){N.angebot=null;N.zuletzt=heute;}
   if(N.angebot||N.aktiv.length>=Q.max||heute-N.zuletzt<Q.abstand)return;
+  {const d1=ersterPflichttag(S.my);if(d1!=null&&S.tag<d1+(Q.nachStart||0))return;} /* nicht in der Vorbereitung, erst nach den ersten Pflichtspielen (Test 5 N158) */
   const kand=Object.keys(NQ).filter(k=>{const x=NQ[k];return N.erledigt[k]!==S.season&&!N.aktiv.some(q=>q.k===k)&&(!x.ber||frei(x.ber))&&(x.tage?heute+x.tage<=nqSaisonEnde():nqSaisonEnde()-heute>=28)&&(!x.geht||x.geht());}); /* Frist muss in die Saison passen (Prüfung IB3) */
   if(!kand.length)return;N.angebot={k:mitStrom(strom('nebenquest',S.season,d),()=>pick(kand)),tag:heute};}
 // Saisonende (saison.js nach privatSaison): Angebot verfällt, offene Quests sind verpasst (Prüfung IB3, sonst schlugen sie erst im Juli fehl)
@@ -94,7 +95,7 @@ function nqAnnehmen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=N
   news(`Nebenquest angenommen: ${d.titel} (${nqPerson(d.von).name}). ${q.bis>=nqSaisonEnde()?'Frist bis Saisonende':'Frist bis '+datumKurz(q.bis-absTag(0))}.`,'');save();render();}
 function nqAblehnen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=NQ[a.k];N.angebot=null;N.zuletzt=absTag(S.tag);news(`${nqPerson(d.von).name}: „Kein Problem, dann ein andermal.“`,'');save();render();}
 function nqAngebotKarte(){const a=S&&S.nq&&S.nq.angebot,d=a&&NQ[a.k];if(!d)return'';const P=nqPerson(d.von),bis=d.bis?d.bis():d.tage?S.tag+d.tage:null;
-  return`<div class="card zg nq-angebot"><h3 class="zg-titel">Nebenquest</h3><div class="zg-tisch">${P.bild(84)}<div><small>${esc(P.name)}</small><p class="zg-sagt">„${esc(d.satz)}“</p>
+  return`<div class="card zg nq-angebot"><h3 class="zg-titel">Eine Bitte</h3><div class="zg-tisch">${P.bild(84)}<div><small>${esc(P.name)}</small><p class="zg-sagt">„${esc(d.satz)}“</p>
     <p class="nq-zeile"><b>${esc(d.titel)}</b> · <span aria-label="Belohnung">${nqLohnSym(a.k)}</span> · ${bis!=null?`bis ${esc(datumKurz(bis))}`:'bis Saisonende'}</p></div></div>
     <div class="zg-knoepfe"><button type="button" onclick="nqAblehnen()">Lieber nicht</button><button type="button" class="go" onclick="nqAnnehmen()">👍 Machen wir</button></div></div>`;}
 // Trainerkarte: kleine Symbole mit Fortschritt; Questfenster: Bildkarten

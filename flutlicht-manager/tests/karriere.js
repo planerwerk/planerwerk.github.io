@@ -12,7 +12,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   pruef(k0===K.privat.start&&netto>0&&S.privat.konto===k0+netto-lfd&&Math.abs(netto-S.tvt.geh/12*K.privat.netto)<=100,'Privatkonto: Start und Monatsgehalt netto',`${k0} + ${netto} − ${lfd} = ${S.privat.konto}`);}
 
 // 2. Angebot im eigenen Strom: Der Grundstrom ist nach questWoche gleich weit wie ohne
-{const a=welt(),b=welt();a.S.phase='play';b.S.phase='play';a.S.tag=b.S.tag=40;const d=40;
+{const a=welt(),b=welt();a.S.phase='play';b.S.phase='play';const d=a.W.ev('ersterPflichttag(S.my)')+a.W.ev('RKR').quests.nachStart; /* Bitten erst nach dem Saisonstart (Test 5 N158) */a.S.tag=b.S.tag=d;
   a.W.ev('nqS')().zuletzt=-999; /* sonst kommt noch kein Angebot (Prüfung IB6) */a.F.questWoche(d);const ra=a.W.ev('R')(),rb=b.W.ev('R')();
   pruef(ra===rb&&!!(a.S.nq&&a.S.nq.angebot),'Nebenquest: Angebot kommt und verschiebt den Zufall des Spiels nicht',`${ra} / ${rb}, Angebot ${a.S.nq&&a.S.nq.angebot?a.S.nq.angebot.k:'keins'}`);}
 

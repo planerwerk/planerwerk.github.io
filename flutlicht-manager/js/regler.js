@@ -11,9 +11,9 @@ function rgAnzeige(o){const{label,sub='',min,max,wert,einheit='',talent,marker=[
   const pot=talent?`<div class="rg-pot" style="left:${rgPct(talent[0],min,max)}%;width:${rgBreite(talent[0],talent[1],min,max)}%" title="erreichbares Maximum (Talent)"></div>`:'';
   const mk=marker.map(m=>`<div class="rg-mk" style="left:calc(${rgPct(m.v,min,max)}% - 1px)" title="${esc(m.t)}"></div>`).join('');
   const mkl=marker.map(m=>`<span class="rg-mkl" style="left:${rgPct(m.v,min,max)}%">${esc(m.t)}</span>`).join('');
-  const zt=zonen.filter(q=>q.text&&wert>=q.von&&wert<=q.bis).map(q=>q.text)[0];
+  const zt=zonen.filter(q=>q.text&&wert>=q.von&&wert<=q.bis).map(q=>q.text)[0],fa=art||(zonen.length?(zonen.find(q=>wert>=q.von&&wert<=q.bis)||{art:'warn'}).art:''); /* mit Zonen: die Leiste in der Farbe ihrer Zone, zwischen den Zonen gelb (Test 5 N142) */
   return`<div class="rg${zahl?'':' rg-ohne'}"><div class="rg-lbl">${label}${sub?`<small>${sub}</small>`:''}</div>
-    <div class="rg-track" role="meter" aria-label="${esc(label)}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${+(+wert).toFixed(dez)}">${pot}<div class="rg-fill ${art}" style="width:${rgPct(wert,min,max)}%"></div>${z}${mk}</div>
+    <div class="rg-track" role="meter" aria-label="${esc(String(label).replace(/<[^>]*>[^<]*<\/span>|<[^>]*>/g,'').trim())}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${+(+wert).toFixed(dez)}">${pot}<div class="rg-fill ${fa}" style="width:${rgPct(wert,min,max)}%"></div>${z}${mk}</div>
     ${zahl?`<div class="rg-val">${de(wert,dez)}${einheit?`<small>${einheit}</small>`:''}</div>
     <div class="rg-scale"><span>${de(min)}</span>${mkl}<span>${de(max)}</span></div>`:''}${zt?`<div class="rg-note">${esc(zt)}</div>`:''}${trend&&trend.length>1?rgSpark(trend):''}</div>`;}
 function rgSpark(vals){const w=160,h=22,step=w/(vals.length-1),min=Math.min(...vals)-1,max=Math.max(...vals)+1;

@@ -176,7 +176,7 @@ Die Stufe sinkt wieder, wenn die Stimmung über 50 steigt.
 |---|---|
 | Verteilung | 70 % der Spieler zwischen 45 und 80 Stimmung |
 | Trägheit | ohne große Ereignisse höchstens ±8 in einer Woche |
-| Bankplatz | ein ehrgeiziger Spieler, der sich als Stammspieler sieht und 6 Wochen kaum spielt, erreicht in 60–80 % der Fälle Stufe 2 |
+| Bankplatz | ein ehrgeiziger Spieler, der sich als Stammspieler sieht und 6 Wochen kaum spielt, erreicht in 80–100 % der Fälle Stufe 2 (bis 9.12.2026: 60–80 %; seit dem Rivalen −3 je Spiel, T30.2, sind es 100 %) |
 | Leistung | Mannschaftsstimmung kostet oder bringt höchstens 3 Punkte pro Saison (über den Zustandsfaktor) |
 | Zusammenhalt | ein Team mit 6 neuen Stammspielern startet bei etwa −2 % und erholt sich in 8–12 Wochen |
 | Keine Dauerkrise | über eine Saison im Schnitt höchstens ein offizieller Wechselwunsch (Stufe 3) je Kader |

@@ -41,10 +41,10 @@ await pg.click('.kachel button.k-link:has-text("Ganze Tabelle")');pruef(await pg
 await tabClick('Büro');await pg.click('.bk[data-nav="medizin"]');
 const arzt=await pg.evaluate(()=>{const h=document.querySelector('main .card h3');return{tab:TAB,karte:h?h.textContent.trim():''};});
 pruef(arzt.tab==='aerzte'&&arzt.karte.startsWith('Verletzte'),'Kachelwand: „Ärzte“ öffnet die Seite mit den Verletzten',JSON.stringify(arzt));
-// Kachel mit Sprungziel: „Taktik“ öffnet die Aufstellung bei der Taktik, der Fokus liegt auf der Karte
-await pg.click('.akopf .zurueck');await pg.click('.bk[data-nav="taktik"]');
+// Taktik und Aufstellung sind eine Kachel (Test 5 N141): „Aufstellung“ öffnet die Seite mit Formation und Taktik
+await pg.click('.akopf .zurueck');await pg.click('.bk[data-nav="aufstellung"]');
 const tk=await pg.evaluate(()=>{const c=document.activeElement&&document.activeElement.closest('.card,.as-spalte'),h=c&&c.querySelector('h2,h3');return{tab:TAB,karte:h?h.textContent.trim():''};});
-pruef(tk.tab==='aufst'&&tk.karte.startsWith('Formation'),'Kachelwand: „Taktik“ springt zur Formation in der Aufstellung (rechte Spalte, K35c W5c13)',JSON.stringify(tk));
+pruef(tk.tab==='aufst'&&!(await pg.$('.bk[data-nav="taktik"]')),'Kachelwand: eine Kachel „Aufstellung“ für Aufstellung und Taktik, keine eigene „Taktik“',JSON.stringify(tk));
 await pg.click('.akopf .zurueck');pruef(await pg.evaluate(()=>TAB==='buero'),'Kachelwand: „◀ Büro“ führt zurück ins Büro');
 await pg.click('header .kal');pruef(await pg.evaluate(()=>TAB==='kalender'),'Vereinsschild: Der Abreißkalender öffnet den Kalender');
 // Kacheln in Kader und Stab (W5c5), Aufstellung und Pokal (W5c6, 29.11., noch nie gelaufen): Kachelzeile oben, keine mit undefined oder NaN (im Pokal vor dem ersten Spiel zwei)

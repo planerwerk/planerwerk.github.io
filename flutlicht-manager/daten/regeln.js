@@ -46,7 +46,10 @@ const REGELN={
     // Stadionatmosphäre (W5f2, vorläufig): pegel Anteil an der Lautstärke bei Stärke 1, weich Zeitkonstante in Sekunden. Stärke: grund plus groesse mal Wurzel aus
     // Plätzen durch voll (höchstens 1), mal rueckstand, wenn die Heimelf mit 2 oder mehr zurückliegt; dazu schluss ab Minute schlussAb bei knappem Stand
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.
-    atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6}
+    atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6},
+    // Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026, Claude, vorläufig): Anteil an der Lautstärke. musik und jingle hängen am Regler „Musik“, fans am Regler „Stadion“.
+    // fans: ein Gesang alle abstand Sekunden im Live-Spiel (erster nach erster), unmut, wenn die eigene Elf ab Minute unmutAb mit 2 oder mehr zurückliegt; jingleNach: Millisekunden nach dem Abpfiff; blende: Sekunden, über die ein Menütitel in den nächsten überblendet (Test 5 N128).
+    datei:{musik:0.35,jingle:0.45,fans:0.3,abstand:55,erster:12,unmutAb:60,jingleNach:2500,blende:6}
   },
   // Neue Regeln ausprobieren (K02 §4.4, K02a, 24.11., popolupo, vorläufig): Schalter, die noch aus sind, weil sie die Kalibrierung aller Vereine verschieben.
   // Im Menü je Spielstand einschaltbar (S.einst.exp). pfad: Objekt in REGELN mit dem Feld an.
@@ -849,7 +852,7 @@ const REGELN={
       tempo:[[19,1.25],[23,1],[27,0.8],[30,0.6]],tempoSonst:0.4,
       maxAlter:[[23,0],[27,-2],[30,-5]],maxAlterSonst:-8,
       positionen:1,positionenVielseitig:2},
-    verletzung:{basis:0.0016,sprungAb:1.3,sprungJe01:1.5,frischeAb:80,frischeJePunkt:0.05}, // Art und Dauer aus REGELN.medizin (K10)
+    verletzung:{basis:0.0022,sprungAb:1.3,sprungJe01:1.5,sprungMax:3,frischeAb:80,frischeJePunkt:0.05,schonung:{ab:[3,5],f:[0.5,0.2]}}, // sprungMax: Lastsprung erhöht das Risiko höchstens auf das Dreifache; schonung: ab 3 Verletzten halbes, ab 5 ein Fünftel Trainingsrisiko (Test 5 N155, 9.12.) // Art und Dauer aus REGELN.medizin (K10)
     last:{akut:7,chronisch:28,grund:2}, // grund: gewohnte Last mindestens 2 pro Tag
     planErinnerung:{vorschau:7,sprungAb:1.5,spielerAb:3,abstandTage:7}, // Erinnerung „Plan passt nicht“ (K07 §5 Nr. 4, K07b, 22.11., GESCHÄTZT)
     lernplatzErinnerung:{abstandTage:7}, // Erinnerung „Lernplatz frei“ (K07 §8, K07d, 22.11.): höchstens einmal je abstandTage
@@ -1211,7 +1214,10 @@ const REGELN={
   // Schwierigkeit (K02 §5.4, K43): ändert Bedingungen, Information, Hilfen und Geld. Spielerwerte sind auf allen Stufen gleich, gewürfelt wird gleich oft,
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
-  schwierigkeit:{standard:'normal',
+  // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4}},
+  schwierigkeit:{standard:'normal',startWahl:'mitwachsend', // startWahl: vorgewählt beim Spielstart (Test 5 N130)
+    
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),
     // gemessen am eigenen Anspruch in der eigenen Liga: Platz gegen Saisonziel (zielJePlatz je Platz, höchstens zielMax), Meister der eigenen Liga (auch 3. Liga),
     // dazu je Punkt Vorsprung über abstandAb abstandJe (höchstens abstandMax), Aufstieg, Pokal, Europapokal, Abstieg (negativ).
@@ -1219,7 +1225,9 @@ const REGELN={
     // unter totzone 0, bei voll ±1. wirkung: kleine Hebel je Einheit von s (gehalt: Gehaltsforderungen, vorstand: Entlassungsgrenze in Punkten, ziel: ab diesem Ausschlag ein Platz
     // strenger oder leichter, glueck: Glück bei Karten (nur bei Durststrecke, als Zuschlag), abwerben: Abwerbeversuche anderer Vereine (nur bei Erfolg)). partner: einmal je
     // abstand Saisons bei Ausschlag bis ab ein Zuschuss in Höhe von spiele Ligaspielen Werbung. Nie an Spielstärke, Würfeln oder Spielerwerten.
-    mitwachsend:{name:'Mitwachsend',text:'das Spiel reagiert leicht auf deinen Erfolg: nach guten Jahren etwas anspruchsvoller, in einer Durststrecke etwas Rückenwind',basis:'normal',
+    mitwachsend:{name:'Mitwachsend',text:'beginnt leicht und wird mit jeder Lizenz anspruchsvoller; dazu nach guten Jahren etwas anspruchsvoller, in einer Durststrecke etwas Rückenwind',basis:'normal',
+      lizenz:['leicht','leicht','normal','normal','schwer'], // Test 5 N130 (W5j11, vorläufig): Stufe je Lizenz (Teamleiter bis Pro), nur mit Lernstufen; ohne Lernstufen gilt basis. Auf „leicht“ hier mit Champions League.
+
       erfolg:{zielJePlatz:0.5,zielMax:3,meister:2,abstandAb:5,abstandJe:0.2,abstandMax:2,aufstieg:2,pokal:1,europa:2,abstieg:-2,gedaechtnis:0.6,grenze:8},
       wirkung:{totzone:1.5,voll:6,gehalt:0.06,vorstand:3,ziel:0.6,glueck:0.08,abwerben:0.3,partner:{ab:-0.5,abstand:4,spiele:6}}},
     // Seit K43 (26.11.2026, popolupo, vorläufig), je Stufe: sponsor als Faktor auf deine Sponsorangebote, kartenGlueck als Zuschlag auf die Chance des guten Ausgangs
@@ -1351,7 +1359,7 @@ const REGELN={
       stimmung:{ab:1,name:'Stimmung der Mannschaft ansehen',tab:'kabine'}, /* die Kachel heißt seit W5i10 „Mannschaft“ */
       stil:{ab:2,name:'Spielstil',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'wählt den Stil gegen jeden Gegner neu'},
       zurufe:{ab:2,name:'Zurufe und Halbzeitansprache',tab:'buero'},
-      vorlage:{ab:2,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
+      vorlage:{ab:1,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
       transfers:{ab:2,name:'Transfers',tab:'transfer',auto:1,wer:'der Verein',tut:'kauft und verkauft nach den Regeln der Computer-Vereine'},
       gespraeche:{ab:2,name:'Einzelgespräche',tab:'kabine',auto:1,wer:'der Co-Trainer',tut:'spricht mit Spielern, die reden wollen'},
       ansprache:{ab:2,name:'Mannschaftsansprache',tab:'kabine'},
@@ -1458,7 +1466,7 @@ const REGELN={
   // lohn je Quest (geld in Monatsgehältern netto aufs Privatkonto, vertrauen, ruf, fans, zh Zusammenhalt, verein € für den Verein), aus: leise Folgen, wenn sie verpasst wird.
   // privat: Start des Privatkontos, netto Anteil des Gehalts, lizenzPlus Gehaltserhöhung je neuer Lizenz, buchMax Zeilen im Kontoauszug.
   karriere:{
-    quests:{max:2,abstand:14,erstAb:7,angebotTage:7,voll:0.9,verkaufMinKader:18,
+    quests:{max:2,abstand:14,erstAb:7,nachStart:14,angebotTage:7,voll:0.9,verkaufMinKader:18,
       lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000},einer:{fans:2},cool:{medien:5},verkauf:{geld:1}},
       aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
     // zuhause (§5): Stufen je Bereich mit Preis und laufenden Kosten je Monat, Spende, kleine Wirkungen; wiederverkauf: Anteil beim Wechsel, pauseTage: Urlaub nur ohne eigenes Spiel in so vielen Tagen

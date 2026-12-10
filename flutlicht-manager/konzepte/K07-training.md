@@ -96,6 +96,7 @@ Der Plan ist eine Tabelle **„Tage bis zum nächsten Spiel / Tage seit dem letz
 - **Last eines Tages** = Frischeverlust aus Training und Spiel.
 - **Akute Last** = Summe der letzten 7 Tage. **Chronische Last** = Wochenschnitt der letzten 28 Tage.
 - **Belastungssprung** = akute Last / chronische Last. Gespeichert wird nur die Tageslast der letzten 28 Tage je Spieler (`last`), das Verhältnis wird berechnet.
+- **Seit Test 5 (9.12.2026, N155):** Der Sprung erhöht das Trainingsrisiko höchstens auf das Dreifache (`sprungMax:3`). Fehlen schon 3 Spieler verletzt, halbiert das Trainerteam das Risiko, ab 5 Verletzten bleibt ein Fünftel (`schonung`). Damit die Saison gleich viele Verletzungen behält, steigt `basis` von 0,0016 auf 0,0022. Vorher hatten einzelne Vereine in der ersten Woche nach dem Urlaub bis zu 11 Verletzte, jetzt höchstens etwa 6 (`tests/verletzt-auftakt.js`).
 
 ## 4. Abläufe
 
@@ -236,7 +237,7 @@ training:{
   lernen:{mindestTage:3},
   umschulung:{verwandt:4,fremd:2,verwandtAb:75,max:90,maxVielseitig:95,einsatzWoche:1},
   einzelPlaetze:5,
-  verletzung:{basis:0.0015,sprungAb:1.3,sprungJe01:1.5,frischeAb:80,frischeJePunkt:0.05},
+  verletzung:{basis:0.0022,sprungAb:1.3,sprungJe01:1.5,sprungMax:3,frischeAb:80,frischeJePunkt:0.05,schonung:{ab:[3,5],f:[0.5,0.2]}},
   last:{akutTage:7,chronischTage:28},
   computerVorlagen:true
 }

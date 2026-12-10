@@ -32,8 +32,9 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
 
 // 2. Sperren und Automatik im Einzelnen
 {const {S,F,ev}=welt(true),t=ev('myT()'),stil=t.stil,vorlage=t.vorlage,preis=t.price,kap=t.kap,cap=t.cap;
-  F.setStil('pressing');F.setVorlage('schonen');F.setPrice(99);F.startBuild('cap');F.loan(5);F.setEinstellung('saison');F.setTac('SO');
-  pruef(t.stil===stil&&t.vorlage===vorlage&&t.price===preis&&!S.constr&&S.loan===0&&(t.einstellung||'normal')==='normal'&&t.tac!=='SO','Gesperrte Aktionen ändern nichts (Stil, Vorlage, Preis, Ausbau, Kredit, Einstellung, sehr offensiv)');
+  F.setStil('pressing');F.setPrice(99);F.startBuild('cap');F.loan(5);F.setEinstellung('saison');F.setTac('SO');
+  pruef(t.stil===stil&&t.price===preis&&!S.constr&&S.loan===0&&(t.einstellung||'normal')==='normal'&&t.tac!=='SO','Gesperrte Aktionen ändern nichts (Stil, Preis, Ausbau, Kredit, Einstellung, sehr offensiv)');
+  F.setVorlage('schonen');pruef(t.vorlage==='schonen'&&vorlage!=='schonen','Training geht schon auf der ersten Stufe: die Trainingsvorlage ist wählbar (Test 5 N153)',`${vorlage} → ${t.vorlage}`);
   F.setTac('O');F.setForm('4-3-3');pruef(t.tac==='O'&&t.form==='4-3-3'&&S.lizenz.aufgaben.ordnung===1,'Als Teamleiter frei: Grundordnung und Ausrichtung in drei Stufen, die Aufgabe zählt');
   pruef(!!S.sponsOffers&&!S.spons,'Sponsor: Beim Start ist nichts unterschrieben, den Trikotsponsor wählst du (K35d N56)',S.spons&&S.spons.name);
   const frei=ev('frei'),autoB=ev('autoB');
@@ -102,7 +103,9 @@ const punkte=(S,F,id)=>{const lg=S.teams[id].lg,r=F.table(lg).find(x=>x.id===id)
 // Ebenfalls ausgenommen: die Gerüchteküche (U17b). Sie wählt jede Woche gezielt ein Gerücht über deinen Verein, das die Stimmung drückt, Computer-Vereine bekommen keins (T1.1).
 // Und die Ereigniskarten (U12d): Viele treffen gezielt deinen Verein (etwa „Ein Spieler heiratet“), im anderen Lauf also einen anderen Verein (T5.1).
 // Und die Überlastung junger Spieler (K08 §5.4): −2 Stimmung je Woche nur in deinem Verein (T42.2, in Seed 15 an Tag 68 bei einem jungen Spieler).
-{const TAGE=150,mach=mein=>{const {W,F}=neueWelt();F.buildWorld(SEED+10);const S=W.S;S.my=mein;S.mgr='Sim';F.setTarget();F.lizenzStart(false);allesAuto(S,W.ev,true);delete S.lizenz.auto.testspiele;W.ev('geruechteWoche=()=>{}');W.ev('kartenWoche=()=>{}');W.ev('belastungJung=()=>null'); /* ueberBelastung ist const, sie fragt belastungJung */F.sponsOffers();S.lineup=F.bestXI(mein,W.ev('myT()').form);return{W,F};};
+// Und die Prägung junger Spieler nach großen Spielen (K08 §5.3): Bei deinem Verein entscheidet sie erst nach den Tagen, in denen du mit ihm reden kannst, bei Computer-Vereinen sofort (Test 5, nach weniger Verletzten stand ein 18-Jähriger im Topspiel).
+// Und die Gegner-Infos (K44): Nur der Gegner deines Vereins stellt vielleicht um oder hat einen Erkälteten, beim selben Verein als Computer-Verein nicht.
+{const TAGE=150,mach=mein=>{const {W,F}=neueWelt();F.buildWorld(SEED+10);const S=W.S;S.my=mein;S.mgr='Sim';F.setTarget();F.lizenzStart(false);allesAuto(S,W.ev,true);delete S.lizenz.auto.testspiele;W.ev('geruechteWoche=()=>{}');W.ev('kartenWoche=()=>{}');W.ev('belastungJung=()=>null'); /* ueberBelastung ist const, sie fragt belastungJung */W.ev('kiUmstellen=()=>null');W.ev('gegnerBesonderes=()=>null');W.ev('praegungNachSpiel=()=>{}');F.sponsOffers();S.lineup=F.bestXI(mein,W.ev('myT()').form);return{W,F};};
   const a=mach(6),b=mach(30),bild=x=>JSON.stringify(x.W.S.pl.filter(p=>p.team===6).map(p=>[p.id,p.str,p.fit,p.ko,p.form,p.sp,p.st,p.inj,p.sv,p.ww,p.ea]))+JSON.stringify([x.W.S.teams[6].form,x.W.S.teams[6].zh,x.W.S.res[1].filter(r=>r[0]===6||r[1]===6)]);
   const schritt=x=>{const S=x.W.S;if(S.sponsOffers)x.F.sponsorWaehlen(0);if(S.fired){S.fired=0;S.trust=60;S.ruf=null;}x.W.ev('tagEnde')(S.tag);S.tag++;S.gespielt=-1;x.W.ev('tagBeginn')(S.tag);};
   let gleich=0;for(let i=0;i<TAGE;i++){schritt(a);schritt(b);if(bild(a)!==bild(b))break;gleich++;}

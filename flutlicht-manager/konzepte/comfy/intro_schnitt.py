@@ -7,6 +7,7 @@ import sys,subprocess,os
 # Einstellung, Variante, von, bis (Sekunden im Clip). Gewählt nach Durchsicht am 7.12.: flacher Stil überall, Ball eindeutig im Tor.
 FOLGE=[('s01_daemmerung','d',0,5.1),('s02_lampen','d',0.4,4.4),('s03_schals','d',0,4.6),('s04_tunnel','b',0,5.1),('s05_trainer','b',0,4.6),
        ('s06_anstoss','a',0,4.2),('s07_dribbling','a',0,4.6),('s08_schuss','a',0,3.9),('s09_netz','b',1.2,4.8),('s10_jubel','a',0,5.1),('s11_schluss','a',0,5.1)]
+# Test 5 N127 (9.12. abends): Die Spielfassung bilder/videos/intro.webm hat s08_schuss nicht mehr; dort läuft s07 in Zeitlupe (siehe bilder/videos/LIESMICH.md).
 X=0.4  # Überblendung
 
 def main():

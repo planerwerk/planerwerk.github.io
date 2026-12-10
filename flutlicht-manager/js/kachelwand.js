@@ -42,9 +42,8 @@ const bild=(id,box='0 0 64 44')=>`<svg viewBox="${box}" aria-hidden="true" focus
 // später auf eigene Seiten, etwa Ärzte, Nachwuchs, Fans und Post). Der Kalender liegt am Abreißkalender im Vereinsschild.
 const KACHELWAND=[
   ['Mannschaft','g-mannschaft',[
-    {id:'kader',name:'Kader',tab:'kader'},
-    {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation']},
-    {id:'taktik',name:'Taktik',tab:'aufst',anker:'Formation',ber:['ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']},
+    {id:'kader',name:'Kader',tab:'kader'}, /* Verträge stehen im Kader (Spalte „bis“, Spielerkarte): keine eigene Kachel mehr (Test 5 N141, N151) */
+    {id:'aufstellung',name:'Aufstellung',tab:'aufst',ber:['aufstellung','formation','ausrichtung3','stil','ausrichtung5','rollen','schuetzen','einstellung']}, /* Taktik ist dieselbe Seite: eine Kachel (Test 5 N141) */
     {id:'training',name:'Training',tab:'training',ber:['vorlage','lernziel','umschulung','sommer']},
     {id:'kabine',name:'Mannschaft',tab:'kabine',ber:['stimmung','gespraeche','ansprache','kapitaen','kaderrollen','versprechen']},
     {id:'stab',name:'Trainerstab',tab:'stab',ber:['stab']},
@@ -59,7 +58,6 @@ const KACHELWAND=[
     {id:'testspiele',name:'Testspiele',tab:'training',anker:['Testspiele','Sommerpause','Trainingslager'],ber:['testspiele','lager']}]], /* Testspiele gibt es nur in der Saison (Prüfung HJ8) */
   ['Verein','g-verein',[
     {id:'transfers',name:'Transfers',tab:'transfer',ber:['transfers','beobachten','berater','ausland','suchauftrag','abwerben']},
-    {id:'vertraege',name:'Verträge',tab:'kader',ber:['vertraege','leihe','pate','praemien']},
     {id:'finanzen',name:'Finanzen',tab:'finanzen'},
     {id:'sponsoren',name:'Sponsoren',tab:'sponsoren',ber:['sponsor','marketing'], /* eigener Bildschirm seit K35c W5c13; offene Angebote gehen darüber als Fenster auf */
       wohin:()=>S.sponsOffers?{tab:'sponsoren',ev:'sponsor'}:werbungAusstehend()?{tab:'sponsoren',ev:'werbung'}:null},
@@ -85,7 +83,7 @@ function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln
 // Zahl am Rand der Kachel: etwas wartet auf dich
 function kwZahl(id){const sq=squad(S.my);
   if(id==='transfers')return S.offers.length;
-  if(id==='medizin')return sq.filter(p=>p.inj>0).length;
+  if(id==='medizin')return sq.filter(p=>p.inj>0&&p.vl&&p.vl.ab>(S.medGesehen==null?-1:S.medGesehen)).length; // nur neue seit dem letzten Besuch (Test 5 N156)
   if(id==='kabine')return sq.filter(p=>stimmungArt(p)).length;
   if(id==='post')return postNeu()+offeneEreignisse().filter(e=>e[4]).length; // ungelesene Nachrichten (Prüfung HK11) und offene Entscheidungen (W5c5)
   if(id==='vorstand')return (wahlEmpfOffen()?1:0)+(ultimatumText()?1:0); // Wahlempfehlung möglich, Ultimatum läuft (Prüfung HK2)
@@ -100,7 +98,7 @@ function postGelesen(){if(S&&S.postGesehen!==(S.newsZ||0)){S.postGesehen=S.newsZ
 function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}.${kwNurAnsehen(k)?'':' Bis dahin erledigt das der Trainerstab.'}`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
-const KACHELBILDER=['kader','aufstellung','taktik','training','kabine','medizin','nachwuchs','presse','vorstand']; /* stab vorerst ohne Bild: die Trainer wirkten wie mit gelben Boxhandschuhen (K35c N40), bis ein neues erzeugt ist */
+const KACHELBILDER=['kader','aufstellung','training','kabine','medizin','nachwuchs','presse','vorstand']; /* stab vorerst ohne Bild: die Trainer wirkten wie mit gelben Boxhandschuhen (K35c N40), bis ein neues erzeugt ist */
 const mitBildern=klein=>!klein&&KACHELBILDER.length>0&&kachelbildLesen()==='bild';
 const kachelBild=(id,klein)=>mitBildern(klein)&&KACHELBILDER.includes(id)?`<img src="bilder/kacheln/${id}.webp" alt="" draggable="false">`:bild(id);
 function kachelwand(klein){ // klein: unter der Szene (Büro als Szene), ohne Legende

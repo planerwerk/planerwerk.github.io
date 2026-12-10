@@ -136,4 +136,12 @@ for(const k of ['leicht','normal']){const {W,S}=welt(k),ev=W.ev,t=ev('myT()'),I=
   pruef(ok,'Scouting-Spannen nach Schwierigkeit: Leicht schmaler, Schwer breiter, eigene Spieler genau, ohne Zufall',
     `Spanne ${l.w} / ${n.w} / ${s.w}, Abweichung ${l.ab.toFixed(2)} / ${n.ab.toFixed(2)} / ${s.ab.toFixed(2)}, eigene genau ${l.genau&&n.genau&&s.genau}`);}
 
+// Mitwachsend mit Lernstufen (Test 5 N130, W5j11): beginnt leicht, mit Champions League, steigt mit der Lizenz; ohne Lernstufen wie bisher normal
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREIN;S.mgr='Test';F.setTarget();F.stufeAnwenden('mitwachsend',true);F.lizenzStart(true);
+  const M=W.ev('REGELN').schwierigkeit.mitwachsend,folge=[S.stufe];for(let i=1;i<M.lizenz.length;i++){F.lizenzAufstieg('test');folge.push(S.stufe);}
+  pruef(JSON.stringify(folge)===JSON.stringify(M.lizenz)&&!!S.mitw,'Mitwachsend mit Lernstufen: Stufe folgt der Lizenz',folge.join(' → '));
+  S.stufe='leicht';pruef(W.ev('stufe().ohneCL')===false&&W.ev('REGELN.schwierigkeit.stufen.leicht.ohneCL')===true,'Mitwachsend auf „leicht“: mit Champions League, die Stufe „Leicht“ selbst bleibt ohne');
+  const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);W2.S.my=VEREIN;F2.setTarget();F2.stufeAnwenden('mitwachsend',false);pruef(W2.S.stufe==='normal','Mitwachsend ohne Lernstufen: Grundlage normal',W2.S.stufe);
+  pruef(W.ev('REGELN.schwierigkeit.startWahl')==='mitwachsend','Beim Spielstart ist „mitwachsend“ vorgewählt');}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

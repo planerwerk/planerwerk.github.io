@@ -19,7 +19,7 @@ const EREIGNISSE=[
   ['lizenz','Neue Lizenz','stab',()=>lizenzKarte(),1,()=>S.lizenz.karte.stufe],['karten','Ereignis','post',()=>kartenKarte(),1,()=>evSig(S.karten.offen)],
   ['presse','Presse','presse',()=>S.pk||ifrOffen()?presseKarte():'',1,()=>S.pk?evSig([S.pk]):'ifr'],
   ['zielgespraech','Zielgespräch','vorstand',()=>zielgespraechKarte(),1],['zwischenbilanz','Zwischenbilanz','vorstand',()=>zwischenbilanzKarte(),1],['ultimatum','Ultimatum','vorstand',()=>ultimatumKarte(),1],
-  ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1,()=>evSig(S.gw)],['nebenquest','Nebenquest','kabine',()=>nqAngebotKarte(),1,()=>S.nq&&S.nq.angebot?S.nq.angebot.k+':'+S.nq.angebot.tag:''],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],
+  ['gespraechswunsch','Gesprächswunsch','kabine',()=>gespraechswunschKarte(),1,()=>evSig(S.gw)],['nebenquest','Eine Bitte','kabine',()=>nqAngebotKarte(),1,()=>S.nq&&S.nq.angebot?S.nq.angebot.k+':'+S.nq.angebot.tag:''],['sponsor','Trikotsponsor','sponsoren',()=>sponsorWahlKarte(),1],
   ['werbung','Werbeangebote','sponsoren',()=>werbungAusstehend()&&frei('sponsor')?werbungAngebotsKarte():'',1,()=>Object.keys(S.werbOffers).sort().join(',')],
   ['angebote','Angebote','transfers',()=>angeboteKarte(),1,()=>evSig(S.offers)],['abwerben','Abwerbeversuch','transfers',()=>kiAbwerbenKarte(),1,()=>evSig([kiAbwOffen()])],
   ['deadline','Transferschluss','transfers',()=>deadlineKarte(),1],['pokallos','DFB-Pokal','pokal',()=>pokalLosKarte(),1],
@@ -33,7 +33,9 @@ const ereignisAnlass=e=>{try{return e[5]?String(e[5]()):'1';}catch(x){return'1';
 const ereignisNeu=(alt,jetzt)=>{if(alt==null)return true;const a=new Set(String(alt).split(','));return String(jetzt).split(',').some(x=>!a.has(x));};
 const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):[];
 // Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt. Mit dem Öffnen gilt der Anlass als gesehen.
-function ereignisOeffnen(k){const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
+function ereignisOeffnen(k){if(k==='sponsor'&&S.sponsOffers&&frei('sponsor')){closeOv();(S.evGes||(S.evGes={})).sponsor='1';if(TAB!=='sponsoren')tab('sponsoren');else render(); /* Trikotsponsor auf der Seite Sponsoren unter Finanzen, nicht als Fenster in der Post (Test 5 N136) */
+    const c=typeof document!=='undefined'&&document.querySelector&&document.querySelector('.sp-angebot');if(c){c.scrollIntoView&&c.scrollIntoView({block:'start'});const b=c.querySelector('button');if(b)b.focus();}return;}
+  const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
   const studio=k==='karten'&&typeof szeneStudio==='function'?szeneStudio(bild(e[2]),e[1]):''; /* Ereigniskarte im Nachrichtenstudio (W5d15) */
   ov(`<div class="ev-dlg" data-ev="${k}">${studio}<div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Entscheidung</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
     ${k==='zielgespraech'&&S.zgGruss?'':'<div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render();ereignisFokus()">Später</button></div>'}</div>`); /* das erste Zielgespräch mit der Begrüßung hat kein „Später“ (W5g2, Test 3 des Nutzers) */

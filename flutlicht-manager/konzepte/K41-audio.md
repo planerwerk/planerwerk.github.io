@@ -94,6 +94,15 @@ Offen: Musik (§2, erst mit klarer Lizenz).
 
 **Für dich:** Willst du überhaupt Musik, oder reicht Stadionatmosphäre?
 
+## 13. Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026, Claude)
+
+- **Quelle:** ACE-Step 1.5 auf dem Rechner des Nutzers (`konzepte/comfy/klang_bauen.py`, `klang.jsonl`, über `START.bat`), 26 Stücke: Titelmusik ohne Gesang (6 × 90 s), Jingles (12 × 10 s), Fangesänge nur mit Stimmen (8 × 25 s). Alle Texte selbst geschrieben, keine echten Fangesänge, keine Vereinsnamen.
+- **Einbau:** `konzepte/comfy/klang_einbau.py` macht daraus Opus in WebM unter `bilder/ton/`, Lautheit angeglichen, Stille am Ende weg, weich ein- und ausgeblendet, und schreibt die Liste `daten/klang.js` (`KLANG_DATEIEN`).
+- **Im Spiel (`js/klang.js`):** Titelmusik aus Datei statt der erzeugten Hymne (Regler „Musik“). Jingle nach jedem eigenen Pflichtspiel und bei Meister, Pokal, Aufstieg oder Abstieg (Regler „Musik“). Im Live-Spiel ein Fangesang alle 55 Sekunden, nach einem eigenen Tor sofort „Tor“, bei 2 Toren Rückstand ab Minute 60 „Unmut“ (Regler „Stadion“). Fassungen der Reihe nach, kein Zufall, keine Wirkung aufs Spiel. Pegel in `REGELN.klang.datei`.
+- **Ohne Dateien** bleibt alles wie vorher: Die Liste ist leer, dann klingt der erzeugte Klang.
+- Jingle „Saisonstart“ beim Anpfiff des ersten eigenen Pflichtspiels der Saison im Live-Spiel.
+- **Stand 9.12.:** alle 26 Stücke eingebaut (9,7 MB). Der Startbildschirm spielt die Titel nacheinander, erst die ruhigen, dann die rockigen, und blendet über 6 Sekunden ins nächste Stück (Test 5 N128). Je Jingle und je Gesang gibt es zwei Fassungen, sie wechseln sich ab.
+
 ## Quellen
 
 - ElevenLabs MCP-Server: https://github.com/elevenlabs/elevenlabs-mcp
