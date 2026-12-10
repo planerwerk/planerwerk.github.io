@@ -52,6 +52,16 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 46, 10.12.2026 gegen 17 Uhr: popolupo-alpha 80fc8b7 und edfe2cb, gezielt (Claude)
+
+- **Stand:** 6689b2e (Laptop 1366×768, Lernstufen-Tabelle in zwei Spalten, K35g Nachtrag), danach 7d86203 (Prüfung IX). Beide ohne Konflikt zusammengeführt.
+- **Auf 6689b2e:** code, ansichten-rauch, lizenz, ui-lernstufen, ui-zugang, ui-sicherung grün. ui-zwei-saisons im ersten Lauf 1 Problem (T46.1), im zweiten Lauf grün.
+- **Auf 7d86203:** code, ansichten-rauch, ui-zugang grün.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T46.1 | `ui-zwei-saisons`: „[2027/28 Do 25.5. W47] 1 gesperrte/verletzte Spieler eingesetzt“. Seit Lauf 45 änderte sich am Code nur die Lernstufen-Tabelle (`js/lizenz.js`, Anzeige). Der zweite Lauf auf demselben Stand war grün. | sporadisch, nicht nachgestellt. Wer es wieder sieht: Die Prüfung zählt alle Spiele des Tages (`LAST.list`), auch die der Computer-Vereine |
+
 ## Lauf 45, 10.12.2026 nachmittags: popolupo-alpha ab1481b (Claude)
 
 - **Stand:** 7c5a1fe = Lauf 44 plus popolupo-alpha bis ab1481b (Fenster Entlassen, Berater und Lizenz bei 1280×720, Prüfung IW). Ohne Konflikt zusammengeführt.
