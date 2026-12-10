@@ -1001,6 +1001,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-gross{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px}
 .ein-gross b{font-family:var(--f-disp);font-size:20px}
 .ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}
+.gs-themen .ein-gross{padding:10px 12px}.gs-themen .ein-gross b{font-size:17px;line-height:1.2}.gs-themen .ein-gross small{font-size:13px;line-height:1.3} /* Gesprächsthemen: Titel in höchstens zwei Zeilen, das Fenster passt bei 1280 × 720 (10.12.2026) */
 .ein-nav{justify-content:flex-end;margin-top:18px}
 /* Zeitung als Zeitung (K35d N52): Zeitungspapier mit Korn und Knick, Fraktur-Titel, Ausgabezeile, Dachzeile, Pressefoto im Druckraster, Blocksatz in Spalten */
 .zeitung{position:relative;background-color:#f3eee0;background-image:linear-gradient(90deg,rgba(60,50,30,.035) 1px,transparent 1px),linear-gradient(rgba(60,50,30,.03) 1px,transparent 1px),linear-gradient(180deg,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%);background-size:3px 3px,3px 3px,100% 100%;
