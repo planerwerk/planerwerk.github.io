@@ -15,4 +15,7 @@ klicken, fertige Teile werden übersprungen.
 Wenn etwas schiefgeht, steht es in paket_log.txt. Das Log ist immer in der
 ZIP dabei.
 
-Stand 9.12.2026: Claude hat alles (Gesichter, Song, Intro, Klang).
+Stand 10.12.2026: Neu sind 24 Stadien mit Wahrzeichen (Tag und Nacht, je zwei
+Fassungen), 10 neue Szenen (Tor, Rote Karte, Verletzung, Elfmeter, Zeitung,
+Videoanalyse, Scout, Arzt, Mannschaftsbus, Trainingslager) und 68 Videos daraus.
+Das dauert einige Stunden. Alles andere hat Claude schon.
