@@ -43,7 +43,7 @@ const wertSicht=p=>{if(p.team===S.my)return value(p);const k=Object.assign({},p,
 // Merkmale je Kenntnis (K18 §3.2): unter 20 nichts, bis 39 das Auffälligste, bis 59 die Stärken, ab 60 alles
 function merkmaleSicht(p){const alle=sichtbareMerkmale(p);if(p.team===S.my)return{liste:alle,hinweis:''};const k=kenntnis(p),st=alle.filter(m=>!RP.merkmale[m].schwaeche);
   if(k<20)return{liste:[],hinweis:'unbekannt (Kenntnis unter 20)'};if(k<40)return{liste:st.slice(0,1),hinweis:'nur das Auffälligste (Kenntnis unter 40)'};
-  if(k<60)return{liste:st,hinweis:'Schwächen unbekannt (Kenntnis unter 60)'};return{liste:alle,hinweis:''};}
+  if(k<60)return{liste:st,hinweis:'Schwächen unbekannt, Kenntnis unter 60'};return{liste:alle,hinweis:''};}
 // Empfehlung (K18 §5.3): Mitte gegen deinen besten Spieler auf derselben Position
 function empfehlung(p){const E=RSC.empfehlung,s=staerkeSicht(p),best=squad(S.my).filter(q=>q.pos===p.pos).sort((a,b)=>b.str-a.str)[0];if(!best)return'verpflichten';
   const d=s.mitte-best.str;return d>=E.verpflichten?'verpflichten':d>=E.beobachten?'beobachten':'kein Bedarf';}

@@ -888,6 +888,15 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tr-karte .pk-verein,.kd-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
 .tr-karte .pk-verein>div,.kd-karte .pk-verein>div{justify-items:start}
 .tr-karte .grid.pk-oben,.tr-karte .grid,.kd-karte .grid.pk-oben,.kd-karte .grid{grid-template-columns:1fr}
+/* Spielerkarte als Fenster ab 1200 px: drei Spalten wie eine Pinnwand statt zwei Reihen. Bei 1280 × 720 war das Fenster fast 2000 px hoch (drei Bildschirme).
+   Die Reihenfolge im DOM bleibt (Tab-Folge, Tests), nur die Karten fließen in Spalten (10.12.2026) */
+@media (min-width:1200px){
+  .ovb:has(> .pkopf){width:min(1240px,100%);display:block;columns:3;column-gap:14px}
+  .ovb:has(> .pkopf)>.pkopf{column-span:all;margin-bottom:14px}
+  .ovb:has(> .pkopf)>.grid{display:contents}
+  .ovb:has(> .pkopf)>.grid>*{break-inside:avoid;margin:0 0 14px}}
+.pk-stat th,.pk-stat td{padding-left:5px;padding-right:5px}.pk-stat td:nth-child(2){max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovb .pk-stat{font-size:13px}.ovb .pk-stat th{letter-spacing:0}.ovb .pk-stat th,.ovb .pk-stat td{padding-left:4px;padding-right:4px}.ovb .pk-stat td:nth-child(2){max-width:7.5em} /* alle Spalten samt Pokal in der schmalen Spalte (10.12.2026) */
+.pk-klapp>summary{cursor:pointer;font-weight:700;padding:6px 0}.pk-klapp[open]>summary{margin-bottom:8px} /* Verleihen zugeklappt: braucht man selten (10.12.2026) */
 .tr-karte .pk-name h2,.kd-karte .pk-name h2{font-size:24px;white-space:normal;overflow:visible} /* langer Name bricht um (K35d N72) */
 .kd-liste tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
