@@ -41,7 +41,7 @@ function liveFrame(){
   <div class="tabs lv-tabs">${LV_TABS.map(([k,l])=>`<button id="lv-tab-${k}" onclick="liveTab('${k}')">${l}</button>`).join('')}</div>
   <div id="lv-pause"></div><div id="lv-inhalt" class="lv-inhalt"></div>
   <p class="lv-meldung" id="lv-meldung" role="status"></p><div class="row lv-steuer" id="lv-steuer"></div></div>`);
-  document.getElementById('lv-titel').textContent=liveTitel();}
+  document.getElementById('lv-titel').textContent=liveTitel();if(typeof dialogBenennen==='function')dialogBenennen();} /* Name des Fensters erst nach dem Titel (Prüfung IX2) */
 function liveAnhaltenKarte(){const E=liveEinst();return`<div class="card"><h3>Live-Spiel: wann es anhält</h3><div class="form">
     ${[['tor','Tor'],['rot','Rote Karte'],['verletzung','Verletzung eines eigenen Spielers'],['elfmeter','Elfmeter'],['gelbRotGefahr','eigener Spieler mit Gelb']].map(([k,l])=>`<label class="pick"><input type="checkbox" ${E.anhalten[k]?'checked':''} onchange="liveEinstSetzen('${k}',this.checked);save()"> ${l}</label>`).join('')}
     <label class="pick"><input type="checkbox" ${E.anhalten.frischeUnter?'checked':''} onchange="liveEinstSetzen('frischeUnter',this.checked?${RL.anhalten.frischeUnter}:0);save()"> eigener Spieler unter ${RL.anhalten.frischeUnter} % Frische</label></div></div>`;}

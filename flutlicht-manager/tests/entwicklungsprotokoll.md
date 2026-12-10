@@ -424,6 +424,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung IX behoben** (Abschnitt IX in `konzepte/_konsistenzpruefung.md`):
+    - Die Transferliste hat keine doppelten Tab-Halte mehr.
+    - In Kader und Transfers bleibt der Fokus mit der Tastatur in der Liste.
+    - Das Live-Fenster hat einen Namen.
+    - Der Fenstertitel auf dem Startbildschirm stimmt.
+    - Der Fokus kehrt bei doppelter Aktion auf das richtige Element zurück.
+    - Nebenquests zeigen ihren Fortschrittsbalken.
+    - Kein unsichtbarer Fokus nach dem letzten Ereignis.
+    - „Karriere-Abschluss ▶“ bleibt einzeilig.
+  - **Größenwahl warnt:** In den Einstellungen steht unter 100/115/130 %, welche Stufe in diesem Fenster nicht mehr auf eine Seite passt (nur in der Windows-App).
+  - **1280×720 mit 115 %** (innen 1113×626): Fenster bis 650 px Höhe haben 300 px Mindesthöhe, Tabelle und Stab sind etwas enger. Es passen alle Ansichten.
   - **„Lernstufen: wer was macht“** (Einstellungen, auch über das Lizenz-Fenster) steht ab 1001 px in zwei Spalten, Texte brechen um.
     - Die Tabelle ist etwa 1550 statt 2600 px hoch, das ganze Fenster 2743 statt 3767 px; es rollt weiter, wie alle Einstellungen.
     - Kein Querrollen bei 1026, 1099 und 1256 px.

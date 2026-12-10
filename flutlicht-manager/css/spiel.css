@@ -591,7 +591,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ps-tab tr.ps-du td{background:color-mix(in srgb,var(--signal) 18%,transparent)}
 .ps-n{background:none;border:0;box-shadow:none;padding:0;min-height:0;font-weight:800;color:var(--chalk);text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
-@media (min-width:1001px) and (max-width:1199px){.top{column-gap:12px}.ecke{display:grid;grid-template-columns:repeat(3,36px);gap:4px;align-self:center}.ecke .hinweise{grid-row:2}.top>.go{max-width:190px}.top>.go small{white-space:normal;line-height:1.15}.top>.go{font-size:18px;padding-left:12px;padding-right:12px}.stats{gap:12px}.stats b{font-size:21px}.top .cn{font-size:23px}} /* 1001–1199 px (125 % Zoom): die runden Knöpfe in zwei kurzen Reihen statt einer eigenen Zeile, der Kopf bleibt 101 px hoch (10.12.2026) */
+@media (min-width:1001px) and (max-width:1199px){.top{column-gap:12px}.ecke{display:grid;grid-template-columns:repeat(3,36px);gap:4px;align-self:center}.ecke .hinweise{grid-row:2}.top>.go{white-space:nowrap}.top>.go small{display:block;max-width:166px;margin-left:auto;margin-right:auto}.top>.go small{white-space:normal;line-height:1.15}.top>.go{font-size:18px;padding-left:12px;padding-right:12px}.stats{gap:12px}.stats b{font-size:21px}.top .cn{font-size:23px}} /* 1001–1199 px (125 % Zoom): die runden Knöpfe in zwei kurzen Reihen statt einer eigenen Zeile, der Kopf bleibt 101 px hoch (10.12.2026) */
 header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
@@ -750,6 +750,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card,.zwei-schirm>.vs-spalte{overflow:visible}}
 /* Pokal (9.12.2026): DFB-Pokal und Europapokal nebeneinander unter den Kacheln, jede Karte scrollt für sich; ohne Europapokal eine Karte über die ganze Breite */
 .pk-schirm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:14px;height:calc(100vh - 265px - var(--kopf-h,101px));min-height:300px}@media (min-width:1001px) and (max-height:680px){.pk-schirm{min-height:220px}}
+@media (min-width:1001px) and (max-height:650px){main .as-schirm,main .zwei-schirm,main .nw-schirm,main .st-schirm,main .fi-schirm,main .kd-schirm,main .tg-schirm,main .kb-schirm,main .sp-schirm{min-height:300px}.stab-k{gap:0}main .grid.wide>.card{padding-top:9px;padding-bottom:9px}main .grid.wide .seg button{padding-top:2px;padding-bottom:2px}} /* 1280×720 mit 115 % (innen 1113×626): Tabelle und Stab ohne Rollen (10.12.2026) */
 .pk-schirm>.card{overflow:auto;min-height:0;margin:0}
 /* Medien mit offenem Interview (9.12.2026): Kopfzeile mit „Interviews ausschalten“ rechts, die Gerüchteküche scrollt in ihrer Karte */
 .ifr-kopf{margin-bottom:4px}.ifr-kopf h3{margin:0}.ifr-kopf .ifr-aus{margin-left:auto;padding:4px 10px;font-size:13px}
@@ -1182,6 +1183,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @media (min-width:1001px){.ovb.ovb:has(.card.qs){width:min(1240px,100%)}
   .ovb:has(.card.qs) .qs-k{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:10px;align-items:center}
   .ovb:has(.card.qs) .qs-k>.qs-sym{grid-row:span 2;font-size:30px}
+  .ovb:has(.card.qs) .nq-liste .qs-k{row-gap:3px}.ovb:has(.card.qs) .nq-liste .qs-k>.qs-sym{grid-row:span 4} /* Nebenquests haben fünf Teile, der Balken bleibt rechts neben dem Bild (Prüfung IX6) */
   .ovb:has(.card.qs) .qs-lohn{gap:5px}.ovb:has(.card.qs) .qs-frei{padding:1px 9px;font-size:13px}
   .ovb:has(.card.qs) .qs-k{padding-top:8px;padding-bottom:8px}.ovb:has(.card.qs) .qs-k button{padding:3px 10px;font-size:13px}
   .ovb:has(.card.qs) .nq-liste:not(:has(.qs-k)){padding-top:8px;padding-bottom:8px}.ovb:has(.card.qs) .nq-liste:not(:has(.qs-k))>h3{margin:0 0 2px}
@@ -1202,6 +1204,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .nq-sym{display:inline-grid;place-items:center;line-height:1}
 .nq-zeile{margin:6px 0 0;font-size:14px}
 .nq-liste .qs-k small{color:var(--mist)}
+.nq-liste .qs-k>.ba-balken{justify-self:stretch;width:100%} /* Fortschritt sichtbar, vorher 0 px breit (Prüfung IX6) */
 .lz-gehalt{font-size:16px}
 .zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px} /* Zuhause (K35d-karriere §5) */
 /* Halbzeit als Kabinen-Szene (K35d N78, Lauf 37): Bild der Kabine, darüber Co-Trainer und Spieler auf der Bank */

@@ -47,7 +47,7 @@ function ereignisOeffnen(k,selbst){if(k==='sponsor'&&S.sponsOffers&&frei('sponso
 // Bleibt das Ereignis offen (etwa eines von mehreren Angeboten entschieden), kommt die neueste Meldung als Einblendung. Fenster mit eigenem Ergebnis (Zielgespräch) überdecken dieses.
 // Nach dem Schließen: Fokus auf den Posteingang oder die Überschrift, damit die Tastatur nicht im Leeren steht (Prüfung HZ4); nicht, wenn schon das nächste Fenster offen ist
 function ereignisFokus(){if(typeof document==='undefined'||!document.querySelector||(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()))return;
-  const z=document.querySelector('.ev-zeile')||document.querySelector('main h1, main h2, main h3');if(!z)return;if(z.tagName!=='BUTTON'&&!z.hasAttribute('tabindex'))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(x){}}
+  const z=document.querySelector('.ev-zeile')||document.querySelector('main h1:not(.sr), main h2, main h3'); /* nicht die unsichtbare Büro-Überschrift (Prüfung IX7) */if(!z)return;if(z.tagName!=='BUTTON'&&!z.hasAttribute('tabindex'))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(x){}}
 function ereignisErgebnis(e,n0){const neu=Math.max(0,Math.min(3,(S.newsZ||0)-n0)),l=(S.news||[]).slice(0,neu);if(!l.length){toast(`Erledigt: ${e[1]}`);return;}
   ov(`<div class="ev-erg"><div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Ergebnis</small><h2>${esc(e[1])}</h2></div><button class="x" onclick="closeOv();render();ereignisFokus()" aria-label="Schließen">✕</button></div>
     <ul class="ev-erg-l">${l.map(n=>`<li class="${n.c||''}"><span aria-hidden="true">${n.c==='good'?'✅':n.c==='bad'?'⚠️':'📌'}</span>${esc(n.t)}</li>`).join('')}</ul>

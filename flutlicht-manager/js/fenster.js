@@ -3,9 +3,14 @@
 // Fokus zurück nach dem Schließen (10.12.2026): ov merkt sich, was den Fokus hatte, als das erste Fenster aufging; closeOv setzt ihn danach dorthin zurück
 // (oder auf den gleichen Knopf nach dem Neuzeichnen), aber nur, wenn kein anderer ihn inzwischen gesetzt hat (ereignisFokus, Tour) und kein neues Fenster offen ist. Vorher landete er auf body.
 let OV_VON=null,OV_ALT=null; /* OV_ALT: Ursprung eines eben geschlossenen Fensters, wenn gleich das nächste aufgeht (closeOv();ov(…), Prüfung IV5) */
-function ovVonMerken(){if(typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body&&ovEl.contains&&!ovEl.contains(a))OV_VON={el:a,id:a.id||'',oc:(a.getAttribute&&a.getAttribute('onclick'))||''};else if(!ovEl.innerHTML)OV_VON=OV_ALT;}
+// Dieselbe Aktion mehrmals auf der Seite (Statistik: ein Spieler in zwei Listen): der Fokus kehrt auf dasselbe Element zurück, nicht auf das erste (Prüfung IX5)
+function aktionsListe(oc,w){const r=w||(typeof document!=='undefined'?document:null);return oc&&r&&r.querySelectorAll?[...r.querySelectorAll('[onclick]')].filter(x=>x.getAttribute('onclick')===oc):[];}
+function aktionsNr(el,w){const oc=el&&el.getAttribute?el.getAttribute('onclick'):'';return oc?Math.max(0,aktionsListe(oc,w).indexOf(el)):0;}
+// Kam der Klick von der Tastatur (Enter oder Leertaste) aus einer Tabellenzeile? Dann bleibt der Fokus in der Liste (Prüfung IX4)
+function perTaste(){const e=typeof window!=='undefined'&&window.event,a=typeof document!=='undefined'&&document.activeElement;return!!(e&&e.type==='click'&&e.detail===0&&a&&a.closest&&a.closest('tr.click'));}
+function ovVonMerken(){if(typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body&&ovEl.contains&&!ovEl.contains(a))OV_VON={el:a,id:a.id||'',oc:(a.getAttribute&&a.getAttribute('onclick'))||'',on:aktionsNr(a)};else if(!ovEl.innerHTML)OV_VON=OV_ALT;}
 function fokusZurueck(v){if(!v||ovEl.innerHTML||typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body)return;
-  const el=v.el&&v.el.isConnected?v.el:(v.id&&document.getElementById(v.id))||(v.oc&&document.querySelectorAll?[...document.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===v.oc):null);
+  const el=v.el&&v.el.isConnected?v.el:(v.id&&document.getElementById(v.id))||(v.oc?(l=>l[v.on||0]||l[0])(aktionsListe(v.oc)):null);
   if(el&&el.focus&&!el.disabled&&el.getClientRects&&el.getClientRects().length)try{el.focus({preventScroll:true});}catch(e){}}
 function ov(h){ovVonMerken();if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
   erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);wahlAufbauen(ovEl);zeilenFokussierbar(ovEl);dialogBenennen();const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
@@ -89,7 +94,8 @@ document.addEventListener('keydown',e=>{const x=e.key==='Escape'&&!e.defaultPrev
 // Fenster nach ihrer ersten Überschrift benennen: Bildschirmleser sagen beim Öffnen „Dialog Spielersuche“ statt nur „Dialog“ (10.12.2026)
 function dialogBenennen(){const d=ovEl.querySelector&&ovEl.querySelector('.ov[role="dialog"]'),h=d&&d.querySelector('.ovb h1,.ovb h2,.ovb h3');if(!d)return;const t=h?(h.textContent||'').replace(/ⓘ/g,'').replace(/\s+/g,' ').trim().slice(0,90):'';if(t)d.setAttribute('aria-label',t);else d.removeAttribute('aria-label');}
 // Anklickbare Tabellenzeilen ohne eigenen Knopf für dieselbe Aktion (Kaderliste, Kabine, Statistik …): per Tab erreichbar, Enter und Leertaste klicken. Vorher nur mit der Maus (10.12.2026)
-function zeilenFokussierbar(w){if(!w||!w.querySelectorAll)return;w.querySelectorAll('tr.click[onclick]:not([tabindex])').forEach(r=>{const a=r.getAttribute('onclick');if(![...r.querySelectorAll('button,a[href],input,select')].some(x=>x.getAttribute('onclick')===a))r.tabIndex=0;});}
+function zeilenFokussierbar(w){if(!w||!w.querySelectorAll)return;const ohne=s=>String(s||'').replace(/^event\.stopPropagation\(\);\s*/,''); /* Namensknopf mit stopPropagation ist dieselbe Aktion (Prüfung IX1) */
+  w.querySelectorAll('tr.click[onclick]:not([tabindex])').forEach(r=>{const a=ohne(r.getAttribute('onclick'));if(![...r.querySelectorAll('button,a[href],input,select')].some(x=>ohne(x.getAttribute('onclick'))===a))r.tabIndex=0;});}
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&!e.defaultPrevented&&!e.repeat&&t&&t.matches&&t.matches('tr.click[tabindex="0"][onclick]')){e.preventDefault();t.click();}});
 const FOKUSBAR='button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
 const fokusbar=x=>!x.disabled&&x.tabIndex>=0&&!x.closest('[hidden],[inert]')&&(x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true}):x.getClientRects().length>0); /* zugeklappte details: Maße ja, Fokus nein */
@@ -279,7 +285,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
     <p style="margin:12px 0 6px"><b>Szenen</b> <span class="dim">(Bild zum Abpfiff, zu Titeln und mehr, überspringbar)</span></p>${einstWahl('Szenen',Object.entries(D.szenen.stufen),szenenLesen(),'szenenSetzen')}
     <p style="margin:12px 0 6px"><b>Intro</b> <span class="dim">(Video beim Programmstart, überspringbar)</span></p>${einstWahl('Intro',Object.entries(D.intro.stufen),introLesen(),'introSetzen')}${typeof SZENEN!=='undefined'&&SZENEN&&SZENEN.vid&&SZENEN.vid.intro?'<div class="row" style="margin-top:6px"><button type="button" onclick="introZeigen(true)">Intro ansehen</button></div>':''}
     <p style="margin:12px 0 6px"><b>Schrift der Überschriften</b></p>${einstWahl('Schrift der Überschriften',Object.entries(D.schrift.stufen),schriftLesen(),'schriftSetzen')}
-    <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}
+    <p style="margin:12px 0 6px"><b>Größe</b> <span class="dim">(gilt für alles im Spiel, auch ohne Strg und Plus)</span></p>${einstWahl('Größe',D.groesse.stufen.map(g=>[String(g),g+' %']),String(groesseLesen()),'groesseSetzen')}${groesseHinweis()}
     <p class="dim" style="margin-top:12px">Kurze Animationen bei Toren und großen Momenten (aus, wenn dein Gerät „weniger Bewegung“ will):</p><div class="form">${Object.entries(D.sequenzen.stufen).map(([k,l])=>`<label class="pick"><input type="radio" name="sequenzen" ${sequenzStufe()===k?'checked':''} onchange="sequenzSetzen('${k}')"> ${esc(l)}</label>`).join('')}</div></div>
   ${S?`<div class="card"><h3>Tour mit dem Co-Trainer</h3><p class="dim">Er zeigt dir Kader, Aufstellung, Sponsor und „Weiter“. Du klickst selbst.</p><button type="button" onclick="tourStarten()">Tour starten</button></div>`:''}
   ${klangKarte()}${S?liveAnhaltenKarte():''}${S?eigeneWappenKarte():''}
@@ -343,6 +349,10 @@ function ladeDatei(f){if(!f)return;const r=new FileReader();r.onerror=()=>toast(
 const einstLesen=(k,ok,std)=>{try{const v=localStorage.getItem(k);return v!=null&&ok(v)?v:std;}catch(e){return std;}};
 function themaLesen(){const D=REGELN.darstellung;return einstLesen(D.schluessel,v=>!!D.themen[v],D.standard);}
 function schriftLesen(){const D=REGELN.darstellung.schrift;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);}
+// Welche Größen passen in diesem Fenster nicht mehr auf eine Seite? Nur in der Windows-App, dort ändert der Zoom die Breite, nach der sich die Anordnung richtet (10.12.2026)
+function groesseHinweis(){const D=REGELN.darstellung.groesse,P=D.passt,A=typeof window!=='undefined'&&window.flutlichtApp;if(!P||!A||typeof A.zoom!=='function'||typeof innerWidth==='undefined')return'';
+  const f=groesseLesen()/100,b=innerWidth*f,h=innerHeight*f,zu=g=>b*100/g<P.breite||h*100/g<P.hoehe;if(zu(100))return'';const l=D.stufen.filter(zu);
+  return l.length?`<p class="dim" data-bleibt style="margin:4px 0 0">Mit ${l.map(g=>g+' %').join(' und ')} passt in diesem Fenster nicht mehr alles auf eine Seite, dann wird gerollt.</p>`:'';}
 function groesseLesen(){const D=REGELN.darstellung.groesse;return +einstLesen(D.schluessel,v=>D.stufen.includes(+v),D.standard);}
 function themaAnwenden(){if(typeof document==='undefined')return;const r=document.documentElement,g=groesseLesen();r.removeAttribute('data-thema');
   if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');const A=typeof window!=='undefined'&&window.flutlichtApp; /* in der Windows-App echter Seitenzoom, dann gelten auch die Umbrüche für schmale Fenster (Prüfung HJ10) */
