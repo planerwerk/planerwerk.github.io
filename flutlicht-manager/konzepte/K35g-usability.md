@@ -161,4 +161,11 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
   - Sie bleiben je nach Länge 3,2 bis 7 s stehen.
   - Sie verdecken keine Knöpfe, weil Klicks durch sie hindurchgehen.
 - **Nichts abgeschnitten ohne Tooltip:** Startelf-Namen brechen um, Kachel-Überschriften haben einen Tooltip. Gemessen in allen Ansichten bei 1026 und 1256 px.
+- **Größe im Spiel (100/115/130 %):**
+  - In der Windows-App wirkt die Größe wie Zoom.
+  - Bei 1280 × 720 bleibt mit 115 % alles auf einer Seite (innen 1113 × 626). Dafür gilt bis 650 px Höhe eine Mindesthöhe von 300 px, und Tabelle und Stab sind enger.
+  - Mit 130 % (innen 985 × 554) gilt die einspaltige Anordnung, und die Seite rollt.
+  - Die Größenwahl sagt deshalb vorher, welche Stufe in diesem Fenster nicht mehr auf eine Seite passt.
+- **Laptop 1366 × 768** (innen etwa 1366 × 698): Ansichten, Ereignisse und seltene Fenster passen.
+- **„Lernstufen: wer was macht“** steht ab 1001 px in zwei Spalten. Es ist ein Nachschlagewerk in den Einstellungen und rollt weiter, ist aber 1000 px kürzer.
 - **Offen:** R4 aus K35e, also weitere Vorschläge wie Vertragslaufzeit oder Trainingsvorlage. Dafür fehlt bisher eine klare Regel im Spiel, was vorgeschlagen werden soll.

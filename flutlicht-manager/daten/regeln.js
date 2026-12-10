@@ -22,7 +22,7 @@ const REGELN={
     standard:'hell',                 // ohne gespeicherte Wahl
     themen:{hell:'Hell'},            // 30.11.2026, Entscheidung des Nutzers für die Kachelwand: nur noch hell, das dunkle Thema ist entfallen
     schrift:{schluessel:'flutlicht-schrift',standard:'schlicht',stufen:{schlicht:'Schlicht (Nunito)',kraeftig:'Kräftig (Lilita One)'}}, // Überschriften, Wunsch des Nutzers „eventuell nicht fett“ (vorläufig schlicht)
-    groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130]}, // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
+    groesse:{schluessel:'flutlicht-groesse',standard:100,stufen:[100,115,130],passt:{breite:1001,hoehe:625}}, /* passt: ab hier steht jede Ansicht ohne Rollen auf einer Seite (gemessen 10.12.2026: bei 1113×626 alle, Tabelle und Büro brauchen etwa 621 px Höhe; unter 1001 px Breite gilt die einspaltige Anordnung); darunter warnt die Größenwahl */ // Größe von allem in Prozent (CSS zoom), statt Strg und Plus
     ansicht:{schluessel:'flutlicht-ansicht',standard:'kacheln',stufen:{kacheln:'Kachelwand',szene:'Büro als Szene'}}, // Wunsch des Nutzers 30.11.: beides behalten, der Spieler wählt (Kachelwand vorläufig Standard)
     gesichtBilder:true,              // W5d14: Gesichter als Bild aus ComfyUI (daten/gesichter.js, bilder/gesichter), false zeichnet wie bisher
     szenen:{schluessel:'flutlicht-szenen',standard:'an',stufen:{an:'Szenen zeigen',aus:'Keine Szenen'},proWoche:7,abstand:28,dauer:3200,

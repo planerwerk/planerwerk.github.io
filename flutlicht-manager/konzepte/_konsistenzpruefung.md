@@ -4171,3 +4171,43 @@ In Ordnung:
 | IW5 | Niedrig: Mit Hinweisknopf und langem Weiter-Untertext wurde der Kopf bei 1026 px zweizeilig (42 von 120 Kombinationen). | ✅ behoben: 💡 steht als erster in der Ecke (Tab-Folge gleich), im 3×2-Raster unten links. Der Post-Zähler bleibt oben frei. Der Untertext des Weiter-Knopfs bricht bis 1199 px um. Jetzt 4 von 120 (Karriereende mit 719 Mio €). |
 | IW6 | Niedrig: Pokal-Auslosung und Statistik rollten knapp über 1000 px um 2 bis 11 px quer. | ✅ behoben: engere Zellen bis 1100 bzw. 1040 px. |
 | IW7 | Niedrig: Stab bei 1113×630 rollte mit „Borussia Mönchengladbach“ um 9 px. | ✅ behoben: In niedrigen Fenstern sind Name und Wappen in der Mitte kleiner. Gemessen: FCB, BMG, FCK und SCF ohne Rollen. |
+
+## IX. Prüfung der Änderungen bae90ee..ab1481b (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- Tastatur in Tabellenzeilen (`zeilenFokussierbar`);
+- die Fokussuche über `onclick` in `render`;
+- `dialogBenennen`, `document.title`, `prefers-reduced-motion`, `forced-colors`;
+- der Toast;
+- 💡 in der Kopf-Ecke;
+- das Lizenz-Fenster;
+- die Behebung von IW.
+
+In Ordnung:
+- Zeilen in Medizin und 2. Mannschaft.
+- Enter öffnet ein Fenster, der Fokus kehrt zurück.
+- Eingabefelder in Zeilen, Tab-Fänger, HR5.
+- Kein Code wartet auf Animationsenden.
+- Der Toast hatte keine Klicks.
+- `desktop/main.js` hält den Fenstertitel nicht fest.
+- Die Tab-Folge im Kopf ist bei 1099, 1256 und 1920 px richtig.
+- Keine Tests hängen an den Änderungen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IX1 | Mittel: Transferliste mit doppelten Tab-Halten. Die Zeile und der Namensknopf (`event.stopPropagation();trWahl(id)`) haben dieselbe Aktion, der Textvergleich erkannte das nicht. 162 Halte für 80 Spieler. | ✅ behoben: Ein führendes `event.stopPropagation();` wird vor dem Vergleich abgeschnitten. 82 Halte, kein Zeilen-Halt mehr. |
+| IX2 | Klein bis mittel: Das Live-Fenster blieb ohne Namen, weil der Titel erst nach `ov()` gesetzt wird. | ✅ behoben: `dialogBenennen()` nach dem Titel. |
+| IX3 | Klein: Nach „Neues Spiel beginnen“ blieb der Fenstertitel der letzten Ansicht stehen. | ✅ behoben: Der Startbildschirm setzt „Flutlicht Manager“. |
+| IX4 | Mittel: Kaderliste mit der Tastatur. Jede Wahl schob den Fokus auf die Karte, 19× Umschalt+Tab bis zur nächsten Zeile. | ✅ behoben: `perTaste()` erkennt den Tastatur-Klick (`detail` 0) aus einer Zeile, der Fokus bleibt dann in der Liste. Ein Mausklick führt wie bisher auf die Karte, Test ui-zugang.js:59 unverändert. |
+| IX5 | Klein: Bei gleicher Aktion zweimal auf der Seite sprang der Fokus auf das erste Element. | ✅ behoben: `aktionsNr`/`aktionsListe` merken den Platz, in `render` und in `fokusZurueck`. Gemessen: Statistik Zeile 2 von 2. |
+| IX6 | Klein: Nebenquest-Karten im breiten Lizenz-Fenster. Der Fortschrittsbalken war 0 px breit (schon vorher) und rutschte unter das Bild. Mit 2 Nebenquests rollte das Fenster 2 px. | ✅ behoben: Bild über 4 Zeilen, Balken volle Breite (477 px), Karten 97 statt 119 px. Mit 2 Nebenquests kein Rollen. Offen: 3 Nebenquests zugleich in Stufe 2 rollen 69 px (selten). |
+| IX7 | Klein: Nach dem letzten Ereignis lag der Fokus auf der unsichtbaren Büro-Überschrift. | ✅ behoben: `main h1:not(.sr)`, der Fokus liegt wieder auf „Tabelle · 1. Liga“. |
+| IX8 | Klein: „Karriere-Abschluss ▶“ brach bei 1001–1199 px zweizeilig um. | ✅ behoben: Die Hauptzeile bricht nicht mehr, nur der Untertext ist auf 166 px begrenzt. Bei 1026 px sind 6 von 120 Extremfällen zweizeilig (Karriereende, 719 Mio €, langer Vereinsname); vorher 4, dafür war der Knopf in jedem Karriereende zweizeilig. |
+
+**Dazu (popolupo, 10.12. Nachmittag):**
+- **Größenwahl in den Einstellungen:** Sie warnt jetzt, welche Stufe (115 %, 130 %) in diesem Fenster nicht mehr auf eine Seite passt.
+  - Das gilt nur in der Windows-App.
+  - Grenzen in `REGELN.darstellung.groesse.passt`: 1001 × 625 px. Darunter gilt die einspaltige Anordnung, oder Tabelle und Büro rollen (sie brauchen etwa 621 px).
+- **Sehr niedrige Fenster (bis 650 px Höhe):**
+  - Mindesthöhe der Bildschirme 300 statt 340 px. Die Kabine rollte sonst mit zweizeiligem Kopf.
+  - Tabelle und Stab sind etwas enger.
