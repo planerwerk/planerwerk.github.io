@@ -10,7 +10,7 @@ const THEMA_HILFE={rolle:'Er sieht sich höher, als du ihn einsetzt. Erklären h
   konkurrent:`Zusage: ${Math.round(RGS.versprechen.konkurrent.tage/30)} Monate kein Neuzugang auf seiner Position, der höchstens ${RGS.versprechen.konkurrent.staerke} Punkte schwächer ist als er.`,
   lob:'Passt nach einer guten Note, nach einer schlechten wirkt es seltsam.',kritik:'Passt nach einer schwachen Note. Manche spornt es an, andere trifft es hart.'};
 const HALTUNGEN={v:'verständnisvoll',s:'sachlich',b:'bestimmt'};
-THEMA_HILFE.schuetzen='Für junge Spieler nach einem schweren Spiel oder bei zu viel Last: senkt das Risiko eines Knacks und baut Selbstvertrauen auf (K08).';
+THEMA_HILFE.schuetzen='Für junge Spieler nach einem schweren Spiel oder bei zu viel Last: senkt das Risiko eines Knacks und baut Selbstvertrauen auf.';
 const M_ANSPRACHEN={rueckendeckung:'Rückendeckung',weckruf:'Weckruf',ziel:'Ziel neu setzen',endspiel:'Endspiel-Rede',rotation:'Rotation ankündigen'};
 const M_ANSPRACHE_BILD={rueckendeckung:'🫂',weckruf:'⏰',ziel:'🎯',endspiel:'🔥',rotation:'🔄'}; /* Bildknöpfe (K35h N124) */
 const M_ANSPRACHE_HILFE={rueckendeckung:'passt nach einer Niederlagenserie: Selbstvertrauen und Stimmung aller steigen',weckruf:'passt bei schwachen Ergebnissen trotz guter Lage: die nächsten zwei Spiele zählen für die Form stärker, Kämpfer mögen das, Diven nicht',

@@ -117,6 +117,7 @@ function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.
 function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20||1):1),z=document.createElement('span'),lab=wahlName(e),L=e.labels&&e.labels[0],
     host=e.parentElement&&e.parentElement.classList&&e.parentElement.classList.contains('rg-fwrap')?e.parentElement:e; /* Fader (rgFader): − und + außen, das Empfehlungsband bleibt am Regler */
   if(L&&!L.htmlFor){if(!e.id)e.id='wahl-z'+(++WAHL_NR);L.htmlFor=e.id;} /* das Label meint weiter das Feld, nicht den neuen Knopf „−“ davor (IF2) */
+  if(lab&&!e.getAttribute('aria-label'))e.setAttribute('aria-label',lab); /* fester Name: ohne ihn hängte Chromium „weniger“, „mehr“ und den Wert des Reglers im Label an (Prüfung IP2) */
   const pid=e.id&&!/^wahl-z/.test(e.id)?e.id+'-':'';
   z.className='wahl-zahl';host.before(z);const mk=(t,d,x)=>{const b=document.createElement('button');b.type='button';b.className='wahl-mp';if(pid)b.id=pid+x;b.textContent=t;b.setAttribute('aria-label',(lab?lab+': ':'')+(d<0?'weniger':'mehr'));b.onclick=()=>schritt(d);return b;};
   const schritt=d=>{if(e.disabled||e.readOnly)return;const a=+e.value||0,min=e.min!==''?+e.min:-Infinity,max=e.max!==''?+e.max:Infinity,nv=Math.min(max,Math.max(min,Math.round((a+d*st)/st)*st));if(nv===a)return;
@@ -129,9 +130,11 @@ function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20
 // Geldfelder mit Regler (T41.5, T39.12, W5e2; 10.12.2026, popolupo, vorläufig): data-spanne="min,max" am Zahlenfeld legt einen Schieberegler mit sichtbarem
 // Minimum und Maximum darunter (K35a). Beide zeigen immer denselben Wert. Das Zahlenfeld bleibt die Quelle (onchange, Formulare und Tests lesen es),
 // eintippen geht auch über die Spanne hinaus. Die Spanne kommt vom Spiel aus dem Vorschlag (spanneUm), weil es bei Geld kein festes Maximum gibt.
+// Wert eines Zahlenfelds vom Spiel aus setzen (Gegenangebot): mit input, damit Regler, Vorschlag-Markierung und ↺ nachziehen (Prüfung IP1)
+function wahlWert(e,v){if(!e)return;e.value=String(v);if(typeof Event==='function')e.dispatchEvent(new Event('input',{bubbles:true}));}
 const spanneUm=(v,unten,oben,dez=1)=>{const f=10**dez,a=Math.max(0,Math.floor(v*unten*f)/f),b=Math.max(a+1/f,Math.ceil(v*oben*f)/f);return`${a},${b}`;};
 function wahlSchiene(e,z,st,lab){const [a,b]=String(e.dataset.spanne).split(',').map(Number);if(!(b>a))return;
-  const d=document.createElement('span'),r=document.createElement('input'),dz=String(st).includes('.')?Math.min(1,String(st).split('.')[1].length):0;
+  const nk=x=>{const s=String(x);return s.includes('.')?s.split('.')[1].length:0;},d=document.createElement('span'),r=document.createElement('input'),dz=Math.min(2,Math.max(nk(a),nk(b))); /* Enden so genau wie die Spanne, sonst stand „0,5“ und links landete 0,46 (Prüfung IP4) */
   d.className='wahl-schiene';r.type='range';r.dataset.roh='1';r.min=String(a);r.max=String(b);r.step=String(st);r.setAttribute('aria-label',(lab?lab+': ':'')+'Regler');
   const ende=v=>{const s=document.createElement('span');s.className='wahl-ende';s.setAttribute('aria-hidden','true');s.textContent=de(v,dz);return s;};
   const nach=()=>{const v=+e.value;r.value=String(Math.min(b,Math.max(a,isFinite(v)&&e.value!==''?v:a)));r.disabled=e.disabled||e.readOnly;};

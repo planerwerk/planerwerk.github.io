@@ -116,7 +116,7 @@ function newSeasonLauf(){lizenzNachweis();wechselVollziehen(true);leiheEnde();ve
   stufeMitwachsen(sm,euTitelAlt); /* Mitwachsend (K43 §5): nach finanzenSaisonstart, damit ein Zuschuss in den Finanzen der neuen Saison steht (Prüfung GH1), vor setTarget wegen des Saisonziels */
   setTarget();werbungSaison();if(S.vhSkill!=null&&typeof vhLernen==='function')vhLernen(RF.werbung.verhandlung.lernen.saison); /* jede Saison etwas Erfahrung im Verhandeln (K35i) */if(!S.spons)sponsOffers(); /* alle Werbeflächen samt Brust zählen in werbungSaison herunter (K24a, seit K24c auch die Brust) */
   turnierSommer();S.lineup=besteElfDu();kabineNachSaisonwechsel();jubilaeumJahre(); /* EM/WM im Sommer (K13k, nur mit Länderspielen) */ // 10 Jahre im Verein (K34 §8, U13); Elf ohne Tribüne (Prüfung FI4)
-  news(`Neue Saison ${S.season}/${(S.season+1)%100} in der ${ligaName(myT().lg)}: ${zielPlatz(S.target)} (mehr beim Vorstand). Trainingsauftakt am ${datumMittel(auftaktTag(myT()))}.`,'good');save();}
+  news(`Neue Saison ${S.season}/${(S.season+1)%100} in der ${ligaName(myT().lg)}: ${zielPlatz(S.target)} (mehr beim Vorstand). Trainingsauftakt am ${datumMittel(auftaktTag(myT()))}`,'good');save();}
 // Kader auf die Sollstärke je Position bringen: zuerst Vereinslose, sonst erzeugte Spieler. Im Sommer für alle Computer-Vereine, und wenn du einen Verein mit zu kleinem Kader verlässt.
 function kaderAuffuellen(t,base){const Z=RS,need=Z.kaderSoll;
   for(const pos in need){let have=squad(t.id).filter(p=>p.pos===pos).length;while(have<need[pos]){const fa=S.pl.filter(p=>p.team===-1&&p.pos===pos&&p.str<=base+Z.vereinslosBis).sort((a,b)=>b.str-a.str)[0];
