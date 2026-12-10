@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Anklickbare Tabellenzeilen mit der Tastatur:** Bisher erreichte man in Kader, Kabine, Statistik, Nachwuchs und weiteren Listen den Spieler nur mit der Maus.
+    - Zeilen ohne eigenen Knopf für dieselbe Aktion (`zeilenFokussierbar`) erreicht man jetzt mit Tab, Enter oder Leertaste wählt sie.
+    - Sie haben einen gelben Fokusrahmen.
+    - Nach dem Neuzeichnen findet `render` den Fokus auch über `onclick` wieder.
+    - Zeilen mit eigenem Namensknopf (Transfermarkt) bleiben ohne zusätzlichen Halt.
   - **Prüfung IV behoben** (Abschnitt IV in `konzepte/_konsistenzpruefung.md`):
     - Das ⓘ der Lizenzbereiche ist sprachlich richtig, und der Satz zu den ⓘ ist sichtbar.
     - Talentsterne haben überall Namen für Bildschirmleser.

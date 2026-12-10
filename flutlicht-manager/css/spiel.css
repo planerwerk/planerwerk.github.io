@@ -28,6 +28,7 @@ button{cursor:pointer;background:#fff;border:2px solid var(--kante);border-radiu
 button:hover{background:var(--turf2)} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+tr.click:focus-visible{outline:3px solid var(--amber);outline-offset:-3px} /* Zeilen mit der Tastatur (10.12.2026) */
 select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6px 8px;max-width:100%}
 textarea{width:100%;min-height:90px;font-size:12px}
 .go{background:var(--signal);color:var(--kante);border:3px solid var(--kante);border-radius:16px;box-shadow:0 4px 0 var(--kante);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.01em;padding:8px 18px 7px;line-height:1.1}
