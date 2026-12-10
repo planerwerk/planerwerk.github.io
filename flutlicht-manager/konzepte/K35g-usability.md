@@ -128,3 +128,37 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
 - Die Tabelle der 3. Liga hat eine einzeilige Legende und flachere Zeilen.
 - Medien mit Interview: „Ausschalten“ in der Kopfzeile, die Gerüchteküche scrollt in der Karte.
 - Formate: Elfmeterschießen überall „1:1 (3:0 i.E.)“, die Zeitung ohne doppelte Schlagzeile, „II“ bei Zweitmannschaften nur einmal.
+
+**Nachtrag 10.12.2026, Nachmittag (popolupo, vorläufig):** Bedienbarkeit über 1280 × 720 hinaus und mit Hilfsmitteln.
+- **Zoom und schmale Fenster:** Gemessen bei 1026 px (125 %), 1099 px (115 %), 1176, 1256 und 1920 px Breite, mit und ohne Lernstufen. Alle Ansichten passen ohne Rollen der Seite.
+  - Bei 1113 × 630 (1280 × 720 mit 115 %) passen 21 von 22. Die Kabine rollt 3 px, und zwar nur, wenn ein Ereignisfenster offen ist.
+  - Mittel dazu:
+    - einzeiliger Ansichtskopf mit schrumpfender Schnellwahl;
+    - eine kompakte Kopfzeile von 1001 bis 1199 px (💡 in der Knopf-Ecke);
+    - breite Fenster ab 1001 px;
+    - `--kopf-h` gleicht zweizeilige Köpfe aus;
+    - geringere Mindesthöhen.
+- **Seltene Fenster bei 1280 × 720:** Drei Fenster rollten und passen jetzt:
+  - Entlassen mit Jobangeboten (721 → 595 px);
+  - Berater (695 → 560 px);
+  - Lizenz-Fenster an der Trainerkarte (852 → 647 px).
+  Alle anderen gemessenen Fenster passten schon: alle Ereignisse einer Saison, auch mit Lernstufen, und 15 selten benutzte Fenster.
+- **Tastatur:**
+  - Anklickbare Tabellenzeilen erreicht man jetzt mit Tab; Enter und Leertaste wählen.
+  - Tab bleibt in offenen Fenstern und in Szenen.
+  - Nach dem Schließen kommt der Fokus zurück, auch nach Ketten aus mehreren Fenstern.
+  - Jedes erreichbare Element hat einen sichtbaren Fokusrahmen.
+  - Ein Kürzel für „Weiter“ gibt es bewusst nicht, weil ein versehentlicher Tastendruck Tage überspringen würde.
+- **Bildschirmleser:**
+  - Fenster heißen wie ihre Überschrift.
+  - Das Büro hat eine Überschrift.
+  - Der Fenstertitel nennt die Ansicht.
+  - Talentsterne haben überall Namen, Felder sind beschriftet.
+- **Windows-Einstellungen:**
+  - „Animationen anzeigen: aus“ wirkt jetzt überall.
+  - Im Kontrastmodus zeigen Gewähltes und Markiertes einen Rahmen in der Systemfarbe. Im echten Kontrastmodus ist das noch nicht angesehen.
+- **Hinweise (Toast):**
+  - Sie bleiben je nach Länge 3,2 bis 7 s stehen.
+  - Sie verdecken keine Knöpfe, weil Klicks durch sie hindurchgehen.
+- **Nichts abgeschnitten ohne Tooltip:** Startelf-Namen brechen um, Kachel-Überschriften haben einen Tooltip. Gemessen in allen Ansichten bei 1026 und 1256 px.
+- **Offen:** R4 aus K35e, also weitere Vorschläge wie Vertragslaufzeit oder Trainingsvorlage. Dafür fehlt bisher eine klare Regel im Spiel, was vorgeschlagen werden soll.
