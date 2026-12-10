@@ -85,6 +85,13 @@ function fuehrungStarten(){if(!S)return;closeOv();TAB='buero';render();window.sc
 // Escape schließt ein Fenster mit Schließen-Knopf. Fenster ohne Knopf verlangen eine Entscheidung und bleiben offen (K40 §5.2, UX1).
 // Escape tut dasselbe wie ✕ (10.12.2026): Ereignisfenster zeichnen dann neu und setzen den Fokus aufs nächste Ereignis, das Gespräch führt zurück zur Spielerkarte, „Spielstand ersetzen?“ vergisst den Kandidaten. Vorher schloss Escape nur.
 document.addEventListener('keydown',e=>{const x=e.key==='Escape'&&!e.defaultPrevented&&ovEl.querySelector('.ovb .x');if(x&&!(S&&S.zgGruss&&ovEl.querySelector('.ev-dlg[data-ev="zielgespraech"]'))){e.preventDefault();if(x.getAttribute('onclick'))x.click();else closeOv();}}); /* das erste Zielgespräch muss man führen (W5i2, N119) */
+// Tab bleibt im offenen Fenster (aria-modal, 10.12.2026): vom letzten Element zum ersten und mit Umschalt zurück; die Blase der Tour gehört dazu. Vorher lief Tab auf die Seite dahinter.
+const FOKUSBAR='button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+const fokusbar=x=>!x.disabled&&x.tabIndex>=0&&!x.closest('[hidden],[inert]')&&(x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true}):x.getClientRects().length>0); /* zugeklappte details: Maße ja, Fokus nein */
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.defaultPrevented||!ovEl.innerHTML)return;const b=ovEl.querySelector('.ovb');if(!b)return;const t=document.getElementById('tour');
+  const f=[...b.querySelectorAll(FOKUSBAR),...(t?t.querySelectorAll(FOKUSBAR):[])].filter(fokusbar);if(!f.length){e.preventDefault();b.focus();return;}
+  const a=document.activeElement,i=f.indexOf(a),drin=i>=0||b.contains(a);
+  if(e.shiftKey?(i<=0&&(i===0||a===b||!drin)):(i===f.length-1||!drin)){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();}});
 // Spielerprofil neu (K35c W5c6, N14 bis N20, N24): Kopf in einer Zeile, Leistungsdaten je Wettbewerb mit Symbolen, schmale farbige Balken, Zustand als farbige Marken.
 // Erklärungen stehen im Hinweis beim Überfahren (title) als ganzer Satz, nicht als Untertitel. Reine Anzeige, ohne Zufall und ohne Wirkung.
 const PK_IC={sp:'<path d="M7 4l-4 3 2 3 2-1v11h10V9l2 1 2-3-4-3h-3q-1 2-3 0z"/>',t:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',v:'<path d="M4 17h9l7-7M15 10h5v5"/>',
