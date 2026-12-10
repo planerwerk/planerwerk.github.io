@@ -116,7 +116,9 @@ function sportgerichtKarte(){const V=meineVerfahren(),A=(S.sgArchiv||[]).filter(
 // Pokal-Auslosung (K13 §3.2): am Tag der Auslosung alle Paarungen, dein Los hervorgehoben
 function pokalLosKarte(){const L=S.cup&&S.cup.los;if(!L||L.am!==S.tag||S.phase!=='play')return'';const zwei=pokalGeteilt(L.r);
   return`<div class="card"><h3>Auslosung DFB-Pokal, ${POKAL_RUNDEN[L.r]}</h3><p class="dim">Gespielt am ${pokalDatum(L.r)}${L.r===0?' Die Amateure aus Topf 2 haben Heimrecht.':L.r<=RWB.pokal.zweiTopfBisRunde?' Wieder zwei Töpfe: Amateure (3. Liga und darunter) gegen Profis, die Amateure zu Hause.':L.r<=RWB.pokal.heimrechtBisRunde?' Ein Topf, jeder gegen jeden. Amateure (3. Liga und darunter) haben gegen Profis Heimrecht.':''}</p>
-    <div class="tw"><table><tbody>${L.paare.map(([h,a])=>{const m=h===S.my||a===S.my;return`<tr${m?' class="me"':''}><td>${m?'<b>':''}${esc(tn(h))}${m?'</b>':''}</td><td>–</td><td>${m?'<b>':''}${esc(tn(a))}${m?'</b>':''}</td>${zwei?`<td class="dim">${datumKurz(S.plan.pokal[L.r][0]+(pokalSpaetIst(L.r,h)?1:0))}</td>`:''}</tr>`;}).join('')}</tbody></table></div></div>`;}
+    ${(()=>{const zeile=([h,a])=>{const m=h===S.my||a===S.my;return`<tr${m?' class="me"':''}><td>${m?'<b>':''}${esc(tn(h))}${m?'</b>':''}</td><td>–</td><td>${m?'<b>':''}${esc(tn(a))}${m?'</b>':''}</td>${zwei?`<td class="dim">${datumKurz(S.plan.pokal[L.r][0]+(pokalSpaetIst(L.r,h)?1:0))}</td>`:''}</tr>`;},
+      tab=l=>`<div class="tw"><table><tbody>${l.map(zeile).join('')}</tbody></table></div>`,n=L.paare.length,hh=Math.ceil(n/2);
+      return n>10?`<div class="pk-los-zwei">${tab(L.paare.slice(0,hh))}${tab(L.paare.slice(hh))}</div>`:tab(L.paare);})()}</div>`;} /* ab 11 Paarungen in zwei Spalten: die 1. Runde war bei 1280 × 720 1346 px hoch (10.12.2026) */
 // Büro als Kachelfläche (K35b §13.2, W5c): oben die Übersicht in Kacheln, darunter wie bisher die Karten mit Entscheidungen und Einzelheiten.
 // Nur Anzeige, ohne Zufall und ohne Wirkung aufs Spiel. Die Links führen in die Ansichten, die es ohnehin gibt.
 // teil 'post': Posteingang links; teil 'info': drei schmale Felder rechts unter der Kachelwand (Büro auf einem Bildschirm, K35c W5c13 Teil 2)
