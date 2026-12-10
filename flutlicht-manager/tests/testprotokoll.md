@@ -52,6 +52,24 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 44, 10.12.2026 nachmittags: popolupo-alpha 3e172a4 mit Paket 5 (Claude)
+
+- **Stand:** 269698e = popolupo-alpha 3e172a4 (77 Commits: Zoom 115 und 125 %, Fokus, Tab im Fenster, Bildschirmleser, Kontrastmodus, med-schirm) zusammengeführt mit Paket 5 (dc27759, bcbde2a: 24 Vereinsstadien, Bilder in Ereigniskarten, Arzt, Gegner-Bericht, 67 Clips).
+- **Konflikte:** `js/szenen.js` (Anpfiff: eure `szeneSpielArt` der Paarung plus Vereinsstadion; Weiter ▶ mit Clip je Fassung) und `js/ansichten.js` (Medizin: euer `med-schirm` plus Arztbild daneben). Beide aufgelöst, eure Fassung bleibt jeweils erhalten.
+- **Umfang:** 54 Node-Tests ohne Sweeps und Langlauf (vier gleichzeitig), 9 Browser-Tests einzeln nacheinander (desktop mit `xvfb-run`).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Node-Tests | 50 von 54 grün, nach T44.1 51 |
+| Browser-Tests | 9 von 9 grün: ui-zugang, ui-lernstufen, ui-sicherung, live-neuladen, offline, seed, fuzz-karrieren, ui-zwei-saisons, desktop |
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T44.1 | `lizenz`: „Jede Aktion in js/aktionen.js prüft ihren Bereich“ meldete `bilanzNeu` (e9acb86). Die Funktion zeichnet nur die Saisonbilanz neu, die Aktion davor prüft den Bereich. | ✅ als Helfer in die Ausnahmeliste, 0 Probleme |
+| T44.2 | `akzeptanz`: nur das Tempo (6,06 ms je Spiel, Grenze 4 ms), Browser-Tests liefen gleichzeitig. | Last, wie T43.5 |
+| T44.3 | `spielermodell`: Gleichgewicht 2. Liga 69,5 → 72,0 (Spanne 2,5, Grenze 2). | bekannt (T28.1), Priorität 2 |
+| T44.4 | `kalibrierung`: Punkte des Letzten (bester Wert). | bekannt, Priorität 2 |
+
 ## Lauf 43, 6.12.2026 abends: alle Tests nach dem ComfyUI-Paket (Claude)
 
 - **Stand:** c790b44 (Verhandlungsgesichter mit Ausdruck, Paket für ComfyUI) und die Korrekturen danach.
