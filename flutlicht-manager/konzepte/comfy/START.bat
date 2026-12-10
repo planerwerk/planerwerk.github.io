@@ -1,6 +1,6 @@
 @echo off
 rem Flutlicht Manager: ComfyUI-Paket mit einem Klick (K35h W5i8, K35i; 6.12.2026, Claude)
-rem Macht: Gesichter der Verhandlungspartner, Intro-Song, Intro-Bilder und Intro-Videos, packt alles in FERTIG_fuer_Claude.zip.
+rem Macht: was Claude noch nicht hat (bei_claude.txt), seit 10.12. auch Stadien mit Wahrzeichen und neue Szenen mit Videos, packt alles in FERTIG_fuer_Claude.zip.
 rem ComfyUI muss laufen (oder du startest es, sobald das Fenster darum bittet). Nochmal starten setzt dort fort, wo es aufgehoert hat.
 chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion

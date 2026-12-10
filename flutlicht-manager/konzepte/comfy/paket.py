@@ -85,7 +85,8 @@ def lade_ace(server):
 NUR={a.lower() for a in sys.argv[1:] if not a.startswith('http')}
 # Ein Klick für alles (9.12.2026): bei_claude.txt nennt alle Aufträge, deren Ergebnis Claude schon hat. START.bat macht nur den Rest und packt nur das Neue ein,
 # egal in welchem Ordner das Paket liegt. SCHRITTE: welche Auftragslisten zu welchem Schritt gehören.
-SCHRITTE={'gesichter':['verhandlung.jsonl'],'song':['song.jsonl'],'klang':['klang.jsonl'],'intro':['intro4_bilder.jsonl','intro4_video.jsonl']}
+SCHRITTE={'gesichter':['verhandlung.jsonl'],'song':['song.jsonl'],'klang':['klang.jsonl'],'intro':['intro4_bilder.jsonl','intro4_video.jsonl'],
+          'extra':['stadien5.jsonl','szenen5.jsonl','stadien5_video.jsonl','szenen5_video.jsonl']} # extra: Paket 5 vom 10.12. (paket5_bauen.py)
 def _bei_claude():
     try:return {z.strip() for z in open(os.path.join(HIER,'bei_claude.txt'),encoding='utf-8') if z.strip() and not z.startswith('#')}
     except OSError:return set()
@@ -140,6 +141,14 @@ def main():
     if not mache('intro'):pass
     elif (not knoten or 'MiniMaxH3ImageToVideo' in knoten) and hat(unets,MINIMAX):erg['Intro-Videos']=stapel(server,'videobild','intro4_video.jsonl','--dauer','5')
     else:sag('MiniMax H3 (Bild zu Video) fehlt, die Intro-Videos fallen aus.');erg['Intro-Videos']=False
+    # 4b. Paket 5: Stadien mit Wahrzeichen und neue Szenen, erst alle Bilder, dann die Videos daraus
+    if mache('extra'):
+        if hat(unets,ZIMAGE):
+            erg['Stadien']=stapel(server,'bild','stadien5.jsonl');erg['Szenen']=stapel(server,'bild','szenen5.jsonl')
+        else:sag(f'Z-Image ({ZIMAGE}) fehlt, Stadien und Szenen fallen aus.');erg['Stadien']=False
+        if (not knoten or 'MiniMaxH3ImageToVideo' in knoten) and hat(unets,MINIMAX):
+            erg['Szenen-Videos']=stapel(server,'videobild','szenen5_video.jsonl','--dauer','5');erg['Stadion-Videos']=stapel(server,'videobild','stadien5_video.jsonl','--dauer','5')
+        else:sag('MiniMax H3 (Bild zu Video) fehlt, die Videos fallen aus.');erg['Videos']=False
     # 5. Umwandeln
     sag('\n=== Gesichter umwandeln ===')
     if not mache('gesichter'):sag('übersprungen')
@@ -157,6 +166,15 @@ def main():
     if os.path.isdir(EXPORT):
         for n in os.listdir(EXPORT):
             if n.startswith(('song_','klang_','intro4_')) and os.path.splitext(n)[0] not in BEI:shutil.copy2(os.path.join(EXPORT,n),os.path.join(intro,n))
+    extra=os.path.join(FERTIG,'extra');os.makedirs(extra,exist_ok=True);webp=pillow_da()
+    if os.path.isdir(EXPORT):
+        for n in os.listdir(EXPORT):
+            if not n.startswith(('stadion5_','szene5_')) or os.path.splitext(n)[0] in BEI:continue
+            q=os.path.join(EXPORT,n)
+            if webp and n.endswith('.png'):
+                r=subprocess.run([sys.executable,'-c','import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],"WEBP",quality=90)',q,os.path.join(extra,n[:-4]+'.webp')],capture_output=True)
+                if r.returncode==0:continue
+            shutil.copy2(q,os.path.join(extra,n))
     LOG.flush();shutil.copy2(os.path.join(HIER,'paket_log.txt'),os.path.join(FERTIG,'paket_log.txt'))
     zipname=os.path.join(HIER,'FERTIG_fuer_Claude.zip')
     with zipfile.ZipFile(zipname,'w',zipfile.ZIP_DEFLATED) as z:
