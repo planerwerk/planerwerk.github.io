@@ -369,7 +369,21 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Das Datum am Transferband mit Wochentag, „Bis zum 31. Mai“, „Weiter ▶“, „Dafür reicht dein Kontostand nicht“.
   - **Kleinigkeiten:** Dezimalkomma bei der Stärke der Testspielgegner und bei der Last. Letzte Konzeptkürzel entfernt (Europapokal, Kartensammlung).
   - **Achtung Tests:** `tests/medizin.js` K10d prüft „${b.n} Verletzungen, …“. Das stimmt, solange es mehr als eine Verletzung gibt, wie in der Simulation.
-- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js` und `ansichten-rauch.js`.
+- **Fenster bei 1280×720 (cc0c6db bis 526e1c3):** Gemessen wurde jedes Fenster und jedes Ereignis einer ganzen Saison.
+  - **Spielerkarte:** ab 1200 px drei Spalten wie eine Pinnwand.
+    - Höhe 1191 statt 1990 px. Die Reihenfolge im DOM bleibt, also auch die Tab-Folge und die Tests.
+    - Verleihen ist zugeklappt („Verein und Bedingungen wählen …“).
+    - „Seit Spielbeginn“ steht nur noch unter Statistik, die Statistik passt mit der Pokal-Spalte ohne Querrollen.
+    - „Läuft bis Juni 2029“.
+  - **Einstellungen:** drei Spalten, 1435 statt 3077 px hoch. Bei den neuen Regeln steht der Name über dem Text.
+  - **Werbeangebote:** die Flächen in zwei Spalten, 801 statt 1098 px hoch.
+  - **Ereignisfenster:** gehen oben auf. Der Fokus auf „Später“ rollt nicht mehr ans Ende.
+  - **Pokal-Auslosung:** ab 11 Paarungen in zwei Spalten. Die 1. Runde ist 663 statt 1346 px hoch.
+  - **Spielergespräch:** kleinere Titel der Themen, passt jetzt (625 px).
+  - **Saisonbilanz:** passt (650 px). Die Sommerpause steht nach den Ergebnissen direkt über den Knöpfen.
+  - Die übrigen Fenster und Ereignisse einer Saison passen schon. Gemessen: Zielgespräch, Vorbereitung, Presse, Karten, Angebote, Deadline, Nebenquest, Sportgericht, Vereinsstrafe, Zwischenbilanz, Hinweise, Gesprächswunsch, Vorbericht und Lizenz.
+- **Prüfung IQ, 6 Funde, alle behoben** (Details in `_konsistenzpruefung.md`). `tests/medizin.js` K10d nimmt bei einer Verletzung jetzt die Einzahl.
+- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
 
