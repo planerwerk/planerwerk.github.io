@@ -428,6 +428,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Breite Fenster gelten jetzt ab 1001 statt 1200 px: Werbung, Pokal-Auslosung, Saisonbilanz, Lizenzkarte und vereinslose Mitarbeiter. Spielerkarte und Einstellungen sind dreispaltig.
     - Werbung und Auslosung rollten bei 115 % um 179 bzw. 352 px. Jetzt passen alle Ereignisse der Saison.
     - Die Spielerkarte ist bei 115 % nur noch 1293 statt 2108 px hoch. Statistik und Leistungstabelle rollen nicht mehr quer.
+    - Kopfzeile von 1001 bis 1199 px:
+      - Die runden Knöpfe stehen in zwei kurzen Reihen.
+      - Vereinsname, Kontostand und Weiter-Knopf sind etwas kleiner.
+      - Vorher rutschten die Knöpfe mit Lernstufen in eine eigene Zeile, und das Büro rollte bei 125 %.
+    - Das Büro hat eine Mindesthöhe von 480 statt 560 px, die Kachelwand passt sich an.
+    - Alle Ansichten wurden mit und ohne Lernstufen gemessen, bei 1026, 1099, 1176, 1256 und 1920 px Breite.
   - **Prüfung IU behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IU):
     - Rollbereiche beginnen oben, wenn sich ihr Inhalt ändert (`data-roll`: Akte, Transferliste, Kader). Beim bloßen Neuzeichnen bleibt die Stelle.
     - Der Ansichtskopf bleibt ab 901 px einzeilig.

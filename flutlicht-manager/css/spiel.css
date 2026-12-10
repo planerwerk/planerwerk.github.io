@@ -520,7 +520,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .seg button{padding:4px 8px;font-size:13px;font-weight:700}
 @media (max-width:980px){.as-schirm{grid-template-columns:minmax(0,1fr);height:auto}.as-spalte{overflow:visible}} /* minmax: T41.4; bleibt bei 980 px, sonst stapeln sich 981 bis 1000 px die Spalten in fester Höhe (Prüfung IK1) */
 /* Büro auf einem Bildschirm (K35c W5c13 Teil 2): zwei Spalten, jede scrollt für sich, die Seite nicht */
-.buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 45px - var(--kopf-h,101px));min-height:560px}
+.buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 45px - var(--kopf-h,101px));min-height:480px}
 .bs-links,.bs-rechts{display:grid;gap:10px;align-content:start;overflow:auto;min-height:0;padding:2px 4px 6px 2px}
 .bs .oben{grid-template-columns:1fr;gap:10px}
 .bs .trainer{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-content:start;text-align:left;column-gap:12px;padding:8px 12px;min-width:0}
@@ -586,6 +586,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ps-tab tr.ps-du td{background:color-mix(in srgb,var(--signal) 18%,transparent)}
 .ps-n{background:none;border:0;box-shadow:none;padding:0;min-height:0;font-weight:800;color:var(--chalk);text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
+@media (min-width:1001px) and (max-width:1199px){.top{column-gap:12px}.ecke{display:grid;grid-template-columns:repeat(3,36px);gap:4px;align-self:center}.top>.go{font-size:18px;padding-left:12px;padding-right:12px}.stats{gap:12px}.stats b{font-size:21px}.top .cn{font-size:23px}} /* 1001–1199 px (125 % Zoom): die runden Knöpfe in zwei kurzen Reihen statt einer eigenen Zeile, der Kopf bleibt 101 px hoch (10.12.2026) */
 header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
