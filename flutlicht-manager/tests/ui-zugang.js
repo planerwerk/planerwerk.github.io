@@ -105,6 +105,12 @@ if(gefunden){const vor=await pg.evaluate(()=>S.tag);await pg.keyboard.press('Ent
 const menu=await pg.$('header button.menue');if(menu){await pg.evaluate(()=>closeOv());await menu.click();await axeLauf('Spielstand');await pg.keyboard.press('Escape');
   pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt den Spielstand');}
 else pruef(false,'Vereinsschild: Diskette für den Spielstand');
+// Gegner-Bericht (K44): mit der Karte „Stärken und Schwächen“, axe wie bei den übrigen Fenstern, Escape schließt (Tag danach zurück)
+{const g=await pg.evaluate(()=>{closeOv();const t0=S.tag;let d=t0;for(;d<t0+90&&!naechsterGegner();d++)S.tag=d+1;if(!naechsterGegner()){S.tag=t0;return null;}gegnerBericht();
+    return{t0,karte:[...document.querySelectorAll('#ov .gi h3')].some(h=>/Stärken und Schwächen/.test(h.textContent))};});
+  pruef(g&&g.karte,'Gegner-Bericht: Karte „Stärken und Schwächen“ (K44 §4.4)');
+  if(g){await axeLauf('Gegner-Bericht');await pg.keyboard.press('Escape');pruef(await pg.evaluate(()=>!document.getElementById('ov').innerHTML),'Fenster: Escape schließt den Gegner-Bericht');
+    await pg.evaluate(t=>{closeOv();S.tag=t;render();},g.t0);}}
 // Darstellung (Welle 5b, 30.11.): nur noch hell (Grund #e6f4f8), ein altes „dunkel“ im Browser gilt als hell; Schrift und Größe am Zahnrad, beide bleiben nach dem Neuladen
 const grund=()=>pg.evaluate(()=>getComputedStyle(document.body).backgroundColor),attr=n=>pg.evaluate(n=>document.documentElement.getAttribute(n),n),zoom=()=>pg.evaluate(()=>document.documentElement.style.zoom);
 pruef(await attr('data-thema')===null&&await grund()==='rgb(230, 244, 248)','Darstellung: hell (Kachelwand)',await grund());
