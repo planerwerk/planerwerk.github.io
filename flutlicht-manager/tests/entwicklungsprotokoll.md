@@ -424,6 +424,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Fenster „Entlassen!“ mit Jobangeboten** rollte bei 1280×720 um 41 px. Jetzt steht „Trainerteam mitnehmen“ in Spalten: 595 statt 721 px, ohne Rollen bei 1280×720, 115 % und 125 %.
   - **Hinweise (Toast):** Sie bleiben je nach Länge stehen, 3,2 s bis 7 s statt immer 3,2 s. Klicks gehen durch sie hindurch, der Hinweis verdeckt also keine Knöpfe darunter.
   - **Keine abgeschnittenen Namen:**
     - In der Startelf neben der Rollenwahl brechen die Namen um, statt „Joshua Kim…“ zu zeigen.
