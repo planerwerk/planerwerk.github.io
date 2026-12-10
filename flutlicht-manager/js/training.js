@@ -102,7 +102,7 @@ function umschulungGrund(p,pos){const U=RT.umschulung,fp=p.fp||STD_POS[p.pos];
   if(umschulungMax(p,pos)<=Math.max(eignungOhneTraining(p,pos),(p.ue&&p.ue[pos])||0))return'In seinem Alter lernt er dort nichts mehr dazu.';
   return'';}
 // Kurzer Hinweis für die Spielerkarte: was bei diesem Spieler geht und warum
-function umschulungHinweis(p){const U=RT.umschulung,gel=umgeschult(p);if(p.pos==='TW')return'Keine Umschulung für Torhüter';
+function umschulungHinweis(p){const U=RT.umschulung,gel=umgeschult(p);if(p.pos==='TW')return'Keine Umschulung für Torwarte';
   const teile=[];if(gel.length)teile.push(`Dazugelernt: ${gel.map(x=>RP.positionsNamen[x]||x).join(', ')}.`);
   if(!umschulungZiele(p).length&&!p.um)teile.push(gel.length?'Mehr geht in einer Laufbahn nicht.':'In seinem Alter lernt er auf keiner Nachbarposition mehr dazu.');
   else teile.push(hatMk(p,'vielseitig')?'Vielseitig: auch entfernte Positionen und eine zweite Umschulung sind möglich.':p.age<=U.jungBis?`Bis ${U.jungBis} Jahre sind auch entfernte Positionen möglich, danach nur noch Nachbarpositionen.`:'Möglich sind nur Nachbarpositionen. Torwart nie.');

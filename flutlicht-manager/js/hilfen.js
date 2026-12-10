@@ -25,6 +25,8 @@ function fmt(n){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toLocaleString('de-
 // Elfmeterschießen überall gleich (9.12.2026, vorher vier Schreibweisen): „1:1 (3:0 i.E.)“, in Ergebniszeilen klein. Kalender und Konferenz zeigen aus Platzgründen nur „i.E.“
 const elfText=(p,klein)=>!p?'':klein?` <small>(${p[0]}:${p[1]} i.E.)</small>`:` (${p[0]}:${p[1]} i.E.)`;
 const de=(n,d=0)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fehlerToast=e=>{console.error(e);if(typeof toast==='function')toast('Etwas ist schiefgegangen. Bitte den Spielstand sichern und den Fehler melden (Technik: '+(e&&e.message||e)+').');}; // statt der englischen Meldung allein (Textprüfung 10.12.2026)
+const nWort=(n,ein,mehr)=>`${n} ${n===1?ein:mehr}`; // „1 Tag“, „3 Tage“: Einzahl bei 1 (Textprüfung 10.12.2026)
 // S = Spielstand (wird gespeichert). Alles andere hier ist Zustand der Oberfläche.
 let S=null,PIX=new Map(),TAB='buero',CONF=null,LAST=null,SORT='pos',TLG=0,TDAY=null,BUSY=false;
 const TF={pos:'',lg:'',max:'',q:'',list:0,land:'',alt:'',sort:'st',ans:'karten',merk:0,bez:1}; /* bez: nur, was ins Transferbudget passt, am Anfang an (Lauf 37, T37.5) */ // Transfermarkt (K35d W5d9): Filter, Sortierung, Karten oder Liste, nur Beobachtete
@@ -47,6 +49,7 @@ let SPEICHER_FEHLER=false;
 // Speicherort (Desktop-App, 26.11.): In der Windows-App (Ordner desktop/) liegt der Spielstand als Datei im Benutzerordner, ohne die Größengrenze des Browsers
 // und ohne das Löschen nach sieben Tagen (konzepte/_luecken.md L1). Die App stellt dafür window.flutlichtApp bereit (desktop/preload.js). Im Browser wie bisher localStorage.
 const APP_SPEICHER=()=>(typeof window!=='undefined'&&window.flutlichtApp)||null;
+const speicherOrt=()=>APP_SPEICHER()?'auf diesem Rechner':'in diesem Browser'; // in der Windows-App nicht „Browser“ (Textprüfung 10.12.2026)
 // Gepackt im Browser-Speicher (Lücke L1, Prüfung GK6, 26.11., vorläufig): Safari nimmt je Seite nach bekannten Messungen nur etwa 2,5 Mio. Zeichen, der Spielstand hat
 // nach einer Saison rund 2,85 Mio. Lehnt der Browser das Speichern ab, legt das Spiel den Spielstand gepackt ab, ab dann bis zum Neuladen immer. Verfahren: LZW über die
 // UTF-8-Bytes, jeder Code 16 Bit, verteilt auf Zeichen mit 15 Bit ab 32 (keine Steuer- und keine Ersatzzeichen). Wörterbuch bis 65.536 Einträge; ist es voll, beginnt es

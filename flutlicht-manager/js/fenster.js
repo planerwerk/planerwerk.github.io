@@ -89,7 +89,7 @@ const flaggeLand=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc].map(c=>0x
 const mutterSprache=p=>{const n=nation(p.nat),x=n&&SPRACHE[n.sprache];return x?{name:x[0],flagge:flaggeLand(x[1])}:null;};
 const gerStufe=w=>w<15?'kaum':w<30?'A1':w<45?'A2':w<60?'B1':w<75?'B2':w<90?'C1':'C2';
 function zustandChips(p,mine){const c=(txt,art,titel)=>`<span class="pk-chip${art?' '+art:''}"${titel?` title="${esc(titel)}"`:''}>${esc(txt)}</span>`,l=[],kt=p.kt||{},G=RD.gelbsperre||{};
-  if(p.inj>0)l.push(c(`${p.vl&&p.vl.art==='krankheit'?'Krank':'Verletzt'}: ${verletzungText(p)||p.inj+' Tage'}`,'bad'));
+  if(p.inj>0)l.push(c(`${p.vl&&p.vl.art==='krankheit'?'Krank':'Verletzt'}: ${verletzungText(p)||nWort(p.inj,'Tag','Tage')}`,'bad'));
   const sp=sperrText(p);if(sp)l.push(c(sp.replace(/^gesperrt \(/,'Gesperrt: ').replace(/\)$/,''),'bad'));
   ['liga','pokal'].forEach(k=>{if(!sperreIn(p,k)&&(G[k]||[]).includes((kt[k]||0)+1))l.push(c(`Noch 1 Gelbe ${k==='liga'?'in der Liga':'im Pokal'} bis zur Sperre`,'warn','Mit der nächsten Gelben Karte ist er für ein Spiel gesperrt.'));});
   if(beiNationalteam(p))l.push(c('bei der Nationalmannschaft','info'));
@@ -108,7 +108,7 @@ function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.f
     <div class="pk-mitte"><div class="pk-name"><span class="pos ${p.pos}" title="${esc(pos)}">${p.pos}</span><h2>${esc(p.n)}</h2>${p.team>=0&&S.teams[p.team]&&S.teams[p.team].kap===p.id?'<span class="pk-kap" title="Kapitän der Mannschaft">Ⓒ Kapitän</span>':''}</div>
       <p class="pk-zeile">${esc(pos)} · ${zeile}${jung?` · <span class="sterne" title="Geschätztes Talent: so weit kann er sich noch entwickeln">${stars(p)}</span>`:''}</p>
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
-    <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis ${S.season+p.ct}${seit}</small>`:''}
+    <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis Juni ${S.season+p.ct}${seit}</small>`:''}
       <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Trainerstab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
     ${inline?'':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
@@ -116,7 +116,7 @@ function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},a=st
   const liga=[x.sp||0,x.t||0,x.v||0,x.ge!=null?x.ge:(kt.liga||0),x.ro||0,x.min||0],pok=[x.ps||0,x.pt||0,x.pv||0,kt.pokal||0,null,null],sum=[liga[0]+pok[0],liga[1]+pok[1],liga[2]+pok[2],liga[3]+pok[3],liga[4],null];
   return`<div class="card band g-spiel"><h3>Leistung ${stSaison(S.season)}</h3><div class="tw"><table class="pk-leist"><thead><tr><th scope="col">Wettbewerb</th><th class="num" scope="col">${pkIc('sp','Spiele')}</th><th class="num" scope="col">${pkIc('t','Tore')}</th><th class="num" scope="col">${pkIc('v','Vorlagen')}</th><th class="num" scope="col">${pkIc('ge','Gelbe Karten')}</th><th class="num" scope="col">${pkIc('ro','Rote Karten')}</th><th class="num" scope="col">${pkIc('min','Minuten')}</th></tr></thead>
     <tbody>${z('Liga',liga)}${pok[0]||pok[3]?z('DFB-Pokal',pok):''}</tbody><tfoot>${z('Gesamt',sum)}</tfoot></table></div>
-    <p class="dim">${a.sp||a.ps?`Seit Spielbeginn ${a.sp} Ligaspiele, ${a.t} Tore, ${a.v} Vorlagen, Notenschnitt ${stNote(a.n)}.`:'Noch kein Pflichtspiel'}</p></div>`;}
+    <p class="dim">${a.sp||a.ps?`Seit Spielbeginn: ${nWort(a.sp,'Ligaspiel','Ligaspiele')}, ${nWort(a.t,'Tor','Tore')}, ${nWort(a.v,'Vorlage','Vorlagen')}, Notenschnitt ${stNote(a.n)}.`:'Noch kein Pflichtspiel'}</p></div>`;}
 // Fähigkeiten und Fitness eigener Spieler (N14): schmale Balken dicht untereinander, Farbe nach Höhe, der Satz dazu im Hinweis
 function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art,titel,anz)=>`<div class="mb" title="${esc(titel)}"><span class="mb-l">${lbl}</span><span class="mb-bar"><i class="${art}" style="width:${Math.max(3,Math.min(100,w/max*100)).toFixed(0)}%"></i></span><b>${anz}</b></div>`;
   const fit=Math.round(p.fit),ko=Math.round(p.ko),sp=Math.round(p.sp),lq=p.team>=0?Math.round(lastQuote(p)*100)/100:null,kd=kad?Math.round(kad):null;
@@ -158,7 +158,7 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
     ${mine?`${frei('lernziel')?kartenWahl('Lernziel','lz',[['','Co-Trainer',!p.ls,'Der Co-Trainer wählt das Lernziel'],...(p.ls&&!opts.includes(p.ls.k)&&RPm[p.ls.k]?[[p.ls.k,RPm[p.ls.k].name,true,'aktuelles Lernziel']]:[]),...opts.map(k=>[k,RPm[k].name,!!(p.ls&&p.ls.k===k),`${RPm[k].text||''} (${RPm[k].s})`])],v=>`setLernziel(${id},'${v}')`):''}
       ${frei('umschulung')?kartenWahl('Umschulung','um',[['','keine',!p.um,'Keine Umschulung'],...Object.keys(RP.positionsNamen).filter(x=>p.um===x||!umschulungGrund(p,x)).map(x=>[x,x,p.um===x,`${RP.positionsNamen[x]}: jetzt ${Math.round(eignung(p,x)*100)} %, bis ${umschulungMax(p,x)} %`])],v=>`setUmschulung(${id},'${v}')`)+`
       <p class="dim">${esc(umschulungHinweis(p))}</p>`:''}
-      <div class="pk-chips">${p.ls?`<span class="pk-chip good" title="Er lernt gerade ${esc(RPm[p.ls.k].name)}.">lernt ${esc(RPm[p.ls.k].name)} ${Math.round(p.ls.f)} %</span>`:''}<span class="pk-chip" title="So viele Spieler deines Vereins lernen gleichzeitig etwas, mehr Plätze gibt es mit besseren Trainern.">Lernplätze ${squad(S.my).filter(x=>x.ls).length}/${lernPlaetze(S.my)}</span></div>`:''}</div>`;
+      <div class="pk-chips">${p.ls?`<span class="pk-chip good" title="Er lernt gerade ${esc(RPm[p.ls.k].name)}.">lernt ${esc(RPm[p.ls.k].name)} ${Math.round(p.ls.f)} %</span>`:''}<span class="pk-chip" title="So viele Spieler deines Vereins lernen gleichzeitig etwas, mehr Plätze gibt es mit besseren Trainern.">Einzeltraining ${squad(S.my).filter(x=>x.ls).length}/${lernPlaetze(S.my)}</span></div>`:''}</div>`;
   return`${spielerKopf(p,mine,aus,t,v,jung,inline)}
   <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
@@ -172,7 +172,7 @@ function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if
 // Brief-Ton (K41, W5f3): nach „Weiter“ ein kurzer Ton, wenn eine neue Ereigniskarte oder ein neues Angebot für einen deiner Spieler wartet. Nur Klang.
 // Verglichen werden die Objekte, nicht die Anzahl: fällt eine alte Karte weg und kommt eine neue dazu, klingt er trotzdem (Prüfung GE4).
 const briefStand=()=>[...((S.karten&&S.karten.offen)||[]),...(S.offers||[]),...(typeof offeneEreignisse==='function'?offeneEreignisse().map(e=>e[0]):[])]; /* auch neue Entscheidungen in der Post klingeln (W5i1) */
-function weiterUI(){erinnerungen(); /* der Tag geht weiter: die Hinweise von heute gelten als gesehen, die nächsten kommen frühestens in einer Woche (Prüfung IJ1). Hier statt in tagBeenden, damit „Aufstellung ändern“ im Vorbericht sie nicht verbraucht (IK3) */if(typeof tourTag==='function')tourTag(); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7); die Tour endet dann (HU5) */const vor=new Set(briefStand()),t0=S.tag;BUSY=true;let n=0;try{n=weiter();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+function weiterUI(){erinnerungen(); /* der Tag geht weiter: die Hinweise von heute gelten als gesehen, die nächsten kommen frühestens in einer Woche (Prüfung IJ1). Hier statt in tagBeenden, damit „Aufstellung ändern“ im Vorbericht sie nicht verbraucht (IK3) */if(typeof tourTag==='function')tourTag(); /* erst, wenn der Tag wirklich weitergeht (Prüfung HT7); die Tour endet dann (HU5) */const vor=new Set(briefStand()),t0=S.tag;BUSY=true;let n=0;try{n=weiter();}catch(e){fehlerToast(e);}finally{BUSY=false;}
   closeOv();TAB='buero';if(typeof ereignisWeiter==='function')ereignisWeiter();if(typeof szenePause==='function')szenePause(t0); /* Szene vor dem Zeichnen, damit kein Ereignisfenster darunter aufgeht (W5g3, T40.3) */render();window.scrollTo(0,0);if(S.phase==='end')showSummary();else if(S.fired)showFired();else if(n>1)toast(`${n} Tage weiter: ${datumMittel(S.tag)}`);
   const evAuf=typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg'); /* ging ein Ereignis von selbst auf, klingt schon Gong oder Alarm, kein Brief dazu (Prüfung IP5) */
   if(!S.fired&&S.phase!=='end'&&!evAuf&&briefStand().some(x=>!vor.has(x)))klang('brief');} /* Winterpause als Szene (W5d15): steht seit W5g3 vor render() */
@@ -185,7 +185,7 @@ function showPre(e){const t=myT(),f=paarung(e),out=squad(S.my).filter(p=>!avail(
     <div class="row"><button onclick="closeOv();tab('aufst')">Aufstellung ändern</button><button id="sofort" onclick="kickoff()" title="Der Co-Trainer entscheidet im Spiel">Sofort berechnen</button><button class="go" id="kick" onclick="kickoffLive()">Live anpfeifen</button></div>`);}
 // Gegneranalyse (K06 §4): die zuletzt gespielten Stile, ohne Gewähr (Scout und Co-Trainer machen es mit K16, K18 genauer)
 function gegnerStile(id){if(id>=1000)return'';const t=S.teams[id];if(!t||!t.stile||!t.stile.length)return'';const ch=trainerVon(id);return` <span class="dim">${esc(t.name)}${ch?` (Trainer ${esc(ch.n)}, Lieblingsstil ${esc(STIL_NAME[ch.stil]||ch.stil)}, vor Mikrofonen ${esc((PRESSE.profile[medienProfil(ch)]||{name:'?'}).name)})`:''} spielte zuletzt: ${t.stile.slice().reverse().map(k=>STIL_NAME[k]).join(', ')} (${t.form}).</span>`;}
-function kickoff(){if(BUSY||CONF)return;BUSY=true;let out=null;try{out=tagesSpiele(S.tag);LAST=out;save();}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}if(out&&out.list.length)showConf(out);else weiterUI();}
+function kickoff(){if(BUSY||CONF)return;BUSY=true;let out=null;try{out=tagesSpiele(S.tag);LAST=out;save();}catch(e){fehlerToast(e);}finally{BUSY=false;}if(out&&out.list.length)showConf(out);else weiterUI();}
 function showConf(out){const maxM=out.list.some(r=>r.ev.some(e=>e.m>90))?120:90;CONF={out,min:0,speed:1,maxM,done:false};confFrame();renderConf();CONF.timer=setInterval(tickConf,110);}
 function confFrame(){const g=CONF.out.gruppen,mg=g.find(x=>x.list.includes(CONF.out.mine))||g[0];CONF.btn=0;ov(`<div class="row between"><h2 style="margin:0">${esc(mg.titel)}${mg.art==='liga'?' · Konferenz':''}</h2><span class="clock" id="cf-clock"></span></div><div class="conf" id="cf-body"></div><div class="row" id="cf-btns"><button id="cf-speed" onclick="confSpeed()">Schneller</button><button onclick="confEnd()">Zum Abpfiff</button></div>`);}
 function confSpeed(){if(!CONF)return;CONF.speed=CONF.speed===1?4:1;const b=document.getElementById('cf-speed');if(b)b.textContent=CONF.speed===1?'Schneller':'Normal';}
@@ -280,7 +280,7 @@ function copyExp(){const ta=document.getElementById('exp');const done=()=>toast(
 // dann übernehmen. Der Browser-Speicher wird erst überschrieben, wenn sich der neue Stand zeichnen ließ. Sonst bleibt der alte Stand, im Fenster und im Browser.
 let LADE_KANDIDAT=null;
 function spielstandFehler(d){const V=REGELN.spielstand.version;if(!d||typeof d!=='object'||!Array.isArray(d.teams)||!Array.isArray(d.pl))return'Der Code ist ungültig.';
-  if(d.v!==V)return typeof d.v==='number'&&d.v>V?'Dieser Spielstand stammt aus einer neueren Version des Spiels. Lade die Seite neu, vielleicht gibt es ein Update.':'Dieser Spielstand stammt aus einer älteren Version und passt nicht mehr.'; // GK5
+  if(d.v!==V)return typeof d.v==='number'&&d.v>V?'Dieser Spielstand stammt aus einer neueren Version des Spiels. '+(APP_SPEICHER()?'Installiere die neueste Version des Spiels.':'Lade die Seite neu, vielleicht gibt es ein Update.'):'Dieser Spielstand stammt aus einer älteren Version und passt nicht mehr.'; // GK5
   if(d.teams.length<20||d.pl.length<300||typeof d.my!=='number'||!Number.isInteger(d.season)||typeof d.tag!=='number'||!Array.isArray(d.news)||!d.teams.every(t=>t&&typeof t.name==='string'))
     return'Die Datei enthält keinen vollständigen Spielstand.';
   return'';}
@@ -292,7 +292,7 @@ function importSave(txt){let d=null;try{d=JSON.parse(txt!=null?txt:document.getE
 function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KANDIDAT=null;closeOv()`;
   ov(`<div class="phead"><h2>Spielstand ersetzen?</h2><button class="x" onclick="${ab()}" aria-label="Schließen">✕</button></div>
   <p>Geladen wird: <b>${esc(d.mgr||'Trainer')}</b>${t?` ${esc(mitVerein('bei',t.name))}`:''}, Saison ${saisonText(d.season)}.</p>
-  <p>Er ersetzt ${jetzt?`deinen laufenden Spielstand: <b>${esc(S.mgr||'Trainer')}</b> ${esc(mitVerein('bei',jetzt.name))}, Saison ${saisonText(S.season)}`:'die Karriere, die in diesem Browser gespeichert ist'}. Das lässt sich nicht rückgängig machen.</p>
+  <p>Er ersetzt ${jetzt?`deinen laufenden Spielstand: <b>${esc(S.mgr||'Trainer')}</b> ${esc(mitVerein('bei',jetzt.name))}, Saison ${saisonText(S.season)}`:'die Karriere, die '+speicherOrt()+' gespeichert ist'}. Das lässt sich nicht rückgängig machen.</p>
   <div class="row">${S?'<button onclick="saveDatei()">Erst den aktuellen Stand als Datei sichern</button>':''}<button id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button><button id="laden-nein" onclick="${ab()}">Abbrechen</button></div>`);}
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;
@@ -344,7 +344,7 @@ const eigenesWappen=sh=>{const u=sh&&eigeneWappen()[sh];return typeof u==='strin
 // Höchstens REGELN.darstellung.wappenMaxKB, damit der Spielstand im selben Browser-Speicher immer Platz behält (Hinweis aus Prüfung GB)
 function eigeneWappenSpeichern(m){const j=JSON.stringify(m);if(j.length>REGELN.darstellung.wappenMaxKB*1024)return'grenze';try{localStorage.setItem(REGELN.darstellung.wappenSchluessel,j);EIGENE_WAPPEN=m;return'ok';}catch(e){return'fehler';}}
 function eigeneWappenLaden(dateien){const l=[...(dateien||[])];if(!l.length||!S)return;const D=REGELN.darstellung,[bw,bh]=D.wappenPx,m=Object.assign({},eigeneWappen());let n=0,offen=l.length;const fremd=[];
-  const fertig=()=>{if(--offen>0)return;const r=eigeneWappenSpeichern(m);toast(r==='ok'?`${n} Wappen geladen${fremd.length?`, ohne passenden Verein: ${fremd.slice(0,5).join(', ')}${fremd.length>5?' …':''}`:''}.`:r==='grenze'?`Zu viele oder zu große Bilder: Eigene Wappen dürfen zusammen ${REGELN.darstellung.wappenMaxKB} KB belegen, damit der Spielstand Platz behält. Nichts gespeichert.`:'Der Speicher im Browser ist voll, die Wappen sind nicht gespeichert.');render();menu('einst');} /* zurück in die Einstellungen (Prüfung HJ1) */;
+  const fertig=()=>{if(--offen>0)return;const r=eigeneWappenSpeichern(m);toast(r==='ok'?`${n} Wappen geladen${fremd.length?`, ohne passenden Verein: ${fremd.slice(0,5).join(', ')}${fremd.length>5?' …':''}`:''}.`:r==='grenze'?`Zu viele oder zu große Bilder: Eigene Wappen dürfen zusammen ${REGELN.darstellung.wappenMaxKB} KB belegen, damit der Spielstand Platz behält. Nichts gespeichert.`:'Der Speicher für Wappen ist voll, sie sind nicht gespeichert.');render();menu('einst');} /* zurück in die Einstellungen (Prüfung HJ1) */;
   l.forEach(f=>{const k=f.name.replace(/\.[^.]+$/,'').trim().toUpperCase(),t=S.teams.find(x=>x.sh&&x.sh.toUpperCase()===k);if(!t||!String(f.type||'').startsWith('image/')){fremd.push(f.name);fertig();return;}
     const r=new FileReader();r.onerror=()=>{fremd.push(f.name);fertig();};
     r.onload=()=>{const img=new Image();img.onerror=()=>{fremd.push(f.name);fertig();};
@@ -353,7 +353,7 @@ function eigeneWappenLaden(dateien){const l=[...(dateien||[])];if(!l.length||!S)
     r.readAsDataURL(f);});}
 function eigeneWappenLoeschen(){EIGENE_WAPPEN={};try{localStorage.removeItem(REGELN.darstellung.wappenSchluessel);}catch(e){}render();menu('einst');}
 function eigeneWappenKarte(){const n=Object.keys(eigeneWappen()).length,l=S?S.teams.filter(t=>t.sh&&t.lg<=3).sort((a,b)=>a.lg-b.lg||a.name.localeCompare(b.name)):[];
-  return`<div class="card"><h3>Eigene Wappen</h3><p class="dim">Echte Wappen liefert das Spiel nicht mit (Urheber- und Markenrecht). Du kannst eigene Bilder laden: Dateiname = Kürzel des Vereins, etwa FCK.png. Sie bleiben nur in diesem Browser und kommen nicht in den Spielstand.</p>
+  return`<div class="card"><h3>Eigene Wappen</h3><p class="dim">Echte Wappen liefert das Spiel nicht mit (Urheber- und Markenrecht). Du kannst eigene Bilder laden: Dateiname = Kürzel des Vereins, etwa FCK.png. Sie bleiben nur ${speicherOrt()} und kommen nicht in den Spielstand.</p>
   <div class="form"><label>Bilder wählen <input type="file" accept="image/*" multiple onchange="eigeneWappenLaden(this.files)"></label></div><p class="dim">${n?`${n} eigene Wappen geladen`:'Noch keine eigenen Wappen'}</p>${n?'<div class="row"><button onclick="eigeneWappenLoeschen()">Alle eigenen Wappen entfernen</button></div>':''}
   <details><summary>Kürzel der Vereine</summary><p class="dim">${l.map(t=>`${esc(t.sh)} ${esc(t.name)}`).join(' · ')}</p></details></div>`;}
 

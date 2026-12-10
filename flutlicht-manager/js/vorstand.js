@@ -195,8 +195,8 @@ function zwischenbilanz(pos,sp){const t=myT(),Z=RV.zwischenbilanz,z=meinZg();S.z
   if(pos>=S.target+Z.vonSichAus&&praesident(t).geduld>=RV.ruf.geduldig&&!(z&&(z.stufe<0||(zgOffen()&&z.ziel!=null&&z.ziel<z.vorschlag)))){ /* auch kein Senken, solange am Tisch mehr versprochen ist (Prüfung HV8) */ /* nicht nach Hochpokern, dann bleibt der Antrag (Prüfung DT3) */ const neu=zgZielGrenze(t.lg,S.target+Z.senken);if(neu>S.target){const d=neu-S.target;S.target=neu;if(z){z.vorschlag+=d;if(z.ziel!=null&&zgOffen())z.ziel=zgZielGrenze(t.lg,z.ziel+d);}S.zb.art='gesenkt';
       news(`Zwischenbilanz: Platz ${pos}. Der Präsident bleibt geduldig und senkt das Ziel von sich aus: ${targetText(t.lg,neu)}.`,'');return;}}
   if(pos>=S.target+Z.abstand&&zgZielGrenze(t.lg,S.target+Z.senken)>S.target){S.zb.art='antrag';
-    news(`Zwischenbilanz: Platz ${pos} liegt weit hinter dem Ziel (${targetText(t.lg,S.target)}). Bis zum nächsten Ligaspiel kannst du in der Post beantragen, das Ziel zu senken.`,'bad');return;}
-  news(`Zwischenbilanz: Der Vorstand hält am Ziel fest (${targetText(t.lg,S.target)}, aktuell Platz ${pos}).`,'');}
+    news(`Zwischenbilanz: Platz ${pos} liegt weit hinter dem Ziel: ${targetText(t.lg,S.target)}. Bis zum nächsten Ligaspiel kannst du in der Post beantragen, das Ziel zu senken.`,'bad');return;}
+  news(`Zwischenbilanz: Der Vorstand hält am Ziel fest: ${targetText(t.lg,S.target)}, aktuell Platz ${pos}.`,'');}
 // Nebenziele im Winter (K28 §5.9 „Nebenziele werden nicht angepasst“, U12q, 25.11., popolupo, vorläufig): Ist ein Nebenziel bei der Zwischenbilanz schon verfehlt
 // (etwa das Pokal-Aus), rechnet der Vorstand es ab (Vertrauen zwischenbilanz.nebenzielNeu) und setzt dafür ein anderes mögliches (eigener Strom). Gibt es keins, bleibt es verfehlt.
 function nebenzieleWinter(){const l=meineZiele();if(!l.length)return;const m=nebenzieleMoeglich();
@@ -209,7 +209,7 @@ function zbChance(){const A=RV.zwischenbilanz.antrag;return clamp(A.basis+A.jeVe
 function zielSenkenAntrag(){if(!darf('zielgespraech')||!zbAntragOffen())return;const t=myT(),Z=RV.zwischenbilanz,neu=zgZielGrenze(t.lg,S.target+Z.senken);S.zb.fertig=1;
   if(neu>S.target&&mitStrom(strom('zwischenbilanz',S.season,S.my),()=>R())<zbChance()){const d=neu-S.target,z=meinZg();if(z){z.stufe+=d;if(z.ziel!=null&&zgOffen())z.ziel=zgZielGrenze(t.lg,z.ziel+d);}else S.zg={s:S.season,tid:S.my,vorschlag:S.target,sp:meineSpieltage(),stufe:d,fertig:1};S.target=neu; /* alter Spielstand ohne Zielgespräch: wie Tiefstapeln anlegen (DD7) */
     news(`Zwischenbilanz: Der Vorstand senkt das Ziel auf ${targetText(t.lg,neu)}. Weniger Druck, aber auch weniger Transferbudget und Ruf.`,'');}
-  else{S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zwischenbilanz: Der Vorstand lehnt ab. Das Ziel bleibt (${targetText(t.lg,S.target)}).`,'bad');}
+  else{S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zwischenbilanz: Der Vorstand lehnt ab. Das Ziel bleibt: ${targetText(t.lg,S.target)}.`,'bad');}
   save();render();}
 function zwischenbilanzKarte(){if(!zbAntragOffen())return'';const Z=RV.zwischenbilanz;
   return`<div class="card"><h3>Zwischenbilanz</h3><p>Platz ${S.zb.pos}, Ziel ${targetText(myT().lg,S.target)}. Du kannst beantragen, das Ziel um ${Z.senken} Platz zu senken, bis zum nächsten Ligaspiel.</p>
@@ -258,7 +258,7 @@ function trainerVertragEnde(entlassung){gehaltBuchen(S.phase==='play'?S.tag:RV.v
 // Saisonende (saison.js seasonEndLauf, nach der Prüfung auf Entlassung): Gehalt der Saison, dann verlängert der Vorstand einen auslaufenden Vertrag.
 // Entlassen: Gehalt und Abfindung stehen schon (trainerVertragEnde), nur die Saisonzeile bekommt das Gehalt.
 function vertragSaisonende(){const V=RV.vertrag,h=S.hist[S.hist.length-1],v=trainerVertrag();if(h&&h.s===S.season)h.geh=v.geh;if(S.fired)return;gehaltBuchen(V.saisonTage);if(v.bis>S.season)return;
-  if(S.trust>V.verlaengernAb){v.bis=S.season+V.verlaengern;v.geh=trainerGehalt(S.my);v.lg=myT().lg;stationVertrag();news(`Der Vorstand verlängert deinen Vertrag bis ${stSaison(v.bis)}, Gehalt ${fmt(v.geh)} je Saison.`,'good');}
+  if(S.trust>V.verlaengernAb){v.bis=S.season+V.verlaengern;v.geh=trainerGehalt(S.my);v.lg=myT().lg;stationVertrag();news(`Der Vorstand verlängert deinen Vertrag bis Juni ${v.bis+1}, Gehalt ${fmt(v.geh)} je Saison.`,'good');}
   else{v.bis=S.season+V.bewaehrung;news(`Der Vorstand verlängert deinen Vertrag nur um ${V.bewaehrung===1?'eine Saison':V.bewaehrung+' Saisons'}, zum alten Gehalt. Du musst dich erst bewähren.`,'bad');}}
 // Saisonwechsel (saison.js newSeasonLauf, nach Auf- und Abstieg): Ligaklausel, das Gehalt zählt ab dem 1. Juli
 function vertragNeueSaison(){if(S.fired)return;const V=RV.vertrag,v=trainerVertrag(),lg=myT().lg;v.ab=0;if(v.lg===lg)return;
@@ -269,7 +269,7 @@ function vertragUmstellen(){if(!S||S.my==null||!S.teams||!S.teams[S.my]||S.fired
 // Gehalt seit v.ab in der laufenden Saison, noch nicht in der Station (Anzeige der Karriere, DN6)
 const gehaltLaufend=()=>{const v=S.tvt;return v&&v.tid===S.my&&!S.fired&&S.phase==='play'?Math.round(v.geh*Math.max(0,S.tag-v.ab)/RV.vertrag.saisonTage):0;};
 // Anzeige im Büro (Karte Saisonziel), nur lesend. vertragText gibt es für Spieler (vertraege.js, DN3)
-function trainerVertragText(){const v=S.tvt;if(S.fired||!v||v.tid!==S.my)return'';return`<p class="dim">Dein Vertrag läuft bis ${stSaison(v.bis)}, Gehalt ${fmt(v.geh)} je Saison (nur Statistik).</p>`;}
+function trainerVertragText(){const v=S.tvt;if(S.fired||!v||v.tid!==S.my)return'';return`<p class="dim">Dein Vertrag läuft bis Juni ${v.bis+1}, Gehalt ${fmt(v.geh)} je Saison (nur Statistik).</p>`;}
 
 // ---------- Präsidentenwahl (K28 §8, K25 §5.5, U12i) ----------
 // Mitgliederversammlung im Sommer nach der Saison s, je Verein alle 3 oder 4 Jahre (fest aus der Vereinsnummer). t.prw zählt die Präsidentenwechsel (praesident).
@@ -292,7 +292,7 @@ const herausforderer=t=>({id:t.id,prw:(t.prw||0)+1});
 function kandidatProgramm(p){const K=RV.praesident.wahl.kandidat,hoch=p.ehrgeiz>=RV.nebenziele.ehrgeizigAb,ruhig=p.ehrgeiz<=RV.zielgespraech.tief.ruhigBis,
     s=[[hoch?'will um Titel und Pokale mitspielen':ruhig?'verspricht Ruhe und kleine Schritte':'will den Verein Schritt für Schritt voranbringen',0]];
   if(p.sparsam>=K.sparsamAb)s.push(hoch?['kündigt aber einen Sparkurs an',1]:['kündigt einen Sparkurs an',0]);else if(p.sparsam<=K.investiertBis)s.push(['will mehr Geld in die Mannschaft stecken',0]);
-  if(p.geduld<=RV.ruf.ungeduldig)s.push(ruhig?['verlangt aber schnelle Erfolge vom Trainer',1]:['verlangt schnelle Erfolge vom Trainer',0]);else if(p.geduld>=RV.ruf.geduldig)s.push(['setzt auf Geduld mit dem Trainer',0]);
+  if(p.geduld<=RV.ruf.ungeduldig)s.push(ruhig?[`verlangt aber schnelle Erfolge ${S.mgrW?'von der Trainerin':'vom Trainer'}`,1]:[`verlangt schnelle Erfolge ${S.mgrW?'von der Trainerin':'vom Trainer'}`,0]);else if(p.geduld>=RV.ruf.geduldig)s.push([`setzt auf Geduld mit ${S.mgrW?'der Trainerin':'dem Trainer'}`,0]);
   return s.map(([x,aber],i)=>i===0?x:(i===s.length-1&&!aber?' und ':', ')+x).join('');}
 // Stand heute nach wahlChance: in der Saison ohne Auf- und Abstieg, nach dem Saisonende mit der Bilanz (S.summary), die auch die Wahl nimmt
 function wahlLage(t){const L=RV.praesident.wahl.kandidat.lage,c=wahlChance(t,S.phase==='play'?null:S.summary);

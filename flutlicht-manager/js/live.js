@@ -9,7 +9,7 @@ const liveEinst=()=>{const e=(S.einst&&S.einst.live)||{};return{tempo:e.tempo||'
 function liveEinstSetzen(k,v){S.einst=S.einst||{aus:{}};S.einst.live=S.einst.live||{};if(k==='tempo')S.einst.live.tempo=v;else{S.einst.live.anhalten=S.einst.live.anhalten||{};S.einst.live.anhalten[k]=v;}}
 
 function kickoffLive(){if(BUSY||CONF||LIVE)return;BUSY=true;let v=null;
-  try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+  try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){fehlerToast(e);}finally{BUSY=false;}
   if(!v)return;if(!v.G){LAST=tagesSpieleAbschliessen(v.out);save();if(LAST.list.length)showConf(LAST);else weiterUI();return;}
   S.live={tag:S.tag,eing:[],m:0,k:0};
   const los=()=>{if(LIVE)return;liveAufbauen(v,trainerTribuene()?'Du bist gesperrt und sitzt heute auf der Tribüne. Wechsel und Taktik gibst du per Telefon durch, Zurufe gibt es nicht, die Halbzeitansprache hält der Co-Trainer.':'');liveStart();};
@@ -103,7 +103,7 @@ function anspracheWirkt(L){const W=RL.ansprache.wirkt;if(!W||!L||L.ansprache!=='
 function liveWeiter(){const L=LIVE;if(!L||!L.ende)return;BUSY=true;let out=null;const co=!!(S.live&&S.live.anspCo);
   try{liveEintragen(L.v);S.live=null;if(!L.vorgespult)aufgabe('liveBisEnde');out=tagesSpieleAbschliessen(L.v.out);LAST=out;
     if(L.ansprache&&!(L.G.o&&L.G.o.test)){const T=myT(); /* im Testspiel keine Glaubwürdigkeit und keine Abnutzung (Prüfung GZ B) */T.ansp=[...(T.ansp||[]),L.ansprache].slice(-RL.ansprache.abnutzungSpiele);if(L.anspPasst!=null)halbzeitGlaub(L.anspPasst);if(!co)anspracheWirkt(L);}save();}
-  catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+  catch(e){fehlerToast(e);}finally{BUSY=false;}
   LIVE=null;atmoStop();fansStop();closeOv();weiterUI();}
 
 // ---------- Eingriffe ----------
@@ -140,9 +140,9 @@ function liveAufTribuene(L,text){S.live.trib=1;L.meldung=text;if(L.G.m===45&&!L.
 function liveProtest(){if(!darf('zurufe','zuruf'))return;const L=LIVE;if(!protestOffen(L)||!S.live)return;const T=RD.trainer,G=L.G,SL=S.live;L.protestiert=true;
   const n=SL.prot=(SL.prot||0)+1,h=(hash32(['protest',S.season,S.tag,S.my,G.m,n].join('|'))%1000)/1000,st=(G.schiri&&G.schiri.st)||1,rot=h<T.protestRot*st,gelb=h<(T.protestRot+T.protestGelb)*st /* FL8: Gelb wirklich mit protestGelb, nach Rot */;
   const r=G.zuruf(L.s,'druck');if(r.ok)liveMerken('zuruf',['druck']);
-  if(rot){SL.rot=1;trainerSperre(T.rotSpiele,'Rote Karte für den Trainer');liveAufTribuene(L,'Rot für dich! Der Schiedsrichter schickt dich sofort auf die Tribüne.');}
+  if(rot){SL.rot=1;trainerSperre(T.rotSpiele,S.mgrW?'Rote Karte für die Trainerin':'Rote Karte für den Trainer');liveAufTribuene(L,'Rot für dich! Der Schiedsrichter schickt dich sofort auf die Tribüne.');}
   else if(!gelb)L.meldung='Du stürmst an die Seitenlinie und schimpfst. Der Schiedsrichter lässt es durchgehen, die Mannschaft ist hellwach.';
-  else if((SL.tg||0)>=1){SL.tg=2;trainerSperre(T.gelbRotSpiele,'Gelb-Rot für den Trainer');liveAufTribuene(L,'Gelb-Rot für dich! Du musst auf die Tribüne, den Rest des Spiels coacht der Co-Trainer mit.');}
+  else if((SL.tg||0)>=1){SL.tg=2;trainerSperre(T.gelbRotSpiele,S.mgrW?'Gelb-Rot für die Trainerin':'Gelb-Rot für den Trainer');liveAufTribuene(L,'Gelb-Rot für dich! Du musst auf die Tribüne, den Rest des Spiels coacht der Co-Trainer mit.');}
   else{SL.tg=1;const g=trainerGelb();L.meldung=`Gelb für dich wegen Protests (${g}. Gelbe als ${trainerIn('Trainer')} in dieser Saison${g%T.sperreJe===0?', das heißt ein Spiel Sperre':`, gesperrt nach der ${Math.ceil(g/T.sperreJe)*T.sperreJe}.`}). Die Mannschaft ist hellwach.`;}
   liveSichern();liveRender();}
 

@@ -36,7 +36,7 @@ function eigeneVorlageLoeschen(k){if(!darf('vorlage','vorlage'))return;eigeneVor
 function setUmschulung(id,pos){if(!darf('umschulung','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(!pos){p.um=null;save();openPHalten(id);return;}
   const grund=umschulungGrund(p,pos);if(grund){toast(grund);openPHalten(id);return;}
   if(!p.ls&&!p.um&&squad(S.my).filter(x=>x.ls||x.um).length>=lernPlaetze(S.my)){const frei=squad(S.my).filter(x=>x.ls&&!x.ls.selbst&&!x.um).sort((a,b)=>a.ls.f-b.ls.f)[0];
-    if(!frei){toast(`Alle ${lernPlaetze(S.my)} Einzeltrainingsplätze sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}
+    if(!frei){toast(`Alle ${lernPlaetze(S.my)} Plätze im Einzeltraining sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}
   p.um=pos;save();openPHalten(id);}
 // Taktik (K06): Spielstil, Einstellung zum Spiel (nur für das nächste Spiel), Rollen je Grundordnung, Standardschützen
 function setStil(k){if(!darf('stil','stil'))return;if(!STILE.includes(k))return;myT().stil=k;save();render();}
@@ -102,9 +102,9 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(tausch&&from&&!aus)tauschAbgeben(PIX.get(tausch.pid),from); // dein Spieler geht im Gegenzug (K19j)
  if(S.verh)delete S.verh[p.id];if(o.hg)money('Handgelder',-o.hg);beraterAbschluss(p,o.sal,fee,r2.runden); // Provision und Beziehung (K22)
   kaufSichtMerken(p);if(from&&(vorv||!fensterOffen())){wechselVormerken(p,S.my,Object.assign({ct:o.ct,sal:o.sal,preis:fee,vp:o.vp,ak:o.ak,lk:o.lk||0,zv:o.zv},vorv?{ab:tageDerSaison()}:{}));S.offers=S.offers.filter(x=>x.pid!==id); // Wechsel zum nächsten Fenster (K19 §5.6) oder zum Sommer (Vorvertrag)
-    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
+    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)} pro Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)} pro Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
   if(aus)ausDemAusland(p,S.my);else if(from)kabineAbgang(p,from.id);p.team=S.my;p.list=0;vtUnterschrift(p,Object.assign({},o,{hg:0}),true);p.abl=fee;S.offers=S.offers.filter(x=>x.pid!==id);neuzugang(p,S.my);versprechenKauf(p);if(from)statTransfer(p,fee,from.id,S.my); // Rekorde (K34 §5.6, U13)
-  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
+  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)} pro Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
 // Prämien und Klauseln im Vertragsformular zeigen (K21, ab der A-Lizenz)
 function vertragDetails(id){if(!darf('praemien'))return;VT_DETAIL=1;openP(id);}
 // Leihe (K08 §5.5, K19 §4.3, U10d): verleihen, ausleihen, zurückholen. In die Zweite abstellen (K08 §12 Nr. 29).
@@ -121,7 +121,7 @@ function beraterEinladen(id){if(!darf('berater'))return;toast(beraterEinladenLau
 function setLernziel(id,k){if(!darf('lernziel','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;
   if(!k){p.ls=null;}else if(lernbar(p,k)&&(!p.ls||p.ls.k!==k)){
     if(!p.ls){const mit=squad(S.my).filter(x=>x.ls&&x.id!==id);if(mit.length>=lernPlaetze(S.my)){const frei=mit.filter(x=>!x.ls.selbst).sort((a,b)=>a.ls.f-b.ls.f)[0];
-      if(!frei){toast(`Alle ${lernPlaetze(S.my)} Lernplätze sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Lernplatz ab.`);}}
+      if(!frei){toast(`Alle ${lernPlaetze(S.my)} Plätze im Einzeltraining sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}}
     p.ls={k,f:0,selbst:1};}
   save();openPHalten(id);}
 // Sportgericht (K09 §4.1): Antrag annehmen oder Einspruch einlegen

@@ -49,7 +49,7 @@ function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLEl
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
   const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o),still=szeneSvg(name,id,farbe,'sz-bild');
   el.className=`sz sz-${o.art||'zoom'}${vid?' sz-mit-video':''}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
-  el.innerHTML=`${vid?szeneVideoHtml(name,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
+  el.innerHTML=`${vid?szeneVideoHtml(name,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▶</button>`;
   const vorher=SZ_DANACH;SZ_DANACH=null;if(vorher)vorher(); /* eine noch offene Szene ist damit zu Ende */
   if(!SZ_FOKUS||!SZ_FOKUS.isConnected)SZ_FOKUS=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
   el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,vid?RSZ().videoMax:o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;

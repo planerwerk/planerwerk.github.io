@@ -58,7 +58,7 @@ function beobachtenLauf(pid,scoutId,wochen){const p=PIX.get(pid),x=meineScouts()
   news(`Scout ${x.n} beobachtet ${p.n} (${clamp(Math.round(wochen)||1,1,3)} Woche${wochen>1?'n':''}).`);return'';}
 function sucheLauf(scoutId,krit){const x=meineScouts().find(y=>y.id===scoutId);if(!x)return'Dieser Scout arbeitet nicht für dich.';if(!scoutFrei(x))return`${x.n} hat schon einen Auftrag.`;
   const k={pos:['TW','AB','MF','ST'].includes(krit.pos)?krit.pos:'',alterBis:clamp(+krit.alterBis||40,16,40),abloeseBis:Math.max(0,+krit.abloeseBis||0),region:krit.region==='ausland'?'ausland':'inland'};
-  S.auftraege=[...(S.auftraege||[]),{art:'suche',scout:x.id,krit:k,kand:[],gesehen:[],von:absTag(S.tag)}];news(`Suchauftrag an ${x.n}: ${k.region==='ausland'?'Ausland':'Inland'}, ${k.pos||'alle Positionen'}, bis ${k.alterBis} Jahre${k.abloeseBis?`, Ablöse bis ${k.abloeseBis} Mio €`:''}.`);return'';}
+  S.auftraege=[...(S.auftraege||[]),{art:'suche',scout:x.id,krit:k,kand:[],gesehen:[],von:absTag(S.tag)}];news(`Suchauftrag an ${x.n}: ${k.region==='ausland'?'Ausland':'Inland'}, ${k.pos||'alle Positionen'}, bis ${k.alterBis} Jahre${k.abloeseBis?`, Ablöse bis ${k.abloeseBis} Mio €`:''}.`);return'';}
 function auftragEnde(scoutId){S.auftraege=(S.auftraege||[]).filter(a=>a.scout!==scoutId);}
 // Aufträge von Scouts, die nicht mehr für dich arbeiten, fallen weg (Entlassung, Vertragsende)
 function auftraegeAufraeumen(){S.auftraege=(S.auftraege||[]).filter(a=>{const x=scoutVon(a.scout);return x&&x.team===S.my;});}

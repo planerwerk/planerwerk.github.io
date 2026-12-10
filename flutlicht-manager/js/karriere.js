@@ -142,4 +142,4 @@ function privatGeschichten(){const P=S.privat;if(!P||S.fired)return;const G=RKR.
   const T=typeof table==='function'?table(myT().lg):null,r=T&&T.find(x=>x.id===S.my),l=r&&r.last||[];let n=0;for(let i=l.length-1;i>=0&&l[i]===0;i--)n++;if(n<G.serie)return;
   const g=P.gesch&&P.gesch.s===S.season?P.gesch:(P.gesch={s:S.season});const t=myT();
   if((P.wohnen||0)===3&&!g.villa){g.villa=1;fanAnlass(t,'fanU',G.fans);news(`Boulevard: „${n} Pleiten in Folge – und ${S.mgrW?'die Trainerin':'der Trainer'} planscht im Pool ${S.mgrW?'ihrer':'seiner'} Villa“. Das Blatt zeigt dein Haus von oben.`,'bad');return;}
-  if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news('Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto des Trainers.“','bad');}}
+  if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news(`Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto ${S.mgrW?'der Trainerin':'des Trainers'}.“`,'bad');}}

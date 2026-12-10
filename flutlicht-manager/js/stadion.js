@@ -26,7 +26,7 @@ const bauDauer=k=>ANLAGEN.includes(k)?RB.anlagen[k].wochen:bauWochen(k);
 const bauFertigAusgebaut=(k,t)=>ANLAGEN.includes(k)?anlage(t,k)>=RB.anlagen[k].max:bauVoll(k,t);
 // Start (aktionen.js startBuild): Kosten sofort, Genehmigung, Auflagen, Verzögerung und Mehrkosten jetzt gewürfelt, gemeldet, wenn es eintritt
 function bauStarten(k){if(!darf('stadion'))return;const t=myT();if(S.constr){toast('Es wird schon gebaut.');return;}if(bauFertigAusgebaut(k,t))return;
-  const kosten=bauPreis(k,t),label=bauName(k,t);if(t.cash<kosten){toast('Dafür reicht der Kontostand nicht.');return;}
+  const kosten=bauPreis(k,t),label=bauName(k,t);if(t.cash<kosten){toast('Dafür reicht dein Kontostand nicht.');return;}
   const P=RB.prozess,heute=absTag(S.tag);const w=mitStrom(strom('bau',S.season,S.tag,k),()=>({gen:riA(P.genehmigung),auflage:R()<P.auflagen.chance?P.auflagen.kosten[0]+R()*(P.auflagen.kosten[1]-P.auflagen.kosten[0]):0,
     verzug:R()<P.verzoegerung.chance?riA(P.verzoegerung.wochen):0,mehr:R()<P.mehrkosten.chance?P.mehrkosten.anteil[0]+R()*(P.mehrkosten.anteil[1]-P.mehrkosten.anteil[0]):0}));
   money('Stadionbau',-kosten);const ab=heute+w.gen*7;S.constr={k,label,phase:'genehmigung',ab,bis:ab+bauDauer(k)*7,kosten,auflage:w.auflage,verzug:w.verzug,mehr:w.mehr,gemeldet:0};
