@@ -4030,3 +4030,24 @@ Geprüft wurden cf5709f, 2b56eaf, 9ebbd64, 2eb617f, 86edd26 und 431c2b3: Aufstel
 | IP4 | Niedrig: Die sichtbaren Enden hatten eine Nachkommastelle, die Spanne zwei: „0,5“ angezeigt, ganz links landete 0,46. | ✅ behoben: Die Enden haben so viele Stellen wie die Spanne. Ablöse, Gehalt und Handgeld runden auf 0,1 |
 | IP5 | Niedrig: Ging ein Ereignis von selbst auf, klang der Brief-Ton zugleich mit Gong oder Alarm. | ✅ behoben: kein Brief, wenn nach `weiterUI` ein `.ev-dlg` offen ist. Gemessen: nur „termin“ |
 | IP6 | Niedrig: An 8 Stellen stand nach dem Datum noch ein zweiter Punkt (Transferfenster, Vertagt bis, Bieterwettstreit zweimal, Trainingsauftakt zweimal, Erstes Pflichtspiel, Verhandlung abgebrochen). Dazu „… .“ in der Büro-Kachel bei mehr als drei Ausfällen. | ✅ behoben |
+
+## IQ. Prüfung der Änderungen vom 10.12. nachmittags (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 9279d7d (Prüfung IP behoben, Saisonstart ohne Seitenrollen, interne Codes), 366f866 (Textprüfung, 31 Korrekturen) und f2232cf (Planer af36603).
+- **In Ordnung:**
+  - `nWort` bei 0 und 1.
+  - Trainerin mit `S.mgrW`.
+  - Kein `${…}` in einfachen Anführungszeichen.
+  - Geschützte Leerzeichen.
+  - „Vertrag bis Juni“: `v.bis` ist die letzte Saison des Vertrags, `p.ct` passt zu `js/welt.js`.
+  - `wahlWert` auch in Node, wo `Event` fehlt.
+  - Beim Zusammenführen ging nichts verloren, der Planer hat nur `konzepte/comfy` geändert.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IQ1 | Niedrig: Mit `row between` rutschte ein gefaltetes ⓘ (Wahlempfehlung) in die Mitte zwischen „Saisonziel“ und „Zurücktreten …“. | ✅ behoben: `justify-content:flex-start`, der Knopf mit `margin-left:auto`. Gemessen: ⓘ direkt hinter der Überschrift |
+| IQ2 | Niedrig: Mit offenen Angeboten für die Brust war die Spalte „Kampagnen“ 314 px breit, die Tabelle brauchte 325 px: waagrechter Balken, „Starten“ abgeschnitten. | ✅ behoben: Die Zellen dürfen umbrechen, die Knöpfe sind kleiner. Gemessen: 318/318 px |
+| IQ3 | Niedrig: Das feste `aria-label` aus `wahlName` lautete „EintrittspreisØ pro Platz“, weil `<small>` ohne Leerzeichen folgt. | ✅ behoben: `wahlName` setzt vor jedes `small` ein Leerzeichen |
+| IQ4 | Niedrig: `tests/medizin.js` K10d prüfte „${b.n} Verletzungen, …“ wörtlich, bei genau einer Verletzung wäre der Test rot. | ✅ angepasst: Einzahl bei 1 wie `nWort` |
+| IQ5 | Niedrig, älter: noch zwei „..“ nach einem Datum (Auslosung DFB-Pokal, „Gespielt am“ im Pokal). | ✅ behoben: Ein Punkt steht nur noch hinter der Klammer |
+| IQ6 | Niedrig, älter: Fan-Satz „Wieder nur leere Worte vom Trainer“ auch bei einer Trainerin. | ✅ behoben: „Wieder nur leere Worte.“ |

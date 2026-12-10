@@ -60,7 +60,7 @@ const FANSTIMMEN={
   umfeldPlus:['Der Verein hört uns endlich zu. So soll das sein.','Rund um den Verein passt es gerade. Man fühlt sich ernst genommen.'],
   umfeldMinus:['Vom Verein hört man nur leere Worte.','Wir fühlen uns nicht ernst genommen. Das merkt man im ganzen Umfeld.'],
   gespraechPlus:['Gutes Gespräch heute. Da hört wenigstens jemand zu.','Endlich nimmt uns jemand ernst. Daumen hoch für das Fan-Gespräch.'],
-  gespraechMinus:['Wieder nur leere Worte vom Trainer. Ich glaub das nicht mehr.','Fan-Gespräch? Eher Fan-Beschwichtigung.'],
+  gespraechMinus:['Wieder nur leere Worte. Ich glaub das nicht mehr.','Fan-Gespräch? Eher Fan-Beschwichtigung.'],
   derby:['Derby gegen {g}! Die ganze Stadt wartet darauf.','Gegen {g} zählt nur ein Sieg. Alles andere ist egal.','Derbyzeit! {g} soll sich warm anziehen.'],
   // L5b: das letzte Pflichtspiel ({g} Gegner, {e} Ergebnis aus deiner Sicht), Häme der Rivalen ({e} aus ihrer Sicht), Neuzugänge ({n})
   spielSieg:['{e} gegen {g}! So will ich das sehen.','Verdienter Sieg gegen {g}. Die Jungs haben gekämpft.','Drei Punkte gegen {g}, {e}. Schönes Wochenende!'],

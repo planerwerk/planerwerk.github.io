@@ -92,7 +92,7 @@ function pokalAuslosungTag(d){if(S.phase!=='play'||!S.cup||S.cup.alive.length<2)
   if(t==null||d<t||(S.cup.los&&S.cup.los.r===r))return;
   S.cup.los={r,am:d,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalLosDesJahres(S.cup.los.paare,r);(S.cup.spaet=S.cup.spaet||{})[r]=pokalSpaet(r,S.cup.los.paare);pokalVerlegen(r,S.cup.los.paare);
   const m=S.cup.los.paare.find(x=>x.includes(S.my));
-  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?(pokalZweiTageAn()?' (am zweiten Tag der Runde)':' (einen Tag später wegen des Europapokals)'):''}.`,'good');}
+  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?(pokalZweiTageAn()?' (am zweiten Tag der Runde)':' (einen Tag später wegen des Europapokals)'):''}${pokalSpaetIst(r,S.my)?'.':''}`,'good');} /* Punkt nur hinter der Klammer, das Datum „Sa 22.8.“ endet schon auf einen (Prüfung IQ5) */
 // Paarungen der Runde: aus der Auslosung, sonst jetzt losen (alte Spielstände)
 function pokalPaare(r){if(!S.cup.los||S.cup.los.r!==r){S.cup.los={r,am:S.tag,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalVerlegen(r,S.cup.los.paare);}return S.cup.los.paare;}
 const pokalLosHeute=d=>S.phase==='play'&&S.cup&&S.cup.alive.includes(S.my)&&pokalLosTag(S.cup.hist.length)===d&&!(S.cup.los&&S.cup.los.r===S.cup.hist.length&&S.cup.los.am<d);

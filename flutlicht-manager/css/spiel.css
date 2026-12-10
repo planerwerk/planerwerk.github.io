@@ -674,7 +674,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
 .zg-neben button{font-size:12px;padding:3px 8px}
-.sz-kopfzeile{align-items:center;gap:8px}.sz-kopfzeile h2{margin:0}.sz-kopfzeile button.klein{font-size:13px;padding:4px 10px;min-height:0} /* Zurücktreten klein neben „Saisonziel“ (10.12.2026) */
+.sz-kopfzeile{align-items:center;gap:8px;justify-content:flex-start}.sz-kopfzeile button.klein{margin-left:auto} /* ⓘ direkt hinter „Saisonziel“ (Prüfung IQ1) */.sz-kopfzeile h2{margin:0}.sz-kopfzeile button.klein{font-size:13px;padding:4px 10px;min-height:0} /* Zurücktreten klein neben „Saisonziel“ (10.12.2026) */
 .bg-zeile{margin:10px 0 4px}.bg-knoepfe button{font-size:14px;padding:6px 10px} /* beide in einer Zeile */
 .zg-antw{display:grid;gap:8px;margin-top:12px} /* K35h W5i2: Antworten untereinander, Einverstanden oben */
 .zg-antw button{text-align:left;width:100%}
@@ -804,6 +804,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @media (min-width:1001px){.sp-schirm.mit-angebot{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}} /* nur breit, darunter stapeln sich die Spalten wie sonst;  Angebote für die Brust links oben, die Spalte breiter für die Tabelle */
 .as-spalte .sp-wahl{box-shadow:none;border-width:2px;margin:0 0 12px;background:color-mix(in srgb,var(--signal) 14%,#fff)}
 .as-spalte .sp-wahl h3{margin-top:0}
+.sp-schirm .as-spalte:last-child td{white-space:normal}.sp-schirm .as-spalte:last-child td button{padding:5px 10px;font-size:14px} /* Kampagnen passen auch neben den Angeboten (Prüfung IQ2) */
 .as-spalte .sp-wahl{padding:10px 10px 4px}.as-spalte .vh-liste th,.as-spalte .vh-liste td{padding:6px 5px;white-space:nowrap}.as-spalte .vh-liste td:first-child{white-space:normal}.as-spalte .vh-liste button{padding:4px 10px;font-size:13px} /* Tabelle passt in die Spalte, „Verhandeln“ nicht abgeschnitten */
 /* Transfermarkt als Markt (K35d W5d9): Kopf, Filterknöpfe, Kartenraster, Akte */
 .tm-kopf{align-items:stretch}

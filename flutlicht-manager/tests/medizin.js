@@ -70,7 +70,7 @@ pruef(spannen>0&&ehrlich/spannen>=0.85,'Diagnose-Spanne enthält die wahre Dauer
 
 // K10d. Saisonbilanz (K10 §12 Nr. 15): Text mit Verletzungen und Ausfalltagen deines Vereins und dem Ligaschnitt, ohne Verein leer
 {const b=ev('verletzungsBilanz')(S.my),t=F.verletzungsBilanzText(S.my);
-  pruef(t.startsWith(`${b.n} Verletzungen, ${b.tage} Ausfalltage`)&&t.includes('Ligaschnitt')&&F.verletzungsBilanzText(-1)==='','Saisonbilanz: Verletzungen und Ausfalltage mit Ligaschnitt',t);}
+  pruef(t.startsWith(`${b.n} ${b.n===1?'Verletzung':'Verletzungen'}, ${b.tage} ${b.tage===1?'Ausfalltag':'Ausfalltage'}`)&& /* Einzahl bei 1 (nWort, Prüfung IQ4) */t.includes('Ligaschnitt')&&F.verletzungsBilanzText(-1)==='','Saisonbilanz: Verletzungen und Ausfalltage mit Ligaschnitt',t);}
 
 // K16d. Arzt widerspricht (K16 §8): Bei mehr als arztAb Tagen in der angezeigten Spanne rät der Arzt beim ersten Klick ab, erst der zweite am selben Tag spritzt;
 //       bei einer kurzen Verletzung spritzt schon der erste Klick. Eigene Welt an einem eigenen Spieltag.

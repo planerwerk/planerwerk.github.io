@@ -85,7 +85,7 @@ const zonenText=(w,z)=>{const q=zonenTreffer(w,z);return q&&q.text?q.text:'';};
 const WAHL={knoepfe:6,zeichen:40};let WAHL_FOKUS=null,WAHL_NR=0;
 // Klasse wahl-feld (die Klasse wahl gibt es schon in Aufstellung und Sommerpause, Prüfung IF1). Name aus dem Label ohne Möglichkeiten und Ausgaben (IF3).
 function wahlName(el){const a=el.getAttribute('aria-label');if(a)return a;const L=el.labels&&el.labels[0];if(!L||!L.cloneNode)return'';const c=L.cloneNode(true);
-  c.querySelectorAll('select,option,output,button,.wahl-feld,.wahl-zahl,.wahl-schiene,.erkl-i').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim().slice(0,60);}
+  c.querySelectorAll('select,option,output,button,.wahl-feld,.wahl-zahl,.wahl-schiene,.erkl-i').forEach(x=>x.remove());c.querySelectorAll('small').forEach(s=>s.before(' ')); /* „Eintrittspreis Ø pro Platz“, nicht „EintrittspreisØ“ (Prüfung IQ3) */return c.textContent.replace(/\s+/g,' ').trim().slice(0,60);}
 const wahlWo=x=>x&&x.closest&&x.closest('#ov')?'ov':'app'; // Fokus nur im selben Bereich zurückgeben (IF4)
 function wahlAufbauen(wurzel){if(typeof document==='undefined'||!wurzel||!wurzel.querySelectorAll||typeof Event==='undefined'||typeof Node==='undefined')return; /* nicht in den Node-Tests (wie erklaerungenFalten) */
   const alle=[...wurzel.querySelectorAll('select:not([data-roh]):not([multiple])')];
