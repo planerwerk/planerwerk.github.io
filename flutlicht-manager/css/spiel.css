@@ -150,7 +150,7 @@ table.fliess td{white-space:normal}
 .x{background:transparent;border:0;box-shadow:none;font-size:22px;line-height:1}
 .msg{color:var(--amber);min-height:1.4em;margin-top:8px}
 details summary{cursor:pointer;font-weight:600}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--kante);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--kante);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;max-width:calc(100% - 32px);pointer-events:none} /* Klicks gehen durch: der Hinweis verdeckt keine Knöpfe darunter */
 .start{max-width:620px;margin:5vh auto 0;display:grid;gap:18px}
 .logo{font-family:var(--f-disp);font-weight:800;font-size:clamp(48px,11vw,92px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 40px var(--glow)}
 .logo span{display:block;color:var(--amber);text-shadow:0 0 34px var(--glow-led)}
