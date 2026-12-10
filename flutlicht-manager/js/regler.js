@@ -85,7 +85,7 @@ const zonenText=(w,z)=>{const q=zonenTreffer(w,z);return q&&q.text?q.text:'';};
 const WAHL={knoepfe:6,zeichen:40};let WAHL_FOKUS=null,WAHL_NR=0;
 // Klasse wahl-feld (die Klasse wahl gibt es schon in Aufstellung und Sommerpause, Prüfung IF1). Name aus dem Label ohne Möglichkeiten und Ausgaben (IF3).
 function wahlName(el){const a=el.getAttribute('aria-label');if(a)return a;const L=el.labels&&el.labels[0];if(!L||!L.cloneNode)return'';const c=L.cloneNode(true);
-  c.querySelectorAll('select,option,output,button,.wahl-feld,.wahl-zahl').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim().slice(0,60);}
+  c.querySelectorAll('select,option,output,button,.wahl-feld,.wahl-zahl,.wahl-schiene,.erkl-i').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim().slice(0,60);}
 const wahlWo=x=>x&&x.closest&&x.closest('#ov')?'ov':'app'; // Fokus nur im selben Bereich zurückgeben (IF4)
 function wahlAufbauen(wurzel){if(typeof document==='undefined'||!wurzel||!wurzel.querySelectorAll||typeof Event==='undefined'||typeof Node==='undefined')return; /* nicht in den Node-Tests (wie erklaerungenFalten) */
   const alle=[...wurzel.querySelectorAll('select:not([data-roh]):not([multiple])')];
@@ -124,6 +124,20 @@ function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20
   const minus=mk('−',-1,'minus'),plus=mk('+',1,'plus'),zur=mk('↺',0,'zur');zur.className='wahl-mp wahl-zurueck';zur.title='Vorschlag wiederherstellen';zur.setAttribute('aria-label',(lab?lab+': ':'')+'Vorschlag wiederherstellen');
   zur.onclick=()=>{const v=e.dataset.vorschlag;if(v==null||e.disabled)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));zust();};
   const vs=document.createElement('small');vs.className='wahl-vs';vs.textContent='Vorschlag';vs.setAttribute('aria-hidden','true');z.append(minus,host,plus,zur,vs); /* „Vorschlag“ klein darunter wie bei den Knöpfen (K35e R4) */
-  const zust=()=>{const v=e.dataset.vorschlag,g=v!=null&&+e.value!==+v;z.className='wahl-zahl'+(v!=null?(g?' geaendert':' vorschlag'):'');minus.disabled=plus.disabled=e.disabled||e.readOnly;zur.hidden=!g||e.disabled;vs.hidden=v==null||g;};e.addEventListener('input',zust);zust();}
+  const zust=()=>{const v=e.dataset.vorschlag,g=v!=null&&+e.value!==+v;z.className='wahl-zahl'+(v!=null?(g?' geaendert':' vorschlag'):'');minus.disabled=plus.disabled=e.disabled||e.readOnly;zur.hidden=!g||e.disabled;vs.hidden=v==null||g;};e.addEventListener('input',zust);zust();
+  if(!r&&e.dataset.spanne)wahlSchiene(e,z,st,lab);}
+// Geldfelder mit Regler (T41.5, T39.12, W5e2; 10.12.2026, popolupo, vorläufig): data-spanne="min,max" am Zahlenfeld legt einen Schieberegler mit sichtbarem
+// Minimum und Maximum darunter (K35a). Beide zeigen immer denselben Wert. Das Zahlenfeld bleibt die Quelle (onchange, Formulare und Tests lesen es),
+// eintippen geht auch über die Spanne hinaus. Die Spanne kommt vom Spiel aus dem Vorschlag (spanneUm), weil es bei Geld kein festes Maximum gibt.
+const spanneUm=(v,unten,oben,dez=1)=>{const f=10**dez,a=Math.max(0,Math.floor(v*unten*f)/f),b=Math.max(a+1/f,Math.ceil(v*oben*f)/f);return`${a},${b}`;};
+function wahlSchiene(e,z,st,lab){const [a,b]=String(e.dataset.spanne).split(',').map(Number);if(!(b>a))return;
+  const d=document.createElement('span'),r=document.createElement('input'),dz=String(st).includes('.')?Math.min(1,String(st).split('.')[1].length):0;
+  d.className='wahl-schiene';r.type='range';r.dataset.roh='1';r.min=String(a);r.max=String(b);r.step=String(st);r.setAttribute('aria-label',(lab?lab+': ':'')+'Regler');
+  const ende=v=>{const s=document.createElement('span');s.className='wahl-ende';s.setAttribute('aria-hidden','true');s.textContent=de(v,dz);return s;};
+  const nach=()=>{const v=+e.value;r.value=String(Math.min(b,Math.max(a,isFinite(v)&&e.value!==''?v:a)));r.disabled=e.disabled||e.readOnly;};
+  r.addEventListener('input',()=>{e.value=r.value;e.dispatchEvent(new Event('input',{bubbles:true}));});
+  r.addEventListener('change',()=>{e.value=r.value;e.dispatchEvent(new Event('change',{bubbles:true}));});
+  e.addEventListener('input',nach);e.addEventListener('change',nach);
+  d.append(ende(a),r,ende(b));z.after(d);nach();}
 // Offene Liste schließt beim Klick daneben
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{for(const l of document.querySelectorAll('.wahl-liste:not([hidden])'))if(!l.parentElement.contains(e.target)){l.hidden=true;const b=l.parentElement.querySelector('.wahl-wert');if(b)b.setAttribute('aria-expanded','false');}});
