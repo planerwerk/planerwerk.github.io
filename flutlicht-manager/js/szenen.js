@@ -77,7 +77,7 @@ function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='und
 const szeneOffen=()=>{const el=typeof document!=='undefined'&&document.getElementById&&document.getElementById('szene');return!!(el&&!el.hidden&&el.innerHTML);};
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const el=document.getElementById('szene');
   if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}
-  else if(el&&!el.hidden&&el.innerHTML&&e.key==='Tab'){e.preventDefault();e.stopPropagation();const k=el.querySelector('button');if(k&&k.focus)k.focus();}},true); /* Tab bleibt in der Szene, sonst lief der Fokus unsichtbar ins Fenster darunter (Prüfung IV4) */
+  else if(el&&!el.hidden&&el.innerHTML&&e.key==='Tab'){e.preventDefault();e.stopPropagation();const a=document.activeElement;if(a&&a!==document.body&&!el.contains(a))SZ_FOKUS=a; /* Prüfung IW2: was unter der Szene den Fokus bekam (Fenster, Live-Weiter), bekommt ihn danach zurück */const k=el.querySelector('button');if(k&&k.focus)k.focus();}},true); /* Tab bleibt in der Szene, sonst lief der Fokus unsichtbar ins Fenster darunter (Prüfung IV4) */
 // Anlässe (K35d §8, Tabelle)
 // Abpfiff: Sieg, Unentschieden oder Niederlage, drei Sekunden, danach das Ergebnis darunter
 // Welle 5g (K35g W5g3, Lauf 40: zwei Vollbilder je Spiel, über 100 je Saison): Vollbilder zum Spiel nur zu besonderen Anlässen.

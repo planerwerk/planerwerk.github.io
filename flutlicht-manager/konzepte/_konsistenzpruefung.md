@@ -4144,3 +4144,30 @@ Geprüft wurden Fokus zurück, Tab-Falle, Kontrast, Talentsterne, Lizenzkarte mi
 | IV4 | Niedrig: Tab führte aus einer Szene (Vollbild) unsichtbar ins Fenster darunter. | ✅ behoben: Der Tasten-Fänger der Szenen hält Tab auf dem Knopf der Szene. |
 | IV5 | Niedrig: Bei `closeOv();ov(…)` ging der Ursprung verloren, zum Beispiel Suche → Spielerkarte → Esc landete auf body. | ✅ behoben: `OV_ALT` hält den Ursprung bis zum Microtask. Gemessen: Esc führt zurück auf den Suchknopf. |
 | IV6 | Niedrig: Brachte der Ausgleich in `kopfHoeheMerken` nichts, kostete jedes `render` zwei Layouts mehr (Kader 45 → 68 ms). | ✅ behoben: Ein Fehlschlag wird je Ansicht, Größe und Überstand gemerkt. Gemessen: gleiche Zeit mit und ohne. Dazu passen bei 1280×720 mit 115 % (innen 1113×630) jetzt 21 von 22 Ansichten: Mindesthöhen 340/350, kompakter Stab, Tabelle und Pokal unter 680 px Höhe. Die Kabine rollt nur bei offenem Ereignisfenster um 3 px. |
+
+## IW. Prüfung der Änderungen afe6f37..bae90ee (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- breite Fenster ab 1001 px;
+- die Kopfzeile von 1001 bis 1199 px;
+- die Mindesthöhen 340/350;
+- die Regeln für niedrige Fenster;
+- die Behebung von IV (`OV_ALT`, Tab in Szenen, Merker in `kopfHoeheMerken`, Lizenz-ⓘ, Sterne).
+
+In Ordnung:
+- Spielerkarte, Einstellungen, Werbung, Saisonbilanz und Tab-Folge.
+- 1920×1080 und 1256×720 unverändert. Nur das Büro wird bei hohem Kopf kleiner, statt zu rollen; das ist gewollt.
+- `main .grid.wide` trifft nur Tabelle und Kalender.
+- `OV_ALT` behält keinen falschen Ursprung.
+- Der Merker hat in etwa 700 `render` nie einen nötigen Ausgleich verhindert.
+- Die Tests hängen nicht an den Änderungen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IW1 | Mittel: Vereinslose Mitarbeiter ab 1001 px in drei Spalten, die Tabellen ragten bis 82 px in die Nachbarspalte. | ✅ behoben: Namen brechen um, Zellen und Knöpfe enger. Kein Überstand mehr von 1001 bis 1240 px. Das Fenster ist dafür unter 1200 px höher und rollt dort. |
+| IW2 | Niedrig bis mittel: Tab während einer Szene über einem Fenster (Saisonbilanz, Live-Abpfiff) setzte den Fokus danach hinter das Fenster oder auf body. | ✅ behoben: Der Tab-Zweig merkt sich das Element unter der Szene als `SZ_FOKUS`. Gemessen: Der Fokus kehrt ins Fenster bzw. auf `#lv-weiter` zurück. |
+| IW3 | Niedrig: „Nächste Lizenz: …“ wurde in das ⓘ der letzten Bereichsgruppe gefaltet und schob „Hingehen“ aus dem Kasten. | ✅ behoben: `data-bleibt`. |
+| IW4 | Niedrig: „übernimmt der Trainerstab“ stimmte nicht, die Hälfte der ⓘ nennt den Verein. | ✅ behoben: „Was mit ⓘ markiert ist, läuft bisher ohne dich, bis du selbst eingreifst. Das ⓘ sagt, wer es erledigt.“ |
+| IW5 | Niedrig: Mit Hinweisknopf und langem Weiter-Untertext wurde der Kopf bei 1026 px zweizeilig (42 von 120 Kombinationen). | ✅ behoben: 💡 steht als erster in der Ecke (Tab-Folge gleich), im 3×2-Raster unten links. Der Post-Zähler bleibt oben frei. Der Untertext des Weiter-Knopfs bricht bis 1199 px um. Jetzt 4 von 120 (Karriereende mit 719 Mio €). |
+| IW6 | Niedrig: Pokal-Auslosung und Statistik rollten knapp über 1000 px um 2 bis 11 px quer. | ✅ behoben: engere Zellen bis 1100 bzw. 1040 px. |
+| IW7 | Niedrig: Stab bei 1113×630 rollte mit „Borussia Mönchengladbach“ um 9 px. | ✅ behoben: In niedrigen Fenstern sind Name und Wappen in der Mitte kleiner. Gemessen: FCB, BMG, FCK und SCF ohne Rollen. |
