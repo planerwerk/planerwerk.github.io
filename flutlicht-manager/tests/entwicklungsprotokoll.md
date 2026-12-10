@@ -264,6 +264,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 
 ## Antworten zu offenen Funden
 
+**Zu T41.5 und T39.12 (Geldfelder als Regler, 10.12., vorläufig selbst entschieden):**
+- Die Grenzen kommen aus dem Vorschlag, weil es bei Geld kein festes Maximum gibt (`spanneUm(wert, unten, oben)` in `js/regler.js`):
+  - Ablöseforderung: 0,5- bis 3-facher Marktwert.
+  - Angebot: 0,5- bis 2-fache Forderung.
+  - Bonus: 0 bis zum Höchstanteil der Forderung.
+  - Gehalt: 0,5- bis 2-facher Vorschlag.
+  - Handgeld: 0 bis zum 3-fachen Vorschlag, ohne Vorschlag bis zu einem Jahresgehalt.
+- Der Regler liegt unter dem Zahlenfeld mit „− Wert +“, Minimum und Maximum stehen daneben. Das Zahlenfeld bleibt die Quelle: Tests mit `fill` und `onchange` laufen unverändert, eintippen geht auch über die Spanne hinaus.
+- Ohne Regler bleiben Felder mit „leer = keine“ (Ausstiegsklausel, Kaufoption), die Prämien in Tsd € (kein sinnvoller Vorschlag) und die Gegenforderung in der schmalen Angebotszeile.
+
 **Zu Lauf 43 (6.12. abends, übernommen am 9.12.):**
 - T43.1 bis T43.10 hat der Planer selbst an Tests oder Spiel angeglichen. Von mir ist nichts mehr offen.
 - Zu T42.1 und T42.2 stehen jetzt beide Korrekturen in den Tests, sie widersprechen sich nicht:
@@ -306,6 +316,35 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 ---
 
 ## Changelog
+
+### 10.12.2026: Test 5 übernommen, Live-Spiel bei 1280×720, Geldfelder als Regler, „Aktion erforderlich“ (Zweig `mitarbeit/popolupo-w5c-daten`)
+
+- **Zusammengeführt:** Planer 0dc1337 (Test 5, K35j, Gegner-Infos K44, Klang-Paket). Drei Konflikte, von Hand gelöst:
+  - `ansichten.js`: Zeitung ohne doppelte Gerüchte (meins), Post mit Symbolen und Sammelnachricht (seins), Mannschaft-Knöpfe in der Kopfzeile (meins) mit gesperrter Teamprämie (seins).
+  - `szenen.js`: `szeneSpielArt(m)` aus Prüfung IJ3 und die Jingles des Planers.
+  - `tests/lizenz.js`: beide Kommentare, die neuen Stubs des Planers.
+- **Live-Spiel bei 1280×720:**
+  - Das Fenster wuchs je Reiter von 652 auf 895 px und rollte als Ganzes (Konferenz +215, Wechsel +22, Halbzeit +15). Jetzt ist es in allen Reitern 680 px hoch, Tafel, Reiter und Steuerleiste stehen fest. Rollen kann nur noch der Inhalt, das passiert nur bei der Konferenz am Pokaltag mit 31 anderen Spielen.
+  - Wechsel, Halbzeit, Konferenz am Ligatag und die Schützenliste (zwei Spalten) passen ohne Rollen.
+  - Unter 561 × 560 px (zum Beispiel 130 % Spielgröße) wächst das Fenster wieder mit (Prüfung IO1).
+  - Gelbe Karten sind gelb statt braun (N142).
+  - Der Co-Trainer sagt in der Halbzeit nicht mehr „Am besten läuft es über die Innenverteidigung“, sondern „Am stärksten sind wir in der Innenverteidigung“.
+- **Aufstellung:** Gelb mit ⚠ heißt jetzt nur noch fremde Position. Vorher galt jeder müde Spieler als fremd, nach einem Pokalspiel sogar der Torwart im Tor.
+- **T41.5 und T39.12, Geldfelder als Regler:** Ablöseforderung, Angebot, Bonus, Gehalt und Handgeld haben einen Schieberegler mit sichtbarem Minimum und Maximum. Antwort zu den Grenzen oben.
+- **W5i7 „Aktion erforderlich“ (vorläufig):**
+  - Das Ultimatum bekommt einen roten Rahmen und die Marke „❗ Aktion erforderlich“.
+  - Geht ein Fenster von selbst auf, ertönt ein Ton: ein Alarm bei dringenden, ein Gong bei geplanten (Zielgespräch, Presse, Lizenz, Zwischenbilanz). Beim Öffnen aus der Post bleibt es still.
+- **Texte:**
+  - Nach einem Datum steht kein zweiter Punkt mehr („bis Do 30.7..“, 20 Stellen).
+  - Statt „2–2 Wochen“ und „0–1 Tage“ steht „2 Wochen“ und „1 Tag“.
+  - „1 Jahr“ und „3 Jahre“ statt „Jahr(e)“.
+  - Die Büro-Kachel Mannschaft hat keine doppelten Klammern mehr („Tah: verletzt (Bänderdehnung, noch 8–10 Tage)“).
+  - Der Bonus im Transferangebot erklärt sich im ⓘ statt in drei Zeilen.
+  - Im Zielgespräch sind alle drei Antworten gleich groß (N131).
+- **Prüfung IO, 2 Funde, beide behoben** (Details in `_konsistenzpruefung.md`):
+  - IO1: Das Live-Fenster bei kleinen Fenstern, siehe oben.
+  - IO2: Die Vorstand-Kachel nennt das Ultimatum nur, wenn es läuft, also nicht in der Schonfrist. Sie zeigt die restlichen Ligaspiele.
+- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder), `vorstand.js`, `schwierigkeit.js` (Ultimatum) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
 

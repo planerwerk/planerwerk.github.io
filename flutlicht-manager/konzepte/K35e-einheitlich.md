@@ -79,7 +79,7 @@ Stand 4.12.2026, Claude. Grundlage: Rückmeldung des Nutzers vom 4.12. und ein M
 | Paket | Inhalt | Priorität |
 |---|---|---|
 | W5e1 Hauptknopf überall unten rechts | R1, alle Fenster (Angebot, Bauantrag, Vorstand, Post, Hauptquest, Präsident) | 1 |
-| W5e2 Bedienelemente | R4: Auswahllisten und Zahlenfelder durch Knöpfe und Regler ersetzen, Vorschlag gestrichelt, geändert mit Punkt | 1 |
+| W5e2 Bedienelemente | R4: Auswahllisten und Zahlenfelder durch Knöpfe und Regler ersetzen, Vorschlag gestrichelt, geändert mit Punkt. Nachtrag 10.12. (popolupo, T41.5): Geldfelder mit `data-spanne` bekommen einen Schieberegler unter „− Wert +“, mit sichtbarem Minimum und Maximum. Die Spanne kommt aus dem Vorschlag (`spanneUm`), das Zahlenfeld bleibt die Quelle. | 1 |
 | W5e3 „Weiter“ statt „Tag beenden“ | R6 | 1 |
 | W5e4 Erste Lizenz grau | R10, Fanartikel als Bereich | 1 |
 | W5e5 Kopf | R9, Kachel „Tabelle“ richtig beschriften | 1 |

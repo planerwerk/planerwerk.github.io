@@ -3993,3 +3993,22 @@ Geprüft wurde 17c1a73..8d78249: das Zusammenführen mit dem Planer 07affa4 (Ges
 | IN1 | Mittel: Nach dem Aus in der Play-off-Runde der Qualifikation hieß es „Dein Verein ist diese Saison nicht im Europapokal“. Die Karte zeigte die Champions League, deine beiden Spiele fehlten. `euMeinAus` kannte das Aus in der Qualifikation nicht. | ✅ behoben: Die Karte bleibt beim Wettbewerb der Qualifikation. Im Browser nachgestellt: „Dein Verein ist in der Conference League ausgeschieden (Play-off-Runde der Qualifikation)“, „Deine Spiele · 2“, keine UEFA-Liste. `euMeinWb` bleibt unverändert, Kaderliste und Nebenziel hängen daran |
 | IN2 | Niedrig: Die Gerüchteküche scrollt bei offenem Interview, war mit der Tastatur aber nicht erreichbar (axe: scrollable-region-focusable). | ✅ behoben: dann `tabindex="0" role="region"` wie Spielplan und Nachrichten |
 | IN3 | Niedrig: Das Elfmeterschießen stand noch an vier Stellen anders da: Relegation in der Saisonbilanz, Aufstiegsspiele der Regionalliga, Kalender bei der Relegation (ohne „i.E.“), „Letztes Spiel“ (ohne Elfmeterschießen). | ✅ behoben: überall `elfText`, im Kalender „i.E.“ |
+
+## IO. Prüfung der Änderungen vom 9. und 10.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 9710b28, 12e88c7, eae0bf6, das Zusammenführen mit dem Planer 0dc1337 (df52371) und das Live-Fenster mit fester Höhe (581d696). Gemessen mit `jslauf.pl` in Edge headless.
+- **Zusammenführen ohne Verlust:**
+  - Teamprämie vor ihrer Lizenz gesperrt.
+  - Post mit `NW_ART`, ungelesen und Sammelnachricht.
+  - Jingles in `szeneAbpfiff` und `szeneAnpfiff`, dazu `szeneSpielArt(m)` aus IJ3.
+  - Stubs in `tests/lizenz.js`.
+  - Das HTML der Mannschaft-Kopfzeile ist ausgeglichen.
+- **In Ordnung:**
+  - `euMeinAus` und `europaKarte` mit der Qualifikation.
+  - `elfText` in Relegation und Aufstiegsspielen.
+  - Die neuen Sätze des Co-Trainers in allen sieben Bereichen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IO1 | Mittel: Mit fester Höhe schrumpfte nur der Inhalt, bis auf 0 px. Bei 492 × 508 CSS-px (Full HD mit 150 % Windows-Skalierung, halbes Fenster, 130 % Spielgröße) war die Schützenliste im Elfmeterschießen 0 px hoch, Reiter und Meldung wurden gequetscht. Vorher wuchs das Fenster mit, und alles war erreichbar. | ✅ behoben: feste Höhe nur ab 561 × 560 px, darunter wächst das Fenster wie früher. Kopf, Reiter, Meldung und Steuerleiste schrumpfen nie, der Inhalt hat mindestens 180 px. Die Schützen stehen in zwei Spalten. Gemessen: bei 492 × 508 Liste 434/434 px sichtbar, bei 1280 × 720 347/347 px ohne Rollen |
+| IO2 | Niedrig: Die Vorstand-Kachel hängte „Danach droht die Entlassung“ an das Platzziel. Sie zeigte „Ultimatum“ schon, wenn das Vertrauen unter der Grenze lag, auch in der Schonfrist ohne Ultimatum. Das Ultimatum betrifft aber das Vertrauen. | ✅ behoben: `ultimatumRest()` wie `ultimatumText`. „Ultimatum“ mit „noch n Ligaspiele, sonst droht die Entlassung“ nur, wenn es läuft. Sonst „sehr unzufrieden“ |
