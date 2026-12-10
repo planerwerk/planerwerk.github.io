@@ -109,13 +109,13 @@ function gegnerStaerken(o,e){const G=REGELN.gegnerinfo.staerken,vid=stabVon(S.my
   const sd=mitWettbewerb(naechsterWb(),()=>side(o,home,neu)),w=sd.w,xi=(sd.xi||[]).map(x=>typeof x==='object'?x:PIX.get(x)).filter(Boolean);if(xi.length<11||!w)return null;
   const P=G.profil,am=(w.AL+w.AM+w.AR)/3,dm=(w.DL+w.DM+w.DR)/3,z=k=>xi.filter(p=>hatMk(p,k)).length,rs=G.rauschen*(1-clamp(q,0,20)/20),h=k=>(wuerfelGi(['staerken',k,S.season,e?e.tag:S.tag,o].join('|'))-0.5)*2*rs,c=[];
   const at=[['AL','über links'],['AM','durch die Mitte'],['AR','über rechts']].map(([k,t])=>({k,t,d:w[k]-am-P[k]+h(k)})).sort((a,b)=>b.d-a.d)[0];
-  if(at.d>=G.angriff)c.push({k:'angriff',s:1,m:at.d,t:`gefährlich ${at.t}`});
+  if(at.d>=G.angriff)c.push({k:'angriff',s:1,m:at.d,t:`gefährlich ${at.t}`,tipp:`Die sind gefährlich ${at.t}. Pass auf ${{AL:'deine rechte Abwehrseite',AM:'die Mitte',AR:'deine linke Abwehrseite'}[at.k]} auf.`});
   const ab=[['DL','hinten links','deine rechte Seite'],['DM','hinten in der Mitte','deine Mitte'],['DR','hinten rechts','deine linke Seite']].map(([k,t,f])=>({k,t,f,d:w[k]-dm-P[k]+h(k)})).sort((a,b)=>a.d-b.d)[0];
-  if(-ab.d>=G.abwehr)c.push({k:'abwehr',s:-1,m:-ab.d,t:`anfällig ${ab.t}`,f:ab.f});
-  const tw=w.TW-(am+dm)/2-P.TW+h('TW');if(Math.abs(tw)>=G.torwart)c.push({k:'torwart',s:tw>0?1:-1,m:Math.abs(tw),t:tw>0?'starker Torwart':'wackliger Torwart'});
-  const kb=z('kopfballstark')-z('kopfballschwach')+h('kb')/2;if(kb>=G.kopfball[0])c.push({k:'kopfball',s:1,m:kb*G.jeSpieler,t:'kopfballstark'});else if(-kb>=G.kopfball[1])c.push({k:'kopfball',s:-1,m:-kb*G.jeSpieler,t:'schwach bei Kopfbällen'});
-  const st=z('flankengeber')+z('freistoss')+h('st')/2;if(st>=G.standards)c.push({k:'standards',s:1,m:st*G.jeSpieler*0.75,t:'gefährlich bei Standards'});
-  const te=z('schnell')+h('te')/2,la=z('langsam')+h('la')/2;if(te>=G.tempo[0])c.push({k:'tempo',s:1,m:te*G.jeSpieler*0.75,t:'schnell im Umschalten'});else if(la>=G.tempo[1])c.push({k:'tempo',s:-1,m:la*G.jeSpieler,t:'langsam, anfällig für Konter'});
+  if(-ab.d>=G.abwehr)c.push({k:'abwehr',s:-1,m:-ab.d,t:`anfällig ${ab.t}`,f:ab.f,tipp:`Die sind ${ab.t} anfällig. Greif über ${ab.f} an.`});
+  const tw=w.TW-(am+dm)/2-P.TW+h('TW');if(Math.abs(tw)>=G.torwart)c.push({k:'torwart',s:tw>0?1:-1,m:Math.abs(tw),t:tw>0?'starker Torwart':'wackliger Torwart',tipp:tw>0?'Ihr Torwart hält viel. Spielt euch bis in den Strafraum.':'Ihr Torwart wackelt. Schießt ruhig öfter.'});
+  const kb=z('kopfballstark')-z('kopfballschwach')+h('kb')/2;if(kb>=G.kopfball[0])c.push({k:'kopfball',s:1,m:kb*G.jeSpieler,t:'kopfballstark',tipp:'Die sind stark im Kopfball. Gib ihnen keine unnötigen Ecken.'});else if(-kb>=G.kopfball[1])c.push({k:'kopfball',s:-1,m:-kb*G.jeSpieler,t:'schwach bei Kopfbällen',tipp:'Bei Kopfbällen sind sie schwach. Flanken lohnen sich.'});
+  const st=z('flankengeber')+z('freistoss')+h('st')/2;if(st>=G.standards)c.push({k:'standards',s:1,m:st*G.jeSpieler*0.75,t:'gefährlich bei Standards',tipp:'Bei Standards sind sie gefährlich. Keine unnötigen Fouls vor dem Strafraum.'});
+  const te=z('schnell')+h('te')/2,la=z('langsam')+h('la')/2;if(te>=G.tempo[0])c.push({k:'tempo',s:1,m:te*G.jeSpieler*0.75,t:'schnell im Umschalten',tipp:'Die sind schnell im Umschalten. Steh hinten nicht zu hoch.'});else if(la>=G.tempo[1])c.push({k:'tempo',s:-1,m:la*G.jeSpieler,t:'langsam, anfällig für Konter',tipp:'Die sind langsam. Konter lohnen sich.'});
   return{quelle:vid?'video':'scout',q,n,liste:c.sort((a,b)=>b.m-a.m).slice(0,n)};}
 // Kurzfassung für den Vorbericht: eine Zeile mit den Punkten der Analyse (nur gegen Vereine mit Kader, nur mit Videoanalyst oder Scout)
 function gegnerStaerkenText(o,e){if(o==null||o>=1000||!S.teams[o])return'';const sw=gegnerStaerken(o,e);if(!sw||!sw.liste.length)return'';

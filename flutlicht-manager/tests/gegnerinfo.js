@@ -43,7 +43,7 @@ pruef(ausN>0&&ausFalsch===0,'Gemeldete Ausfälle stehen nie in der Startelf',`${
   pruef(sc.w>=0.7&&sc.w<=0.9,'Meldungen des Scouts sind in 70 bis 90 % wahr',pz(sc.w));}
 // 5. Stärken und Schwächen (K44 §4.4): nur mit Videoanalyst oder Scout, höchstens drei (Analyst ab Qualität 10), sonst zwei; Rauschen je nach Qualität
 {const {W,F}=neueWelt();F.buildWorld(44);const S=W.S;S.my=6;const ids=S.teams.filter(t=>t.lg===S.teams[6].lg&&t.id!==6).map(t=>t.id);
-  const liste=()=>ids.map(o=>W.ev(`(()=>{const x=gegnerStaerken(${o},null);return x&&{n:x.n,q:x.quelle,l:x.liste.map(i=>i.t)}})()`));
+  const liste=()=>ids.map(o=>W.ev(`(()=>{const x=gegnerStaerken(${o},null);return x&&{n:x.n,q:x.quelle,l:x.liste.map(i=>i.t),tp:x.liste.every(i=>typeof i.tipp==='string'&&i.tipp.length>10)}})()`));
   const vq=q=>W.ev(`stabVon(S.my,'video').forEach(x=>{x.q=${q};x.streitBis=0;})`);
   W.ev("S.stab=S.stab.filter(x=>!(x.team===S.my&&x.r==='video'))");
   if(W.ev("!stabVon(S.my,'video').length&&!meineScouts().length"))pruef(false,'Ausgangslage: Verein 6 hat Scouts');
@@ -54,6 +54,7 @@ pruef(ausN>0&&ausFalsch===0,'Gemeldete Ausfälle stehen nie in der Startelf',`${
   pruef(v20.every(x=>x&&x.q==='video'&&x.n===3&&x.l.length<=3),'Videoanalyst (Qualität 20): höchstens drei Punkte');
   const arten=new Set(v20.flatMap(x=>x.l)),leer=v20.filter(x=>!x.l.length).length;
   pruef(arten.size>=6,'Abwechslung: mindestens sechs verschiedene Hinweise in der Liga',arten.size);
+  pruef(v20.every(x=>x.tp),'Jeder Punkt hat einen Tipp für den Co-Trainer');
   pruef(leer<=ids.length*0.2,'Höchstens jeder fünfte Gegner ohne Auffälligkeiten',`${leer} von ${ids.length}`);
   pruef(JSON.stringify(liste())===JSON.stringify(v20),'Gleicher Tag, gleicher Gegner: gleiche Analyse (ohne Zufallsstrom)');
   W.ev("REGELN.gegnerinfo.staerken.rauschen=0");const ex=liste();W.ev("REGELN.gegnerinfo.staerken.rauschen=3");
