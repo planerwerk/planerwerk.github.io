@@ -4212,5 +4212,6 @@ In Ordnung:
   - Mindesthöhe der Bildschirme 300 statt 340 px. Die Kabine rollte sonst mit zweizeiligem Kopf.
   - Tabelle und Stab sind etwas enger.
   - Fenster: Rahmen schmaler, Ereignisse oben, Pokal-Auslosung und Lizenzkarten enger.
-    - Bei 1113×626 rollen innen nur noch Werbung (+65), Lizenz Stufe 2 (+39), Stab-Rollen (+36), Monate und Prognose (+11) und die Einstellungen.
+    - Tabellen in Fenstern sind enger.
+    - Bei 1113×626 rollen innen nur noch Werbung (+22), Lizenz Stufe 2 (+39) und die Einstellungen.
     - Diese Fenster rollen nur innen, die Seite nicht.
