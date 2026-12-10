@@ -43,7 +43,7 @@ const wertSicht=p=>{if(p.team===S.my)return value(p);const k=Object.assign({},p,
 // Merkmale je Kenntnis (K18 §3.2): unter 20 nichts, bis 39 das Auffälligste, bis 59 die Stärken, ab 60 alles
 function merkmaleSicht(p){const alle=sichtbareMerkmale(p);if(p.team===S.my)return{liste:alle,hinweis:''};const k=kenntnis(p),st=alle.filter(m=>!RP.merkmale[m].schwaeche);
   if(k<20)return{liste:[],hinweis:'unbekannt (Kenntnis unter 20)'};if(k<40)return{liste:st.slice(0,1),hinweis:'nur das Auffälligste (Kenntnis unter 40)'};
-  if(k<60)return{liste:st,hinweis:'Schwächen unbekannt (Kenntnis unter 60)'};return{liste:alle,hinweis:''};}
+  if(k<60)return{liste:st,hinweis:'Schwächen unbekannt, Kenntnis unter 60'};return{liste:alle,hinweis:''};}
 // Empfehlung (K18 §5.3): Mitte gegen deinen besten Spieler auf derselben Position
 function empfehlung(p){const E=RSC.empfehlung,s=staerkeSicht(p),best=squad(S.my).filter(q=>q.pos===p.pos).sort((a,b)=>b.str-a.str)[0];if(!best)return'verpflichten';
   const d=s.mitte-best.str;return d>=E.verpflichten?'verpflichten':d>=E.beobachten?'beobachten':'kein Bedarf';}
@@ -58,7 +58,7 @@ function beobachtenLauf(pid,scoutId,wochen){const p=PIX.get(pid),x=meineScouts()
   news(`Scout ${x.n} beobachtet ${p.n} (${clamp(Math.round(wochen)||1,1,3)} Woche${wochen>1?'n':''}).`);return'';}
 function sucheLauf(scoutId,krit){const x=meineScouts().find(y=>y.id===scoutId);if(!x)return'Dieser Scout arbeitet nicht für dich.';if(!scoutFrei(x))return`${x.n} hat schon einen Auftrag.`;
   const k={pos:['TW','AB','MF','ST'].includes(krit.pos)?krit.pos:'',alterBis:clamp(+krit.alterBis||40,16,40),abloeseBis:Math.max(0,+krit.abloeseBis||0),region:krit.region==='ausland'?'ausland':'inland'};
-  S.auftraege=[...(S.auftraege||[]),{art:'suche',scout:x.id,krit:k,kand:[],gesehen:[],von:absTag(S.tag)}];news(`Suchauftrag an ${x.n}: ${k.region==='ausland'?'Ausland':'Inland'}, ${k.pos||'alle Positionen'}, bis ${k.alterBis} Jahre${k.abloeseBis?`, Ablöse bis ${k.abloeseBis} Mio €`:''}.`);return'';}
+  S.auftraege=[...(S.auftraege||[]),{art:'suche',scout:x.id,krit:k,kand:[],gesehen:[],von:absTag(S.tag)}];news(`Suchauftrag an ${x.n}: ${k.region==='ausland'?'Ausland':'Inland'}, ${k.pos||'alle Positionen'}, bis ${k.alterBis} Jahre${k.abloeseBis?`, Ablöse bis ${k.abloeseBis} Mio €`:''}.`);return'';}
 function auftragEnde(scoutId){S.auftraege=(S.auftraege||[]).filter(a=>a.scout!==scoutId);}
 // Aufträge von Scouts, die nicht mehr für dich arbeiten, fallen weg (Entlassung, Vertragsende)
 function auftraegeAufraeumen(){S.auftraege=(S.auftraege||[]).filter(a=>{const x=scoutVon(a.scout);return x&&x.team===S.my;});}
@@ -98,7 +98,7 @@ function gbOhneWirkung(t,n){if(stabFaktor(S.my,'video')>1)return'Dein Videoanaly
   if(n.d===S.tag&&!vorbereitungWirkt(t))return`Ohne Spielvorbereitung in den letzten ${RTA.vorbereitungTage} Tagen bringt eine Beobachtung nichts mehr.`;return'';}
 function gegnerBeobachten(){if(!darf('beobachten'))return;const t=myT(),n=gbNaechstes();if(!n||gegnerBeobachtet(t,n.g)||gbOhneWirkung(t,n))return;
   if(!stabVon(S.my,'scout').length){toast('Dafür brauchst du einen Scout im Trainerstab.');return;}
-  money('Scouting',-RSC.gegner.kosten);t.gb={g:n.g,bis:n.d};news(`Ein Scout beobachtet ${tn(n.g)} vor dem Spiel am ${datumKurz(n.d)}. Die Spielvorbereitung wirkt doppelt.`);save();render();
+  money('Scouting',-RSC.gegner.kosten);t.gb={g:n.g,bis:n.d};news(`Ein Scout beobachtet ${tn(n.g)} vor dem Spiel am ${datumKurz(n.d)} Die Spielvorbereitung wirkt doppelt.`);save();render();
   if(heuteMeinSpiel())showPre(meinSpiel(S.tag));} /* Fenster vor dem Spiel neu zeichnen, render() tut das nicht (DW8) */
 // Scoutbericht (K18 §5 Nr. 3, K18g): wahrscheinlicher Stil des Gegners (kiStilWahl gegen deinen eingestellten Stil, ohne Zufall), ob er auf deinen Lieblingsstil reagieren
 // könnte (nur wenn du den Stil selbst wählst, wie in kiStil), die drei Stärksten seiner wahrscheinlichen Elf und wer von seinen bericht.top Stärksten fehlt (verletzt oder

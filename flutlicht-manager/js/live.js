@@ -9,7 +9,7 @@ const liveEinst=()=>{const e=(S.einst&&S.einst.live)||{};return{tempo:e.tempo||'
 function liveEinstSetzen(k,v){S.einst=S.einst||{aus:{}};S.einst.live=S.einst.live||{};if(k==='tempo')S.einst.live.tempo=v;else{S.einst.live.anhalten=S.einst.live.anhalten||{};S.einst.live.anhalten[k]=v;}}
 
 function kickoffLive(){if(BUSY||CONF||LIVE)return;BUSY=true;let v=null;
-  try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+  try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){fehlerToast(e);}finally{BUSY=false;}
   if(!v)return;if(!v.G){LAST=tagesSpieleAbschliessen(v.out);save();if(LAST.list.length)showConf(LAST);else weiterUI();return;}
   S.live={tag:S.tag,eing:[],m:0,k:0};
   const los=()=>{if(LIVE)return;liveAufbauen(v,trainerTribuene()?'Du bist gesperrt und sitzt heute auf der Tribüne. Wechsel und Taktik gibst du per Telefon durch, Zurufe gibt es nicht, die Halbzeitansprache hält der Co-Trainer.':'');liveStart();};
@@ -86,7 +86,7 @@ function liveTempo(k){liveEinstSetzen('tempo',k);if(LIVE&&LIVE.lauf){liveStop();
 function liveWechselOeffnen(){if(!LIVE||LIVE.ende)return;liveStop();LIVE.tab='elf';liveRender();}
 const liveWechselRest=L=>{const G=L.G,max=G.o.test?RTS.wechsel:RL.wechsel.anzahl+(G.m>=90&&G.o.ko?RL.wechsel.verlaengerung:0);return Math.max(0,max-G.wz[L.s]);};
 function liveSteuer(){const L=LIVE,el=document.getElementById('lv-steuer');if(!el||!L)return;
-  if(L.ende){el.innerHTML=`<button class="go" id="lv-weiter" onclick="liveWeiter()">Weiter</button>`;const b=document.getElementById('lv-weiter');if(b)b.focus();return;}
+  if(L.ende){el.innerHTML=`<button class="go" id="lv-weiter" onclick="liveWeiter()">Weiter ▶</button>`;const b=document.getElementById('lv-weiter');if(b)b.focus();return;}
   const E=liveEinst(),G=L.G,fw=typeof G.wechselFrei==='function'?G.wechselFrei(L.s):{ok:true},rest=fw.ok&&G.bank&&G.bank[L.s]&&G.bank[L.s].length?liveWechselRest(L):0; /* ohne freies Fenster oder Bank kein Wechsel (Prüfung HV5) */
   const haupt=L.lauf||L.weiterT?`<button id="lv-pause-btn" onclick="liveStop()">⏸ Pause</button>`:`<button class="go" id="lv-los" onclick="LIVE.meldung='';LIVE.ereignis=null;liveStart()">${L.G.m===0?'Anpfiff':L.G.m===45?'2. Halbzeit':'Weiter ▶'}</button>`;
   el.innerHTML=`<span class="lv-links"><span class="lv-tempo" role="group" aria-label="Tempo">${TEMPO_SYM.map(([k,s,l])=>`<button type="button" aria-pressed="${E.tempo===k}" onclick="liveTempo('${k}')" title="Tempo ${l}" aria-label="Tempo ${l}">${s}</button>`).join('')}</span>
@@ -103,7 +103,7 @@ function anspracheWirkt(L){const W=RL.ansprache.wirkt;if(!W||!L||L.ansprache!=='
 function liveWeiter(){const L=LIVE;if(!L||!L.ende)return;BUSY=true;let out=null;const co=!!(S.live&&S.live.anspCo);
   try{liveEintragen(L.v);S.live=null;if(!L.vorgespult)aufgabe('liveBisEnde');out=tagesSpieleAbschliessen(L.v.out);LAST=out;
     if(L.ansprache&&!(L.G.o&&L.G.o.test)){const T=myT(); /* im Testspiel keine Glaubwürdigkeit und keine Abnutzung (Prüfung GZ B) */T.ansp=[...(T.ansp||[]),L.ansprache].slice(-RL.ansprache.abnutzungSpiele);if(L.anspPasst!=null)halbzeitGlaub(L.anspPasst);if(!co)anspracheWirkt(L);}save();}
-  catch(e){console.error(e);toast('Fehler: '+e.message);}finally{BUSY=false;}
+  catch(e){fehlerToast(e);}finally{BUSY=false;}
   LIVE=null;atmoStop();fansStop();closeOv();weiterUI();}
 
 // ---------- Eingriffe ----------
@@ -140,9 +140,9 @@ function liveAufTribuene(L,text){S.live.trib=1;L.meldung=text;if(L.G.m===45&&!L.
 function liveProtest(){if(!darf('zurufe','zuruf'))return;const L=LIVE;if(!protestOffen(L)||!S.live)return;const T=RD.trainer,G=L.G,SL=S.live;L.protestiert=true;
   const n=SL.prot=(SL.prot||0)+1,h=(hash32(['protest',S.season,S.tag,S.my,G.m,n].join('|'))%1000)/1000,st=(G.schiri&&G.schiri.st)||1,rot=h<T.protestRot*st,gelb=h<(T.protestRot+T.protestGelb)*st /* FL8: Gelb wirklich mit protestGelb, nach Rot */;
   const r=G.zuruf(L.s,'druck');if(r.ok)liveMerken('zuruf',['druck']);
-  if(rot){SL.rot=1;trainerSperre(T.rotSpiele,'Rote Karte für den Trainer');liveAufTribuene(L,'Rot für dich! Der Schiedsrichter schickt dich sofort auf die Tribüne.');}
+  if(rot){SL.rot=1;trainerSperre(T.rotSpiele,S.mgrW?'Rote Karte für die Trainerin':'Rote Karte für den Trainer');liveAufTribuene(L,'Rot für dich! Der Schiedsrichter schickt dich sofort auf die Tribüne.');}
   else if(!gelb)L.meldung='Du stürmst an die Seitenlinie und schimpfst. Der Schiedsrichter lässt es durchgehen, die Mannschaft ist hellwach.';
-  else if((SL.tg||0)>=1){SL.tg=2;trainerSperre(T.gelbRotSpiele,'Gelb-Rot für den Trainer');liveAufTribuene(L,'Gelb-Rot für dich! Du musst auf die Tribüne, den Rest des Spiels coacht der Co-Trainer mit.');}
+  else if((SL.tg||0)>=1){SL.tg=2;trainerSperre(T.gelbRotSpiele,S.mgrW?'Gelb-Rot für die Trainerin':'Gelb-Rot für den Trainer');liveAufTribuene(L,'Gelb-Rot für dich! Du musst auf die Tribüne, den Rest des Spiels coacht der Co-Trainer mit.');}
   else{SL.tg=1;const g=trainerGelb();L.meldung=`Gelb für dich wegen Protests (${g}. Gelbe als ${trainerIn('Trainer')} in dieser Saison${g%T.sperreJe===0?', das heißt ein Spiel Sperre':`, gesperrt nach der ${Math.ceil(g/T.sperreJe)*T.sperreJe}.`}). Die Mannschaft ist hellwach.`;}
   liveSichern();liveRender();}
 
@@ -297,6 +297,7 @@ function liveHalbzeit(){const L=LIVE,G=L.G,s=L.s,co=stabVon(S.my,'co')[0],xi=G.S
     ${L.ansprache?`<p class="lv-kab-ok"><b aria-hidden="true">${ANSP_BILD[L.ansprache]||'🗣'}</b> ${esc(ANSPRACHE_TEXT[L.ansprache])}${S.live&&S.live.anspCo?' (Co-Trainer, du sitzt auf der Tribüne)':''}</p>`:liveTribuene()?`<p class="dim">${TRIBUENE_TEXT}</p>`:`${lzHinweis('zurufe')}<div class="row lv-ansp">${ANSPRACHEN.map(a=>`<button class="lv-ansp-k" onclick="liveAnsprache('${a}')"${lzAus('zurufe')} title="${esc(ANSPRACHE_HILFE[a])}"><b aria-hidden="true">${ANSP_BILD[a]||'🗣'}</b>${ANSPRACHE_TEXT[a]}${G.passt(s,a)&&a!=='schweigen'&&a!=='taktik'&&a!=='augenzwinkernd'?' ✓':''}</button>`).join('')}</div>`}</div>`;}
 // Einschätzung des Co-Trainers: schwächster und stärkster Bereich im Vergleich zum Gegner (Genauigkeit ab K16)
 function coEinschaetzung(G,s){const W=G.werte(),me=W[s],op=W[1-s];if(!me||!op)return'';
-  const v=[['linke Abwehrseite',me.DL/op.AR],['rechte Abwehrseite',me.DR/op.AL],['Innenverteidigung',me.DM/op.AM],['Mittelfeld',me.K/op.K,'Unser','das'],['linke Angriffsseite',me.AL/op.DR],['rechte Angriffsseite',me.AR/op.DL],['Mitte im Angriff',me.AM/op.DM]].sort((a,b)=>a[1]-b[1]);
+  // [Bereich mit „unser“, Verhältnis, wo]: „hält“ passte nur zur Abwehr, „läuft es über“ nur zum Angriff (Usability 10.12.2026, vorher „Am besten läuft es über die Innenverteidigung“)
+  const v=[['Unsere linke Abwehrseite',me.DL/op.AR,'auf der linken Abwehrseite'],['Unsere rechte Abwehrseite',me.DR/op.AL,'auf der rechten Abwehrseite'],['Unsere Innenverteidigung',me.DM/op.AM,'in der Innenverteidigung'],['Unser Mittelfeld',me.K/op.K,'im Mittelfeld'],['Unsere linke Angriffsseite',me.AL/op.DR,'auf der linken Angriffsseite'],['Unsere rechte Angriffsseite',me.AR/op.DL,'auf der rechten Angriffsseite'],['Unser Sturmzentrum',me.AM/op.DM,'im Sturmzentrum']].sort((a,b)=>a[1]-b[1]);
   const sch=v[0],st=v[v.length-1],muede=G.Ss[s].xp.filter(x=>!G.off.has(x.p.id)&&!G.raus.has(x.p.id)&&G.fr[x.p.id]<70).map(x=>x.p.n);
-  return`Co-Trainer: „${sch[2]||'Unsere'} ${sch[0]} ${sch[1]<0.93?'ist klar unterlegen':sch[1]<1?'hat Probleme':'hält einigermaßen'}. Am besten läuft es über ${st[3]||'die'} ${st[0]}.${muede.length?` ${muede.slice(0,3).join(', ')} ${muede.length>1?'sind':'ist'} schon ziemlich platt.`:''}“`;}
+  return`Co-Trainer: „${sch[1]<0.93?`${sch[0]} ist klar unterlegen.`:sch[1]<1?`${sch[0]} hat Probleme.`:`Wir sind nirgends unterlegen, am knappsten ist es ${sch[2]}.`} Am stärksten sind wir ${st[2]}.${muede.length?` ${muede.slice(0,3).join(', ')} ${muede.length>1?'sind':'ist'} schon ziemlich platt.`:''}“`;}

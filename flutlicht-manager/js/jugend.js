@@ -140,7 +140,7 @@ function jugendArbeitKarte(){const t=myT(),N=RJ.niveau,jn=jugendNiveau(),z=jugen
     <p class="dim">Deckel ${jugendDeckel()}: Mehr geht mit dem Ausbau des Nachwuchsleistungszentrums (Stadion, Anlagen: +6 je Stufe). Stufen mit einem Ziel über dem Deckel bringen bis dahin nicht mehr.</p></div>`;}
 // Karte auf der Seite Nachwuchs (seit W5h3)
 function jugendKarte(){const A=RJ.aufruecken,l=jugendKader().slice().sort((a,b)=>b.age-a.age||b.str-a.str),hat=S.stab&&stabVon(S.my,'jugend').length,zw=hatZweite();
-  const zeile=p=>`<tr class="click" onclick="openP(${p.id})"><td>${esc(p.n)}</td><td><span class="pos ${p.pos}">${p.fp||p.pos}</span></td><td class="num">${p.age}</td><td class="num">${Math.round(p.str)}</td><td>${stars(p)}</td>
+  const zeile=p=>`<tr class="click" onclick="openP(${p.id})"><td>${esc(p.n)}</td><td><span class="pos ${p.pos}">${p.fp||p.pos}</span></td><td class="num">${p.age}</td><td class="num">${Math.round(p.str)}</td><td>${sterneHtml(p)}</td>
     <td>${p.age>=A.ab?`<button onclick="event.stopPropagation();jugendAufruecken(${p.id})"${lzAus('jugendkader')}>Aufrücken</button>`:''}${zw&&p.age>=RZ.aufruecken.ausJugendAb?` <button onclick="event.stopPropagation();jugendInZweite(${p.id})"${lzAus('zweitekader')}>In die Zweite</button>`:''}${p.age>=A.spaetestens-1?' <span class="tag warn">wird im Sommer 19</span>':''}</td><td class="num">${jugendPreis(p)?fmt(jugendPreis(p)):'<span class="dim">–</span>'}</td></tr>`;
   return`<div class="card"><h2>Jugendkader</h2><p class="dim" data-bleibt>${l.length} Spieler von 15 bis 18 Jahren</p><p class="dim">Sie spielen keine Pflichtspiele und entwickeln sich im Training (Faktor ${de(jugendTraining(),2)} aus Jugendarbeit und Jugendtrainer).</p>
     <div class="tw"><table><thead><tr><th>Name</th><th>Pos</th><th class="num">Alter</th><th class="num">Stärke</th><th>Talent</th><th></th><th class="num">Verkaufswert</th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>${lzHinweis('jugendkader')}
@@ -149,7 +149,7 @@ function jugendKarte(){const A=RJ.aufruecken,l=jugendKader().slice().sort((a,b)=
 // Spielerkarte eines Jugendspielers
 function openJ(p){const A=RJ.aufruecken,eig=eigenschaften(p).filter(k=>RP.eigenschaftenWirksam.includes(k)),RPe=RP.eigenschaften;
   ov(`<div class="phead"><span class="pos ${p.pos}">${p.pos}</span><h2>${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-  <div class="facts">${fact('Verein',esc(myT().name)+' (Jugend)')}${fact('Nationalität',esc(natName(p)))}${fact('Alter',p.age)}${fact('Talent',stars(p))}${fact('Position',esc(RP.positionsNamen[p.fp]||p.pos))}${fact('Starker Fuß',p.fuss==='L'?'links':'rechts')}</div>
+  <div class="facts">${fact('Verein',esc(myT().name)+' (Jugend)')}${fact('Nationalität',esc(natName(p)))}${fact('Alter',p.age)}${fact('Talent',sterneHtml(p))}${fact('Position',esc(RP.positionsNamen[p.fp]||p.pos))}${fact('Starker Fuß',p.fuss==='L'?'links':'rechts')}</div>
   <div class="card rgs">${rgAnzeige({label:'Stärke',sub:'1–99, Schraffur: Talent',min:1,max:99,wert:Math.round(p.str),talent:talentBand(p),marker:[{v:teamLevel(S.my),t:'Ø Kader '+Math.round(teamLevel(S.my))}]})}</div>
   <div class="grid"><div class="card"><h3>Profil</h3><p><b>Eigenschaften:</b> ${eig.length?eig.map(k=>`<span title="${esc(RPe[k].text||'')}">${esc(RPe[k].name)}</span>`).join(', '):'nichts Auffälliges'}</p>
     <p class="dim">Im Jugendkader entwickelt er sich im Training. Wie gut er wird, weiß niemand genau.</p></div>

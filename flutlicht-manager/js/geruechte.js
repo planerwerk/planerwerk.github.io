@@ -58,5 +58,7 @@ function gerPruefen(){const G=RGR,P=gerS(),heute=absTag(S.tag);
     g.ok=1;g.r=r?1:0;P.ruf[g.m]=clamp((P.ruf[g.m]!=null?P.ruf[g.m]:50)+(r?G.medien.treffer:G.medien.fehler),0,100);});}
 const gerRufWort=v=>v>=70?'trifft meist':v>=50?'trifft oft':v>=35?'trifft manchmal':'trifft selten';
 // Karte im Büro
-function gerKarte(){const P=gerS(),l=P.l.slice(-RGR.anzeige).reverse();if(!l.length)return'';
-  return`<div class="card"><h3>Gerüchteküche</h3>${l.map(g=>`<p>${g.mein?'<b>':''}„${esc(g.text)}“${g.mein?'</b>':''}<br><span class="dim">${esc(PRESSE.medien[g.m].name)} (${gerRufWort(P.ruf[g.m])})${g.ok?(g.r?' · trat ein':' · stimmte nicht'):''}</span></p>`).join('')}</div>`;}
+function gerKarte(){const P=gerS(),l=[];P.l.slice().reverse().forEach(g=>{if(l.length<RGR.anzeige&&!l.some(x=>x.text===g.text))l.push(g);});if(!l.length)return''; /* dasselbe Gerücht aus zwei Blättern nur einmal, das jüngste (6.12.2026) */
+  /* scrollt bei offenem Interview (Medien, 1280×720): dann mit der Tastatur erreichbar wie Spielplan und Nachrichten (Prüfung IN2) */
+  const roll=typeof ifrOffen==='function'&&ifrOffen()?' tabindex="0" role="region" aria-label="Gerüchteküche"':'';
+  return`<div class="card ger-karte"${roll}><h3>Gerüchteküche</h3>${l.map(g=>`<p>${g.mein?'<b>':''}„${esc(g.text)}“${g.mein?'</b>':''}<br><span class="dim">${esc(PRESSE.medien[g.m].name)} (${gerRufWort(P.ruf[g.m])})${g.ok?(g.r?' · trat ein':' · stimmte nicht'):''}</span></p>`).join('')}</div>`;}

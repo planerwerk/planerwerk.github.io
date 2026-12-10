@@ -77,7 +77,7 @@ function spielVerlegenLauf(){const V=RWB.verlegung,l=verlegungLage();if(!l)retur
   if(!l.grund)return`Die Liga lehnt ab: ${l.n} Spieler sind einsatzfähig, darunter ein Torwart.`;if(((S.verlegt||{})[S.season]||0)>=V.proSaison)return'In dieser Saison hast du schon eine Verlegung bekommen.';
   const x=verlegungTag(l.e);if(x==null)return'Die Liga findet keinen Ersatztermin.';const z=S.plan.zeit[l.e.lg][l.e.md][l.e.i],alt=z[0],[h,a]=S.fx[l.e.lg][l.e.md][l.e.i];
   z[0]=x;TAGINDEX.plan=null;S.verlegt=Object.assign({},S.verlegt,{[S.season]:((S.verlegt||{})[S.season]||0)+1});
-  news(`Spielverlegung: Die Liga verlegt dein Spiel gegen ${tn(h===S.my?a:h)} vom ${datumKurz(alt)} auf den ${datumKurz(x)}.`,'good');return null;}
+  news(`Spielverlegung: Die Liga verlegt dein Spiel gegen ${tn(h===S.my?a:h)} vom ${datumKurz(alt)} auf den ${datumKurz(x)}`,'good');return null;}
 // Karte im Büro, nur wenn ein Antrag Aussicht hat
 function verlegungKarte(){if(S.fired||S.phase!=='play')return'';const l=verlegungLage();if(!l||!l.grund||((S.verlegt||{})[S.season]||0)>=RWB.verlegung.proSaison)return'';
   return`<div class="card"><h3>Spielverlegung</h3><p>Für das Spiel am ${datumKurz(l.e.tag)} sind nur ${l.n} Spieler einsatzfähig${l.tw?'':', kein Torwart'}${l.ab?`, ${l.ab} bei Nationalmannschaften`:''}. Die Liga verlegt, wenn weniger als ${RWB.verlegung.minSpieler} Spieler mit einem Torwart bereitstehen${lsAn()?` oder mindestens ${RWB.verlegung.abgestellt} bei Nationalmannschaften sind`:''}, höchstens ${RWB.verlegung.proSaison}-mal je Saison.</p>
@@ -92,7 +92,7 @@ function pokalAuslosungTag(d){if(S.phase!=='play'||!S.cup||S.cup.alive.length<2)
   if(t==null||d<t||(S.cup.los&&S.cup.los.r===r))return;
   S.cup.los={r,am:d,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalLosDesJahres(S.cup.los.paare,r);(S.cup.spaet=S.cup.spaet||{})[r]=pokalSpaet(r,S.cup.los.paare);pokalVerlegen(r,S.cup.los.paare);
   const m=S.cup.los.paare.find(x=>x.includes(S.my));
-  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?(pokalZweiTageAn()?' (am zweiten Tag der Runde)':' (einen Tag später wegen des Europapokals)'):''}.`,'good');}
+  if(m)news(`Auslosung DFB-Pokal, ${POKAL_RUNDEN[r]}: ${tn(m[0])} – ${tn(m[1])}${r===5?' im Finale in Berlin':m[0]===S.my?', ein Heimspiel':', auswärts'} am ${datumKurz(S.plan.pokal[r][0]+(pokalSpaetIst(r,S.my)?1:0))}${pokalSpaetIst(r,S.my)?(pokalZweiTageAn()?' (am zweiten Tag der Runde)':' (einen Tag später wegen des Europapokals)'):''}${pokalSpaetIst(r,S.my)?'.':''}`,'good');} /* Punkt nur hinter der Klammer, das Datum „Sa 22.8.“ endet schon auf einen (Prüfung IQ5) */
 // Paarungen der Runde: aus der Auslosung, sonst jetzt losen (alte Spielstände)
 function pokalPaare(r){if(!S.cup.los||S.cup.los.r!==r){S.cup.los={r,am:S.tag,paare:mitStrom(strom('pokallos',S.season,r),()=>pokalAuslosen(r))};pokalVerlegen(r,S.cup.los.paare);}return S.cup.los.paare;}
 const pokalLosHeute=d=>S.phase==='play'&&S.cup&&S.cup.alive.includes(S.my)&&pokalLosTag(S.cup.hist.length)===d&&!(S.cup.los&&S.cup.los.r===S.cup.hist.length&&S.cup.los.am<d);
@@ -136,7 +136,7 @@ function supercupPraemie(r,w){const P=RWB.supercup.praemie;[r.h,r.a].forEach(id=
 // Pokalmeldungen (K13 §8, K13c), nur Meldungen, ohne Würfel. Pokalsensation: ein Erstligist (nicht dein Verein) scheidet gegen einen Amateurverein oder einen Verein ab der 3. Liga aus.
 // Los des Jahres: bei der Auslosung ein Erstligist mit Ansehen ab RWB.pokal.losTopAb gegen einen Amateurverein.
 function pokalSensationen(list){(list||[]).forEach(r=>{const w=winner(r),l=w===r.h?r.a:r.h;if(l==null||l>=1000||l===S.my||!S.teams[l]||S.teams[l].lg!==1||!amateur(w))return;
-  news(`Pokalsensation: ${tn(w)} wirft ${tn(l)} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, i.E. ${r.pen[0]}:${r.pen[1]}`:''}).`,'');});}
+  news(`Pokalsensation: ${tn(w)} wirft ${tn(l)} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, ${r.pen[0]}:${r.pen[1]} i.E.`:''}).`,'');});}
 // Prüfung EE4: nicht in der 1. Runde (dort ziehen alle Profis Amateure), höchstens einmal je Saison (S.cup ist je Saison neu)
 function pokalLosDesJahres(paare,r){if(r===0||(S.cup&&S.cup.losJahr))return null;const p=(paare||[]).find(x=>x.some(id=>id!=null&&id<1000&&S.teams[id]&&S.teams[id].lg===1&&S.teams[id].rep>=RWB.pokal.losTopAb)&&x.some(id=>id>=1000));
   if(p){if(S.cup)S.cup.losJahr=1;news(`Pokal-Los des Jahres: ${tn(p[0])} gegen ${tn(p[1])}.`,'');}return p||null;}

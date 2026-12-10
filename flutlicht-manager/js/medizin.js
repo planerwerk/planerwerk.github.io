@@ -38,7 +38,8 @@ function verletzen(p,q,o={}){if(!p||p.team<0)return null;const art=o.art||artFue
   if(p.team===S.my&&!o.still)news(q==='krankheit'?`${p.n} ist krank (${A.name}) und fällt einige Tage aus.`:`Verletzung (${URSACHE[q]}): ${p.n}, ${RMD.gruppen[A.g]}. Erste Einschätzung: ${spanneText(p.vl.sv)}.`,'bad');
   return p.vl;}
 function verletzungZaehlen(tid,q,t){const s=(S.vstat=S.vstat||{})[tid]=(S.vstat[tid]||{n:0,tage:0,foul:0,kollision:0,ueberlastung:0,training:0,krankheit:0});s[q]=(s[q]||0)+1;if(q!=='krankheit'){s.n++;s.tage+=t;}}
-const spanneText=([a,b])=>a===b?`${a} ${a===1?'Tag':'Tage'}`:b<=13?`${a}–${b} Tage`:`${Math.max(1,Math.round(a/7))}–${Math.max(1,Math.round(b/7))} Wochen`;
+const spanneText=([a0,b0])=>{const a=Math.max(1,a0),b=Math.max(a,b0);return spanneTextRoh(a,b);}; // nie „0–1 Tage“: am Tag der Rückkehr steht 1 Tag (10.12.2026)
+const spanneTextRoh=(a,b)=>{if(a===b)return`${a} ${a===1?'Tag':'Tage'}`;if(b<=13)return`${a}–${b} Tage`;const wa=Math.max(1,Math.round(a/7)),wb=Math.max(1,Math.round(b/7));return wa===wb?`${wa} ${wa===1?'Woche':'Wochen'}`:`${wa}–${wb} Wochen`;}; // nie „2–2 Wochen“
 // Phase und angezeigte Spanne (ab Diagnose die genaue Art)
 function verletzungInfo(p){const v=p.vl;if(!v||p.inj<=0)return null;const heute=absTag(S.tag),seit=heute-v.ab,diag=heute>=v.dg;
   const phase=!diag?'verdacht':seit<v.t*RMD.reha.behandlung?'behandlung':'aufbau',sp=diag?v.sd:v.sv,A=RMD.arten[v.art];
@@ -85,6 +86,6 @@ function verletzungsBilanz(tid){const s=(S.vstat||{})[tid]||{n:0,tage:0},t=S.tea
   return{n:s.n,tage:s.tage,krank:s.krankheit||0,schnittN:l.reduce((a,x)=>a+x.n,0)/Math.max(1,l.length),schnittTage:l.reduce((a,x)=>a+x.tage,0)/Math.max(1,l.length)};}
 // Kurztext für die Saisonbilanz (K10 §12 Nr. 15, K10d): Verletzungen und Ausfalltage deines Vereins gegen den Ligaschnitt. S.vstat gilt bis zum Saisonwechsel.
 function verletzungsBilanzText(tid){if(tid==null||tid<0||!S.teams[tid])return'';const b=verletzungsBilanz(tid);
-  return`${b.n} Verletzungen, ${b.tage} Ausfalltage (Ligaschnitt ${Math.round(b.schnittN)} und ${Math.round(b.schnittTage)})`;}
+  return`${nWort(b.n,'Verletzung','Verletzungen')}, ${nWort(b.tage,'Ausfalltag','Ausfalltage')} (Ligaschnitt ${Math.round(b.schnittN)} und ${Math.round(b.schnittTage)})`;}
 // Saisonwechsel: alte Einträge der Verletzungsakte bei allen kürzen (T2.5). Bisher geschah das nur bei einer neuen Verletzung, Spieler ohne neue Verletzung behielten alles.
 function verlaufKuerzen(){const heute=absTag(S.tag);[...S.pl,...(S.jg||[]),...(S.zw||[])].forEach(p=>{if(!p.vh)return;p.vh=p.vh.filter(x=>heute-x.ab<=RMD.verlaufTage);if(!p.vh.length)delete p.vh;});}

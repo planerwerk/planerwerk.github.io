@@ -22,8 +22,12 @@ function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id==
   const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${stabRolle(x)} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
 // Sommerpause (K12a): Urlaubslänge (auch im laufenden Urlaub änderbar) und Trainingsauftakt früher oder später
 function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;S.sommer=Object.assign({},S.sommer||{},{urlaub:w});const t=myT();
-  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end')showSummary();else render();}
-function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;S.sommer=Object.assign({},S.sommer||{},{versatz:v});save();if(S.phase==='end')showSummary();else render();}
+  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
+function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;S.sommer=Object.assign({},S.sommer||{},{versatz:v});save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
+const bilanzOffen=()=>!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('.sb-titel')); // nur die offene Saisonbilanz neu zeichnen, sonst die Seite (Prüfung IS3)
+// Saisonbilanz neu zeichnen, ohne nach oben zu springen; der gedrückte Knopf behält den Fokus (Prüfung IR4)
+function bilanzNeu(){const a=ovEl.querySelector&&ovEl.querySelector('.ov'),y=a?a.scrollTop:0,ae=typeof document!=='undefined'&&document.activeElement,oc=ae&&ae.getAttribute&&ae.getAttribute('onclick');showSummary();const b=ovEl.querySelector&&ovEl.querySelector('.ov');if(b)b.scrollTop=y;
+  if(oc&&ovEl.querySelectorAll){const k=[...ovEl.querySelectorAll('button')].find(x=>x.getAttribute('onclick')===oc);if(k)try{k.focus({preventScroll:true});}catch(e){k.focus();}}}
 // Training (K07): Vorlage des Wochenplans, Umschulung auf eine neue Position (belegt einen Einzeltrainingsplatz)
 function setVorlage(k){if(!darf('vorlage','vorlage'))return;myT().vorlage=k==='auto'||!vorlageDef(k,myT())?'auto':k;save();render();}
 // Eigene Vorlage aus dem Formular im Training (K07f): Auswahlfelder ev_<slot>_e und ev_<slot>_i, Name ev_name. Danach gilt die neue Vorlage.
@@ -36,7 +40,7 @@ function eigeneVorlageLoeschen(k){if(!darf('vorlage','vorlage'))return;eigeneVor
 function setUmschulung(id,pos){if(!darf('umschulung','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;if(!pos){p.um=null;save();openPHalten(id);return;}
   const grund=umschulungGrund(p,pos);if(grund){toast(grund);openPHalten(id);return;}
   if(!p.ls&&!p.um&&squad(S.my).filter(x=>x.ls||x.um).length>=lernPlaetze(S.my)){const frei=squad(S.my).filter(x=>x.ls&&!x.ls.selbst&&!x.um).sort((a,b)=>a.ls.f-b.ls.f)[0];
-    if(!frei){toast(`Alle ${lernPlaetze(S.my)} Einzeltrainingsplätze sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}
+    if(!frei){toast(`Alle ${lernPlaetze(S.my)} Plätze im Einzeltraining sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}
   p.um=pos;save();openPHalten(id);}
 // Taktik (K06): Spielstil, Einstellung zum Spiel (nur für das nächste Spiel), Rollen je Grundordnung, Standardschützen
 function setStil(k){if(!darf('stil','stil'))return;if(!STILE.includes(k))return;myT().stil=k;save();render();}
@@ -84,10 +88,10 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
       bonus=bonusAusFormular(fee,aus);if(bonus&&bonus.fehler){msg.textContent=bonus.fehler;return;}tausch=tauschAusFormular(from,aus);if(tausch&&tausch.fehler){msg.textContent=tausch.fehler;return;}
       const bw=bonusWert(bonus)+(tausch?tausch.w:0),wert=fee+bw; /* der Verkäufer rechnet den Bonus zur Hälfte an (K19i), den Tauschspieler mit seinem Wert (K19j) */
       if(t.cash<feeJetzt(fee)+o.hg){msg.textContent='Dafür reicht dein Kontostand nicht.';return;}
-      const r=kaufRunde(p,wert);if(!r.ok){msg.textContent=r.text+(bw&&r.gegen?` Mit ${tausch?'Tausch':'Bonus'} fehlen an fester Ablöse noch ${fmt(Math.max(0,r.gegen-wert))}.`:'');const fe=document.getElementById('fee');if(r.gegen&&fe)fe.value=mioAuf(Math.max(0,r.gegen-bw));save();return;} /* aufgerundet, sonst knapp darunter (Prüfung FH6) */
-      {const k=aus?null:konkurrenzKauf(p,wert,{fee,bonus,tausch});if(k){const bis=datumKurz(verhandlung(p).konk.bis),fe=document.getElementById('fee');if(fe)fe.value=mioAuf(Math.max(0,k-bw)); // Bieterwettstreit beim Kauf (K20c), mit Bonus und Tausch (FH1)
-        msg.textContent=`${from.name} sagt Ja, aber ein anderer Verein bietet ${fmt(k)} für ${p.n}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag. Sonst wechselt er dorthin, es sei denn, er will unbedingt zu dir (K20d).${bw?` ${tausch?'Bonus und Tausch zählen':'Dein Bonus zählt'} mit ${fmt(bw)}.`:''}`;
-        news(`Bieterwettstreit: Für ${p.n} bietet ein anderer Verein ${fmt(k)}. Frist bis ${bis}.`,'offer');save();return;}}
+      const r=kaufRunde(p,wert);if(!r.ok){msg.textContent=r.text+(bw&&r.gegen?` Mit ${tausch?'Tausch':'Bonus'} fehlen an fester Ablöse noch ${fmt(Math.max(0,r.gegen-wert))}.`:'');const fe=document.getElementById('fee');if(r.gegen&&fe)wahlWert(fe,mioAuf(Math.max(0,r.gegen-bw))); /* mit Ereignis, sonst bleibt der Regler stehen (Prüfung IP1) */save();return;} /* aufgerundet, sonst knapp darunter (Prüfung FH6) */
+      {const k=aus?null:konkurrenzKauf(p,wert,{fee,bonus,tausch});if(k){const bis=datumKurz(verhandlung(p).konk.bis),fe=document.getElementById('fee');if(fe)wahlWert(fe,mioAuf(Math.max(0,k-bw))); // Bieterwettstreit beim Kauf (K20c), mit Bonus und Tausch (FH1)
+        msg.textContent=`${from.name} sagt Ja, aber ein anderer Verein bietet ${fmt(k)} für ${p.n}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag. Sonst wechselt er dorthin, es sei denn, er will unbedingt zu dir.${bw?` ${tausch?'Bonus und Tausch zählen':'Dein Bonus zählt'} mit ${fmt(bw)}.`:''}`;
+        news(`Bieterwettstreit: Für ${p.n} bietet ein anderer Verein ${fmt(k)}. Frist bis ${bis}`,'offer');save();return;}}
       verhandlung(p).einig={fee,bonus,tausch,bis:S.tag+14};}}
   if(t.cash<feeJetzt(fee)+o.hg+beraterProvision(p,o.sal,fee)){msg.textContent='Dafür reicht dein Kontostand nicht (mit Provision für den Berater).';return;}
   // Schritt 2: Vertrag mit dem Spieler (K21 §4.1)
@@ -102,9 +106,9 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(tausch&&from&&!aus)tauschAbgeben(PIX.get(tausch.pid),from); // dein Spieler geht im Gegenzug (K19j)
  if(S.verh)delete S.verh[p.id];if(o.hg)money('Handgelder',-o.hg);beraterAbschluss(p,o.sal,fee,r2.runden); // Provision und Beziehung (K22)
   kaufSichtMerken(p);if(from&&(vorv||!fensterOffen())){wechselVormerken(p,S.my,Object.assign({ct:o.ct,sal:o.sal,preis:fee,vp:o.vp,ak:o.ak,lk:o.lk||0,zv:o.zv},vorv?{ab:tageDerSaison()}:{}));S.offers=S.offers.filter(x=>x.pid!==id); // Wechsel zum nächsten Fenster (K19 §5.6) oder zum Sommer (Vorvertrag)
-    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
+    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)} pro Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)} pro Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
   if(aus)ausDemAusland(p,S.my);else if(from)kabineAbgang(p,from.id);p.team=S.my;p.list=0;vtUnterschrift(p,Object.assign({},o,{hg:0}),true);p.abl=fee;S.offers=S.offers.filter(x=>x.pid!==id);neuzugang(p,S.my);versprechenKauf(p);if(from)statTransfer(p,fee,from.id,S.my); // Rekorde (K34 §5.6, U13)
-  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
+  news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)} pro Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
 // Prämien und Klauseln im Vertragsformular zeigen (K21, ab der A-Lizenz)
 function vertragDetails(id){if(!darf('praemien'))return;VT_DETAIL=1;openP(id);}
 // Leihe (K08 §5.5, K19 §4.3, U10d): verleihen, ausleihen, zurückholen. In die Zweite abstellen (K08 §12 Nr. 29).
@@ -121,14 +125,14 @@ function beraterEinladen(id){if(!darf('berater'))return;toast(beraterEinladenLau
 function setLernziel(id,k){if(!darf('lernziel','lernziel'))return;const p=PIX.get(id);if(!p||p.team!==S.my)return;
   if(!k){p.ls=null;}else if(lernbar(p,k)&&(!p.ls||p.ls.k!==k)){
     if(!p.ls){const mit=squad(S.my).filter(x=>x.ls&&x.id!==id);if(mit.length>=lernPlaetze(S.my)){const frei=mit.filter(x=>!x.ls.selbst).sort((a,b)=>a.ls.f-b.ls.f)[0];
-      if(!frei){toast(`Alle ${lernPlaetze(S.my)} Lernplätze sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Lernplatz ab.`);}}
+      if(!frei){toast(`Alle ${lernPlaetze(S.my)} Plätze im Einzeltraining sind mit deinen eigenen Zielen belegt.`);openPHalten(id);return;}frei.ls=null;toast(`${frei.n} gibt seinen Platz im Einzeltraining ab.`);}}
     p.ls={k,f:0,selbst:1};}
   save();openPHalten(id);}
 // Sportgericht (K09 §4.1): Antrag annehmen oder Einspruch einlegen
 function sgVerfahren(id){return meineVerfahren().find(v=>v.id===id&&v.stand==='antrag');}
 function sgAnnehmen(id){if(!darf('sportgericht','sportgericht'))return;const v=sgVerfahren(id);if(!v)return;sgAnnehmenLauf(v,S.tag);save();render();}
 function sgEinspruch(id){if(!darf('sportgericht','sportgericht'))return;const v=sgVerfahren(id);if(!v||v.antrag<2)return;mitStrom(strom('sportgericht',S.season,S.tag,id),()=>sgEinspruchLauf(v,S.tag));
-  news(`Einspruch für ${PIX.get(v.pid).n} eingelegt (Anwalt ${fmt(v.kosten)}). Urteil am ${datumKurz(v.urteilAm)}.`);save();render();}
+  news(`Einspruch für ${PIX.get(v.pid).n} eingelegt (Anwalt ${fmt(v.kosten)}). Urteil am ${datumKurz(v.urteilAm)}`);save();render();}
 // Medizin (K10 §5.4): fit spritzen am Spieltag, früher zurückholen aus dem Aufbautraining
 function medSpritzen(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||!i.spritzbar||!heuteMeinSpiel())return;
   // Arzt widerspricht (K16 §8, K16d): Bei mehr als arztAb Tagen in der angezeigten Spanne rät er ab. Seit K16i je nach seiner Haltung (arztAbTage). Erst ein zweiter Klick am selben Tag spritzt.
@@ -147,7 +151,7 @@ function medZweite(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id);
 function medFrueher(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||i.phase!=='aufbau'||i.pflicht)return;p.inj=0;medizinRueckkehr(p,RMD.frueher.frische);news(`${p.n} ist früher zurück, aber noch nicht bei voller Frische.`);save();render();}
 // Testspiele und Trainingslager (K11)
 function tsAnfragen(){if(!darf('testspiele'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
-  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
+  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}`);save();render();}
 function lagerBuchen(){if(!darf('lager'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
   const k=lagerBuchenLauf(o,v,n);aufgabe('sommerplan');news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
 // Zimmerbelegung (K11k): Art der Einteilung für ein gebuchtes Lager, nur bis zum ersten Lagertag
@@ -174,7 +178,7 @@ function setKapitaen(v){if(!darf('kapitaen'))return;const t=myT(),id=+v,neu=PIX.
 function gespraechDialog(id,thema){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;
   const kopf=`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>`;
   if(!thema){const l=Object.keys(THEMEN).filter(k=>!RGS.versprechen[k]||frei('versprechen'));
-    ov(`${kopf}<p class="ag-text">Worüber willst du mit ihm reden?</p><div class="ein-wahl">${l.map(k=>{const ohne=themaAnlass(p,k);return`<button type="button" class="ein-gross" data-thema="${k}" onclick="gespraechDialog(${id},'${k}')"><b>${esc(THEMEN[k])}</b><small>${esc(THEMA_HILFE[k]||'')}${ohne?' Gerade gibt es keinen Anlass dafür.':''}</small></button>`;}).join('')}</div>
+    ov(`${kopf}<p class="ag-text">Worüber willst du mit ihm reden?</p><div class="ein-wahl gs-themen">${l.map(k=>{const ohne=themaAnlass(p,k);return`<button type="button" class="ein-gross" data-thema="${k}" onclick="gespraechDialog(${id},'${k}')"><b>${esc(THEMEN[k])}</b><small>${esc(THEMA_HILFE[k]||'')}${ohne?' Gerade gibt es keinen Anlass dafür.':''}</small></button>`;}).join('')}</div>
       <div class="row"><button type="button" class="zurueck" onclick="openP(${id})">◀ Zurück zur Spielerkarte</button></div>`);return;}
   ov(`${kopf}<p class="ag-text">${esc(THEMEN[thema]||thema)}: Wie gehst du ins Gespräch?</p><div class="ein-wahl">${Object.entries(HALTUNGEN).map(([k,n])=>`<button type="button" class="ein-gross" data-haltung="${k}" onclick="gespraechAusfuehren(${id},'${thema}','${k}')"><b>${esc(n[0].toUpperCase()+n.slice(1))}</b></button>`).join('')}</div>
     <div class="row"><button type="button" class="zurueck" onclick="gespraechDialog(${id})">◀ Anderes Thema</button></div>`);}

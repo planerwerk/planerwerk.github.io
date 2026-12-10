@@ -30,7 +30,7 @@ function fotoNachzuegler(p){const l=S.stat&&S.stat.foto,f=l&&l[l.length-1];if(!f
 function vorbereitungAktiv(){if(S.phase!=='play'||!S.plan)return false;const d=ersterPflichttag(S.my);return d!=null&&S.tag<=d&&(S.gespielt==null||S.gespielt<d);}
 // Punkte: zust 'ja' (erledigt), 'auto' (erledigt der Trainerstab, der Verein oder der Standard), 'offen'
 function vorbereitungPunkte(){const t=myT(),P=[],Z=(k,name,zust,text,tab,b)=>P.push({k,name,zust,text,tab,b}),a=b=>autoB(b);
-  const auft=auftaktTag(t);Z('sommer','Urlaub und Trainingsauftakt',a('sommer')?'auto':S.sommer?'ja':S.tag>=auft?'auto':'offen',`${urlaubWochen(t)} Wochen Urlaub, Trainingsauftakt am ${datumMittel(auft)}.`,'training','sommer');
+  const auft=auftaktTag(t);Z('sommer','Urlaub und Trainingsauftakt',a('sommer')?'auto':S.sommer?'ja':S.tag>=auft?'auto':'offen',`${urlaubWochen(t)} Wochen Urlaub, Trainingsauftakt am ${datumMittel(auft)}`,'training','sommer');
   Z('sponsor','Werbeverträge',!S.sponsOffers&&!werbungAusstehend()?'ja':a('sponsor')?'auto':'offen',S.spons&&!werbungAusstehend()?`${S.spons.name}${Object.values(S.werbung||{}).map(w=>', '+w.name).join('')}.`:!S.sponsOffers?`Trikotbrust: ${S.spons?S.spons.name:'–'}. Für Ausrüster und Ärmel liegen Angebote vor.`:`${(S.sponsOffers||[]).length} Angebote liegen vor. Ohne Wahl nimmt der Vorstand vor dem ersten Pflichtspiel das erste.`,'sponsoren','sponsor');
   const tr=S.mk&&S.mk.s===S.season?S.mk.trikot:null;Z('trikot','Trikotvorstellung',tr?'ja':a('marketing')?'auto':'offen',tr?`${TRIKOT_NAME[tr.d]}.`:'Noch kein Trikot gewählt. Ohne Wahl nimmt der Verein vor dem ersten Pflichtspiel das klassische.','sponsoren','marketing'); /* Marketing bei den Sponsoren seit K35c W5c13 (Prüfung HQ4) */ // K25 §5.4, K25a
   {const D=RFS.dauerkarten,dk=dkStand(),pct=x=>Math.round(x*100)+' %'; // K27b: Rabatt vor dem Verkauf beim ersten Ligaheimspiel (28.11.), ohne Wahl gilt der Standard, darum nie offen
@@ -50,7 +50,7 @@ function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitu
   const teil=s=>{s=s||'';const m=/^(.*?[a-zäöüß)“])\.\s+(?=[A-ZÄÖÜ„])([\s\S]+)$/.exec(s);return m?[m[1],m[2]]:[s.replace(/([a-zäöüß)“])\.$/,'$1'),''];}; /* Status sichtbar, Erklärung im ⓘ (K35d W5d12); geteilt nur nach einem Satzende vor einem Großbuchstaben, Daten wie „6. Juli“ oder „Aug.“ bleiben ganz (Prüfung HZ1) */
   const ti=s=>s?` <span class="erkl-i" tabindex="0" role="note" data-tip="${esc(s)}" aria-label="${esc(s)}">ⓘ</span>`:'';
   const L=P.filter(x=>x.zust==='offen');if(!L.length)return''; /* nur was du tun kannst; was Verein oder Co-Trainer erledigen, steht nicht da (Test 5 N138) */
-  return`<div class="card vb-offen"><h3>Vor dem Saisonstart ${ti(`Erstes Pflichtspiel ${datumMittel(d)}. Nichts davon ist Pflicht, ohne deine Wahl gilt der Standard.`)}</h3>
+  return`<div class="card vb-offen"><h3>Vor dem Saisonstart ${ti(`Erstes Pflichtspiel ${datumMittel(d)} Nichts davon ist Pflicht, ohne deine Wahl gilt der Standard.`)}</h3>
     <div class="vb-liste">${L.map(x=>{const[a]=teil(x.text);return`<button type="button" class="vb-punkt" onclick="tab('${x.tab}')"><b>${esc(x.name)}</b><span class="dim">${esc(a)}</span><span class="vb-pfeil" aria-hidden="true">▶</span></button>`;}).join('')}</div></div>`;}
 // Erinnerung vor „Tag beenden“ (kalender.js erinnerungen): höchstens einmal je erinnerungTage, nur bei offenen Punkten
 function vorbereitungErinnerung(){if(!vorbereitungAktiv())return null;const P=vorbereitungPunkte().filter(x=>x.zust==='offen');if(!P.length)return null;

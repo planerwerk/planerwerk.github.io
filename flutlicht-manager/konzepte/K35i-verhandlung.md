@@ -53,3 +53,13 @@ Alle Werte stehen in `REGELN.finanzen.werbung.verhandlung`.
 - **Prompts:** `konzepte/comfy/verhandlung_bauen.py` schreibt 576 Prompts (48 Personen in den Rollen Sponsor, Verein, Berater, etwa ein Drittel Frauen, je 2 Seeds × 6 Ausdrücke). `verhandlung_webp.py` nimmt je Person den Seed, dessen 6 Bilder außerhalb des Gesichts am ähnlichsten sind, und schreibt die webp-Dateien und `daten/verhandlung.js`. Das Paket mit `START.bat` und `paket.py` läuft ohne Eingriff durch (6.12.2026 an den Nutzer geschickt). Verein und Berater sind für spätere Verhandlungen (Ablöse, Vertrag) vorgesehen.
 - **Dieselbe Verhandlung für Transfers (Ablöse) und Spielerverträge:** Beispiel des Nutzers ist eine Ablöseverhandlung mit Verhandlungspartner und „Verhandeln“. Danach gilt der Trainerwert für alle Verhandlungen.
 - **Zielgespräch:** Es hat schon eine sichtbare Geduld. Ob es den Trainerwert nutzt, ist noch offen.
+
+## 5. Nachträge nach der Prüfung IL (popolupo, 6.12.2026, vorläufig)
+
+- **Trikotsponsor mit Lernstufen:** Er bleibt wie vorher selbst wählbar (K35d N56, erste Aufgabe der Tour), jetzt mit Verhandlung. Die anderen Flächen gibt es erst ab der Lernstufe für Werbeverträge.
+- **Siegprämie:** Die Firma rechnet mit der Siegquote, die sie dem Verein nach seinem Ansehen zutraut (0,2 bis 0,65), mindestens aber mit 35 % (`vhSiegQuote`). Mit festen 35 % holte ein Spitzenverein über die Siegprämie fast das Doppelte der Grenze heraus. Die Werte in §3 (Messung) sind damit für Spitzenvereine nicht mehr ganz aktuell.
+- **Laufzeit:** Die Forderung geht bis zur Laufzeit der Firma, mindestens bis 3 Saisons. Der Stadionname läuft auch 5 Saisons.
+- **Sponsorentag:** Er hebt auch die Grundlage einer laufenden Verhandlung.
+- **Gegenangebot:** Rückt die Firma beim Geld nicht vor, bleibt auch ihre Laufzeit.
+- **Bedienung:** − / + und „Verhandeln“ tauschen nur den Inhalt des Fensters. Der Fokus bleibt auf dem Knopf, und der Satz des Gegenübers wird vorgelesen.
+- **Gesichter mit Ausdruck (9.12.2026, nach dem Zusammenführen):** Beim Tausch tauscht auch das Bild (`vhGesicht`, Hülle `.vh-gesicht`). Der neue Ausdruck ist vorab geladen, darum gibt es kein Flackern. Im Browser geprüft: e2 zu Beginn, e4 nach 12× „+“ und „Verhandeln“, e6 beim letzten Angebot.

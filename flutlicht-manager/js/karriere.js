@@ -92,7 +92,7 @@ function questSaisonEnde(){if(!S||!S.nq)return;S.nq.angebot=null;if(S.fired){S.n
 // Angebot annehmen oder ablehnen (Ereignisfenster „Nebenquest“)
 function nqAnnehmen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=NQ[a.k],heute=absTag(S.tag);
   const q={k:a.k,start:heute,bis:d.bis?absTag(d.bis()):d.tage?heute+d.tage:nqSaisonEnde(),n:0};if(d.start)d.start(q);N.aktiv.push(q);N.angebot=null;N.zuletzt=heute;
-  news(`Nebenquest angenommen: ${d.titel} (${nqPerson(d.von).name}). ${q.bis>=nqSaisonEnde()?'Frist bis Saisonende':'Frist bis '+datumKurz(q.bis-absTag(0))}.`,'');save();render();}
+  news(`Nebenquest angenommen: ${d.titel} (${nqPerson(d.von).name}). ${q.bis>=nqSaisonEnde()?'Frist bis Saisonende.':'Frist bis '+datumKurz(q.bis-absTag(0))}`,'');save();render();}
 function nqAblehnen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=NQ[a.k];N.angebot=null;N.zuletzt=absTag(S.tag);news(`${nqPerson(d.von).name}: „Kein Problem, dann ein andermal.“`,'');save();render();}
 function nqAngebotKarte(){const a=S&&S.nq&&S.nq.angebot,d=a&&NQ[a.k];if(!d)return'';const P=nqPerson(d.von),bis=d.bis?d.bis():d.tage?S.tag+d.tage:null;
   return`<div class="card zg nq-angebot"><h3 class="zg-titel">Eine Bitte</h3><div class="zg-tisch">${P.bild(84)}<div><small>${esc(P.name)}</small><p class="zg-sagt">„${esc(d.satz)}“</p>
@@ -128,12 +128,12 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
   const stationen=(st.st||[]).map(x=>`<span class="ka-station">${typeof wappen==='function'?wappen(x.tid,40):''}<small>${esc(stVerein(x.tid))}<br>${stSaison(x.von[0])}–${x.bis?stSaison(x.bis[0]):'heute'}</small></span>`).join('');
   const kopf=typeof szeneKopf==='function'?szeneKopf('szene_abschied_karton','sz-kopf'):'';
   ov(`<div class="phead"><h2>${ende?'Deine Karriere':'Karriere beenden?'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
+    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-mitte"><div class="ka-links"><div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
-    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
-    <div class="ka-zuhause">${zuhauseBild()}</div>
+    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div></div>
+    <div class="ka-zuhause">${zuhauseBild()}</div></div> <!-- Haus neben den Angaben, nicht darunter: 915 px hoch bei 1280 × 720 (10.12.2026) -->
     <div class="zg-knoepfe">${ende?`<button type="button" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" class="go" id="ka-neu" onclick="karriereNeu()">Neue Karriere ▶</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
-  const b=document.getElementById(ende?'ka-weiter':'ka-nein');if(b&&b.focus)b.focus();}
+  const b=!ende&&document.getElementById('ka-nein');if(b&&b.focus)try{b.focus({preventScroll:true});const r=b.getBoundingClientRect();if(r.bottom+8>innerHeight||r.top<0)b.scrollIntoView({block:'center'});}catch(e){b.focus();}} /* bei geringer Höhe (130 %) lag der Knopf mit dem Fokus außerhalb des Bildes: dann so weit rollen, dass er samt Fokusrahmen sichtbar ist (Prüfung IT6) */ /* nach dem Ende bleibt der Fokus auf ✕ wie in jedem Fenster (ov): ein Enter wählt weder „Doch weitermachen“ noch eine neue Karriere (Prüfung IJ5) */
 function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
 function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}
 function karriereNeu(){closeOv();if(typeof einstieg==='function')einstieg(1);}
@@ -142,4 +142,4 @@ function privatGeschichten(){const P=S.privat;if(!P||S.fired)return;const G=RKR.
   const T=typeof table==='function'?table(myT().lg):null,r=T&&T.find(x=>x.id===S.my),l=r&&r.last||[];let n=0;for(let i=l.length-1;i>=0&&l[i]===0;i--)n++;if(n<G.serie)return;
   const g=P.gesch&&P.gesch.s===S.season?P.gesch:(P.gesch={s:S.season});const t=myT();
   if((P.wohnen||0)===3&&!g.villa){g.villa=1;fanAnlass(t,'fanU',G.fans);news(`Boulevard: „${n} Pleiten in Folge – und ${S.mgrW?'die Trainerin':'der Trainer'} planscht im Pool ${S.mgrW?'ihrer':'seiner'} Villa“. Das Blatt zeigt dein Haus von oben.`,'bad');return;}
-  if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news('Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto des Trainers.“','bad');}}
+  if(zhAuto()===3&&!g.auto){g.auto=1;fanAnlass(t,'fanU',G.fans);news(`Spott in der Zeitung: „Schnell ist bei uns gerade nur das Auto ${S.mgrW?'der Trainerin':'des Trainers'}.“`,'bad');}}

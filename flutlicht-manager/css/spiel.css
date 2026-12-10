@@ -28,6 +28,7 @@ button{cursor:pointer;background:#fff;border:2px solid var(--kante);border-radiu
 button:hover{background:var(--turf2)} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+tr.click:focus-visible{outline:3px solid var(--amber);outline-offset:-3px} /* Zeilen mit der Tastatur (10.12.2026) */
 select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6px 8px;max-width:100%}
 textarea{width:100%;min-height:90px;font-size:12px}
 .go{background:var(--signal);color:var(--kante);border:3px solid var(--kante);border-radius:16px;box-shadow:0 4px 0 var(--kante);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.01em;padding:8px 18px 7px;line-height:1.1}
@@ -36,6 +37,7 @@ textarea{width:100%;min-height:90px;font-size:12px}
 .wrap>*,.ovb>*{min-width:0}
 .top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:linear-gradient(#fff,#f3fafc);border:3px solid var(--kante);border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 var(--kante)}
 .club{display:flex;gap:10px;align-items:center;min-width:0}
+@media (min-width:1001px){.top>.club{flex:1 1 260px;max-width:max-content;min-width:min-content}.top>.club>div{min-width:0}} /* nicht unter 1000 px und nie schmaler als das längste Wort (Prüfung IS2: bei 130 % ragte „Mönchengladbach“ in den Kalender) */ /* wird es eng, bricht die Unterzeile um statt der ganzen Knopfreihe (10.12.2026: Saison 2 mit „719,2 Mio €“ und 💡 schob die Ecke in eine 2. Zeile, das Büro rollte 41 px) */
 .cn{font-family:var(--f-disp);font-size:27px;font-weight:var(--w-disp);line-height:1.05}
 .sub{color:var(--mist);font-size:13px;font-weight:700}
 .stats{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
@@ -113,7 +115,7 @@ table.fliess td{white-space:normal}
 .tick span:first-child{color:var(--mist);font-variant-numeric:tabular-nums}
 .ic{width:10px;height:10px;border-radius:50%;background:var(--rule);display:block}
 .ic.G{background:var(--amber);box-shadow:0 0 8px var(--amber)} .ic.C{background:var(--mist)}
-.ic.Y{border-radius:1px;width:8px;height:11px;background:var(--warn)} .ic.R{border-radius:1px;width:8px;height:11px;background:var(--bad)}
+.ic.Y{border-radius:1px;width:8px;height:11px;background:#f2c200;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)} .ic.R{border-radius:1px;width:8px;height:11px;background:var(--bad)} /* Gelbe Karte gelb wie 🟨 im Zeitstrahl, nicht braun (Test 5 N142); der dunkle Rand hebt sie vom Weiß ab */
 .ic.I{background:var(--bad);border-radius:2px;width:10px;height:4px}
 .ic.S{background:none;border:2px solid var(--mist);border-radius:2px;width:9px;height:9px}
 .others{display:grid;gap:2px;margin-bottom:12px}
@@ -148,7 +150,7 @@ table.fliess td{white-space:normal}
 .x{background:transparent;border:0;box-shadow:none;font-size:22px;line-height:1}
 .msg{color:var(--amber);min-height:1.4em;margin-top:8px}
 details summary{cursor:pointer;font-weight:600}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--kante);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--kante);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;max-width:calc(100% - 32px);pointer-events:none} /* Klicks gehen durch: der Hinweis verdeckt keine Knöpfe darunter */
 .start{max-width:620px;margin:5vh auto 0;display:grid;gap:18px}
 .logo{font-family:var(--f-disp);font-weight:800;font-size:clamp(48px,11vw,92px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 40px var(--glow)}
 .logo span{display:block;color:var(--amber);text-shadow:0 0 34px var(--glow-led)}
@@ -254,6 +256,9 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-tab{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .k-tab th{color:var(--mist);font-weight:600;font-size:12px;text-align:left;padding:2px 6px}
 .k-tab td{padding:4px 6px}
+/* Ligatabelle auf einen Blick: bei niedrigem Fenster engere Zeilen, damit 18 Vereine ohne Scrollen passen (6.12.2026, popolupo) */
+@media (max-height:860px){.lg-tab td{padding:1px 6px;font-size:13px}.lg-tab th{padding:3px 6px}}
+@media (max-height:780px){.lg-tab td{padding:0 6px;line-height:1.3}} /* 3. Liga mit 20 Vereinen bei 1280×720 ohne Scrollen (9.12.2026, vorher 57 px zu hoch) */
 .k-tab .num{text-align:right}
 .kachel .news{max-height:none}
 @media (max-width:1100px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -363,6 +368,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk .band{position:absolute;left:-6px;right:-6px;bottom:30%;background:var(--signal);color:var(--kante);border:2px solid var(--kante);border-radius:6px;font-size:12px;font-weight:800;line-height:1.2;padding:2px 4px;transform:rotate(-4deg)} /* Transferfenster offen (N11) */
 .kachel.mitfarbe .k-kopf{background:var(--g);color:#fff;margin:-14px -16px 4px;padding:9px 16px;border-radius:11px 11px 0 0}
 .kachel.mitfarbe .k-kopf h2{color:#fff;font-size:13px}
+@media (min-width:1001px) and (max-width:1199px){.k-kopf h2,.kachel.mitfarbe .k-kopf h2{letter-spacing:.02em;font-size:12px}.kachel.mitfarbe .k-kopf{padding-left:12px;padding-right:12px}} /* 125 %: „MANNSCH…“ und „DEIN LETZTES POKALSP…“ passten nicht (10.12.2026) */
 .kachel.mitfarbe .k-marke{background:#fff}
 .bk.zu .schloss{position:absolute;top:6px;right:8px;font-size:14px}
 .bk .ab{font-size:12px;font-weight:800;line-height:1}
@@ -376,6 +382,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .schnell button{width:40px;height:34px;padding:2px;border-radius:9px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center}
 .schnell button svg{width:100%;height:100%;display:block;background:#fff;border-radius:5px}
 .schnell button[aria-current="page"]{outline:3px solid var(--signal-dunkel);outline-offset:2px}
+/* Ansichtskopf einzeilig (Prüfung IU3): Unter etwa 1200 px Breite oder bei 115 % rutschte die Schnellwahl in eine zweite Zeile (87 statt 43 px), dann rollten alle Unterseiten. Jetzt werden ihre Knöpfe schmaler. */
+@media (min-width:901px){.akopf{flex-wrap:nowrap}.akopf h1{flex:0 0 auto}.akopf .schnell{flex:1 1 0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}.akopf .schnell button{flex:0 1 40px;min-width:22px}}
 @media (max-width:900px){.schnell{display:none}}
 /* Einstellungen am Zahnrad */
 .wahlreihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -435,6 +443,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .grid.pk-oben{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-bottom:14px}
 .pk-leist .pk-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
 .pk-leist th[scope=row]{text-align:left}
+.ovb .pk-leist{font-size:13px}.ovb .pk-leist th,.ovb .pk-leist td{padding-left:3px;padding-right:3px}.ovb .pk-leist .pk-ic{width:18px;height:18px} /* Spielerkarte in drei Spalten ab 1001 px: die Leistungstabelle rollte quer (bis 34 px) */
 .pk-leist tfoot th,.pk-leist tfoot td{font-weight:800;border-top:2px solid #d9cba6}
 .mbs{display:grid;gap:8px}
 .mb{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px}
@@ -469,14 +478,19 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ib-zeitung{font-family:Georgia,"Times New Roman",serif;font-size:15px;margin:10px 0 0}
 /* Aufstellung und Taktik auf einem Bildschirm (K35c W5c13): drei Spalten, jede scrollt für sich, die Seite nicht */
 .as-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.as-geg{flex:1;min-width:220px;display:flex;align-items:center;gap:6px;font-size:15px}
+.as-kopf>button:not(.tm-chip){padding:5px 10px;font-size:14px}.as-kopf .schalter{gap:6px} /* nur die Knöpfe der Leiste, nicht die Chips der Statistik (Prüfung IK5) */ /* etwas schmaler: in der Kabine passen drei AUTO-Schalter und vier Knöpfe in eine Zeile (6.12.2026) */
+.as-geg{flex:1;min-width:150px; /* 150 statt 220: der Satz bricht lieber in sich um, als die Knöpfe in eine zweite Zeile zu schieben (Kabine, 6.12.2026) */display:flex;align-items:center;gap:6px;font-size:15px}
+@media (max-width:640px){.as-geg{flex-wrap:wrap;row-gap:2px}} /* Finanzen bei 390 px: Beträge wie „172,4 Mio €“ trennen sich nicht, die Zeile lief 8 px über (9.12.2026) */
 .schalter{display:inline-flex;align-items:center;gap:8px}
 .schalter i{width:32px;height:18px;border-radius:999px;background:var(--spur2);position:relative;border:2px solid var(--kante);flex:none}
 .schalter i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid var(--kante)}
 .schalter.an i{background:var(--good)}
 .schalter.an i::after{left:16px}
-.as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
+/* Scrollende Spalten halten versteckte, absolut gesetzte Teile (Auswahl hinter einem Regler .wahl-quelle, Text für Vorleser .sr) bei sich. Sonst ragen
+   sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
+.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.pk-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
 .as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px}
 .as-spalte h3 .schalter i{width:26px;height:15px}
@@ -485,6 +499,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-spalte h3:first-child{margin-top:0}
 .as-slots{display:grid;gap:4px}
 .as-slot:has(select){grid-template-columns:34px auto minmax(0,1fr)}
+.as-slot:has(select) .as-sp .as-n{white-space:normal;overflow-wrap:anywhere;line-height:1.15} /* neben der Rollenwahl ist die Zeile ohnehin zweizeilig: Name umbrechen statt „Joshua Kim…“ (10.12.2026) */
 .as-slot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;align-items:center;font-size:13px}
 .as-slot select{font-size:13px;padding:3px 4px;min-width:0}
 /* Startelf und Bank als Zeilen statt Auswahllisten (Testprotokoll T35.5) */
@@ -506,9 +521,9 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .fb{width:46px;height:34px;display:block}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{padding:4px 8px;font-size:13px;font-weight:700}
-@media (max-width:980px){.as-schirm{grid-template-columns:1fr;height:auto}.as-spalte{overflow:visible}}
+@media (max-width:980px){.as-schirm{grid-template-columns:minmax(0,1fr);height:auto}.as-spalte{overflow:visible}} /* minmax: T41.4; bleibt bei 980 px, sonst stapeln sich 981 bis 1000 px die Spalten in fester Höhe (Prüfung IK1) */
 /* Büro auf einem Bildschirm (K35c W5c13 Teil 2): zwei Spalten, jede scrollt für sich, die Seite nicht */
-.buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 146px);min-height:560px}
+.buero.bs{grid-template-columns:minmax(300px,350px) minmax(0,1fr);align-items:stretch;height:calc(100vh - 45px - var(--kopf-h,101px));min-height:480px}
 .bs-links,.bs-rechts{display:grid;gap:10px;align-content:start;overflow:auto;min-height:0;padding:2px 4px 6px 2px}
 .bs .oben{grid-template-columns:1fr;gap:10px}
 .bs .trainer{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-content:start;text-align:left;column-gap:12px;padding:8px 12px;min-width:0}
@@ -538,7 +553,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-quelle{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden}
 .wahl-feld{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;position:relative;max-width:100%;border-radius:10px;padding:2px}
 .wahl-feld button{min-height:30px;padding:2px 9px;border:2px solid var(--kante);border-radius:999px;background:#fff;font-weight:700;font-size:13px;box-shadow:none;white-space:nowrap}
-.wahl-feld .wahl-k[aria-pressed="true"]{background:var(--signal)}
+.wahl-feld .wahl-k[aria-pressed="true"]{background:var(--signal);color:var(--kante)} /* dunkle Schrift wie .go: das geerbte Grau hatte auf Gelb nur 4,1:1 (10.12.2026) */
 .wahl-feld .wahl-vor,.wahl-feld .wahl-nach,.wahl-feld .wahl-zurueck{padding:2px 7px}
 .wahl-feld .wahl-wert{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .wahl-regler:not(:has(.wahl-vor)) .wahl-wert{padding:2px 7px;min-height:26px}
@@ -556,6 +571,13 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-zahl>.rg-fwrap{flex:1;min-width:0}
 .rg-fader>.wahl-zahl{width:100%} /* steht, wo sonst .rg-fwrap steht (css/regler.css) */
 .wahl-mp{flex:none;width:30px;height:30px;padding:0;border:2px solid var(--kante);border-radius:50%;background:#fff;font-weight:900;box-shadow:none;line-height:1}
+/* Regler unter Geldfeldern (T41.5): Minimum und Maximum sichtbar, Griff wie beim Fader, nur kleiner */
+.wahl-schiene{display:flex;align-items:center;gap:8px;width:100%;max-width:440px;margin-top:4px;font-size:12px;color:var(--mist);font-variant-numeric:tabular-nums}
+.wahl-schiene input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:80px;height:28px;background:transparent;margin:0;padding:0;border:0;box-shadow:none}
+.wahl-schiene input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--spur),var(--rule));border:1px solid var(--rule)}
+.wahl-schiene input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:26px;margin-top:-11px;border-radius:4px;background:linear-gradient(180deg,#e9eee9 0 44%,#1d1400 44% 56%,#c9d1ca 56%);border:1px solid #0a1612;box-shadow:0 2px 4px rgba(0,0,0,.4);cursor:grab}
+.wahl-schiene input[type=range]:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wahl-schiene input[type=range]:disabled{opacity:.45}
 .ecke .rund{width:36px;height:36px;padding:3px;border:none;border-radius:50%;box-shadow:none;background:rgba(255,255,255,.75)}
 /* Spielersuche (K35c W5c10): Lupe im Kopf, Fenster mit Suchfeld, Filterknöpfen und Tabelle */
 .ecke .suchk{color:var(--kante);padding:6px}.ecke .suchk svg{width:100%;height:100%;display:block}
@@ -567,6 +589,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ps-tab tr.ps-du td{background:color-mix(in srgb,var(--signal) 18%,transparent)}
 .ps-n{background:none;border:0;box-shadow:none;padding:0;min-height:0;font-weight:800;color:var(--chalk);text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
+@media (min-width:1001px) and (max-width:1199px){.top{column-gap:12px}.ecke{display:grid;grid-template-columns:repeat(3,36px);gap:4px;align-self:center}.top>.go{font-size:18px;padding-left:12px;padding-right:12px}.stats{gap:12px}.stats b{font-size:21px}.top .cn{font-size:23px}} /* 1001–1199 px (125 % Zoom): die runden Knöpfe in zwei kurzen Reihen statt einer eigenen Zeile, der Kopf bleibt 101 px hoch (10.12.2026) */
 header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:#c22a2f;color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
 .bs .wand.mitbild .bks{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
@@ -591,9 +614,12 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .stab-kn{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .stab-k button{font-size:12px;padding:2px 8px}
 .stab-k.leer{background:#eef2f5;border-style:dashed;box-shadow:none}
+/* Niedrige Fenster (unter 680 px, etwa 1280 × 720 bei 115 %): Stab-Knöpfe in einer Reihe, Tabellenzeilen enger, Pokal-Listen dürfen kürzer werden (10.12.2026) */
+@media (min-width:1001px) and (max-height:680px){.stab-kn{flex-wrap:nowrap}.stab-k button{padding:2px 5px;font-size:11.5px}main .grid.wide td,main .grid.wide th{line-height:1.1}main .grid.wide table{font-size:13px}}
 .stab-k.fehlt{border-color:var(--bad)}
 .stab-mitte{grid-column:3/5;grid-row:2;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;background:linear-gradient(#e9f7ff,#fff);border:3px solid var(--kante);border-radius:16px;padding:10px}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
+@media (min-width:1001px) and (max-width:1200px){.stab-mitte{grid-template-columns:auto auto;justify-content:center;column-gap:12px;text-align:left;justify-items:start}.stab-mitte>:first-child{grid-row:1/span 3}} /* Wappen neben dem Text: die mittlere Reihe war 33 px höher als die anderen, die Seite rollte bei 1126 × 720 (10.12.2026) */
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
 /* Live-Spiel (K35d W5d13): Tempo als Symbole, Wechsel-Knopf, kleine Sprünge am Rand, Zeitstrahl, eine Zeile Ticker, Statistik als Balken, Kabinen-Szene */
@@ -659,8 +685,11 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .zg-neben small{color:var(--mist);font-weight:700}
 .zg-neben button{font-size:12px;padding:3px 8px}
+.sz-kopfzeile{align-items:center;gap:8px;justify-content:flex-start}.sz-kopfzeile button.klein{margin-left:auto} /* ⓘ direkt hinter „Saisonziel“ (Prüfung IQ1) */.sz-kopfzeile h2{margin:0}.sz-kopfzeile button.klein{font-size:13px;padding:4px 10px;min-height:0} /* Zurücktreten klein neben „Saisonziel“ (10.12.2026) */
+.bg-zeile{margin:10px 0 4px}.bg-knoepfe button{font-size:14px;padding:6px 10px} /* beide in einer Zeile */
 .zg-antw{display:grid;gap:8px;margin-top:12px} /* K35h W5i2: Antworten untereinander, Einverstanden oben */
 .zg-antw button{text-align:left;width:100%}
+.zg-antw .go{font-size:16px;padding:8px 14px;min-height:0} /* drei Antworten gleich groß, Einverstanden nur gelb (Test 5 N131 „riesiger Knopf“, N157 Antworten gleich; 10.12.2026) */
 .zg-folge{font-size:14px;color:var(--mist);font-weight:700;margin:6px 0 0}
 .zg-neben{display:block;border-top:1px solid var(--rule);padding-top:8px}
 .zg-neben ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
@@ -709,18 +738,30 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
-.zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
+.zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
-@media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card{overflow:visible}}
+/* 1001 bis 1100 px (auch 1280 px bei 115 %): Pokal-Kacheln in einer Reihe, Medien in drei Spalten; sonst rollten beide Seiten (10.12.2026) */
+@media (min-width:1001px) and (max-width:1100px){main>.kacheln:has(+ .pk-schirm){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1001px){.grid:has(> .zt-seite){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1001px){.med-schirm>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}.fans-schirm>.card{max-height:calc(100vh - 113px - var(--kopf-h,101px) - clamp(120px,calc(100vh - 459px - var(--kopf-h,101px)),170px));overflow:auto}.grid:has(> .zt-seite):not(:has(> .ifr-karte))>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}} /* Medien: lange Gerüchte rollen in der Karte (10.12.2026) */
+.zwei-schirm>.vs-spalte{overflow:auto;min-height:0;display:grid;gap:12px;align-content:start;padding:0 4px 6px 0}.vs-spalte>.card{margin:0}
+@media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card,.zwei-schirm>.vs-spalte{overflow:visible}}
+/* Pokal (9.12.2026): DFB-Pokal und Europapokal nebeneinander unter den Kacheln, jede Karte scrollt für sich; ohne Europapokal eine Karte über die ganze Breite */
+.pk-schirm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:14px;height:calc(100vh - 265px - var(--kopf-h,101px));min-height:300px}@media (min-width:1001px) and (max-height:680px){.pk-schirm{min-height:220px}}
+.pk-schirm>.card{overflow:auto;min-height:0;margin:0}
+/* Medien mit offenem Interview (9.12.2026): Kopfzeile mit „Interviews ausschalten“ rechts, die Gerüchteküche scrollt in ihrer Karte */
+.ifr-kopf{margin-bottom:4px}.ifr-kopf h3{margin:0}.ifr-kopf .ifr-aus{margin-left:auto;padding:4px 10px;font-size:13px}
+@media (min-width:1001px){.grid:has(>.ifr-karte)>.ger-karte{max-height:calc(100vh - 299px - var(--kopf-h,101px));overflow:auto;min-height:220px}}
+@media (max-width:1000px){.pk-schirm{grid-auto-flow:row;height:auto}.pk-schirm>.card{overflow:visible}}
 /* Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11): drei Spalten aus Karten, jede scrollt für sich */
-.nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
+.nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}
 .nw-sp{overflow:auto;min-height:0;display:grid;gap:10px;align-content:start}
 .nw-sp>.card{margin:0}
 .nw-sp table button{font-size:12px;padding:2px 8px}
 .nw-sp td{white-space:normal}
 @media (max-width:1000px){.nw-schirm{grid-template-columns:1fr;height:auto}.nw-sp{overflow:visible}}
 /* Stadion auf einem Bildschirm (K35c W5c13 Teil 10): Zeichnung und Ausbau links, Anlagen rechts */
-.st-schirm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.st-schirm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .st-bild{display:block;width:100%;max-height:230px;margin:0 auto 4px}
 .st-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .st-opts .opt{padding:6px 8px}
@@ -728,7 +769,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .st-anlagen .card{margin:0;box-shadow:none}
 @media (max-width:1000px){.st-schirm{grid-template-columns:1fr;height:auto}.st-opts{grid-template-columns:1fr}}
 /* Finanzen auf einem Bildschirm (K35c W5c13 Teil 9): Bilanz nebeneinander, Eintrittspreis, Konto und Kredit */
-.fi-schirm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.fi-schirm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .fi-bilanz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fi-bilanz h4{margin:0 0 4px;font-size:13px}
 .fi-bilanz table{font-size:13px}
@@ -737,7 +778,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .fi-schirm .as-spalte .card{margin:10px 0 0;padding:10px 12px;box-shadow:none}
 @media (max-width:1000px){.fi-schirm{grid-template-columns:1fr;height:auto}}
 /* Kader auf einem Bildschirm (K35c W5c13 Teil 8): Liste links, Karte rechts wie im Transfermarkt */
-.kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .kd-liste table{font-size:13px}
 .kd-liste th,.kd-liste td{padding:3px 5px}
 .kd-liste th{letter-spacing:0}
@@ -746,7 +787,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .as-wahl{display:flex;align-items:center;gap:6px}
 @media (max-width:1000px){.kd-schirm{grid-template-columns:1fr;height:auto}}
 /* Training auf einem Bildschirm (K35c W5c13 Teil 7): Vorlagen, sieben Tage mit Punkten, Testspiele und Lager */
-.tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .tg-vl .opts{gap:6px}
 .tg-vl .opt{padding:6px 10px}
 .tg-vl .opt span{font-size:12px}
@@ -760,14 +801,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tg-rechts .card h2{font-size:18px;margin:0 0 6px}
 @media (max-width:1000px){.tg-schirm{grid-template-columns:1fr;height:auto}}
 /* Kabine auf einem Bildschirm (K35c W5c13 Teil 6): links Stimmung und Bedienung, rechts die Spieler */
-.kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .kb-rgs{gap:2px}
 .kb-ans{display:flex;flex-wrap:wrap;gap:6px}
 .kb-ans button{font-size:13px;padding:4px 10px}
 .kb-spieler td{padding-top:3px;padding-bottom:3px}
 @media (max-width:1000px){.kb-schirm{grid-template-columns:1fr;height:auto}}
 /* Sponsoren auf einem Bildschirm (K35c W5c13 Teil 5): drei Spalten, links die Werbeflächen als Kacheln */
-.sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 256px);min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:340px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .sp-feld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sp-fl{position:relative;display:grid;gap:2px;align-content:start;justify-items:start;background:#fff;border:3px solid var(--kante);border-radius:12px;padding:6px 10px;box-shadow:0 3px 0 var(--kante);font-size:13px;min-width:0;min-height:112px}
 .sp-fl .ag-bild{position:absolute;top:6px;right:8px;width:38px;height:28px;padding:1px;border-width:2px;border-radius:6px}
@@ -776,6 +817,11 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .sp-fl button{font-size:12px;padding:2px 8px;margin-top:4px}
 .sp-fl.leer{background:#eef2f5;border-style:dashed;box-shadow:none}
 @media (max-width:1000px){.sp-schirm{grid-template-columns:1fr;height:auto}}
+@media (min-width:1001px){.sp-schirm.mit-angebot{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}} /* nur breit, darunter stapeln sich die Spalten wie sonst;  Angebote für die Brust links oben, die Spalte breiter für die Tabelle */
+.as-spalte .sp-wahl{box-shadow:none;border-width:2px;margin:0 0 12px;background:color-mix(in srgb,var(--signal) 14%,#fff)}
+.as-spalte .sp-wahl h3{margin-top:0}
+.sp-schirm .as-spalte:last-child td{white-space:normal}.sp-schirm .as-spalte:last-child td button{padding:5px 10px;font-size:14px} /* Kampagnen passen auch neben den Angeboten (Prüfung IQ2) */
+.as-spalte .sp-wahl{padding:10px 10px 4px}.as-spalte .vh-liste th,.as-spalte .vh-liste td{padding:6px 5px;white-space:nowrap}.as-spalte .vh-liste td:first-child{white-space:normal}.as-spalte .vh-liste button{padding:4px 10px;font-size:13px} /* Tabelle passt in die Spalte, „Verhandeln“ nicht abgeschnitten */
 /* Transfermarkt als Markt (K35d W5d9): Kopf, Filterknöpfe, Kartenraster, Akte */
 .tm-kopf{align-items:stretch}
 .tm-kz{display:inline-flex;align-items:center;gap:8px;background:var(--turf);border:2px solid var(--kante);border-radius:12px;padding:3px 12px 3px 8px;box-shadow:0 2px 0 var(--kante)}
@@ -800,7 +846,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tm-feld .tm-chip[aria-pressed="true"]{background:var(--signal);color:var(--chalk);text-shadow:none}
 .tm-suche{display:flex;gap:6px;align-items:center;margin-right:auto}
 .tm-suche input{border:2px solid var(--kante);border-radius:999px;padding:3px 12px;width:150px;min-height:28px;font:inherit;font-size:13px}
-.tm-seite{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px}
+.tm-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:350px}
 .tm-seite>.as-kopf,.tm-seite>.tm-filter{flex:none}
 .tm-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;min-height:0}
 .tm-markt-sp{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:0}
@@ -859,6 +905,36 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tr-karte .pk-verein,.kd-karte .pk-verein{grid-column:1/-1;justify-content:flex-start;text-align:left}
 .tr-karte .pk-verein>div,.kd-karte .pk-verein>div{justify-items:start}
 .tr-karte .grid.pk-oben,.tr-karte .grid,.kd-karte .grid.pk-oben,.kd-karte .grid{grid-template-columns:1fr}
+/* Spielerkarte als Fenster ab 1200 px: drei Spalten wie eine Pinnwand statt zwei Reihen. Bei 1280 × 720 war das Fenster fast 2000 px hoch (drei Bildschirme).
+   Die Reihenfolge im DOM bleibt (Tab-Folge, Tests), nur die Karten fließen in Spalten (10.12.2026) */
+@media (min-width:1001px){ /* ab 1001 statt 1200 px: bei 115 % war die Karte einspaltig 2108 px hoch */
+  .ovb:has(> .pkopf){width:min(1240px,100%);display:block;columns:3;column-gap:14px}
+  .ovb:has(> .pkopf)>.pkopf{column-span:all;margin-bottom:14px}
+  .ovb:has(> .pkopf)>.grid{display:contents}
+  .ovb:has(> .pkopf)>.grid>*{break-inside:avoid;margin:0 0 14px}}
+.pk-stat th,.pk-stat td{padding-left:5px;padding-right:5px}.pk-stat td:nth-child(2){max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovb .pk-stat{font-size:13px}.ovb .pk-stat th{letter-spacing:0}.ovb .pk-stat th,.ovb .pk-stat td{padding-left:4px;padding-right:4px}.ovb .pk-stat td:nth-child(2){max-width:7.5em} /* alle Spalten samt Pokal in der schmalen Spalte (10.12.2026) */
+@media (max-width:1199px){.ovb .pk-stat th,.ovb .pk-stat td{padding-left:2px;padding-right:2px}.ovb .pk-stat td:nth-child(2){max-width:5.5em}}@media (max-width:1099px){.ovb .pk-stat{font-size:12px}} /* drei Spalten auch bei 115 %: Statistik ohne Querrollen */
+.pk-klapp>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.sm-gruppen{columns:3 270px;column-gap:20px}.sm-gruppe{break-inside:avoid;display:flow-root;margin:0 0 10px}.sr-tab td{white-space:normal;vertical-align:top}.sr-tab td:first-child{white-space:nowrap} /* „Was die Rollen tun“: Text bricht um, rollte 125 px quer (10.12.2026) */
+.sm-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}.sm-kopf h4{margin:0}.sm-gruppe td{padding:2px 5px}.sm-gruppe td button{padding:2px 10px;font-size:13px}.sm-kopf button.klein{font-size:13px;padding:2px 10px;min-height:0}
+@media (min-width:1001px){.ovb.ovb:has(.sm-gruppen){width:min(1240px,100%)}} /* vereinslose Mitarbeiter nach Rollen in drei Spalten (10.12.2026) */
+@media (min-width:900px){.ovb:has(> .card #imp){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ovb:has(> .card #imp)>:not(.card){grid-column:1/-1}.ovb:has(> .card #imp)>.card:has(#exp){grid-row:span 2}.mn-karriere{max-height:max(150px,calc(100vh - 520px));overflow:auto}} /* die hohe Karte „Spielstand sichern“ über zwei Zeilen, sonst rutscht die Karriere darunter und das Menü rollt ab der 3. Saison (Prüfung IT3) */ /* Menü „Spielstand“: Karten nebeneinander, rollte bei 1280 × 720 69 px (10.12.2026) */
+.pk-los-zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px;align-items:start}.pk-los-zwei td{padding-top:2px;padding-bottom:2px;font-size:14px;line-height:1.35}
+@media (min-width:1001px){.ovb.ovb:has(.pk-los-zwei){width:min(1240px,100%)}}.ovb.ovb:has(.pk-los-zwei),.ovb.ovb:has(.wb-raster),.ovb.ovb:has(.lz-ber-g:nth-child(5)){margin-top:0} /* lange Ereignisse ohne Abstand oben */ /* Pokal-Auslosung mit 32 Paarungen in zwei Spalten (10.12.2026) */
+@media (min-width:1001px){.ovb.ovb:has(> .sb-titel){width:min(1240px,100%)}} /* Saisonbilanz breit: die Liga-Zeilen brechen seltener um (10.12.2026) */
+.ovb:has(> .sb-titel){gap:8px}.ovb:has(> .sb-titel)>p{margin:0}
+.wb-raster{columns:2 480px;column-gap:22px}.wb-raster>.wb-flaeche{break-inside:avoid;display:flow-root} /* Spalten statt Raster: bei drei Flächen keine Lücke neben dem Stadionnamen (10.12.2026) */
+.wb-raster .vh-liste th,.wb-raster .vh-liste td{padding:3px 5px;white-space:nowrap}.wb-raster .vh-liste td:first-child{white-space:normal}.wb-raster .vh-liste button{padding:3px 10px;font-size:13px}.wb-raster h4{margin:8px 0 2px}
+@media (min-width:1001px){.ovb.ovb:has(.wb-raster>.wb-flaeche+.wb-flaeche){width:min(1240px,100%)}}.wb-raster:not(:has(>.wb-flaeche+.wb-flaeche)){columns:auto} /* nur eine Fläche: schmales Fenster ohne leere rechte Hälfte (Prüfung IS) */ /* Werbeangebote: Flächen nebeneinander (10.12.2026) */
+/* Einstellungen ab 1200 px in drei Spalten statt elf Karten untereinander (bei 1280 × 720 vorher 3077 px hoch, 10.12.2026) */
+@media (min-width:1001px){
+  .ovb:has(> .einst-kopf){width:min(1240px,100%);display:block;columns:3;column-gap:14px}
+  .ovb:has(> .einst-kopf)>.einst-kopf{column-span:all;margin-bottom:14px}
+  .ovb:has(> .einst-kopf)>*{break-inside:avoid;margin:0 0 14px}
+  .ovb:has(> .einst-kopf)>.lz-karte{column-span:all} /* Lernstufen-Tabelle als letzte Karte über alle Spalten: kein Querrollen (IR2), und das Aufklappen ordnet die Spalten darüber nicht um (IS4) */
+  .ovb:has(> .einst-kopf) label.pick:has(> b + .dim){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:8px}
+  .ovb:has(> .einst-kopf) label.pick:has(> b + .dim)>input{grid-row:1/3;margin-top:3px}
+  .ovb:has(> .einst-kopf) label.pick:has(> b + .dim)>.dim{grid-column:2}} /* Neue Regeln: Name über dem Text statt einer schmalen Namensspalte */.pk-klapp[open]>summary{margin-bottom:8px} /* Verleihen zugeklappt: braucht man selten (10.12.2026) */
 .tr-karte .pk-name h2,.kd-karte .pk-name h2{font-size:24px;white-space:normal;overflow:visible} /* langer Name bricht um (K35d N72) */
 .kd-liste tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}
 .tr-leer{display:grid;place-content:center;text-align:center;height:100%;min-height:200px}
@@ -876,6 +952,9 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */
 .ag-kopf{display:flex;gap:14px;align-items:center}
 .ag-kopf small{color:var(--mist);font-weight:800;font-size:13px}
+/* Aktion erforderlich (W5i7): dringende Fenster mit rotem Rahmen und Marke, nie nur Farbe */
+.ovb:has(> .ev-dringend){border-color:var(--bad);box-shadow:0 6px 0 var(--bad)}
+.ag-kopf .ev-marke{display:inline-block;color:#fff;background:var(--bad);border-radius:6px;padding:1px 8px;font-size:13px}
 .ag-kopf h2{margin:2px 0 0}
 .ag-kopf .gs,.ag-bild{background:var(--turf2);border:3px solid var(--kante);border-radius:14px;flex:none}
 .ag-bild{width:84px;height:84px;display:grid;place-items:center;padding:6px}
@@ -949,6 +1028,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ein-gross{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px}
 .ein-gross b{font-family:var(--f-disp);font-size:20px}
 .ein-gross small{font-size:14px;color:var(--mist);font-weight:600;line-height:1.35}
+.gs-themen .ein-gross{padding:10px 12px}.gs-themen .ein-gross b{font-size:17px;line-height:1.2}.gs-themen .ein-gross small{font-size:13px;line-height:1.3} /* Gesprächsthemen: Titel in höchstens zwei Zeilen, das Fenster passt bei 1280 × 720 (10.12.2026) */
 .ein-nav{justify-content:flex-end;margin-top:18px}
 /* Zeitung als Zeitung (K35d N52): Zeitungspapier mit Korn und Knick, Fraktur-Titel, Ausgabezeile, Dachzeile, Pressefoto im Druckraster, Blocksatz in Spalten */
 .zeitung{position:relative;background-color:#f3eee0;background-image:linear-gradient(90deg,rgba(60,50,30,.035) 1px,transparent 1px),linear-gradient(rgba(60,50,30,.03) 1px,transparent 1px),linear-gradient(180deg,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%);background-size:3px 3px,3px 3px,100% 100%;
@@ -977,10 +1057,25 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zt-seite .zt-titel{font-size:24px}
 .zt-meldung{break-inside:avoid;margin:0 0 8px;font-size:14px;line-height:1.35;font-weight:700;text-align:left}
 .zt-meldung small{display:block;font-weight:400;font-style:italic;font-size:11px;color:#555}
+/* Medien (6.12.2026): Interview am Spielfeldrand über die ganze Breite mit den Antworten nebeneinander, Exklusivinterviews in einer Zeile */
+.grid>.ifr-karte{grid-column:1/-1}
+/* Bildknöpfe in der Kopfzeile (Mannschaft): kompakter als in einer eigenen Reihe */
+.as-kopf .bkn-reihe{margin:0;gap:6px}
+.as-kopf .bkn{min-width:62px;padding:2px 8px 1px;font-size:12px;gap:0}
+.as-kopf .bkn-bild{font-size:18px}
+.ifr-karte .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+/* Pressekonferenz: Antworten nebeneinander, Knopf jeweils unten; untereinander rollte das Fenster bei 1280×720 um 80 px (10.12.2026) */
+/* Lizenzkarte: neue Bereiche nach Ansicht in Spalten (10.12.2026) */
+.lz-ber{columns:5 190px;column-gap:12px;margin:6px 0}.lz-ber-g{break-inside:avoid;display:flow-root;margin:0 0 8px;padding:5px 10px 3px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.lz-ber-k{display:flex;align-items:center;justify-content:space-between;gap:8px}.lz-ber-k h4{margin:0}.lz-ber ul{margin:4px 0 2px;padding-left:18px}.lz-ber li{margin:0;line-height:1.3;font-size:15px}@media (min-width:900px){.lzkarte:has(.lz-ber)>.lz-gehalt{float:right;margin:0 0 0 16px}}.lz-fuss{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.lz-fuss>p{flex:1 1 360px;margin:0}.lz-fuss>.zg-knoepfe{margin:0 0 0 auto}.lzkarte:has(.lz-ber)>p{margin:4px 0}
+@media (min-width:1001px){.ovb.ovb:has(.lz-ber-g:nth-child(5)){width:min(1240px,100%)}}
+.pk-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.pk-opts>.card{display:flex;flex-direction:column;margin:0}.pk-opts>.card>p{margin:0 0 6px}.pk-opts>.card>button{margin-top:auto;align-self:flex-start}
+.exkl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.zt-unter{margin:-4px 0 10px;font-style:italic;font-size:14px;color:#444} /* Anlass unter der Schlagzeile (6.12.2026) */
 .zt-lauf .zt-spalten{column-count:1}
 @media (max-width:700px){.zt-lauf{grid-template-columns:1fr}.zt-spalten{column-count:1}}
 /* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
-.st-seite{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px}
+.st-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:350px}
 .st-seite>.as-kopf{flex:none}
 .st-seite .st-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0;height:auto}
 .st-links{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;align-content:start}
@@ -1130,7 +1225,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @keyframes szEin{from{opacity:0}to{opacity:1}}
 @keyframes szZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes szSchwenk{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
-.sz-kopf-rahmen{height:170px;border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
+.sz-kopf-rahmen{height:clamp(120px,calc(100vh - 459px - var(--kopf-h,101px)),170px); /* bei 720 px Höhe 160, sonst scrollt Fans (6.12.2026) */border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#0b1a2e}
 .sz-kopf{display:block;width:100%;height:100%}
 .lv-kab-raum:has(.lv-kab-pan){overflow:hidden;container-type:inline-size}
 .lv-kab-raum svg.lv-kab-pan{width:100%;min-width:690px;height:auto;max-width:none;animation:szSchwenkK 9s ease-in-out both}
@@ -1152,17 +1247,39 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ka-titel{background:#fffbe0;border:2px solid var(--kante,#23314a);border-radius:12px;padding:4px 10px;font-weight:700}
 .ka-station{display:flex;gap:6px;align-items:center}
 .ka-zuhause svg{max-height:200px;width:100%}
+@media (min-width:900px){.ka-mitte{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:20px;align-items:center}}
 
 /* 💡 Hinweise neben „Weiter“ statt Nachfrage-Fenster (K35g W5g4) */
 header .hinweise{position:relative;width:38px;height:38px;padding:0;margin-left:8px;border:none;border-radius:50%;box-shadow:none;background:rgba(255,255,255,.8);font-size:20px;align-self:center}
 header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--signal);color:var(--kante);font-size:12px;font-weight:800;line-height:18px}
 /* Kein Scrollbalken ohne Grund (K35g W5g8, Lauf 40: fast jede Ansicht 26–35 px zu hoch): unten 12 statt 48 px, die Meldungen schweben ohnehin über dem Inhalt */
 @media (min-width:700px){body{padding-bottom:12px}}
+/* Schmales Fenster (Lauf 41 T41.4): einspaltige Bildschirme mit minmax(0,1fr) statt 1fr, sonst wächst die Spalte auf die Breite ihres breitesten Inhalts
+   (Kader +254 px, Kabine +459, Statistik +75 bei 390 px). Die Spalten scrollen dann selbst waagerecht, die Seite nicht (6.12.2026, popolupo) */
+@media (max-width:1000px){.buero.bs,.zwei-schirm,.nw-schirm,.st-schirm,.fi-schirm,.kd-schirm,.tg-schirm,.kb-schirm,.sp-schirm,.tm-schirm,.st-seite .sa-schirm,.st-seite .st-schirm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.kd-liste{overflow-x:auto}.kd-karte{overflow-x:hidden}} /* die breite Kaderliste rollt in ihrem Kasten, nicht die Seite (T41.4) */
+/* Pokal- und Europapokalrunden zum Aufklappen, Spiele in zwei Spalten mit fester Ergebnisspalte (6.12.2026, popolupo) */
+.rd-runde{margin-top:10px;border:2px solid var(--rule);border-radius:12px;padding:6px 10px;background:var(--turf)}
+.rd-runde>summary{font-size:15px;padding:3px 0}
+.rd-runde>summary .dim{font-weight:400;font-size:13px}
+.rd-spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:18px;margin-top:6px}
+.rd-sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto) minmax(0,1fr);align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);font-size:13px}
+.rd-sp .rd-h,.rd-sp .rd-a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-sp .rd-h{text-align:right}
+.rd-sp .rd-e{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rd-sp .rd-e small{color:var(--mist)}
+.rd-sp.me{background:color-mix(in srgb,var(--amber) 13%,transparent);border-radius:6px}
+.rd-sp.mit-tag{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(104px,auto) minmax(0,1fr)}
+.rd-sp .rd-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-sp .rd-t{color:var(--mist)}
+.rd-spiele:has(.mit-tag){grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))} /* mit Datum zwei statt drei Spalten, sonst „FC Bayern Mü…“ */
+@media (max-width:640px){.vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:6px 4px;white-space:normal}.vh-tab td.vh-ford{white-space:nowrap}.vh-liste button{padding:4px 8px;font-size:13px}.opts:has(>.vh-liste){overflow-x:auto}} /* Verhandlung in der Post: bei 390 px liefen 12 px über (6.12.2026) */
 
 /* Verhandlung (K35i): Gesicht links, Tabelle Angebot gegen Forderung rechts, Knöpfe unten */
 .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
 .vh-person{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:170px}
 .vh-person .gs,.vh-person .vh-bild{border-radius:14px;background:#eef3f8;border:2px solid var(--rule)}
+.vh-gesicht{display:block;line-height:0} /* Hülle zum Austauschen des Gesichts (IL6): ohne Lücke unter dem Bild */
 .vh-satz{font-size:17px;font-style:italic;margin:0 0 10px;min-height:1.5em}
 .vh-tab,.vh-liste{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .vh-tab th,.vh-tab td,.vh-liste th,.vh-liste td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
@@ -1239,6 +1356,20 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-rahmen .lv-kab-raum{max-width:520px;margin:0 auto 6px}
 .lv-rahmen .lv-hz h3,.lv-rahmen .lv-hz h4{margin:0 0 4px}
 .lv-inhalt:empty{min-height:0}
+/* Live-Fenster mit fester Höhe (Usability 10.12.2026): Bei 1280 × 720 wuchs das Fenster mit dem Reiter (652 bis 895 px) und rollte bei Konferenz (+215), Wechsel (+22) und Halbzeit (+15).
+   Jetzt bleibt es gleich groß wie jeder Dialog (K35j §2), Tafel, Reiter und Steuerleiste stehen fest, nur der Inhalt rollt, wenn er nicht passt (Pokaltag mit 31 anderen Spielen). */
+.lv-rahmen{min-height:0;gap:4px}
+.lv-rahmen>:not(#lv-inhalt):not(#lv-pause){flex:none} /* Kopf, Reiter, Meldung und Steuerleiste werden nie gequetscht (Prüfung IO1) */
+@media (min-width:561px) and (min-height:560px){ /* feste Höhe nur, wenn Platz ist; darunter wächst das Fenster mit und .ov rollt wie früher (Prüfung IO1: Schützenliste sonst 0 px hoch bei 130 % Spielgröße) */
+  .ovb:has(> .lv-rahmen){height:min(calc(100vh - 40px),820px);grid-template-rows:minmax(0,1fr);overflow:auto}
+  .lv-rahmen>#lv-inhalt,.lv-rahmen>#lv-pause:not(:empty){flex:1 1 0;min-height:180px;overflow:auto}}
+@media (min-width:700px){.lv-rahmen .lv-reihe{display:block;columns:2;column-gap:28px}.lv-rahmen .lv-reihe li{break-inside:avoid;margin-bottom:3px}} /* elf Schützen in zwei Spalten: passt bei 1280 × 720 ohne Rollen */
+.lv-rahmen>#lv-inhalt:empty{flex:0 0 0;min-height:0}
+.lv-rahmen>#lv-pause:empty{display:none}
+.lv-rahmen>.lv-meldung:empty{min-height:0} /* der Platz für die Meldung hielt die Steuerleiste ruhig; die steht jetzt ohnehin fest */
+.lv-rahmen .lv-kopf h2{font-size:22px}.lv-rahmen .lv-kopf .clock{font-size:24px} /* elf Spieler und die Bank passen im Reiter Wechsel ohne Rollen, auch mit Meldung in der Halbzeit */
+.lv-rahmen .lv-alle .tick{max-height:none;overflow:visible} /* nur der Inhalt rollt, nicht zwei Leisten ineinander */
+.lv-rahmen #lv-inhalt .card>h4{margin:6px 0 2px}.lv-rahmen #lv-inhalt .card>h4:first-child{margin-top:0}.lv-rahmen .others.lv-konf{margin-bottom:4px} /* Konferenz am Ligatag mit drei Ligen ohne Rollen (vorher +68 px) */
 
 /* Post (Test 5 N154): ungelesen fett mit Punkt, Art als Symbol statt Farbstrich */
 .news .nw-z{border-left-color:var(--rule)}
@@ -1316,3 +1447,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .gi-wort.sicher{background:#e3f3e9;color:var(--good)}.gi-wort.vermutlich{background:#fff4d6;color:#7a5600}.gi-wort.offen{background:#fde8e6;color:var(--bad)}
 .gi-bes{grid-column:1/-1}.gi-bes p{margin:0 0 0 8px;align-self:center}
 .vt-liste{margin:4px 0 8px;padding-left:18px}.vt-liste li{margin:2px 0}
+/* Windows „Animationen anzeigen: aus“: alle übrigen Bewegungen kurz und einmalig, auch die ohne eigene Regel (10.12.2026). Kein Skript wartet auf animationend oder transitionend. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Windows-Kontrastmodus: Gewähltes und Markiertes zeigt sich sonst nur über die Hintergrundfarbe, die Windows überschreibt. Hier ein Rahmen in der Systemfarbe (10.12.2026) */
+@media (forced-colors:active){[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]{outline:3px solid Highlight;outline-offset:1px}tr.me>td{border-top:2px solid Highlight;border-bottom:2px solid Highlight}tr.click:focus-visible,.erkl-i:focus-visible{outline:3px solid Highlight}.lz-i.ok{outline:2px solid Highlight}}

@@ -50,7 +50,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    await pg.click('button:text-is("Schützen")');const el=await pg.$$('.ovb .schuetzen select');if(el.length){const v=await el[0].evaluate(x=>x.options[1]&&x.options[1].value);if(v)await el[0].selectOption(v);}else note(tag,'Schützen: keine Auswahl im Fenster');await closeModal(); /* Schützen als Fenster seit K35c W5c13 (Prüfung HO7) */
    const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Aufstellung: '+sc);actlog.push(tag+' Taktik geändert (System, Stil, Rolle, Einstellung, Schütze)');}
  if(yr===2026&&wk===2&&once(K+'verein')){await tabClick('Training & Jugend');await pg.click('.opt:has(b:text-is("Aufbau"))');await tabClick('Nachwuchs');await pg.click('.opt:has(b:text-is("Stufe 4"))'); /* Jugendarbeit auf der Seite Nachwuchs seit W5h3 */ 
-   await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio leihen")');
+   await tabClick('Finanzen');await pg.fill('#price','38');await pg.locator('#price').dispatchEvent('change');await pg.click('button:text-is("+5 Mio € leihen")');
    await tabClick('Stadion');await pg.click('button[data-bau="cap"]');{const j=await pg.$('#ba-ja:not([disabled])');if(j)await j.click();else note(tag,'Bauantrag Tribüne ohne „Bauen lassen“');await closeModal();} /* Bau nur über den Bauantrag (K35d N73) */
    actlog.push(tag+' Training hart, Jugend 4, Preis 38, Kredit, Tribüne');
    // Zweite Mannschaft (K08 §5.6, U9d): Budget, ein Jugendspieler in die Zweite, Spielerkarte eines Amateurs, Aufrücken
@@ -175,7 +175,7 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
     pokal:S.summary.cup!=null?tn(S.summary.cup):'-',torjaeger:S.summary.ts,toreProSpiel:+(R.reduce((a,r)=>a+r[2]+r[3],0)/R.length).toFixed(2),heimsieg:+(R.filter(r=>r[2]>r[3]).length/R.length).toFixed(2),remis:+(R.filter(r=>r[2]===r[3]).length/R.length).toFixed(2),
     niveauBL:+(lv.reduce((a,b)=>a+b,0)/18).toFixed(1)+' ('+Math.min(...lv).toFixed(1)+'–'+Math.max(...lv).toFixed(1)+')',vereinslose:S.pl.filter(p=>p.team===-1).length,spieler:S.pl.length,kader:my.length,
     konto:fmt(me.cash),kredit:fmt(S.loan),zuschauer:avgAtt()+' / '+me.cap,bilanz:Object.fromEntries(Object.entries(S.fin).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,fmt(v)]))};}));
-   const j=await pg.$('.ovb button.go:text-is("Jobangebote ansehen")');if(j){await j.click();continue;}await pg.click('.ovb button.go:text-is("Weiter in die Sommerpause")');continue;}
+   const j=await pg.$('.ovb button.go:text-is("Jobangebote ansehen ▶")');if(j){await j.click();continue;}await pg.click('.ovb button.go:text-is("Weiter in die Sommerpause ▶")');continue;} // ▶ nach K35e R1 (10.12.2026)
    if(await pg.$('#ev-spaeter, #ev-ok, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go')){await pg.click('#ev-spaeter, #ev-ok, #ov .ev-dlg[data-ev=\"zielgespraech\"] .zg button.go');await pg.evaluate(()=>{if(S&&S.tour)tourEnde();}); /* die Tour startet nach dem ersten Zielgespräch von selbst (W5i5) */continue;} /* erstes Zielgespräch ohne „Später“ (W5g2): Einverstanden */ /* Ereignis (K35c W5c5): später in der Post */
   note(tag,'Unbekanntes Fenster: '+ov.slice(0,80));await pg.evaluate(()=>closeOv());break;}
  const s=await pg.evaluate(()=>({tag:S.tag,start:S.plan.start,season:S.season,sp:sommerSprung()||S.phase==='end'||myT().urlaub>0||!!myT().urlaubFertig}));

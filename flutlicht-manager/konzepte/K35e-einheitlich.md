@@ -79,7 +79,7 @@ Stand 4.12.2026, Claude. Grundlage: Rückmeldung des Nutzers vom 4.12. und ein M
 | Paket | Inhalt | Priorität |
 |---|---|---|
 | W5e1 Hauptknopf überall unten rechts | R1, alle Fenster (Angebot, Bauantrag, Vorstand, Post, Hauptquest, Präsident) | 1 |
-| W5e2 Bedienelemente | R4: Auswahllisten und Zahlenfelder durch Knöpfe und Regler ersetzen, Vorschlag gestrichelt, geändert mit Punkt | 1 |
+| W5e2 Bedienelemente | R4: Auswahllisten und Zahlenfelder durch Knöpfe und Regler ersetzen, Vorschlag gestrichelt, geändert mit Punkt. Nachtrag 10.12. (popolupo, T41.5): Geldfelder mit `data-spanne` bekommen einen Schieberegler unter „− Wert +“, mit sichtbarem Minimum und Maximum. Die Spanne kommt aus dem Vorschlag (`spanneUm`), das Zahlenfeld bleibt die Quelle. | 1 |
 | W5e3 „Weiter“ statt „Tag beenden“ | R6 | 1 |
 | W5e4 Erste Lizenz grau | R10, Fanartikel als Bereich | 1 |
 | W5e5 Kopf | R9, Kachel „Tabelle“ richtig beschriften | 1 |
@@ -112,3 +112,18 @@ Alle Pakete W5e1 bis W5e8 sind gebaut, Commits 3728480 bis 7a782bc auf `mitarbei
 - **R7:** Das offene Zielgespräch zeigt das Ziel weiter ausführlich, auch wenn es in der Post steht. Es ist das Gespräch mit dem Vorstand selbst.
 - **R3:** Einheitlich ist bisher nur das Umbruchverbot zwischen Zahl und Einheit (`fmt`). „Reiner Text ohne Rahmen, rechtsbündig“ für alle Fakten ist noch nicht durchgesehen.
 - **Tests:** Node-Tests sind nicht gelaufen. Bitte `_design-audit.js` laufen lassen. Für R1 sollte es jetzt in allen gemessenen Fenstern den Hauptknopf rechts finden.
+
+## 8. Nachtrag 10.12.2026 (popolupo)
+
+- **R1, automatisch geprüft:** Ein Messskript öffnet jedes Ereignis einer ganzen Saison (FCB und RWE) und dazu die wichtigsten Fenster:
+  - Spielerkarte eigen und fremd, Gespräch, Einstellungen, Menü und Stab-Markt;
+  - Rücktritt, Neues Spiel, Karriere-Abschluss, Lizenz, Bauantrag und Zuhause;
+  - Vorbericht, Saisonbilanz und Jobangebote.
+
+  Es meldet jeden Hauptknopf (`.go`), hinter dem noch ein Knopf steht oder der nicht rechts sitzt.
+  - **Ergebnis:** Nach den Änderungen vom 10.12. sitzt der Hauptknopf überall rechts.
+  - **Geändert:** „Doch nicht“ statt „Abbrechen“ bei Laden, Neuem Spiel und Rücktritt. „Laden und ersetzen“ ist jetzt der gelbe Hauptknopf. In der Saisonbilanz steht „Später“ links. Im Vorbericht ist die Reihe rechtsbündig.
+  - **Ausnahme mit Absicht:** Im Zielgespräch stehen die Antworten als Liste untereinander, die Zusage oben. Das ist eine Antwortwahl und keine Knopfreihe.
+- **Kopf:** Er bleibt bei 1280 px einzeilig. Der Vereinsblock bricht zuerst seine Unterzeile um. Vorher rutschten bei FCB, BMG und B04 die Symbole rechts oben in eine zweite Zeile, sobald der 💡-Knopf da war. Dann rollten alle Ansichten.
+- **R4:** Einen Vorschlag haben jetzt auch die Vertragslaufzeit (`vtLaufzeitVorschlag`) und die Felder in js/vertraege.js, nicht nur Rollen, Kapitän und Eintrittspreis.
+- **Barrierefreiheit:** Kein Knopf, Kästchen, Regler und keine Liste ohne Namen gefunden. Geprüft in allen 22 Ansichten sowie in Spielerkarte, Gespräch, Einstellungen, Menü, Stab-Markt und Lizenz.

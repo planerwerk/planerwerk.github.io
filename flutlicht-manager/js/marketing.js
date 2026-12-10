@@ -44,7 +44,7 @@ function marketingTag(d){if(!S.fired&&wochentag(d)===RK.wochenTag)onlineShopWoch
 // merchFaktor als Einnahme „Fanartikel online“, unabhängig von den Zuschauern. Nur dein Verein (Computer-Vereine investieren noch nicht), kein Zufall, ohne Automatik.
 const onlineKosten=()=>Math.round(RMK.online.kosten*(RMK.ligaFaktor[myT().lg]||RMK.ligaFaktor[3])/1000)*1000;
 const onlineErloes=t=>Math.round((t.fans||0)*RMK.online.jeFan*merchFaktor(t));
-function onlineShopEroeffnen(){if(!darf('marketing'))return;const t=myT();if(t.online){toast('Der Online-Shop läuft schon.');return;}const k=onlineKosten();if(t.cash<k){toast('Dafür reicht das Geld nicht.');return;}
+function onlineShopEroeffnen(){if(!darf('marketing'))return;const t=myT();if(t.online){toast('Der Online-Shop läuft schon.');return;}const k=onlineKosten();if(t.cash<k){toast('Dafür reicht dein Kontostand nicht.');return;}
   t.online=1;money('Marketing: Online-Shop',-k);news(`Online-Shop eröffnet (${fmt(k)}). Ab jetzt verkauft der Verein Fanartikel auch im Netz.`,'good');save();render();}
 function onlineShopWoche(){const t=myT();if(!t||!t.online)return;const g=onlineErloes(t);if(g>0)money('Fanartikel online',g);}
 // Faktor auf den Fanartikel-Erlös im Heimspiel (ablauf.js heimspielEinnahmen)

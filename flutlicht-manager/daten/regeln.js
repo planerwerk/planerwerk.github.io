@@ -42,7 +42,7 @@ const REGELN={
   klang:{                            // Klang (K41, W5f), je Gerät im Browser, nicht im Spielstand; erzeugt in js/klang.js
     schluessel:'flutlicht-klang',
     an:true,laut:0.4,                // Voreinstellung: Ton an, leise (K41 §6)
-    pegel:{klick:0.15,brief:0.25,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4,musik:0.22}, // Anteil an der Lautstärke je Klang; musik: Titelmusik auf dem Startbildschirm (W5c9, vorläufig)
+    pegel:{klick:0.15,brief:0.25,termin:0.25,alarm:0.35,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4,musik:0.22}, // Anteil an der Lautstärke je Klang; musik: Titelmusik auf dem Startbildschirm (W5c9, vorläufig)
     // Stadionatmosphäre (W5f2, vorläufig): pegel Anteil an der Lautstärke bei Stärke 1, weich Zeitkonstante in Sekunden. Stärke: grund plus groesse mal Wurzel aus
     // Plätzen durch voll (höchstens 1), mal rueckstand, wenn die Heimelf mit 2 oder mehr zurückliegt; dazu schluss ab Minute schlussAb bei knappem Stand
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.
@@ -939,12 +939,12 @@ const REGELN={
     belastung:{jeMinuten:45,urlaub:4,ab:50,erholung:0.004,risiko:0.01}},
   // Trainerstab (K16 §11, Welle 2): Rollen, Wirkungen, Gehälter, Start nach Ansehen. Gehälter sind Spielwerte (K16 §12 Nr. 5).
   stab:{frauen:30, /* W5d14 (Prüfung IC2): so viele Prozent der neuen Stabsleute sind Frauen, fest über hash32, ohne Spielzufall */rollen:{co:{name:'Co-Trainer',nameW:'Co-Trainerin',plaetze:2,pflicht:true,gehalt:1,text:'Automatik, Lernen, Umschulung, Vertrautheit, Einzeltrainingsplätze, Einschätzungen'},
-      torwart:{name:'Torwarttrainer',nameW:'Torwarttrainerin',plaetze:1,gehalt:0.5,text:'Entwicklung und Lernen der Torhüter'},athletik:{name:'Athletiktrainer',nameW:'Athletiktrainerin',plaetze:1,gehalt:0.6,text:'weniger Trainingsverletzungen, mehr Kondition'},
-      arzt:{name:'Mannschaftsarzt',nameW:'Mannschaftsärztin',plaetze:1,gehalt:0.6,text:'Diagnosen (mit K10)'},physio:{name:'Physiotherapeut',nameW:'Physiotherapeutin',plaetze:2,gehalt:0.4,text:'kürzere Ausfallzeiten'},
+      torwart:{name:'Torwarttrainer',nameW:'Torwarttrainerin',plaetze:1,gehalt:0.5,text:'Entwicklung und Lernen der Torwarte'},athletik:{name:'Athletiktrainer',nameW:'Athletiktrainerin',plaetze:1,gehalt:0.6,text:'weniger Trainingsverletzungen, mehr Kondition'},
+      arzt:{name:'Mannschaftsarzt',nameW:'Mannschaftsärztin',plaetze:1,gehalt:0.6,text:'genauere Diagnosen und Ausfallzeiten'},physio:{name:'Physiotherapeut',nameW:'Physiotherapeutin',plaetze:2,gehalt:0.4,text:'kürzere Ausfallzeiten'},
       video:{name:'Videoanalyst',nameW:'Videoanalystin',plaetze:1,gehalt:0.5,text:'Spielvorbereitung wirkt doppelt (ab Qualität 10)'},standard:{name:'Standardtrainer',nameW:'Standardtrainerin',plaetze:1,gehalt:0.4,text:'Standard-Einheiten wirken stärker'},
       psycho:{name:'Sportpsychologe',nameW:'Sportpsychologin',plaetze:1,gehalt:0.5,text:'Selbstvertrauen erholt sich schneller, Nervenschwache leiden weniger'},
-      jugend:{name:'Jugendtrainer',nameW:'Jugendtrainerin',plaetze:2,gehalt:0.35,text:'hebt das Talent der Jahrgänge und das Tempo der Entwicklung im Jugendkader (K08)'},
-      scout:{name:'Scout',nameW:'Scoutin',plaetze:4,gehalt:0.35,text:'beobachtet Spieler und sucht Kandidaten (K18): schmalere Spannen, weniger Fehlkäufe. Im eigenen Gebiet (Inland, Jugend oder Ausland) lernt er schneller, außerhalb langsamer'}},
+      jugend:{name:'Jugendtrainer',nameW:'Jugendtrainerin',plaetze:2,gehalt:0.35,text:'hebt das Talent der Jahrgänge und das Tempo der Entwicklung im Jugendkader'},
+      scout:{name:'Scout',nameW:'Scoutin',plaetze:4,gehalt:0.35,text:'beobachtet Spieler und sucht Kandidaten: schmalere Spannen, weniger Fehlkäufe. Im eigenen Gebiet (Inland, Jugend oder Ausland) lernt er schneller, außerhalb langsamer'}},
     wirkung:{co:[0.85,0.015],coPlaetze:{basis:3,jeQualitaet:0.2,max:10},athletik:{risiko:-0.01,kondition:0.005},torwart:[0.85,0.015],physio:{ausfall:-0.01,max:0.25},
       video:{ab:10,bonus:1},standard:0.015,psycho:{erholung:0.05,nervenschwach:-0.025}},
     ohne:3,gehalt:{basis:{1:300000,2:120000,3:50000},steigung:0.15,runden:5000},
@@ -1356,7 +1356,7 @@ const REGELN={
       zielgespraech:{ab:1,name:'Zielgespräch mit dem Vorstand',tab:'vorstand'}, // K28 §5.2, U12e: ohne Automatik, ohne Entscheidung gilt der Vorschlag
       ereignisse:{ab:1,name:'Entscheidungen in Ereigniskarten',tab:'buero',auto:1,wer:'der Co-Trainer',tut:'wählt bei jeder Karte die vorsichtige Voreinstellung'}, // K30 §5.5, U12d
       statistik:{ab:1,name:'Statistik und Historie',tab:'statistik'}, // K34 §5.9, U13 (steuert nichts, darum ohne Automatik)
-      stimmung:{ab:1,name:'Stimmung und Kabine ansehen',tab:'kabine'},
+      stimmung:{ab:1,name:'Stimmung der Mannschaft ansehen',tab:'kabine'}, /* die Kachel heißt seit W5i10 „Mannschaft“ */
       stil:{ab:2,name:'Spielstil',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'wählt den Stil gegen jeden Gegner neu'},
       zurufe:{ab:2,name:'Zurufe und Halbzeitansprache',tab:'buero'},
       vorlage:{ab:1,name:'Trainingsvorlage',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant das Training nach dem Abstand zum Spiel'},
@@ -1369,7 +1369,7 @@ const REGELN={
       einstellung:{ab:3,name:'Einstellung zum Spiel und Einsatz',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'ruft in wichtigen Spielen das „Spiel der Saison“ aus, sonst normal'},
       rollen:{ab:3,name:'Rollen am Platz',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'lässt die Standardrollen der Grundordnung spielen'},
       schuetzen:{ab:3,name:'Standardschützen und Zurufe an einzelne Spieler',tab:'aufst',auto:1,wer:'der Co-Trainer',tut:'lässt den Besten nach Merkmal und Stärke schießen'},
-      lernziel:{ab:3,name:'Lernziele',tab:'training',auto:1,wer:'der Co-Trainer',tut:'vergibt die Lernplätze an die jüngsten Spieler'},
+      lernziel:{ab:3,name:'Lernziele',tab:'training',auto:1,wer:'der Co-Trainer',tut:'vergibt die Plätze im Einzeltraining an die jüngsten Spieler'},
       umschulung:{ab:3,name:'Umschulung',tab:'training'},
       sommer:{ab:3,name:'Urlaub und Trainingsauftakt',tab:'training',auto:1,wer:'der Co-Trainer',tut:'nimmt die übliche Urlaubslänge und den üblichen Auftakt'},
       testspiele:{ab:3,name:'Testspiele',tab:'training',auto:1,wer:'der Co-Trainer',tut:'plant zwei Testspiele gegen Amateure je Vorbereitung'},
@@ -1418,7 +1418,7 @@ const REGELN={
       zuruf:['zurufe','Im Live-Spiel einen Zuruf geben oder in der Halbzeit zur Mannschaft sprechen.'],gespraechOderTransfer:['gespraeche','Mit einem Spieler ein Einzelgespräch führen oder ein Transferangebot abgeben.'],
       rolleOderSchuetze:['rollen','In der Aufstellung eine Rolle oder einen Standardschützen festlegen.'],lernziel:['lernziel','Einem Spieler ein Lernziel oder eine Umschulung geben.'],
       sommerplan:['testspiele','Ein Testspiel anfragen, ein Trainingslager buchen oder die Urlaubslänge wählen.'],vertragOderStab:['vertraege','Einen Vertrag verlängern oder einen Mitarbeiter einstellen.'],
-      kaderrolleOderVersprechen:['kaderrollen','In der Kabine eine Kaderrolle vergeben oder eine Zusage machen.'],sportgericht:['sportgericht','Bei einem Verfahren selbst annehmen oder Einspruch einlegen.'],
+      kaderrolleOderVersprechen:['kaderrollen','In der Mannschaft eine Kaderrolle vergeben oder eine Zusage machen.'],sportgericht:['sportgericht','Bei einem Verfahren selbst annehmen oder Einspruch einlegen.'],
       medizin:['medizin','Einen Verletzten fit spritzen oder früher zurückholen.'],sponsorOderPreis:['preise','Einen Werbevertrag oder den Eintrittspreis selbst wählen.']},
     ohneGelegenheit:['sportgericht','medizin'], // zählen als erledigt, wenn es seit dem Aufstieg bis zur Mindestzeit keine Gelegenheit gab
     testspieleAuto:2,testspielAbstand:6          // Automatik: so viele Testspiele je Vorbereitung, mit mindestens so vielen Tagen Abstand
@@ -1452,7 +1452,7 @@ const REGELN={
     transferKarten:40,               // so viele Spielerkarten zeigt der Transfermarkt (K35d W5d9), die Liste zeigt transferTreffer
     // Zonen der Regler (K35a). Texte beschreiben nur, was das Spiel wirklich rechnet.
     zonenStimmung:[{von:0,bis:40,art:'bad',text:'unzufrieden'},{von:40,bis:50,art:'warn',text:'grummelt'},{von:65,bis:100,art:'good',text:'zufrieden'}], // K14
-    zonenZusammenhalt:[{von:0,bis:35,art:'bad',text:'Teamstärke spürbar schwächer'},{von:65,bis:100,art:'good',text:'Teamstärke etwas stärker'}],
+    zonenZusammenhalt:[{von:0,bis:35,art:'bad',text:'Mannschaft spielt spürbar schwächer'},{von:65,bis:100,art:'good',text:'Mannschaft spielt etwas stärker'}],
     zonenGlaub:[{von:0,bis:25,art:'bad',text:'Die Kabine glaubt dir nicht mehr'},{von:25,bis:45,art:'warn',text:'Worte wirken schwächer'},{von:70,bis:100,art:'good',text:'Worte wirken stärker'}], // K15
     zonenFitness:[{von:0,bis:70,art:'bad',text:'deutlich geschwächt (Frische senkt die Stärke im Spiel)'},
       {von:70,bis:85,art:'warn',text:'etwas geschwächt'},{von:85,bis:100,art:'good',text:'fit'}],

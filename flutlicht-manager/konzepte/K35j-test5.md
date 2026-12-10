@@ -75,3 +75,13 @@ Der Nutzer hat den Windows-Installer mit Intro, Song und Klang gespielt, bis in 
 | W5j13 Verletzungen | Nicht mehr als zwei bis drei Verletzte gleichzeitig in der Vorbereitung. ✅ 9.12.: Lastsprung höchstens dreifach, Schonung ab 3 Verletzten, `tests/verletzt-auftakt.js`. | 1 |
 | W5j14 Bilder | Intro ohne den Schuss aus einem Meter. Stadien mit eigenen Wahrzeichen als nächstes ComfyUI-Paket. ✅ 9.12. (Teil): Schuss-Szene raus, an ihrer Stelle das Dribbling in Zeitlupe; Song und Länge gleich. Offen: Stadien mit Wahrzeichen (nächstes ComfyUI-Paket). | 3 |
 | W5j15 Live-Spiel | Ein Bildschirm ohne Scrollen, Taktik in Untermenüs. Rote Karte, Verletzung und Tor halten an und öffnen ein Ereignis mit Bild, Grund und Wechselvorschlag. Wann das Spiel anhält, steht in den Einstellungen. „2. Halbzeit“ unten rechts. ✅ 9.12.: Ereigniskarte mit Grund und Wechselvorschlag, sechs Reiter ohne Scrollen, Hauptknopf unten rechts, Anhalten in den Einstellungen. | 1 |
+
+## 4. Nachtrag 10.12. (popolupo)
+
+- **W5j15 bei 1280 × 720:**
+  - Das Live-Fenster war je Reiter verschieden hoch (652 bis 895 px) und rollte als Ganzes. Jetzt hat es eine feste Höhe (höchstens 820 px), nur der Inhalt rollt.
+  - Wechsel, Halbzeit, Konferenz am Ligatag und die Schützenliste passen ohne Rollen. Rollen muss man nur noch in der Konferenz am Pokaltag.
+  - Unter 561 × 560 px wächst das Fenster wieder mit (Prüfung IO1).
+- **W5j4:** Gelb mit ⚠ in der Aufstellung kommt nur aus der Eignung für den Platz. Vorher zählte die Tagesform mit, dann stand auch der Torwart im Tor gelb da.
+- **W5j8:** Gelbe Karten sind gelb (`.ic.Y`), nicht mehr braun.
+- **W5j2:** Im Zielgespräch sind die drei Antworten gleich groß. „Einverstanden“ ist nur noch gelb, kein großer Knopf.

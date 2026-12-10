@@ -177,6 +177,13 @@ const euLigaFertig=wb=>{const W=S.eu[wb];return!!W.lp&&W.lp.length>0&&W.lp.every
 // Sieger eines Duells (Hin- und Rückspiel) oder des Finales, null solange offen
 function euSieger(k){if(k.length===3){const e=k[2];return e?winner({h:k[0],a:k[1],hg:e[0],ag:e[1],pen:e[2]}):null;}
   const[x,y,l1,l2]=k;if(!l1||!l2)return null;const gx=l1[1]+l2[0],gy=l1[0]+l2[1];return gx>gy?x:gy>gx?y:(l2[2]&&l2[2][0]>l2[2][1]?x:y);}
+// Wie weit dein Verein in seinem Wettbewerb kam (9.12.2026): 'sieger', die Runde, in der er ausschied, oder null, solange er dabei ist.
+// Vorher hieß es nach dem Aus weiter „Dein Verein spielt in der Champions League“.
+function euMeinAus(wb){const W=S.eu[wb],me=S.my;if(!W)return null;
+  for(const r of EU_KO.slice().reverse()){const k=(W.ko[r]||[]).find(x=>x[0]===me||x[1]===me);if(k){const s=euSieger(k);return s==null?null:s!==me?EU_RUNDE[r]:r==='fin'?'sieger':null;}}
+  const i=euTabelle(wb).findIndex(x=>x.id===me);if(i>=24&&euLigaFertig(wb))return`${EU_RUNDE.lp}, Platz ${i+1}`;
+  if(W.q&&W.q.includes(me)){const s=euSieger(W.q);if(s!=null&&s!==me)return EU_RUNDE.q;} /* Aus in der Qualifikation (Prüfung IN1) */
+  return null;}
 // Play-offs: 9/10 gegen 23/24, 11/12 gegen 21/22, 13/14 gegen 19/20, 15/16 gegen 17/18, gelost nur innerhalb der Platzpaare, der besser Platzierte hat das Rückspiel zu Hause
 function euPlayoffsLosen(wb){const W=S.eu[wb],tb=euTabelle(wb).map(r=>r.id),T=[];
   for(let j=0;j<4;j++){const u=shuffle([tb[23-2*j],tb[22-2*j]]);T.push([tb[8+2*j],u[0],null,null],[tb[9+2*j],u[1],null,null]);}
@@ -273,7 +280,7 @@ function euNachSpielen(g,mg){const e=g.e,W=S.eu[e.wb];
     const k=e.runde==='q'?W.q:W.ko[e.runde][x.i];if(e.runde==='fin')k[2]=[x.hg,x.ag,x.pen];else if(e.leg===0)k[2]=[x.hg,x.ag];else k[3]=[x.hg,x.ag,x.pen];});
   if(mg){const mein=mg.h===S.my,gf=mein?mg.hg:mg.ag,ga=mein?mg.ag:mg.hg,k=e.runde==='lp'?null:e.runde==='q'?W.q:W.ko[e.runde].find(x=>x[0]===S.my||x[1]===S.my),s=k?euSieger(k):null;
     const zusatz=e.runde==='lp'||(e.runde!=='fin'&&e.leg===0)?'':s===S.my?(e.runde==='fin'?` – ${euName(e.wb).toUpperCase()}-SIEGER!`:' – weiter!'):' – ausgeschieden.';
-    news(`${euSpielName(e)}: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}${mg.pen?` (i.E. ${mg.pen[0]}:${mg.pen[1]})`:''}${zusatz}`,s!=null&&e.runde!=='lp'?(s===S.my?'good':'bad'):gf>ga?'good':gf<ga?'bad':'');
+    news(`${euSpielName(e)}: ${tn(mg.h)} – ${tn(mg.a)} ${mg.hg}:${mg.ag}${elfText(mg.pen)}${zusatz}`,s!=null&&e.runde!=='lp'?(s===S.my?'good':'bad'):gf>ga?'good':gf<ga?'bad':'');
     if(mein&&e.runde!=='fin')heimspielEinnahmen(mg,true);if(s===S.my&&e.runde!=='lp')S.trust+=REU.vertrauen.weiter;} // Vorstand: jedes gewonnene Duell (U19b)
   euRundeFertig(e);}
 // Runde abgeschlossen: Qualifikation, nächste Runde aus dem Baum, Sieger
@@ -322,10 +329,10 @@ function euListeUmschalten(id){if(!darf('aufstellung'))return;const wb=euMeinWb(
     const r=euListeStand([...l,id],S.my);if(r.n>L.max||r.n-r.lokal>L.max-L.lokal){toast(`Kein Platz: höchstens ${L.max} Spieler, davon ${L.lokal} Plätze für lokal Ausgebildete.`);return;}l.push(id);}
   save();render();}
 // Karte im Kader
-function euListeKarte(){const wb=euMeinWb();if(!wb||!S.eu[wb].t.includes(S.my))return'';const ph=euListePhase(wb),F=euFristen(wb),l=S.eu.liste&&S.eu.liste[S.my],ids=l||euListeAuto(S.my),r=euListeStand(ids,S.my),sq=squad(S.my).sort((a,b)=>b.str-a.str);
+function euListeKarte(){const wb=euMeinWb();if(!wb||!S.eu[wb].t.includes(S.my)||euMeinAus(wb))return''; /* nach dem Aus keine Meldeliste mehr (9.12.2026) */ const ph=euListePhase(wb),F=euFristen(wb),l=S.eu.liste&&S.eu.liste[S.my],ids=l||euListeAuto(S.my),r=euListeStand(ids,S.my),sq=squad(S.my).sort((a,b)=>b.str-a.str);
   const knopf=p=>euListeB(p)?'<span class="tag">Liste B</span>':`<button onclick="euListeUmschalten(${p.id})"${lzAus('aufstellung')}${ph==='zu'||ph==='ko'?' disabled':''}>${ids.includes(p.id)?'gemeldet, streichen':'melden'}</button>`;
-  const frist=ph==='frei'?`Meldung bis ${datumKurz(F.lp)}.`:ph==='nach'?`Nachmeldung bis ${datumKurz(F.ko)}, höchstens ${REU.liste.nach} neue Spieler.`:ph==='ko'?'Fest bis zum Ende des Wettbewerbs.':`Fest, Nachmeldung ab ${datumKurz(F.ab)}.`;
-  return`<div class="card"><h3>Kaderliste ${esc(euName(wb))}</h3>${lzHinweis('aufstellung')}<p>${l?'Gemeldet':'Vorschlag'}: <b>${r.n}</b> von höchstens ${r.max} auf Liste A, davon ${r.tw} Torhüter, ${r.lokal} lokal Ausgebildete angerechnet (${r.c} aus der eigenen Jugend, ${r.a} aus Deutschland, davon höchstens ${REU.liste.verband}). ${frist}</p>
+  const frist=ph==='frei'?`Meldung bis ${datumKurz(F.lp)}`:ph==='nach'?`Nachmeldung bis ${datumKurz(F.ko)}, höchstens ${REU.liste.nach} neue Spieler.`:ph==='ko'?'Fest bis zum Ende des Wettbewerbs.':`Fest, Nachmeldung ab ${datumKurz(F.ab)}`;
+  return`<div class="card"><h3>Kaderliste ${esc(euName(wb))}</h3>${lzHinweis('aufstellung')}<p>${l?'Gemeldet':'Vorschlag'}: <b>${r.n}</b> von höchstens ${r.max} auf Liste A, davon ${r.tw} ${r.tw===1?'Torwart':'Torwarte'}, ${r.lokal} lokal Ausgebildete angerechnet (${r.c} aus der eigenen Jugend, ${r.a} aus Deutschland, davon höchstens ${REU.liste.verband}). ${frist}</p>
     <div class="tw"><table><tbody>${sq.map(p=>`<tr><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}${euVereinsAus(p,S.my)?' <span class="dim">(eigene Jugend)</span>':euVerbandsAus(p,S.my)?' <span class="dim">(Deutschland)</span>':''}</td><td class="num">${Math.round(p.str)}</td><td>${knopf(p)}</td></tr>`).join('')}</tbody></table></div>
     <p class="dim">Wer nicht gemeldet ist, darf im Europapokal nicht spielen. Liste B (bis ${REU.liste.bBis} Jahre, aus der eigenen Jugend oder seit zwei Jahren im Verein) braucht keine Meldung. Ohne deine Meldung meldet der Verein zur Frist.</p></div>`;}
 
@@ -340,15 +347,20 @@ function euKalTermin(d){const x=euMeineSpiele().find(y=>y.tag===d);if(!x)return 
 function euWertungText(){const l=euLaenderwertung(S.eu),i=l.findIndex(x=>x.land==='GER'),zeig=l.slice(0,5).concat(i>=5?[l[i]]:[]);if(!l.length)return'';
   return`<p class="dim">Länderwertung dieser Saison: ${zeig.map(x=>`${l.indexOf(x)+1}. ${esc(euLandName(x.land))} ${de(x.w,2)}`).join(' · ')}. Die besten ${REU.wertung.plaetze} bekommen nächste Saison einen Platz mehr in der Champions League.${S.eu.plus&&S.eu.plus.length?` Diese Saison: ${S.eu.plus.map(x=>esc(euLandName(x))).join(' und ')}.`:''}</p>`;}
 // Karte im Reiter Pokal: deutsche Starter, dein Wettbewerb mit Tabelle der Ligaphase, K.-o.-Runden und deinen Spielen
-function europaKarte(){if(!euAktiv())return'';const mein=euMeinWb(),wb=mein||'cl',W=S.eu[wb],tb=euTabelle(wb),zeile=k=>{const s=euSieger(k),f=(a,b)=>`<b>${a}:${b}</b>`;
-    return`<tr class="${k[0]===S.my||k[1]===S.my?'me':''}"><td>${esc(tn(k[0]))}</td><td>${esc(tn(k[1]))}</td><td class="num">${k.length===3?(k[2]?f(k[2][0],k[2][1])+(k[2][2]?' i.E.':''):'–'):`${k[2]?f(k[2][1],k[2][0]):'–'} · ${k[3]?f(k[3][0],k[3][1])+(k[3][2]?' i.E.':''):'–'}`}</td><td>${s!=null?esc(tn(s)):''}</td></tr>`;};
+// K.-o.-Paarung wie im Pokal (6.12.2026): Heim, Ergebnis (zwei Spiele: Hinspiel · Rückspiel, beide aus Sicht des ersten Vereins), Gast; wer weiterkommt, steht fett
+function europaKarte(){if(!euAktiv())return'';const mein=euMeinWb(),qw=mein?null:EU_WB.find(w=>S.eu[w].q&&S.eu[w].q.includes(S.my))||null,dabei=mein||qw,wb=dabei||'cl',W=S.eu[wb] /* qw: in der Qualifikation ausgeschieden, die Karte bleibt bei diesem Wettbewerb (Prüfung IN1) */,tb=euTabelle(wb),zeile=k=>{const s=euSieger(k),f=(a,b)=>`${a}:${b}`,ie=x=>elfText(x,1);
+    const erg=k.length===3?(k[2]?`<b>${f(k[2][0],k[2][1])}</b>${ie(k[2][2])}`:'–:–'):`${k[2]?f(k[2][1],k[2][0]):'–:–'} · ${k[3]?`<b>${f(k[3][0],k[3][1])}</b>${ie(k[3][2])}`:'–:–'}`,n=i=>s===k[i]?`<b>${esc(tn(k[i]))}</b><span class="sr"> (weiter)</span>`:esc(tn(k[i])); /* fett allein liest kein Screenreader vor (Prüfung IM2) */
+    return`<div class="rd-sp${k[0]===S.my||k[1]===S.my?' me':''}"><span class="rd-h" title="${esc(tn(k[0]))}">${n(0)}</span><span class="rd-e">${erg}</span><span class="rd-a" title="${esc(tn(k[1]))}">${n(1)}</span></div>`;};
   const starter=EU_WB.map(w=>`${euName(w)}: ${S.eu[w].t.filter(euDe).concat(S.eu[w].q&&!S.eu[w].t.includes(S.eu[w].q[0])?[S.eu[w].q[0]]:[]).map(id=>esc(tn(id))).join(', ')||'–'}`).join(' · ');
-  const ko=EU_KO.filter(r=>W.ko[r]).reverse().map(r=>`<h3 style="margin-top:14px">${EU_RUNDE[r]}</h3><div class="tw"><table><tbody>${W.ko[r].map(zeile).join('')}</tbody></table></div>`).join('');
-  const lp=tb.length?`<h3 style="margin-top:14px">Ligaphase</h3><div class="tw"><table><thead><tr><th>#</th><th>Verein</th><th class="num">Sp</th><th class="num">Tore</th><th class="num">Pkt</th></tr></thead><tbody>${tb.map((r,i)=>`<tr class="${r.id===S.my?'me':''}${i===7||i===23?' strich':''}"><td>${i+1}</td><td>${esc(tn(r.id))}</td><td class="num">${r.sp}</td><td class="num">${r.t}:${r.g}</td><td class="num"><b>${r.p}</b></td></tr>`).join('')}</tbody></table></div><p class="dim">Platz 1 bis 8 direkt im Achtelfinale, 9 bis 24 in den K.-o.-Play-offs, ab 25 ausgeschieden.</p>`:'';
-  const sp=euMeineSpiele().filter(x=>x.wb===wb).map(x=>`<li>${datumKurz(x.tag)} · ${esc(euSpielName(x))}: ${esc(tn(x.h))} – ${esc(tn(x.a))}${x.hg!=null?` <b>${x.hg}:${x.ag}</b>${x.pen?` (i.E. ${x.pen[0]}:${x.pen[1]})`:''}`:''}</li>`).join('');
-  const q=W.q&&(W.q[0]===S.my||W.q[1]===S.my)?`<h3 style="margin-top:14px">${EU_RUNDE.q}</h3><div class="tw"><table><tbody>${zeile(W.q)}</tbody></table></div>`:'';
-  return`<div class="card"><h2>Europapokal ${S.season}/${(S.season+1)%100}</h2><p>${mein?`Dein Verein spielt in der <b>${euName(mein)}</b>.`:'Dein Verein ist diese Saison nicht im Europapokal.'}</p><p class="dim">Deutsche Starter: ${starter}.</p>
-    ${mein&&sp?`<h3>Deine Spiele</h3><ul>${sp}</ul>`:''}${mein?'':`<p class="dim">Hier: ${euName(wb)}.</p>`}${ko}${q}${lp}
+  const koR=EU_KO.filter(r=>W.ko[r]),ko=koR.slice().reverse().map((r,j)=>rundeKlappe(`eu${wb}${r}`,!!mein&&j===0,`<b>${EU_RUNDE[r]}</b>`,`<div class="rd-spiele">${W.ko[r].map(zeile).join('')}</div>`)).join(''); /* Runden zum Aufklappen, die jüngste offen (6.12.2026) */
+  const lp=tb.length?rundeKlappe(`eu${wb}lp`,!!mein&&!koR.length,`<b>Ligaphase</b>${tb.findIndex(r=>r.id===S.my)>=0?`<span class="dim"> · Platz ${tb.findIndex(r=>r.id===S.my)+1}</span>`:''}`,`<div class="tw"><table><thead><tr><th>#</th><th>Verein</th><th class="num">Sp</th><th class="num">Tore</th><th class="num">Pkt</th></tr></thead><tbody>${tb.map((r,i)=>`<tr class="${r.id===S.my?'me':''}${i===7||i===23?' strich':''}"><td>${i+1}</td><td>${esc(tn(r.id))}</td><td class="num">${r.sp}</td><td class="num">${r.t}:${r.g}</td><td class="num"><b>${r.p}</b></td></tr>`).join('')}</tbody></table></div><p class="dim">Platz 1 bis 8 direkt im Achtelfinale, 9 bis 24 in den K.-o.-Play-offs, ab 25 ausgeschieden.</p>`):'';
+  /* Deine Spiele in Zeilen wie die Runden, offen, solange noch eins aussteht (6.12.2026; vorher eine Aufzählung in ganzen Sätzen) */
+  const rund=x=>euSpielName(x).slice(euName(x.wb).length+2); /* „3. Spieltag“, „Achtelfinale, Hinspiel“: sichtbar, nicht nur im Tooltip (Prüfung IM3) */
+  const sl=euMeineSpiele().filter(x=>x.wb===wb),sp=sl.map(x=>`<div class="rd-sp mit-tag"><small class="rd-t" title="${esc(rund(x))}">${esc(datumKurz(x.tag))} · ${esc(rund(x))}</small><span class="rd-h">${esc(tn(x.h))}</span><span class="rd-e">${x.hg!=null?`<b>${x.hg}:${x.ag}</b>${elfText(x.pen,1)}`:'–:–'}</span><span class="rd-a">${esc(tn(x.a))}</span></div>`).join('');
+  const aus=dabei&&euMeinAus(dabei);
+  const q=W.q&&(W.q[0]===S.my||W.q[1]===S.my)?rundeKlappe(`eu${wb}q`,!koR.length&&!tb.length,`<b>${EU_RUNDE.q}</b>`,`<div class="rd-spiele">${zeile(W.q)}</div>`):'';
+  return`<div class="card"><h2>Europapokal ${S.season}/${(S.season+1)%100}</h2><p>${!dabei?'Dein Verein ist diese Saison nicht im Europapokal.':aus==='sieger'?`Dein Verein hat die <b>${euName(dabei)}</b> gewonnen.`:aus?`Dein Verein ist in der <b>${euName(dabei)}</b> ausgeschieden (${aus}).`:`Dein Verein spielt in der <b>${euName(dabei)}</b>.`}</p><p class="dim">Deutsche Starter: ${starter}.</p>
+    ${dabei&&sp?rundeKlappe(`eu${wb}mein`,sl.some(x=>x.hg==null),`<b>Deine Spiele</b><span class="dim"> · ${sl.length}</span>`,`<div class="rd-spiele">${sp}</div>`):''}${dabei?'':`<p class="dim">Hier: ${euName(wb)}.</p>`}${ko}${q}${lp}
     ${euWertungText()}
-    ${mein?`<p>Prämien dieser Saison: <b>${fmt((S.eu.geld&&S.eu.geld[S.my])||0)}</b> <span class="dim">(Startgeld, Wertsäule, Siege, Runden, gebucht als „Europapokal“)</span></p>`:''}
-    <p class="dim">Modus seit 2024/25: 36 Vereine in einer Ligaphase (Conference League 6, sonst 8 Spiele), danach Hin- und Rückspiel bis zum Halbfinale und ein Finale. Prämien nach den echten Beträgen 2025/26${REU.geld.faktor!==1?`, im Spielgeld mal ${de(REU.geld.faktor,1)}`:''} (K37 §5.3).</p></div>`;}
+    ${dabei?`<p>Prämien dieser Saison: <b>${fmt((S.eu.geld&&S.eu.geld[S.my])||0)}</b> <span class="dim">(Startgeld, Wertsäule, Siege, Runden, gebucht als „Europapokal“)</span></p>`:''}
+    <p class="dim">Modus seit 2024/25: 36 Vereine in einer Ligaphase (Conference League 6, sonst 8 Spiele), danach Hin- und Rückspiel bis zum Halbfinale und ein Finale. Prämien nach den echten Beträgen 2025/26${REU.geld.faktor!==1?`, im Spielgeld mal ${de(REU.geld.faktor,1)}`:''}.</p></div>`;}

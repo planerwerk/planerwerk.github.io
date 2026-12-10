@@ -56,5 +56,5 @@ function bezKarte(id){if(!bezVerein(id)||id===S.my)return'';const v=bezWirk(id),
 function beziehungenKarte(){const ids=new Set();Object.keys(S.bez||{}).forEach(k=>{const t=k.split(':');if(t[0]==='d')ids.add(+t[1]);else if(+t[1]===S.my)ids.add(+t[2]);else if(+t[2]===S.my)ids.add(+t[1]);});
   derbyMap().forEach((d,k)=>{const[a,b]=k.split(':').map(Number);if(a===S.my)ids.add(b);if(b===S.my)ids.add(a);});
   const l=[...ids].filter(id=>bezVerein(id)&&id!==S.my&&aktiv(S.teams[id])).map(id=>({id,v:bezWirk(id)})).filter(x=>Math.round(x.v)!==0).sort((a,b)=>b.v-a.v);if(!l.length)return'';
-  const n=RBZ.anzeige,zeige=[...l.slice(0,n),...l.slice(Math.max(n,l.length-n))],zeile=x=>`<li>${esc(S.teams[x.id].name)}: ${bezZahl(x.v)}${bezGrundText(x.id)?` <span class="dim">(${esc(bezGrundText(x.id))})</span>`:''}</li>`;
+  const n=RBZ.anzeige,zeige=[...l.slice(0,n),...l.slice(Math.max(n,l.length-n))],zeile=x=>`<li>${esc(S.teams[x.id].name)}: ${bezZahl(x.v)}${bezGrundText(x.id)?` <span class="dim">· ${esc(bezGrundText(x.id))}</span>`:''}</li>`;
   return`<div class="card"><h2>Beziehungen</h2><ul>${zeige.map(zeile).join('')}</ul><p class="dim">Gute Beziehungen senken Ablösen und helfen bei Testspielen, schlechte machen es teurer.</p></div>`;}

@@ -3917,3 +3917,230 @@ Geprüft wurde 9ca190f..61edd6f. Nichts stürzt ab, und die Node-Tests sind nich
 | II2 | Mittel: Die Stärke je Reihe lag über dem rechten Spieler (4 oder 5 in einer Reihe) und nahm dort auch das Ablegen weg. | ✅ behoben: eigener Rand rechts im Spielfeld |
 | II3 | Niedrig: Lautstärke von 0 hochgezogen: Die Titelmusik begann nicht. | ✅ behoben |
 | II4 | Niedrig: Die Zahl der Treffer wurde mit jeder Eingabe neu eingefügt, darum lasen Screenreader sie nicht vor. | ✅ behoben: `aria-live` am festen `#ps_erg` |
+
+## IJ. Prüfung von Taktiktafel, Titelmusik, Suche und Welle 5g des Planers (6. Dezember 2026 mittags, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 61edd6f..bb50d5d mit Welle 5g (K35g). Es stürzt nichts ab. Bei 1280 × 720 und 390 px fand die Prüfung keinen CSS-Bruch.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IJ1 | Hoch: Die 💡-Hinweise (Plan, Lernplatz, spielfreie Woche, Vorbereitung) merkten sich schon beim Zeichnen des Kopfs „heute gezeigt“. Ein Klick auf 💡 öffnete dann ein leeres Fenster, nach dem nächsten Zeichnen war 💡 weg und der Hinweis sieben Tage gesperrt. | ✅ behoben: 💡 und „Sicher?“ sehen nur nach (`erinnerungenAnsehen`). Gemerkt wird erst, wenn der Tag weitergeht (`tagBeenden`). Im Browser geprüft: 💡 bleibt nach zweimal Zeichnen |
+| IJ2 | Mittel: „Weiter ▶“ im 💡-Fenster übersprang „Sicher?“ (`tagBeenden(1)`), etwa bei einem Angebot, das heute abläuft. | ✅ behoben: ohne Argument. Dazu „Schließen“ statt „Abbrechen“ und ✕, Escape schließt |
+| IJ3 | Mittel: Derby-Szenen kamen nie, weil nur Europapokal-Termine h und a tragen. Pokal-Szenen ohne Live-Spiel fehlten auch: Nach dem Abpfiff kennt `meinSpiel` das Pokalspiel nicht mehr, und K.o. stand nicht im Ergebnis. | ✅ behoben: Der Gegner kommt aus `paarung` oder aus dem Spiel selbst, der Wettbewerb aus `cup`, `supercup`, `eu` und `rel`. Pokal und Supercup gelten als K.o. |
+| IJ4 | Niedrig: Die Suche las bei jedem Tastendruck die ganze Tabelle vor (`aria-live` am Ergebnis). | ✅ behoben: eine feste Zeile `#ps_ansage` nur mit der Trefferzahl |
+| IJ5 | Niedrig: Nach dem Karriereende lag der Fokus auf „Doch weitermachen“, und oben stand „Weiter ▶ bis morgen“, obwohl der Knopf den Abschluss zeigt. | ✅ behoben: Fokus auf ✕ wie in jedem Fenster, Knopf „Karriere-Abschluss ▶“ |
+| IJ6 | Niedrig: Die Zeitung schrieb, der Vorstand wolle das Saisonziel „in den nächsten Tagen“ besprechen. Seit W5g2 geht das Gespräch sofort auf. | ✅ behoben: „gleich nach der Vorstellung“ |
+| IJ7 | Niedrig: Nach „Abgemacht!“ ging der Fokus verloren, wenn kein weiteres Fenster aufging. | ✅ behoben: `ereignisFokus()` |
+
+**Usability-Nachtrag (popolupo, gemessen im Browser):**
+- **Scrollbalken bei 1280 × 720:** Kader (+2059 px), Training (+256) und Kabine (+37) scrollten als ganze Seite. Ursache war die unsichtbare Auswahl hinter einem Regler (`.wahl-quelle`, absolut gesetzt): Sie ragte aus den scrollenden Spalten heraus. Behoben mit `position:relative` an allen scrollenden Spalten.
+- **Fans und Tabelle:** Fans hatte die Überschrift doppelt, das Kopfbild ist bei niedrigem Fenster etwas flacher. Die Tabelle hat bei niedrigem Fenster engere Zeilen und kleine Liga-Knöpfe, alle 18 Vereine passen jetzt.
+- **Schmales Fenster (390 px, T41.4):** Kader (+254 px), Kabine (+459) und Statistik (+75) liefen seitlich über. Einspaltige Bildschirme nutzen jetzt `minmax(0,1fr)`, die Kaderliste rollt in ihrem Kasten. Alle 24 Ansichten passen.
+- **Fachwörter:** In wörtlicher Rede („…“) setzt das Spiel kein ⓘ mehr, vorher etwa im Fanforum „Ich halt das Transferfenster ⓘ kaum aus“.
+
+## IK. Prüfung der Usability-Änderungen vom 6.12. und der IJ-Korrekturen (6. Dezember 2026 nachmittags, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde bb50d5d..7a55675. Es stürzt nichts ab. Ohne Befund blieben:
+- die Merkzeiten in `erinnerungenAnsehen`, auch ohne `S.vb`;
+- die harten Erinnerungen;
+- `ztSchlag` und der Gerüchtefilter der Zeitung;
+- die Ansage der Trefferzahl;
+- `position:relative` an den Spalten (geprüft gegen jede absolut gesetzte Regel; `.wahl-liste` hängt weiter an `.wahl-feld`).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IK1 | Mittel: Zwischen 981 und 1000 px Breite war die Aufstellung schon einspaltig, aber noch in fester Höhe. Drei Spalten zu je etwa 150 px scrollten einzeln. | ✅ behoben: `.as-schirm` bleibt bei der Grenze 980 px, dort mit `minmax(0,1fr)` |
+| IK2 | Mittel: Ein offenes `<details>` meldet schon beim Zeichnen ein `toggle`. Darum blieb jede einmal vorgeschlagene Runde offen, auch in der nächsten Saison. | ✅ behoben: Gemerkt wird nur, was vom Vorschlag abweicht. Der Schlüssel enthält die Saison |
+| IK3 | Niedrig: Die 💡-Hinweise galten schon als gesehen, wenn man am Spieltag „Weiter“ drückte und im Vorbericht „Aufstellung ändern“ wählte. | ✅ behoben: Markiert wird erst in `weiterUI`, wenn der Tag wirklich weitergeht |
+| IK4 | Niedrig: Das ✕ im 💡-Fenster stand als breiter Balken über der Überschrift. | ✅ behoben: Kopfzeile `.phead` wie in jedem Fenster |
+| IK5 | Niedrig: Die schmaleren Knöpfe der Kopfleiste machten die Chips der Statistik größer. | ✅ behoben: nur `.as-kopf>button:not(.tm-chip)` |
+| IK6 | Niedrig: Wer das Europapokalfinale ohne Live-Spiel verlor, sah keine Szene zur Niederlage. | ✅ behoben: Rückspiel und Finale tragen `ko` im Ergebnis |
+
+## IL. Prüfung von Welle 5i des Planers und der IK-Korrekturen (6. Dezember 2026 abends, popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde bb50d5d..eceae04 (Welle 5i) und 7a55675..9b34865. Das zusammengeführte `weiterUI` stimmt: erst `erinnerungen()`, nach `weiter()` dann `ereignisWeiter()`. Es gibt kein neues `Math.random` und keine undefinierten Namen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IL1 | Hoch: Mit Lernstufen (Standard) ließ sich kein Trikotsponsor mehr wählen. „Verhandeln“ war gesperrt, weil Werbeverträge erst ab Stufe 4 frei sind. Schritt 5 der Tour ging nicht. | ✅ behoben: Die Trikotbrust geht wie früher bei `pickSponsor` immer. Im Browser geprüft: verhandelt, unterschrieben, Meldung an die Tour |
+| IL2 | Mittel: Die Laufzeit der Forderung ging nur bis 3 Saisons, der Stadionname läuft 5. Ein Klick verkürzte sie und kostete Geduld. | ✅ behoben: bis `max(3, Laufzeit der Firma)` |
+| IL3 | Mittel: Der Sponsorentag hob das Angebot, aber nicht die laufende Verhandlung. Eine alte Forderung lag danach unter dem neuen Angebot. | ✅ behoben |
+| IL4 | Mittel: Ein Gegenangebot übernahm immer deine Laufzeit, auch ohne Bewegung beim Geld, und lag dann über der Grenze der Firma. | ✅ behoben |
+| IL5 | Mittel: Nach „Weiter“ ging nur das erste dringende Ereignis auf, ein zweites am selben Tag blieb in der Post. | ✅ behoben: `EV_WEITER` bleibt, bis keins mehr neu ist |
+| IL6 | Niedrig: Jedes − / + baute das Verhandlungsfenster neu, der Fokus sprang auf ✕, der Satz wurde nicht vorgelesen. Das Ergebnis des Zielgesprächs hatte keinen Fokus auf „Weiter ▶“. | ✅ behoben: Nur der Inhalt wird getauscht, die Knöpfe haben ids. `fensterInhaltSetzen` fokussiert `#ev-ok`. Im Browser geprüft |
+| IL7 | Niedrig: Die Siegprämie zählte immer zu 35 %, ein Spitzenverein holte darüber fast das Doppelte der Grenze. | ✅ behoben (vorläufig): Siegquote nach Ansehen, mindestens 35 %. `tests/werbung.js` 28 rechnet mit `vhSiegQuote` |
+| IL8 | Niedrig: Reste. „Die Zusage ist eine Schätzung“ ohne Prozente, zwei Aufgaben sagten noch „Kabine“, der Ausflug kostete Geld, ohne den Betrag zu zeigen. | ✅ behoben: Satz weg, „Mannschaft“, Kosten auf dem Bildknopf |
+
+## IM. Prüfung der Änderungen vom 6.12. abends (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 9b34865..0d75fb5. Kein Laufzeitfehler, alle Aufrufe von `vhDarf` und `vhAus` geben die Fläche mit. `EV_WEITER` wird spätestens beim nächsten Zeichnen ohne neues Ereignis oder beim Wechsel der Ansicht zurückgesetzt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IM1 | Niedrig: Bei 390 px brach „− Betrag +“ in der Verhandlung um, weil `.vh-tab td{white-space:normal}` stärker war als `.vh-ford`. | ✅ behoben, im Browser geprüft: alle drei in einer Zeile |
+| IM2 | Niedrig: Im Europapokal stand der Sieger einer Paarung nur fett, das liest ein Screenreader nicht vor. | ✅ behoben: „(weiter)“ für Vorleser |
+| IM3 | Niedrig: Runde und Hin- oder Rückspiel standen in „Deine Spiele“ nur im Tooltip. | ✅ behoben: sichtbar neben dem Datum |
+| IM4 | Niedrig: Sagte die Firma zweimal denselben Satz, las der Screenreader die zweite Antwort nicht vor. | ✅ behoben: Nach „Verhandeln“ wird der Satz immer neu gesetzt |
+
+## IN. Prüfung der Änderungen vom 9.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde 17c1a73..8d78249: das Zusammenführen mit dem Planer 07affa4 (Gesichter in `vhFenster`) und die Usability spät in der Saison.
+- Kein Laufzeitfehler.
+- In Ordnung: `euMeinAus` (alle K.-o.-Runden samt Play-offs, Finale, Ligaphase erst nach `euLigaFertig`), `elfText` und die CSS-Wahl. `.pk-schirm`, `.lg-tab`, `.as-geg` und `.grid:has(>.ifr-karte)` greifen nur dort, wo sie sollen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IN1 | Mittel: Nach dem Aus in der Play-off-Runde der Qualifikation hieß es „Dein Verein ist diese Saison nicht im Europapokal“. Die Karte zeigte die Champions League, deine beiden Spiele fehlten. `euMeinAus` kannte das Aus in der Qualifikation nicht. | ✅ behoben: Die Karte bleibt beim Wettbewerb der Qualifikation. Im Browser nachgestellt: „Dein Verein ist in der Conference League ausgeschieden (Play-off-Runde der Qualifikation)“, „Deine Spiele · 2“, keine UEFA-Liste. `euMeinWb` bleibt unverändert, Kaderliste und Nebenziel hängen daran |
+| IN2 | Niedrig: Die Gerüchteküche scrollt bei offenem Interview, war mit der Tastatur aber nicht erreichbar (axe: scrollable-region-focusable). | ✅ behoben: dann `tabindex="0" role="region"` wie Spielplan und Nachrichten |
+| IN3 | Niedrig: Das Elfmeterschießen stand noch an vier Stellen anders da: Relegation in der Saisonbilanz, Aufstiegsspiele der Regionalliga, Kalender bei der Relegation (ohne „i.E.“), „Letztes Spiel“ (ohne Elfmeterschießen). | ✅ behoben: überall `elfText`, im Kalender „i.E.“ |
+
+## IO. Prüfung der Änderungen vom 9. und 10.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 9710b28, 12e88c7, eae0bf6, das Zusammenführen mit dem Planer 0dc1337 (df52371) und das Live-Fenster mit fester Höhe (581d696). Gemessen mit `jslauf.pl` in Edge headless.
+- **Zusammenführen ohne Verlust:**
+  - Teamprämie vor ihrer Lizenz gesperrt.
+  - Post mit `NW_ART`, ungelesen und Sammelnachricht.
+  - Jingles in `szeneAbpfiff` und `szeneAnpfiff`, dazu `szeneSpielArt(m)` aus IJ3.
+  - Stubs in `tests/lizenz.js`.
+  - Das HTML der Mannschaft-Kopfzeile ist ausgeglichen.
+- **In Ordnung:**
+  - `euMeinAus` und `europaKarte` mit der Qualifikation.
+  - `elfText` in Relegation und Aufstiegsspielen.
+  - Die neuen Sätze des Co-Trainers in allen sieben Bereichen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IO1 | Mittel: Mit fester Höhe schrumpfte nur der Inhalt, bis auf 0 px. Bei 492 × 508 CSS-px (Full HD mit 150 % Windows-Skalierung, halbes Fenster, 130 % Spielgröße) war die Schützenliste im Elfmeterschießen 0 px hoch, Reiter und Meldung wurden gequetscht. Vorher wuchs das Fenster mit, und alles war erreichbar. | ✅ behoben: feste Höhe nur ab 561 × 560 px, darunter wächst das Fenster wie früher. Kopf, Reiter, Meldung und Steuerleiste schrumpfen nie, der Inhalt hat mindestens 180 px. Die Schützen stehen in zwei Spalten. Gemessen: bei 492 × 508 Liste 434/434 px sichtbar, bei 1280 × 720 347/347 px ohne Rollen |
+| IO2 | Niedrig: Die Vorstand-Kachel hängte „Danach droht die Entlassung“ an das Platzziel. Sie zeigte „Ultimatum“ schon, wenn das Vertrauen unter der Grenze lag, auch in der Schonfrist ohne Ultimatum. Das Ultimatum betrifft aber das Vertrauen. | ✅ behoben: `ultimatumRest()` wie `ultimatumText`. „Ultimatum“ mit „noch n Ligaspiele, sonst droht die Entlassung“ nur, wenn es läuft. Sonst „sehr unzufrieden“ |
+
+## IP. Prüfung der Änderungen vom 10.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden cf5709f, 2b56eaf, 9ebbd64, 2eb617f, 86edd26 und 431c2b3: Aufstellung, Geldfelder mit Regler, „Aktion erforderlich“, Zielgespräch, Satzpunkte nach dem Datum und Prüfung IO. Gemessen mit `jslauf.pl` in Edge headless, für die Namen mit `computedName`.
+- **In Ordnung:**
+  - Gelb und ⚠ in der Aufstellung kommen nur aus `posFit`.
+  - Feld und Regler laufen gleich bei −, +, ↺, Tippen, Ziehen, leerem Feld und neu gezeichnetem Formular. Es gibt ein `input` je Bewegung und ein `change` beim Loslassen.
+  - `ultimatumRest` stimmt, in der Schonfrist steht „sehr unzufrieden“.
+  - `spanneText` gibt nie „0–1 Tage“ oder „2–2 Wochen“ aus.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IP1 | Mittel: Nach einem Gegenangebot oder im Bieterwettstreit setzte `offer()` die Ablöse ohne Ereignis. Der Regler blieb auf dem alten Wert stehen (Feld 0,83, Regler 0,79). | ✅ behoben: neu `wahlWert(e,v)` in `js/regler.js` setzt den Wert und löst `input` aus. Gemessen: Feld und Regler 0,83 |
+| IP2 | Niedrig: Der Regler liegt im `<label>`. Chromium hängte seinen Wert an den Namen des Zahlenfelds an („… Vorschlag wiederherstellen 1.5“), nach IP1 sogar den veralteten. | ✅ behoben: `wahlZahl` gibt dem Feld `aria-label` aus `wahlName`. Gemessen: „Dein Angebot (Mio €)“, der Regler heißt „…: Regler“ |
+| IP3 | Niedrig: Ein Klick auf ⓘ im Bonus-Label setzte den Fokus über das Label auf das Feld, der Hinweis verschwand. | ✅ behoben: Das ⓘ steht in `.erkl-halt` mit `preventDefault`. Gemessen: Der Fokus bleibt auf ⓘ, der Hinweis bleibt sichtbar |
+| IP4 | Niedrig: Die sichtbaren Enden hatten eine Nachkommastelle, die Spanne zwei: „0,5“ angezeigt, ganz links landete 0,46. | ✅ behoben: Die Enden haben so viele Stellen wie die Spanne. Ablöse, Gehalt und Handgeld runden auf 0,1 |
+| IP5 | Niedrig: Ging ein Ereignis von selbst auf, klang der Brief-Ton zugleich mit Gong oder Alarm. | ✅ behoben: kein Brief, wenn nach `weiterUI` ein `.ev-dlg` offen ist. Gemessen: nur „termin“ |
+| IP6 | Niedrig: An 8 Stellen stand nach dem Datum noch ein zweiter Punkt (Transferfenster, Vertagt bis, Bieterwettstreit zweimal, Trainingsauftakt zweimal, Erstes Pflichtspiel, Verhandlung abgebrochen). Dazu „… .“ in der Büro-Kachel bei mehr als drei Ausfällen. | ✅ behoben |
+
+## IQ. Prüfung der Änderungen vom 10.12. nachmittags (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 9279d7d (Prüfung IP behoben, Saisonstart ohne Seitenrollen, interne Codes), 366f866 (Textprüfung, 31 Korrekturen) und f2232cf (Planer af36603).
+- **In Ordnung:**
+  - `nWort` bei 0 und 1.
+  - Trainerin mit `S.mgrW`.
+  - Kein `${…}` in einfachen Anführungszeichen.
+  - Geschützte Leerzeichen.
+  - „Vertrag bis Juni“: `v.bis` ist die letzte Saison des Vertrags, `p.ct` passt zu `js/welt.js`.
+  - `wahlWert` auch in Node, wo `Event` fehlt.
+  - Beim Zusammenführen ging nichts verloren, der Planer hat nur `konzepte/comfy` geändert.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IQ1 | Niedrig: Mit `row between` rutschte ein gefaltetes ⓘ (Wahlempfehlung) in die Mitte zwischen „Saisonziel“ und „Zurücktreten …“. | ✅ behoben: `justify-content:flex-start`, der Knopf mit `margin-left:auto`. Gemessen: ⓘ direkt hinter der Überschrift |
+| IQ2 | Niedrig: Mit offenen Angeboten für die Brust war die Spalte „Kampagnen“ 314 px breit, die Tabelle brauchte 325 px: waagrechter Balken, „Starten“ abgeschnitten. | ✅ behoben: Die Zellen dürfen umbrechen, die Knöpfe sind kleiner. Gemessen: 318/318 px |
+| IQ3 | Niedrig: Das feste `aria-label` aus `wahlName` lautete „EintrittspreisØ pro Platz“, weil `<small>` ohne Leerzeichen folgt. | ✅ behoben: `wahlName` setzt vor jedes `small` ein Leerzeichen |
+| IQ4 | Niedrig: `tests/medizin.js` K10d prüfte „${b.n} Verletzungen, …“ wörtlich, bei genau einer Verletzung wäre der Test rot. | ✅ angepasst: Einzahl bei 1 wie `nWort` |
+| IQ5 | Niedrig, älter: noch zwei „..“ nach einem Datum (Auslosung DFB-Pokal, „Gespielt am“ im Pokal). | ✅ behoben: Ein Punkt steht nur noch hinter der Klammer |
+| IQ6 | Niedrig, älter: Fan-Satz „Wieder nur leere Worte vom Trainer“ auch bei einer Trainerin. | ✅ behoben: „Wieder nur leere Worte.“ |
+
+## IR. Prüfung der Fenster bei 1280×720 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden cc0c6db (Spielerkarte in Spalten), 121560e (Einstellungen), 20e160f (Werbeangebote, Fokus „Später“), d1a9d22 (Gesprächsthemen), 1b69d0e (Saisonbilanz) und 526e1c3 (Pokal-Auslosung).
+- **In Ordnung:**
+  - Kader- und Transferkarte bleiben ohne Spalten.
+  - Unter 1200 px und bei 115/130 % gilt das alte Layout.
+  - Die Tab-Folge bleibt in DOM-Reihenfolge.
+  - `verleihenUI` findet die Felder auch im zugeklappten `details`.
+  - Kein Test ist betroffen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IR1 | Mittel: In der 3. Spalte der Spielerkarte ragten Ausklapplisten (Leihverein, Heimlich treffen, Scouting) bis zu 125 px aus dem Fenster: Querrollen, rechte Möglichkeiten abgeschnitten. | ✅ behoben: `listeEinpassen` (js/regler.js) setzt die Liste rechtsbündig ans Feld, wenn sie rechts hinausragt. Gemessen: 667–1187 px bei Fensterrand 1225, keine Querrolle |
+| IR2 | Mittel: Die aufgeklappte Lernstufen-Tabelle in den Einstellungen war in der schmalen Spalte 342 px breit, 28 von 29 Knöpfen nur mit Querrollen erreichbar. | ✅ behoben: Aufgeklappt läuft die Karte über alle drei Spalten. Gemessen: 1129 px, 0 von 29 Knöpfen außerhalb |
+| IR3 | Niedrig: Vereinsnamen in der Statistik der Spielerkarte gekürzt, ohne den vollen Namen. | ✅ behoben: Die Zelle hat den vollen Namen als `title` |
+| IR4 | Niedrig, älter: Ein Klick auf Urlaub oder Trainingsauftakt in der Saisonbilanz zeichnete das Fenster neu: Es sprang nach oben, der Fokus ging verloren. | ✅ behoben: `bilanzNeu` behält die Rollposition und den Fokus auf dem gedrückten Knopf |
+
+## IS. Prüfung der Abend-Änderungen (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 63bda18 (Kopf einzeilig), 2c5fb68 (Werbeangebote in Spalten), 23ad833 (Rückfragen nach R1) und e9acb86 (Prüfung IR).
+- **In Ordnung:**
+  - Kopf bei 1366×768, 1920×1080 und 115 %.
+  - Werbeangebote mit 2 und 3 Flächen (4 kommen nicht vor), die Tab-Folge in Lesereihenfolge.
+  - `bilanzNeu` löst kein zweites Konfetti, keine zweite Szene und keinen zweiten Ton aus.
+  - Kein Test hängt an „Abbrechen“, an der alten Reihenfolge oder an „Weiter“ ohne Pfeil.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IS1 | Hoch: `listeEinpassen` setzte eine Liste rechtsbündig, ohne zu prüfen, ob sie dann links hinausragt. Auf Seiten nahm es das Dokument als Rahmen statt der rollenden Spalte. Training: 27 von 38 Testspiel-Tagen nicht mehr klickbar. | ✅ behoben: Als Rahmen gilt der nächste Vorfahr, der abschneidet oder rollt, mit seinem Innenbereich ohne Bildlaufleiste. Die Liste wird höchstens so breit wie der Rahmen (`border-box`) und so weit verschoben, dass sie links und rechts drin bleibt. Gemessen: alle 30 Listen in Fenstern und auf Seiten im Rahmen, bei 1256 und bei 529 px. Auch die älteren Fälle Spielplan (`daysel`, 280 px hinaus) und Kabine (`kapsel`, 216 px) sind behoben |
+| IS2 | Mittel: Bei 130 % (966 px) wurde der Vereinsblock schmaler als „Mönchengladbach“, und der Kopf wurde höher. | ✅ behoben: Die Regel gilt erst ab 1001 px und nie schmaler als das längste Wort. Bei 966 px ist der Kopf wieder wie vorher, bei 1280 px bleibt er einzeilig |
+| IS3 | Mittel: Urlaub oder Auftakt auf der Training-Seite öffneten die geschlossene Saisonbilanz wieder, und die Seite zeigte den alten Wert. | ✅ behoben: `bilanzNeu` nur bei offener Bilanz, sonst `render`. Gemessen: Die Bilanz bleibt zu, die Seite zeigt „3 Wochen“ |
+| IS4 | Niedrig: Das Aufklappen der Lernstufen-Tabelle ordnete die ganzen Einstellungen um. | ✅ behoben: Die Tabelle ist eine eigene letzte Karte über alle Spalten. Gemessen: kein Sprung, die Spalten bleiben, 1129/1129 px |
+| IS5 | Klein: Ein `style` am `h4` überstimmte `.wb-raster h4`. | ✅ entfernt |
+
+Dazu aus den Hinweisen: Die Rückfrage „Trotzdem weiter“ (js/fenster.js:180) hat jetzt auch „Doch nicht“. „Weiter in die Sommerpause“ bleibt ohne ▶, weil `tests/ui-zwei-saisons.js:178` den Text mit `text-is` sucht.
+
+## IT. Prüfung der Änderungen bis 5c6c6aa (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 35fece5 (Menü in Spalten), ba970f1 (Stabmarkt nach Rollen, Rollen-Tabelle, Karriere-Abschluss), 72cdf6c (Vorbericht nach R1), 36ad4e0 (Vorstand in zwei Spalten), c39ba5d (Prüfung IS) und 5c6c6aa (Medizin). Gemessen in Edge headless bei 1280×720, 1000 px und 966×554 (130 %).
+- **In Ordnung:**
+  - `stabMarkt` mit 0 bis 12 Freien, bei gesperrtem Stab und vollen Rollen.
+  - `listeEinpassen` bei 43 Listen in Fenstern, Spalten und Seiten, auch beim zweiten Öffnen.
+  - Die Einstellungen mit der Lernstufen-Tabelle als letzter Karte.
+  - Vorbericht, „Doch nicht“, `bilanzOffen()`.
+  - Kein Test hängt an `.grid` oder `.card` der Vorstand-Seite.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IT1 | Mittel: Vorstand und Medizin verloren bei jedem `render()` die Rollposition ihrer Spalten. `SPALTEN` kannte die neuen Bereiche nicht. | ✅ behoben: `SPALTEN` umfasst jetzt auch Vorstand, Medizin, Fans, Medien, Post, Pokal, Transferliste und Akte. Die Stellen werden nach Klasse und Platz unter Gleichen zugeordnet statt nach der Reihenfolge aller Bereiche. Gemessen in 11 Ansichten mit rollenden Bereichen: alle Stellen bleiben. |
+| IT2 | Mittel: Am Saisonstart war die rechte Vorstand-Spalte bei 53 Vereinen leer (keine Beziehungen), links rollte das Saisonziel weg (bis 454 px). | ✅ behoben: Die Karten werden nach Inhalt verteilt. Links stehen Zielgespräch und Zwischenbilanz, rechts Saisonziel und Beziehungen. Ohne die ersten beiden steht das Saisonziel links, ohne rechte Karten gibt es eine Spalte. Gemessen bei FCB, B04, RWE und KSV am Saisonstart und spät: Die Seite rollt nie, höchstens die rechte Spalte bei FCB (99 px). |
+| IT3 | Niedrig: Das Menü rollte ab der 3. Saison, weil „Deine Karriere“ unter die hohe Karte „Spielstand sichern“ rutschte. | ✅ behoben: „Spielstand sichern“ läuft über zwei Zeilen, die Karriere-Liste hat eine Höchsthöhe und rollt für sich. In der App rollt es bei 0 bis 8 Saisons nicht mehr (1280×720 und 1920×1080). |
+| IT4 | Niedrig: Die Schwelle in `stabMarkt` (12) war zu hoch, die Tabelle mit 11 oder 12 Freien rollte. | ✅ behoben: Die Gruppen kommen ab 11 Freien. Gemessen: 10 Freie als Tabelle 650 px, 11 und 12 als Gruppen 349 px. |
+| IT5 | Niedrig: Nach „◀ Alle Rollen“ stand der Fokus auf ✕. | ✅ behoben: Der Fokus geht zurück auf „alle N ›“ der Rolle, aus der man kam. |
+| IT6 | Niedrig: Bei 130 % lag „Weitermachen“ im Karriere-Abschluss mit dem Fokus außerhalb des Bildes. | ✅ behoben: Liegt der Knopf außerhalb, rollt das Fenster, bis er in der Mitte steht. Gemessen bei 966×554: y 468 bis 506 statt 553 bis 591. |
+
+Ohne Rückschritt, offen gelassen: Wird das Fenster bei offener Ausklappliste kleiner, behält die Liste ihre Lage bis zum nächsten Öffnen. Das war vor IS1 genauso.
+
+## IU. Prüfung der Änderungen bis ebe203a (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden die Commits 5c6c6aa..ebe203a: eine Werbefläche, R1-Pfeile, Fans und Medien, `--kopf-h`, Pressekonferenz, Escape wie ✕ und die Behebung von IT.
+- **In Ordnung:**
+  - `--kopf-h` beim Wechsel der Ansichten, bei Größenänderung und mit 💡.
+  - Escape: alle ✕ ohne Nebenwirkung und nirgends doppelt; Live-Spiel, Konferenz und `zgGruss` wie vorher.
+  - Der Vorstand in allen Phasen, mit und ohne Lernstufen.
+  - Die Pressekonferenz mit 3 und 4 Antworten.
+  - Die Tests: Nur `ui-zwei-saisons.js:178` hing an den Texten und ist angepasst.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IU1 | Mittel: Beim Wechsel des Spielers im Transfermarkt behielt die Akte die Rollstelle des vorigen. Der Name stand außerhalb des Bildes, der Fokus darauf. | ✅ behoben: Jeder Rollbereich trägt `data-roll` mit einem Schlüssel für seinen Inhalt (Akte: Spieler-id), `rollStellen` übernimmt die Stelle nur bei gleichem Schlüssel. Dazu setzt `trWahl` die Akte selbst auf 0. Gemessen: A bleibt beim Neuzeichnen bei 88, B beginnt bei 0. |
+| IU2 | Mittel: Nach Filter, Sortierung oder Wechsel zwischen Karten und Liste blieb die Transferliste an der alten Stelle, der erste Treffer war nicht zu sehen. | ✅ behoben: Liste und Karten tragen Filter und Sortierung als `data-roll`. Die Kaderliste trägt die Sortierung, die Kaderkarte den gewählten Spieler. Gemessen: Nach „1. Liga“ steht die Liste bei 0. Neuzeichnen ohne Änderung behält die Stelle in allen 11 Ansichten. |
+| IU3 | Mittel (älter): Unter etwa 1200 px Breite oder bei 115 % wurde der Ansichtskopf zweizeilig (87 statt 43 px), dann rollten fast alle Unterseiten (Pokal bis 198 px). | ✅ behoben in drei Schritten. (1) Der Ansichtskopf bleibt ab 901 px einzeilig, die Schnellwahl-Knöpfe werden bei Bedarf schmaler (mindestens 22 px). (2) `kopfHoeheMerken` läuft am Ende von `render`, rechnet die Mehrhöhe des Ansichtskopfs ein und gleicht einen verbleibenden Überstand aus; die Mindesthöhen der Seiten sind 400 bzw. 410 statt 470 bzw. 480 px. (3) Pokal-Kacheln in einer Reihe und Medien in drei Spalten ab 1001 px, Wappen neben dem Text im Stab bis 1200 px. Gemessen am Tag 250 (FCB): alle 22 Ansichten ohne Rollen bei 1026×720, 1099×748, 1126×720, 1256×720 und 1920×1080. |
+
+## IV. Prüfung der Änderungen ebe203a..afe6f37 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden Fokus zurück, Tab-Falle, Kontrast, Talentsterne, Lizenzkarte mit `evSpaeterEigen`, `data-roll`, der einzeilige Ansichtskopf und `kopfHoeheMerken`.
+- **In Ordnung:**
+  - Tab-Falle in Live-Fenster, Einstellungen (73 Elemente) und Lizenz; ein leeres Fenster hält den Fokus.
+  - Fokus zurück bei Menü, Kaderkarte, Transfer, Suche, Konferenz und Abpfiff; die Rollstände bleiben.
+  - `data-roll` bei Kauf, Merken und Gespräch.
+  - Die Schnellwahl bei 901 bis 1001 px.
+  - Die Lizenzkarte in allen Stufen, mit genau einem `#ev-spaeter`.
+  - Die Tests: ui-lernstufen und vor-tag-ende.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IV1 | Niedrig: Das ⓘ der Lizenzbereiche las „Bisher der Co-Trainer wählt …“. | ✅ behoben: „Spielstil: Der Co-Trainer wählt den Stil gegen jeden Gegner neu. Das bleibt so, bis du eingreifst.“ |
+| IV2 | Niedrig: Der Satz, was die ⓘ bedeuten, wurde selbst in ein ⓘ gefaltet und war nirgends sichtbar. | ✅ behoben: ein Satz mit `data-bleibt` („Was mit ⓘ markiert ist, übernimmt der Trainerstab, bis du selbst eingreifst.“). Gemessen: sichtbar. |
+| IV3 | Niedrig: Talentsterne ohne Namen für Bildschirmleser in den Karten von Jugend und Zweiter sowie in der Scoutstärke. | ✅ behoben: überall `sterneHtml(p)`. |
+| IV4 | Niedrig: Tab führte aus einer Szene (Vollbild) unsichtbar ins Fenster darunter. | ✅ behoben: Der Tasten-Fänger der Szenen hält Tab auf dem Knopf der Szene. |
+| IV5 | Niedrig: Bei `closeOv();ov(…)` ging der Ursprung verloren, zum Beispiel Suche → Spielerkarte → Esc landete auf body. | ✅ behoben: `OV_ALT` hält den Ursprung bis zum Microtask. Gemessen: Esc führt zurück auf den Suchknopf. |
+| IV6 | Niedrig: Brachte der Ausgleich in `kopfHoeheMerken` nichts, kostete jedes `render` zwei Layouts mehr (Kader 45 → 68 ms). | ✅ behoben: Ein Fehlschlag wird je Ansicht, Größe und Überstand gemerkt. Gemessen: gleiche Zeit mit und ohne. Dazu passen bei 1280×720 mit 115 % (innen 1113×630) jetzt 21 von 22 Ansichten: Mindesthöhen 340/350, kompakter Stab, Tabelle und Pokal unter 680 px Höhe. Die Kabine rollt nur bei offenem Ereignisfenster um 3 px. |

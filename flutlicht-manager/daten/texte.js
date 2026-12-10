@@ -59,8 +59,8 @@ const FANSTIMMEN={
     'Die Führung hat den Draht zu uns verloren. Das vergessen wir nicht so schnell.'],
   umfeldPlus:['Der Verein hört uns endlich zu. So soll das sein.','Rund um den Verein passt es gerade. Man fühlt sich ernst genommen.'],
   umfeldMinus:['Vom Verein hört man nur leere Worte.','Wir fühlen uns nicht ernst genommen. Das merkt man im ganzen Umfeld.'],
-  gespraechPlus:['Gutes Gespräch mit dem Trainer. Der hört wenigstens zu.','Endlich nimmt uns jemand ernst. Daumen hoch für das Fan-Gespräch.'],
-  gespraechMinus:['Wieder nur leere Worte vom Trainer. Ich glaub das nicht mehr.','Fan-Gespräch? Eher Fan-Beschwichtigung.'],
+  gespraechPlus:['Gutes Gespräch heute. Da hört wenigstens jemand zu.','Endlich nimmt uns jemand ernst. Daumen hoch für das Fan-Gespräch.'],
+  gespraechMinus:['Wieder nur leere Worte. Ich glaub das nicht mehr.','Fan-Gespräch? Eher Fan-Beschwichtigung.'],
   derby:['Derby gegen {g}! Die ganze Stadt wartet darauf.','Gegen {g} zählt nur ein Sieg. Alles andere ist egal.','Derbyzeit! {g} soll sich warm anziehen.'],
   // L5b: das letzte Pflichtspiel ({g} Gegner, {e} Ergebnis aus deiner Sicht), Häme der Rivalen ({e} aus ihrer Sicht), Neuzugänge ({n})
   spielSieg:['{e} gegen {g}! So will ich das sehen.','Verdienter Sieg gegen {g}. Die Jungs haben gekämpft.','Drei Punkte gegen {g}, {e}. Schönes Wochenende!'],
@@ -80,7 +80,7 @@ const FANSTIMMEN={
   gut:['Was für eine Stimmung gerade. Ich bin stolz auf diesen Verein.','Selten so gern ins Stadion gegangen wie in dieser Saison.','Die Kurve brennt. So muss das sein!'],
   mies:['Mir fehlt gerade die Lust aufs Stadion.','Früher war mehr Herz drin. Heute ist alles nur noch Geschäft.','Ich geh noch hin, aber die Stimmung ist im Keller.'],
   ruhig:['Samstag zählt nur eins: drei Punkte.','Wer fährt mit zum Auswärtsspiel? Im Bus sind noch Plätze frei.','Schöne Grüße an alle aus Block 12!',
-    'Die Bratwurst im Stadion ist immer noch die beste der Liga.','Bin gespannt, was sich der Trainer diese Woche ausdenkt.'],
+    'Die Bratwurst im Stadion ist immer noch die beste der Liga.','Bin gespannt, was sich das Trainerteam diese Woche ausdenkt.'],
   sommer:['Endlich bald wieder Fußball. Die Sommerpause ist viel zu lang.','Wer kommt, wer geht? Ich halt das Transferfenster kaum aus.',
     'Neue Saison, neues Glück. Die Dauerkarte ist schon bestellt.']
 };

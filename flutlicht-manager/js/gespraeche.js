@@ -10,7 +10,7 @@ const THEMA_HILFE={rolle:'Er sieht sich höher, als du ihn einsetzt. Erklären h
   konkurrent:`Zusage: ${Math.round(RGS.versprechen.konkurrent.tage/30)} Monate kein Neuzugang auf seiner Position, der höchstens ${RGS.versprechen.konkurrent.staerke} Punkte schwächer ist als er.`,
   lob:'Passt nach einer guten Note, nach einer schlechten wirkt es seltsam.',kritik:'Passt nach einer schwachen Note. Manche spornt es an, andere trifft es hart.'};
 const HALTUNGEN={v:'verständnisvoll',s:'sachlich',b:'bestimmt'};
-THEMA_HILFE.schuetzen='Für junge Spieler nach einem schweren Spiel oder bei zu viel Last: senkt das Risiko eines Knacks und baut Selbstvertrauen auf (K08).';
+THEMA_HILFE.schuetzen='Für junge Spieler nach einem schweren Spiel oder bei zu viel Last: senkt das Risiko eines Knacks und baut Selbstvertrauen auf.';
 const M_ANSPRACHEN={rueckendeckung:'Rückendeckung',weckruf:'Weckruf',ziel:'Ziel neu setzen',endspiel:'Endspiel-Rede',rotation:'Rotation ankündigen'};
 const M_ANSPRACHE_BILD={rueckendeckung:'🫂',weckruf:'⏰',ziel:'🎯',endspiel:'🔥',rotation:'🔄'}; /* Bildknöpfe (K35h N124) */
 const M_ANSPRACHE_HILFE={rueckendeckung:'passt nach einer Niederlagenserie: Selbstvertrauen und Stimmung aller steigen',weckruf:'passt bei schwachen Ergebnissen trotz guter Lage: die nächsten zwei Spiele zählen für die Form stärker, Kämpfer mögen das, Diven nicht',
@@ -87,7 +87,7 @@ function antwortText(p,thema,w,streit,anlass,geloest,vs){const n=last(p.n);
   if(streit)return`${n} wird laut und knallt die Tür zu. Ihr habt euch gestritten.${geloest===false?' Er will jetzt offiziell weg.':''}`;
   let t=w>=6?`„Danke, Trainer. Das wollte ich hören.“`:w>=2?`„In Ordnung, ich verstehe.“`:w>0?`${n} nickt, wirkt aber nicht überzeugt.`:w>-3?`${n} zuckt mit den Schultern.`:`${n} ist sichtlich getroffen.`;
   if(thema==='kritik'&&w>0)t=`„Sie haben recht. Ich zeige es Ihnen im nächsten Spiel.“`;
-  if(vs)t+=` Zusage: ${versprechenText(vs)}.`;if(geloest===true)t+=' Der Gesprächswunsch ist erledigt.';else if(geloest===false)t+=' Er ist nicht zufrieden und will offiziell weg.';
+  if(vs){const vt=versprechenText(vs);t+=` Zusage: ${vt}${vt.endsWith('.')?'':'.'}`;} /* endet die Zusage auf ein Datum, kein zweiter Punkt */if(geloest===true)t+=' Der Gesprächswunsch ist erledigt.';else if(geloest===false)t+=' Er ist nicht zufrieden und will offiziell weg.';
   return t;}
 
 // ---------- Versprechen (K15 §5.3): mit Bedingung und Frist, laufend überwacht ----------
@@ -98,7 +98,7 @@ function versprechenAnlegen(p,art){const V=RGS.versprechen,v={id:(S.vsId=(S.vsId
   if(art==='konkurrent'){v.bis=v.von+V.konkurrent.tage;v.str=Math.round(p.str);}
   S.vs=[...(S.vs||[]).filter(x=>x.stand==='offen'||x.ende>absTag(S.tag)-120),v];return v;}
 function versprechenText(v){const V=RGS.versprechen,bis=v.bis!=null?datumKurz(v.bis-absTag(0)):'';
-  if(v.art==='einsatz')return`mindestens ${Math.round(V.einsatz.anteil*100)} % der Minuten in ${v.n} Pflichtspielen (bisher ${v.spiele}, ${v.min} Minuten)`;
+  if(v.art==='einsatz')return`mindestens ${Math.round(V.einsatz.anteil*100)} % der Minuten in ${v.n} Pflichtspielen (bisher ${nWort(v.spiele,'Spiel','Spiele')}, ${v.min} Minuten)`;
   if(v.art==='geduld')return`ein Startelf-Einsatz bis ${bis}`;if(v.art==='wechsel')return`bei einem Angebot ab ${fmt(v.preis)} darf er gehen (bis ${bis})`;
   return`kein Neuzugang auf seiner Position ab Stärke ${v.str-V.konkurrent.staerke} (bis ${bis})`;}
 function versprechenEnde(v,stand){const V=RGS.versprechen,G=RGS.glaubwuerdigkeit,p=PIX.get(v.pid);v.stand=stand;v.ende=absTag(S.tag);if(!p)return;

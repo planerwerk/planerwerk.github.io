@@ -50,7 +50,7 @@ function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLEl
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
   const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o,id),still=szeneSvg(name,id,farbe,'sz-bild');
   el.className=`sz sz-${o.art||'zoom'}${vid?' sz-mit-video':''}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
-  el.innerHTML=`${vid?szeneVideoHtml(vid,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
+  el.innerHTML=`${vid?szeneVideoHtml(vid,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▶</button>`;
   const vorher=SZ_DANACH;SZ_DANACH=null;if(vorher)vorher(); /* eine noch offene Szene ist damit zu Ende */
   if(!SZ_FOKUS||!SZ_FOKUS.isConnected)SZ_FOKUS=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
   el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,vid?RSZ().videoMax:o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;
@@ -76,21 +76,24 @@ function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='und
   else if(typeof ereignisNachRender==='function')try{ereignisNachRender();}catch(e){}} /* ein Ereignis, das während der Szene wartete, geht jetzt auf (K35g W5g3, T40.3) */
 const szeneOffen=()=>{const el=typeof document!=='undefined'&&document.getElementById&&document.getElementById('szene');return!!(el&&!el.hidden&&el.innerHTML);};
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const el=document.getElementById('szene');
-  if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}},true);
+  if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}
+  else if(el&&!el.hidden&&el.innerHTML&&e.key==='Tab'){e.preventDefault();e.stopPropagation();const k=el.querySelector('button');if(k&&k.focus)k.focus();}},true); /* Tab bleibt in der Szene, sonst lief der Fokus unsichtbar ins Fenster darunter (Prüfung IV4) */
 // Anlässe (K35d §8, Tabelle)
 // Abpfiff: Sieg, Unentschieden oder Niederlage, drei Sekunden, danach das Ergebnis darunter
 // Welle 5g (K35g W5g3, Lauf 40: zwei Vollbilder je Spiel, über 100 je Saison): Vollbilder zum Spiel nur zu besonderen Anlässen.
 // Besonders: Pokal und Europapokal, Derby; zum Anpfiff außerdem Flutlicht und Schnee bei Heimspielen. Ergebnis: Sieg in Pokal, Europapokal oder Derby, Niederlage nur, wenn sie das Aus bedeutet.
-function szeneSpielArt(){try{const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null;if(!e)return{};const geg=[e.h,e.a].find(x=>typeof x==='number'&&x!==S.my);
-  return{wettbewerb:!!e.art&&e.art!=='liga',derby:geg!=null&&typeof istDerby==='function'&&istDerby(S.my,geg)};}catch(x){return{};}}
-function szeneAbpfiffBesonders(sieg,remis,ko){const a=szeneSpielArt();return(sieg&&(a.wettbewerb||a.derby))||(!sieg&&!remis&&ko&&a.wettbewerb)||(remis&&a.derby);}
-function szeneAbpfiff(sieg,remis,ko){try{if(typeof jingle==='function')jingle(sieg?'sieg':remis?'unentschieden':'niederlage');}catch(e){} /* Jingle nach jedem eigenen Pflichtspiel, wenn es Dateien gibt (Klang-Paket) */
-  if(!szeneAbpfiffBesonders(sieg,remis,ko))return false;return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,spiel:1,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
+// m: das Spiel mit h, a und den Marken des Wettbewerbs (cup, supercup, eu, rel), wie es im Ergebnis steht. Ohne m oder für das, was m nicht sagt, gilt der Termin von heute.
+// Der Gegner kommt aus der Paarung: nur Europapokal-Termine tragen h und a, und nach dem Abpfiff kennt meinSpiel das Pokalspiel nicht mehr (Prüfung IJ3).
+function szeneSpielArt(m){try{const e=typeof meinSpiel==='function'?meinSpiel(S.tag):null,f=m&&m.h!=null?[m.h,m.a]:e&&typeof paarung==='function'?paarung(e):null,geg=f?(f[0]===S.my?f[1]:f[0]):null;
+  return{wettbewerb:!!(m&&(m.cup||m.supercup||m.eu||m.rel))||(!!e&&!!e.art&&e.art!=='liga'),derby:geg!=null&&typeof istDerby==='function'&&istDerby(S.my,geg)};}catch(x){return{};}}
+function szeneAbpfiffBesonders(sieg,remis,ko,m){const a=szeneSpielArt(m);return(sieg&&(a.wettbewerb||a.derby))||(!sieg&&!remis&&ko&&a.wettbewerb)||(remis&&a.derby);}
+function szeneAbpfiff(sieg,remis,ko,m){try{if(typeof jingle==='function')jingle(sieg?'sieg':remis?'unentschieden':'niederlage');}catch(e){} /* Jingle nach jedem eigenen Pflichtspiel, wenn es Dateien gibt (Klang-Paket) */
+  if(!szeneAbpfiffBesonders(sieg,remis,ko,m))return false;return szeneZeigen(sieg?'szene_sieg_jubel':remis?'szene_unentschieden':'szene_niederlage',{art:'zoom',dauer:RSZ().dauer,spiel:1,text:sieg?'Sieg!':remis?'Unentschieden':'Niederlage'});}
 // Live: wie abpfiffSequenz (Elfmeterschießen, im Rückspiel das Gesamtergebnis G.o.agg, Prüfung ID7)
-function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];return szeneAbpfiff(d>0,d===0,!!(G.o&&G.o.ko));}catch(e){return false;}}
+function szeneAbpfiffLive(G){try{if(!G||!S||(G.o&&G.o.test))return false;const s=G.hid===S.my?0:1,A=G.o&&G.o.agg,d=G.pen?G.pen[s]-G.pen[1-s]:A?(G.sc[s]+A[s])-(G.sc[1-s]+A[1-s]):G.sc[s]-G.sc[1-s];const o=G.o||{};return szeneAbpfiff(d>0,d===0,!!o.ko,{h:G.hid,a:G.aid,cup:o.wb==='pokal',eu:!!o.wb&&o.wb!=='pokal'&&o.wb!=='test'});}catch(e){return false;}}
 function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.my?1:-1;if(s<0||m.test)return;
   const sc=[m.hg,m.ag],A=m.agg,d=m.pen?m.pen[s]-m.pen[1-s]:A?(sc[s]+A[s])-(sc[1-s]+A[1-s]):sc[s]-sc[1-s]; /* wie szeneAbpfiffLive: Elfmeterschießen, sonst im Rückspiel das Gesamtergebnis (Prüfung IE2) */
-  szeneAbpfiff(d>0,d===0,!!(m.ko||A||m.pen));}catch(e){}}
+  szeneAbpfiff(d>0,d===0,!!(m.ko||m.cup||m.supercup||A||m.pen),m);}catch(e){}} /* K.o. steht nicht im Ergebnis: Pokal und Supercup sind immer K.o. (Prüfung IJ3) */
 // Saisonende: Meister, Pokal, Aufstieg, Abstieg (die größte Nachricht zuerst)
 function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
   const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me))||(sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me); /* auch die verlorene Relegation (Prüfung ID7) */
@@ -101,7 +104,7 @@ function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
 // danach startet das Spiel erst, wenn die Szene zu ist (ID1).
 function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
   try{if(typeof jingle==='function'&&typeof ersterPflichttag==='function'&&S.tag===ersterPflichttag(S.my))jingle('saisonstart');}catch(e){} /* erstes Pflichtspiel der Saison (Klang-Paket) */
-const sa=szeneSpielArt(),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
+  const sa=szeneSpielArt({h:G.hid,a:G.aid}),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
   const w=szeneWetter(),st=!(G.o&&G.o.neutral)?stadionSzene(G.hid,w):null; /* Paket 5: Stadion mit Wahrzeichen, daheim das eigene, auswärts das des Gegners */
   if(st&&szeneZeigen(st[0],{pre:st[1],text:G.hid===S.my?'Heimspiel':`Auswärtsspiel in ${tn(G.hid)}`,danach,spiel:1}))return true;
   if(G.hid!==S.my||(G.o&&G.o.neutral)){const b=SZENEN.v.szene5_bus&&hash32(['bus',S.seed,S.tag].join('|'))%2?'szene5_bus':'szene_mannschaftsbus';return szeneZeigen(b,{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});}

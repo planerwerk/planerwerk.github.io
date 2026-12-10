@@ -171,8 +171,8 @@ const stumm=ev=>ev('render=()=>{};save=()=>{};toast=()=>{};ov=()=>{};closeOv=()=
     `${q.b0} → ${c&&c.base}, Grenze +${(q.max*100).toFixed(1)} %, Wert ${k0} → ${S.vhSkill.toFixed(1)}`);}
 // 28. Gier: Gegenangebote steigen, bleiben unter der Grenze, die Geduld sinkt; danach Abbruch mit Notangebot (72–85 % des ersten), Ablehnen nimmt die Firma aus der Liste
 {const {S,ev}=welt(false);stumm(ev);const V=ev('RF').werbung.verhandlung,f='ausruester',l=S.werbOffers[f],i=l.findIndex(o=>!ev('istUmstritten')(o)),o=l[i],q=ev('vhStart')(f,o),k0=ev('vhSkill()');
-  q.f.base=q.b0*2;q.f.win=q.w0;let steigt=true,unter=true,alt=o.base,r=0;const grenze=q.b0+q.w0*V.siegAnteil;
-  while(!q.ab&&r<20){ev('vhBieten')(f,i);r++;if(!q.ab){steigt=steigt&&o.base>=alt;unter=unter&&(o.base+o.win*V.siegAnteil)<=grenze*(1+q.max)+1000;alt=o.base;}}
+  q.f.base=q.b0*2;q.f.win=q.w0;let steigt=true,unter=true,alt=o.base,r=0;const sa=ev('vhSiegQuote')(),grenze=q.b0+q.w0*sa; /* Siegquote nach Ansehen, mindestens siegAnteil (Prüfung IL7) */
+  while(!q.ab&&r<20){ev('vhBieten')(f,i);r++;if(!q.ab){steigt=steigt&&o.base>=alt;unter=unter&&(o.base+o.win*sa)<=grenze*(1+q.max)+1000;alt=o.base;}}
   const n=o.base/q.b0,not=q.ab&&n>=V.notfall[0]-0.01&&n<=V.notfall[1]+0.01,n0=l.length;ev('vhAblehnen')(f,i);
   pruef(steigt&&unter&&not&&r<=q.g0&&l.length===n0-1&&S.vhSkill<k0,'Verhandlung: Gegenangebote steigen bis höchstens zur Grenze, die Geduld reicht für höchstens g0 Runden, dann Notangebot; Ablehnen streicht die Firma, ein Abbruch senkt den versteckten Wert',
     `${r} Runden (Geduld ${q.g0}), Notangebot ${(n*100).toFixed(0)} %`);}
