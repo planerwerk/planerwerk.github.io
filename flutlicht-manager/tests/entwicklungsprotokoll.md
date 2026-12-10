@@ -424,6 +424,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Lizenzkarte (Ereignis „Neue Lizenz“) passt auf eine Seite.** Gefunden im Langlauf mit Lernstufen: Bisher stand je neuem Bereich eine Zeile mit Erklärung und „Hingehen“ da.
+    - Vorher bei 1280×720: B-Lizenz (21 Bereiche) 1697 px hoch, rollte 1053 px; C- und A-Lizenz rollten rund 300 px.
+    - Jetzt sind die Bereiche nach Ansicht gruppiert, mit einem „Hingehen“ je Ansicht und in bis zu 5 Spalten. Was der Stab bisher tat, steht im ⓘ am Namen.
+    - Vorschlag und Knöpfe stehen in einer Zeile, das Gehalt steht rechts neben dem Titel.
+    - Gemessen: alle Stufen ohne Rollen, die B-Lizenz ist 622 px hoch.
+    - Im Ereignisfenster gibt es nur noch ein „Später“. Das der Karte übernimmt die id `ev-spaeter` und verschiebt wie bei jedem Ereignis. Die zweite Leiste mit „Später“ entfällt (`evSpaeterEigen`).
+    - In der Post-Ansicht klickt „Später“ die Karte weiter weg.
+    - Tests: `#ev-spaeter` und `.lzkarte button:text-is("Später")` treffen weiter. Nach diesem „Später“ ist die Karte zu, das Ereignis bleibt aber offen.
   - **Kontrast gemessen** (eigene Messung, axe ist nicht im Repo): Verglichen wurde jeder sichtbare Text in allen Ansichten, Spielerkarten, Einstellungen, Menü, Stabmarkt und Lizenz mit dem ersten deckenden Hintergrund.
     - Einziger Fund: Der gewählte Knopf in der Auswahlleiste hatte grau auf Gelb nur 4,1:1. Er hat jetzt dunkle Schrift wie `.go`.
     - Die Talentsterne (3,2:1) sind Grafik, dafür reicht 3:1.

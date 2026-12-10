@@ -906,7 +906,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @media (min-width:1200px){.ovb.ovb:has(.sm-gruppen){width:min(1240px,100%)}} /* vereinslose Mitarbeiter nach Rollen in drei Spalten (10.12.2026) */
 @media (min-width:900px){.ovb:has(> .card #imp){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ovb:has(> .card #imp)>:not(.card){grid-column:1/-1}.ovb:has(> .card #imp)>.card:has(#exp){grid-row:span 2}.mn-karriere{max-height:max(150px,calc(100vh - 520px));overflow:auto}} /* die hohe Karte „Spielstand sichern“ über zwei Zeilen, sonst rutscht die Karriere darunter und das Menü rollt ab der 3. Saison (Prüfung IT3) */ /* Menü „Spielstand“: Karten nebeneinander, rollte bei 1280 × 720 69 px (10.12.2026) */
 .pk-los-zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px;align-items:start}.pk-los-zwei td{padding-top:2px;padding-bottom:2px;font-size:14px;line-height:1.35}
-@media (min-width:1200px){.ovb.ovb:has(.pk-los-zwei){width:min(1240px,100%)}}.ovb.ovb:has(.pk-los-zwei),.ovb.ovb:has(.wb-raster){margin-top:0} /* lange Ereignisse ohne Abstand oben */ /* Pokal-Auslosung mit 32 Paarungen in zwei Spalten (10.12.2026) */
+@media (min-width:1200px){.ovb.ovb:has(.pk-los-zwei){width:min(1240px,100%)}}.ovb.ovb:has(.pk-los-zwei),.ovb.ovb:has(.wb-raster),.ovb.ovb:has(.lz-ber-g:nth-child(5)){margin-top:0} /* lange Ereignisse ohne Abstand oben */ /* Pokal-Auslosung mit 32 Paarungen in zwei Spalten (10.12.2026) */
 @media (min-width:1200px){.ovb.ovb:has(> .sb-titel){width:min(1240px,100%)}} /* Saisonbilanz breit: die Liga-Zeilen brechen seltener um (10.12.2026) */
 .ovb:has(> .sb-titel){gap:8px}.ovb:has(> .sb-titel)>p{margin:0}
 .wb-raster{columns:2 480px;column-gap:22px}.wb-raster>.wb-flaeche{break-inside:avoid;display:flow-root} /* Spalten statt Raster: bei drei Flächen keine Lücke neben dem Stadionnamen (10.12.2026) */
@@ -1051,6 +1051,10 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .as-kopf .bkn-bild{font-size:18px}
 .ifr-karte .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 /* Pressekonferenz: Antworten nebeneinander, Knopf jeweils unten; untereinander rollte das Fenster bei 1280×720 um 80 px (10.12.2026) */
+/* Lizenzkarte: neue Bereiche nach Ansicht in Spalten (10.12.2026) */
+.lz-ber{columns:5 190px;column-gap:12px;margin:6px 0}.lz-ber-g{break-inside:avoid;display:flow-root;margin:0 0 8px;padding:5px 10px 3px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.lz-ber-k{display:flex;align-items:center;justify-content:space-between;gap:8px}.lz-ber-k h4{margin:0}.lz-ber ul{margin:4px 0 2px;padding-left:18px}.lz-ber li{margin:0;line-height:1.3;font-size:15px}@media (min-width:900px){.lzkarte:has(.lz-ber)>.lz-gehalt{float:right;margin:0 0 0 16px}}.lz-fuss{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.lz-fuss>p{flex:1 1 360px;margin:0}.lz-fuss>.zg-knoepfe{margin:0 0 0 auto}.lzkarte:has(.lz-ber)>p{margin:4px 0}
+@media (min-width:1200px){.ovb.ovb:has(.lz-ber-g:nth-child(5)){width:min(1240px,100%)}}
 .pk-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.pk-opts>.card{display:flex;flex-direction:column;margin:0}.pk-opts>.card>p{margin:0 0 6px}.pk-opts>.card>button{margin-top:auto;align-self:flex-start}
 .exkl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
 .zt-unter{margin:-4px 0 10px;font-style:italic;font-size:14px;color:#444} /* Anlass unter der Schlagzeile (6.12.2026) */
