@@ -1177,6 +1177,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .qs-spiele{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800;margin-bottom:8px}
 .qs-lohn{display:flex;flex-wrap:wrap;gap:8px}
 .qs-frei{background:var(--signal);border:2px solid var(--kante);border-radius:999px;padding:3px 12px;font-weight:800}
+/* Lizenz-Fenster (Trainerkarte im Büro) bei 1280 × 720: rollte um 172 px. Ab 1001 px breit, Schritte mit Symbol links, Belohnungen enger (10.12.2026) */
+@media (min-width:1001px){.ovb.ovb:has(.card.qs){width:min(1240px,100%)}
+  .ovb:has(.card.qs) .qs-k{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:10px;align-items:center}
+  .ovb:has(.card.qs) .qs-k>.qs-sym{grid-row:span 2;font-size:30px}
+  .ovb:has(.card.qs) .qs-lohn{gap:5px}.ovb:has(.card.qs) .qs-frei{padding:1px 9px;font-size:13px}
+  .ovb:has(.card.qs) .qs-k{padding-top:8px;padding-bottom:8px}.ovb:has(.card.qs) .qs-k button{padding:3px 10px;font-size:13px}
+  .ovb:has(.card.qs) .nq-liste:not(:has(.qs-k)){padding-top:8px;padding-bottom:8px}.ovb:has(.card.qs) .nq-liste:not(:has(.qs-k))>h3{margin:0 0 2px}
+  .ovb.ovb:has(.card.qs){margin-top:0}}
 .lz-tabelle summary{cursor:pointer;font-weight:800;margin-top:10px}
 .ovb:has(> .ev-erg){width:min(640px,100%);margin-top:8vh}
 .ev-erg{display:grid;gap:12px}
