@@ -59,6 +59,7 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - **Auf 7d86203:** code, ansichten-rauch, ui-zugang grün.
 - **Auf 8c55a4a** (3739ba6, Fenster bei 1280×720 mit 115 %): code, ansichten-rauch, ui-zugang, ui-lernstufen grün.
 - **Auf 4c5af86** (26cdcff, niedrige Fenster bis 650 px): code, ansichten-rauch, ui-zugang grün.
+- **Auf c3db532** (Lizenz-Fenster bei 115 %, letzter Stand vor 17 Uhr): code, ansichten-rauch, ui-lernstufen grün.
 
 | Nr. | Fund | Stand |
 |---|---|---|
