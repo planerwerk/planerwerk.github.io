@@ -4124,3 +4124,23 @@ Geprüft wurden die Commits 5c6c6aa..ebe203a: eine Werbefläche, R1-Pfeile, Fans
 | IU1 | Mittel: Beim Wechsel des Spielers im Transfermarkt behielt die Akte die Rollstelle des vorigen. Der Name stand außerhalb des Bildes, der Fokus darauf. | ✅ behoben: Jeder Rollbereich trägt `data-roll` mit einem Schlüssel für seinen Inhalt (Akte: Spieler-id), `rollStellen` übernimmt die Stelle nur bei gleichem Schlüssel. Dazu setzt `trWahl` die Akte selbst auf 0. Gemessen: A bleibt beim Neuzeichnen bei 88, B beginnt bei 0. |
 | IU2 | Mittel: Nach Filter, Sortierung oder Wechsel zwischen Karten und Liste blieb die Transferliste an der alten Stelle, der erste Treffer war nicht zu sehen. | ✅ behoben: Liste und Karten tragen Filter und Sortierung als `data-roll`. Die Kaderliste trägt die Sortierung, die Kaderkarte den gewählten Spieler. Gemessen: Nach „1. Liga“ steht die Liste bei 0. Neuzeichnen ohne Änderung behält die Stelle in allen 11 Ansichten. |
 | IU3 | Mittel (älter): Unter etwa 1200 px Breite oder bei 115 % wurde der Ansichtskopf zweizeilig (87 statt 43 px), dann rollten fast alle Unterseiten (Pokal bis 198 px). | ✅ behoben in drei Schritten. (1) Der Ansichtskopf bleibt ab 901 px einzeilig, die Schnellwahl-Knöpfe werden bei Bedarf schmaler (mindestens 22 px). (2) `kopfHoeheMerken` läuft am Ende von `render`, rechnet die Mehrhöhe des Ansichtskopfs ein und gleicht einen verbleibenden Überstand aus; die Mindesthöhen der Seiten sind 400 bzw. 410 statt 470 bzw. 480 px. (3) Pokal-Kacheln in einer Reihe und Medien in drei Spalten ab 1001 px, Wappen neben dem Text im Stab bis 1200 px. Gemessen am Tag 250 (FCB): alle 22 Ansichten ohne Rollen bei 1026×720, 1099×748, 1126×720, 1256×720 und 1920×1080. |
+
+## IV. Prüfung der Änderungen ebe203a..afe6f37 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden Fokus zurück, Tab-Falle, Kontrast, Talentsterne, Lizenzkarte mit `evSpaeterEigen`, `data-roll`, der einzeilige Ansichtskopf und `kopfHoeheMerken`.
+- **In Ordnung:**
+  - Tab-Falle in Live-Fenster, Einstellungen (73 Elemente) und Lizenz; ein leeres Fenster hält den Fokus.
+  - Fokus zurück bei Menü, Kaderkarte, Transfer, Suche, Konferenz und Abpfiff; die Rollstände bleiben.
+  - `data-roll` bei Kauf, Merken und Gespräch.
+  - Die Schnellwahl bei 901 bis 1001 px.
+  - Die Lizenzkarte in allen Stufen, mit genau einem `#ev-spaeter`.
+  - Die Tests: ui-lernstufen und vor-tag-ende.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IV1 | Niedrig: Das ⓘ der Lizenzbereiche las „Bisher der Co-Trainer wählt …“. | ✅ behoben: „Spielstil: Der Co-Trainer wählt den Stil gegen jeden Gegner neu. Das bleibt so, bis du eingreifst.“ |
+| IV2 | Niedrig: Der Satz, was die ⓘ bedeuten, wurde selbst in ein ⓘ gefaltet und war nirgends sichtbar. | ✅ behoben: ein Satz mit `data-bleibt` („Was mit ⓘ markiert ist, übernimmt der Trainerstab, bis du selbst eingreifst.“). Gemessen: sichtbar. |
+| IV3 | Niedrig: Talentsterne ohne Namen für Bildschirmleser in den Karten von Jugend und Zweiter sowie in der Scoutstärke. | ✅ behoben: überall `sterneHtml(p)`. |
+| IV4 | Niedrig: Tab führte aus einer Szene (Vollbild) unsichtbar ins Fenster darunter. | ✅ behoben: Der Tasten-Fänger der Szenen hält Tab auf dem Knopf der Szene. |
+| IV5 | Niedrig: Bei `closeOv();ov(…)` ging der Ursprung verloren, zum Beispiel Suche → Spielerkarte → Esc landete auf body. | ✅ behoben: `OV_ALT` hält den Ursprung bis zum Microtask. Gemessen: Esc führt zurück auf den Suchknopf. |
+| IV6 | Niedrig: Brachte der Ausgleich in `kopfHoeheMerken` nichts, kostete jedes `render` zwei Layouts mehr (Kader 45 → 68 ms). | ✅ behoben: Ein Fehlschlag wird je Ansicht, Größe und Überstand gemerkt. Gemessen: gleiche Zeit mit und ohne. Dazu passen bei 1280×720 mit 115 % (innen 1113×630) jetzt 21 von 22 Ansichten: Mindesthöhen 340/350, kompakter Stab, Tabelle und Pokal unter 680 px Höhe. Die Kabine rollt nur bei offenem Ereignisfenster um 3 px. |

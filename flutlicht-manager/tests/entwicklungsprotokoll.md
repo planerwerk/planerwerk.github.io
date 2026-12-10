@@ -424,6 +424,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung IV behoben** (Abschnitt IV in `konzepte/_konsistenzpruefung.md`):
+    - Das ⓘ der Lizenzbereiche ist sprachlich richtig, und der Satz zu den ⓘ ist sichtbar.
+    - Talentsterne haben überall Namen für Bildschirmleser.
+    - Tab bleibt in Szenen.
+    - Der Fokus kehrt auch nach Fensterketten zurück.
+    - `kopfHoeheMerken` versucht einen Fehlschlag nicht erneut.
+  - **1280×720 mit 115 %** (innen 1113×630): 21 von 22 Ansichten passen.
+    - Mindesthöhen 340/350.
+    - Unter 680 px Höhe: Stab-Knöpfe in einer Reihe, engere Tabelle, kürzere Pokal-Listen.
   - **Fenster bei 115 % und 125 % Zoom** (1280 px Bildschirm):
     - Breite Fenster gelten jetzt ab 1001 statt 1200 px: Werbung, Pokal-Auslosung, Saisonbilanz, Lizenzkarte und vereinslose Mitarbeiter. Spielerkarte und Einstellungen sind dreispaltig.
     - Werbung und Auslosung rollten bei 115 % um 179 bzw. 352 px. Jetzt passen alle Ereignisse der Saison.

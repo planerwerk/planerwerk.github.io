@@ -2,14 +2,14 @@
 // Fokus beim Öffnen (K40 §5.2, UX1): auf den Schließen-Knopf, sonst auf das Fenster selbst, damit ein versehentliches Enter keine Option wählt
 // Fokus zurück nach dem Schließen (10.12.2026): ov merkt sich, was den Fokus hatte, als das erste Fenster aufging; closeOv setzt ihn danach dorthin zurück
 // (oder auf den gleichen Knopf nach dem Neuzeichnen), aber nur, wenn kein anderer ihn inzwischen gesetzt hat (ereignisFokus, Tour) und kein neues Fenster offen ist. Vorher landete er auf body.
-let OV_VON=null;
-function ovVonMerken(){if(typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body&&ovEl.contains&&!ovEl.contains(a))OV_VON={el:a,id:a.id||'',oc:(a.getAttribute&&a.getAttribute('onclick'))||''};else if(!ovEl.innerHTML)OV_VON=null;}
+let OV_VON=null,OV_ALT=null; /* OV_ALT: Ursprung eines eben geschlossenen Fensters, wenn gleich das nächste aufgeht (closeOv();ov(…), Prüfung IV5) */
+function ovVonMerken(){if(typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body&&ovEl.contains&&!ovEl.contains(a))OV_VON={el:a,id:a.id||'',oc:(a.getAttribute&&a.getAttribute('onclick'))||''};else if(!ovEl.innerHTML)OV_VON=OV_ALT;}
 function fokusZurueck(v){if(!v||ovEl.innerHTML||typeof document==='undefined')return;const a=document.activeElement;if(a&&a!==document.body)return;
   const el=v.el&&v.el.isConnected?v.el:(v.id&&document.getElementById(v.id))||(v.oc&&document.querySelectorAll?[...document.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===v.oc):null);
   if(el&&el.focus&&!el.disabled&&el.getClientRects&&el.getClientRects().length)try{el.focus({preventScroll:true});}catch(e){}}
 function ov(h){ovVonMerken();if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
   erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);wahlAufbauen(ovEl);const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
-function closeOv(){const v=OV_VON;OV_VON=null;ovEl.innerHTML='';if(typeof tourZeichnen==='function'&&S&&S.tour)tourZeichnen();if(v&&typeof queueMicrotask==='function')queueMicrotask(()=>fokusZurueck(v));} /* Blase der Tour nach dem Schließen wieder zeigen (Prüfung IA4) */
+function closeOv(){const v=OV_VON;OV_VON=null;ovEl.innerHTML='';if(typeof tourZeichnen==='function'&&S&&S.tour)tourZeichnen();OV_ALT=v;if(v&&typeof queueMicrotask==='function')queueMicrotask(()=>{if(OV_ALT===v)OV_ALT=null;fokusZurueck(v);});else OV_ALT=null;} /* Blase der Tour nach dem Schließen wieder zeigen (Prüfung IA4) */
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
 // el.__h hält den zuletzt gesetzten Quelltext, denn innerHTML liest sich anders zurück (aus disabled wird disabled="").
 // Text ist die Ausnahme (K35d Leitlinie 12, W5d12): Erklärende Absätze (p.dim mit ganzen Sätzen) wandern in ein ⓘ an der Überschrift ihrer Karte, Spalte oder ihres Fensters.

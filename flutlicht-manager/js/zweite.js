@@ -159,7 +159,7 @@ function zweiteKarte(){if(!hatZweite())return`<div class="card"><h2>Zweite Manns
 // Spielerkarte eines Spielers im Amateurkader
 function openZ(p){const A=RZ.aufruecken,eig=eigenschaften(p).filter(k=>RP.eigenschaftenWirksam.includes(k)),RPe=RP.eigenschaften,preis=zweitePreis(p);
   ov(`<div class="phead"><span class="pos ${p.pos}">${p.pos}</span><h2>${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-  <div class="facts">${fact('Verein',esc(myT().name)+' II')}${fact('Liga',esc(zweiteLigaName()))}${fact('Nationalität',esc(natName(p)))}${fact('Alter',p.age)}${fact('Talent',stars(p))}${fact('Position',esc(RP.positionsNamen[p.fp]||p.pos))}${fact('Starker Fuß',p.fuss==='L'?'links':'rechts')}</div>
+  <div class="facts">${fact('Verein',esc(myT().name)+' II')}${fact('Liga',esc(zweiteLigaName()))}${fact('Nationalität',esc(natName(p)))}${fact('Alter',p.age)}${fact('Talent',sterneHtml(p))}${fact('Position',esc(RP.positionsNamen[p.fp]||p.pos))}${fact('Starker Fuß',p.fuss==='L'?'links':'rechts')}</div>
   <div class="card rgs">${rgAnzeige({label:'Stärke',sub:'1–99, Schraffur: Talent',min:1,max:99,wert:Math.round(p.str),talent:talentBand(p),marker:[{v:teamLevel(S.my),t:'Ø Profis '+Math.round(teamLevel(S.my))}]})}</div>
   <div class="grid"><div class="card"><h3>Profil</h3><p><b>Eigenschaften:</b> ${eig.length?eig.map(k=>`<span title="${esc(RPe[k].text||'')}">${esc(RPe[k].name)}</span>`).join(', '):'nichts Auffälliges'}</p>
     <p class="dim">${p.zwJ?'Aus deiner Jugend. ':''}${zweiteKader().slice().sort((a,b)=>b.str-a.str).indexOf(p)<RZ.kader.stamm?'Spielt regelmäßig in der Zweiten.':'Kommt in der Zweiten selten zum Einsatz.'}</p></div>
