@@ -58,6 +58,7 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - **Ergebnis:** Node-Tests 51 von 54 grün, Browser-Tests 9 von 9 grün. Rot sind nur die bekannten T44.3 (Gleichgewicht 2. Liga, 69,5 → 72,0) und T44.4 (Punkte des Letzten, 31 bei Ziel bis 30). `akzeptanz` war unter Last mit 4,26 ms knapp rot, allein am Schluss grün (3,78 ms). Keine neuen Funde.
 - **Gegner-Bericht im Browser** (eigene Probe, 1280×900 und 390×844): Karte „Stärken und Schwächen“ mit Videoanalyst, ohne Analyst und Scout nur der Hinweis. Auf dem Handy schnitt das Raster „Ausgewogen“ in der Karte „Erwartete Aufstellung“ ab; seit 2033561 ist es dort einspaltig. Keine Seitenfehler.
 - **Nachtrag:** `ui-zugang` prüft jetzt auch den Gegner-Bericht (Karte da, axe, Escape). Im Container fehlte axe-core, der Lauf oben prüfte darum nur die Tastatur. Mit axe-core 4.10.2 (nachinstalliert, nicht im Repo) danach erneut: 31 axe-Prüfungen, alle ohne schwere Verstöße, 0 Probleme.
+- **Langlauf** `schwierigkeit-langlauf` (5 Saisons, 1188 s, auf 8149f55): 0 Probleme. Auffällig für die Kalibrierung (Priorität 2, Finanzmodell): Der Kontostand des FC Bayern liegt im Schnitt der fünf Saisons bei 0,8 bis 1,06 Mrd. €, Gladbach auf Leicht bei 396 Mio. €. Der Karlsruher SC wird auf Schwer siebenmal entlassen (zwei Pleiten), auf Normal zweimal.
 
 ## Lauf 46, 10.12.2026 gegen 17 Uhr: popolupo-alpha 80fc8b7 und edfe2cb, gezielt (Claude)
 
