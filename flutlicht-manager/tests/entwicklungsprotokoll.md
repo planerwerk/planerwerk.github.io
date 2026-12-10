@@ -404,8 +404,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Der Kopf ist bei 130 % wieder wie vorher.
     - Die Saisonbilanz geht nicht ungewollt wieder auf.
     - Die Lernstufen-Tabelle steht als letzte Karte, das Aufklappen ordnet nichts um.
+  - **Ansichten ohne eigenen Rollbereich abgesichert:** Medizin, Fans und Medien. Ihre Karten rollen jetzt für sich, bevor die Seite rollt.
+    - Medizin mit 20 Verletzten rollte vorher 305 px.
+    - Fans rollten am Ende der 2. Saison im Langlauf (Holstein Kiel) 9 px.
+    - Die ⓘ-Erklärungen laufen über `#tip` und werden nicht abgeschnitten.
+  - **Werbeangebote mit nur einer Fläche:** schmales Fenster statt einer leeren rechten Hälfte.
+  - **R1 nachgezogen:** „Weiter in die Sommerpause ▶“, „Jobangebote ansehen ▶“, „Los geht’s: ab ins Büro ▶“. `tests/ui-zwei-saisons.js:178` sucht den neuen Text.
+  - **Langlauf über zwei Saisons** (Holstein Kiel, Seed 777, bis zur Entlassung im Mai 2027). Alle Ansichten wurden alle 60 Tage gerendert, jedes Ereignis geöffnet. Keine Skriptfehler, kein „undefined“ oder „NaN“, außer Fans nichts gerollt.
   - **Bewusst gelassen:** Die Spielerkarte (eigen 1153 px, fremd 1214 px) bleibt rollbar. Beim fremden Spieler ist allein das Transferangebot 1034 px hoch. Kürzer ginge es nur durch Zerteilen oder Zuklappen des wichtigsten Formulars.
-- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
+- **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz, Knopftexte mit ▶), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)
 
