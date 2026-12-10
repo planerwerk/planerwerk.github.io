@@ -52,6 +52,12 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 47, 10.12.2026 abends: K44 Stärken und Schwächen, popolupo-alpha 9621916 (Claude)
+
+- **Stand:** 41d7cb2 = K44 §4.4 Stärken und Schwächen des Gegners (80ded3b, neue Prüfungen in `tests/gegnerinfo.js` Teil 5) plus popolupo-alpha bis 9621916 (Prüfung IY, Medien mit Interview-Karte). Ohne Konflikt zusammengeführt. Danach nur noch CSS und ein Rollentext (2033561, Gegner-Bericht auf dem Handy einspaltig).
+- **Ergebnis:** Node-Tests 51 von 54 grün, Browser-Tests 9 von 9 grün. Rot sind nur die bekannten T44.3 (Gleichgewicht 2. Liga, 69,5 → 72,0) und T44.4 (Punkte des Letzten, 31 bei Ziel bis 30). `akzeptanz` war unter Last mit 4,26 ms knapp rot, allein am Schluss grün (3,78 ms). Keine neuen Funde.
+- **Gegner-Bericht im Browser** (eigene Probe, 1280×900 und 390×844): Karte „Stärken und Schwächen“ mit Videoanalyst, ohne Analyst und Scout nur der Hinweis. Auf dem Handy schnitt das Raster „Ausgewogen“ in der Karte „Erwartete Aufstellung“ ab; seit 2033561 ist es dort einspaltig. Keine Seitenfehler.
+
 ## Lauf 46, 10.12.2026 gegen 17 Uhr: popolupo-alpha 80fc8b7 und edfe2cb, gezielt (Claude)
 
 - **Stand:** 6689b2e (Laptop 1366×768, Lernstufen-Tabelle in zwei Spalten, K35g Nachtrag), danach 7d86203 (Prüfung IX). Beide ohne Konflikt zusammengeführt.
