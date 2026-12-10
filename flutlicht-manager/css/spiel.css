@@ -1050,6 +1050,8 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .as-kopf .bkn{min-width:62px;padding:2px 8px 1px;font-size:12px;gap:0}
 .as-kopf .bkn-bild{font-size:18px}
 .ifr-karte .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+/* Pressekonferenz: Antworten nebeneinander, Knopf jeweils unten; untereinander rollte das Fenster bei 1280×720 um 80 px (10.12.2026) */
+.pk-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.pk-opts>.card{display:flex;flex-direction:column;margin:0}.pk-opts>.card>p{margin:0 0 6px}.pk-opts>.card>button{margin-top:auto;align-self:flex-start}
 .exkl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
 .zt-unter{margin:-4px 0 10px;font-style:italic;font-size:14px;color:#444} /* Anlass unter der Schlagzeile (6.12.2026) */
 .zt-lauf .zt-spalten{column-count:1}
