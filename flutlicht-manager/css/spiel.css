@@ -113,7 +113,7 @@ table.fliess td{white-space:normal}
 .tick span:first-child{color:var(--mist);font-variant-numeric:tabular-nums}
 .ic{width:10px;height:10px;border-radius:50%;background:var(--rule);display:block}
 .ic.G{background:var(--amber);box-shadow:0 0 8px var(--amber)} .ic.C{background:var(--mist)}
-.ic.Y{border-radius:1px;width:8px;height:11px;background:var(--warn)} .ic.R{border-radius:1px;width:8px;height:11px;background:var(--bad)}
+.ic.Y{border-radius:1px;width:8px;height:11px;background:#f2c200;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)} .ic.R{border-radius:1px;width:8px;height:11px;background:var(--bad)} /* Gelbe Karte gelb wie 🟨 im Zeitstrahl, nicht braun (Test 5 N142); der dunkle Rand hebt sie vom Weiß ab */
 .ic.I{background:var(--bad);border-radius:2px;width:10px;height:4px}
 .ic.S{background:none;border:2px solid var(--mist);border-radius:2px;width:9px;height:9px}
 .others{display:grid;gap:2px;margin-bottom:12px}
@@ -1278,6 +1278,17 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-rahmen .lv-kab-raum{max-width:520px;margin:0 auto 6px}
 .lv-rahmen .lv-hz h3,.lv-rahmen .lv-hz h4{margin:0 0 4px}
 .lv-inhalt:empty{min-height:0}
+/* Live-Fenster mit fester Höhe (Usability 10.12.2026): Bei 1280 × 720 wuchs das Fenster mit dem Reiter (652 bis 895 px) und rollte bei Konferenz (+215), Wechsel (+22) und Halbzeit (+15).
+   Jetzt bleibt es gleich groß wie jeder Dialog (K35j §2), Tafel, Reiter und Steuerleiste stehen fest, nur der Inhalt rollt, wenn er nicht passt (Pokaltag mit 31 anderen Spielen). */
+.ovb:has(> .lv-rahmen){height:min(calc(100vh - 40px),820px);grid-template-rows:minmax(0,1fr)}
+.lv-rahmen{min-height:0;gap:4px}
+.lv-rahmen>#lv-inhalt,.lv-rahmen>#lv-pause:not(:empty){flex:1 1 0;min-height:0;overflow:auto}
+.lv-rahmen>#lv-inhalt:empty{flex:0 0 0}
+.lv-rahmen>#lv-pause:empty{display:none}
+.lv-rahmen>.lv-meldung:empty{min-height:0} /* der Platz für die Meldung hielt die Steuerleiste ruhig; die steht jetzt ohnehin fest */
+.lv-rahmen .lv-kopf h2{font-size:22px}.lv-rahmen .lv-kopf .clock{font-size:24px} /* elf Spieler und die Bank passen im Reiter Wechsel ohne Rollen, auch mit Meldung in der Halbzeit */
+.lv-rahmen .lv-alle .tick{max-height:none;overflow:visible} /* nur der Inhalt rollt, nicht zwei Leisten ineinander */
+.lv-rahmen #lv-inhalt .card>h4{margin:6px 0 2px}.lv-rahmen #lv-inhalt .card>h4:first-child{margin-top:0}.lv-rahmen .others.lv-konf{margin-bottom:4px} /* Konferenz am Ligatag mit drei Ligen ohne Rollen (vorher +68 px) */
 
 /* Post (Test 5 N154): ungelesen fett mit Punkt, Art als Symbol statt Farbstrich */
 .news .nw-z{border-left-color:var(--rule)}
