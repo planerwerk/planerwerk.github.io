@@ -58,6 +58,7 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - **Auf 6689b2e:** code, ansichten-rauch, lizenz, ui-lernstufen, ui-zugang, ui-sicherung grün. ui-zwei-saisons im ersten Lauf 1 Problem (T46.1), im zweiten Lauf grün.
 - **Auf 7d86203:** code, ansichten-rauch, ui-zugang grün.
 - **Auf 8c55a4a** (3739ba6, Fenster bei 1280×720 mit 115 %): code, ansichten-rauch, ui-zugang, ui-lernstufen grün.
+- **Auf 4c5af86** (26cdcff, niedrige Fenster bis 650 px): code, ansichten-rauch, ui-zugang grün.
 
 | Nr. | Fund | Stand |
 |---|---|---|
