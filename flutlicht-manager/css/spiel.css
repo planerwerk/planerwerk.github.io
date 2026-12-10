@@ -911,7 +911,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ovb:has(> .sb-titel){gap:8px}.ovb:has(> .sb-titel)>p{margin:0}
 .wb-raster{columns:2 480px;column-gap:22px}.wb-raster>.wb-flaeche{break-inside:avoid;display:flow-root} /* Spalten statt Raster: bei drei Flächen keine Lücke neben dem Stadionnamen (10.12.2026) */
 .wb-raster .vh-liste th,.wb-raster .vh-liste td{padding:3px 5px;white-space:nowrap}.wb-raster .vh-liste td:first-child{white-space:normal}.wb-raster .vh-liste button{padding:3px 10px;font-size:13px}.wb-raster h4{margin:8px 0 2px}
-@media (min-width:1200px){.ovb.ovb:has(.wb-raster){width:min(1240px,100%)}} /* Werbeangebote: Flächen nebeneinander (10.12.2026) */
+@media (min-width:1200px){.ovb.ovb:has(.wb-raster>.wb-flaeche+.wb-flaeche){width:min(1240px,100%)}}.wb-raster:not(:has(>.wb-flaeche+.wb-flaeche)){columns:auto} /* nur eine Fläche: schmales Fenster ohne leere rechte Hälfte (Prüfung IS) */ /* Werbeangebote: Flächen nebeneinander (10.12.2026) */
 /* Einstellungen ab 1200 px in drei Spalten statt elf Karten untereinander (bei 1280 × 720 vorher 3077 px hoch, 10.12.2026) */
 @media (min-width:1200px){
   .ovb:has(> .einst-kopf){width:min(1240px,100%);display:block;columns:3;column-gap:14px}
