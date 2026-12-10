@@ -1291,10 +1291,13 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-inhalt:empty{min-height:0}
 /* Live-Fenster mit fester Höhe (Usability 10.12.2026): Bei 1280 × 720 wuchs das Fenster mit dem Reiter (652 bis 895 px) und rollte bei Konferenz (+215), Wechsel (+22) und Halbzeit (+15).
    Jetzt bleibt es gleich groß wie jeder Dialog (K35j §2), Tafel, Reiter und Steuerleiste stehen fest, nur der Inhalt rollt, wenn er nicht passt (Pokaltag mit 31 anderen Spielen). */
-.ovb:has(> .lv-rahmen){height:min(calc(100vh - 40px),820px);grid-template-rows:minmax(0,1fr)}
 .lv-rahmen{min-height:0;gap:4px}
-.lv-rahmen>#lv-inhalt,.lv-rahmen>#lv-pause:not(:empty){flex:1 1 0;min-height:0;overflow:auto}
-.lv-rahmen>#lv-inhalt:empty{flex:0 0 0}
+.lv-rahmen>:not(#lv-inhalt):not(#lv-pause){flex:none} /* Kopf, Reiter, Meldung und Steuerleiste werden nie gequetscht (Prüfung IO1) */
+@media (min-width:561px) and (min-height:560px){ /* feste Höhe nur, wenn Platz ist; darunter wächst das Fenster mit und .ov rollt wie früher (Prüfung IO1: Schützenliste sonst 0 px hoch bei 130 % Spielgröße) */
+  .ovb:has(> .lv-rahmen){height:min(calc(100vh - 40px),820px);grid-template-rows:minmax(0,1fr);overflow:auto}
+  .lv-rahmen>#lv-inhalt,.lv-rahmen>#lv-pause:not(:empty){flex:1 1 0;min-height:180px;overflow:auto}}
+@media (min-width:700px){.lv-rahmen .lv-reihe{display:block;columns:2;column-gap:28px}.lv-rahmen .lv-reihe li{break-inside:avoid;margin-bottom:3px}} /* elf Schützen in zwei Spalten: passt bei 1280 × 720 ohne Rollen */
+.lv-rahmen>#lv-inhalt:empty{flex:0 0 0;min-height:0}
 .lv-rahmen>#lv-pause:empty{display:none}
 .lv-rahmen>.lv-meldung:empty{min-height:0} /* der Platz für die Meldung hielt die Steuerleiste ruhig; die steht jetzt ohnehin fest */
 .lv-rahmen .lv-kopf h2{font-size:22px}.lv-rahmen .lv-kopf .clock{font-size:24px} /* elf Spieler und die Bank passen im Reiter Wechsel ohne Rollen, auch mit Meldung in der Halbzeit */

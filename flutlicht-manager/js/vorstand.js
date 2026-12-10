@@ -45,7 +45,9 @@ function vorstandPruefen(){const St=stufe(),U=RV.ultimatum,grenze=entlassGrenze(
 // Entlassung (während der Saison und zum Saisonende): Ruf sinkt, dann Jobangebote nach dem neuen Ruf
 function entlassen(text){if(S.fired)return;trainerVertragEnde(true);S.fired=1;S.ult=null;rufAendern(RV.ruf.entlassung);if(text)news(text,'bad');mkJobs();} /* trainerVertragEnde: Gehalt bis heute und Abfindung in die Karriere (U12g) */
 // Anzeige im Büro: laufendes Ultimatum (oder leer)
-function ultimatumText(){const u=S.ult;if(!u||u.tid!==S.my||u.s!==S.season||S.phase!=='play')return'';const rest=Math.max(0,RV.ultimatum.spiele-(meineSpieltage()-u.ab));
+// Restliche Ligaspiele eines laufenden Ultimatums, sonst null (auch für die Büro-Kachel, Prüfung IO2: in der Schonfrist gibt es keins)
+function ultimatumRest(){const u=S.ult;if(!u||u.tid!==S.my||u.s!==S.season||S.phase!=='play')return null;return Math.max(0,RV.ultimatum.spiele-(meineSpieltage()-u.ab));}
+function ultimatumText(){const u=S.ult,rest=ultimatumRest();if(rest==null)return'';
   return`<p class="neg"><b>${u.n>1?'Letztes Ultimatum':'Ultimatum'}:</b> noch ${rest} Ligaspiel${rest===1?'':'e'}, dann muss das Vertrauen wieder bei mindestens ${entlassGrenze()} liegen.</p>`;}
 
 // ---------- Nebenziele (K28 §3.1, §5.7, U12b) ----------
