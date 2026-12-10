@@ -424,6 +424,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung IW behoben** (Abschnitt IW in `konzepte/_konsistenzpruefung.md`):
+    - Vereinslose Mitarbeiter ohne Überstand.
+    - Tab in Szenen gibt den Fokus richtig zurück.
+    - Die Lizenzkarte faltet keine Statuszeile mehr, und ihr ⓘ-Satz stimmt.
+    - 💡 steht in der Kopf-Ecke, der Kopf bleibt bei 125 % fast immer einzeilig.
+    - Querrollen knapp über 1000 px ist behoben.
+    - Der Stab passt bei 1113×630 auch mit langen Vereinsnamen.
   - **Lizenz-Fenster** (Klick auf die Trainerkarte im Büro) rollte bei 1280×720 um 172 px.
     - Ab 1001 px ist es breit.
     - Die Schritte zeigen das Symbol links, Knöpfe und Belohnungen sind kleiner, „Nebenquests: Gerade keine“ ist knapp.
