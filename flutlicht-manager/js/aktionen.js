@@ -102,7 +102,7 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(tausch&&from&&!aus)tauschAbgeben(PIX.get(tausch.pid),from); // dein Spieler geht im Gegenzug (K19j)
  if(S.verh)delete S.verh[p.id];if(o.hg)money('Handgelder',-o.hg);beraterAbschluss(p,o.sal,fee,r2.runden); // Provision und Beziehung (K22)
   kaufSichtMerken(p);if(from&&(vorv||!fensterOffen())){wechselVormerken(p,S.my,Object.assign({ct:o.ct,sal:o.sal,preis:fee,vp:o.vp,ak:o.ak,lk:o.lk||0,zv:o.zv},vorv?{ab:tageDerSaison()}:{}));S.offers=S.offers.filter(x=>x.pid!==id); // Wechsel zum nächsten Fenster (K19 §5.6) oder zum Sommer (Vorvertrag)
-    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
+    news(vorv?`Vorvertrag: ${p.n} kommt im Sommer ablösefrei ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr).`:`Einigung: ${p.n} kommt für ${fmt(fee)} ${mitVerein('von',from.name)} (Gehalt ${fmt(o.sal)}/Jahr). Er wechselt mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');save();closeOv();render();toast(`Einigung mit ${p.n}`);return;}
   if(aus)ausDemAusland(p,S.my);else if(from)kabineAbgang(p,from.id);p.team=S.my;p.list=0;vtUnterschrift(p,Object.assign({},o,{hg:0}),true);p.abl=fee;S.offers=S.offers.filter(x=>x.pid!==id);neuzugang(p,S.my);versprechenKauf(p);if(from)statTransfer(p,fee,from.id,S.my); // Rekorde (K34 §5.6, U13)
   news(`Neuzugang: ${p.n} kommt ${from?`für ${fmt(fee)} ${mitVerein('von',from.name)}${aus?` (${gruppenName(avGruppe(from))})`:''}`:'ablösefrei'} (Gehalt ${fmt(o.sal)}/Jahr, bis ${S.season+o.ct}).`,'good');save();closeOv();render();toast(`${p.n} unterschreibt!`);if(typeof szeneNeuzugang==='function')szeneNeuzugang(p);} /* Szene zum Neuzugang (W5d15) */
 // Prämien und Klauseln im Vertragsformular zeigen (K21, ab der A-Lizenz)
@@ -128,7 +128,7 @@ function setLernziel(id,k){if(!darf('lernziel','lernziel'))return;const p=PIX.ge
 function sgVerfahren(id){return meineVerfahren().find(v=>v.id===id&&v.stand==='antrag');}
 function sgAnnehmen(id){if(!darf('sportgericht','sportgericht'))return;const v=sgVerfahren(id);if(!v)return;sgAnnehmenLauf(v,S.tag);save();render();}
 function sgEinspruch(id){if(!darf('sportgericht','sportgericht'))return;const v=sgVerfahren(id);if(!v||v.antrag<2)return;mitStrom(strom('sportgericht',S.season,S.tag,id),()=>sgEinspruchLauf(v,S.tag));
-  news(`Einspruch für ${PIX.get(v.pid).n} eingelegt (Anwalt ${fmt(v.kosten)}). Urteil am ${datumKurz(v.urteilAm)}.`);save();render();}
+  news(`Einspruch für ${PIX.get(v.pid).n} eingelegt (Anwalt ${fmt(v.kosten)}). Urteil am ${datumKurz(v.urteilAm)}`);save();render();}
 // Medizin (K10 §5.4): fit spritzen am Spieltag, früher zurückholen aus dem Aufbautraining
 function medSpritzen(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||!i.spritzbar||!heuteMeinSpiel())return;
   // Arzt widerspricht (K16 §8, K16d): Bei mehr als arztAb Tagen in der angezeigten Spanne rät er ab. Seit K16i je nach seiner Haltung (arztAbTage). Erst ein zweiter Klick am selben Tag spritzt.
@@ -147,7 +147,7 @@ function medZweite(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id);
 function medFrueher(id){if(!darf('medizin','medizin'))return;const p=PIX.get(id),i=p&&p.team===S.my?verletzungInfo(p):null;if(!i||i.phase!=='aufbau'||i.pflicht)return;p.inj=0;medizinRueckkehr(p,RMD.frueher.frische);news(`${p.n} ist früher zurück, aber noch nicht bei voller Frische.`);save();render();}
 // Testspiele und Trainingslager (K11)
 function tsAnfragen(){if(!darf('testspiele'))return;const d=+document.getElementById('ts_tag').value,g=+document.getElementById('ts_geg').value;const x=testspielAnfragen(g,d);if(!x){toast(g>=AV0?`Gegen ${tn(g)} geht es nur an einem Tag deines Trainingslagers, in der Vorbereitung erst ab der ${RTS.abWoche}. Woche.`:'Dieser Tag geht nicht.');return;} /* FP5 */
-  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}.`);save();render();}
+  aufgabe('sommerplan');news(`Testspiel am ${datumKurz(d)} ${mitVerein('bei',tn(g))} angefragt. Antwort bis ${datumKurz(x.antwortAm)}`);save();render();}
 function lagerBuchen(){if(!darf('lager'))return;const o=document.getElementById('la_ort').value,v=+document.getElementById('la_von').value,n=+document.getElementById('la_tage').value,f=lagerMoeglich(o,v,n);if(f){toast(f);return;}
   const k=lagerBuchenLauf(o,v,n);aufgabe('sommerplan');news(`Trainingslager gebucht: ${RLA.orte[o].name}, ${datumKurz(v)} bis ${datumKurz(v+n-1)}, Kosten ${fmt(k)}.`);save();render();}
 // Zimmerbelegung (K11k): Art der Einteilung für ein gebuchtes Lager, nur bis zum ersten Lagertag

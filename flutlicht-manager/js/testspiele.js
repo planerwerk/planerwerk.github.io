@@ -165,7 +165,7 @@ const tsKIOffen=d=>{const a=S.tsKI;return a&&a.s===S.season&&a.my===S.my&&a.bis>
 function kiTestspielAnfrage(d){if(S.phase!=='play'||tsKIOffen(d)||autoB('testspiele')||!inVorbereitung(d)||vorbereitungsWoche(d)<RTS.abWoche)return;
   mitStrom(strom('tsKI',S.season,d),()=>{if(R()>=RTS.kiAnfrage.chance)return;const tage=testspielTage().filter(x=>inVorbereitung(x)&&x>=d+RTS.kiAnfrage.tage+RTS.vorlaufTage);if(!tage.length)return;
     const pro=testspielGegner(tage[0]).filter(x=>!x.am);if(!pro.length)return;const g=pro[Math.floor(R()*pro.length)].id,tag=tage[Math.floor(R()*tage.length)];
-    S.tsKI={tid:g,tag,bis:d+RTS.kiAnfrage.tage,s:S.season,my:S.my};news(`Testspiel-Anfrage: ${tn(g)} lädt dich am ${datumKurz(tag)} zu sich ein. Antwort im Training bis ${datumKurz(S.tsKI.bis)}.`,'offer');});}
+    S.tsKI={tid:g,tag,bis:d+RTS.kiAnfrage.tage,s:S.season,my:S.my};news(`Testspiel-Anfrage: ${tn(g)} lädt dich am ${datumKurz(tag)} zu sich ein. Antwort im Training bis ${datumKurz(S.tsKI.bis)}`,'offer');});}
 function kiTestspielAntwort(ja){const a=tsKIOffen(S.tag);if(!a||!darf('testspiele','sommerplan'))return;S.tsKI=null;
   if(ja&&testspielTage().includes(a.tag)){S.testspiele=S.testspiele||[];S.testId=(S.testId||0)+1;S.testspiele.push({id:S.testId,tag:a.tag,gegner:a.tid,heim:false,stand:'zugesagt'});news(`Testspiel am ${datumKurz(a.tag)} ${mitVerein('bei',tn(a.tid))} vereinbart.`,'good');}
   else if(ja)toast('An diesem Tag geht es nicht mehr.');save();render();}

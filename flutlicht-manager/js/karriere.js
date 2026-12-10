@@ -92,7 +92,7 @@ function questSaisonEnde(){if(!S||!S.nq)return;S.nq.angebot=null;if(S.fired){S.n
 // Angebot annehmen oder ablehnen (Ereignisfenster „Nebenquest“)
 function nqAnnehmen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=NQ[a.k],heute=absTag(S.tag);
   const q={k:a.k,start:heute,bis:d.bis?absTag(d.bis()):d.tage?heute+d.tage:nqSaisonEnde(),n:0};if(d.start)d.start(q);N.aktiv.push(q);N.angebot=null;N.zuletzt=heute;
-  news(`Nebenquest angenommen: ${d.titel} (${nqPerson(d.von).name}). ${q.bis>=nqSaisonEnde()?'Frist bis Saisonende':'Frist bis '+datumKurz(q.bis-absTag(0))}.`,'');save();render();}
+  news(`Nebenquest angenommen: ${d.titel} (${nqPerson(d.von).name}). ${q.bis>=nqSaisonEnde()?'Frist bis Saisonende.':'Frist bis '+datumKurz(q.bis-absTag(0))}`,'');save();render();}
 function nqAblehnen(){const N=nqS(),a=N.angebot;if(!a||!NQ[a.k])return;const d=NQ[a.k];N.angebot=null;N.zuletzt=absTag(S.tag);news(`${nqPerson(d.von).name}: „Kein Problem, dann ein andermal.“`,'');save();render();}
 function nqAngebotKarte(){const a=S&&S.nq&&S.nq.angebot,d=a&&NQ[a.k];if(!d)return'';const P=nqPerson(d.von),bis=d.bis?d.bis():d.tage?S.tag+d.tage:null;
   return`<div class="card zg nq-angebot"><h3 class="zg-titel">Eine Bitte</h3><div class="zg-tisch">${P.bild(84)}<div><small>${esc(P.name)}</small><p class="zg-sagt">„${esc(d.satz)}“</p>

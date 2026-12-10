@@ -77,7 +77,7 @@ function spielVerlegenLauf(){const V=RWB.verlegung,l=verlegungLage();if(!l)retur
   if(!l.grund)return`Die Liga lehnt ab: ${l.n} Spieler sind einsatzfähig, darunter ein Torwart.`;if(((S.verlegt||{})[S.season]||0)>=V.proSaison)return'In dieser Saison hast du schon eine Verlegung bekommen.';
   const x=verlegungTag(l.e);if(x==null)return'Die Liga findet keinen Ersatztermin.';const z=S.plan.zeit[l.e.lg][l.e.md][l.e.i],alt=z[0],[h,a]=S.fx[l.e.lg][l.e.md][l.e.i];
   z[0]=x;TAGINDEX.plan=null;S.verlegt=Object.assign({},S.verlegt,{[S.season]:((S.verlegt||{})[S.season]||0)+1});
-  news(`Spielverlegung: Die Liga verlegt dein Spiel gegen ${tn(h===S.my?a:h)} vom ${datumKurz(alt)} auf den ${datumKurz(x)}.`,'good');return null;}
+  news(`Spielverlegung: Die Liga verlegt dein Spiel gegen ${tn(h===S.my?a:h)} vom ${datumKurz(alt)} auf den ${datumKurz(x)}`,'good');return null;}
 // Karte im Büro, nur wenn ein Antrag Aussicht hat
 function verlegungKarte(){if(S.fired||S.phase!=='play')return'';const l=verlegungLage();if(!l||!l.grund||((S.verlegt||{})[S.season]||0)>=RWB.verlegung.proSaison)return'';
   return`<div class="card"><h3>Spielverlegung</h3><p>Für das Spiel am ${datumKurz(l.e.tag)} sind nur ${l.n} Spieler einsatzfähig${l.tw?'':', kein Torwart'}${l.ab?`, ${l.ab} bei Nationalmannschaften`:''}. Die Liga verlegt, wenn weniger als ${RWB.verlegung.minSpieler} Spieler mit einem Torwart bereitstehen${lsAn()?` oder mindestens ${RWB.verlegung.abgestellt} bei Nationalmannschaften sind`:''}, höchstens ${RWB.verlegung.proSaison}-mal je Saison.</p>

@@ -34,7 +34,7 @@ function fansHeimspiel(m){if(!m||m.h!==S.my||fanst(myT())>=RFS.protestUnter)retu
   news(`Pfiffe im eigenen Stadion: Die Fans sind unzufrieden (Fanstimmung ${Math.round(fanst(myT()))}). Das Selbstvertrauen der Spieler leidet.`,'bad');}
 // Fan-Gespräch (K27 §5.4): einmal im Monat, Wirkung nach Glaubwürdigkeit
 const fanGespraechFrei=()=>S.fanG==null||absTag(S.tag)-S.fanG>=RFS.gespraechTage;
-function fanGespraech(){if(!darf('fangespraech'))return;if(!fanGespraechFrei()){toast(`Das nächste Fan-Gespräch geht erst wieder am ${datumKurz(S.fanG+RFS.gespraechTage-absTag(0))}.`);return;}
+function fanGespraech(){if(!darf('fangespraech'))return;if(!fanGespraechFrei()){toast(`Das nächste Fan-Gespräch geht erst wieder am ${datumKurz(S.fanG+RFS.gespraechTage-absTag(0))}`);return;}
   const d=fanGespraechWirkung(myT());news(fanGespraechText(d),d<0?'bad':'good');save();render();}
 // Wirkung des Gesprächs, auch für die Karte „Fans wollen reden“ (K27h): zählt als Gespräch des Monats, Umfeld nach Glaubwürdigkeit
 function fanGespraechWirkung(t){const U=RFS.umfeld,g=glaub(t),d=g<U.leerUnter?U.leer:U.gespraech[0]+(U.gespraech[1]-U.gespraech[0])*g/100;S.fanG=absTag(S.tag);fanAnlass(t,'fanU',d);return d;}

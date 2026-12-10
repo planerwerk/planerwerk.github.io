@@ -165,12 +165,12 @@ function verkaufAbschluss(o,wv){const p=o&&PIX.get(o.pid);if(!p||p.team!==S.my||
   if(o.tid<AV0&&kiTransferSperre(S.teams[o.tid])){S.offers=S.offers.filter(x=>x!==o);news(`${S.teams[o.tid].name} hat eine Transfersperre und zieht das Angebot zurück.`,'bad');return;} // Lizenzsperre (K23g, Prüfung DF2)
   const offen=fensterOffen(),weg=()=>{S.offers=S.offers.filter(x=>x.pid!==o.pid);};
   if(o.tid>=AV0){const v=avVon(o.tid);if(!v){S.offers=S.offers.filter(x=>x!==o);return;}if(typeof questEreignis==='function')questEreignis('verkauf',{amt:o.amt,wert:value(p)});money('Transfers',o.amt);weg();const land=gruppenName(avGruppe(v));
-    if(!offen){wechselVormerken(p,o.tid,{preis:o.amt});news(`Einigung: ${p.n} wechselt für ${fmt(o.amt)} ${mitVerein('zu',v.name)} (${land}), mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');return;}
+    if(!offen){wechselVormerken(p,o.tid,{preis:o.amt});news(`Einigung: ${p.n} wechselt für ${fmt(o.amt)} ${mitVerein('zu',v.name)} (${land}), mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');return;}
     kabineAbgang(p,S.my);vertragEnde(p);insAusland(p,v.id);statTransfer(p,o.amt,S.my,v.id);news(`Verkauft: ${p.n} wechselt für ${fmt(o.amt)} ${mitVerein('zu',v.name)} (${land}).`,'good');return;} // Verkauf ins Ausland (K32): Der Spieler zieht in den Pool um
   const b=S.teams[o.tid];if(!b||!aktiv(b)){S.offers=S.offers.filter(x=>x!==o);toast(`${b?b.name:'Der Verein'} spielt nicht mehr in den Profiligen, das Angebot ist hinfällig.`);return;}
   if(wv&&!wvbBindet(p)){const W=RTR.weiterverkauf;o.amt=Math.round(o.amt*(1-W.bewertung*W.anteil)/1000)*1000;p.wvb={tid:S.my,anteil:W.anteil,von:b.id};} /* erst nach allen Abbrüchen (K19d) */
   if(typeof questEreignis==='function')questEreignis('verkauf',{amt:o.amt,wert:value(p)}); /* Nebenquest „Verkauf mit Gewinn“ */money('Transfers',o.amt);b.cash-=o.amt;weg();if(o.bo)bonusEinVereinbaren(p,b.id,o.bo); /* Bonus im Angebot (K19k) */if(o.ta)tauschKIAnnehmen(o,b); /* Tausch im Angebot (K19l) */ if((o.r||0)<=RBZ.fairRunden)bezDuAendern(b.id,RBZ.anlass.fair,`fairer Transfer: ${p.n}`); // Angebot ohne Gegenforderung angenommen (K17, U12c)
-  if(!offen){wechselVormerken(p,b.id,{ct:riA(RM.neuerVertrag),preis:o.amt});news(`Einigung: ${p.n} wechselt für ${angebotBetrag(o)} ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(p.wech.ab)}.`,'good');return;}
+  if(!offen){wechselVormerken(p,b.id,{ct:riA(RM.neuerVertrag),preis:o.amt});news(`Einigung: ${p.n} wechselt für ${angebotBetrag(o)} ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');return;}
   kabineAbgang(p,S.my);vertragEnde(p);p.seit=absTag(S.tag);p.abl=o.amt;p.team=b.id;p.list=0;p.ct=riA(RM.neuerVertrag);statTransfer(p,o.amt,S.my,b.id);news(`Verkauft: ${p.n} wechselt für ${angebotBetrag(o)} ${mitVerein('zu',b.name)}.`,'good');}
 
 // ---------- Wechsel zum nächsten Fensterbeginn ----------
@@ -245,7 +245,7 @@ function tauschKI(b,p,g){const K=RTR.tausch.ki;if(!b||b.id>=AV0||g.bo||!(g.amt>0
 function tauschKIAnnehmen(o,b){const r=PIX.get(o.ta.pid),w=o.ta.w,offen=fensterOffen(),sommer=!offen&&(naechstesFenster()==null||naechstesFenster()>=S.plan.ende);
   const grund=!tauschKIMoeglich(r,b)?'ist nicht mehr zu haben':(sommer&&r.ct<=1)?'hat dann keinen Vertrag mehr':(offen?transferSperre():(sommer?transferSperreNaechste():transferSperre()))?'darf wegen der Transfersperre nicht kommen':!rahmenErlaubt(myT(),r.sal)?'passt nicht mehr in den Gehaltsrahmen':'';
   if(grund){b.cash-=w;money('Transfers',w);o.amt+=w;delete o.ta;news(`${r?r.n:'Der Tauschspieler'} ${grund}, ${b.name} zahlt stattdessen ${fmt(w)}.`,'');return;}
-  if(!offen){wechselVormerken(r,S.my,{ct:sommer?r.ct-1:r.ct,sal:r.sal,preis:0});news(`Tausch: ${r.n} kommt im Gegenzug ${mitVerein('von',b.name)}, mit dem Transferfenster am ${datumKurz(r.wech.ab)}.`,'tr');return;}
+  if(!offen){wechselVormerken(r,S.my,{ct:sommer?r.ct-1:r.ct,sal:r.sal,preis:0});news(`Tausch: ${r.n} kommt im Gegenzug ${mitVerein('von',b.name)}, mit dem Transferfenster am ${datumKurz(r.wech.ab)}`,'tr');return;}
   kabineAbgang(r,b.id);r.team=S.my;r.list=0;r.ask=0;r.seit=absTag(S.tag);r.abl=0;neuzugang(r,S.my);kabineInit(r);versprechenKauf(r);statTransfer(r,0,b.id,S.my);news(`Tausch: ${r.n} kommt im Gegenzug ${mitVerein('von',b.name)}.`,'good');}
 function bonusEinVereinbaren(p,tid,x){if(!x||!(x.b>0)||!S.teams[tid])return;(S.boniEin=S.boniEin||[]).push({pid:p.id,tid,art:x.art,b:x.b,s0:S.season,lg0:S.teams[tid].lg,my:S.my,st:vereinsSpiele(p,tid)});}
 function boniEinWoche(){const l=S.boniEin;if(!l||!l.length)return;const B=RTR.boni;
@@ -275,7 +275,7 @@ function tauschPruefen(id,from,aus){if(id==null||id==='')return null;const q=PIX
 const tauschAusFormular=(from,aus)=>{const e=typeof document!=='undefined'&&document.getElementById('tausch');return tauschPruefen(e?e.value:null,from,aus);};
 // Abschluss (aktionen.js offer): dein Spieler q geht zum Verkäufer b
 function tauschAbgeben(q,b){if(!tauschMoeglich(q)||!b)return;S.offers=S.offers.filter(x=>x.pid!==q.id);fansAbgang(q,S.my); /* die Fans reagieren bei der Einigung */
-  if(!fensterOffen()){wechselVormerken(q,b.id,{ct:riA(RM.neuerVertrag),preis:0});news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(q.wech.ab)}.`,'tr');return;}
+  if(!fensterOffen()){wechselVormerken(q,b.id,{ct:riA(RM.neuerVertrag),preis:0});news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(q.wech.ab)}`,'tr');return;}
   kabineAbgang(q,S.my);vertragEnde(q);q.seit=absTag(S.tag);q.abl=0;q.team=b.id;q.list=0;q.ct=riA(RM.neuerVertrag);news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}.`,'tr');}
 
 // ---------- Anzeige ----------

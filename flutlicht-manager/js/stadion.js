@@ -36,8 +36,8 @@ function bauTag(d){const c=S.constr;if(!c)return;const t=myT(),heute=absTag(d);
   if(c.phase==null){if(d>=c.bis)bauFertig(c,t);return;} // alter Stand: Tag der Saison wie bisher
   if(c.phase==='genehmigung'&&heute>=c.ab+(c.klage||0)*7){c.phase='bau'; /* Klage der Anwohner verzögert die Genehmigung (K26f, c.klage Wochen) */let txt=`Baubeginn: ${c.label}.`;
     if(c.auflage){const x=Math.round(c.kosten*c.auflage/1000)*1000;money('Stadionbau',-x);c.kosten+=x;txt+=` Die Genehmigung kommt mit Auflagen (Lärmschutz, Verkehr): ${fmt(x)} mehr.`;}
-    if(c.k==='cap'){t.cap=Math.max(0,t.cap-RB.tribuene.plaetze);txt+=` Während des Baus fehlen ${RB.tribuene.plaetze.toLocaleString('de-DE')} Plätze.`;}news(txt+` Fertig am ${datumKurz(c.bis-absTag(0))}.`);}
-  if(c.phase==='bau'&&heute>=c.bis){if(c.verzug&&!c.gemeldet){c.gemeldet=1;c.bis+=c.verzug*7;news(`Bauverzögerung: ${c.label} wird ${c.verzug} Woche${c.verzug>1?'n':''} später fertig, am ${datumKurz(c.bis-absTag(0))}.`,'bad');return;}bauFertig(c,t);}}
+    if(c.k==='cap'){t.cap=Math.max(0,t.cap-RB.tribuene.plaetze);txt+=` Während des Baus fehlen ${RB.tribuene.plaetze.toLocaleString('de-DE')} Plätze.`;}news(txt+` Fertig am ${datumKurz(c.bis-absTag(0))}`);}
+  if(c.phase==='bau'&&heute>=c.bis){if(c.verzug&&!c.gemeldet){c.gemeldet=1;c.bis+=c.verzug*7;news(`Bauverzögerung: ${c.label} wird ${c.verzug} Woche${c.verzug>1?'n':''} später fertig, am ${datumKurz(c.bis-absTag(0))}`,'bad');return;}bauFertig(c,t);}}
 function bauFertig(c,t){if(c.mehr){const x=Math.round(c.kosten*c.mehr/1000)*1000;money('Stadionbau',-x);c.kosten+=x;news(`Mehrkosten beim Bau: ${fmt(x)}.`,'bad');}
   bauWirkung(c,t);news(`Bau abgeschlossen: ${c.label}.`,'good');S.constr=null;}
 // Wirkung eines fertigen Baus: Plätze (die während des Baus fehlenden kommen zurück), Logen, Fanshop oder Stufe der Anlage, Bausumme für die Instandhaltung

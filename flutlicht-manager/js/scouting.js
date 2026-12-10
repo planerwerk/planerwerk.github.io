@@ -98,7 +98,7 @@ function gbOhneWirkung(t,n){if(stabFaktor(S.my,'video')>1)return'Dein Videoanaly
   if(n.d===S.tag&&!vorbereitungWirkt(t))return`Ohne Spielvorbereitung in den letzten ${RTA.vorbereitungTage} Tagen bringt eine Beobachtung nichts mehr.`;return'';}
 function gegnerBeobachten(){if(!darf('beobachten'))return;const t=myT(),n=gbNaechstes();if(!n||gegnerBeobachtet(t,n.g)||gbOhneWirkung(t,n))return;
   if(!stabVon(S.my,'scout').length){toast('Dafür brauchst du einen Scout im Trainerstab.');return;}
-  money('Scouting',-RSC.gegner.kosten);t.gb={g:n.g,bis:n.d};news(`Ein Scout beobachtet ${tn(n.g)} vor dem Spiel am ${datumKurz(n.d)}. Die Spielvorbereitung wirkt doppelt.`);save();render();
+  money('Scouting',-RSC.gegner.kosten);t.gb={g:n.g,bis:n.d};news(`Ein Scout beobachtet ${tn(n.g)} vor dem Spiel am ${datumKurz(n.d)} Die Spielvorbereitung wirkt doppelt.`);save();render();
   if(heuteMeinSpiel())showPre(meinSpiel(S.tag));} /* Fenster vor dem Spiel neu zeichnen, render() tut das nicht (DW8) */
 // Scoutbericht (K18 §5 Nr. 3, K18g): wahrscheinlicher Stil des Gegners (kiStilWahl gegen deinen eingestellten Stil, ohne Zufall), ob er auf deinen Lieblingsstil reagieren
 // könnte (nur wenn du den Stil selbst wählst, wie in kiStil), die drei Stärksten seiner wahrscheinlichen Elf und wer von seinen bericht.top Stärksten fehlt (verletzt oder
