@@ -730,7 +730,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 200px);min-height:470px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
-@media (min-width:1001px){.med-schirm>.card{max-height:calc(100vh - 200px);overflow:auto}}
+@media (min-width:1001px){.med-schirm>.card{max-height:calc(100vh - 200px);overflow:auto}.fans-schirm>.card{max-height:calc(100vh - 214px - clamp(120px,calc(100vh - 560px),170px));overflow:auto}}
 .zwei-schirm>.vs-spalte{overflow:auto;min-height:0;display:grid;gap:12px;align-content:start;padding:0 4px 6px 0}.vs-spalte>.card{margin:0}
 @media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card,.zwei-schirm>.vs-spalte{overflow:visible}}
 /* Pokal (9.12.2026): DFB-Pokal und Europapokal nebeneinander unter den Kacheln, jede Karte scrollt für sich; ohne Europapokal eine Karte über die ganze Breite */
