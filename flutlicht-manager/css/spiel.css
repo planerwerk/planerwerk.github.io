@@ -547,7 +547,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-quelle{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden}
 .wahl-feld{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;position:relative;max-width:100%;border-radius:10px;padding:2px}
 .wahl-feld button{min-height:30px;padding:2px 9px;border:2px solid var(--kante);border-radius:999px;background:#fff;font-weight:700;font-size:13px;box-shadow:none;white-space:nowrap}
-.wahl-feld .wahl-k[aria-pressed="true"]{background:var(--signal)}
+.wahl-feld .wahl-k[aria-pressed="true"]{background:var(--signal);color:var(--kante)} /* dunkle Schrift wie .go: das geerbte Grau hatte auf Gelb nur 4,1:1 (10.12.2026) */
 .wahl-feld .wahl-vor,.wahl-feld .wahl-nach,.wahl-feld .wahl-zurueck{padding:2px 7px}
 .wahl-feld .wahl-wert{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .wahl-regler:not(:has(.wahl-vor)) .wahl-wert{padding:2px 7px;min-height:26px}
