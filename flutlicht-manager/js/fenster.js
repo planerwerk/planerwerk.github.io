@@ -214,7 +214,7 @@ function renderConf(){const c=CONF;if(!c)return;if(!document.getElementById('cf-
   const ma=o.mine?o.mine.min:null,grp=o.gruppen.map(g=>{const oth=g.list.filter(r=>r!==o.mine).sort((a,b)=>(a.min||0)-(b.min||0));return oth.length?`<h3>${g.list.includes(o.mine)?(g.art==='pokal'?'Weitere Pokalspiele':g.art==='liga'?`${ligaName(g.e.lg)}, weitere Spiele des Tages`:esc(g.titel)):esc(g.titel)}</h3><div class="others">${oth.map(r=>omKonf(r,ma,mn,c.done)).join('')}</div>`:'';}).join('');
   document.getElementById('cf-body').innerHTML=`${mine||'<div><p class="dim">Dein Verein spielt heute nicht.</p></div>'}<div>${grp}</div>`;
   document.getElementById('cf-clock').textContent=c.done?'Ende':mn+"'";
-  if(c.done&&!c.btn){c.btn=1;document.getElementById('cf-btns').innerHTML='<button class="go" id="cf-next" onclick="closeConf()">Weiter</button>';const n=document.getElementById('cf-next');if(n)n.focus();}}
+  if(c.done&&!c.btn){c.btn=1;document.getElementById('cf-btns').innerHTML='<button class="go" id="cf-next" onclick="closeConf()">Weiter ▶</button>';const n=document.getElementById('cf-next');if(n)n.focus();}}
 // Nach der Konferenz endet der Spieltag: weiter bis zum nächsten Halt
 function closeConf(){if(CONF)clearInterval(CONF.timer);CONF=null;BUSY=false;weiterUI();}
 function showSummary(){const sm=S.summary;if(!sm)return;let szT=false;if(!sm.szene&&typeof szeneSaison==='function'){sm.szene=1;szT=szeneSaison(sm,()=>titelFeier(sm));} /* Meister, Pokal, Auf- oder Abstieg als Szene, einmal (W5d15) */const L=ids=>ids.map(id=>esc(tn(id))).join(', ');
@@ -293,7 +293,7 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
   ov(`<div class="phead"><h2>Spielstand ersetzen?</h2><button class="x" onclick="${ab()}" aria-label="Schließen">✕</button></div>
   <p>Geladen wird: <b>${esc(d.mgr||'Trainer')}</b>${t?` ${esc(mitVerein('bei',t.name))}`:''}, Saison ${saisonText(d.season)}.</p>
   <p>Er ersetzt ${jetzt?`deinen laufenden Spielstand: <b>${esc(S.mgr||'Trainer')}</b> ${esc(mitVerein('bei',jetzt.name))}, Saison ${saisonText(S.season)}`:'die Karriere, die '+speicherOrt()+' gespeichert ist'}. Das lässt sich nicht rückgängig machen.</p>
-  <div class="row">${S?'<button onclick="saveDatei()">Erst den aktuellen Stand als Datei sichern</button>':''}<button id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button><button id="laden-nein" onclick="${ab()}">Abbrechen</button></div>`);}
+  <div class="row zg-knoepfe"><button id="laden-nein" onclick="${ab()}">Doch nicht</button>${S?'<button onclick="saveDatei()">Erst den aktuellen Stand als Datei sichern</button>':''}<button class="go" id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button></div>`);} /* R1 (K35e): Nebenknöpfe links, Hauptknopf rechts und gelb */
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;
   try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}S=d;delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
@@ -371,4 +371,4 @@ function experimentSetzen(k,an){if(!S||!(REGELN.experimente||[]).some(x=>x.k===k
   if(k==='tvRaten'&&!(S.tvModus&&S.tvModus.s===S.season))S.tvModus={s:S.season,raten:tvRatenAn()};
   if(an)e[k]=true;else delete e[k];S.einst.exp=e;experimenteAnwenden();if(k==='laenderspiele'&&!an)S.pl.forEach(p=>{delete p.lsp;});save();}
 const experimentAn=k=>!!(S&&S.einst&&S.einst.exp&&S.einst.exp[k]);
-function confirmNew(){ov(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand wird überschrieben, wenn du im neuen Spiel den ersten Schritt machst. Sichere ihn vorher über die Diskette oben rechts („Als Datei sichern“), falls du ihn behalten willst.</p><div class="row zg-knoepfe"><button onclick="closeOv()">Abbrechen</button><button class="go" onclick="closeOv();S=null;render()">Ja, neues Spiel</button></div>`);}
+function confirmNew(){ov(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand wird überschrieben, wenn du im neuen Spiel den ersten Schritt machst. Sichere ihn vorher über die Diskette oben rechts („Als Datei sichern“), falls du ihn behalten willst.</p><div class="row zg-knoepfe"><button onclick="closeOv()">Doch nicht</button><button class="go" onclick="closeOv();S=null;render()">Ja, neues Spiel</button></div>`);}

@@ -29,7 +29,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   await pg.setInputFiles('#datei-laden',datei);await pg.waitForTimeout(500);
   if(await pg.$('#laden-ja'))ok('Rückfrage vor dem Ersetzen einer laufenden Karriere');else fehl('Keine Rückfrage vor dem Ersetzen der laufenden Karriere');
   await pg.click('#laden-nein');
-  if((await pg.evaluate(()=>JSON.stringify(S)))===veraendert)ok('Abbrechen lässt den laufenden Spielstand unverändert');else fehl('Abbrechen hat den Spielstand verändert');
+  if((await pg.evaluate(()=>JSON.stringify(S)))===veraendert)ok('„Doch nicht“ lässt den laufenden Spielstand unverändert');else fehl('„Doch nicht“ hat den Spielstand verändert');
   await menueTab();await pg.setInputFiles('#datei-laden',datei);await pg.waitForTimeout(500);await pg.click('#laden-ja');await pg.waitForTimeout(200);
   // Beim Laden ergänzt das Spiel fehlende Felder (verhUmstellen, k23cUmstellen …), wie beim Text-Code. Maßstab ist deshalb das Laden desselben Inhalts als Text-Code.
   const nachher=await pg.evaluate(()=>JSON.stringify(S));
