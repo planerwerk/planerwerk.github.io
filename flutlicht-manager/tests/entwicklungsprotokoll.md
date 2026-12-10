@@ -411,6 +411,20 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Werbeangebote mit nur einer Fläche:** schmales Fenster statt einer leeren rechten Hälfte.
   - **R1 nachgezogen:** „Weiter in die Sommerpause ▶“, „Jobangebote ansehen ▶“, „Los geht’s: ab ins Büro ▶“. `tests/ui-zwei-saisons.js:178` sucht den neuen Text.
   - **Langlauf über zwei Saisons** (Holstein Kiel, Seed 777, bis zur Entlassung im Mai 2027). Alle Ansichten wurden alle 60 Tage gerendert, jedes Ereignis geöffnet. Keine Skriptfehler, kein „undefined“ oder „NaN“, außer Fans nichts gerollt.
+  - **Echte Kopfhöhe:** Die Seiten mit fester Höhe rechnen mit der gemessenen Kopfhöhe (`--kopf-h`, gesetzt in `render`, bei Größenänderung und nach dem Laden der Schriften) statt fest mit 101 px. Mit Europapokal-Knopf und 💡 ist der Kopf 120 px hoch, das Büro rollte dann 12 px (FCB, Tag der Zwischenbilanz).
+  - **Pressekonferenz:** Die Antworten stehen nebeneinander. Untereinander rollte das Fenster bei 1280×720 um 80 px. Alle 16 Anlässe gemessen, das höchste Fenster ist 565 px.
+  - **Escape wie ✕:** Escape löst jetzt den Schließen-Knopf aus.
+    - Das Ergebnisfenster eines Ereignisses zeichnet neu und setzt den Fokus.
+    - Aus dem Gespräch geht es zurück zur Spielerkarte.
+    - „Spielstand ersetzen?“ vergisst den Kandidaten.
+  - **Weitere Fenster gemessen**, alle ohne Rollen bei 1280×720 und 1536×864: Gespräche, Transfergespräch, Jugend- und Zweitteam-Karte, Spielersuche, Gegnerbericht, Sponsorentag, Zuhause, Rücktritt, Erinnerungen.
+  - **Prüfung IT behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IT):
+    - Alle Rollbereiche behalten beim Neuzeichnen ihre Stelle, zugeordnet nach Klasse statt nach Reihenfolge.
+    - Der Vorstand verteilt die Karten nach Inhalt.
+    - Das Menü rollt auch nach vielen Saisons nicht.
+    - Der Stabmarkt gruppiert ab 11 Freien.
+    - „◀ Alle Rollen“ setzt den Fokus zurück.
+    - Der Karriere-Abschluss zeigt den Fokus auch bei 130 %.
   - **Bewusst gelassen:** Die Spielerkarte (eigen 1153 px, fremd 1214 px) bleibt rollbar. Beim fremden Spieler ist allein das Transferangebot 1034 px hoch. Kürzer ginge es nur durch Zerteilen oder Zuklappen des wichtigsten Formulars.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz, Knopftexte mit ▶), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 

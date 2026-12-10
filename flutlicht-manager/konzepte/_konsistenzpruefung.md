@@ -4087,3 +4087,24 @@ Geprüft wurden 63bda18 (Kopf einzeilig), 2c5fb68 (Werbeangebote in Spalten), 23
 | IS5 | Klein: Ein `style` am `h4` überstimmte `.wb-raster h4`. | ✅ entfernt |
 
 Dazu aus den Hinweisen: Die Rückfrage „Trotzdem weiter“ (js/fenster.js:180) hat jetzt auch „Doch nicht“. „Weiter in die Sommerpause“ bleibt ohne ▶, weil `tests/ui-zwei-saisons.js:178` den Text mit `text-is` sucht.
+
+## IT. Prüfung der Änderungen bis 5c6c6aa (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 35fece5 (Menü in Spalten), ba970f1 (Stabmarkt nach Rollen, Rollen-Tabelle, Karriere-Abschluss), 72cdf6c (Vorbericht nach R1), 36ad4e0 (Vorstand in zwei Spalten), c39ba5d (Prüfung IS) und 5c6c6aa (Medizin). Gemessen in Edge headless bei 1280×720, 1000 px und 966×554 (130 %).
+- **In Ordnung:**
+  - `stabMarkt` mit 0 bis 12 Freien, bei gesperrtem Stab und vollen Rollen.
+  - `listeEinpassen` bei 43 Listen in Fenstern, Spalten und Seiten, auch beim zweiten Öffnen.
+  - Die Einstellungen mit der Lernstufen-Tabelle als letzter Karte.
+  - Vorbericht, „Doch nicht“, `bilanzOffen()`.
+  - Kein Test hängt an `.grid` oder `.card` der Vorstand-Seite.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IT1 | Mittel: Vorstand und Medizin verloren bei jedem `render()` die Rollposition ihrer Spalten. `SPALTEN` kannte die neuen Bereiche nicht. | ✅ behoben: `SPALTEN` umfasst jetzt auch Vorstand, Medizin, Fans, Medien, Post, Pokal, Transferliste und Akte. Die Stellen werden nach Klasse und Platz unter Gleichen zugeordnet statt nach der Reihenfolge aller Bereiche. Gemessen in 11 Ansichten mit rollenden Bereichen: alle Stellen bleiben. |
+| IT2 | Mittel: Am Saisonstart war die rechte Vorstand-Spalte bei 53 Vereinen leer (keine Beziehungen), links rollte das Saisonziel weg (bis 454 px). | ✅ behoben: Die Karten werden nach Inhalt verteilt. Links stehen Zielgespräch und Zwischenbilanz, rechts Saisonziel und Beziehungen. Ohne die ersten beiden steht das Saisonziel links, ohne rechte Karten gibt es eine Spalte. Gemessen bei FCB, B04, RWE und KSV am Saisonstart und spät: Die Seite rollt nie, höchstens die rechte Spalte bei FCB (99 px). |
+| IT3 | Niedrig: Das Menü rollte ab der 3. Saison, weil „Deine Karriere“ unter die hohe Karte „Spielstand sichern“ rutschte. | ✅ behoben: „Spielstand sichern“ läuft über zwei Zeilen, die Karriere-Liste hat eine Höchsthöhe und rollt für sich. In der App rollt es bei 0 bis 8 Saisons nicht mehr (1280×720 und 1920×1080). |
+| IT4 | Niedrig: Die Schwelle in `stabMarkt` (12) war zu hoch, die Tabelle mit 11 oder 12 Freien rollte. | ✅ behoben: Die Gruppen kommen ab 11 Freien. Gemessen: 10 Freie als Tabelle 650 px, 11 und 12 als Gruppen 349 px. |
+| IT5 | Niedrig: Nach „◀ Alle Rollen“ stand der Fokus auf ✕. | ✅ behoben: Der Fokus geht zurück auf „alle N ›“ der Rolle, aus der man kam. |
+| IT6 | Niedrig: Bei 130 % lag „Weitermachen“ im Karriere-Abschluss mit dem Fokus außerhalb des Bildes. | ✅ behoben: Liegt der Knopf außerhalb, rollt das Fenster, bis er in der Mitte steht. Gemessen bei 966×554: y 468 bis 506 statt 553 bis 591. |
+
+Ohne Rückschritt, offen gelassen: Wird das Fenster bei offener Ausklappliste kleiner, behält die Liste ihre Lage bis zum nächsten Öffnen. Das war vor IS1 genauso.
