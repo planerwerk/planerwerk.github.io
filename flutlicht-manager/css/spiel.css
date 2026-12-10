@@ -380,6 +380,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .schnell button{width:40px;height:34px;padding:2px;border-radius:9px;background:linear-gradient(var(--g2),var(--g));display:grid;place-items:center}
 .schnell button svg{width:100%;height:100%;display:block;background:#fff;border-radius:5px}
 .schnell button[aria-current="page"]{outline:3px solid var(--signal-dunkel);outline-offset:2px}
+/* Ansichtskopf einzeilig (Prüfung IU3): Unter etwa 1200 px Breite oder bei 115 % rutschte die Schnellwahl in eine zweite Zeile (87 statt 43 px), dann rollten alle Unterseiten. Jetzt werden ihre Knöpfe schmaler. */
+@media (min-width:901px){.akopf{flex-wrap:nowrap}.akopf h1{flex:0 0 auto}.akopf .schnell{flex:1 1 0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}.akopf .schnell button{flex:0 1 40px;min-width:22px}}
 @media (max-width:900px){.schnell{display:none}}
 /* Einstellungen am Zahnrad */
 .wahlreihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -481,7 +483,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .schalter i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid var(--kante)}
 .schalter.an i{background:var(--good)}
 .schalter.an i::after{left:16px}
-.as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.as-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(250px,290px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
 /* Scrollende Spalten halten versteckte, absolut gesetzte Teile (Auswahl hinter einem Regler .wahl-quelle, Text für Vorleser .sr) bei sich. Sonst ragen
    sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
@@ -610,6 +612,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .stab-k.fehlt{border-color:var(--bad)}
 .stab-mitte{grid-column:3/5;grid-row:2;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;background:linear-gradient(#e9f7ff,#fff);border:3px solid var(--kante);border-radius:16px;padding:10px}
 .stab-mitte b{font-family:var(--f-disp);font-size:20px}
+@media (min-width:1001px) and (max-width:1200px){.stab-mitte{grid-template-columns:auto auto;justify-content:center;column-gap:12px;text-align:left;justify-items:start}.stab-mitte>:first-child{grid-row:1/span 3}} /* Wappen neben dem Text: die mittlere Reihe war 33 px höher als die anderen, die Seite rollte bei 1126 × 720 (10.12.2026) */
 @media (max-width:1000px){.stab-feld{grid-template-columns:repeat(2,minmax(0,1fr))}.stab-mitte{grid-column:1/-1;grid-row:auto}}
 /* Transfermarkt auf einem Bildschirm (K35c W5c13): links Filter und Liste, rechts die Karte des gewählten Spielers */
 /* Live-Spiel (K35d W5d13): Tempo als Symbole, Wechsel-Knopf, kleine Sprünge am Rand, Zeitstrahl, eine Zeile Ticker, Statistik als Balken, Kabinen-Szene */
@@ -728,8 +731,11 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
-.zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:470px}
+.zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:400px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
+/* 1001 bis 1100 px (auch 1280 px bei 115 %): Pokal-Kacheln in einer Reihe, Medien in drei Spalten; sonst rollten beide Seiten (10.12.2026) */
+@media (min-width:1001px) and (max-width:1100px){main>.kacheln:has(+ .pk-schirm){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1001px){.grid:has(> .zt-seite){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1001px){.med-schirm>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}.fans-schirm>.card{max-height:calc(100vh - 113px - var(--kopf-h,101px) - clamp(120px,calc(100vh - 459px - var(--kopf-h,101px)),170px));overflow:auto}.grid:has(> .zt-seite):not(:has(> .ifr-karte))>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}} /* Medien: lange Gerüchte rollen in der Karte (10.12.2026) */
 .zwei-schirm>.vs-spalte{overflow:auto;min-height:0;display:grid;gap:12px;align-content:start;padding:0 4px 6px 0}.vs-spalte>.card{margin:0}
 @media (max-width:1000px){.zwei-schirm{grid-template-columns:1fr;height:auto}.zwei-schirm>.card,.zwei-schirm>.vs-spalte{overflow:visible}}
@@ -741,14 +747,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 @media (min-width:1001px){.grid:has(>.ifr-karte)>.ger-karte{max-height:calc(100vh - 299px - var(--kopf-h,101px));overflow:auto;min-height:220px}}
 @media (max-width:1000px){.pk-schirm{grid-auto-flow:row;height:auto}.pk-schirm>.card{overflow:visible}}
 /* Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11): drei Spalten aus Karten, jede scrollt für sich */
-.nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:470px}
+.nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:400px}
 .nw-sp{overflow:auto;min-height:0;display:grid;gap:10px;align-content:start}
 .nw-sp>.card{margin:0}
 .nw-sp table button{font-size:12px;padding:2px 8px}
 .nw-sp td{white-space:normal}
 @media (max-width:1000px){.nw-schirm{grid-template-columns:1fr;height:auto}.nw-sp{overflow:visible}}
 /* Stadion auf einem Bildschirm (K35c W5c13 Teil 10): Zeichnung und Ausbau links, Anlagen rechts */
-.st-schirm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.st-schirm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .st-bild{display:block;width:100%;max-height:230px;margin:0 auto 4px}
 .st-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .st-opts .opt{padding:6px 8px}
@@ -756,7 +762,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .st-anlagen .card{margin:0;box-shadow:none}
 @media (max-width:1000px){.st-schirm{grid-template-columns:1fr;height:auto}.st-opts{grid-template-columns:1fr}}
 /* Finanzen auf einem Bildschirm (K35c W5c13 Teil 9): Bilanz nebeneinander, Eintrittspreis, Konto und Kredit */
-.fi-schirm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.fi-schirm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .fi-bilanz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fi-bilanz h4{margin:0 0 4px;font-size:13px}
 .fi-bilanz table{font-size:13px}
@@ -765,7 +771,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .fi-schirm .as-spalte .card{margin:10px 0 0;padding:10px 12px;box-shadow:none}
 @media (max-width:1000px){.fi-schirm{grid-template-columns:1fr;height:auto}}
 /* Kader auf einem Bildschirm (K35c W5c13 Teil 8): Liste links, Karte rechts wie im Transfermarkt */
-.kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.kd-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,530px);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .kd-liste table{font-size:13px}
 .kd-liste th,.kd-liste td{padding:3px 5px}
 .kd-liste th{letter-spacing:0}
@@ -774,7 +780,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .as-wahl{display:flex;align-items:center;gap:6px}
 @media (max-width:1000px){.kd-schirm{grid-template-columns:1fr;height:auto}}
 /* Training auf einem Bildschirm (K35c W5c13 Teil 7): Vorlagen, sieben Tage mit Punkten, Testspiele und Lager */
-.tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.tg-schirm{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.15fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .tg-vl .opts{gap:6px}
 .tg-vl .opt{padding:6px 10px}
 .tg-vl .opt span{font-size:12px}
@@ -788,14 +794,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tg-rechts .card h2{font-size:18px;margin:0 0 6px}
 @media (max-width:1000px){.tg-schirm{grid-template-columns:1fr;height:auto}}
 /* Kabine auf einem Bildschirm (K35c W5c13 Teil 6): links Stimmung und Bedienung, rechts die Spieler */
-.kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.kb-schirm{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .kb-rgs{gap:2px}
 .kb-ans{display:flex;flex-wrap:wrap;gap:6px}
 .kb-ans button{font-size:13px;padding:4px 10px}
 .kb-spieler td{padding-top:3px;padding-bottom:3px}
 @media (max-width:1000px){.kb-schirm{grid-template-columns:1fr;height:auto}}
 /* Sponsoren auf einem Bildschirm (K35c W5c13 Teil 5): drei Spalten, links die Werbeflächen als Kacheln */
-.sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:470px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
+.sp-schirm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 155px - var(--kopf-h,101px));min-height:400px} /* 6 px weniger, sonst 4 px Scrollbalken (W5g8) */
 .sp-feld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sp-fl{position:relative;display:grid;gap:2px;align-content:start;justify-items:start;background:#fff;border:3px solid var(--kante);border-radius:12px;padding:6px 10px;box-shadow:0 3px 0 var(--kante);font-size:13px;min-width:0;min-height:112px}
 .sp-fl .ag-bild{position:absolute;top:6px;right:8px;width:38px;height:28px;padding:1px;border-width:2px;border-radius:6px}
@@ -833,7 +839,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tm-feld .tm-chip[aria-pressed="true"]{background:var(--signal);color:var(--chalk);text-shadow:none}
 .tm-suche{display:flex;gap:6px;align-items:center;margin-right:auto}
 .tm-suche input{border:2px solid var(--kante);border-radius:999px;padding:3px 12px;width:150px;min-height:28px;font:inherit;font-size:13px}
-.tm-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:480px}
+.tm-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:410px}
 .tm-seite>.as-kopf,.tm-seite>.tm-filter{flex:none}
 .tm-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;min-height:0}
 .tm-markt-sp{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:0}
@@ -1061,7 +1067,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zt-lauf .zt-spalten{column-count:1}
 @media (max-width:700px){.zt-lauf{grid-template-columns:1fr}.zt-spalten{column-count:1}}
 /* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
-.st-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:480px}
+.st-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:410px}
 .st-seite>.as-kopf{flex:none}
 .st-seite .st-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0;height:auto}
 .st-links{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;align-content:start}

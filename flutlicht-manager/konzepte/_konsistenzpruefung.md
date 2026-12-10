@@ -4108,3 +4108,19 @@ Geprüft wurden 35fece5 (Menü in Spalten), ba970f1 (Stabmarkt nach Rollen, Roll
 | IT6 | Niedrig: Bei 130 % lag „Weitermachen“ im Karriere-Abschluss mit dem Fokus außerhalb des Bildes. | ✅ behoben: Liegt der Knopf außerhalb, rollt das Fenster, bis er in der Mitte steht. Gemessen bei 966×554: y 468 bis 506 statt 553 bis 591. |
 
 Ohne Rückschritt, offen gelassen: Wird das Fenster bei offener Ausklappliste kleiner, behält die Liste ihre Lage bis zum nächsten Öffnen. Das war vor IS1 genauso.
+
+## IU. Prüfung der Änderungen bis ebe203a (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden die Commits 5c6c6aa..ebe203a: eine Werbefläche, R1-Pfeile, Fans und Medien, `--kopf-h`, Pressekonferenz, Escape wie ✕ und die Behebung von IT.
+- **In Ordnung:**
+  - `--kopf-h` beim Wechsel der Ansichten, bei Größenänderung und mit 💡.
+  - Escape: alle ✕ ohne Nebenwirkung und nirgends doppelt; Live-Spiel, Konferenz und `zgGruss` wie vorher.
+  - Der Vorstand in allen Phasen, mit und ohne Lernstufen.
+  - Die Pressekonferenz mit 3 und 4 Antworten.
+  - Die Tests: Nur `ui-zwei-saisons.js:178` hing an den Texten und ist angepasst.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IU1 | Mittel: Beim Wechsel des Spielers im Transfermarkt behielt die Akte die Rollstelle des vorigen. Der Name stand außerhalb des Bildes, der Fokus darauf. | ✅ behoben: Jeder Rollbereich trägt `data-roll` mit einem Schlüssel für seinen Inhalt (Akte: Spieler-id), `rollStellen` übernimmt die Stelle nur bei gleichem Schlüssel. Dazu setzt `trWahl` die Akte selbst auf 0. Gemessen: A bleibt beim Neuzeichnen bei 88, B beginnt bei 0. |
+| IU2 | Mittel: Nach Filter, Sortierung oder Wechsel zwischen Karten und Liste blieb die Transferliste an der alten Stelle, der erste Treffer war nicht zu sehen. | ✅ behoben: Liste und Karten tragen Filter und Sortierung als `data-roll`. Die Kaderliste trägt die Sortierung, die Kaderkarte den gewählten Spieler. Gemessen: Nach „1. Liga“ steht die Liste bei 0. Neuzeichnen ohne Änderung behält die Stelle in allen 11 Ansichten. |
+| IU3 | Mittel (älter): Unter etwa 1200 px Breite oder bei 115 % wurde der Ansichtskopf zweizeilig (87 statt 43 px), dann rollten fast alle Unterseiten (Pokal bis 198 px). | ✅ behoben in drei Schritten. (1) Der Ansichtskopf bleibt ab 901 px einzeilig, die Schnellwahl-Knöpfe werden bei Bedarf schmaler (mindestens 22 px). (2) `kopfHoeheMerken` läuft am Ende von `render`, rechnet die Mehrhöhe des Ansichtskopfs ein und gleicht einen verbleibenden Überstand aus; die Mindesthöhen der Seiten sind 400 bzw. 410 statt 470 bzw. 480 px. (3) Pokal-Kacheln in einer Reihe und Medien in drei Spalten ab 1001 px, Wappen neben dem Text im Stab bis 1200 px. Gemessen am Tag 250 (FCB): alle 22 Ansichten ohne Rollen bei 1026×720, 1099×748, 1126×720, 1256×720 und 1920×1080. |

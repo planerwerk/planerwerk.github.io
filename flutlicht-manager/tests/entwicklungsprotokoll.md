@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung IU behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IU):
+    - Rollbereiche beginnen oben, wenn sich ihr Inhalt ändert (`data-roll`: Akte, Transferliste, Kader). Beim bloßen Neuzeichnen bleibt die Stelle.
+    - Der Ansichtskopf bleibt ab 901 px einzeilig.
+    - `--kopf-h` gleicht auch zweizeilige Innenköpfe aus.
+    - Alle Ansichten passen bei 1280×900 mit 115 % und bis hinunter zu 1026 px Breite.
   - **Lizenzkarte (Ereignis „Neue Lizenz“) passt auf eine Seite.** Gefunden im Langlauf mit Lernstufen: Bisher stand je neuem Bereich eine Zeile mit Erklärung und „Hingehen“ da.
     - Vorher bei 1280×720: B-Lizenz (21 Bereiche) 1697 px hoch, rollte 1053 px; C- und A-Lizenz rollten rund 300 px.
     - Jetzt sind die Bereiche nach Ansicht gruppiert, mit einem „Hingehen“ je Ansicht und in bis zu 5 Spalten. Was der Stab bisher tat, steht im ⓘ am Namen.
