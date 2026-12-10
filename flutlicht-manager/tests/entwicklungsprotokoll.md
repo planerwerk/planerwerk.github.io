@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Medien mit Interview-Karte:** Die Karten darunter rollen in sich, die Seite nicht mehr (bei 1026×720 vorher +31 px, bei 1113×626 +97 px).
+  - **Prüfung IY behoben:**
+    - Der Größenhinweis rechnet erst nach dem Zoomwechsel und mit dem echten Zoom.
+    - Tastatur-Fokus nur, wenn der Klick die fokussierte Zeile traf.
+    - **Neu in desktop/preload.js:** `zoomJetzt`. Bitte die Desktop-Tests laufen lassen.
   - **Fenster bei 1280×720 mit 115 %** (innen 1113×626): Bis 650 px Höhe haben Fenster einen schmaleren Rahmen. Ereignisse stehen oben, Pokal-Auslosung und Lizenzkarten sind enger.
     - Jetzt passen: Menü, Suche, Berater, Kartenverkauf, Pokal-Auslosung, Lizenz Stufe 3.
     - Tabellen in Fenstern haben dort engere Zeilen (1.2). Damit passen auch Stab-Rollen, Monate und Prognose und alle 15 gemessenen seltenen Fenster.

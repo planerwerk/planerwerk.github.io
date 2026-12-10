@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld('flutlichtApp',{
   lesen:k=>ipcRenderer.sendSync('speicher-lesen',k),
   schreiben:(k,v)=>ipcRenderer.sendSync('speicher-schreiben',k,v),
   ort:()=>ipcRenderer.sendSync('speicher-ort'),
-  zoom:f=>{const z=Number(f);if(z>=0.5&&z<=2)webFrame.setZoomFactor(z);}
+  zoom:f=>{const z=Number(f);if(z>=0.5&&z<=2)webFrame.setZoomFactor(z);},
+  zoomJetzt:()=>webFrame.getZoomFactor() /* wirklich gesetzter Zoom, auch nach Strg+Plus (Prüfung IY1) */
 });

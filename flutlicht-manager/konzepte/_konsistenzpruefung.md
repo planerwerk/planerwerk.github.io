@@ -4216,3 +4216,31 @@ In Ordnung:
     - Das Lizenz-Fenster passt in Stufe 1 bis 4.
     - Bei 1113×626 rollen innen nur noch Werbung (+22), die Einstellungen und 3 Nebenquests zugleich in Stufe 2.
     - Diese Fenster rollen nur innen, die Seite nicht.
+
+## IY. Prüfung der Änderungen ab1481b..edfe2cb (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- Pokal-Auslosung;
+- „wer was macht“ in Spalten;
+- die Behebung von IX;
+- der Größenhinweis;
+- die Regeln bis 650 px Höhe.
+
+In Ordnung:
+- `perTaste` auf allen gefragten Wegen: Enter, Leertaste, Namensknopf, Maus, Tests mit `pg.click`.
+- `aktionsNr` kostet 0,02 bis 0,06 ms.
+- Die Regeln bis 650 px treffen nur Tabelle, Kalender und Stab.
+- `.lz-grs` trennt keine Überschrift von ihrer Tabelle, nirgends Querrollen.
+- Nebenquests unter 1001 px sind unverändert.
+- Die Kopfhöhe mit echten Weiter-Texten ist gleich.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IY1 | Mittel: Der Größenhinweis wurde direkt nach dem Klick gerechnet, mit der neuen Stufe, aber der alten Fensterbreite. Danach war er falsch oder fehlte, bis man die Einstellungen neu öffnete. Strg+Plus aus dem Electron-Menü änderte den Zoom an der Stufe vorbei. | ✅ behoben: Der Hinweis hat ein festes Element `#gr-hinweis`. Nach einem Stufenwechsel wartet er auf den `resize` des Zoomwechsels (Notfall nach 800 ms) und wird dann neu gerechnet, ebenso bei jeder Fenstergröße. Der Faktor kommt aus `flutlichtApp.zoomJetzt()` (`webFrame.getZoomFactor`, neu in desktop/preload.js). |
+| IY2 | Niedrig: `perTaste` prüfte nicht, ob der Klick die fokussierte Zeile traf. Bei Klick per Sprachzugriff auf Zeile B mit Fokus auf A sprang der Fokus zurück auf A. | ✅ behoben: Nur wenn das Ziel des Klicks in derselben Zeile liegt wie der Fokus. Gemessen: Der Fokus geht dann auf die Karte. |
+
+**Randnotiz des Prüfers:** Die Ansicht Medien mit offener Interview-Karte rollt bei 1113×626 um 97 px und bei 1026×720 um 31 px. Siehe Nachtrag darunter.
+
+**Nachtrag (popolupo):** Medien mit Interview-Karte.
+- Alle Karten darunter (Pressekarte, Zeitung, Gerüchte) sind jetzt gleich hoch begrenzt und rollen in sich.
+- Gemessen bei 1026×720, 1113×626 und 1256×720: Die Seite rollt nicht mehr (vorher +31 und +97 px).
