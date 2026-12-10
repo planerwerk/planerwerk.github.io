@@ -10,6 +10,8 @@ function value(p){const m=RP.marktwert,s=p.age<m.jungUnter?p.str*m.staerkeAnteil
 function sternZahl(p){const d=p.pot-p.str,st=RP.sterne;return d>=st[0]?4:d>=st[1]?3:d>=st[2]?2:1;}
 // Angezeigte Sterne mit Schätzfehler (K03): Das wahre Talent kennt niemand genau
 function stars(p){const n=clamp(sternZahl(p)+sternFehler(p),1,4);return '★★★★'.slice(0,n)+'☆☆☆☆'.slice(n);}
+// Sterne im HTML (Tabellen, Karte) mit Namen für Bildschirmleser: „Talent 3 von 4 Sternen“ statt „schwarzer Stern, schwarzer Stern …“ (10.12.2026). In Meldungstexten bleibt stars().
+function sterneHtml(p,titel){const s=stars(p),n=(s.match(/★/g)||[]).length;return`<span class="sterne" role="img" aria-label="Talent ${n} von 4 Sternen"${titel?` title="${titel}"`:''}>${s}</span>`;}
 const teamLevel=tid=>{const s=squad(tid).map(p=>p.str).sort((a,b)=>b-a).slice(0,RP.niveauSpieler);return s.length?s.reduce((a,b)=>a+b,0)/s.length:RP.niveauLeer;};
 function askPrice(p){return forderung(p);} // Forderung des Vereins nach dem Vereinswert (K19 §5.1, U10a), mit dem Stand der Verhandlung
 const extDemand=p=>{const g=RM.gehalt;return Math.round(marktGehalt(p)*(g.basis+p.seed*g.zufall)*(p.age>=g.altAb?g.altFaktor:1)/1000)*1000;};

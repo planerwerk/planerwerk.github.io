@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Kontrast gemessen** (eigene Messung, axe ist nicht im Repo): Verglichen wurde jeder sichtbare Text in allen Ansichten, Spielerkarten, Einstellungen, Menü, Stabmarkt und Lizenz mit dem ersten deckenden Hintergrund.
+    - Einziger Fund: Der gewählte Knopf in der Auswahlleiste hatte grau auf Gelb nur 4,1:1. Er hat jetzt dunkle Schrift wie `.go`.
+    - Die Talentsterne (3,2:1) sind Grafik, dafür reicht 3:1.
+  - **Talentsterne mit Namen:** In Tabellen und auf der Spielerkarte steht `role="img"` mit „Talent 3 von 4 Sternen“ (`sterneHtml`). In Meldungstexten bleibt `stars()`.
   - **Weitere Fenster gemessen**, alle ohne Rollen bei 1280×720 und 1536×864: Gespräche, Transfergespräch, Jugend- und Zweitteam-Karte, Spielersuche, Gegnerbericht, Sponsorentag, Zuhause, Rücktritt, Erinnerungen.
   - **Prüfung IT behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IT):
     - Alle Rollbereiche behalten beim Neuzeichnen ihre Stelle, zugeordnet nach Klasse statt nach Reihenfolge.
