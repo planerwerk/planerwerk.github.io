@@ -676,6 +676,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben button{font-size:12px;padding:3px 8px}
 .zg-antw{display:grid;gap:8px;margin-top:12px} /* K35h W5i2: Antworten untereinander, Einverstanden oben */
 .zg-antw button{text-align:left;width:100%}
+.zg-antw .go{font-size:16px;padding:8px 14px;min-height:0} /* drei Antworten gleich groß, Einverstanden nur gelb (Test 5 N131 „riesiger Knopf“, N157 Antworten gleich; 10.12.2026) */
 .zg-folge{font-size:14px;color:var(--mist);font-weight:700;margin:6px 0 0}
 .zg-neben{display:block;border-top:1px solid var(--rule);padding-top:8px}
 .zg-neben ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
