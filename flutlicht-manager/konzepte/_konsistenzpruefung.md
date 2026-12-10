@@ -4068,3 +4068,22 @@ Geprüft wurden cc0c6db (Spielerkarte in Spalten), 121560e (Einstellungen), 20e1
 | IR2 | Mittel: Die aufgeklappte Lernstufen-Tabelle in den Einstellungen war in der schmalen Spalte 342 px breit, 28 von 29 Knöpfen nur mit Querrollen erreichbar. | ✅ behoben: Aufgeklappt läuft die Karte über alle drei Spalten. Gemessen: 1129 px, 0 von 29 Knöpfen außerhalb |
 | IR3 | Niedrig: Vereinsnamen in der Statistik der Spielerkarte gekürzt, ohne den vollen Namen. | ✅ behoben: Die Zelle hat den vollen Namen als `title` |
 | IR4 | Niedrig, älter: Ein Klick auf Urlaub oder Trainingsauftakt in der Saisonbilanz zeichnete das Fenster neu: Es sprang nach oben, der Fokus ging verloren. | ✅ behoben: `bilanzNeu` behält die Rollposition und den Fokus auf dem gedrückten Knopf |
+
+## IS. Prüfung der Abend-Änderungen (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden 63bda18 (Kopf einzeilig), 2c5fb68 (Werbeangebote in Spalten), 23ad833 (Rückfragen nach R1) und e9acb86 (Prüfung IR).
+- **In Ordnung:**
+  - Kopf bei 1366×768, 1920×1080 und 115 %.
+  - Werbeangebote mit 2 und 3 Flächen (4 kommen nicht vor), die Tab-Folge in Lesereihenfolge.
+  - `bilanzNeu` löst kein zweites Konfetti, keine zweite Szene und keinen zweiten Ton aus.
+  - Kein Test hängt an „Abbrechen“, an der alten Reihenfolge oder an „Weiter“ ohne Pfeil.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IS1 | Hoch: `listeEinpassen` setzte eine Liste rechtsbündig, ohne zu prüfen, ob sie dann links hinausragt. Auf Seiten nahm es das Dokument als Rahmen statt der rollenden Spalte. Training: 27 von 38 Testspiel-Tagen nicht mehr klickbar. | ✅ behoben: Als Rahmen gilt der nächste Vorfahr, der abschneidet oder rollt, mit seinem Innenbereich ohne Bildlaufleiste. Die Liste wird höchstens so breit wie der Rahmen (`border-box`) und so weit verschoben, dass sie links und rechts drin bleibt. Gemessen: alle 30 Listen in Fenstern und auf Seiten im Rahmen, bei 1256 und bei 529 px. Auch die älteren Fälle Spielplan (`daysel`, 280 px hinaus) und Kabine (`kapsel`, 216 px) sind behoben |
+| IS2 | Mittel: Bei 130 % (966 px) wurde der Vereinsblock schmaler als „Mönchengladbach“, und der Kopf wurde höher. | ✅ behoben: Die Regel gilt erst ab 1001 px und nie schmaler als das längste Wort. Bei 966 px ist der Kopf wieder wie vorher, bei 1280 px bleibt er einzeilig |
+| IS3 | Mittel: Urlaub oder Auftakt auf der Training-Seite öffneten die geschlossene Saisonbilanz wieder, und die Seite zeigte den alten Wert. | ✅ behoben: `bilanzNeu` nur bei offener Bilanz, sonst `render`. Gemessen: Die Bilanz bleibt zu, die Seite zeigt „3 Wochen“ |
+| IS4 | Niedrig: Das Aufklappen der Lernstufen-Tabelle ordnete die ganzen Einstellungen um. | ✅ behoben: Die Tabelle ist eine eigene letzte Karte über alle Spalten. Gemessen: kein Sprung, die Spalten bleiben, 1129/1129 px |
+| IS5 | Klein: Ein `style` am `h4` überstimmte `.wb-raster h4`. | ✅ entfernt |
+
+Dazu aus den Hinweisen: Die Rückfrage „Trotzdem weiter“ (js/fenster.js:180) hat jetzt auch „Doch nicht“. „Weiter in die Sommerpause“ bleibt ohne ▶, weil `tests/ui-zwei-saisons.js:178` den Text mit `text-is` sucht.

@@ -396,6 +396,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - „Was die Rollen tun“: ohne Querrollen.
     - Karriere-Abschluss: das Haus neben den Angaben, 623 statt 915 px. Der Fokus auf „Weitermachen“ rollt nicht mehr ans Ende.
   - **Gemessen und ohne Rollen:** Gegnerbericht, Spielersuche, Sponsorentag, alle Bauanträge, Zuhause, Stab-Markt je Rolle, Erinnerungen, Jobangebote, Werbeverhandlung je Fläche, Nachwuchsspieler.
+  - **Vorstand:** feste Höhe wie die übrigen Ansichten, zwei Spalten, die jede für sich rollen. Nach einem Vereinswechsel mit Präsidentenwahl rollte die Seite.
+  - **Vorbericht (Liga und Testspiel):** Knopfreihe rechtsbündig, „Live anpfeifen ▶“.
+  - **R1 automatisch geprüft:** jedes Ereignis einer Saison (FCB, RWE) und die wichtigsten Fenster. Der Hauptknopf sitzt überall rechts, außer bei den Antworten im Zielgespräch (mit Absicht eine Liste).
+  - **Prüfung IS, 5 Funde, alle behoben:**
+    - Ausklapplisten bleiben jetzt in jedem Rahmen, auch in rollenden Spalten und schmalen Fenstern. Dadurch sind auch die älteren Überläufe in Spielplan und Kabine weg.
+    - Der Kopf ist bei 130 % wieder wie vorher.
+    - Die Saisonbilanz geht nicht ungewollt wieder auf.
+    - Die Lernstufen-Tabelle steht als letzte Karte, das Aufklappen ordnet nichts um.
   - **Bewusst gelassen:** Die Spielerkarte (eigen 1153 px, fremd 1214 px) bleibt rollbar. Beim fremden Spieler ist allein das Transferangebot 1034 px hoch. Kürzer ginge es nur durch Zerteilen oder Zuklappen des wichtigsten Formulars.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 

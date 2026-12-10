@@ -132,7 +132,12 @@ function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20
 // eintippen geht auch über die Spanne hinaus. Die Spanne kommt vom Spiel aus dem Vorschlag (spanneUm), weil es bei Geld kein festes Maximum gibt.
 // Wert eines Zahlenfelds vom Spiel aus setzen (Gegenangebot): mit input, damit Regler, Vorschlag-Markierung und ↺ nachziehen (Prüfung IP1)
 // Aufgeklappte Liste bleibt im Fenster: ragt sie rechts hinaus (3. Spalte der Spielerkarte), steht sie rechtsbündig am Feld (Prüfung IR1)
-function listeEinpassen(l,w){if(!l||!l.style||!l.getBoundingClientRect)return;l.style.left='';l.style.right='';const box=(w.closest&&w.closest('.ovb'))||document.documentElement,r=l.getBoundingClientRect(),g=box.getBoundingClientRect();if(r.right>g.right-8){l.style.left='auto';l.style.right='0';}}
+// Rahmen ist der nächste Vorfahr, der abschneidet oder rollt (Spalte einer Seite, Fenster), sonst das Dokument; die Liste wird höchstens so breit wie er und so weit verschoben, dass sie links und rechts drin bleibt (Prüfung IS1)
+function listeEinpassen(l,w){if(!l||!l.style||!l.getBoundingClientRect||typeof getComputedStyle!=='function')return;l.style.left='';l.style.right='';l.style.maxWidth='';l.style.boxSizing='';
+  let box=null;for(let e=w.parentElement;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){const s=getComputedStyle(e);if(e.classList.contains('ovb')||/auto|scroll|hidden|clip/.test(s.overflowX+' '+s.overflowY)){box=e;break;}}
+  const g=box?box.getBoundingClientRect():{left:0},x0=g.left+(box?box.clientLeft:0),gl=x0+8,gr=x0+(box?box.clientWidth:document.documentElement.clientWidth)-8; // Innenbereich ohne Rand und Bildlaufleiste
+  if(gr-gl>120&&l.getBoundingClientRect().width>gr-gl){l.style.boxSizing='border-box';l.style.maxWidth=Math.floor(gr-gl)+'px';}
+  const r=l.getBoundingClientRect(),dx=r.right>gr?Math.max(gl-r.left,gr-r.right):r.left<gl?gl-r.left:0;if(dx)l.style.left=Math.round(l.offsetLeft+dx)+'px';}
 function wahlWert(e,v){if(!e)return;e.value=String(v);if(typeof Event==='function')e.dispatchEvent(new Event('input',{bubbles:true}));}
 const spanneUm=(v,unten,oben,dez=1)=>{const f=10**dez,a=Math.max(0,Math.floor(v*unten*f)/f),b=Math.max(a+1/f,Math.ceil(v*oben*f)/f);return`${a},${b}`;};
 function wahlSchiene(e,z,st,lab){const [a,b]=String(e.dataset.spanne).split(',').map(Number);if(!(b>a))return;

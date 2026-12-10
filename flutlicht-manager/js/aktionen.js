@@ -22,8 +22,9 @@ function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id==
   const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${stabRolle(x)} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
 // Sommerpause (K12a): Urlaubslänge (auch im laufenden Urlaub änderbar) und Trainingsauftakt früher oder später
 function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;S.sommer=Object.assign({},S.sommer||{},{urlaub:w});const t=myT();
-  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end')bilanzNeu();else render();}
-function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;S.sommer=Object.assign({},S.sommer||{},{versatz:v});save();if(S.phase==='end')bilanzNeu();else render();}
+  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
+function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;S.sommer=Object.assign({},S.sommer||{},{versatz:v});save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
+const bilanzOffen=()=>!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('.sb-titel')); // nur die offene Saisonbilanz neu zeichnen, sonst die Seite (Prüfung IS3)
 // Saisonbilanz neu zeichnen, ohne nach oben zu springen; der gedrückte Knopf behält den Fokus (Prüfung IR4)
 function bilanzNeu(){const a=ovEl.querySelector&&ovEl.querySelector('.ov'),y=a?a.scrollTop:0,ae=typeof document!=='undefined'&&document.activeElement,oc=ae&&ae.getAttribute&&ae.getAttribute('onclick');showSummary();const b=ovEl.querySelector&&ovEl.querySelector('.ov');if(b)b.scrollTop=y;
   if(oc&&ovEl.querySelectorAll){const k=[...ovEl.querySelectorAll('button')].find(x=>x.getAttribute('onclick')===oc);if(k)try{k.focus({preventScroll:true});}catch(e){k.focus();}}}
