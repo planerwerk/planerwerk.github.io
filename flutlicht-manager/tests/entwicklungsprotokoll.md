@@ -417,6 +417,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Das Ergebnisfenster eines Ereignisses zeichnet neu und setzt den Fokus.
     - Aus dem Gespräch geht es zurück zur Spielerkarte.
     - „Spielstand ersetzen?“ vergisst den Kandidaten.
+  - **Fokus zurück nach dem Schließen:** `ov` merkt sich, was beim Öffnen den Fokus hatte, `closeOv` setzt ihn danach dorthin zurück. Nach dem Neuzeichnen ist das der Knopf mit demselben `onclick` oder derselben id. Vorher landete der Fokus auf `body`, und wer mit der Tastatur spielt, begann oben neu.
+    - Setzt jemand anderes den Fokus (`ereignisFokus`, Tour) oder ist schon ein neues Fenster offen, bleibt es dabei.
+    - Bei mehreren Fenstern nacheinander geht der Fokus an den ersten Auslöser zurück.
+    - Gemessen: Menü, Stabmarkt mit Einstellen und Neuzeichnen, zwei Spielerkarten nacheinander, Ergebnisfenster.
   - **Weitere Fenster gemessen**, alle ohne Rollen bei 1280×720 und 1536×864: Gespräche, Transfergespräch, Jugend- und Zweitteam-Karte, Spielersuche, Gegnerbericht, Sponsorentag, Zuhause, Rücktritt, Erinnerungen.
   - **Prüfung IT behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IT):
     - Alle Rollbereiche behalten beim Neuzeichnen ihre Stelle, zugeordnet nach Klasse statt nach Reihenfolge.
