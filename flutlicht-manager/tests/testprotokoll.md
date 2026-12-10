@@ -52,6 +52,11 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 45, 10.12.2026 nachmittags: popolupo-alpha ab1481b (Claude)
+
+- **Stand:** 7c5a1fe = Lauf 44 plus popolupo-alpha bis ab1481b (Fenster Entlassen, Berater und Lizenz bei 1280×720, Prüfung IW). Ohne Konflikt zusammengeführt.
+- **Ergebnis:** Node-Tests 51 von 54 grün, Browser-Tests 9 von 9 grün. Rot sind nur die bekannten T44.2 (Tempo 9,3 ms unter Last), T44.3 (Gleichgewicht 2. Liga) und T44.4 (Punkte des Letzten). Keine neuen Funde.
+
 ## Lauf 44, 10.12.2026 nachmittags: popolupo-alpha 3e172a4 mit Paket 5 (Claude)
 
 - **Stand:** 269698e = popolupo-alpha 3e172a4 (77 Commits: Zoom 115 und 125 %, Fokus, Tab im Fenster, Bildschirmleser, Kontrastmodus, med-schirm) zusammengeführt mit Paket 5 (dc27759, bcbde2a: 24 Vereinsstadien, Bilder in Ereigniskarten, Arzt, Gegner-Bericht, 67 Clips).
