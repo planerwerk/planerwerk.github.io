@@ -383,6 +383,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Saisonbilanz:** passt (650 px). Die Sommerpause steht nach den Ergebnissen direkt über den Knöpfen.
   - Die übrigen Fenster und Ereignisse einer Saison passen schon. Gemessen: Zielgespräch, Vorbereitung, Presse, Karten, Angebote, Deadline, Nebenquest, Sportgericht, Vereinsstrafe, Zwischenbilanz, Hinweise, Gesprächswunsch, Vorbericht und Lizenz.
 - **Prüfung IQ, 6 Funde, alle behoben** (Details in `_konsistenzpruefung.md`). `tests/medizin.js` K10d nimmt bei einer Verletzung jetzt die Einzahl.
+- **Abend (63bda18 bis heute):**
+  - **Kopf bleibt einzeilig:** Der Vereinsblock bricht zuerst seine Unterzeile um. Bei FCB, BMG und B04 schob der 💡-Knopf die Ecke in eine zweite Zeile, dann rollten alle Ansichten 41–48 px. Gemessen: alle 22 Ansichten bei FCB, BMG und B04 ohne Rollen, auch in Saison 2.
+  - **Büro-Kachel „Mannschaft“:** ohne Diagnosen („verletzt, noch 4–5 Tage“), die stehen unter Medizin.
+  - **Werbeangebote:** in Spalten, das Trikot links und der Stadionname rechts, 658 statt 801 px.
+  - **Rückfragen nach K35e R1:** „Doch nicht“ links statt „Abbrechen“ (Laden, Neues Spiel, Rücktritt). „Laden und ersetzen“ und „Weiter in die Sommerpause“ als gelber Hauptknopf rechts. „Weiter ▶“ mit Pfeil wie überall. `tests/ui-sicherung.js` nennt den Knopf jetzt „Doch nicht“, klickt aber weiter `#laden-nein`.
+  - **Gemessen bei 1280×720:** jedes Ereignis einer Saison bei FCB, RWE und KSV und die zweite Saison bei FCB. Keines rollt.
+  - **Prüfung IR, 4 Funde, alle behoben:** Ausklapplisten in der 3. Spalte, Lernstufen-Tabelle in den Einstellungen, Vereinsnamen mit `title`, Fokus in der Saisonbilanz.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster, Spielerkarte in Spalten), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder, Saisonbilanz), `vorstand.js`, `schwierigkeit.js` (Ultimatum), `medizin.js`, `disziplin.js`, `leihe.js` (Verleihen zugeklappt) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)

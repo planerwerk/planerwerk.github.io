@@ -4051,3 +4051,20 @@ Geprüft wurden 9279d7d (Prüfung IP behoben, Saisonstart ohne Seitenrollen, int
 | IQ4 | Niedrig: `tests/medizin.js` K10d prüfte „${b.n} Verletzungen, …“ wörtlich, bei genau einer Verletzung wäre der Test rot. | ✅ angepasst: Einzahl bei 1 wie `nWort` |
 | IQ5 | Niedrig, älter: noch zwei „..“ nach einem Datum (Auslosung DFB-Pokal, „Gespielt am“ im Pokal). | ✅ behoben: Ein Punkt steht nur noch hinter der Klammer |
 | IQ6 | Niedrig, älter: Fan-Satz „Wieder nur leere Worte vom Trainer“ auch bei einer Trainerin. | ✅ behoben: „Wieder nur leere Worte.“ |
+
+## IR. Prüfung der Fenster bei 1280×720 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden cc0c6db (Spielerkarte in Spalten), 121560e (Einstellungen), 20e160f (Werbeangebote, Fokus „Später“), d1a9d22 (Gesprächsthemen), 1b69d0e (Saisonbilanz) und 526e1c3 (Pokal-Auslosung).
+- **In Ordnung:**
+  - Kader- und Transferkarte bleiben ohne Spalten.
+  - Unter 1200 px und bei 115/130 % gilt das alte Layout.
+  - Die Tab-Folge bleibt in DOM-Reihenfolge.
+  - `verleihenUI` findet die Felder auch im zugeklappten `details`.
+  - Kein Test ist betroffen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IR1 | Mittel: In der 3. Spalte der Spielerkarte ragten Ausklapplisten (Leihverein, Heimlich treffen, Scouting) bis zu 125 px aus dem Fenster: Querrollen, rechte Möglichkeiten abgeschnitten. | ✅ behoben: `listeEinpassen` (js/regler.js) setzt die Liste rechtsbündig ans Feld, wenn sie rechts hinausragt. Gemessen: 667–1187 px bei Fensterrand 1225, keine Querrolle |
+| IR2 | Mittel: Die aufgeklappte Lernstufen-Tabelle in den Einstellungen war in der schmalen Spalte 342 px breit, 28 von 29 Knöpfen nur mit Querrollen erreichbar. | ✅ behoben: Aufgeklappt läuft die Karte über alle drei Spalten. Gemessen: 1129 px, 0 von 29 Knöpfen außerhalb |
+| IR3 | Niedrig: Vereinsnamen in der Statistik der Spielerkarte gekürzt, ohne den vollen Namen. | ✅ behoben: Die Zelle hat den vollen Namen als `title` |
+| IR4 | Niedrig, älter: Ein Klick auf Urlaub oder Trainingsauftakt in der Saisonbilanz zeichnete das Fenster neu: Es sprang nach oben, der Fokus ging verloren. | ✅ behoben: `bilanzNeu` behält die Rollposition und den Fokus auf dem gedrückten Knopf |

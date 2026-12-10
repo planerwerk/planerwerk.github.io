@@ -911,6 +911,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
   .ovb:has(> .einst-kopf){width:min(1240px,100%);display:block;columns:3;column-gap:14px}
   .ovb:has(> .einst-kopf)>.einst-kopf{column-span:all;margin-bottom:14px}
   .ovb:has(> .einst-kopf)>*{break-inside:avoid;margin:0 0 14px}
+  .ovb:has(> .einst-kopf)>*:has(details.lz-tabelle[open]){column-span:all} /* aufgeklappte Lernstufen-Tabelle über alle Spalten, sonst Querrollen (Prüfung IR2) */
   .ovb:has(> .einst-kopf) label.pick:has(> b + .dim){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:8px}
   .ovb:has(> .einst-kopf) label.pick:has(> b + .dim)>input{grid-row:1/3;margin-top:3px}
   .ovb:has(> .einst-kopf) label.pick:has(> b + .dim)>.dim{grid-column:2}} /* Neue Regeln: Name über dem Text statt einer schmalen Namensspalte */.pk-klapp[open]>summary{margin-bottom:8px} /* Verleihen zugeklappt: braucht man selten (10.12.2026) */

@@ -108,7 +108,7 @@ function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.
     +(aus&&s.title?`<span class="wahl-schloss" title="${esc(s.title)}">🔒 ${esc(s.title.replace(/^frei ab der /,''))}</span>`:'');
   const setze=(wert,sel)=>{if(aus||wert==null||s.value===wert)return;s.value=wert;WAHL_FOKUS={n,sel,wo:wahlWo(s)};if(typeof setTimeout==='function')setTimeout(()=>{WAHL_FOKUS=null;},600);s.dispatchEvent(new Event('change',{bubbles:true}));};
   w.onclick=e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;const l=w.querySelector('.wahl-liste');
-    if(b.classList.contains('wahl-wert')){l.hidden=!l.hidden;b.setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden){const p=l.querySelector('[aria-pressed="true"]')||l.querySelector('button');if(p)p.focus();}return;}
+    if(b.classList.contains('wahl-wert')){l.hidden=!l.hidden;b.setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden){listeEinpassen(l,w);const p=l.querySelector('[aria-pressed="true"]')||l.querySelector('button');if(p)p.focus();}return;}
     if(b.classList.contains('wahl-zurueck')){setze(v,knoepfe?'[aria-pressed="true"]':'.wahl-wert');return;}
     const x=o[+b.dataset.k];if(x)setze(x.value,b.classList.contains('wahl-vor')?'.wahl-vor':b.classList.contains('wahl-nach')?'.wahl-nach':knoepfe?'[aria-pressed="true"]':'.wahl-wert');};
   w.onkeydown=e=>{const l=w.querySelector('.wahl-liste');if(e.key==='Escape'&&l&&!l.hidden){l.hidden=true;e.stopPropagation();const b=w.querySelector('.wahl-wert');if(b){b.setAttribute('aria-expanded','false');b.focus();}}};
@@ -131,6 +131,8 @@ function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20
 // Minimum und Maximum darunter (K35a). Beide zeigen immer denselben Wert. Das Zahlenfeld bleibt die Quelle (onchange, Formulare und Tests lesen es),
 // eintippen geht auch über die Spanne hinaus. Die Spanne kommt vom Spiel aus dem Vorschlag (spanneUm), weil es bei Geld kein festes Maximum gibt.
 // Wert eines Zahlenfelds vom Spiel aus setzen (Gegenangebot): mit input, damit Regler, Vorschlag-Markierung und ↺ nachziehen (Prüfung IP1)
+// Aufgeklappte Liste bleibt im Fenster: ragt sie rechts hinaus (3. Spalte der Spielerkarte), steht sie rechtsbündig am Feld (Prüfung IR1)
+function listeEinpassen(l,w){if(!l||!l.style||!l.getBoundingClientRect)return;l.style.left='';l.style.right='';const box=(w.closest&&w.closest('.ovb'))||document.documentElement,r=l.getBoundingClientRect(),g=box.getBoundingClientRect();if(r.right>g.right-8){l.style.left='auto';l.style.right='0';}}
 function wahlWert(e,v){if(!e)return;e.value=String(v);if(typeof Event==='function')e.dispatchEvent(new Event('input',{bubbles:true}));}
 const spanneUm=(v,unten,oben,dez=1)=>{const f=10**dez,a=Math.max(0,Math.floor(v*unten*f)/f),b=Math.max(a+1/f,Math.ceil(v*oben*f)/f);return`${a},${b}`;};
 function wahlSchiene(e,z,st,lab){const [a,b]=String(e.dataset.spanne).split(',').map(Number);if(!(b>a))return;
