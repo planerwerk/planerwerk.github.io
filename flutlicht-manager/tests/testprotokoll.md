@@ -57,6 +57,7 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - **Stand:** 6689b2e (Laptop 1366×768, Lernstufen-Tabelle in zwei Spalten, K35g Nachtrag), danach 7d86203 (Prüfung IX). Beide ohne Konflikt zusammengeführt.
 - **Auf 6689b2e:** code, ansichten-rauch, lizenz, ui-lernstufen, ui-zugang, ui-sicherung grün. ui-zwei-saisons im ersten Lauf 1 Problem (T46.1), im zweiten Lauf grün.
 - **Auf 7d86203:** code, ansichten-rauch, ui-zugang grün.
+- **Auf 8c55a4a** (3739ba6, Fenster bei 1280×720 mit 115 %): code, ansichten-rauch, ui-zugang, ui-lernstufen grün.
 
 | Nr. | Fund | Stand |
 |---|---|---|
