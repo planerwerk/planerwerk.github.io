@@ -4240,3 +4240,7 @@ In Ordnung:
 | IY2 | Niedrig: `perTaste` prüfte nicht, ob der Klick die fokussierte Zeile traf. Bei Klick per Sprachzugriff auf Zeile B mit Fokus auf A sprang der Fokus zurück auf A. | ✅ behoben: Nur wenn das Ziel des Klicks in derselben Zeile liegt wie der Fokus. Gemessen: Der Fokus geht dann auf die Karte. |
 
 **Randnotiz des Prüfers:** Die Ansicht Medien mit offener Interview-Karte rollt bei 1113×626 um 97 px und bei 1026×720 um 31 px. Siehe Nachtrag darunter.
+
+**Nachtrag (popolupo):** Medien mit Interview-Karte.
+- Alle Karten darunter (Pressekarte, Zeitung, Gerüchte) sind jetzt gleich hoch begrenzt und rollen in sich.
+- Gemessen bei 1026×720, 1113×626 und 1256×720: Die Seite rollt nicht mehr (vorher +31 und +97 px).

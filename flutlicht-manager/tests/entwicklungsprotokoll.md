@@ -424,6 +424,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Medien mit Interview-Karte:** Die Karten darunter rollen in sich, die Seite nicht mehr (bei 1026×720 vorher +31 px, bei 1113×626 +97 px).
   - **Prüfung IY behoben:**
     - Der Größenhinweis rechnet erst nach dem Zoomwechsel und mit dem echten Zoom.
     - Tastatur-Fokus nur, wenn der Klick die fokussierte Zeile traf.
