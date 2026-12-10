@@ -344,6 +344,18 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
 - **Prüfung IO, 2 Funde, beide behoben** (Details in `_konsistenzpruefung.md`):
   - IO1: Das Live-Fenster bei kleinen Fenstern, siehe oben.
   - IO2: Die Vorstand-Kachel nennt das Ultimatum nur, wenn es läuft, also nicht in der Schonfrist. Sie zeigt die restlichen Ligaspiele.
+- **Nachmittag (9279d7d):**
+  - **Saisonstart bei 1280×720:** Keine Ansicht rollt mehr die Seite.
+    - Sponsoren: Die Angebote für die Brust stehen oben in der linken Spalte statt über allen drei. Vorher rollte die Seite um 293 px.
+    - Vorstand: Die Knöpfe zum Budgetgespräch heißen kurz „Transferbudget +20 %“ und „Gehaltsrahmen +10 %“, der volle Text steht im Namen für Screenreader, die Erklärung im ⓘ. „Zurücktreten …“ steht klein neben „Saisonziel“. Vorher 42 px zu hoch.
+  - **Interne Codes aus den Spieltexten entfernt**, zum Beispiel „(K19)“, „(U12m)“, „(K08)“ und „Diagnosen (mit K10)“. Die Experimente im Menü behalten ihre Codes, das ist ein Testmenü.
+  - **Prüfung IP, 6 Funde, alle behoben** (Details in `_konsistenzpruefung.md`):
+    - Der Regler zieht beim Gegenangebot mit.
+    - Die Zahlenfelder haben einen festen Namen.
+    - ⓘ im Label nimmt den Fokus nicht weg.
+    - Die Enden passen zur Spanne.
+    - Der Brief-Ton erklingt nicht mehr zugleich mit dem Gong.
+    - Die letzten acht Doppelpunkte nach einem Datum sind weg.
 - **Nicht gelaufen:** Node-Tests. Zuerst laufen lassen sollten: `ui-zugang.js` (Regler mit Namen, Live-Fenster), `ui-zwei-saisons.js` (Transfer- und Vertragsfelder), `vorstand.js`, `schwierigkeit.js` (Ultimatum) und `ansichten-rauch.js`.
 
 ### 9.12.2026: Lauf 43 und Verhandlungsgesichter übernommen, spät in der Saison nichts mehr zu scrollen (Zweig `mitarbeit/popolupo-w5c-daten`)

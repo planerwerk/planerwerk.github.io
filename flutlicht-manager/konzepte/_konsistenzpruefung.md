@@ -4012,3 +4012,21 @@ Geprüft wurden 9710b28, 12e88c7, eae0bf6, das Zusammenführen mit dem Planer 0d
 |---|---|---|
 | IO1 | Mittel: Mit fester Höhe schrumpfte nur der Inhalt, bis auf 0 px. Bei 492 × 508 CSS-px (Full HD mit 150 % Windows-Skalierung, halbes Fenster, 130 % Spielgröße) war die Schützenliste im Elfmeterschießen 0 px hoch, Reiter und Meldung wurden gequetscht. Vorher wuchs das Fenster mit, und alles war erreichbar. | ✅ behoben: feste Höhe nur ab 561 × 560 px, darunter wächst das Fenster wie früher. Kopf, Reiter, Meldung und Steuerleiste schrumpfen nie, der Inhalt hat mindestens 180 px. Die Schützen stehen in zwei Spalten. Gemessen: bei 492 × 508 Liste 434/434 px sichtbar, bei 1280 × 720 347/347 px ohne Rollen |
 | IO2 | Niedrig: Die Vorstand-Kachel hängte „Danach droht die Entlassung“ an das Platzziel. Sie zeigte „Ultimatum“ schon, wenn das Vertrauen unter der Grenze lag, auch in der Schonfrist ohne Ultimatum. Das Ultimatum betrifft aber das Vertrauen. | ✅ behoben: `ultimatumRest()` wie `ultimatumText`. „Ultimatum“ mit „noch n Ligaspiele, sonst droht die Entlassung“ nur, wenn es läuft. Sonst „sehr unzufrieden“ |
+
+## IP. Prüfung der Änderungen vom 10.12. (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden cf5709f, 2b56eaf, 9ebbd64, 2eb617f, 86edd26 und 431c2b3: Aufstellung, Geldfelder mit Regler, „Aktion erforderlich“, Zielgespräch, Satzpunkte nach dem Datum und Prüfung IO. Gemessen mit `jslauf.pl` in Edge headless, für die Namen mit `computedName`.
+- **In Ordnung:**
+  - Gelb und ⚠ in der Aufstellung kommen nur aus `posFit`.
+  - Feld und Regler laufen gleich bei −, +, ↺, Tippen, Ziehen, leerem Feld und neu gezeichnetem Formular. Es gibt ein `input` je Bewegung und ein `change` beim Loslassen.
+  - `ultimatumRest` stimmt, in der Schonfrist steht „sehr unzufrieden“.
+  - `spanneText` gibt nie „0–1 Tage“ oder „2–2 Wochen“ aus.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IP1 | Mittel: Nach einem Gegenangebot oder im Bieterwettstreit setzte `offer()` die Ablöse ohne Ereignis. Der Regler blieb auf dem alten Wert stehen (Feld 0,83, Regler 0,79). | ✅ behoben: neu `wahlWert(e,v)` in `js/regler.js` setzt den Wert und löst `input` aus. Gemessen: Feld und Regler 0,83 |
+| IP2 | Niedrig: Der Regler liegt im `<label>`. Chromium hängte seinen Wert an den Namen des Zahlenfelds an („… Vorschlag wiederherstellen 1.5“), nach IP1 sogar den veralteten. | ✅ behoben: `wahlZahl` gibt dem Feld `aria-label` aus `wahlName`. Gemessen: „Dein Angebot (Mio €)“, der Regler heißt „…: Regler“ |
+| IP3 | Niedrig: Ein Klick auf ⓘ im Bonus-Label setzte den Fokus über das Label auf das Feld, der Hinweis verschwand. | ✅ behoben: Das ⓘ steht in `.erkl-halt` mit `preventDefault`. Gemessen: Der Fokus bleibt auf ⓘ, der Hinweis bleibt sichtbar |
+| IP4 | Niedrig: Die sichtbaren Enden hatten eine Nachkommastelle, die Spanne zwei: „0,5“ angezeigt, ganz links landete 0,46. | ✅ behoben: Die Enden haben so viele Stellen wie die Spanne. Ablöse, Gehalt und Handgeld runden auf 0,1 |
+| IP5 | Niedrig: Ging ein Ereignis von selbst auf, klang der Brief-Ton zugleich mit Gong oder Alarm. | ✅ behoben: kein Brief, wenn nach `weiterUI` ein `.ev-dlg` offen ist. Gemessen: nur „termin“ |
+| IP6 | Niedrig: An 8 Stellen stand nach dem Datum noch ein zweiter Punkt (Transferfenster, Vertagt bis, Bieterwettstreit zweimal, Trainingsauftakt zweimal, Erstes Pflichtspiel, Verhandlung abgebrochen). Dazu „… .“ in der Büro-Kachel bei mehr als drei Ausfällen. | ✅ behoben |
