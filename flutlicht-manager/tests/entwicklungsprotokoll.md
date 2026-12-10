@@ -424,6 +424,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Laptop 1366×768** (innen etwa 1366×698): Alle Ansichten passen, mit und ohne Lernstufen; ebenso alle Ereignisse der Saison und die seltenen Fenster. Die Pokal-Auslosung rollte um 5 px und hat jetzt etwas engere Zeilen (663 → 647 px).
   - **Prüfung IW behoben** (Abschnitt IW in `konzepte/_konsistenzpruefung.md`):
     - Vereinslose Mitarbeiter ohne Überstand.
     - Tab in Szenen gibt den Fokus richtig zurück.
