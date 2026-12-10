@@ -1,10 +1,11 @@
 // 11 Karrieren mit verschiedenen Vereinen, je zwei Saisons, mit zufälligen Aktionen und denselben Datenprüfungen.
 // Spiel und Testaktionen laufen mit festem Seed je Verein: Ein Fehler lässt sich mit derselben Zahl nachstellen.
+// Andere Seeds: FUZZ_VERSATZ=5000 node tests/fuzz-karrieren.js (Seed 1000 + Verein + Versatz).
 const {chromium}=require('playwright');const path=require('path');const PRUEFUNGEN=require('./pruefungen.js');
 (async()=>{const b=await chromium.launch();const pg=await b.newPage();const errs=[];
 pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+path.resolve(__dirname,'..','index.html'));await pg.evaluate(PRUEFUNGEN);
-const res=await pg.evaluate(()=>{const out=[];
+const res=await pg.evaluate(VERSATZ=>{const out=[];
  // Speichern ersetzt: Der Test läuft ohne Pause, und jedes Speichern (fast 1 MB) staut sich sonst im Browser. Speichern und Laden prüft tests/seed.js.
  let saves=0;window.save=function(){saves++;};
  // Prüfung jedes Spieltags: kein gesperrter oder verletzter Spieler darf spielen
@@ -12,7 +13,7 @@ const res=await pg.evaluate(()=>{const out=[];
  let bad=0;const orig=window.tagesSpiele;window.tagesSpiele=function(d){const vor=new Map(S.pl.map(p=>[p.id,{inj:p.inj>0,liga:sperreIn(p,'liga')>0,pokal:sperreIn(p,'pokal')>0}]));const o=orig(d);
    bad+=o.list.flatMap(r=>{const w=wbVon(r);return[...r.xi.flat(),...(r.ein||[]).flat()].filter(id=>{const x=vor.get(id),p=PIX.get(id);return x&&((x.inj&&!(p&&p.spritzeAm===d))||x[w]);});}).length;return o;}; // fit gespritzt (K10) darf spielen
  const clubs=[0,6,15,16,17,18,19,20,23,34,35,36,50];
- for(const cid of clubs){const log={club:VEREINE[cid].name,seed:1000+cid,seasons:[],errors:[],ms:0,changes:0,stops:0};
+ for(const cid of clubs){const log={club:VEREINE[cid].name,seed:1000+cid+VERSATZ,seasons:[],errors:[],ms:0,changes:0,stops:0};
   let x=(cid*2654435761)>>>0;const T=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;},rnd=a=>a[Math.floor(T()*a.length)];
   let lgVor=0;try{buildWorld(log.seed);S.my=cid;S.mgr='Fuzz';setTarget();sponsOffers();S.lineup=bestXI(cid,myT().form);bad=0;
    const t0=performance.now();let steps=0;
@@ -47,6 +48,6 @@ const res=await pg.evaluate(()=>{const out=[];
    log.ms=+((performance.now()-t0)/log.stops).toFixed(1);
   }catch(e){log.errors.push('FATAL '+e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' '));}
   log.errors=[...new Set(log.errors)].slice(0,8);out.push(log);}
- return out;});
+ return out;},+process.env.FUZZ_VERSATZ||0);
 let fehler=0;for(const r of res){fehler+=r.errors.length;console.log(`\n${r.club} (Seed ${r.seed}): ${r.stops} Halte, ${r.ms} ms pro Halt, Jobwechsel ${r.changes}\n  `+r.seasons.join('\n  ')+(r.errors.length?'\n  FEHLER:\n   - '+r.errors.join('\n   - '):'\n  keine Fehler'));}
 console.log('\nSeitenfehler:',errs.length?[...new Set(errs)].join(' | '):'keine');await b.close();process.exit(fehler||errs.length?1:0);})();
