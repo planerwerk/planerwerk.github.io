@@ -368,6 +368,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .bk .band{position:absolute;left:-6px;right:-6px;bottom:30%;background:var(--signal);color:var(--kante);border:2px solid var(--kante);border-radius:6px;font-size:12px;font-weight:800;line-height:1.2;padding:2px 4px;transform:rotate(-4deg)} /* Transferfenster offen (N11) */
 .kachel.mitfarbe .k-kopf{background:var(--g);color:#fff;margin:-14px -16px 4px;padding:9px 16px;border-radius:11px 11px 0 0}
 .kachel.mitfarbe .k-kopf h2{color:#fff;font-size:13px}
+@media (min-width:1001px){.lz-grs{columns:2 440px;column-gap:18px}.lz-grs>h4{break-after:avoid;margin-top:6px}.lz-grs tr{break-inside:avoid}.lz-grs td{white-space:normal}.lz-grs td button{white-space:nowrap}} /* „Lernstufen: wer was macht“ in zwei Spalten: vorher 3650 px hoch, fünf Bildschirme (10.12.2026) */
 .mitnehmen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 14px} /* Trainerteam mitnehmen in Spalten: das Fenster „Entlassen!“ rollte bei 1280 × 720 um 41 px (10.12.2026) */
 @media (min-width:1001px) and (max-width:1199px){.k-kopf h2,.kachel.mitfarbe .k-kopf h2{letter-spacing:.02em;font-size:12px}.kachel.mitfarbe .k-kopf{padding-left:12px;padding-right:12px}} /* 125 %: „MANNSCH…“ und „DEIN LETZTES POKALSP…“ passten nicht (10.12.2026) */
 .kachel.mitfarbe .k-marke{background:#fff}
