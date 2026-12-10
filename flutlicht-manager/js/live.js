@@ -236,8 +236,9 @@ function liveEreignisKarte(){const L=LIVE,G=L.G,e=L.ereignis,mein=e.s===L.s,p=e.
   else if(e.t==='R'){sym='🟥';titel=`${e.gy?'Gelb-Rot':'Rot'} für ${esc(e.n)}`;grund=`${esc(e.gy?'Zweite Gelbe Karte':VERGEHEN[e.art]||'Platzverweis')}. ${mein?'Ihr spielt in Unterzahl.':'Der Gegner spielt in Unterzahl.'}`;}
   else if(e.t==='I'){sym='✚';titel=`${esc(e.n)} ist verletzt`;grund=`${esc(URSACHE[e.q]||'Verletzung')}. Er humpelt nur noch.`;}
   else{sym='🎯';titel='Elfmeter!';grund=esc(e.x||'');}
-  const v=liveVorschlag(e),vr=v&&PIX.get(v.rein),va=v&&PIX.get(v.raus);let bild='';try{bild=p&&!G.Ss[e.s].am?gesicht(p,72):wappen(team,64);}catch(x){bild=wappen(team,64);}
-  return`<div class="lv-ek ${mein?'wir':'die'}"><div class="lv-ek-bild">${bild}<b class="lv-ek-sym" aria-hidden="true">${sym}</b></div>
+  const sz=typeof szeneEreignis==='function'?szeneEreignis(e.t,team,String(e.m)):'',g=sz?40:72; /* Paket 5: Bild zum Ereignis in den Farben der Mannschaft, Gesicht klein davor */
+  const v=liveVorschlag(e),vr=v&&PIX.get(v.rein),va=v&&PIX.get(v.raus);let bild='';try{bild=p&&!G.Ss[e.s].am?gesicht(p,g):wappen(team,g-8);}catch(x){bild=wappen(team,g-8);}
+  return`<div class="lv-ek ${mein?'wir':'die'}${sz?' mit-szene':''}"><div class="lv-ek-bild">${sz}${sz?`<span class="lv-ek-gs">${bild}</span>`:bild}<b class="lv-ek-sym" aria-hidden="true">${sym}</b></div>
     <div class="lv-ek-text"><span class="lv-ek-min">${e.m}′</span><h3>${titel}</h3><p>${grund}</p>
     ${mein&&(e.t==='R'||e.t==='I')&&liveKannWechseln()?`<div class="row">${v&&vr&&va?`<button class="lv-ek-vorschlag" onclick="liveVorschlagNehmen(${v.raus},${v.rein})">${gesicht(vr,24)} ${esc(last(vr.n))} für ${esc(last(va.n))}</button>`:''}<button onclick="liveTab('elf')">⇄ Selbst wechseln</button></div>`:''}</div></div>`;}
 function liveTicker(r){const G=LIVE.G,l=G.ev.filter(e=>e.t!=='P'||LIVE.ende).map((e,i)=>({m:e.m,h:evText(e,r),t:e.t,o:0,i}));l.push({m:0,h:'Anpfiff.',t:'K',o:1});

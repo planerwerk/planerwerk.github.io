@@ -4,4 +4,5 @@
 - `intro_szene*.webm`: Teile des alten Intros vom 4.12.
 - `szene_*.webm`: 5 s je Szene für Überblendungen im Spiel (K35d §8).
 - `szene_news_studio_w.webm`, `szene_news_studio_m.webm` (4.12., Startbild aus Runde 2, Publikum ohne Magenta): auf dem Bildschirm hinter der Person erscheint nach etwa einer Sekunde Fantasieschrift. Nur mit dem Kartenbild über dem ganzen Bildschirm zeigen.
+- Paket 5 (10.12.): `stadion5_<Kürzel>_{tag|nacht}_a.webm` (48) und `szene5_<Anlass>_{a|b}.webm` (19), je 5 s, ein Clip je Fassung. Aus MiniMax-MP4 (1344×768) mit ffmpeg umgewandelt: VP9, 1280 breit, CRF 42, ohne Ton. Das Spiel zeigt sie an jedem zweiten Tag statt des Standbilds (`REGELN.darstellung.szenen.videoFassung`).
 - `szene_vorstand_entlassung.webm` (4.12.): Präsident von hinten am Fenster, Regen, Vorstand in normaler Kleidung. Neu, fehlt noch in `daten/szenen.js` (vid).

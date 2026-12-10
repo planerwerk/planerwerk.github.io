@@ -24,7 +24,8 @@ function szeneWetter(){try{if(!S)return 1;const W=RSZ().wetter||{},mo=datumVon(S
   return 1;}catch(e){return 1;}}
 // Welche Fassung: fest je Tag und Anlass, ohne Spielzufall. Gibt es Runde 2, fällt die Grundfassung aus Runde 1 weg (dort trugen Vorstand, Presse, Kiosk und Abschied
 // fälschlich magenta). Szenen mit Wetter (draußen) nehmen eine Fassung zum Wetter des Tages, der Blickwinkel wechselt.
-function szeneId(name,wahl){if(!szenenDa())return null;let v=SZENEN.v[name];if(!v||!v.length)return null;
+function szeneId(name,wahl,pre){if(!szenenDa())return null;let v=SZENEN.v[name];if(!v||!v.length)return null;
+  if(pre){v=v.filter(x=>x.startsWith(pre));if(!v.length)return null;} /* Paket 5: Stadion bei Tag oder Nacht (tag_a, nacht_b) */
   const r2=v.filter(x=>x);if(r2.length)v=r2;
   if(v.some(x=>+x[0]>=3)){const w=String(szeneWetter()),m=v.filter(x=>x[0]===w);if(m.length)v=m;}
   const i=hash32(['szene',S?S.seed:0,S?S.season:0,S?S.tag:0,name,wahl||''].join('|'))%v.length;return v[i]?`${name}_${v[i]}`:name;}
@@ -42,14 +43,14 @@ function szeneKopf(name,klasse,wahl){const id=szeneId(name,wahl);return id?szene
 let SZ_T=null,SZ_DANACH=null,SZ_FOKUS=null;
 function szeneZeigen(name,o={}){try{return szeneZeigenLauf(name,o);}catch(e){if(typeof console!=='undefined')console.error(e);return false;}}
 function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLElement==='undefined'||!document.body||!document.body.appendChild)return false;
-  if(typeof navigator!=='undefined'&&navigator.webdriver)return false; /* unter Testautomatik (Playwright) keine Vollbilder, die Klicks abfangen (ID10); Kopfbilder bleiben, damit die UI-Tests sie sehen (Prüfung IE7) */const id=szeneId(name,o.wahl);if(!id||!S)return false;
+  if(typeof navigator!=='undefined'&&navigator.webdriver)return false; /* unter Testautomatik (Playwright) keine Vollbilder, die Klicks abfangen (ID10); Kopfbilder bleiben, damit die UI-Tests sie sehen (Prüfung IE7) */const id=szeneId(name,o.wahl,o.pre);if(!id||!S)return false;
   if(!o.immer&&!o.spiel&&typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim())return false; /* nie über einem offenen Fenster (K35g W5g3) */
   if(!o.immer){const W=S.szW||(S.szW={}),heute=absTag(S.tag),ab=RSZ().abstand||RSZ().proWoche;if(W[name]!=null&&heute-W[name]<ab)return false;
     if(o.spiel){if(S.szSpielTag===heute)return false;S.szSpielTag=heute;} /* höchstens ein Vollbild je Spieltag (W5g3) */W[name]=heute;}
   let el=document.getElementById('szene');if(!el||!el.appendChild){el=document.createElement('div');el.id='szene';document.body.appendChild(el);}
-  const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o),still=szeneSvg(name,id,farbe,'sz-bild');
+  const farbe=o.farbe||szeneFarbe(),vid=szeneVideo(name,o,id),still=szeneSvg(name,id,farbe,'sz-bild');
   el.className=`sz sz-${o.art||'zoom'}${vid?' sz-mit-video':''}`;el.setAttribute('role','dialog');el.setAttribute('aria-label',o.text||'Szene');
-  el.innerHTML=`${vid?szeneVideoHtml(name,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
+  el.innerHTML=`${vid?szeneVideoHtml(vid,farbe):still}${o.karte?`<div class="sz-karte">${o.karte}</div>`:''}${o.text?`<p class="sz-text">${esc(o.text)}</p>`:''}<button type="button" class="sz-weiter" id="sz-weiter">Weiter ▸</button>`;
   const vorher=SZ_DANACH;SZ_DANACH=null;if(vorher)vorher(); /* eine noch offene Szene ist damit zu Ende */
   if(!SZ_FOKUS||!SZ_FOKUS.isConnected)SZ_FOKUS=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
   el.hidden=false;el.onclick=szeneWeg;clearTimeout(SZ_T);SZ_T=setTimeout(szeneWeg,vid?RSZ().videoMax:o.dauer||RSZ().dauer);SZ_DANACH=typeof o.danach==='function'?o.danach:null;
@@ -59,10 +60,11 @@ function szeneZeigenLauf(name,o){if(typeof document==='undefined'||typeof HTMLEl
   const b=document.getElementById('sz-weiter');if(b&&b.focus)b.focus();return true;}
 // Clip statt Standbild (REGELN.darstellung.szenen.videos): nur wenn der Clip da ist, zum Wetter des Tages passt, an diesem Tag dran ist (hash32, Anteil),
 // nicht bei kurzen Szenen (Blitz) und nicht bei „weniger Bewegung“. Ton aus: Das Spiel hat eigene Klänge.
-function szeneVideo(name,o){try{const C=(RSZ().videos||{})[name];if(!C||!SZENEN.vid||!SZENEN.vid[name]||o.art==='blitz'||!S)return false;
+// Paket 5: Clip je Fassung (szene5_arzt_a, stadion5_FCB_nacht_a), sonst je Szene. Gibt den Dateinamen ohne Endung zurück oder false.
+function szeneVideo(name,o,id){try{const R=RSZ(),eig=!!(id&&SZENEN.vid&&SZENEN.vid[id]),C=(R.videos||{})[name]||(eig?R.videoFassung:null);if(!C||!SZENEN.vid||!(eig||SZENEN.vid[name])||o.art==='blitz'||!S)return false;
   if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
   if(C.wetter&&!C.wetter.includes(szeneWetter()))return false;
-  return hash32(['szvid',S.seed,S.season,S.tag,name].join('|'))%100<C.anteil;}catch(e){return false;}}
+  return hash32(['szvid',S.seed,S.season,S.tag,name].join('|'))%100<C.anteil?(eig?id:name):false;}catch(e){return false;}}
 // Vereinsfarbe auf dem Clip: derselbe SVG-Filter wie bei den Bildern, als CSS-Filter auf dem Video
 function szeneVideoHtml(name,farbe){const mid='szv-'+name+'-'+(++SZ_NR);
   return`<div class="sz-bild sz-video"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${gesichtFilter(mid,farbe)}</defs></svg><video src="bilder/videos/${name}.webm" muted autoplay playsinline preload="auto" style="filter:url(#${mid})" aria-hidden="true"></video></div>`;}
@@ -100,9 +102,20 @@ function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
 function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
   try{if(typeof jingle==='function'&&typeof ersterPflichttag==='function'&&S.tag===ersterPflichttag(S.my))jingle('saisonstart');}catch(e){} /* erstes Pflichtspiel der Saison (Klang-Paket) */
 const sa=szeneSpielArt(),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
-  if(G.hid!==S.my||(G.o&&G.o.neutral))return szeneZeigen('szene_mannschaftsbus',{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});
-  const w=szeneWetter(); /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
+  const w=szeneWetter(),st=!(G.o&&G.o.neutral)?stadionSzene(G.hid,w):null; /* Paket 5: Stadion mit Wahrzeichen, daheim das eigene, auswärts das des Gegners */
+  if(st&&szeneZeigen(st[0],{pre:st[1],text:G.hid===S.my?'Heimspiel':`Auswärtsspiel in ${tn(G.hid)}`,danach,spiel:1}))return true;
+  if(G.hid!==S.my||(G.o&&G.o.neutral)){const b=SZENEN.v.szene5_bus&&hash32(['bus',S.seed,S.tag].join('|'))%2?'szene5_bus':'szene_mannschaftsbus';return szeneZeigen(b,{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});}
+  /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
   return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':w===1?'szene_stadion_tag':'szene_fans_choreo',{text:'Heimspiel',danach,spiel:1});} /* Regen, Dämmerung: Choreo im passenden Wetter (Prüfung IE4) */
+// Paket 5 (10.12.): Stadion je Verein (stadion5_<Kürzel>): bei Sonne und Dämmerung die Tagfassung, bei Flutlicht die Nachtfassung; bei Regen und Schnee nicht.
+// Gibt [Name, Fassung] zurück oder null (kein Bild für den Verein, Auslandsverein, Szenen aus).
+function stadionSzene(tid,w){if(!szenenDa()||tid==null||tid>=1000||!S||!S.teams[tid])return null;const n='stadion5_'+S.teams[tid].sh;if(!SZENEN.v[n])return null;
+  const pre=w===2?'nacht':w===1||w===5?'tag':null;return pre&&SZENEN.v[n].some(x=>x.startsWith(pre))?[n,pre]:null;}
+// Ganzes Bild (16:9) als Karte neben einer Liste (Paket 5: Arzt, Gegner-Bericht), leer ohne Bild. Kopfbilder schneiden die Mitte heraus, das passt nur bei Stadion und Fans.
+function szeneBildKarte(name,klasse){const id=szeneId(name);return id?`<div class="sz-bk${klasse?' '+klasse:''}">${szeneSvg(name,id,szeneFarbe(),'sz-kopf')}</div>`:'';}
+// Bild zum Ereignis im Live-Spiel (Paket 5): Tor, Rot, Verletzung, Elfmeter in den Farben der Mannschaft, die es betrifft. Leer ohne Bild.
+const SZ_EREIGNIS={G:'szene5_tor_jubel',R:'szene5_rote_karte',I:'szene5_verletzung',E:'szene5_elfmeter'};
+function szeneEreignis(t,team,m){const n=SZ_EREIGNIS[t],id=n&&szeneId(n,m);if(!id)return'';return szeneSvg(n,id,typeof gesichtFarbe==='function'?gesichtFarbe(team):szeneFarbe(),'lv-ek-svg');}
 // Neuzugang: einmal je Woche, mit Namen
 function szeneNeuzugang(p){if(!p)return false;return szeneZeigen('szene_neuzugang',{text:`Willkommen, ${p.n}!`});}
 // Pressekonferenz: Saal als Kopfbild, dein Gesicht am Pult (das Bild zeigt den Trainer nie von vorn, K35d §8)
@@ -112,7 +125,8 @@ function szeneStudio(bildHtml,titel){const w=hash32(['studio',S?S.seed:0,S?S.tag
   return k?`<div class="sz-kopf-rahmen sz-studio">${k}<div class="sz-schirm"><span class="sz-schirm-bild" aria-hidden="true">${bildHtml||''}</span><b>${esc(titel||'')}</b></div></div>`:'';}
 // Winterpause: einmal, wenn der Tag über den Beginn der Winterpause springt (fenster.js weiterUI)
 function szenePause(t0){if(!S||S.phase!=='play'||S.fired)return;const W=RV.vertrag.winterAb;if(t0<W&&S.tag>=W)szeneZeigen('szene_stadion_winter',{text:'Winterpause',immer:true});
-  else{const A=typeof auftaktTag==='function'?auftaktTag(myT()):null;if(A!=null&&t0<A&&S.tag>=A)szeneZeigen('szene_training',{text:'Trainingsauftakt',immer:true});}} /* Training als kurze Überblendung zum Auftakt, die Trainingsseite hat keinen Platz für ein Kopfbild */
+  else{const A=typeof auftaktTag==='function'?auftaktTag(myT()):null;if(A!=null&&t0<A&&S.tag>=A)szeneZeigen('szene_training',{text:'Trainingsauftakt',immer:true});
+    else{const l=(S.lager||[]).find(x=>x.saison===S.season&&t0<x.von&&S.tag>=x.von);if(l)szeneZeigen('szene5_trainingslager',{text:'Trainingslager',immer:true});}}} /* Paket 5: ein gebuchtes Lager beginnt */ /* Training als kurze Überblendung zum Auftakt, die Trainingsseite hat keinen Platz für ein Kopfbild */
 // Intro-Video (K35d W5d1, N45; 3.12.2026, popolupo, vorläufig): einmal je Programmstart vor dem Startbildschirm, 46 Sekunden aus ComfyUI mit Intro-Song (9.12., W5i8: 11 Einstellungen, Song b_23; bleibt unter darstellung.intro.max von 60 s) (bilder/videos/intro.webm).
 // Ton nach den Klang-Einstellungen (sonst stumm), überspringbar nach einer Sekunde (Klick, Leertaste, Esc, Enter, Knopf), am Zahnrad abschaltbar und dort noch einmal
 // anzusehen. Nicht bei „weniger Bewegung“, nicht unter Testautomatik, nicht ohne Datei; lädt es nicht, geht es sofort weiter zum Startbildschirm.

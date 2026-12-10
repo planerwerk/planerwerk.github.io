@@ -64,6 +64,7 @@ def main():
     a.add_argument('--ziel',default=os.path.join(SPIEL,'bilder','szenen'))
     a.add_argument('--liste',default=os.path.join(SPIEL,'daten','szenen.js'))
     a.add_argument('--nur',default='')
+    a.add_argument('--nur-liste',action='store_true',help='nichts umwandeln, nur daten/szenen.js aus den Ordnern neu schreiben (Paket 5: fertige WebP)')
     x=a.parse_args()
     nur={s.strip() for s in x.nur.split(',') if s.strip()}
     os.makedirs(x.ziel,exist_ok=True)
@@ -75,8 +76,8 @@ def main():
         i=m.group(1)+('_'+m.group(2) if m.group(2) else '');p=os.path.join(x.quelle,n)
         if nur and i not in nur:continue
         if i not in quellen or os.path.getmtime(p)>os.path.getmtime(quellen[i]):quellen[i]=p
-    if not quellen:sys.exit(f'Keine Szenen in {x.quelle} gefunden (Dateinamen wie szene_tor.png oder szene_stadion_tag_11.png).')
-    for k,(i,p) in enumerate(sorted(quellen.items()),1):
+    if not quellen and not x.nur_liste:sys.exit(f'Keine Szenen in {x.quelle} gefunden (Dateinamen wie szene_tor.png oder szene_stadion_tag_11.png).')
+    for k,(i,p) in enumerate(sorted(quellen.items()) if not x.nur_liste else [],1):
         try:bild,gr,fl=bearbeite(p)
         except Exception as e:print(f'{i}: übersprungen ({e})');continue
         z=os.path.join(x.ziel,i+'.webp');q=speichere(bild,z)
@@ -84,7 +85,8 @@ def main():
     # Liste fürs Spiel aus allen Bildern im Zielordner
     v={};gr={};st={}
     for n in sorted(os.listdir(x.ziel)):
-        m=re.match(r'^(szene_[a-z_]+?)(?:_(\d\d))?\.webp$',n)
+        # Paket 5 (10.12.): Stadien je Verein (stadion5_FCB_tag_a: Fassungen tag_a, tag_b, nacht_a, nacht_b) und neue Szenen (szene5_arzt_a: Fassungen a bis c)
+        m=re.match(r'^(szene_[a-z_]+?)(?:_(\d\d))?\.webp$',n) or re.match(r'^(stadion5_[A-Z0-9]+)_((?:tag|nacht)_[a-z])\.webp$',n) or re.match(r'^(szene5_[a-z_]+?)_([a-z])\.webp$',n)
         if not m:continue
         name=m.group(1);v.setdefault(name,[]).append(m.group(2) or '')
         try:
@@ -98,11 +100,11 @@ def main():
     # Clips und Intro (bilder/videos), sonst fielen sie beim Schreiben der Liste weg
     vd=os.path.join(SPIEL,'bilder','videos');vid={}
     for n in sorted(os.listdir(vd)) if os.path.isdir(vd) else []:
-        m=re.match(r'^(szene_[a-z_]+|intro)\.webm$',n)
+        m=re.match(r'^(szene_[a-z_]+|intro|stadion5_[A-Z0-9]+_(?:tag|nacht)_[a-z]|szene5_[a-z_]+_[a-z])\.webm$',n) # Paket 5: Clip je Fassung
         if m:vid[m.group(1)]=1
-    kopf=('// Szenen als Bild (W5d15, K35d §8): welche Bilder in bilder/szenen liegen. Erzeugt von konzepte/comfy/szenen_webp.py, nicht von Hand bearbeiten.\n'
-          "// v: je Szene die vorhandenen Fassungen ('' für die Grundfassung aus szenen.jsonl, sonst Wetter und Blickwinkel aus szenen2.jsonl wie '11').\n"
-          '// gr: Größe je Szene, wenn sie nicht 1280×720 ist (Kabine als Panorama). Leer: Das Spiel zeigt keine Szenen.\n')
+    kopf=('// Szenen als Bild (W5d15, K35d §8): welche Bilder in bilder/szenen liegen. Erzeugt von flutlicht-tools/bilderliste.pl oder konzepte/comfy/szenen_webp.py, nicht von Hand bearbeiten.\n'
+          "// v: je Szene die Fassungen ('' Grundfassung, sonst Wetter und Blickwinkel wie '11'). gr: Größe, wenn nicht 1280×720. st: Streifen mit drei Feldern (szenen_webp.py), sonst einfache Bilder. vid: Clips in bilder/videos.\n"
+          '// Paket 5: stadion5_<Kürzel> (Fassungen tag_a … nacht_b) und szene5_<Anlass> (a bis c); vid auch je Fassung (szene5_arzt_a).\n')
     with open(x.liste,'w',encoding='utf-8',newline='\n') as f:
         f.write(kopf+'const SZENEN='+json.dumps({'v':v,'gr':gr,'st':st,'vid':vid},ensure_ascii=False,separators=(',',':'))+';\n')
     print(f'Fertig: {sum(len(l) for l in v.values())} Bilder zu {len(v)} Szenen in {x.ziel}, Liste in {x.liste}.')

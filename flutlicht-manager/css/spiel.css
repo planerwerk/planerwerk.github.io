@@ -1218,11 +1218,17 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-ek.wir{border-color:var(--good)}.lv-ek.die{border-color:#c62828}
 .lv-ek-bild{position:relative;display:grid;place-items:center}
 .lv-ek-sym{position:absolute;right:-4px;bottom:-4px;font-size:30px;line-height:1}
+.lv-ek.mit-szene{grid-template-columns:176px minmax(0,1fr)}.lv-ek.mit-szene .lv-ek-bild{width:176px;height:99px;border-radius:10px;overflow:hidden;place-items:stretch}.lv-ek.mit-szene .lv-ek-sym{right:4px;bottom:2px} /* Paket 5: Bild zum Ereignis */
+.lv-ek-svg{display:block;width:100%;height:100%}.lv-ek-gs{position:absolute;left:4px;bottom:4px;line-height:0;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff}
+.sz-bk{aspect-ratio:16/9;border:3px solid var(--rule,#23314a);border-radius:16px;overflow:hidden;background:#0b1a2e} /* Paket 5: ganzes Bild als Karte */
+.sz-neben{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+.gi-tipp.mit-bild{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}.gi-tipp-bild{border-width:2px;border-radius:10px}
+@media (max-width:760px){.sz-neben{grid-template-columns:1fr}.sz-neben>.sz-bk{display:none}.gi-tipp.mit-bild{grid-template-columns:1fr}.gi-tipp-bild{display:none}}
 .lv-ek-text h3{margin:0 0 4px;font-size:24px}
 .lv-ek-text p{margin:0 0 10px}
 .lv-ek-min{font-weight:800;color:var(--mist)}
 .lv-ek-vorschlag{display:inline-flex;gap:6px;align-items:center;background:var(--signal)}
-@media (max-width:560px){.lv-wechsel2,.lv-konf{grid-template-columns:1fr}.lv-rufe-sp{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-form{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-ek{grid-template-columns:64px minmax(0,1fr)}}
+@media (max-width:560px){.lv-wechsel2,.lv-konf{grid-template-columns:1fr}.lv-rufe-sp{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-form{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-ek{grid-template-columns:64px minmax(0,1fr)}.lv-ek.mit-szene{grid-template-columns:120px minmax(0,1fr)}.lv-ek.mit-szene .lv-ek-bild{width:120px;height:68px}}
 /* kompakter (Test 5 N160): elf Zeilen und die Halbzeit passen ohne Scrollen auf 1366 × 768 */
 .lv-rahmen #lv-tafel .board{padding:4px 12px}
 .lv-rahmen #lv-tafel .score{font-size:34px}
