@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Fenster bei 115 % und 125 % Zoom** (1280 px Bildschirm):
+    - Breite Fenster gelten jetzt ab 1001 statt 1200 px: Werbung, Pokal-Auslosung, Saisonbilanz, Lizenzkarte und vereinslose Mitarbeiter. Spielerkarte und Einstellungen sind dreispaltig.
+    - Werbung und Auslosung rollten bei 115 % um 179 bzw. 352 px. Jetzt passen alle Ereignisse der Saison.
+    - Die Spielerkarte ist bei 115 % nur noch 1293 statt 2108 px hoch. Statistik und Leistungstabelle rollen nicht mehr quer.
   - **Prüfung IU behoben** (Einzelheiten in `konzepte/_konsistenzpruefung.md`, Abschnitt IU):
     - Rollbereiche beginnen oben, wenn sich ihr Inhalt ändert (`data-roll`: Akte, Transferliste, Kader). Beim bloßen Neuzeichnen bleibt die Stelle.
     - Der Ansichtskopf bleibt ab 901 px einzeilig.
