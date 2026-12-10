@@ -1441,3 +1441,5 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .vt-liste{margin:4px 0 8px;padding-left:18px}.vt-liste li{margin:2px 0}
 /* Windows „Animationen anzeigen: aus“: alle übrigen Bewegungen kurz und einmalig, auch die ohne eigene Regel (10.12.2026). Kein Skript wartet auf animationend oder transitionend. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Windows-Kontrastmodus: Gewähltes und Markiertes zeigt sich sonst nur über die Hintergrundfarbe, die Windows überschreibt. Hier ein Rahmen in der Systemfarbe (10.12.2026) */
+@media (forced-colors:active){[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]{outline:3px solid Highlight;outline-offset:1px}tr.me>td{border-top:2px solid Highlight;border-bottom:2px solid Highlight}tr.click:focus-visible,.erkl-i:focus-visible{outline:3px solid Highlight}.lz-i.ok{outline:2px solid Highlight}}
