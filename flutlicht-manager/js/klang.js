@@ -6,7 +6,7 @@ let KLANG_CTX=null,KLANG_EINST=null;
 function klangEinst(){if(KLANG_EINST)return KLANG_EINST;const K=REGELN.klang;let e={};try{e=JSON.parse(localStorage.getItem(K.schluessel)||'{}')||{};}catch(x){e={};}
   const anteil=(v,s)=>typeof v==='number'?Math.max(0,Math.min(1,v)):s; // Stadion und Oberfläche als Anteil der Gesamtlautstärke (K41 §6, W5f4)
   KLANG_EINST={an:e.an!==undefined?!!e.an:K.an,laut:anteil(e.laut,K.laut),stadion:anteil(e.stadion,1),ober:anteil(e.ober,1),musik:anteil(e.musik,1)};return KLANG_EINST;}
-const KLANG_OBERFLAECHE=['klick','brief']; // die übrigen Klänge gehören zum Stadion
+const KLANG_OBERFLAECHE=['klick','brief','termin','alarm']; // die übrigen Klänge gehören zum Stadion
 const klangAnteil=art=>{const e=klangEinst();return KLANG_OBERFLAECHE.includes(art)?e.ober:e.stadion;};
 function klangTeilSetzen(k,v){if(k!=='stadion'&&k!=='ober'&&k!=='musik')return;const e=klangEinst();e[k]=Math.max(0,Math.min(1,(+v||0)/100));klangSpeichern();if(k==='musik'){musikPegel();musikStart();return;}klang(k==='ober'?'klick':'pfiff');atmoNachziehen();}
 function klangSpeichern(){try{localStorage.setItem(REGELN.klang.schluessel,JSON.stringify(klangEinst()));}catch(x){}}
@@ -22,6 +22,8 @@ function klang(art){const e=klangEinst(),P=REGELN.klang.pegel;if(!e.an||e.laut<=
     g.gain.exponentialRampToValueAtTime(1,t+von+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+von+dauer);o.connect(g);g.connect(aus);o.start(t+von);o.stop(t+von+dauer+0.02);};
   if(art==='klick')ton(1800,0,0.04,'triangle');
   else if(art==='brief'){ton(880,0,0.12);ton(1320,0.1,0.18);}
+  else if(art==='termin'){ton(660,0,0.16);ton(990,0.14,0.3);} /* Fenster geht von selbst auf: geplant (W5i7) */
+  else if(art==='alarm'){ton(784,0,0.16,'triangle');ton(784,0.2,0.16,'triangle');ton(523,0.4,0.42,'triangle');} /* Aktion erforderlich (W5i7) */
   else if(art==='pfiff'||art==='pfiff3'){const n=art==='pfiff3'?3:1;
     for(let i=0;i<n;i++){const v=i*0.45,d=i===n-1?0.65:0.3,o=c.createOscillator(),m=c.createOscillator(),mg=c.createGain(),bp=c.createBiquadFilter(),g=c.createGain();
       o.type='square';o.frequency.value=2900;m.frequency.value=45;mg.gain.value=180;m.connect(mg);mg.connect(o.frequency);bp.type='bandpass';bp.frequency.value=3000;bp.Q.value=4;

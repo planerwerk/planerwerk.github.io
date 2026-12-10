@@ -42,7 +42,7 @@ const REGELN={
   klang:{                            // Klang (K41, W5f), je Gerät im Browser, nicht im Spielstand; erzeugt in js/klang.js
     schluessel:'flutlicht-klang',
     an:true,laut:0.4,                // Voreinstellung: Ton an, leise (K41 §6)
-    pegel:{klick:0.15,brief:0.25,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4,musik:0.22}, // Anteil an der Lautstärke je Klang; musik: Titelmusik auf dem Startbildschirm (W5c9, vorläufig)
+    pegel:{klick:0.15,brief:0.25,termin:0.25,alarm:0.35,pfiff:0.5,pfiff3:0.5,jubel:0.6,raunen:0.4,musik:0.22}, // Anteil an der Lautstärke je Klang; musik: Titelmusik auf dem Startbildschirm (W5c9, vorläufig)
     // Stadionatmosphäre (W5f2, vorläufig): pegel Anteil an der Lautstärke bei Stärke 1, weich Zeitkonstante in Sekunden. Stärke: grund plus groesse mal Wurzel aus
     // Plätzen durch voll (höchstens 1), mal rueckstand, wenn die Heimelf mit 2 oder mehr zurückliegt; dazu schluss ab Minute schlussAb bei knappem Stand
     // und tor als eigener Jubel für torSek Sekunden nach einem Tor. Vor dem Anpfiff und in der Halbzeit mal pause.

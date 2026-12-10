@@ -33,13 +33,15 @@ const ereignisAnlass=e=>{try{return e[5]?String(e[5]()):'1';}catch(x){return'1';
 const ereignisNeu=(alt,jetzt)=>{if(alt==null)return true;const a=new Set(String(alt).split(','));return String(jetzt).split(',').some(x=>!a.has(x));};
 const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):[];
 // Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt. Mit dem Öffnen gilt der Anlass als gesehen.
-function ereignisOeffnen(k){if(k==='sponsor'&&S.sponsOffers&&frei('sponsor')){closeOv();(S.evGes||(S.evGes={})).sponsor='1';if(TAB!=='sponsoren')tab('sponsoren');else render(); /* Trikotsponsor auf der Seite Sponsoren unter Finanzen, nicht als Fenster in der Post (Test 5 N136) */
+function ereignisOeffnen(k,selbst){if(k==='sponsor'&&S.sponsOffers&&frei('sponsor')){closeOv();(S.evGes||(S.evGes={})).sponsor='1';if(TAB!=='sponsoren')tab('sponsoren');else render(); /* Trikotsponsor auf der Seite Sponsoren unter Finanzen, nicht als Fenster in der Post (Test 5 N136) */
     const c=typeof document!=='undefined'&&document.querySelector&&document.querySelector('.sp-angebot');if(c){c.scrollIntoView&&c.scrollIntoView({block:'start'});const b=c.querySelector('button');if(b)b.focus();}return;}
   const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
   const studio=k==='karten'&&typeof szeneStudio==='function'?szeneStudio(bild(e[2]),e[1]):''; /* Ereigniskarte im Nachrichtenstudio (W5d15) */
-  ov(`<div class="ev-dlg" data-ev="${k}">${studio}<div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>Entscheidung</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
+  const dringend=EV_DRINGEND.has(k); /* „Aktion erforderlich“ (W5i7, Test 4 N122; 10.12.2026, popolupo, vorläufig): roter Rahmen und Marke, beim Aufgehen von selbst ein Ton */
+  ov(`<div class="ev-dlg${dringend?' ev-dringend':''}" data-ev="${k}">${studio}<div class="ag-kopf"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><div><small>${dringend?'<b class="ev-marke">❗ Aktion erforderlich</b>':'Entscheidung'}</small><h2>${esc(e[1])}</h2></div></div><div class="ev-inhalt">${h}</div>
     ${k==='zielgespraech'&&S.zgGruss?'':'<div class="row ag-nav"><button type="button" id="ev-spaeter" onclick="closeOv();render();ereignisFokus()">Später</button></div>'}</div>`); /* das erste Zielgespräch mit der Begrüßung hat kein „Später“ (W5g2, Test 3 des Nutzers) */
-  const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(d)d.__n0=S.newsZ||0;const b=document.getElementById('ev-spaeter');if(b)b.focus();}
+  const inh=ovEl.querySelector&&ovEl.querySelector('.ev-inhalt');if(inh)inh.__h=h;const d=ovEl.querySelector&&ovEl.querySelector('.ev-dlg');if(d)d.__n0=S.newsZ||0;const b=document.getElementById('ev-spaeter');if(b)b.focus();
+  if(selbst&&typeof klang==='function')try{klang(dringend?'alarm':'termin');}catch(x){}} /* nur, wenn es von selbst aufgeht, nicht beim Klick in der Post */
 // Antwort auf eine Entscheidung (K35d N59, Leitlinie 10, 3.12.2026, popolupo, vorläufig): Verschwindet ein Ereignis nach deinem Klick, zeigt ein kurzes Ergebnis mit dem Bild
 // des Ereignisses, was daraus geworden ist: die Meldungen, die die Entscheidung erzeugt hat (höchstens drei). Ohne Meldung: „Erledigt“ als kurze Einblendung.
 // Bleibt das Ereignis offen (etwa eines von mehreren Angeboten entschieden), kommt die neueste Meldung als Einblendung. Fenster mit eigenem Ergebnis (Zielgespräch) überdecken dieses.
@@ -63,9 +65,10 @@ function ereignisNachRender(){if(!S||typeof ovEl==='undefined'||!ovEl)return;con
   if(TAB!=='buero')EV_WEITER=0; /* wer weggeklickt hat, bekommt beim Zurückkommen kein Fenster (N121) */
   if(TAB!=='buero'||LIVE||CONF||BUSY||S.tour||(S.auf&&S.auf.length)||(ovEl.innerHTML&&ovEl.innerHTML.trim())||(typeof szeneOffen==='function'&&szeneOffen()))return; /* nicht unter einer Szene (W5g3): szeneWeg holt es nach */
   const nachWeiter=EV_WEITER; /* nur direkt nach „Weiter“, nie beim Wechsel der Ansicht (K35h W5i1, N121). Bleibt, bis kein dringendes mehr neu ist: zwei am selben Tag gehen nacheinander auf (Prüfung IL5) */
-  const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e))&&((e[0]==='zielgespraech'&&S.zgGruss)||(nachWeiter&&EV_SELBST.has(e[0]))));if(neu)ereignisOeffnen(neu[0]);else EV_WEITER=0;}
+  const neu=offen.find(e=>e[4]&&ereignisNeu(g[e[0]],ereignisAnlass(e))&&((e[0]==='zielgespraech'&&S.zgGruss)||(nachWeiter&&EV_SELBST.has(e[0]))));if(neu)ereignisOeffnen(neu[0],1);else EV_WEITER=0;}
 // Von selbst gehen nur geplante oder dringende Entscheidungen auf (K35h §2). Der Rest liegt in der Post, mit Zahl am Umschlag und an der Kachel.
 const EV_SELBST=new Set(['lizenz','presse','zielgespraech','zwischenbilanz','ultimatum']);
+const EV_DRINGEND=new Set(['ultimatum']); // „Aktion erforderlich“ (W5i7): etwas Schlimmes, nicht nur geplant (N122); die anderen gehen als Termin auf
 var EV_WEITER=0;function ereignisWeiter(){EV_WEITER=1;if(S&&S.zgErg)delete S.zgErg;}
 // Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
 const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');

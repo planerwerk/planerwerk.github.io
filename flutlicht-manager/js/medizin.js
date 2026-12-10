@@ -38,7 +38,8 @@ function verletzen(p,q,o={}){if(!p||p.team<0)return null;const art=o.art||artFue
   if(p.team===S.my&&!o.still)news(q==='krankheit'?`${p.n} ist krank (${A.name}) und fällt einige Tage aus.`:`Verletzung (${URSACHE[q]}): ${p.n}, ${RMD.gruppen[A.g]}. Erste Einschätzung: ${spanneText(p.vl.sv)}.`,'bad');
   return p.vl;}
 function verletzungZaehlen(tid,q,t){const s=(S.vstat=S.vstat||{})[tid]=(S.vstat[tid]||{n:0,tage:0,foul:0,kollision:0,ueberlastung:0,training:0,krankheit:0});s[q]=(s[q]||0)+1;if(q!=='krankheit'){s.n++;s.tage+=t;}}
-const spanneText=([a,b])=>a===b?`${a} ${a===1?'Tag':'Tage'}`:b<=13?`${a}–${b} Tage`:`${Math.max(1,Math.round(a/7))}–${Math.max(1,Math.round(b/7))} Wochen`;
+const spanneText=([a0,b0])=>{const a=Math.max(1,a0),b=Math.max(a,b0);return spanneTextRoh(a,b);}; // nie „0–1 Tage“: am Tag der Rückkehr steht 1 Tag (10.12.2026)
+const spanneTextRoh=(a,b)=>a===b?`${a} ${a===1?'Tag':'Tage'}`:b<=13?`${a}–${b} Tage`:`${Math.max(1,Math.round(a/7))}–${Math.max(1,Math.round(b/7))} Wochen`;
 // Phase und angezeigte Spanne (ab Diagnose die genaue Art)
 function verletzungInfo(p){const v=p.vl;if(!v||p.inj<=0)return null;const heute=absTag(S.tag),seit=heute-v.ab,diag=heute>=v.dg;
   const phase=!diag?'verdacht':seit<v.t*RMD.reha.behandlung?'behandlung':'aufbau',sp=diag?v.sd:v.sv,A=RMD.arten[v.art];

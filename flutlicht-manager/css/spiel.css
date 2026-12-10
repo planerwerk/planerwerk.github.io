@@ -898,6 +898,9 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ovb:has(> .aufgehen){width:min(620px,100%);margin-top:8vh;background:var(--turf)} /* schmales Fenster in der Mitte, weiß wie ein Brief */
 .ag-kopf{display:flex;gap:14px;align-items:center}
 .ag-kopf small{color:var(--mist);font-weight:800;font-size:13px}
+/* Aktion erforderlich (W5i7): dringende Fenster mit rotem Rahmen und Marke, nie nur Farbe */
+.ovb:has(> .ev-dringend){border-color:var(--bad);box-shadow:0 6px 0 var(--bad)}
+.ag-kopf .ev-marke{display:inline-block;color:#fff;background:var(--bad);border-radius:6px;padding:1px 8px;font-size:13px}
 .ag-kopf h2{margin:2px 0 0}
 .ag-kopf .gs,.ag-bild{background:var(--turf2);border:3px solid var(--kante);border-radius:14px;flex:none}
 .ag-bild{width:84px;height:84px;display:grid;place-items:center;padding:6px}
