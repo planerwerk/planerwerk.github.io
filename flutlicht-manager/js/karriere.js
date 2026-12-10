@@ -128,12 +128,12 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
   const stationen=(st.st||[]).map(x=>`<span class="ka-station">${typeof wappen==='function'?wappen(x.tid,40):''}<small>${esc(stVerein(x.tid))}<br>${stSaison(x.von[0])}–${x.bis?stSaison(x.bis[0]):'heute'}</small></span>`).join('');
   const kopf=typeof szeneKopf==='function'?szeneKopf('szene_abschied_karton','sz-kopf'):'';
   ov(`<div class="phead"><h2>${ende?'Deine Karriere':'Karriere beenden?'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
+    ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-mitte"><div class="ka-links"><div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
-    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div>
-    <div class="ka-zuhause">${zuhauseBild()}</div>
+    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div></div>
+    <div class="ka-zuhause">${zuhauseBild()}</div></div> <!-- Haus neben den Angaben, nicht darunter: 915 px hoch bei 1280 × 720 (10.12.2026) -->
     <div class="zg-knoepfe">${ende?`<button type="button" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" class="go" id="ka-neu" onclick="karriereNeu()">Neue Karriere ▶</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
-  const b=!ende&&document.getElementById('ka-nein');if(b&&b.focus)b.focus();} /* nach dem Ende bleibt der Fokus auf ✕ wie in jedem Fenster (ov): ein Enter wählt weder „Doch weitermachen“ noch eine neue Karriere (Prüfung IJ5) */
+  const b=!ende&&document.getElementById('ka-nein');if(b&&b.focus)try{b.focus({preventScroll:true});}catch(e){b.focus();}} /* nach dem Ende bleibt der Fokus auf ✕ wie in jedem Fenster (ov): ein Enter wählt weder „Doch weitermachen“ noch eine neue Karriere (Prüfung IJ5) */
 function karriereBeenden(){if(!S)return;S.karriereEnde={s:S.season,t:S.tag};save();if(typeof szeneZeigen==='function')szeneZeigen('szene_abschied_karton',{immer:true,text:'Danke für alles'});karriereAbschluss(true);}
 function karriereWeiter(){if(!S)return;delete S.karriereEnde;save();closeOv();render();}
 function karriereNeu(){closeOv();if(typeof einstieg==='function')einstieg(1);}
