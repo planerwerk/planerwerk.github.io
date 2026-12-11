@@ -122,6 +122,16 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const ok2=!geht||(w.S.zg.fertig===1&&!w.S.zg.ab&&w.S.trust===tr0);
   pruef(ok1&&ok2,'Zielgespräch: Angebot gilt erst nach dem Handschlag, Zusage mit letzter Geduld ohne Strafe',`Ziel ${z0} → ${z1} (am Tisch ${zp}) → ${z2}, Budget ${b0} → ${b1} → ${b2}; Geduld 0 mit Zusage: abgelehnt ${w.S.zg.ab}, Vertrauen ${tr0} → ${w.S.trust}`);}
 
+// 10c. Zusatzziel beim höchsten Ligaziel (Test 6, N165): „mehr“ hebt ein Zusatzziel (Pokal, Punkte, Tore), mehr Budget erst mit dem Handschlag, „weniger“ nimmt es zurück,
+// höchstens maxPlaetze Stufen; ohne Handschlag (Gespräch abgelaufen) kein Zusatz
+{const {S,F,ev}=welt(),t=ev('myT()');t.cash=60e6;S.target=ev('zgZielGrenze')(t.lg,1);F.zielgespraechStart();const b0=ev('transferBudget')(t),n0=ev('meineZiele()').length;
+  F.zielgespraechKarte();const mehrDa=F.zielgespraechKarte().includes("zgAntwort('mehr')");F.zgAntwort('mehr');const s1=S.zg.zsT,b1=ev('transferBudget')(t),satz=S.zg.satz||'';
+  F.zgAntwort('mehr');const s2=S.zg.zsT,keinDritter=!F.zielgespraechKarte().includes("zgAntwort('mehr')");F.zgAntwort('weniger');const s3=S.zg.zsT;F.zgAntwort('ja');
+  const l=ev('meineZiele()'),zus=l.filter(x=>x.zusatz),b2=ev('transferBudget')(t),Z=ev('RV').zielgespraech;
+  const w=welt(),t2=w.ev('myT()');w.S.target=w.ev('zgZielGrenze')(t2.lg,1);w.F.zielgespraechStart();w.F.zielgespraechKarte();w.F.zgAntwort('mehr');w.S.zg.sp=-1;const ab=!w.ev('zgOffen')()&&!w.ev('meineZiele()').some(x=>x.zusatz)&&!w.S.zg.zs;
+  pruef(mehrDa&&s1===1&&b1===b0&&/außerdem/.test(satz)&&s2===2&&keinDritter&&s3===1&&zus.length===1&&S.zg.zs===1&&Math.abs(b2-Math.round(b0*(1+Z.budgetHoch)))<=1&&l.length>=n0&&ab,
+    'Zielgespräch: Zusatzziel beim höchsten Ligaziel (Pokal, Punkte oder Tore), Budget erst mit dem Handschlag',`Ziel ${S.target}, Stufen ${s1}/${s2}/${s3}, dritte Stufe gesperrt ${keinDritter}, Zusatz ${zus.map(x=>x.k+' '+x.min).join(', ')}, Budget ${b0} → ${b1} → ${b2}, abgelaufen ohne Zusatz ${ab}`);}
+
 // 11. Tiefstapeln mit Zusage: Ziel schlechter, Transferbudget −15 % je Platz, der Ruf rechnet „übertroffen“ weiter vom Vorschlag aus
 {const {S,F,ev,B,W}=welt(),t=ev('myT()'),Z=B.zielgespraech,me=S.my;W.ev('zgTiefChance=function(){return 1;}');t.cash=60e6;const z0=S.target,b0=ev('transferBudget')(t);
   F.zielVerhandeln(1);const z1=S.target,b1=ev('transferBudget')(t);

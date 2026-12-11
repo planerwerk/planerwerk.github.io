@@ -21,6 +21,7 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 | N176 | Lernstufen abschalten: vorher fragen, ob man sicher ist. Danach passt kein Pokal, man hat ja nichts erreicht. | W5k4 |
 | N177 | „Wer was macht“: Man landet mitten in den Einstellungen, ohne gescrollt zu haben, und muss immer noch zu viel scrollen. | W5k4 |
 | N178 | Beim Beenden der App fragt sie nur „Speichern und beenden“ oder „Weiterspielen“. Gut so. | – |
+| N179 | Antwort zu N165: ja, so bauen, gern auch mit Punkten, Toren usw. Außer den Optionen soll alles ohne oder mit sehr wenig Scrollen gehen, sonst lieber ein Untermenü. | W5k6, W5k7 |
 
 ## 2. Pakete (alle Claude, 11.12.2026)
 
@@ -30,6 +31,10 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 - **W5k4 Lizenzfenster (N174–N177), erledigt.** Aufgaben, die nur im Live-Spiel gehen (live ansehen, wechseln, Zurufe), zeigen statt „Hingehen“ den Satz, wie es geht. Der Verlauf steht unten als „Bisher: Teamleiter (Saison 2026/27).“, der lose Satz zum Abschalten ist weg. „Lernstufen abschalten …“ fragt vorher nach („Doch nicht“ / „Ja, abschalten“, mit dem Hinweis, dass es nicht zurückgeht). Nach dem Abschalten zeigt das Fenster 🔓 statt 🏆, der Pokal bleibt für die Pro-Lizenz. „Wer was macht“ ist ein eigenes Fenster mit „Zurück zur Lizenz“, gesperrte Stufen kurz als Liste statt als Tabelle (1280 × 800: 788 px statt 1450 px hoch). In den Einstellungen steht dafür nur ein Knopf.
 - **W5k5 Texte (N172, N173), erledigt.** Tour: „Hol einen Spieler von der Bank in die Startelf: Zieh ihn auf eine Position. Nimm am besten einen, der gerade gut spielt.“ Privatkonto mit 👛 statt 🐷.
 
+- **W5k6 Zusatzziel beim höchsten Ligaziel (N165, N179), erledigt.** Steht das Ligaziel schon ganz oben (1. Liga Meister, 2. und 3. Liga Aufstieg), bleibt „Ich will mehr erreichen“ da. Jede Stufe bringt ein Zusatzziel: zuerst Pokal eine Runde weiter als sonst (nur wenn du noch drin bist), dann Punkte, dann Tore in der Liga, je so viele wie im Schnitt der Erste der Liga (gemessen, `RV.zielgespraech.zusatz`). Jede Stufe zählt beim Transferbudget wie ein Platz mehr (+10 %), höchstens zwei Stufen zusammen mit den Plätzen. „Das ist zu viel“ nimmt zuerst das letzte Zusatzziel zurück. Erst der Handschlag macht daraus Nebenziele (Stand und Vertrauen am Saisonende wie bei den anderen), läuft das Gespräch ab, gilt nichts davon. Ergebniskarte: „Zusatzziel: …“. Prüfung in `tests/vorstand.js` (10c).
+- **W5k7 Wenig scrollen (N179), erledigt.** Gemessen bei 1280 × 860 (Fenster der App), alle Ansichten und die wichtigsten Fenster. Keine Ansicht scrollt als Ganzes. Lange Spalten bekommen ein Untermenü: Spielerkarte in der Kader-Ansicht (Überblick, Profil, Stimmung, Wechsel, Vertrag, Statistik; vorher 1300 px, jetzt 0 bis 110 px, kompakter Kopf), Zweite Mannschaft (Stärke, Budget, Kader; vorher 1480 px), Statistik (Bestenliste die ersten 10, Europapokal als eigener Knopf; vorher 1070 px). „Wer was macht“ in drei Spalten mit kurzen Knöpfen („Abgeben“, „Selbst“), Bereiche ohne Automatik als kurze Liste (ohne Lernstufen 1280 → 18 px).
+  Bleibt: reine Listen scrollen in ihrem Kasten (Post, Transfermarkt, Kader, Spielplan, Jugendkader, Bank in der Aufstellung). Das Vertragsformular bei auslaufendem Vertrag ist noch etwa 430 px zu lang, das Spielerfenster (aus Transfers, Suche) etwa 330 px. Dort prüft der große Browser-Test viele Knöpfe, ein Untermenü kommt mit dem nächsten Schritt.
+
 ## 3. Offen
 
-- N165: „Mehr“ beim höchsten Ligaziel als Pokalziel. Vorschlag: In Liga 2 und 3 hebt „Ich will mehr erreichen“ dann das Pokal-Nebenziel um eine Runde, mit etwas mehr Geld. Gebaut wird erst nach der Antwort des Nutzers.
+- Spielerfenster und Vertragsformular ohne Scrollen (W5k7, Rest).

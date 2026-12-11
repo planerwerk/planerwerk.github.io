@@ -1477,5 +1477,12 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .qs-wie{font-size:13px;color:var(--mist);line-height:1.3}
 .lz-verlauf{margin:8px 0 0;font-size:13px}
 #lz-werwas .lz-grs h4{margin:8px 0 2px}#lz-werwas .lz-grs td{padding:3px 6px;font-size:14px}#lz-werwas .lz-grs td button{padding:2px 8px;font-size:13px}
-@media (min-width:700px){#lz-werwas .lz-grs{columns:2 300px;column-gap:16px}#lz-werwas .lz-grs>h4{break-after:avoid}#lz-werwas .lz-grs tr{break-inside:avoid}}
+@media (min-width:700px){#lz-werwas .lz-grs{columns:3 260px;column-gap:16px}#lz-werwas .lz-grs td button{white-space:normal}#lz-werwas .lz-grs>h4{break-after:avoid}#lz-werwas .lz-grs tr{break-inside:avoid}}
 .lz-chips{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px}.lz-chips li{font-size:13px;padding:2px 8px;border-radius:10px;border:1px solid var(--rule);break-inside:avoid}.lz-chips small{color:var(--mist)}
+.pk-teile{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.pk-teile button{font-size:13px;padding:4px 10px}
+.lz-selbst{margin:4px 0 2px;font-size:13px;font-weight:700}
+/* Spielerkarte in der Kader-Ansicht kompakt (Test 6: wenig scrollen): kleines Bild, Verein und Marktwert in einer Zeile */
+.kd-karte .pk-bild .gs{width:64px!important;height:64px!important}.kd-karte .pk-bild svg,.kd-karte .pk-bild img{width:64px;height:64px}
+.kd-karte .pk-verein{gap:8px;margin-top:2px}.kd-karte .pk-verein>div{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:0}
+.kd-karte .pk-verein b{font-size:15px}.kd-karte .pk-mw{font-size:18px!important}.kd-karte .pk-verein .wp,.kd-karte .pk-verein svg{width:28px;height:28px}
+.kd-karte .pkopf h2{font-size:22px}.kd-karte .pk-chips{margin-top:2px}

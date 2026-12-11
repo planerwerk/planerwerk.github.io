@@ -71,6 +71,9 @@ function nebenzieleSetzen(){const N=RV.nebenziele,t=myT(),m=nebenzieleMoeglich()
   const n=praesident(t).ehrgeiz>=N.ehrgeizigAb?N.anzahl[1]:N.anzahl[0],zuerst=vereinsProfile(t).map(k=>N.profil[k]).filter(k=>k&&moegl.includes(k));
   const l=mitStrom(strom('nebenziele',S.season,S.my),()=>[...new Set([...zuerst,...shuffle(moegl.filter(k=>!zuerst.includes(k)))])].slice(0,n));
   S.ziele={s:S.season,tid:S.my,l:l.map(k=>nebenzielObjekt(k,m))};}
+// Deine Zeile in der Ligatabelle und die Zahl der Ligaspiele einer Saison (für die Zusatzziele Punkte und Tore)
+const ligaZeile=()=>table(myT().lg).find(r=>r.id===S.my)||{p:0,tf:0,sp:0};
+const ligaSpiele=()=>((S.fx&&S.fx[myT().lg])||[]).length;
 const zuschauerSchnitt=()=>S.att&&S.att[1]?S.att[0]/S.att[1]:0;
 // Nebenziele der laufenden Saison bei deinem Verein (nach einem Jobwechsel ohne neues setTarget: keine)
 const meineZiele=()=>S.ziele&&S.ziele.s===S.season&&S.ziele.tid===S.my?S.ziele.l:[];
@@ -81,6 +84,8 @@ function nebenzielStand(z,ende){
   if(z.k==='pokal'){const c=S.cup||{alive:[],hist:[]},dabei=r=>(c.hist[r]||[]).some(m=>m[0]===S.my||m[1]===S.my)||(c.alive.includes(S.my)&&c.hist.length>=r);
     return dabei(z.min)?'erfuellt':(ende||!c.alive.includes(S.my))?'verfehlt':'offen';}
   if(z.k==='jugend')return jugendEinsaetze()>=z.min?'erfuellt':ende?'verfehlt':'offen';
+  if(z.k==='punkte'||z.k==='tore'){const r=ligaZeile(),n=ligaSpiele(),hat=z.k==='punkte'?r.p:r.tf,rest=Math.max(0,n-r.sp); /* Zusatzziel aus dem Zielgespräch (Test 6, N165) */
+    if(hat>=z.min)return'erfuellt';if(ende||(z.k==='punkte'&&hat+3*rest<z.min))return'verfehlt';return r.sp>=RV.zielgespraech.zusatz.gefaehrdetAb&&hat/r.sp*n<z.min?'gefaehrdet':'offen';}
   if(z.k==='europa')return euZielStand(z,ende);
   if(z.k==='finanzen'){const s=Object.entries(S.fin||{}).filter(([k])=>k!=='Schuldenschnitt'&&!FIN_EINLAGE.includes(k)).reduce((a,[,v])=>a+v,0); /* Geld vom Investor (L4) ist kein Ergebnis der Saison */return ende?(s>=0?'erfuellt':'verfehlt'):(s<0?'gefaehrdet':'offen');}
   if(z.k==='kader'){const im=gehaltsSumme(myT())<=gehaltsRahmen(myT());return ende?(im?'erfuellt':'verfehlt'):(im?'offen':'gefaehrdet');} /* U12o */
@@ -94,18 +99,19 @@ function nebenzieleSaison(){const N=RV.nebenziele,l=meineZiele();if(!l.length)re
   const txt=l.map(z=>{const ok=nebenzielStand(z,true)==='erfuellt';if(!ok)alle=false;S.trust=clamp(S.trust+(ok?N.saisonErfuellt:N.saisonVerfehlt),0,100);return`${nebenzielName(z)}: ${ok?'erfüllt':'verfehlt'}`;});
   news(`Nebenziele des Vorstands: ${txt.join(' · ')}.`,alle?'good':'bad');}
 function nebenzielName(z){return z.k==='europa'?`Europapokal: mindestens ${EU_RUNDE[z.min]} in der ${euName(z.wb)}`:z.k==='pokal'?`Pokal: mindestens ${POKAL_RUNDEN[z.min]}`:z.k==='jugend'?`Jugend: Spieler bis ${RV.nebenziele.jugendBis} zusammen ${z.min} Einsätze`:
-  z.k==='kader'?'Gehälter: am Saisonende im Gehaltsrahmen':z.k==='zuschauer'?`Zuschauer: Heimschnitt mindestens ${z.min.toLocaleString('de-DE')}`:'Finanzen: kein Verlust in dieser Saison';}
+  z.k==='kader'?'Gehälter: am Saisonende im Gehaltsrahmen':z.k==='punkte'?`Punkte: mindestens ${z.min} in der Liga`:z.k==='tore'?`Tore: mindestens ${z.min} in der Liga`:z.k==='zuschauer'?`Zuschauer: Heimschnitt mindestens ${z.min.toLocaleString('de-DE')}`:'Finanzen: kein Verlust in dieser Saison';}
 // Nebenziel als Satz des Präsidenten und kurz erklärt (Test 6, 11.12.2026): „das Nebenziel verstehe ich nicht“, das Gespräch soll wie zwischen Menschen klingen
-function nebenzielSatz(z){return z.k==='europa'?`dass wir in der ${euName(z.wb)} mindestens ${z.min==='lp'?'die':'ins'} ${EU_RUNDE[z.min]} kommen`:z.k==='pokal'?`dass wir im Pokal mindestens die ${POKAL_RUNDEN[z.min]} erreichen`:
+function nebenzielSatz(z){return z.k==='europa'?`dass wir in der ${euName(z.wb)} mindestens ${z.min==='lp'?'die':'ins'} ${EU_RUNDE[z.min]} kommen`:z.k==='pokal'?`dass wir im Pokal mindestens ${/Runde/.test(POKAL_RUNDEN[z.min])?'die':'das'} ${POKAL_RUNDEN[z.min]} erreichen`:
+  z.k==='punkte'?`dass wir in der Liga mindestens ${z.min} Punkte holen`:z.k==='tore'?`dass wir in der Liga mindestens ${z.min} Tore schießen`:
   z.k==='jugend'?`dass unsere jungen Spieler bis ${RV.nebenziele.jugendBis} Jahre zusammen ${z.min} Einsätze bekommen`:z.k==='kader'?'dass die Gehälter am Saisonende im Rahmen bleiben':
   z.k==='zuschauer'?`dass im Schnitt mindestens ${z.min.toLocaleString('de-DE')} Zuschauer zu unseren Heimspielen kommen`:'dass wir in dieser Saison kein Geld verlieren';}
 function nebenzielErkl(z){const t=myT();return z.k==='kader'?`Alle Gehälter zusammen dürfen am Saisonende nicht höher sein als der Betrag, den der Vorstand dafür vorsieht. Zurzeit nutzt du ${Math.round(rahmenAnteil(t)*100)} % davon.`:
-  z.k==='finanzen'?'Am Saisonende soll mindestens so viel Geld hereingekommen sein, wie ausgegeben wurde.':z.k==='pokal'?`Im DFB-Pokal mindestens bis in die ${POKAL_RUNDEN[z.min]} kommen.`:
+  z.k==='finanzen'?'Am Saisonende soll mindestens so viel Geld hereingekommen sein, wie ausgegeben wurde.':z.k==='pokal'?`Im DFB-Pokal mindestens bis ${/Runde/.test(POKAL_RUNDEN[z.min])?'in die':'ins'} ${POKAL_RUNDEN[z.min]} kommen.`:z.k==='punkte'?`Am Saisonende mindestens ${z.min} Punkte in der Liga. Bisher: ${ligaZeile().p}.`:z.k==='tore'?`Am Saisonende mindestens ${z.min} Tore in der Liga. Bisher: ${ligaZeile().tf}.`:
   z.k==='europa'?`In der ${euName(z.wb)} mindestens bis ${z.min==='lp'?'in die':'ins'} ${EU_RUNDE[z.min]} kommen.`:z.k==='jugend'?`Spieler bis ${RV.nebenziele.jugendBis} Jahre sollen zusammen ${z.min} Einsätze bekommen. Bisher: ${jugendEinsaetze()}.`:
   z.k==='zuschauer'?`Im Schnitt sollen mindestens ${z.min.toLocaleString('de-DE')} Zuschauer zu deinen Heimspielen kommen.`:'';}
 // Anzeige im Büro
 function nebenzieleText(){const l=meineZiele();if(!l.length)return'';const W={erfuellt:'erfüllt',verfehlt:'verfehlt',gefaehrdet:'gefährdet',offen:'offen'};
-  return`<p class="dim" data-bleibt>Nebenziele: ${l.map(z=>`${esc(nebenzielName(z))}${z.k==='jugend'?` (bisher ${jugendEinsaetze()})`:z.k==='zuschauer'&&S.att&&S.att[1]?` (bisher ${Math.round(zuschauerSchnitt()).toLocaleString('de-DE')})`:z.k==='kader'?` (zurzeit ${Math.round(rahmenAnteil(myT())*100)} %)`:''}: ${W[nebenzielStand(z,false)]}`).join(' · ')}</p>`;}
+  return`<p class="dim" data-bleibt>Nebenziele: ${l.map(z=>`${esc(nebenzielName(z))}${z.k==='jugend'?` (bisher ${jugendEinsaetze()})`:z.k==='zuschauer'&&S.att&&S.att[1]?` (bisher ${Math.round(zuschauerSchnitt()).toLocaleString('de-DE')})`:z.k==='kader'?` (zurzeit ${Math.round(rahmenAnteil(myT())*100)} %)`:z.k==='punkte'?` (bisher ${ligaZeile().p})`:z.k==='tore'?` (bisher ${ligaZeile().tf})`:''}: ${W[nebenzielStand(z,false)]}`).join(' · ')}</p>`;}
 
 // ---------- Zielgespräch (K28 §5.2, U12e, Bereich zielgespraech) ----------
 // S.zg = {s Saison, tid Verein, vorschlag (Platz des Vorstands), sp (eigene Ligaspiele beim Setzen), stufe (Plätze: negativ hochgepokert, positiv tiefgestapelt), fertig, ab (1 = abgelehnt)}.
@@ -114,7 +120,7 @@ function zielgespraechStart(){S.zg={s:S.season,tid:S.my,vorschlag:S.target,sp:me
 const meinZg=()=>S.zg&&S.zg.s===S.season&&S.zg.tid===S.my?S.zg:null;
 const zgOffen=()=>{const z=meinZg();return!!z&&!z.fertig&&!S.fired&&S.phase==='play'&&meineSpieltage()===z.sp;};
 // Faktor auf das Transferbudget deines Vereins (finanzen.js transferBudget)
-const zgBudgetFaktor=()=>{const z=meinZg(),Z=RV.zielgespraech,b=bgFaktor();if(!z||!z.stufe)return b;return b*(z.stufe<0?1-Z.budgetHoch*z.stufe:Math.max(0,1-Z.budgetTief*z.stufe));}; /* mal Budgetgespräch (U12l) */
+const zgBudgetFaktor=()=>{const z=meinZg(),Z=RV.zielgespraech,b=bgFaktor(),st=z?(z.stufe||0)-(z.zs||0):0;if(!st)return b;return b*(st<0?1-Z.budgetHoch*st:Math.max(0,1-Z.budgetTief*st));}; /* zs: Zusatzziele beim höchsten Ligaziel zählen wie ein Platz mehr (Test 6, N165) */ /* mal Budgetgespräch (U12l) */
 // Chance, dass der Vorstand beim Tiefstapeln um n Plätze zusagt
 function zgTiefChance(n){const Z=RV.zielgespraech.tief,e=praesident(myT()).ehrgeiz;
   return clamp(Z.basis-Z.weiterer*(n-1)+Z.jeVertrauen*(S.trust-50)+Z.jeRuf*(ruf()-RV.ruf.start)+(e>=RV.nebenziele.ehrgeizigAb?-Z.ehrgeiz:e<=Z.ruhigBis?Z.ehrgeiz:0),Z.grenzen[0],Z.grenzen[1]);}
@@ -155,15 +161,29 @@ function nebenzielTauschen(i){if(!darf('zielgespraech')||!zgOffen())return;const
 const ZG_GEDULD=3;
 function zgVorbereiten(){const z=meinZg();if(!z)return null;if(z.geduld==null){z.geduld=ZG_GEDULD;z.runde=0;z.laune=vorstandLaune();}if(z.ziel==null)z.ziel=S.target;return z;}
 // Transferbudget, wenn am Tisch das Ziel ziel gilt (Test 6: der Präsident nennt das Geld in Euro, statt nur „mehr“ zu sagen)
-function zgBudgetBei(ziel){const z=meinZg(),st=z.stufe;z.stufe=ziel-z.vorschlag;const b=transferBudget(myT());z.stufe=st;return b;}
-const zgGeldSatz=(z,ziel)=>{const b0=zgBudgetBei(z.vorschlag),b=zgBudgetBei(ziel);return b===b0?`Für Transfers bleibt es bei ${fmt(b0)}.`:`Für Transfers gibt es dann ${b>b0?'mehr':'weniger'}: ${fmt(b)} statt ${fmt(b0)}.`;};
+function zgBudgetBei(ziel,zs){const z=meinZg(),st=z.stufe,s0=z.zs;z.stufe=ziel-z.vorschlag;z.zs=zs||0;const b=transferBudget(myT());z.stufe=st;z.zs=s0;return b;}
+const zgGeldSatz=(z,ziel,zs)=>{const b0=zgBudgetBei(z.vorschlag,0),b=zgBudgetBei(ziel,zs);return b===b0?`Für Transfers bleibt es bei ${fmt(b0)}.`:`Für Transfers gibt es dann ${b>b0?'mehr':'weniger'}: ${fmt(b)} statt ${fmt(b0)}.`;};
 const zgGeht=(z,lg,d)=>{const neu=zgZielGrenze(lg,z.ziel+d);return neu!==z.ziel&&Math.abs(neu-z.vorschlag)<=RV.zielgespraech.maxPlaetze;};
+// Zusatzziele (Test 6, N165, 11.12.2026, Claude, vorläufig): Ist das Ligaziel schon das höchste (Meister, in Liga 2 und 3 Aufstieg), hebt „Ich will mehr erreichen“
+// ein Zusatzziel: erst Pokal eine Runde weiter (wenn du noch drin bist), dann Punkte, dann Tore, so viele wie im Schnitt der Erste der Liga. Jede Stufe zählt beim Budget
+// wie ein Platz mehr, höchstens maxPlaetze Stufen zusammen mit den Plätzen. Am Tisch steht die Stufe in z.zsT, erst der Handschlag macht daraus z.zs und Nebenziele.
+function zgZusatzKandidaten(){const t=myT(),Z=RV.zielgespraech.zusatz,N=RV.nebenziele,n=ligaSpiele(),l=[],alt=meineZiele().find(x=>x.k==='pokal');
+  if(S.cup&&S.cup.alive.includes(S.my)){const m=(alt?alt.min:N.pokalRunde[t.lg]||1)+1;if(m<POKAL_RUNDEN.length&&m>S.cup.hist.length)l.push({k:'pokal',min:m});}
+  if(n){l.push({k:'punkte',min:Math.round(n*Z.punkte[t.lg])});l.push({k:'tore',min:Math.round(n*Z.tore[t.lg])});}
+  return l.map(x=>({...x,zusatz:1}));}
+function zgZusatzNaechster(z,lg){if(zgZielGrenze(lg,z.ziel-1)!==z.ziel||(z.vorschlag-z.ziel)+(z.zsT||0)>=RV.zielgespraech.maxPlaetze)return null;return zgZusatzKandidaten()[z.zsT||0]||null;}
+const zgZusatzListe=z=>zgZusatzKandidaten().slice(0,z.zsT||0);
+const zgMehrGeht=(z,lg)=>zgGeht(z,lg,-1)||!!zgZusatzNaechster(z,lg);
 function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgVorbereiten(),t=myT();if(z.t0==null)z.t0=S.trust;
   if(art==='ja'){zgAbschluss('ja');return;}
   z.runde++;let nein=false;
-  if(art==='mehr'){z.du='Ich will mehr erreichen.';if(!zgGeht(z,t.lg,-1))z.satz='Mehr kann ich nicht verlangen.';
+  if(art==='mehr'){z.du='Ich will mehr erreichen.';const zn=!zgGeht(z,t.lg,-1)&&zgZusatzNaechster(z,t.lg);
+    if(zn){z.zsT=(z.zsT||0)+1;z.laune=clamp(z.laune+0.3,-1,1);z.satz=`${z.zsT>1?'Noch mehr? Gern!':'Mehr als das geht in der Liga nicht. Aber gut:'} Dann wünsche ich mir außerdem, ${nebenzielSatz(zn)}. ${zgGeldSatz(z,z.ziel,z.zsT)} Das Geld nehme ich aus den Rücklagen des Vereins.`;}
+    else if(!zgGeht(z,t.lg,-1))z.satz='Mehr kann ich nicht verlangen.';
     else{z.ziel=zgZielGrenze(t.lg,z.ziel-1);z.laune=clamp(z.laune+0.3,-1,1);const d=z.ziel-z.vorschlag; /* zurück zum Vorschlag: kein „mehr Geld“ (Test 6) */
       z.satz=d<0?`Das gefällt mir! Dann gilt ${targetText(t.lg,z.ziel)}. ${zgGeldSatz(z,z.ziel)} Das Geld nehme ich aus den Rücklagen des Vereins.`:d===0?`Schön, dann sind wir wieder bei meinem Vorschlag: ${targetText(t.lg,z.ziel)}. ${zgGeldSatz(z,z.ziel)}`:`Schon besser. Dann gilt ${targetText(t.lg,z.ziel)}. ${zgGeldSatz(z,z.ziel)}`;}}
+  else if(art==='weniger'&&z.zsT){z.du='Das ist mir zu viel.';const weg=zgZusatzListe(z)[z.zsT-1];z.zsT--;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);
+    z.satz=`Gut, dann muss es nicht sein, ${nebenzielSatz(weg)}. ${zgGeldSatz(z,z.ziel,z.zsT)}`;}
   else if(art==='weniger'){z.du='Das ist mir zu viel.';if(!zgGeht(z,t.lg,1)){z.geduld--;nein=true;z.satz='Weiter runter gehe ich nicht.';}
     else{const neu=zgZielGrenze(t.lg,z.ziel+1),n=neu-z.vorschlag;
       if(n<=0||mitStrom(strom('zielgespraech',S.season,S.my,z.runde),()=>R())<zgTiefChance(n)){z.ziel=neu;z.geduld--;z.laune=clamp(z.laune-0.2,-1,1);z.satz=n===0?`Gut, dann bleibt es bei meinem Vorschlag: ${targetText(t.lg,neu)}. ${zgGeldSatz(z,neu)}`:n<0?`Na gut, dann gilt ${targetText(t.lg,neu)}. Etwas mehr Geld als vorgeschlagen gibt es trotzdem. ${zgGeldSatz(z,neu)}`:`Na gut, dann gilt ${targetText(t.lg,neu)}. ${zgGeldSatz(z,neu)}`;} /* der Satz bezieht sich auf den Vorschlag (Lauf 37, T37.4) */
@@ -173,13 +193,14 @@ function zgAntwort(art){if(!darf('zielgespraech')||!zgOffen())return;const z=zgV
   save();render();}
 function zgAbschluss(art){const z=meinZg(),Z=RV.zielgespraech,t=myT();if(!z)return;z.fertig=1;const erst=!!S.zgGruss;delete S.zgGruss;if(z.t0==null)z.t0=S.trust;z.b0=transferBudget(t);
   if(z.ziel!=null){S.target=z.ziel;z.stufe=z.ziel-z.vorschlag;}
+  if(z.zsT&&art!=='genug'&&S.ziele&&meineZiele()===S.ziele.l){zgZusatzListe(z).forEach(x=>{const i=S.ziele.l.findIndex(y=>y.k===x.k);if(i>=0)S.ziele.l[i]=x;else S.ziele.l.push(x);});z.zs=z.zsT;} /* Zusatzziele gelten erst mit dem Handschlag */
   if(art==='genug'){z.ab=1;S.trust=clamp(S.trust+Z.abgelehnt,0,100);news(`Zielgespräch: Der Präsident hat genug verhandelt. Es gilt ${targetText(t.lg,S.target)}.`,'bad');}
   else news(`Zielgespräch: Ihr habt euch geeinigt. Es gilt ${targetText(t.lg,S.target)}.`,z.stufe<0?'good':'');
   S.zgErg={s:S.season,art,b0:z.b0,tv:S.trust-(z.t0!=null?z.t0:S.trust),laune:z.laune,erst:erst?1:0};save();render();}
 function zielgespraechKarte(){if(S.zgErg&&S.zgErg.s===S.season)return zgErgebnisKarte();if(!zgOffen())return'';const z=zgVorbereiten(),t=myT(),fr=frei('zielgespraech'),letzt=z.runde>=3;
   const sagt=z.satz||`Für diese Saison wünsche ich mir: ${targetText(t.lg,z.ziel)}. Trauen Sie sich das zu?`;
   // Ein Dialog wie das Präsidentengespräch (K35h W5i2): Gesicht, sein Satz, die Antworten untereinander, die Nebenziele darunter erklärt
-  const antw=fr?`<div class="zg-antw" role="group" aria-label="Deine Antwort"><button type="button" class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button>${!letzt&&zgGeht(z,t.lg,-1)?`<button type="button" onclick="zgAntwort('mehr')" title="Ein höheres Ziel. Dafür mehr Geld für Transfers und mehr Ansehen, wenn du es schaffst.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&zgGeht(z,t.lg,1)?`<button type="button" onclick="zgAntwort('weniger')" title="Ein niedrigeres Ziel. Dafür weniger Geld für Transfers.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}</div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`;
+  const antw=fr?`<div class="zg-antw" role="group" aria-label="Deine Antwort"><button type="button" class="go" onclick="zgAntwort('ja')" title="Das Ziel gilt, wie es jetzt steht.">🤝 Einverstanden</button>${!letzt&&zgMehrGeht(z,t.lg)?`<button type="button" onclick="zgAntwort('mehr')" title="Ein höheres Ziel. Dafür mehr Geld für Transfers und mehr Ansehen, wenn du es schaffst.">⭐ Ich will mehr erreichen <span class="zg-sym" aria-hidden="true">💰▲ 🔥▲</span></button>`:''}${!letzt&&(z.zsT||zgGeht(z,t.lg,1))?`<button type="button" onclick="zgAntwort('weniger')" title="Ein niedrigeres Ziel. Dafür weniger Geld für Transfers.">😰 Das ist zu viel <span class="zg-sym" aria-hidden="true">💰▼ 🔥▼</span></button>`:''}</div>`:`<p>${lzSchloss('zielgespraech')} Ohne Entscheidung gilt der Vorschlag.</p>`;
   return`<div class="card zg"><h3 class="zg-titel">Zielgespräch</h3><div class="zg-tisch">${aufgehenBild('vorstand',z.laune)}<div>${z.du?`<p class="zg-du"><small>Du</small> „${esc(z.du)}“</p>`:''}<small>Präsident ${esc(praesidentName(t))}</small>${S.zgGruss&&!z.runde&&!z.du?`<p class="zg-sagt zg-gruss">„${esc(S.zgGruss)}“</p>`:''}<p class="zg-sagt">„${esc(sagt)}“</p>
     <div class="zg-geduld" role="img" aria-label="Geduld des Präsidenten: ${z.geduld} von ${ZG_GEDULD}"><span>Geduld</span>${[...Array(ZG_GEDULD)].map((_,i)=>`<i class="${i<z.geduld?'an':''}"></i>`).join('')}</div></div></div>
     ${antw}${nebenzielTauschText()}</div>`;}
@@ -187,13 +208,13 @@ function zielgespraechKarte(){if(S.zgErg&&S.zgErg.s===S.season)return zgErgebnis
 function zgErgebnisKarte(){const E=S.zgErg,t=myT(),genug=E.art==='genug',b1=transferBudget(t),z=meinZg(),zn=z&&z.ntNeu?meineZiele().find(x=>x.k===z.ntNeu):null; /* getauschtes Nebenziel bleibt sichtbar (Test 6) */
   const satz=genug?`Genug verhandelt. Es gilt ${targetText(t.lg,S.target)}.`:`Abgemacht: ${targetText(t.lg,S.target)}. Auf gute Zusammenarbeit!`;
   return`<div class="card zg zg-ende"><div class="zg-tisch">${aufgehenBild('vorstand',genug?-0.7:Math.max(0.5,E.laune||0))}<div><small>Präsident ${esc(praesidentName(t))}</small><p class="zg-sagt">${genug?'😤':'🤝'} „${esc(satz)}“</p>
-    ${zn?`<p class="zg-folge">Neues Nebenziel: ${esc(nebenzielName(zn))}</p>`:''}${b1!==E.b0||E.tv?`<p class="zg-folge">${b1!==E.b0?`Transferbudget ${fmt(E.b0)} → <b>${fmt(b1)}</b>`:''}${b1!==E.b0&&E.tv?' · ':''}${E.tv>0?'Vertrauen ▲':E.tv<0?'Vertrauen ▼':''}</p>`:''}</div></div>
+    ${zn?`<p class="zg-folge">Neues Nebenziel: ${esc(nebenzielName(zn))}</p>`:''}${z&&z.zs?meineZiele().filter(x=>x.zusatz).map(x=>`<p class="zg-folge">Zusatzziel: ${esc(nebenzielName(x))}</p>`).join(''):''}${b1!==E.b0||E.tv?`<p class="zg-folge">${b1!==E.b0?`Transferbudget ${fmt(E.b0)} → <b>${fmt(b1)}</b>`:''}${b1!==E.b0&&E.tv?' · ':''}${E.tv>0?'Vertrauen ▲':E.tv<0?'Vertrauen ▼':''}</p>`:''}</div></div>
     <div class="zg-antw"><button type="button" class="go" id="ev-ok" onclick="zgErgebnisWeg()">Weiter ▶</button></div></div>`;}
 function zgErgebnisWeg(){const erst=S.zgErg&&S.zgErg.erst;delete S.zgErg;save();closeOv();render();if(erst&&typeof tourStarten==='function'&&!S.tour)tourStarten();} /* nach dem ersten Gespräch beginnt die Tour von selbst (W5i5, N120) */
 // Nebenziel tauschen (U12p): je Nebenziel ein Knopf, solange noch nicht getauscht und ein anderes möglich ist; ohne Prozente (Leitlinie 12)
 function nebenzielTauschText(){const z=meinZg(),l=meineZiele();if(!z||!l.length)return'';const m=nebenzieleMoeglich(),geht=!z.nt&&m.moegl.some(k=>!l.some(x=>x.k===k));
   // Nebenziel erklärt (K35h W5i2, N116): was der Vorstand außer dem Platz erwartet; einmal darf man um ein anderes bitten. Ob er zustimmt, weiß man vorher nicht, deshalb kein Hinweis darauf (N117)
-  return`<div class="zg-neben"><b>Außerdem erwartet der Vorstand:</b><ul>${l.map((x,i)=>`<li><span>${esc(nebenzielName(x))}${z.ntNeu===x.k?' <em class="zg-neu">neu</em>':''}<small>${esc(nebenzielErkl(x))}</small></span>${geht?`<button type="button" onclick="nebenzielTauschen(${i})" title="Du bittest ihn, dieses Ziel gegen ein anderes zu tauschen. Das geht einmal je Gespräch.">Um ein anderes bitten</button>`:''}</li>`).join('')}</ul></div>`;}
+  return`<div class="zg-neben"><b>Außerdem erwartet der Vorstand:</b><ul>${l.map((x,i)=>`<li><span>${esc(nebenzielName(x))}${z.ntNeu===x.k?' <em class="zg-neu">neu</em>':''}<small>${esc(nebenzielErkl(x))}</small></span>${geht?`<button type="button" onclick="nebenzielTauschen(${i})" title="Du bittest ihn, dieses Ziel gegen ein anderes zu tauschen. Das geht einmal je Gespräch.">Um ein anderes bitten</button>`:''}</li>`).join('')}${z.zsT&&!z.fertig?zgZusatzListe(z).map(x=>`<li><span>${esc(nebenzielName(x))} <em class="zg-neu">Zusatz</em><small>${esc(nebenzielErkl(x))}</small></span></li>`).join(''):''}</ul></div>`;}
 // ---------- Zwischenbilanz im Winter (K28 §4 Nr. 3, U12f, Bereich zielgespraech) ----------
 // S.zb = {s Saison, tid Verein, sp eigene Ligaspiele bei der Bilanz, pos Platz, art 'hoch' | 'antrag' | 'fest', fertig}. Einmal je Saison und Verein, ohne Zufall (außer beim Antrag).
 // Wöchentlich (ablauf.js): ab der Hälfte deiner Ligaspiele

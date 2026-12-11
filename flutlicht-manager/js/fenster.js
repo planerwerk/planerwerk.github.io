@@ -185,8 +185,16 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
       ${frei('umschulung')?kartenWahl('Umschulung','um',[['','keine',!p.um,'Keine Umschulung'],...Object.keys(RP.positionsNamen).filter(x=>p.um===x||!umschulungGrund(p,x)).map(x=>[x,x,p.um===x,`${RP.positionsNamen[x]}: jetzt ${Math.round(eignung(p,x)*100)} %, bis ${umschulungMax(p,x)} %`])],v=>`setUmschulung(${id},'${v}')`)+`
       <p class="dim">${esc(umschulungHinweis(p))}</p>`:''}
       <div class="pk-chips">${p.ls?`<span class="pk-chip good" title="Er lernt gerade ${esc(RPm[p.ls.k].name)}.">lernt ${esc(RPm[p.ls.k].name)} ${Math.round(p.ls.f)} %</span>`:''}<span class="pk-chip" title="So viele Spieler deines Vereins lernen gleichzeitig etwas, mehr Plätze gibt es mit besseren Trainern.">Einzeltraining ${squad(S.my).filter(x=>x.ls).length}/${lernPlaetze(S.my)}</span></div>`:''}</div>`;
+  if(inline){ /* In der Kader-Ansicht als Untermenü statt einer langen Spalte (Test 6, 11.12.2026: „sonst lieber ein Untermenü“, vorher 1300 px zu scrollen) */
+    const teile=[['ueber','Überblick',`<div class="grid pk-oben">${werte}</div>`],['profil','Profil',`<div class="grid">${profil}</div>`],['stimmung','Stimmung',mine?`<div class="grid">${stimmungKarte(p)}</div>`:''],
+      ...(()=>{const i=mine?act.search(/<div class="card[^"]*"><h3>Vertrag/):-1; /* eigener Spieler: Wechsel (Transferliste, Interesse) und Vertrag getrennt, das Vertragsformular ist lang */
+        return i>0?[['wechsel','Wechsel',`<div class="grid">${act.slice(0,i)}</div>`],['vertrag','Vertrag',`<div class="grid">${act.slice(i)}</div>`]]:[['vertrag',mine?'Vertrag':'Wechsel',act?`<div class="grid">${act}</div>`:'']];})(),['stat','Statistik',`<div class="grid">${leistungKarte(p,aus)}${statKarte(p)}</div>`]].filter(x=>x[2]);
+    const an=teile.find(x=>x[0]===PK_TEIL.t)||teile[0];
+    return`${spielerKopf(p,mine,aus,t,v,jung,inline)}<div class="pk-teile wahlreihe" role="group" aria-label="Teil der Spielerkarte">${teile.map(([k,n])=>`<button type="button" aria-pressed="${k===an[0]}" data-f="pk-${k}" onclick="pkTeil('${k}')">${n}</button>`).join('')}</div>${an[2]}`;}
   return`${spielerKopf(p,mine,aus,t,v,jung,inline)}
-  <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
+  <div class="grid pk-oben">${leistungKarte(p,aus)}${werte}</div><div class="grid">${profil}${mine?stimmungKarte(p):''}${act}${statKarte(p)}</div>`;}
+const PK_TEIL={t:'ueber'}; // gewählter Teil der Spielerkarte in der Kader-Ansicht, bleibt beim Wechsel des Spielers
+function pkTeil(k){PK_TEIL.t=k;render();const b=typeof document!=='undefined'&&document.querySelector&&document.querySelector(`[data-f="pk-${k}"]`);if(b)b.focus();} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
 function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.karriereEnde){karriereAbschluss(true);return;} /* Karriere beendet: „Weiter“ zeigt den Abschluss, nicht wieder Saisonbilanz und Jobangebote (Lauf 40, T40.1, W5g1) */
