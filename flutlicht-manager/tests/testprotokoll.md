@@ -59,7 +59,8 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - **Messung Punkte und Tore** (tests/sim.js, Seeds 1 und 2 × 3 Saisons): Erster der Liga im Schnitt 2,07 / 2,07 / 2,12 Punkte und 1,97 / 1,93 / 2,01 Tore je Spiel in Liga 1 / 2 / 3. Daraus `RV.zielgespraech.zusatz` (GESCHÄTZT, Kalibrierung später).
 - **Messung Scrollen** (eigene Probe, 1280 × 860, Frankfurt, ohne Lernstufen, Februar): keine Ansicht scrollt als Ganzes. Spalten vorher → nachher: Spielerkarte 1299 → 0 bis 110 (Vertrag bei auslaufendem Vertrag 435), Zweite 1479 → 95, Statistik links 1070 → 0, Wer was macht 463 → 18. Listen unverändert (Post 4450, Transfermarkt 1550, Kader 451, Spielplan 619).
 - **Browser Zielgespräch** (Bayern): „mehr“ → Pokal Viertelfinale (92,8 → 102,1 Mio), „mehr“ → 71 Punkte (111,4 Mio), danach kein „mehr“ mehr. Ergebniskarte nennt beide Zusatzziele.
-- **Nicht gelaufen:** `ui-zwei-saisons` (läuft nach dem Commit), volle Reihe.
+- **Nachtrag `ui-zwei-saisons`** (auf 8e66199): 1 Fund, T49.1: Die Zweite öffnete mit „Stärke“, der Test erwartet die Budget-Stufen sofort. Behoben: Untermenü beginnt mit „Budget“. Dazu Vertragsformular in der Kader-Ansicht zweispaltig (435 → 339 px). Danach `ansichten-rauch`, `ui-zugang`, `zweite` grün; `ui-zwei-saisons` läuft erneut.
+- **Nicht gelaufen:** volle Reihe.
 
 
 ## Lauf 48, 11.12.2026: Test 6 des Nutzers, Zielgespräch und Lizenzfenster (Claude)

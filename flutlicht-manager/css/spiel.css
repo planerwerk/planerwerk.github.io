@@ -1486,3 +1486,6 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .kd-karte .pk-verein{gap:8px;margin-top:2px}.kd-karte .pk-verein>div{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:0}
 .kd-karte .pk-verein b{font-size:15px}.kd-karte .pk-mw{font-size:18px!important}.kd-karte .pk-verein .wp,.kd-karte .pk-verein svg{width:28px;height:28px}
 .kd-karte .pkopf h2{font-size:22px}.kd-karte .pk-chips{margin-top:2px}
+/* Vertragsformular in der Kader-Ansicht zweispaltig (Test 6: wenig scrollen) */
+.kd-karte .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:6px;align-items:start}.kd-karte .form>*:not(label){grid-column:1/-1}
+.kd-karte .form .wahl-zahl{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}.kd-karte .form .wahl-zahl input{flex:1 1 auto;min-width:0;width:auto}
