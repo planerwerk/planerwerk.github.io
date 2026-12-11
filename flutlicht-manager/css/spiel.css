@@ -697,6 +697,11 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .zg-neben ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .zg-neben li{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .zg-ende .zg-sagt{margin-bottom:4px}
+/* Test 6: deine Antwort als eigene Zeile, Nebenziele mit kurzer Erklärung */
+.zg-du{margin:0 0 6px;padding:6px 10px;border-radius:10px;background:var(--panel2,rgba(127,127,127,.12));font-size:15px;justify-self:end}
+.zg-du small{display:block;color:var(--mist);font-weight:700}
+.zg-neben li>span small{display:block;color:var(--mist);font-size:13px;font-weight:400;margin-top:2px}
+.zg-neu{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;background:var(--good);color:#fff;margin-left:4px}
 .ev-dlg[data-ev="zielgespraech"]:has(.zg-ende) #ev-spaeter{display:none}
 .zg-erg{text-align:center}
 .tg-gebot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px;font-weight:800}
@@ -1467,3 +1472,10 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* Windows-Kontrastmodus: Gewähltes und Markiertes zeigt sich sonst nur über die Hintergrundfarbe, die Windows überschreibt. Hier ein Rahmen in der Systemfarbe (10.12.2026) */
 @media (forced-colors:active){[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]{outline:3px solid Highlight;outline-offset:1px}tr.me>td{border-top:2px solid Highlight;border-bottom:2px solid Highlight}tr.click:focus-visible,.erkl-i:focus-visible{outline:3px solid Highlight}.lz-i.ok{outline:2px solid Highlight}}
+
+/* Test 6 (11.12.2026): Live-Aufgaben ohne „Hingehen“, Lizenzverlauf, „Wer was macht“ kompakt im eigenen Fenster */
+.qs-wie{font-size:13px;color:var(--mist);line-height:1.3}
+.lz-verlauf{margin:8px 0 0;font-size:13px}
+#lz-werwas .lz-grs h4{margin:8px 0 2px}#lz-werwas .lz-grs td{padding:3px 6px;font-size:14px}#lz-werwas .lz-grs td button{padding:2px 8px;font-size:13px}
+@media (min-width:700px){#lz-werwas .lz-grs{columns:2 300px;column-gap:16px}#lz-werwas .lz-grs>h4{break-after:avoid}#lz-werwas .lz-grs tr{break-inside:avoid}}
+.lz-chips{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px}.lz-chips li{font-size:13px;padding:2px 8px;border-radius:10px;border:1px solid var(--rule);break-inside:avoid}.lz-chips small{color:var(--mist)}

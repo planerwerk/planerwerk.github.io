@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 48, 11.12.2026: Test 6 des Nutzers, Zielgespräch und Lizenzfenster (Claude)
+
+- **Stand:** Korrekturen zu Test 6 (konzepte/K35k-test6.md, W5k1–W5k5) auf 685b6b3.
+- **Ergebnis:** `vorstand`, `code`, `lizenz` grün. Browser: `ui-lernstufen` grün (Prüfung neu: Abschalten fragt vorher nach), `ansichten-rauch` 188 Prüfungen ohne Problem, `ui-zugang` mit axe ohne Problem. Keine Seitenfehler.
+- **Angepasste Prüfungen:** `tests/vorstand.js` erwartet den neuen Namen „Gehälter: …“ statt „Kader: …“. `tests/ui-lernstufen.js` klickt nach „Lernstufen abschalten“ auf „Ja, abschalten“.
+- **Eigene Proben** (1280×800, VfL Wolfsburg, 2. Liga): „zu viel“ → Platz 3 („Für Transfers gibt es dann weniger: 30,3 Mio € statt 35,7 Mio €“), „mehr“ zurück auf Platz 2: „Für Transfers bleibt es bei 35,7 Mio €“ (vorher: „Dafür gebe ich mehr Geld frei“, T48.1, behoben). Tausch des Nebenziels mit ganzen Sätzen, „neu“ in der Liste und in der Ergebniskarte. Lizenzfenster: „Hingehen“ nur bei zwei von vier Aufgaben, die Live-Aufgaben mit Satz. „Wer was macht“ als eigenes Fenster: 788 px statt 1450 px hoch. axe auf Lizenz, Wer was macht, Abfrage und Zielgespräch: 0 Verstöße.
+- **Nicht gelaufen:** volle Reihe aller Node- und Browser-Tests. Geändert sind nur Texte, Oberfläche und der Ablauf des Zielgesprächs, die Rechnung des Budgets ist unverändert.
+
+
 ## Lauf 47, 10.12.2026 abends: K44 Stärken und Schwächen, popolupo-alpha 9621916 (Claude)
 
 - **Stand:** 41d7cb2 = K44 §4.4 Stärken und Schwächen des Gegners (80ded3b, neue Prüfungen in `tests/gegnerinfo.js` Teil 5) plus popolupo-alpha bis 9621916 (Prüfung IY, Medien mit Interview-Karte). Ohne Konflikt zusammengeführt. Danach nur noch CSS und ein Rollentext (2033561, Gegner-Bericht auf dem Handy einspaltig).

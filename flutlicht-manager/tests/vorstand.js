@@ -82,7 +82,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   /* Prüfung FR2: direkt über nebenzieleMoeglich und nebenzielObjekt, nicht über die Auslosung */
   const m=mg(),moeglich=m.moegl.includes('zuschauer')&&m.moegl.includes('kader')&&ev('nebenzielObjekt')('zuschauer',m).min===Math.round(10000*N.zuschauerHalten/100)*100;
   const zu={k:'zuschauer',min:9500};S.att=[9000*(N.zuschauerAb-1),N.zuschauerAb-1];const z0=st(zu,false);S.att=[9000*N.zuschauerAb,N.zuschauerAb];const z1=st(zu,false),z2=st(zu,true);S.att=[9600*4,4];const z3=st(zu,true);
-  const nz=F.nebenzielName(zu),name=(nz.includes('9.500')||nz.includes('9,500'))&&F.nebenzielName(ka).startsWith('Kader');
+  const nz=F.nebenzielName(zu),name=(nz.includes('9.500')||nz.includes('9,500'))&&F.nebenzielName(ka).startsWith('Gehälter');
   pruef(k0&&k1&&ohne&&mit&&andereLiga&&teil&&moeglich&&z0==='offen'&&z1==='gefaehrdet'&&z2==='verfehlt'&&z3==='erfuellt'&&name,'Nebenziele Kader und Zuschauer: Gehaltsrahmen zum Saisonende, Zuschauer nach der Vorsaison',
     `Kader im Rahmen ${k0}, darüber ${k1}, Vorsaison ohne/mit/andere Liga/Teilsaison ${ohne}/${mit}/${andereLiga}/${teil}, gesetzt ${moeglich}, Zuschauer ${[z0,z1,z2,z3].join(', ')}, Namen ${name}`);}
 
