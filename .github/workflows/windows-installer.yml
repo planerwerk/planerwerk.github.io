@@ -1,6 +1,8 @@
 # Windows-Installer für den Flutlicht Manager (Electron, Ordner flutlicht-manager/desktop).
 # Läuft auf einem Windows-Rechner von GitHub, sobald sich etwas an der App-Hülle oder am Spiel ändert (auf claude/eager-tesla-glelt2 und mitarbeit/popolupo-alpha),
-# oder von Hand. Ergebnis: Flutlicht-Manager-Setup-<Version>.exe als Artefakt des Laufs (Actions → Lauf → Artifacts), 30 Tage aufbewahrt.
+# oder von Hand. Ergebnis: Flutlicht-Manager-Setup-<Version>.exe als Artefakt des Laufs (Actions → Lauf → Artifacts), 7 Tage aufbewahrt.
+# Auf claude/eager-tesla-glelt2 zusätzlich als öffentliche Veröffentlichung (Release), ohne Anmeldung herunterladbar (12.12.2026):
+# https://github.com/planerwerk/planerwerk.github.io/releases/latest – es bleiben die letzten 3 Fassungen stehen.
 # Ohne Code-Signatur: Windows zeigt beim ersten Start „Der Computer wurde durch Windows geschützt“ → „Weitere Informationen“ → „Trotzdem ausführen“.
 name: Windows-Installer
 on:
@@ -62,3 +64,31 @@ jobs:
           path: flutlicht-manager/desktop/dist/*.exe
           if-no-files-found: error
           retention-days: 7
+  # Öffentliche Download-Seite (12.12.2026): Artefakte brauchen eine GitHub-Anmeldung, Releases eines öffentlichen Repositorys nicht.
+  # Eigener Job mit Schreibrecht, damit der Bau oben (npm ci) weiter nur lesen darf (Prüfung GL11). Hier läuft kein fremdes Paket.
+  veroeffentlichen:
+    needs: installer
+    if: github.ref == 'refs/heads/claude/eager-tesla-glelt2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Flutlicht-Manager-Windows-Installer
+          path: dist
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: 0.2.${{ github.run_number }}
+        run: |
+          gh release create "installer-$VERSION" dist/*.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Flutlicht Manager $VERSION" --latest \
+            --notes "Windows-Installer, Stand ${GITHUB_SHA::7}. Herunterladen: unten unter Assets die Datei Flutlicht-Manager-Setup-$VERSION.exe. Ohne Code-Signatur: Windows zeigt beim ersten Start „Der Computer wurde durch Windows geschützt“ → „Weitere Informationen“ → „Trotzdem ausführen“."
+      - name: Alte Fassungen aufräumen (die letzten 3 bleiben)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("installer-")) | .tag_name' \
+            | tail -n +4 | while read -r t; do gh release delete "$t" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes; done
