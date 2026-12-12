@@ -257,7 +257,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-tab th{color:var(--mist);font-weight:600;font-size:12px;text-align:left;padding:2px 6px}
 .k-tab td{padding:4px 6px}
 /* Ligatabelle auf einen Blick: bei niedrigem Fenster engere Zeilen, damit 18 Vereine ohne Scrollen passen (6.12.2026, popolupo) */
-@media (max-height:860px){.lg-tab td{padding:1px 6px;font-size:13px}.lg-tab th{padding:3px 6px}}
+@media (max-height:1000px){.lg-tab td{padding:1px 6px;font-size:13px}.lg-tab th{padding:3px 6px}}
 @media (max-height:780px){.lg-tab td{padding:0 6px;line-height:1.3}} /* 3. Liga mit 20 Vereinen bei 1280×720 ohne Scrollen (9.12.2026, vorher 57 px zu hoch) */
 .k-tab .num{text-align:right}
 .kachel .news{max-height:none}

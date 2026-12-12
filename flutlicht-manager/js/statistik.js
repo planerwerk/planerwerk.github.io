@@ -209,10 +209,10 @@ function stAnsichtEhrungen(st){const lg=STLG||myT().lg,A=st.arch.slice().reverse
       <p><b>Torschützenkönig:</b> ${x.ts.length?x.ts.map(e=>`${stLink(e)}, ${e[3]} Tore`).join(' und '):'–'}</p><p><b>Spieler der Saison:</b> ${stLink(x.sp)}</p><p><b>Talent der Saison:</b> ${stLink(x.ta)}</p>
       <p><b>Trainer der Saison:</b> ${tr}</p><p><b>Elf des Jahres (4-3-3):</b><br>${elf.join('<br>')||'–'}</p></div>`;}).join('')}</div>`;}
 function stAnsichtRekorde(st){const zeile=(k,r,f)=>`<tr><td>${k}</td><td>${r?f(r):'<span class="dim">noch keiner</span>'}</td></tr>`,wann=r=>` <span class="dim">${esc(r.wann||'')}${r.echt?' · echter Rekord':''}</span>`;
-  const liga=lg=>{const R0=rekLiga(lg);return`<div class="card"><h3>${ligaName(lg)}</h3><table><tbody>${zeile('Höchster Sieg',R0.sieg,r=>`<b>${r.hg}:${r.ag}</b> ${esc(r.txt)}${wann(r)}`)}
+  const liga=lg=>{const R0=rekLiga(lg);return`<div class="card"><h3>${ligaName(lg)}</h3><table class="fliess"><tbody>${zeile('Höchster Sieg',R0.sieg,r=>`<b>${r.hg}:${r.ag}</b> ${esc(r.txt)}${wann(r)}`)}
     ${zeile('Meiste Tore einer Saison',R0.tore,r=>`<b>${r.n}</b> ${esc(r.txt)}${wann(r)}`)}${zeile('Längste Serie ohne Niederlage',R0.serie,r=>`<b>${r.n} Spiele</b> ${esc(r.txt)}${wann(r)}`)}</tbody></table>
     ${lg===1?'<p class="dim">Startwerte sind die echten Bundesliga-Rekorde.</p>':RSTAT.rekord.allzeit[lg]?`<p class="dim">Startwerte sind die echten Rekorde der ${ligaName(lg)}.</p>`:'<p class="dim">Rekorde seit Spielbeginn.</p>'}</div>`;};
-  const v=Object.entries(st.rek.v).map(([tid,r])=>`<div class="card"><h3>Vereinsrekorde ${esc(stVerein(+tid))}</h3><table><tbody>${zeile('Zuschauer',r.zus,x=>`<b>${de(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}
+  const v=Object.entries(st.rek.v).map(([tid,r])=>`<div class="card"><h3>Vereinsrekorde ${esc(stVerein(+tid))}</h3><table class="fliess"><tbody>${zeile('Zuschauer',r.zus,x=>`<b>${de(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}
     ${zeile('Höchster Sieg',r.sieg,x=>`<b>${x.hg}:${x.ag}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Zugang',r.zu,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Abgang',r.ab,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}</tbody></table>
     <p class="dim">Seit Spielbeginn, nur in deiner Zeit als ${trainerIn('Trainer')}.</p></div>`).join('');
   const w=rekWelt().transfer;
