@@ -28,6 +28,13 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 | N183 | Beim Wechsel fehlt ein „Sicher?“. | W5k11 |
 | N184 | Es fangen keine Freundschaftsspiele an. Bug? | offen (Antwort) |
 | N185 | Zuhause sieht schlimm aus, die Menüs sind mäh, da muss noch viel passieren. | offen (Konzept) |
+| N186 | Ausrichtung Offensiv mehrmals angeklickt: derselbe Hinweis kommt mehrmals. | W5k12 |
+| N187 | In der Halbzeit konnte man nichts machen. Die Halbzeit kommt nicht nach vorn, wenn man im Reiter Wechsel ist. | W5k13 |
+| N188 | Tests, die wenigstens die Grundbedienung und alle Funktionen prüfen. | W5k14 |
+| N189 | Der Stadionausbau sieht komisch aus. | W5k15 |
+| N190 | Level-up ging, obwohl bei allen Aufgaben „erledigt“ stand, aber trotzdem nur 2/4. | W5k16 |
+| N191 | Viel zu viele Nachrichten. | W5k17 |
+| N192 | Untermenü für Testspiele. | W5k18 |
 
 ## 2. Pakete (alle Claude, 11.12.2026)
 
@@ -44,6 +51,14 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 - **W5k10 Torjubel ohne Rauschen (N182), erledigt.** Bei einem eigenen Tor liefen drei Klänge übereinander: ein erzeugtes Rauschen (2,6 s, Bandpass 900 Hz), das hochgedrehte Stadionrauschen und die Fan-Aufnahme aus dem Klang-Paket. Gibt es die Aufnahme, läuft jetzt nur sie, etwas lauter (`REGELN.klang.datei.torMal` 1,6). Das Rauschen bleibt nur als Ersatz ohne Aufnahme. Ob die Aufnahme selbst gut klingt, muss der Nutzer hören.
 - **W5k11 Wechsel mit Rückfrage (N183), erledigt.** Im Live-Spiel steht nach Spieler vom Platz und von der Bank (Reihenfolge egal) „X kommt für Y. Sicher?“ mit „Wechseln“ (Fokus) und „Abbrechen“. Erst dann gilt der Wechsel. Der Vorschlag bei Verletzung oder Rot bleibt ein Klick, weil der Knopf beide Namen nennt.
   Bleibt: reine Listen scrollen in ihrem Kasten (Post, Transfermarkt, Kader, Spielplan, Jugendkader, Bank in der Aufstellung). Das Vertragsformular in der Kader-Ansicht ist seit Lauf 49 zweispaltig (Gehalt und Handgeld nebeneinander, 435 → 339 px), das Spielerfenster (aus Transfers, Suche) ist noch etwa 330 px zu lang. Dort prüft der große Browser-Test viele Knöpfe, ein Untermenü kommt mit dem nächsten Schritt.
+
+- **W5k12 Taktik nur einmal geplant (N186), erledigt.** Im Live-Spiel legte jeder Klick auf dieselbe Ausrichtung, denselben Stil, dieselbe Formation oder denselben Einsatz eine weitere geplante Umstellung an („Ausrichtung → Offensiv ab 23′“ dreimal). Jetzt bleibt es bei einer. In der Aufstellung außerhalb des Spiels gab es den Fehler nicht.
+- **W5k13 Halbzeit kommt nach vorn (N187), erledigt.** Die Kabine stand nur im Reiter Spiel. Wer in Wechsel oder Taktik war, sah sie nicht. Halbzeit, Verlängerung und Elfmeterschießen holen jetzt den Reiter Spiel nach vorn und schließen eine offene Wechselwahl. Ansprache und Wechsel gehen dann wie gewohnt.
+- **W5k14 Bedien-Test (N188), erledigt.** `tests/ui-bedienung.js` spielt wie ein Mensch: neues Spiel über den Einstieg, alle 22 Ansichten, gut 300 Knöpfe je einmal gedrückt, jedes Fenster muss einen Ausweg haben. Dazu Taktik dreimal, Live-Spiel mit Halbzeit aus dem Reiter Wechsel, Ansprache, Wechsel mit „Sicher?“, Abpfiff, Post und Lizenzfenster. Der erste Lauf fand drei Fehler (Kalender und Rekorde liefen quer über, die Tabelle rollte bei 1280 × 900), alle behoben.
+- **W5k15 Stadionausbau aufgeräumt (N189), erledigt.** Die Kurven im Stadionbild ragten unten über den Rasen hinaus, jetzt schließen sie bündig. Ausbauten mit mehr als sechs Stufen (VIP-Logen: zwölf) zeigen „Stufe x von y“ statt einer Punktreihe, die über die Karte lief.
+- **W5k16 Lizenz: was noch fehlt (N190), erledigt.** Die „2 / 4“ im Lizenzfenster sind die Pflichtspiele, nicht die Aufgaben. Für die C-Lizenz braucht es 3 von 4 Aufgaben und 4 Pflichtspiele. In der Simulation kam der Aufstieg genau mit dem 4. Pflichtspiel, ein zu früher Aufstieg war nicht nachzustellen. Neu steht nach erledigten Aufgaben im Fenster: „Aufgaben geschafft. Jetzt fehlen nur noch 2 Pflichtspiele, dann kommt die C-Lizenz.“
+- **W5k17 Weniger Post (N191), erledigt.** Gerüchte, Interviews, der Co-Trainer bei der Pressekonferenz und Hinweise, die nur auf eine Entscheidung in der Post verweisen, stehen nur noch unter Medien. Gemessen in der Simulation über eine halbe Saison: 363 statt 475 Einträge mit Lernstufen (minus 24 %), etwa 15 statt 20 je Woche. Bleibt: Wochenbericht, Verletzungen, eigene Ergebnisse, Gerüchte über eigene Spieler.
+- **W5k18 Untermenü Testspiele (N192), erledigt.** Im Training stehen rechts Testspiele, Trainingslager und Sommerpause als Unterreiter statt untereinander (die Spalte lief 133 px über). Die Kachel Testspiele öffnet gleich den Unterreiter Testspiele.
 
 ## 3. Offen
 
