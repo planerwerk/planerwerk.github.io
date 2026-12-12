@@ -38,10 +38,17 @@ const squad=tid=>S.pl.filter(p=>p.team===tid);
 const tn=id=>id>=AV0?avVon(id).name:id>=1000?S.am[id-1000].name:S.teams[id].name; // ab 2000 Auslandsvereine (js/ausland.js), ab 1000 Amateure
 const last=n=>n.split(' ').slice(-1)[0];
 // Wechsel anderer Vereine (c 'tr', „Wechsel perfekt: …“) landen in einer Sammelnachricht „Neues vom Transfermarkt“, bis du die Post öffnest (Test 5 N154).
+// Weniger Post (Test 7 N191, 12.12.2026): Gerüchte über fremde Spieler, Interviews fremder Spieler und Pressekonferenzen des Co-Trainers stehen nur unter Medien
+// (Zeitung, Gerüchteküche), nicht in der Post (m:1). Gerüchte über deine Spieler (Art tr) und Interviews deiner Spieler (gut/schlecht) bleiben in der Post.
+const NUR_MEDIEN=[/^Gerüchteküche, /,/^Interview: /,/^Pressekonferenz[^:]*: Der Co-Trainer geht hin/];
+// Ankündigungen, deren Entscheidung ohnehin oben in der Post unter „Offen“ steht, nicht noch einmal als Nachricht (N191)
+const POST_DOPPELT=[/Deine Entscheidung steht in der Post\.$/,/^Pressekonferenz (heute|morgen): .*In der Post hingehen/];
+const nurMedien=(t,c)=>(!c&&NUR_MEDIEN.some(r=>r.test(t)))||POST_DOPPELT.some(r=>r.test(t));
+const postNews=n=>!n.weg&&!n.m;
 function news(t,c=''){if(c==='tr'&&/^Wechsel perfekt: /.test(t)){const z=t.replace(/^Wechsel perfekt: /,''),b=S.news.find(n=>!n.weg&&n.l&&(n.z||0)>(S.postGesehen||0));
     if(b){b.l.unshift(z);b.w=datumKurz(S.tag);b.t=`Neues vom Transfermarkt: ${b.l.length} Wechsel`;S.news.splice(S.news.indexOf(b),1);S.news.unshift(b);return;}
     S.newsZ=(S.newsZ||0)+1;S.news.unshift({t:'Neues vom Transfermarkt: 1 Wechsel',c,w:datumKurz(S.tag),l:[z],z:S.newsZ});if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;return;}
-  S.news.unshift({t,c,w:datumKurz(S.tag)});S.newsZ=(S.newsZ||0)+1; /* Zähler für ungelesene Post (Kachelwand, Prüfung HK11) */if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;}
+  S.news.unshift(nurMedien(t,c)?{t,c,w:datumKurz(S.tag),m:1}:{t,c,w:datumKurz(S.tag)});S.newsZ=(S.newsZ||0)+1; /* Zähler für ungelesene Post (Kachelwand, Prüfung HK11) */if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;}
 function money(k,v){myT().cash+=v;S.fin[k]=(S.fin[k]||0)+v;}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;toast.neu=1;setTimeout(()=>toast.neu=0,0); /* neu im selben Klick: ov() lässt ihn stehen (Prüfung HH2) */clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,Math.min(7000,Math.max(3200,1000+50*String(m).length)));} /* Lesezeit nach Länge: 60 Zeichen 4 s, ab 120 Zeichen 7 s (10.12.2026) */
 // Speichern im Browser. Scheitert es (meist: Speicher voll), sagt das Spiel es einmal im Posteingang, statt still nicht mehr zu speichern (T2.5).

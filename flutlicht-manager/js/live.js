@@ -52,13 +52,14 @@ function liveHalten(){const L=LIVE;if(!L||!L.weiterT)return;clearTimeout(L.weite
 function liveStart(){const L=LIVE;if(!L||L.lauf||L.ende)return;L.lauf=true;L.ereignis=null;L.timer=setInterval(liveTick,RL.tempo[liveEinst().tempo]||1000);liveSteuer();}
 function liveStop(){const L=LIVE;if(!L)return;L.lauf=false;clearInterval(L.timer);L.timer=null;if(L.weiterT){clearTimeout(L.weiterT);L.weiterT=null;}liveSichern();liveSteuer();}
 // Eine Minute weiter, danach prüfen, ob angehalten wird
+// Halbzeit, Verlängerung und Elfmeterschießen holen den Reiter Spiel nach vorn, sonst stand man im Reiter Wechsel ohne Kabine (Test 7 N188)
 function liveTick(){const L=LIVE;if(!L)return;const G=L.G;if(G.ende){liveAbpfiff();return;}
   G.minute();const halt=liveHalte();liveRender();
   if(G.ende){liveAbpfiff();return;}
   if((G.m%10===0||L.sichernOffen)&&!G.elf){if(Date.now()-(L.gesichert||0)>=10000){liveSichern();L.sichernOffen=false;}else L.sichernOffen=true;} /* sonst ging bei normalem Tempo jedes zweite Sichern verloren (Prüfung HW7) */ /* bei „sehr schnell“ höchstens alle zehn Sekunden, save() schreibt in der Windows-App die ganze Datei (Prüfung HV6) */
   const p=G.pause();
-  if(p==='elfmeter'){liveStop();L.meldung='Auch nach 120 Minuten unentschieden: Elfmeterschießen! Lege die Reihenfolge deiner Schützen fest.';liveRender();return;}if(p==='halbzeit'&&!L.hz){L.hz=true;liveStop();L.meldung='Halbzeit. Ansprache, Wechsel und Umstellungen sind jetzt möglich.';if(liveTribuene())liveCoAnsprache();liveRender();return;}
-  if(p==='verlaengerung'&&!L.verl){L.verl=true;liveStop();L.meldung='Unentschieden nach 90 Minuten: Es gibt Verlängerung. In der Verlängerung ist ein weiterer Wechsel erlaubt.';liveRender();return;}
+  if(p==='elfmeter'){liveStop();L.tab='spiel';L.ereignis=null;L.meldung='Auch nach 120 Minuten unentschieden: Elfmeterschießen! Lege die Reihenfolge deiner Schützen fest.';liveRender();return;}if(p==='halbzeit'&&!L.hz){L.hz=true;liveStop();L.tab='spiel';L.ereignis=null;L.wPlan=null;L.raus=null;L.reinWahl=null;L.meldung='Halbzeit. Ansprache, Wechsel und Umstellungen sind jetzt möglich.';if(liveTribuene())liveCoAnsprache();liveRender();return;}
+  if(p==='verlaengerung'&&!L.verl){L.verl=true;liveStop();L.tab='spiel';L.ereignis=null;L.meldung='Unentschieden nach 90 Minuten: Es gibt Verlängerung. In der Verlängerung ist ein weiterer Wechsel erlaubt.';liveRender();return;}
   if(halt){L.meldung=halt;if(L.haltArt==='frische'){liveRender();return;} /* müde: nur Hinweis, der Spieler blinkt (N76) */
     if(LV_KARTE.includes(L.haltArt)&&L.haltEv){liveStop();L.ereignis=L.haltEv;L.meldung='';liveRender();return;} /* Tor, Rot, Verletzung, Elfmeter: Karte mit Grund und Vorschlag, wartet auf „Weiter“ (Test 5 N163) */
     liveStop();liveRender();if(L.haltArt!=='verletzung'){L.weiterT=setTimeout(()=>{L.weiterT=null;if(LIVE===L&&!L.lauf&&!L.ende)liveStart();},RL.weiterNach||3000);liveSteuer();}}} /* kurz zeigen, dann allein weiter (K35d N75) */
@@ -78,7 +79,7 @@ function gelbRotGefahr(G,s,id){const x=G.Ss[s].xp.find(y=>y.p.id===id);if(!x)ret
 // Vorspulen: der Co-Trainer übernimmt bis zur Halbzeit oder bis zum Ende
 function liveSpulen(bis){const L=LIVE;if(!L||L.ende)return;if(bis==='ende')L.vorgespult=1;liveStop();const G=L.G,alt=G.auto[L.s],m0=G.m,k0=G.elf?G.elf.k:null;G.auto[L.s]=true;
   while(!G.ende&&!(bis==='hz'&&G.m>=45)){G.minute();}
-  G.auto[L.s]=alt;if(S.live){S.live.eing.push({m:m0,k:k0,a:'spulen',x:[G.m]});}L.evN=G.ev.length;L.anlass=null;if(bis==='hz'&&G.m===45){L.hz=true;L.meldung='Halbzeit. Der Co-Trainer hat bis hierher entschieden.';if(liveTribuene())liveCoAnsprache();}
+  G.auto[L.s]=alt;if(S.live){S.live.eing.push({m:m0,k:k0,a:'spulen',x:[G.m]});}L.evN=G.ev.length;L.anlass=null;if(bis==='hz'&&G.m===45){L.hz=true;L.tab='spiel';L.ereignis=null;L.meldung='Halbzeit. Der Co-Trainer hat bis hierher entschieden.';if(liveTribuene())liveCoAnsprache();}
   liveSichern();liveRender();if(G.ende)liveAbpfiff();}
 function liveBisEnde(){liveSpulen('ende');}
 const TEMPO_SYM=[['normal','▶','normal'],['schnell','▶▶','schnell'],['sehrschnell','▶▶▶','sehr schnell']];

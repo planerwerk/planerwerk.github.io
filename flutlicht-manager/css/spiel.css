@@ -1105,6 +1105,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ba-stufe{display:flex;gap:3px}
 .ba-stufe i{width:14px;height:6px;border-radius:3px;background:var(--spur2)}
 .ba-stufe i.an{background:var(--good)}
+.ba-stufe-t{font-size:12px;font-weight:700;color:var(--mist)}
 .ba-preis,.ba-zeit{font-size:13px;font-weight:800}
 .ba-w{font-size:12px;font-weight:700;color:var(--mist)}
 .ba-k.fertig{background:#e3f4e8;border-color:var(--good)}
@@ -1182,6 +1183,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .qs-sym{font-size:36px;line-height:1}
 .qs-haken{font-weight:900;color:var(--good)}
 .qs-zahl{margin:0;font-size:15px}
+.qs-fehlt{margin:6px 0;padding:6px 10px;border-left:4px solid var(--good);background:var(--turf2);font-size:14px}
 .qs-spiele{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800;margin-bottom:8px}
 .qs-lohn{display:flex;flex-wrap:wrap;gap:8px}
 .qs-frei{background:var(--signal);border:2px solid var(--kante);border-radius:999px;padding:3px 12px;font-weight:800}

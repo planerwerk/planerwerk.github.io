@@ -261,11 +261,12 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
     G.wz[s]++;if(!G.pause()&&!G.gel[s].includes(G.m))G.gel[s].push(G.m);G.wechsel.push({s,m:G.m,aus:aus.id,ein:p.id});
     ev.push({m:G.m,s,t:'S',p:p.id,n:p.n,aus:aus.n,ausId:aus.id});W=werte(G.m);return{ok:true};};
   // Taktik im Spiel (K05 §5.1): Grundordnung nach 5 Minuten, Ausrichtung und Einsatz nach 2. In der Halbzeit wirken Ausrichtung und Einsatz sofort, mit „Taktik betonen“ auch die Grundordnung.
-  G.taktik=(s,{form,tac,ein,stil})=>{const U=RL.umstellung,hz=!!G.pause(),sofortOrdnung=hz&&G.ansp[s]&&G.ansp[s].art==='taktik';
-    if(stil&&stil!==Ss[s].stil&&!Ss[s].am)G.plan[s].push({art:'stil',wert:stil,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
-    if(form&&form!==Ss[s].form)G.plan[s].push({art:'form',wert:form,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
-    if(tac&&tac!==Ss[s].tac)G.plan[s].push({art:'tac',wert:tac,ab:G.m+1+(hz?0:U.ausrichtung)});
-    if(ein&&ein!==Ss[s].ein)G.plan[s].push({art:'ein',wert:ein,ab:G.m+1+(hz?0:U.ausrichtung)});};
+  // Dieselbe Umstellung noch einmal angeklickt: nicht ein zweites Mal planen (Test 7 N185b, vorher dreimal „Ausrichtung → Offensiv ab 23′“)
+  G.taktik=(s,{form,tac,ein,stil})=>{const U=RL.umstellung,hz=!!G.pause(),sofortOrdnung=hz&&G.ansp[s]&&G.ansp[s].art==='taktik';const schon=(art,wert)=>G.plan[s].some(x=>x.art===art&&x.wert===wert);
+    if(stil&&stil!==Ss[s].stil&&!Ss[s].am&&!schon('stil',stil))G.plan[s].push({art:'stil',wert:stil,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
+    if(form&&form!==Ss[s].form&&!schon('form',form))G.plan[s].push({art:'form',wert:form,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
+    if(tac&&tac!==Ss[s].tac&&!schon('tac',tac))G.plan[s].push({art:'tac',wert:tac,ab:G.m+1+(hz?0:U.ausrichtung)});
+    if(ein&&ein!==Ss[s].ein&&!schon('ein',ein))G.plan[s].push({art:'ein',wert:ein,ab:G.m+1+(hz?0:U.ausrichtung)});};
   const umstellen=(s,x)=>{const sd=Ss[s];if(x.art==='tac')sd.tac=x.wert;else if(x.art==='ein')sd.ein=x.wert;else if(x.art==='stil'){sd.stil=x.wert;taktikWirkung(Ss);}
     else if(x.art==='form'){const sl=slots(x.wert),da=sd.xp.filter(y=>!off.has(y.p.id)),weg=sd.xp.filter(y=>off.has(y.p.id)),neu=[],frei=new Set(da.map(y=>y.p.id));
       sl.forEach(pos=>{let b=null,bv=-1;da.forEach(y=>{if(!frei.has(y.p.id))return;const v=eff(y.p,pos,fr[y.p.id]);if(v>bv){bv=v;b=y.p;}});if(b){frei.delete(b.id);neu.push({p:b,pos});}});

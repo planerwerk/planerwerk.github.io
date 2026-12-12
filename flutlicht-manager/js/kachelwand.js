@@ -91,11 +91,12 @@ function kwZahl(id){const sq=squad(S.my);
   if(id==='sponsoren')return (S.sponsOffers?1:0)+(werbungAusstehend()?Object.keys(S.werbOffers).length:0);
   return 0;}
 // Ungelesene Nachrichten: news() zählt S.newsZ hoch, das Öffnen der Post merkt sich den Stand (S.postGesehen). Ältere Spielstände ohne Zähler: 0.
-const postNeu=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.postGesehen||0))):0;
+const postNeuRoh=()=>S&&S.news?Math.min(S.news.length,Math.max(0,(S.newsZ||0)-(S.postGesehen||0))):0;
+const postNeu=()=>S&&S.news?S.news.slice(0,postNeuRoh()).filter(n=>!n.m).length:0; /* ohne reine Medienmeldungen (N191) */
 function postGelesen(){if(S&&S.postGesehen!==(S.newsZ||0)){S.postGesehen=S.newsZ||0;save();}} /* gemerkt auch nach dem Neuladen (Testprotokoll T32.2) */
 // Kachel öffnen: Ansicht wechseln, dann zur Karte mit der passenden Überschrift scrollen
 // Gesperrte Kacheln sind tot (K35c W5c3, N7): Ein Klick zeigt nur kurz, mit welcher Lizenz sie kommen
-function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}.${kwNurAnsehen(k)?'':' Bis dahin erledigt das der Trainerstab.'}`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
+function kachelOeffnen(id){const k=kwKacheln().find(x=>x.id===id);if(!k)return;const ab=kwSperre(k);if(ab){toast(`${k.name} kommt mit der ${lizenzName(ab)}.${kwNurAnsehen(k)?'':' Bis dahin erledigt das der Trainerstab.'}`);return;}if(kwNeu(k)){S.kwNeu=Object.assign({},S.kwNeu,{[k.id]:1});save();}if(k.id==='testspiele'&&typeof TG_TEIL!=='undefined')TG_TEIL.t='test'; /* Kachel Testspiele öffnet den Reiter Testspiele (N192) */const w=(k.wohin&&k.wohin())||{tab:k.tab,anker:k.anker};if(w.ev){if(w.tab)tab(w.tab);ereignisOeffnen(w.ev);return;}tab(w.tab,w.anker);} /* offene Entscheidung als Fenster (W5c5) */
 // Bilder auf den Kacheln (W5e13): erzeugt mit FLUX.1-schnell, Herkunft und Vorgaben in bilder/LIESMICH.md. Nur Kacheln aus dieser Liste haben ein Bild,
 // die übrigen und die kleine Wand unter der Szene zeigen die Zeichnung. Die Prüfung tests/offline.js sieht nach, ob jede Datei da ist.
 const KACHELBILDER=['kader','aufstellung','training','kabine','medizin','nachwuchs','presse','vorstand']; /* stab vorerst ohne Bild: die Trainer wirkten wie mit gelben Boxhandschuhen (K35c N40), bis ein neues erzeugt ist */
