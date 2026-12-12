@@ -22,6 +22,7 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 | N177 | „Wer was macht“: Man landet mitten in den Einstellungen, ohne gescrollt zu haben, und muss immer noch zu viel scrollen. | W5k4 |
 | N178 | Beim Beenden der App fragt sie nur „Speichern und beenden“ oder „Weiterspielen“. Gut so. | – |
 | N179 | Antwort zu N165: ja, so bauen, gern auch mit Punkten, Toren usw. Außer den Optionen soll alles ohne oder mit sehr wenig Scrollen gehen, sonst lieber ein Untermenü. | W5k6, W5k7 |
+| N180 | Den Installer auf einem anderen Rechner ohne Anmeldung herunterladen. Artefakte von GitHub Actions brauchen eine Anmeldung, also eine öffentliche Download-Seite. | W5k8 |
 
 ## 2. Pakete (alle Claude, 11.12.2026)
 
@@ -33,6 +34,7 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 
 - **W5k6 Zusatzziel beim höchsten Ligaziel (N165, N179), erledigt.** Steht das Ligaziel schon ganz oben (1. Liga Meister, 2. und 3. Liga Aufstieg), bleibt „Ich will mehr erreichen“ da. Jede Stufe bringt ein Zusatzziel: zuerst Pokal eine Runde weiter als sonst (nur wenn du noch drin bist), dann Punkte, dann Tore in der Liga, je so viele wie im Schnitt der Erste der Liga (gemessen, `RV.zielgespraech.zusatz`). Jede Stufe zählt beim Transferbudget wie ein Platz mehr (+10 %), höchstens zwei Stufen zusammen mit den Plätzen. „Das ist zu viel“ nimmt zuerst das letzte Zusatzziel zurück. Erst der Handschlag macht daraus Nebenziele (Stand und Vertrauen am Saisonende wie bei den anderen), läuft das Gespräch ab, gilt nichts davon. Ergebniskarte: „Zusatzziel: …“. Prüfung in `tests/vorstand.js` (10c).
 - **W5k7 Wenig scrollen (N179), erledigt.** Gemessen bei 1280 × 860 (Fenster der App), alle Ansichten und die wichtigsten Fenster. Keine Ansicht scrollt als Ganzes. Lange Spalten bekommen ein Untermenü: Spielerkarte in der Kader-Ansicht (Überblick, Profil, Stimmung, Wechsel, Vertrag, Statistik; vorher 1300 px, jetzt 0 bis 110 px, kompakter Kopf), Zweite Mannschaft (Budget, Stärke, Kader; vorher 1480 px; Budget zuerst, dort entscheidest du), Statistik (Bestenliste die ersten 10, Europapokal als eigener Knopf; vorher 1070 px). „Wer was macht“ in drei Spalten mit kurzen Knöpfen („Abgeben“, „Selbst“), Bereiche ohne Automatik als kurze Liste (ohne Lernstufen 1280 → 18 px).
+- **W5k8 Öffentliche Download-Seite (N180), eingebaut.** Jeder Installer-Bau auf `claude/eager-tesla-glelt2` legt zusätzlich ein Release an, ohne Anmeldung herunterladbar: https://github.com/planerwerk/planerwerk.github.io/releases/latest (Datei unter „Assets“). Die letzten 3 Fassungen bleiben stehen. Eigener Job mit Schreibrecht, der Bau selbst (npm ci) darf weiter nur lesen (GL11).
   Bleibt: reine Listen scrollen in ihrem Kasten (Post, Transfermarkt, Kader, Spielplan, Jugendkader, Bank in der Aufstellung). Das Vertragsformular in der Kader-Ansicht ist seit Lauf 49 zweispaltig (Gehalt und Handgeld nebeneinander, 435 → 339 px), das Spielerfenster (aus Transfers, Suche) ist noch etwa 330 px zu lang. Dort prüft der große Browser-Test viele Knöpfe, ein Untermenü kommt mit dem nächsten Schritt.
 
 ## 3. Offen
