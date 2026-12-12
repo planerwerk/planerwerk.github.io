@@ -22,8 +22,10 @@ function zustandMit(p,fr){if(fr===p.fit)return zustand(p);const a=p.fit;p.fit=fr
 // Aufstellung: erst Spieler auf ihrer eigenen Position, dann aus derselben Gruppe, dann nach Wirkung
 function fillXI(sl,pool,xi,used){sl.forEach((pos,i)=>{if(xi[i]!=null)return;let best=null,bv=-1;for(const p of pool){if(used.has(p.id))continue;const v=eff(p,pos);if(v>bv){bv=v;best=p;}}xi[i]=best?best.id:null;if(best)used.add(best.id);});return xi;}
 function bestXI(tid,form,kader){const sl=slotsVerein(S.teams[tid],form),pool=(kader||squad(tid)).filter(avail),used=new Set(),xi=Array(sl.length).fill(null);
-  const pass=ok=>sl.forEach((pos,i)=>{if(xi[i]!=null)return;let best=null,bv=-1;for(const p of pool){if(used.has(p.id)||!ok(p,pos))continue;const v=eff(p,pos);if(v>bv){bv=v;best=p;}}if(best){xi[i]=best.id;used.add(best.id);}});
-  pass((p,pos)=>(p.fp||STD_POS[p.pos])===pos);pass((p,pos)=>posGruppe(p.fp||STD_POS[p.pos])===posGruppe(pos));
+  // Plätze und Spieler derselben Gruppe gemeinsam nach effektiver Stärke vergeben (eff enthält den Abzug für die falsche Position). Vorher kamen erst alle
+  // Spieler genau dieser Position zum Zug: ein gekaufter OM (88, auf ZM 74) saß hinter einem ZM mit 65 auf der Bank (Test 8 N198, K35l W5l1)
+  const paare=[];sl.forEach((pos,i)=>{const g=posGruppe(pos);for(const p of pool)if(posGruppe(p.fp||STD_POS[p.pos])===g)paare.push([eff(p,pos)+((p.fp||STD_POS[p.pos])===pos?0.01:0),i,p]);});
+  paare.sort((a,b)=>b[0]-a[0]);for(const [,i,p] of paare){if(xi[i]!=null||used.has(p.id))continue;xi[i]=p.id;used.add(p.id);}
   return fillXI(sl,pool,xi,used);}
 function myXI(){if(autoB('aufstellung'))return bestXI(S.my,myT().form); // Automatik (K36): der Co-Trainer stellt auf
   const t=myT(),sl=slotsVerein(t),pool=squad(S.my).filter(avail),used=new Set();

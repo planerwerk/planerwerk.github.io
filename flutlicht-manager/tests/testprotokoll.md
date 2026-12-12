@@ -52,6 +52,17 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 50, 12.12.2026: Test 7 und Test 8 des Nutzers (Claude)
+
+- **Stand:** 4ba11fd bis 7e51248, K35k W5k12–W5k18 (Test 7) und K35l W5l1 „Beste Elf“ (Test 8).
+- **Neu:** `tests/ui-bedienung.js` (Bedien-Test): 22 Ansichten, 313 Knöpfe, Live-Spiel mit Taktik dreimal, Halbzeit aus dem Reiter Wechsel, Ansprache, Wechsel mit „Sicher?“. Erster Lauf fand drei Fehler, behoben: Kalender (Nächste Termine) 65 px quer, Statistik › Rekorde 231 px quer, Tabelle der 1. Liga rollte bei 1280 × 900 um 27 px. Danach PROBLEME (0).
+- **Ergebnis Node:** `code`, `ansichten-rauch` (188), `geruechte`, `lizenz`, `presse`, `karten`, `testspiele`, `taktik`, `seed`, `transfers` grün. `kalibrierung` grün, auch die bisher gelben oder roten Werte (Punkte des Letzten 19 bis 27, Favoritensieg 69 %), vermutlich weil Computer-Vereine nach W5l1 ihre Besten aufstellen; Heimsieg gleich Starker 47 % und Pokal 94 % gelb innerhalb der Schwankung.
+- **Ergebnis Browser (einzeln):** `ui-bedienung`, `live-neuladen`, `ui-lernstufen`, `ui-zwei-saisons` (Handy-Überlauf keiner), `ui-zugang` ohne Problem.
+- **Fund T50.1 (behoben, W5l1):** `bestXI` vergab erst Plätze genau nach Position, dann nach Gruppe. Ein gekaufter OM mit 88 saß hinter einem ZM mit 65. Jetzt gemeinsam nach effektiver Stärke.
+- **Für popolupo:** K35l §3, 13 Tests für alles, was ohne Menschen zu finden ist.
+
+---
+
 ## Lauf 49, 11.12.2026: Zusatzziel und wenig scrollen (Claude)
 
 - **Stand:** auf 942a7c6, W5k6 Zusatzziel und W5k7 Untermenüs (konzepte/K35k-test6.md).
