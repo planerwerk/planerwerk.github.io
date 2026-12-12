@@ -121,8 +121,8 @@ function jingle(art){if(!klangDarf('musik'))return;const f=klangDatei('jingle',a
   setTimeout(()=>{if(klangDarf('musik'))klangAudio(f,e.laut*e.musik*R.jingle,false);},art==='sieg'||art==='niederlage'||art==='unentschieden'?R.jingleNach:0);}
 // Fangesänge im Live-Spiel: alle abstand Sekunden einer, nach einem eigenen Tor sofort „tor“, bei klarem Rückstand spät „unmut“. Hängt am Regler „Stadion“.
 function fansLage(L){try{const G=L&&L.G;if(!G)return'anfeuern';const d=G.sc[L.s]-G.sc[1-L.s];return d<=-2&&(G.m||0)>=REGELN.klang.datei.unmutAb?'unmut':(KLANG_N%2?'kurve':'anfeuern');}catch(x){return'anfeuern';}}
-function fansSingen(art){if(!klangDarf('stadion'))return;const f=klangDatei('fans',art);if(!f)return;const e=klangEinst();
-  if(KLANG_FANS&&KLANG_FANS.a)klangAusblenden(KLANG_FANS.a,600);const a=klangAudio(f,e.laut*e.stadion*REGELN.klang.datei.fans,false);if(KLANG_FANS)KLANG_FANS.a=a;}
+function fansSingen(art){if(!klangDarf('stadion'))return false;const f=klangDatei('fans',art);if(!f)return false;const e=klangEinst();
+  if(KLANG_FANS&&KLANG_FANS.a)klangAusblenden(KLANG_FANS.a,600);const a=klangAudio(f,e.laut*e.stadion*REGELN.klang.datei.fans*(art==='tor'?REGELN.klang.datei.torMal||1:1),false);if(KLANG_FANS)KLANG_FANS.a=a;return!!a;} /* true: Aufnahme läuft, dann ohne erzeugtes Rauschen (N182) */
 function fansStart(){if(KLANG_FANS||typeof KLANG_DATEIEN==='undefined'||!Object.keys(KLANG_DATEIEN.fans||{}).length)return;const R=REGELN.klang.datei;
   KLANG_FANS={a:null,t:null};const takt=()=>{if(!KLANG_FANS)return;fansSingen(fansLage(typeof LIVE!=='undefined'?LIVE:null));KLANG_FANS.t=setTimeout(takt,R.abstand*1000);};KLANG_FANS.t=setTimeout(takt,R.erster*1000);}
 function fansStop(){const F=KLANG_FANS;if(!F)return;KLANG_FANS=null;clearTimeout(F.t);klangAusblenden(F.a,800);}

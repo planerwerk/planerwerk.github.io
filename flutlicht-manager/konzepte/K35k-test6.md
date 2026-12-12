@@ -24,6 +24,10 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 | N179 | Antwort zu N165: ja, so bauen, gern auch mit Punkten, Toren usw. Außer den Optionen soll alles ohne oder mit sehr wenig Scrollen gehen, sonst lieber ein Untermenü. | W5k6, W5k7 |
 | N180 | Den Installer auf einem anderen Rechner ohne Anmeldung herunterladen. Artefakte von GitHub Actions brauchen eine Anmeldung, also eine öffentliche Download-Seite. | W5k8 |
 | N181 | In der Post stehen wieder Verhandlungen. Warum? | W5k9 |
+| N182 | Der Jubel beim Spiel klingt wie ein kaputter Düsenjet. | W5k10 |
+| N183 | Beim Wechsel fehlt ein „Sicher?“. | W5k11 |
+| N184 | Es fangen keine Freundschaftsspiele an. Bug? | offen (Antwort) |
+| N185 | Zuhause sieht schlimm aus, die Menüs sind mäh, da muss noch viel passieren. | offen (Konzept) |
 
 ## 2. Pakete (alle Claude, 11.12.2026)
 
@@ -37,6 +41,8 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 - **W5k7 Wenig scrollen (N179), erledigt.** Gemessen bei 1280 × 860 (Fenster der App), alle Ansichten und die wichtigsten Fenster. Keine Ansicht scrollt als Ganzes. Lange Spalten bekommen ein Untermenü: Spielerkarte in der Kader-Ansicht (Überblick, Profil, Stimmung, Wechsel, Vertrag, Statistik; vorher 1300 px, jetzt 0 bis 110 px, kompakter Kopf), Zweite Mannschaft (Budget, Stärke, Kader; vorher 1480 px; Budget zuerst, dort entscheidest du), Statistik (Bestenliste die ersten 10, Europapokal als eigener Knopf; vorher 1070 px). „Wer was macht“ in drei Spalten mit kurzen Knöpfen („Abgeben“, „Selbst“), Bereiche ohne Automatik als kurze Liste (ohne Lernstufen 1280 → 18 px).
 - **W5k8 Öffentliche Download-Seite (N180), eingebaut.** Jeder Installer-Bau auf `claude/eager-tesla-glelt2` legt zusätzlich ein Release an, ohne Anmeldung herunterladbar: https://github.com/planerwerk/planerwerk.github.io/releases/latest (Datei unter „Assets“). Die letzten 3 Fassungen bleiben stehen. Eigener Job mit Schreibrecht, der Bau selbst (npm ci) darf weiter nur lesen (GL11).
 - **W5k9 Keine Verhandlungen in der Post (N181, wie N136), erledigt.** Ursache: W5j5 hatte nur den Klick umgelenkt. Die Spalte „Offen“ der Post zeigte weiter jede offene Entscheidung als ganze Karte, also auch Trikotsponsor und Werbeangebote mit „Verhandeln“. Jetzt steht dort für beide nur ein kurzer Hinweis mit „Zu den Sponsoren“ (`EV_SEITE`, `ereignisPostKarte` in js/ereignisse.js). Werbeangebote aus Post oder Büro öffnen zuerst die Seite Sponsoren, das Fenster geht dort auf. Andere Entscheidungen (Angebote für deine Spieler, Zielgespräch usw.) bleiben in der Post.
+- **W5k10 Torjubel ohne Rauschen (N182), erledigt.** Bei einem eigenen Tor liefen drei Klänge übereinander: ein erzeugtes Rauschen (2,6 s, Bandpass 900 Hz), das hochgedrehte Stadionrauschen und die Fan-Aufnahme aus dem Klang-Paket. Gibt es die Aufnahme, läuft jetzt nur sie, etwas lauter (`REGELN.klang.datei.torMal` 1,6). Das Rauschen bleibt nur als Ersatz ohne Aufnahme. Ob die Aufnahme selbst gut klingt, muss der Nutzer hören.
+- **W5k11 Wechsel mit Rückfrage (N183), erledigt.** Im Live-Spiel steht nach Spieler vom Platz und von der Bank (Reihenfolge egal) „X kommt für Y. Sicher?“ mit „Wechseln“ (Fokus) und „Abbrechen“. Erst dann gilt der Wechsel. Der Vorschlag bei Verletzung oder Rot bleibt ein Klick, weil der Knopf beide Namen nennt.
   Bleibt: reine Listen scrollen in ihrem Kasten (Post, Transfermarkt, Kader, Spielplan, Jugendkader, Bank in der Aufstellung). Das Vertragsformular in der Kader-Ansicht ist seit Lauf 49 zweispaltig (Gehalt und Handgeld nebeneinander, 435 → 339 px), das Spielerfenster (aus Transfers, Suche) ist noch etwa 330 px zu lang. Dort prüft der große Browser-Test viele Knöpfe, ein Untermenü kommt mit dem nächsten Schritt.
 
 ## 3. Offen

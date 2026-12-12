@@ -1334,6 +1334,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-links .lv-klein{font-size:12px;padding:3px 8px;box-shadow:none;opacity:.85}
 .lv-steuer > .go,.lv-steuer > #lv-pause-btn{margin-left:auto}
 .lv-wechsel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lv-sicher{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:8px 10px;border:2px solid var(--kante);border-radius:10px;background:var(--papier);color:var(--chalk)}.lv-sicher>span{flex:1 1 220px}.lv-sicher>span img,.lv-sicher>span svg{vertical-align:middle;margin-right:4px}
 .lv-wechsel2 h4,.lv-taktik h4,.lv-rufe h4{margin:4px 0}
 .lv-sp2{display:grid;grid-template-columns:24px 34px minmax(0,1fr) 56px;gap:6px;align-items:center;width:100%;padding:2px 6px;min-height:30px;text-align:left;font-size:13px;box-shadow:none}
 .lv-wechsel2 > div:last-child .lv-sp2{grid-template-columns:24px 34px minmax(0,1fr) 28px}
