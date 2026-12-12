@@ -35,6 +35,7 @@ const offeneEreignisse=()=>S&&!S.fired?EREIGNISSE.filter(e=>ereignisHtml(e[0])):
 // Fenster für ein Ereignis: Bild und Titel oben, die Karte darunter, „Später“ schließt. Mit dem Öffnen gilt der Anlass als gesehen.
 function ereignisOeffnen(k,selbst){if(k==='sponsor'&&S.sponsOffers&&frei('sponsor')){closeOv();(S.evGes||(S.evGes={})).sponsor='1';if(TAB!=='sponsoren')tab('sponsoren');else render(); /* Trikotsponsor auf der Seite Sponsoren unter Finanzen, nicht als Fenster in der Post (Test 5 N136) */
     const c=typeof document!=='undefined'&&document.querySelector&&document.querySelector('.sp-angebot');if(c){c.scrollIntoView&&c.scrollIntoView({block:'start'});const b=c.querySelector('button');if(b)b.focus();}return;}
+  if(k==='werbung'&&TAB!=='sponsoren'&&!selbst){closeOv();tab('sponsoren');} /* Werbeangebote auf der Seite Sponsoren verhandeln, nicht in der Post (N181) */
   const e=EREIGNISSE.find(x=>x[0]===k),h=ereignisHtml(k);if(!e||!h){closeOv();return;}(S.evGes||(S.evGes={}))[k]=ereignisAnlass(e);
   const studio=k==='karten'&&typeof szeneStudio==='function'?szeneStudio(bild(e[2]),e[1]):''; /* Ereigniskarte im Nachrichtenstudio (W5d15) */
   const dringend=EV_DRINGEND.has(k); /* „Aktion erforderlich“ (W5i7, Test 4 N122; 10.12.2026, popolupo, vorläufig): roter Rahmen und Marke, beim Aufgehen von selbst ein Ton */
@@ -75,4 +76,7 @@ const EV_DRINGEND=new Set(['ultimatum']); // „Aktion erforderlich“ (W5i7): e
 var EV_WEITER=0;function ereignisWeiter(){EV_WEITER=1;if(S&&S.zgErg)delete S.zgErg;}
 // Für den Posteingang im Büro und die Post: offene Entscheidungen als Zeilen (Büro) oder Karten (Post)
 const ereignisZeilen=()=>offeneEreignisse().map(e=>`<button type="button" class="ev-zeile" data-ev="${e[0]}" onclick="ereignisOeffnen('${e[0]}')"><span class="ag-bild" aria-hidden="true">${bild(e[2])}</span><b>${esc(e[1])}</b><span class="dim">offen ›</span></button>`).join('');
-const ereignisKarten=()=>offeneEreignisse().map(e=>ereignisHtml(e[0])).join('');
+// Verhandlungen gehören auf die Seite Sponsoren, nicht in die Post (Test 5 N136, Test 7 N181): In der Post steht dafür nur ein kurzer Hinweis mit Knopf dorthin.
+const EV_SEITE={sponsor:'Firmen wollen auf dein Trikot. Die Angebote stehen auf der Seite Sponsoren, dort verhandelst du.',werbung:'Für freie Werbeflächen gibt es Angebote. Sie stehen auf der Seite Sponsoren, dort verhandelst du.'};
+const ereignisPostKarte=e=>EV_SEITE[e[0]]?`<div class="card ev-hin" data-ev="${e[0]}"><h3>${esc(e[1])}</h3><p>${EV_SEITE[e[0]]}</p><button type="button" onclick="ereignisOeffnen('${e[0]}')">Zu den Sponsoren</button></div>`:ereignisHtml(e[0]);
+const ereignisKarten=()=>offeneEreignisse().map(ereignisPostKarte).join('');
