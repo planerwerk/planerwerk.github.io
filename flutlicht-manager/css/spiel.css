@@ -90,7 +90,8 @@ table.fliess td{white-space:normal}
 .opt span{color:var(--mist);font-size:13px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .facts b{font-family:var(--f-disp);font-size:20px;font-variant-numeric:tabular-nums}
-.facts .fact-breit{grid-column:span 2} .fact-sub{display:block;font-size:12px;line-height:1.3;margin-top:2px} /* AC7 */
+.facts .fact-breit{grid-column:span 2}
+.so-wahl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.so-wahl>.row{margin:0} .fact-sub{display:block;font-size:12px;line-height:1.3;margin-top:2px} /* AC7 */
 .vs{display:grid;gap:2px} .vs b{font-family:var(--f-disp);font-size:28px;line-height:1.1} .vs span{color:var(--mist);font-size:13px}
 .news{display:grid;gap:6px;max-height:460px;overflow:auto}
 .news div{padding:7px 10px;border-left:3px solid var(--rule);background:var(--night);border-radius:0 6px 6px 0;font-size:14px}
@@ -926,7 +927,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .pk-los-zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px;align-items:start}.pk-los-zwei td{padding-top:2px;padding-bottom:2px;font-size:14px;line-height:1.28}@media (max-width:1100px){.pk-los-zwei td{padding-left:3px;padding-right:3px}} /* Prüfung IW6: knapp über 1000 px rollte die Auslosung quer */
 @media (min-width:1001px){.ovb.ovb:has(.pk-los-zwei){width:min(1240px,100%)}}.ovb.ovb:has(.pk-los-zwei),.ovb.ovb:has(.wb-raster),.ovb.ovb:has(.lz-ber-g:nth-child(5)){margin-top:0} /* lange Ereignisse ohne Abstand oben */ /* Pokal-Auslosung mit 32 Paarungen in zwei Spalten (10.12.2026) */
 @media (min-width:1001px){.ovb.ovb:has(> .sb-titel){width:min(1240px,100%)}} /* Saisonbilanz breit: die Liga-Zeilen brechen seltener um (10.12.2026) */
-.ovb:has(> .sb-titel){gap:8px}.ovb:has(> .sb-titel)>p{margin:0}
+.ovb:has(> .sb-titel){gap:8px}.ovb:has(> .sb-titel)>p{margin:0;font-size:14px;line-height:1.4}.ovb:has(> .sb-titel) .facts{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))} /* alle Kennzahlen in einer Zeile, Ergebnisse etwas kleiner (Saisonbilanz bei 1026x720 rollte 191 px, 13.12.2026) */
 .wb-raster{columns:2 480px;column-gap:22px}.wb-raster>.wb-flaeche{break-inside:avoid;display:flow-root} /* Spalten statt Raster: bei drei Flächen keine Lücke neben dem Stadionnamen (10.12.2026) */
 .wb-raster .vh-liste th,.wb-raster .vh-liste td{padding:3px 5px;white-space:nowrap}.wb-raster .vh-liste td:first-child{white-space:normal}.wb-raster .vh-liste button{padding:3px 10px;font-size:13px}.wb-raster h4{margin:8px 0 2px}
 @media (min-width:1001px){.ovb.ovb:has(.wb-raster>.wb-flaeche+.wb-flaeche){width:min(1240px,100%)}}.wb-raster:not(:has(>.wb-flaeche+.wb-flaeche)){columns:auto} /* nur eine Fläche: schmales Fenster ohne leere rechte Hälfte (Prüfung IS) */ /* Werbeangebote: Flächen nebeneinander (10.12.2026) */

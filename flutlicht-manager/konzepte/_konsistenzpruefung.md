@@ -4279,3 +4279,10 @@ In Ordnung:
 | IZ2 | Niedrig: Umgekehrt, Stufe 115 gespeichert und mit Strg+0 auf Zoom 1,0: Ein Klick auf 100 wartete auf einen resize, der nie kam. Der Hinweis blieb 800 ms leer. | ✅ behoben wie IZ1. Gemessen mit dem Skript des Prüfers: Klick auf die schon echte Stufe zeigt den Hinweis sofort, nach Strg+Plus wartet er auf den resize und stimmt dann. |
 
 **Randnotiz des Prüfers:** `min-height:200px` streckt die kurze Ersatzkarte „Gerüchte“ in den Medien auf 200 px. Das ist nur Leerraum, nichts rollt.
+
+**Nachtrag (popolupo):** Saisonbilanz bei 1280×720 mit 115 und 125 %.
+- Am Saisonende rollte sie bei 1026×720 um 191 px, bei 1113×626 um 40 px, bei 1366×698 um 2 px.
+- Ab 1001 px stehen alle Kennzahlen in einer Zeile (`minmax(100px,1fr)`), und die Ergebnisabsätze haben 14 px.
+- Die Karte Sommerpause (`sommerKarte`, auch im Training) hat Urlaub und Trainingsauftakt in `.so-wahl` nebeneinander, wenn Platz ist. Die Erklärung zum Auftakt steht vor den Knöpfen und wandert wie vorher ins ⓘ.
+- Gemessen bei 1026×720, 1113×626, 1256×720 und 1366×698, mit und ohne Lernstufen: Nichts rollt.
+- **Bewusst weiter rollbar:** die Spielerkarte (bei 1256×720 eigen +473, fremd +534) und die Einstellungen, siehe Entwicklungsprotokoll („Bewusst gelassen“).
