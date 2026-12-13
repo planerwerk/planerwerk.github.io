@@ -1,17 +1,10 @@
 // Aktionen des Spielers.
 // Beim Öffnen der Aufstellung wird die Startelf mit den Ausfällen abgeglichen und gespeichert (Erinnerung „Aufstellung“ erledigt)
 function tab(k,anker){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg'))closeOv(); /* „Zum Vorstand“, „Hingehen“ aus einem Ereignis (Prüfung HO5) */const vor=TAB;TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);if(anker)ankerZeigen(anker);ansichtFokus(vor);}
-// Fokus nach dem Wechsel der Ansicht (13.12.2026): vorher lag er danach auf der Seite, Tab begann wieder oben im Kopf. Jetzt auf der Überschrift der neuen Ansicht,
-// zurück im Büro auf der Kachel, von der man kam. Nur wenn niemand sonst den Fokus gesetzt hat (Anker, Fenster, Tour).
-function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySelector||vor===TAB)return;const a=document.activeElement;if(a&&a!==document.body)return;
-  try{let z=null;if(TAB==='buero'&&typeof kwKacheln==='function'){const l=kwKacheln(),k=l.find(x=>x.tab===vor&&!x.anker)||l.find(x=>x.tab===vor);z=k&&document.querySelector(`main .bk[data-nav="${k.id}"]`);}
-    if(z)z.focus({preventScroll:true});else ansichtKopfFokus();}catch(e){}}
-// Fokus auf die Überschrift der Ansicht; im Büro ist sie unsichtbar (h1.sr), dort die erste Kachel. Letzter Rückfall, wenn sonst nichts den Fokus hat.
-function ansichtKopfFokus(){if(typeof document==='undefined'||!document.querySelector)return;const h=document.querySelector('.akopf h1'),z=h||(TAB==='buero'&&document.querySelector('main .bk:not(.zu)'))||document.querySelector('main h1');if(!z)return;if(/^H\d$/.test(z.tagName))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(e){}} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
 // Aufstellung ohne Auswahllisten (Testprotokoll T35.5): erst einen Platz, dann einen Spieler wählen oder umgekehrt; zwei Plätze nacheinander tauschen sie
 let AS_WAHL=null;
-function aufstWahl(i){const w=AS_WAHL;AS_WAHL=null;if(w&&w.p!=null){setSlot(i,w.p);return;}if(w&&w.s!=null&&w.s!==i){const x=myXI()[w.s];if(x!=null){setSlot(i,x);return;}}if(!w||w.s!==i)AS_WAHL={s:i};render();}
-function aufstSpieler(id){const w=AS_WAHL;AS_WAHL=null;if(w&&w.s!=null){setSlot(w.s,id);return;}if(!w||w.p!==id)AS_WAHL={p:id};render();}
+function aufstWahl(i){const w=AS_WAHL;AS_WAHL=null;if(w&&w.p!=null){setSlot(i,w.p);return;}if(w&&w.s!=null&&w.s!==i){const x=myXI()[w.s];if(x!=null){setSlot(i,x);return;}}const tk=aufstTastatur();if(!w||w.s!==i)AS_WAHL={s:i};render();if(tk&&AS_WAHL)aufstSprung();}
+function aufstSpieler(id){const w=AS_WAHL;AS_WAHL=null;if(w&&w.s!=null){const tk=aufstTastatur();setSlot(w.s,id);if(tk&&typeof document!=='undefined'){const z=document.querySelector(`main .as-sp[data-slot="${w.s}"]`);if(z)try{z.focus();}catch(e){}}return;} /* mit der Tastatur auf den Platz, auf den er kam */const tk=aufstTastatur();if(!w||w.p!==id)AS_WAHL={p:id};render();if(tk&&AS_WAHL)aufstSprung();}
 function setSlot(i,id){const xi=myXI().slice();if(!darf('aufstellung','startelf'))return;id=+id;const j=xi.indexOf(id);if(j>=0)xi[j]=xi[i];xi[i]=id;S.lineup=xi;save();if(typeof tourMeldung==='function')tourMeldung('aufstellung');render();} /* Prüfung FT1: die angezeigte Elf (auch die des Co-Trainers) vor darf sichern, darf schaltet dessen Automatik ab */
 // Aufstellung per Ziehen und Ablegen (K35 §5, K06 §2, K35c, 25.11., popolupo, vorläufig): Ein Platz im Spielfeld oder ein Reservist wird auf einen Platz gezogen,
 // das wirkt wie die Auswahl im Platz (setSlot, tauscht bei Bedarf). Daten im Ziehen: „s:Platz“ oder „p:Spieler“. Ohne Touch-Unterstützung, die Auswahllisten bleiben.
@@ -32,9 +25,6 @@ function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWoche
   if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=w*7;}save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
 function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;S.sommer=Object.assign({},S.sommer||{},{versatz:v});save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
 const bilanzOffen=()=>!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('.sb-titel')); // nur die offene Saisonbilanz neu zeichnen, sonst die Seite (Prüfung IS3)
-// Saisonbilanz neu zeichnen, ohne nach oben zu springen; der gedrückte Knopf behält den Fokus (Prüfung IR4)
-function bilanzNeu(){const a=ovEl.querySelector&&ovEl.querySelector('.ov'),y=a?a.scrollTop:0,ae=typeof document!=='undefined'&&document.activeElement,oc=ae&&ae.getAttribute&&ae.getAttribute('onclick');showSummary();const b=ovEl.querySelector&&ovEl.querySelector('.ov');if(b)b.scrollTop=y;
-  if(oc&&ovEl.querySelectorAll){const k=[...ovEl.querySelectorAll('button')].find(x=>x.getAttribute('onclick')===oc);if(k)try{k.focus({preventScroll:true});}catch(e){k.focus();}}}
 // Training (K07): Vorlage des Wochenplans, Umschulung auf eine neue Position (belegt einen Einzeltrainingsplatz)
 function setVorlage(k){if(!darf('vorlage','vorlage'))return;myT().vorlage=k==='auto'||!vorlageDef(k,myT())?'auto':k;save();render();}
 // Eigene Vorlage aus dem Formular im Training (K07f): Auswahlfelder ev_<slot>_e und ev_<slot>_i, Name ev_name. Danach gilt die neue Vorlage.

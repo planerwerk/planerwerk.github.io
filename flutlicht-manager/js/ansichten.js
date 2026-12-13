@@ -882,3 +882,10 @@ V.kabine=()=>{const t=myT(),sq=squad(S.my).sort((a,b)=>stimmung(a)-stimmung(b)),
   const rechts=`<div class="as-spalte kb-spieler"><h3>Spieler</h3><div class="tw" tabindex="0" role="region" aria-label="Spieler mit Rolle und Stimmung"><table><thead><tr><th>Name</th><th>Rolle</th><th>sieht sich als</th><th class="num" title="Anteil der Minuten der letzten Wochen gegen seine Erwartung">Einsatz</th><th>Stimmung</th><th>Wechselwunsch und Grund</th></tr></thead><tbody>${sq.map(zeile).join('')}</tbody></table></div>
 </div>`;
   return`${kopf}<div class="kb-schirm">${links}${rechts}</div>`;};
+// Mit der Tastatur (13.12.2026): Nach der Wahl eines Spielers springt der Fokus auf den Platz, der am besten passt, nach der Wahl eines Platzes auf den
+// passenden Spieler draußen. Vorher waren es von der Bank bis zum Feld gut 25 Tab-Schritte. Mit der Maus bleibt alles, wie es war (nur bei :focus-visible).
+function aufstTastatur(){if(typeof document==='undefined')return false;const a=document.activeElement;try{return!!a&&a!==document.body&&a.matches(':focus-visible');}catch(e){return false;}}
+function aufstSprung(){if(typeof document==='undefined'||!document.querySelector)return;const w=AS_WAHL,sl=slotsVerein(myT()),xi=myXI();let z=null;
+  if(w.p!=null){const p=PIX.get(w.p);if(!p)return;let b=-1,bi=-1;sl.forEach((pos,i)=>{if(xi[i]===p.id)return;const e=eignung(p,pos);if(e>b){b=e;bi=i;}});if(bi>=0)z=document.querySelector(`main .as-sp[data-slot="${bi}"]:not([disabled])`);}
+  else if(w.s!=null){const pos=sl[w.s];let b=-1,bp=null;squad(S.my).forEach(p=>{if(xi.includes(p.id)||!document.querySelector(`main .as-p[data-pid="${p.id}"]:not([disabled])`))return;const e=eignung(p,pos)*100+p.str/100;if(e>b){b=e;bp=p;}});if(bp)z=document.querySelector(`main .as-p[data-pid="${bp.id}"]`);}
+  if(z)try{z.focus();}catch(e){}}

@@ -133,3 +133,10 @@ function ansichtKopf(){const erste=new Map();kwSichtbar().forEach(k=>{if(k.tab!=
 function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3, main .as-spalte > h3')];let h=null;
   for(const p of [].concat(a)){h=hs.find(x=>{const t=x.textContent.trim();return t.startsWith(p)&&!/^[\p{L}\p{N}]/u.test(t.slice(p.length));});if(h)break;}
   if(!h)return;const c=h.closest('.card')||h.closest('.as-spalte'),sp=!h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});(sp?h:c).scrollIntoView({block:'start'});}catch(e){}}
+// Fokus nach dem Wechsel der Ansicht (13.12.2026): vorher lag er danach auf der Seite, Tab begann wieder oben im Kopf. Jetzt auf der Überschrift der neuen Ansicht,
+// zurück im Büro auf der Kachel, von der man kam. Nur wenn niemand sonst den Fokus gesetzt hat (Anker, Fenster, Tour).
+function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySelector||vor===TAB)return;const a=document.activeElement;if(a&&a!==document.body)return;
+  try{let z=null;if(TAB==='buero'&&typeof kwKacheln==='function'){const l=kwKacheln(),k=l.find(x=>x.tab===vor&&!x.anker)||l.find(x=>x.tab===vor);z=k&&document.querySelector(`main .bk[data-nav="${k.id}"]`);}
+    if(z)z.focus({preventScroll:true});else ansichtKopfFokus();}catch(e){}}
+// Fokus auf die Überschrift der Ansicht; im Büro ist sie unsichtbar (h1.sr), dort die erste Kachel. Letzter Rückfall, wenn sonst nichts den Fokus hat.
+function ansichtKopfFokus(){if(typeof document==='undefined'||!document.querySelector)return;const h=document.querySelector('.akopf h1'),z=h||(TAB==='buero'&&document.querySelector('main .bk:not(.zu)'))||document.querySelector('main h1');if(!z)return;if(/^H\d$/.test(z.tagName))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(e){}} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)

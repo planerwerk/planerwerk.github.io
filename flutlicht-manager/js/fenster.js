@@ -408,3 +408,6 @@ function experimentSetzen(k,an){if(!S||!(REGELN.experimente||[]).some(x=>x.k===k
   if(an)e[k]=true;else delete e[k];S.einst.exp=e;experimenteAnwenden();if(k==='laenderspiele'&&!an)S.pl.forEach(p=>{delete p.lsp;});save();}
 const experimentAn=k=>!!(S&&S.einst&&S.einst.exp&&S.einst.exp[k]);
 function confirmNew(){ov(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand wird überschrieben, wenn du im neuen Spiel den ersten Schritt machst. Sichere ihn vorher über die Diskette oben rechts („Als Datei sichern“), falls du ihn behalten willst.</p><div class="row zg-knoepfe"><button onclick="closeOv()">Doch nicht</button><button class="go" onclick="closeOv();S=null;render()">Ja, neues Spiel</button></div>`);}
+// Saisonbilanz neu zeichnen, ohne nach oben zu springen; der gedrückte Knopf behält den Fokus (Prüfung IR4)
+function bilanzNeu(){const a=ovEl.querySelector&&ovEl.querySelector('.ov'),y=a?a.scrollTop:0,ae=typeof document!=='undefined'&&document.activeElement,oc=ae&&ae.getAttribute&&ae.getAttribute('onclick');showSummary();const b=ovEl.querySelector&&ovEl.querySelector('.ov');if(b)b.scrollTop=y;
+  if(oc&&ovEl.querySelectorAll){const k=[...ovEl.querySelectorAll('button')].find(x=>x.getAttribute('onclick')===oc);if(k)try{k.focus({preventScroll:true});}catch(e){k.focus();}}}
