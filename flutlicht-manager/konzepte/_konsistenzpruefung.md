@@ -4255,3 +4255,27 @@ In Ordnung:
 - **Fußzeile `.lz-unten`:** Knöpfe, Hinweis zum Abschalten (kleiner, darf zweizeilig werden) und Verlauf in einer Zeile. Die Klasse `.lz-fuss` gab es schon für die Lizenzkarte im Büro.
 - **Schritte ab 1001 px:** Symbol 26 statt 30 px, Text 14 px. „Einzelgespräch geführt oder Transferangebot abgegeben“ braucht drei statt vier Zeilen.
 - Gemessen bei 1026×720, 1113×626, 1256×720, 1366×698 und 1920×1080, Stufe 1 bis 3, ohne und mit Nebenquests: Nichts rollt. Bei 985×554 (130 %) rollt es, dort warnt die Größeneinstellung.
+
+## IZ. Prüfung der Änderungen edfe2cb..9621916 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- die Regeln für Fenster bis 650 px Höhe (3739ba6, 26cdcff, c3db532);
+- die Behebung von IY (Größenhinweis, `perTaste`, `zoomJetzt`);
+- Medien mit Interview-Karte (9621916).
+
+Gemessen auf einer Kopie von 9621916, jedes Fenster einmal mit und einmal ohne die neuen Regeln (Zustand edfe2cb).
+
+In Ordnung:
+- Bei 1113×626 und 1188×613 rollt kein Fenster neu oder mehr, alle Werte gleich oder kleiner. Neu ohne Rollen sind zum Beispiel Karten (vorher +41), Pokal-Auslosung (+61) und Lizenz Stufe 2 und 3 (+83, +41).
+- Kein Querrollen, nichts neu abgeschnitten. Mit `.ovb table{line-height:1.2}` ist keine Tabellenzeile höher geworden.
+- Spezifität und Reihenfolge stimmen, `.card.qs` gibt es nur im Lizenz-Fenster.
+- Medien: Über alle 35 Gegner, 3 Ausgänge und 6 Textvarianten rollt die Seite bei 1113×626, 1026×720 und 1256×720 nicht. Der Selektor trifft nur die Medien-Ansicht, die Karten sind per Tastatur erreichbar, der Rollstand bleibt.
+- Größenhinweis: Stufenwechsel, zwei schnelle Klicks, Strg+Plus bei offenen Einstellungen und Schließen vor 800 ms gehen. Ohne `flutlichtApp` bleibt er leer, es gibt nie zwei `#gr-hinweis`, und der resize-Listener ist nur einmal angemeldet.
+- `perTaste`: Fokus und Klick auf derselben Zeile ergeben true, auf einer anderen Zeile oder per Maus false.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| IZ1 | Niedrig: Nach Strg+Plus (echter Zoom 1,25, Stufe 100 gespeichert) und Klick auf dieselbe Stufe 100 wartete der Hinweis nicht. Er rechnete sofort mit Zoom 1,0 und der alten Fensterbreite und war bis zum resize leer statt „Mit 130 % …“. | ✅ behoben: `groesseSetzen` wartet, wenn sich der echte Zoom ändert (`zoomEcht()`, neu in js/fenster.js), nicht wenn sich die gespeicherte Stufe ändert. |
+| IZ2 | Niedrig: Umgekehrt, Stufe 115 gespeichert und mit Strg+0 auf Zoom 1,0: Ein Klick auf 100 wartete auf einen resize, der nie kam. Der Hinweis blieb 800 ms leer. | ✅ behoben wie IZ1. Gemessen mit dem Skript des Prüfers: Klick auf die schon echte Stufe zeigt den Hinweis sofort, nach Strg+Plus wartet er auf den resize und stimmt dann. |
+
+**Randnotiz des Prüfers:** `min-height:200px` streckt die kurze Ersatzkarte „Gerüchte“ in den Medien auf 200 px. Das ist nur Leerraum, nichts rollt.

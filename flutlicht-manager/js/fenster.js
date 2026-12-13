@@ -352,11 +352,11 @@ function schriftLesen(){const D=REGELN.darstellung.schrift;return einstLesen(D.s
 // Welche Größen passen in diesem Fenster nicht mehr auf eine Seite? Nur in der Windows-App, dort ändert der Zoom die Breite, nach der sich die Anordnung richtet (10.12.2026)
 // Gerechnet wird mit dem wirklich gesetzten Zoom (auch Strg+Plus) und erst nach dem Zoomwechsel: der kommt mit einem resize, vorher sind innerWidth und Stufe nicht zueinander passend (Prüfung IY1)
 function groesseHinweis(){const D=REGELN.darstellung.groesse,P=D.passt,A=typeof window!=='undefined'&&window.flutlichtApp,leer='<p id="gr-hinweis" data-bleibt hidden></p>';if(!P||!A||typeof A.zoom!=='function'||typeof innerWidth==='undefined'||groesseHinweis.warte)return leer;
-  let f=groesseLesen()/100;try{if(typeof A.zoomJetzt==='function'){const z=+A.zoomJetzt();if(z>0)f=z;}}catch(e){}
-  const b=innerWidth*f,h=innerHeight*f,zu=g=>b*100/g<P.breite||h*100/g<P.hoehe;if(zu(100))return leer;const l=D.stufen.filter(zu);
+  const f=zoomEcht(),b=innerWidth*f,h=innerHeight*f,zu=g=>b*100/g<P.breite||h*100/g<P.hoehe;if(zu(100))return leer;const l=D.stufen.filter(zu);
   return l.length?`<p id="gr-hinweis" class="dim" data-bleibt style="margin:4px 0 0">Mit ${l.map(g=>g+' %').join(' und ')} passt in diesem Fenster nicht mehr alles auf eine Seite, dann wird gerollt.</p>`:leer;}
 function groesseHinweisNeu(){groesseHinweis.warte=false;const p=typeof document!=='undefined'&&document.getElementById&&document.getElementById('gr-hinweis');if(p)p.outerHTML=groesseHinweis();}
 if(typeof addEventListener==='function')addEventListener('resize',groesseHinweisNeu); /* Zoomwechsel und Fenstergröße */
+function zoomEcht(){let f=groesseLesen()/100;const A=typeof window!=='undefined'&&window.flutlichtApp;try{if(A&&typeof A.zoomJetzt==='function'){const z=+A.zoomJetzt();if(z>0)f=z;}}catch(e){}return f;} /* der wirklich gesetzte Zoom, auch nach Strg+Plus oder Strg+0 */
 function groesseLesen(){const D=REGELN.darstellung.groesse;return +einstLesen(D.schluessel,v=>D.stufen.includes(+v),D.standard);}
 function themaAnwenden(){if(typeof document==='undefined')return;const r=document.documentElement,g=groesseLesen();r.removeAttribute('data-thema');
   if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');const A=typeof window!=='undefined'&&window.flutlichtApp; /* in der Windows-App echter Seitenzoom, dann gelten auch die Umbrüche für schmale Fenster (Prüfung HJ10) */
@@ -367,7 +367,7 @@ function ansichtLesen(){const D=REGELN.darstellung.ansicht;return einstLesen(D.s
 function ansichtSetzen(v){if(!REGELN.darstellung.ansicht.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.ansicht.schluessel,v);}catch(e){}if(S)render();}
 function kachelbildLesen(){const D=REGELN.darstellung.kachelbild;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Kacheln mit Bild oder Zeichnung (W5e13)
 function kachelbildSetzen(v){if(!REGELN.darstellung.kachelbild.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.kachelbild.schluessel,v);}catch(e){}if(S)render();}
-function groesseSetzen(v){if(!REGELN.darstellung.groesse.stufen.includes(+v))return;if(+v!==groesseLesen()){groesseHinweis.warte=true;setTimeout(()=>{if(groesseHinweis.warte)groesseHinweisNeu();},800);}try{localStorage.setItem(REGELN.darstellung.groesse.schluessel,String(+v));}catch(e){}themaAnwenden();}
+function groesseSetzen(v){if(!REGELN.darstellung.groesse.stufen.includes(+v))return;if(Math.abs(zoomEcht()-v/100)>0.001){groesseHinweis.warte=true; /* gewartet wird nur, wenn sich der echte Zoom ändert, sonst kommt kein resize (Prüfung IZ1, IZ2) */setTimeout(()=>{if(groesseHinweis.warte)groesseHinweisNeu();},800);}try{localStorage.setItem(REGELN.darstellung.groesse.schluessel,String(+v));}catch(e){}themaAnwenden();}
 
 // ---------- Eigene Wappen (K39 §3.1, W5e2): Echte Wappen liefert das Spiel nicht mit (Urheber- und Markenrecht). Wer sie will, lädt Bilder selbst. ----------
 // Dateiname ohne Endung = Kürzel des Vereins (etwa FCK.png, Groß- und Kleinschreibung egal). Die Bilder werden auf REGELN.darstellung.wappenPx verkleinert
