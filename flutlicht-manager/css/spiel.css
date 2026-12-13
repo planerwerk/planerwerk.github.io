@@ -601,6 +601,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .bs .bk{padding:5px 5px 5px;gap:3px;border-radius:10px}
 .bs .bk .nm{font-size:13px}
 .bs .bk .bild svg{max-width:70px}
+@media (min-width:1700px) and (min-height:1200px){.bs .bk .bild svg{max-width:100px}} /* großer Bildschirm (4K mit 150 %): Kacheln 230 × 180 px, das Symbol mit 70 px wirkte verloren (13.12.2026) */
 .bs .kacheln.eins{grid-template-columns:1fr}
 .bs .kacheln.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bs .kachel{min-height:0;padding:10px 12px;gap:4px}
