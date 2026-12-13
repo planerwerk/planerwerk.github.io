@@ -1,6 +1,11 @@
 // Aktionen des Spielers.
 // Beim Öffnen der Aufstellung wird die Startelf mit den Ausfällen abgeglichen und gespeichert (Erinnerung „Aufstellung“ erledigt)
-function tab(k,anker){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg'))closeOv(); /* „Zum Vorstand“, „Hingehen“ aus einem Ereignis (Prüfung HO5) */TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);if(anker)ankerZeigen(anker);} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
+function tab(k,anker){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('.ev-dlg'))closeOv(); /* „Zum Vorstand“, „Hingehen“ aus einem Ereignis (Prüfung HO5) */const vor=TAB;TAB=k;if(k==='aufst'&&S){S.lineup=myXI();save();}render();window.scrollTo(0,0);if(anker)ankerZeigen(anker);ansichtFokus(vor);}
+// Fokus nach dem Wechsel der Ansicht (13.12.2026): vorher lag er danach auf der Seite, Tab begann wieder oben im Kopf. Jetzt auf der Überschrift der neuen Ansicht,
+// zurück im Büro auf der Kachel, von der man kam. Nur wenn niemand sonst den Fokus gesetzt hat (Anker, Fenster, Tour).
+function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySelector||vor===TAB)return;const a=document.activeElement;if(a&&a!==document.body)return;
+  try{let z=null;if(TAB==='buero'&&typeof kwKacheln==='function'){const l=kwKacheln(),k=l.find(x=>x.tab===vor&&!x.anker)||l.find(x=>x.tab===vor);z=k&&document.querySelector(`main .bk[data-nav="${k.id}"]`);}
+    if(!z){z=document.querySelector('.akopf h1')||document.querySelector('main h1');if(z)z.setAttribute('tabindex','-1');}if(z)z.focus({preventScroll:true});}catch(e){}} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
 // Aufstellung ohne Auswahllisten (Testprotokoll T35.5): erst einen Platz, dann einen Spieler wählen oder umgekehrt; zwei Plätze nacheinander tauschen sie
 let AS_WAHL=null;
 function aufstWahl(i){const w=AS_WAHL;AS_WAHL=null;if(w&&w.p!=null){setSlot(i,w.p);return;}if(w&&w.s!=null&&w.s!==i){const x=myXI()[w.s];if(x!=null){setSlot(i,x);return;}}if(!w||w.s!==i)AS_WAHL={s:i};render();}

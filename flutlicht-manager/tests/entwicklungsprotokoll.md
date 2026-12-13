@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Fokus fällt nicht mehr auf die Seite** (gemessen: jeder Knopf und jede anklickbare Zeile in allen Ansichten, 489 Klicks, vorher 38 mal auf der Seite, jetzt 0):
+    - **Wechsel der Ansicht:** Der Fokus geht auf die Überschrift der neuen Ansicht (Kachel, Schnellwahl, `tab()`). Zurück im Büro geht er auf die Kachel, von der man kam. Vorher begann Tab wieder oben im Kopf.
+    - **Knopf weg nach dem Klick** (Stab „Entlassen“ und „Verlängern“, Karten in der Post): Der Fokus geht auf das Element an derselben Stelle der Tab-Reihenfolge, also das nächste. Gibt es in der Ansicht nichts mehr (Fans nach dem Gespräch), geht er auf die Überschrift der Ansicht.
+    - **↺ am Zahlenfeld:** Nach „Vorschlag wiederherstellen“ verschwindet der Knopf. Der Fokus geht jetzt auf das Feld.
+    - Eine fokussierte Überschrift behält den Fokus, wenn die Seite gleich noch einmal gezeichnet wird (Tour nach dem ersten Zielgespräch).
+    - Mit der Maus sieht man davon nichts: Den Ring gibt es nur bei Bedienung mit der Tastatur.
   - **Prüfung JF behoben, Live-Spiel mit der Tastatur:**
     - **Live-Inhalt nur bei Änderung neu:** Das laufende Spiel schrieb Taktik, Zurufe und Pausenkarte bei jedem Tick neu. Der Fokus auf der ⓘ sprang dabei auf den Reiter zurück, und man kam mit Tab nicht bis zu den Grundordnungen. Jetzt wird nur neu geschrieben, wenn sich etwas geändert hat.
     - **„Weiter ▶“ nimmt den Fokus nur einmal:** beim Erscheinen der Ereigniskarte und beim Abpfiff. Ton, Taste M und Tempo holten ihn vorher jedes Mal dorthin, ein Enter danach ließ das Spiel weiterlaufen.
