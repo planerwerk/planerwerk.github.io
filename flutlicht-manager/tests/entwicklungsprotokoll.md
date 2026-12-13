@@ -428,6 +428,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - In der Leiste unten steht neben dem Tempo 🔊 oder 🔇. Bisher ging das nur mit der Taste M oder über die Einstellungen, wo „Klang“ erst nach dem Rollen kommt.
     - Der Knopf meldet sich als „Stumm“ und ist bei stummem Ton gedrückt. Die Taste M zieht ihn mit.
     - Die Leiste bleibt bei 1026 und 1113 px einzeilig. Gemessen mit Klick, Taste M und bis zum Abpfiff.
+    - **Fokus in der Live-Leiste:**
+      - Tempo, Wechsel und Ton zeichneten die Leiste neu, und der Fokus fiel auf die Seite. Jetzt bleibt er auf demselben Knopf.
+      - Nach „Anpfiff“ geht er auf „Pause“, nach „Pause“ zurück auf den Hauptknopf.
+      - Gemessen für alle sechs Knöpfe.
     - `konzepte/K40-usability.md` angepasst: Der Testplan nannte noch „Tag beenden“ und das helle Aussehen, das es seit dem 30.11. nur noch gibt.
   - **Trainingsplan mit Vorschlag am Knopf, Prüfung JD behoben:**
     - **Trainingsplan (K35e R4):**
