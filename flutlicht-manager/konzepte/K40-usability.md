@@ -28,7 +28,7 @@ Neues Testskript `tests/ui-zugang.js`, läuft wie die anderen Browser-Tests einz
 
 **Tastatur:**
 
-- „Tag beenden“ ist mit der Tab-Taste erreichbar (höchstens 80 Schritte) und mit Enter auslösbar: Der Tag geht weiter.
+- „Weiter“ (bis zur Welle 5e am 4.12. „Tag beenden“, seit K35e R6 der Knopf `header .go`) ist mit der Tab-Taste erreichbar (höchstens 80 Schritte) und mit Enter auslösbar: Der Tag geht weiter.
 - Jedes Element, das den Fokus bekommt, ist sichtbar (hat eine Größe) und ist kein `div` ohne Rolle.
 - Ein Fenster (Spielerkarte, Menü) bekommt beim Öffnen den Fokus, Escape schließt es.
 
@@ -44,7 +44,7 @@ Neues Testskript `tests/ui-zugang.js`, läuft wie die anderen Browser-Tests einz
 | Prüfung | Ziel |
 |---|---|
 | axe-core | keine Verstöße „serious“ oder „critical“ |
-| Tastatur | „Tag beenden“ erreichbar und auslösbar, Fenster mit Escape zu |
+| Tastatur | „Weiter“ (`header .go`) erreichbar und auslösbar, Fenster mit Escape zu |
 
 Beim ersten Lauf sind Verstöße zu erwarten (zum Beispiel Kontraste). Sie kommen nach `konzepte/_usability.md`, dann wird abgearbeitet.
 
@@ -74,7 +74,7 @@ Jede Aufgabe vorlesen und als Zettel hinlegen. Die Leitung hilft erst, wenn die 
 | 3 | Setz einen Spieler, der nicht in der Startelf steht, für das nächste Spiel in die Startelf. | Die Aufstellung ist geändert. |
 | 4 | Spiel bis zum nächsten Ligaspiel weiter und schau es live an. Sag in der Halbzeit etwas zur Mannschaft. | Eine Halbzeitansprache ist gewählt. |
 | 5 | Such einen Spieler für den Angriff, den du dir leisten kannst, und mach ein Angebot. | Ein Angebot ist abgegeben (Ablehnung zählt auch). |
-| 6 | Stell das Spiel auf das helle Aussehen um und mach den Ton leiser. | Helles Thema an, Lautstärke geändert. |
+| 6 | Stell die Überschriften auf die kräftige Schrift um und mach den Ton leiser. | Schrift „Kräftig“ an, Lautstärke geändert. (Bis 30.11. hieß die Aufgabe „helles Aussehen“; seitdem gibt es nur den hellen Look.) |
 | 7 | Spiel weiter, bis eine Ereigniskarte kommt, und entscheide sie. | Eine Karte ist entschieden. |
 
 ### 11.4 Beobachtungsbogen (je Person und Aufgabe)
