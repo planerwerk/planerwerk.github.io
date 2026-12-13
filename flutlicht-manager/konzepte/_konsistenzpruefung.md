@@ -4302,3 +4302,9 @@ In Ordnung:
 - Monate mit sechs Wochenzeilen rollten um 49 px (zweite Saison, Januar 2028).
 - In der Regel bis 650 px Höhe: `main .kt` mindestens 48 px, Abstand 3 px, Zeilenhöhe 1.2.
 - 25 Monate (`KMON` −12 bis 12) bei 1026×720, 1113×626, 1256×720 und 1366×698 gemessen, auch mit Lernstufen: Nichts rollt.
+
+**Nachtrag (popolupo):** Tabelle bei 1113×626, spät in der Saison.
+- Die 3. Liga (20 Vereine, Legende in zwei Zeilen) rollte um 47 px, die 2. Liga um 12 px.
+- Die Zeilenhöhe kam vom Wappen (16 px, `vertical-align:-3px`). Bis 650 px Höhe: `main .lg-tab .wp` 12×14 px, Legende 12 px mit kleinerem ⓘ, h2 der Kopfzeile ohne unteren Rand.
+- Versucht und verworfen: die Legende als eigene Karte unter den Torjägern. Dann war die rechte Spalte zu hoch, auch die 1. Liga rollte.
+- RWE, KSC und FCB an Tag 120 und 250 gemessen: alle 22 Ansichten passen.
