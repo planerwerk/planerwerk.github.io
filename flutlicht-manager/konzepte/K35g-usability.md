@@ -169,3 +169,20 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
 - **Laptop 1366 × 768** (innen etwa 1366 × 698): Ansichten, Ereignisse und seltene Fenster passen.
 - **„Lernstufen: wer was macht“** steht ab 1001 px in zwei Spalten. Es ist ein Nachschlagewerk in den Einstellungen und rollt weiter, ist aber 1000 px kürzer.
 - **Offen:** R4 aus K35e, also weitere Vorschläge wie Vertragslaufzeit oder Trainingsvorlage. Dafür fehlt bisher eine klare Regel im Spiel, was vorgeschlagen werden soll.
+
+**Nachtrag 13.12.2026 (popolupo):** Fenster bei 1280 × 720 mit 100, 115 und 125 % und auf dem Laptop.
+- **Gemessen:**
+  - alle Ereignisse einer Saison, mit und ohne Lernstufen, auch in der zweiten Saison;
+  - die seltenen Fenster;
+  - Lizenz-Fenster in jeder Stufe, mit und ohne Nebenquests;
+  - Saisonbilanz, Kalender (25 Monate) und Tabelle (1., 2. und 3. Liga spät in der Saison);
+  - das Live-Spiel vom Anpfiff bis zum Abpfiff;
+  - alle Ansichten bei 1920 × 1080 und 390 px Breite.
+- **Was dafür geändert ist:**
+  - Werbeangebote: Die Flächen stehen schon ab 862 px nebeneinander.
+  - Lizenz: Die Belohnung ist eine Liste im Fließtext, die Fußzeile steht in einer Zeile.
+  - Saisonbilanz: Die Kennzahlen stehen in einer Zeile, Urlaub und Trainingsauftakt nebeneinander.
+  - Niedrige Fenster: engere Kalenderzellen, kleinere Wappen in Ligatabellen.
+  - Live-Spiel: enger, die Halbzeitansprache steht neben dem Kabinenbild.
+- **„Wer was macht ›“** im Lizenz-Fenster öffnet jetzt ein eigenes Fenster mit der Tabelle und „‹ Zurück zur Lizenz“.
+- **Rollen weiter bewusst:** Spielerkarte, Einstellungen, „Wer was macht“ (rund 60 Zeilen) und die Konferenz am Pokaltag (31 Spiele). Sie rollen jeweils im Fenster, nicht die Seite.
