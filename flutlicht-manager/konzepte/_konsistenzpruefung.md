@@ -4292,3 +4292,8 @@ In Ordnung:
 - Jetzt `columns:2 420px`. Zwischen 1001 und 1199 px haben die Tabellen 13,5 px Schrift, 11 px Kopf und Zellen mit 4 px Abstand.
 - Das kleine Bild im Ereigniskopf (58 px) gilt jetzt bis 760 px Fensterhöhe, also auch bei 1280×720 mit 100 und 125 %.
 - Alle Ereignisse einer Saison bei 1026×720, 1113×626, 1256×720 und 1366×698 gemessen: keines rollt, nichts rollt quer.
+
+**Nachtrag (popolupo):** „Wer was macht ›“ aus dem Lizenz-Fenster.
+- Vorher schloss der Knopf die Lizenz und öffnete die ganzen Einstellungen mit aufgeklappter Tabelle ganz unten (bei 1256×720 3324 px hoch).
+- Jetzt öffnet `lizenzWerWas(fokus)` ein eigenes Fenster `#lz-werwas`: Überschrift, die Tabelle (ihr `summary` ist dort ausgeblendet), ab 1001 px bis drei Spalten (`columns:3 300px`), links „‹ Zurück zur Lizenz“. Bei 1256×720 ist es 1280 px hoch und rollt weiter, die Tabelle hat rund 60 Zeilen.
+- `lizenzAuto` und `lizenzAllesSelbst` zeichnen dieses Fenster neu, wenn es offen ist, und setzen den Fokus auf den Schalter. In den Einstellungen bleibt alles wie bisher (zwei Spalten).

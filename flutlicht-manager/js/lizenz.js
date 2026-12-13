@@ -62,8 +62,8 @@ function lizenzHolen(){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)
 function lizenzAbschalten(){const L=S.lizenz;if(!L||!L.an)return;Object.keys(RLZ.bereiche).forEach(b=>{if(RLZ.bereiche[b].auto&&!frei(b))L.auto[b]=1;});
   L.an=false;L.karte=null;L.verlauf.push({stufe:L.stufe,s:S.season,tag:S.tag,wie:'aus'});news('Lernstufen abgeschaltet: Alles ist frei. Was bisher der Trainerstab gemacht hat, läuft weiter in der Automatik, bis du eingreifst.');save();render();showLizenz();}
 function lizenzAuto(b,an){const L=S.lizenz;if(!L||!bereich(b).auto||!frei(b))return;if(an)L.auto[b]=1;else delete L.auto[b];
-  if(b==='aufstellung'&&!an)S.lineup=myXI();save();render();if(document.getElementById('lz-ansicht'))showLizenz();else if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-'+b);}} /* Schalter in den Einstellungen (Prüfung HY1) */
-function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-tabelle');}else showLizenz();}
+  if(b==='aufstellung'&&!an)S.lineup=myXI();save();render();if(document.getElementById('lz-ansicht'))showLizenz();else if(document.getElementById('lz-werwas'))lizenzWerWas('lz-'+b);else if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-'+b);}} /* Schalter in den Einstellungen (Prüfung HY1) */
+function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();if(document.getElementById('lz-werwas'))lizenzWerWas('lz-alle');else if(document.getElementById('lz-tabelle')){LZT.offen=true;einstellungen('lz-tabelle');}else showLizenz();}
 function lizenzKarteZu(ansehen){if(S.lizenz)S.lizenz.karte=null;save();render();if(ansehen)showLizenz();}
 // Kleine Aufgabe (K36 §8, K36d): Die Aufstiegskarte schlägt die erste offene Aufgabe der nächsten Lizenz vor, mit Ort und einem Satz, wie es geht (RLZ.aufgabenOrt).
 // „Merken“ legt sie als kleine Karte ins Büro (S.lizenz.merk), bis sie erledigt ist, du sie wegklickst oder die nächste Lizenz kommt. Kein Halt, keine Wirkung auf den Aufstieg.
@@ -113,7 +113,9 @@ function lizenzKarte(){const L=S.lizenz;if(!L||!L.karte)return'';const n=L.karte
 // Nebenquests, Gehalt und Privatleben kommen nach dem Konzept (W5d5 Teil 2).
 function lizenzHingehen(k){closeOv();tab(aufgabeTab(k));}
 const LZT={offen:false}; // Tabelle „wer was macht“ in den Einstellungen aufgeklappt (Prüfung HY1)
-function lizenzWerWas(){LZT.offen=true;closeOv();einstellungen('lz-tabelle');}
+function lizenzWerWas(fokus){if(!S||!S.lizenz)return;LZT.offen=true; /* eigenes Fenster statt der ganzen Einstellungen, zurück geht es zur Lizenz (13.12.2026) */
+  ov(`<div id="lz-werwas"><div class="phead"><h2>Lernstufen: wer was macht</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>${lizenzTabelle()}<div class="row"><button type="button" onclick="showLizenz()">‹ Zurück zur Lizenz</button></div></div>`);
+  const b=fokus&&typeof document!=='undefined'?[...document.querySelectorAll('.ovb [data-f]')].find(x=>x.getAttribute('data-f')===fokus):null;if(b)b.focus();}
 function lizenzTabelle(){const L=S&&S.lizenz;if(!L)return'';const gruppen=RLZ.namen.map((n,i)=>[i+1,Object.entries(RLZ.bereiche).filter(([,B])=>B.ab===i+1)]);
   const zeile=([b,B])=>{const f=frei(b),a=autoB(b);return`<tr><td>${esc(B.name)}</td><td>${!f?`<span class="tag">gesperrt</span>${B.auto?' macht '+esc(B.wer):''}`:a?`<span class="tag offer">Automatik</span> ${esc(B.wer)}`:'<span class="tag good">du</span>'}</td><td>${f&&B.auto?`<button data-f="lz-${b}" onclick="lizenzAuto('${b}',${a?0:1})" aria-label="${esc(B.name)}: ${a?'selbst machen':'dem Trainerstab geben'}">${a?'Selbst machen':'Dem Trainerstab geben'}</button>`:''}</td></tr>`;};
   return`<details class="lz-tabelle" id="lz-tabelle"${LZT.offen?' open':''} ontoggle="LZT.offen=this.open"><summary data-f="lz-tabelle">Lernstufen: wer was macht</summary><div class="lz-grs">${gruppen.map(([n,l])=>l.length?`<h4>${lizenzName(n)}${L.an&&n>L.stufe?' <span class="dim">(noch gesperrt)</span>':''}</h4><div class="tw"><table><tbody>${l.map(zeile).join('')}</tbody></table></div>`:'').join('')}</div>
