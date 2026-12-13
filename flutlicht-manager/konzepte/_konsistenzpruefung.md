@@ -4374,3 +4374,33 @@ In Ordnung:
   - Die Legende hat einen zweiten Teil `.nur-hk` mit denselben Zeichen, der Farbteil `.ohne-hk` ist dort versteckt.
   - `begriffeMarkieren` überspringt den jeweils versteckten Teil, sonst fehlte das ⓘ zu „Relegation“ im Kontrastmodus.
 - Ohne Kontrastmodus ist alles unverändert (Bildvergleich Tabelle). Alle Ansichten passen bei 1113×626 weiter.
+
+## JC. Prüfung der Änderungen 24886bb..7205b73 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- die Behebung von JB;
+- die Halbzeitkarte als Raster;
+- der Kontrastmodus: Balken, Tabellenzonen und Legende.
+
+Alt gegen neu gemessen, den Kontrastmodus mit `--force-high-contrast` nachgestellt.
+
+In Ordnung:
+- `i[style*="width:"]` trifft nur leere Balkenfüllungen.
+- Live-Spiel und Tabelle sind im Kontrastmodus lesbar.
+- Der Bildschirmleser hört genau eine Legende.
+- Die Halbzeit rollt bei keiner Größe mehr (1026 bis 1920 px, mit und ohne Lernstufen, Tribüne und Co-Trainer).
+- JB4 ist gemessen.
+- Die Prüfwerkzeuge melden nichts.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JC1 | Niedrig: Der Mittelstrich im Tauziehen (`.rg-tug-bar>.mid`) war im Kontrastmodus Canvas auf Canvas, also unsichtbar, wenn der eigene Anteil unter 50 % lag. | ✅ behoben: CanvasText. |
+| JC2 | Niedrig: Wurde der Kontrastmodus bei offener Tabelle umgeschaltet, fehlte das ⓘ zu „Relegation“ bis zum nächsten Zeichnen. | ✅ behoben: Ein Listener auf `(forced-colors: active)` zeichnet neu. |
+| JC3 | Mittel (schon vorher): Die Form im Gegnerbericht (`.gi-kreis`) war nur Farbe, im Kontrastmodus fünf leere Kreise. | ✅ behoben: S, U oder N im Kreis wie in der Form-Leiste im Büro, `role="img"` mit Namen. |
+| JC4 | Mittel (schon vorher): Die Stufen von Jugendarbeit und Zweiter Mannschaft hatten nur `.on`. Die gewählte war im Kontrastmodus und für den Bildschirmleser nicht erkennbar. | ✅ behoben: `aria-pressed`, dann greift der Rahmen in Highlight. |
+| JC5 | Mittel (schon vorher): Gelbe Karte, Rote Karte und Verletzung im Reiter Wechsel waren leere `<i>` mit Hintergrundfarbe. | ✅ behoben: `role="img"` mit Namen und Tooltip, `.ic` behält im Kontrastmodus seine Farbe. |
+| JC6 | Niedrig (schon vorher): „Heute“ in Kalender und Wochenleiste war nur Rahmenfarbe und Schatten. | ✅ behoben: Im Kontrastmodus Rahmen in Highlight. |
+| JC7 | Niedrig (schon vorher): Die Ausbaustufe im Bauplan (`.ba-stufe i.an`) war nur Hintergrund. | ✅ behoben: Im Kontrastmodus gefüllt in Highlight, die übrigen mit Rahmen. |
+| JC8 | Niedrig (schon vorher): Der aktive Live-Reiter hatte nur `.on`. | ✅ behoben: `aria-pressed` beim Zeichnen und beim Umschalten. |
+| JC9 | Niedrig (schon vorher): Warnzonen `.rg-zone` verschwanden, Marken `.rg-mk` (Ziel, Deckel) waren nur Lücken. | ✅ behoben: Im Kontrastmodus Zonen in CanvasText (gut in Highlight), Marken in CanvasText. Gut, Achtung und kritisch bei `.mb-bar` und `.meter` bleiben einheitlich. Die Zahl steht daneben. |
+| JC10 | Niedrig (schon vorher): Bei 1000×720 rollte die Halbzeit mit Lernstufen 12 px. | ✅ behoben: Das Raster gilt schon ab 961 px Breite. Schmaler wären es fünf Knopfzeilen (880 px: +80 statt +53), deshalb nicht noch tiefer. |

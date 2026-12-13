@@ -136,7 +136,7 @@ function praegungUmgang(p,thema){if(p.prO&&['lob','kritik','schuetzen'].includes
 function jugendArbeitKarte(){const t=myT(),N=RJ.niveau,jn=jugendNiveau(),z=jugendZiel();
   return`<div class="card"><h2>Jugendarbeit</h2><div class="rgs">${rgAnzeige({label:'Jugendniveau',sub:'0–100: bestimmt das Talent der Jahrgänge und das Tempo im Jugendkader',min:0,max:100,wert:Math.round(jn),marker:[{v:z,t:'Ziel'},{v:jugendDeckel(),t:'Deckel'}]})}</div>
     <p class="dim">Die Ausgaben setzen das Ziel, das Niveau folgt langsam: höchstens +${N.aufbau} Punkte pro Saison nach oben, bis zu −${N.abbau} nach unten. Gute Jugendarbeit ist eine Sache von vielen Jahren.</p>
-    <div class="opts">${[1,2,3,4,5].map(l=>`<button class="opt ${t.youth===l?'on':''}" onclick="setJugend(${l})"${lzAus('jugend')}><b>Stufe ${l}</b><span>${fmt(RF.jugendKosten[l])} pro Spieltag · Ziel ${Math.min(N.deckel,N.ziel[l])}</span></button>`).join('')}</div>${lzHinweis('jugend')}
+    <div class="opts">${[1,2,3,4,5].map(l=>`<button class="opt ${t.youth===l?'on':''}" aria-pressed="${t.youth===l}" onclick="setJugend(${l})"${lzAus('jugend')}><b>Stufe ${l}</b><span>${fmt(RF.jugendKosten[l])} pro Spieltag · Ziel ${Math.min(N.deckel,N.ziel[l])}</span></button>`).join('')}</div>${lzHinweis('jugend')}
     <p class="dim">Deckel ${jugendDeckel()}: Mehr geht mit dem Ausbau des Nachwuchsleistungszentrums (Stadion, Anlagen: +6 je Stufe). Stufen mit einem Ziel über dem Deckel bringen bis dahin nicht mehr.</p></div>`;}
 // Karte auf der Seite Nachwuchs (seit W5h3)
 function jugendKarte(){const A=RJ.aufruecken,l=jugendKader().slice().sort((a,b)=>b.age-a.age||b.str-a.str),hat=S.stab&&stabVon(S.my,'jugend').length,zw=hatZweite();

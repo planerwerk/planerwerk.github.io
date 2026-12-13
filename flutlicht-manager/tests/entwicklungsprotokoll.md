@@ -424,6 +424,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JC behoben, Kontrastmodus weiter:**
+    - Die Form im Gegnerbericht zeigt S, U und N im Kreis, so wie die Form-Leiste im Büro. Vorher war sie nur Farbe.
+    - Die gewählte Stufe bei Jugendarbeit und Zweiter Mannschaft sowie der aktive Live-Reiter melden sich jetzt als gedrückt. Bildschirmleser und Kontrastmodus erkennen sie damit.
+    - Gelbe Karte, Rote Karte und Verletzung im Reiter Wechsel haben einen Namen und behalten im Kontrastmodus ihre Farbe.
+    - Im Kontrastmodus zusätzlich sichtbar: „Heute“ im Kalender, die Ausbaustufe im Bauplan, Warnzonen und Marken (Ziel, Deckel) an den Reglern und der Mittelstrich im Tauziehen.
+    - Die Halbzeitansprache steht schon ab 961 px Breite neben der Kabine, so passt sie auch bei 1000×720 mit Lernstufen.
+  - **Beobachtung, nicht geändert (zum Abgleich):** Spitzenvereine beginnen mit Jugendspielern auf Profiniveau. Bayern hat Can Weiß (18, Stärke 90, Potenzial 95, Verkaufswert etwa 200 Mio €), der beste Profi hat 90. Dortmund hat Tobias Nielsen (18, 89), der beste Profi 85. Ursache:
+    - Die Talentgrenze liegt bei Grundstärke plus 12 (`RJ.jahrgang.deckel`).
+    - Im Aufbau wachsen die Älteren drei Jahre lang (`jugendAufbau`).
+    - Bei Werder, KSC, RWE und Paderborn liegt die Jugend deutlich unter den Profis.
+    - Dass bei Bayern (Seed 4711) fünf Jugendspieler „Weiß“ heißen, ist Zufall. Von 200 Startwerten kommt das nur bei diesem einen vor.
   - **Großer Bildschirm** (4K mit 150 %, innen etwa 2560×1440): Die Symbole in den Bürokacheln sind ab 1700 px Breite und 1200 px Höhe bis 100 statt 70 px groß. Vorher wirkten sie in den 230×180 px großen Kacheln verloren. Bis 1920×1080 ändert sich nichts.
   - **Beobachtung, nicht geändert (zum Abgleich):** Mit Lernstufen ist der Bereich Transfers ab der C-Lizenz frei, bleibt aber in der Automatik, bis man eingreift. Bei FCB (Seed 4711) verkauft die Automatik am letzten Transfertag Musiala (102,7 Mio € an Manchester City), Díaz (79,3 Mio €), Saibari und Karl. Sie kauft Černý (84), Keller (79) und zwei schwächere Spieler. Am 29.10. steht das Konto bei 406 statt 189 Mio €, der Verein ist Erster statt Dritter. Das folgt K36 §17 und K31, alles steht in der Post. Ob die Automatik den besten Spieler im ersten Jahr verkaufen soll, ist eine Frage für den Abgleich.
   - **Laptop mit 1920×1080 bei 150 %** (innen etwa 1280×642, häufige Windows-Voreinstellung): Nur der Trainerstab rollte 11 px, weil der Kopf ab 1200 px Breite höher ist. Bis 650 px Höhe ist die Qualitätszahl auf den Stabkarten jetzt enger gesetzt. Gemessen für FCB, RWE und KSC, dazu Ereignisse, Saisonbilanz, Kalender (25 Monate), Live-Spiel und die seltenen Fenster: Alles passt.

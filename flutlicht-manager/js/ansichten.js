@@ -280,7 +280,7 @@ function gegnerLage(o){const G=REGELN.gegnerinfo,t=S.teams[o],{n,form,aus,fehlt,
   const g=naechsterGegner(),bes=g&&g.o===o?gegnerBesonderes(o,g.e.tag):null;
   return{t,form,aus,fehlt,wort,tipp,bes,stil:STIL_NAME[t.stil]||t.stil};}
 function gegnerBericht(){const g=naechsterGegner();if(!g){toast('Der nächste Gegner steht noch nicht fest.');return;}const L=gegnerLage(g.o),E={S:['good','Sieg'],U:['warn','Unentschieden'],N:['bad','Niederlage']};
-  const fk=L.form.length?L.form.map(x=>`<span class="gi-kreis ${E[x.e][0]}" title="${esc(`${E[x.e][1]}: ${tn(x.r[0])} – ${tn(x.r[1])} ${x.r[2]}:${x.r[3]}`)}" aria-label="${E[x.e][1]}"></span>`).join(''):'<span class="dim">noch kein Spiel</span>';
+  const fk=L.form.length?L.form.map(x=>`<span class="gi-kreis ${E[x.e][0]}" role="img" title="${esc(`${E[x.e][1]}: ${tn(x.r[0])} – ${tn(x.r[1])} ${x.r[2]}:${x.r[3]}`)}" aria-label="${E[x.e][1]}">${x.e}</span>`).join(''):'<span class="dim">noch kein Spiel</span>';
   const ak=L.aus.length?L.aus.map(p=>`<span class="gi-aus" title="${esc(p.inj>0?'verletzt':'gesperrt')}">${gesicht(p,32)}<b>${esc(last(p.n))}</b><i aria-hidden="true">${p.inj>0?'✚':'🟥'}</i></span>`).join(''):'<span class="dim">alle an Bord</span>';
   ov(`<div class="phead"><h2>Gegner: ${esc(L.t.name)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="gi">
     <div class="card"><h3>Form</h3><div class="gi-form">${fk}</div><small class="dim">offizielle Ergebnisse</small></div>

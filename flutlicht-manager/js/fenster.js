@@ -38,6 +38,8 @@ function begriffeMarkieren(wurzel){if(!wurzel||!wurzel.querySelectorAll||typeof 
     const tw=document.createTreeWalker(wurzel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue&&n.nodeValue.includes(w)&&!(n.parentElement&&n.parentElement.closest(aus))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
     let n;while((n=tw.nextNode())){const m=re.exec(n.nodeValue);if(!m)continue;const vor=n.nodeValue.slice(0,m.index+m[1].length);if((vor.match(/„/g)||[]).length>(vor.match(/“/g)||[]).length)continue; /* nicht in wörtlicher Rede: „Ich halt das Transferfenster ⓘ kaum aus“ (6.12.2026, popolupo) */const ende=m.index+m[1].length+m[2].length,rest=n.splitText(ende),s=document.createElement('span');
       s.className='erkl-i begriff';s.tabIndex=0;s.setAttribute('role','note');s.setAttribute('data-tip',`${w}: ${satz}`);s.setAttribute('aria-label',`${w}: ${satz}`);s.textContent='ⓘ';rest.parentNode.insertBefore(s,rest);break;}});}
+// Kontrastmodus umgeschaltet: neu zeichnen, damit das ⓘ im jetzt sichtbaren Teil der Tabellenlegende steht (Prüfung JC2)
+if(typeof matchMedia==='function'){const hkMq=matchMedia('(forced-colors: active)');if(hkMq&&hkMq.addEventListener)hkMq.addEventListener('change',()=>{if(typeof S!=='undefined'&&S&&typeof render==='function')render();});}
 // Hinweis des ⓘ als schwebendes Feld über allem (Spalten mit eigenem Scrollen würden ein ::after abschneiden), beim Überfahren und mit der Tastatur
 (function(){if(typeof document==='undefined'||!document.addEventListener||!document.createElement)return;let tip=null;
   const zeigen=e=>{const i=e.target&&e.target.closest&&e.target.closest('.erkl-i');if(!i)return;if(!tip){tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}
