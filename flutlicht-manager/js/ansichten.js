@@ -165,7 +165,7 @@ function saisonzielKarte(){const t=myT(),rt=S.phase==='play'&&!S.fired; /* „Zu
 // anderer Vereine oder nach dem Laden war sie weg und die linke Hälfte der Post leer.
 function letztesSpielSichern(r,d){if(!r||!r.grades)return;S.letztesSpiel={h:r.h,a:r.a,hg:r.hg,ag:r.ag,pen:r.pen||null,att:r.att||0,grades:r.grades,tag:d,s:S.season};}
 function letztesSpielKarte(){const m=S.letztesSpiel||(LAST&&LAST.mine);if(m&&m.grades){const g=Object.entries(m.grades).map(([id,gr])=>[PIX.get(+id),gr]).filter(x=>x[0]).sort((a,b)=>a[1]-b[1]);
-    const zeile=[m.tag!=null&&m.s===S.season?datumKurz(m.tag):'',m.att?`${m.att.toLocaleString('de-DE')} Zuschauer`:''].filter(Boolean).join(' · ');
+    const zeile=[m.tag!=null&&m.s===S.season?datumKurz(m.tag):m.s===S.season-1?'letzte Saison':m.s!=null?`Saison ${m.s}/${String(m.s+1).slice(2)}`:'', /* nach dem Saisonwechsel sagen, dass es die alte Saison war (Prüfung JE4) */m.att?`${m.att.toLocaleString('de-DE')} Zuschauer`:''].filter(Boolean).join(' · ');
     return`<div class="card"><h3>Letztes Spiel: ${esc(tn(m.h))} – ${esc(tn(m.a))} ${m.hg}:${m.ag}${elfText(m.pen)}</h3>${zeile?`<p class="dim">${zeile}</p>`:''}<div class="tw"><table><tbody>${g.map(([p,gr])=>`<tr class="click" onclick="openP(${p.id})"><td><span class="pos ${p.pos}">${p.pos}</span></td><td>${esc(p.n)}</td><td class="num"><b>Note ${gr.toFixed(1).replace('.',',')}</b></td></tr>`).join('')}</tbody></table></div></div>`;}return'';}
 // Ultimatum auch im Büro, nicht nur beim Vorstand (Prüfung HK2)
 function ultimatumKarte(){const u=ultimatumText();return u?`<div class="card"><h3>Ultimatum des Vorstands</h3>${u}<div class="row"><button onclick="tab('vorstand')">Zum Vorstand</button></div></div>`:'';}
@@ -807,7 +807,7 @@ function eigeneVorlageKarte(t,akt){const a=akt!=='auto'?vorlageDef(akt,t):null,b
 // rechts Sommerpause, Testspiele und Trainingslager als Karten (Sprungziele der Kachel Testspiele). Gesperrtes zeigt das Schloss und den Wert ohne Knöpfe.
 const TG_PUNKTE={leicht:1,normal:2,hoch:3};
 function trainingDialogInhalt(art){const t=myT(),akt=t.vorlage&&vorlageDef(t.vorlage,t)?t.vorlage:'auto';return art==='eigen'?eigeneVorlageKarte(t,akt):'';}
-V.training=()=>{const t=myT(),akt=t.vorlage&&vorlageDef(t.vorlage,t)?t.vorlage:'auto',fv=frei('vorlage'),sq=squad(S.my),a0=spielAbstand(S.tag).get(S.my)||{},urlaub=imUrlaub(),
+V.training=()=>{const t=myT(),akt=!autoB('vorlage')&&t.vorlage&&vorlageDef(t.vorlage,t)?t.vorlage:'auto', /* unter AUTO plant der Co-Trainer, auch wenn noch eine feste Vorlage gespeichert ist (Pruefung JE3) */fv=frei('vorlage'),sq=squad(S.my),a0=spielAbstand(S.tag).get(S.my)||{},urlaub=imUrlaub(),
     e0=urlaub?null:einheitVerein(t,a0,S.tag),heute=a0.heute?'Spieltag':urlaub?'Urlaub':e0?`${EINHEIT_NAME[e0[0]]}${e0[0]!=='frei'?' · '+INTENSITAET_NAME[e0[1]]:''}`:'frei',
     fit=sq.length?Math.round(sq.reduce((s,p)=>s+p.fit,0)/sq.length):0,Z=RU.zonenFitness,schwach=sq.filter(p=>{const s=zonenStatus(p.fit,Z);return s==='kritisch'||s==='achtung';}).length,
     vname=(vorlageDef(vorlageVon(t,a0,S.tag),t)||{}).name,belastet=sq.filter(p=>p.inj<=0&&lastQuote(p)>RT.verletzung.sprungAb).sort((a,b)=>lastQuote(b)-lastQuote(a)),einzel=sq.filter(p=>p.ls||p.um);

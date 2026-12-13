@@ -4443,3 +4443,22 @@ In Ordnung:
 | JD3 | Niedrig: `.ic{forced-color-adjust:none}` galt für alle Tickersymbole. Der Wechsel (`.ic.S`) verlor seinen Rahmen in CanvasText, Anpfiff und Halbzeit (`.ic.K`) hatten auf hellem Grund nur 1,5:1. | ✅ behoben: nur noch `.ic.Y`, `.ic.R`, `.ic.I`. |
 | JD4 | Niedrig (schon vorher): U in der Form-Leiste im Büro war weiß auf #8a94a6, nur 3,1:1. Der Kommentar zu `.gi-kreis` behauptete gleiche Farben. | ✅ behoben: #5f6b7f (5,4:1), Kommentar richtiggestellt. |
 | JD5 | Niedrig (schon vorher, Randbemerkung): `.ba-stufe` hatte ein `aria-label` ohne Rolle. „Heute“ in Wochenleiste und Kalender war für Bildschirmleser nicht erkennbar. | ✅ behoben: `role="img"`, `aria-current="date"`. |
+
+## JE. Prüfung der Änderungen 761f179..a6cf480 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- „Letztes Spiel“ im Spielstand (Live-Weg, Testspiele, Elfmeterschießen, Europapokal, Vereinswechsel, Saisonwechsel, Speichern und Laden);
+- der Vorschlag im Trainingsplan;
+- die Kontrastregeln aus JD.
+
+Die Tests unter `tests/` wurden gelesen. Keiner bricht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JE1 | Niedrig: „Vorschlag“ in eigener Zeile machte den Knopf 57 statt 38 px hoch. Die linke Spalte im Training rollte bei 1280×720 um 9 px. | ✅ behoben: „Vorschlag“ steht in derselben Zeile wie der Name. Die Spalte misst 458 von 458 px. |
+| JE2 | Niedrig: Nach JD3 waren im Kontrastmodus Tor, Chance, Anpfiff und die übrigen Tickersymbole Canvas auf Canvas. | ✅ behoben: Tor gefüllt in Highlight, die übrigen mit Rahmen in CanvasText. Wechsel, Gelb, Rot und Verletzung bleiben wie bisher. |
+| JE3 | Niedrig (schon vorher): Bei AUTO „Trainingsvorlage“ und noch gespeicherter fester Vorlage plante der Co-Trainer, gedrückt war aber die feste Vorlage. | ✅ behoben: Unter AUTO gilt in der Ansicht „Co-Trainer entscheidet“, mit „nimmt zurzeit“. |
+| JE4 | Niedrig: Nach dem Saisonwechsel zeigte die Post das letzte Spiel der alten Saison ohne Hinweis. | ✅ behoben: „letzte Saison“, bei älteren „Saison 2024/25“. |
+| JE5 | Niedrig: Im Kontrastmodus sah der unscharfe Vorschlag am Regler aus wie der scharfe. | ✅ behoben: unscharf gepunktet und 2 px stark, scharf gestrichelt. |
+
+Nebenbei gemeldet: Zwei gleichzeitige Läufe von `jslauf.pl` stören sich, weil sie Profil und Ordner teilen. Das ist kein Spielfehler. Prüf-Agenten nehmen eigene Kopien.

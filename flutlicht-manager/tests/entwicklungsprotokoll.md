@@ -424,6 +424,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Fokus im Live-Spiel, Prüfung JE behoben:**
+    - **Fokus im Live-Spiel:** Taktik, Zurufe und Wechsel zeichnen den Inhalt neu. Der Fokus fiel dabei auf die Seite, jetzt bleibt er auf demselben Knopf. Gibt es den Knopf nicht mehr, geht der Fokus auf den aktiven Reiter.
+    - **Trainingsplan:**
+      - „Vorschlag“ steht in derselben Zeile wie der Name. Die Spalte rollt bei 1280×720 nicht mehr.
+      - Unter AUTO „Trainingsvorlage“ ist „Co-Trainer entscheidet“ gedrückt, auch wenn noch eine feste Vorlage gespeichert ist.
+    - **Post:** Nach dem Saisonwechsel steht beim letzten Spiel „letzte Saison“.
+    - **Kontrastmodus:**
+      - Tor ist im Ticker in Highlight gefüllt, Chance und Anpfiff haben einen Rahmen.
+      - Der unscharfe Vorschlag am Regler ist gepunktet.
   - **Ton-Knopf im Live-Spiel:**
     - In der Leiste unten steht neben dem Tempo 🔊 oder 🔇. Bisher ging das nur mit der Taste M oder über die Einstellungen, wo „Klang“ erst nach dem Rollen kommt.
     - Der Knopf meldet sich als „Stumm“ und ist bei stummem Ton gedrückt. Die Taste M zieht ihn mit.
