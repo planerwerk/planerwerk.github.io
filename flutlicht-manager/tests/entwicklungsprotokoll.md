@@ -433,8 +433,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Jetzt passen: Menü, Suche, Berater, Kartenverkauf, Pokal-Auslosung, Lizenz Stufe 3.
     - Tabellen in Fenstern haben dort engere Zeilen (1.2). Damit passen auch Stab-Rollen, Monate und Prognose und alle 15 gemessenen seltenen Fenster.
     - Das Lizenz-Fenster ist dort noch enger (Belohnungen, Schritte, leere Nebenquests). Stufe 1 bis 4 passen.
-    - Weiter innen rollen: die Einstellungen; 3 Nebenquests zugleich in Stufe 2 (+92, bei 1256×720 +69).
+    - Weiter innen rollen nur noch die Einstellungen (mit der Lernstufen-Tabelle gewollt lang).
     - Nachtrag: Das Bild im Kopf der Ereignisfenster ist dort 58 statt 84 px groß. Damit passt auch die Werbung (vorher +22). Alle Ereignisse einer Saison bei 1113×626 neu gemessen: keines rollt.
+    - **Lizenz-Fenster neu geordnet:** Es rollte bei 125 % (1026×720) schon ohne Nebenquests um 40 px, mit drei Nebenquests in Stufe 2 um 142 px, bei 1280×720 um 69 px.
+      - Die Belohnung steht als Liste im Fließtext neben ihrer Überschrift, statt als bis zu 22 Chips. Die Namen sind gelb unterlegt und brechen nicht in sich um.
+      - Knöpfe, Hinweis zum Abschalten und Verlauf stehen in einer Zeile.
+      - Die Schritte haben ab 1001 px eine etwas kleinere Schrift, die langen Namen brauchen eine Zeile weniger.
+      - Gemessen: Stufe 1 bis 3, ohne und mit Nebenquests, bei 1026×720, 1113×626, 1256×720 und 1366×698. Nichts rollt.
   - **Prüfung IX behoben** (Abschnitt IX in `konzepte/_konsistenzpruefung.md`):
     - Die Transferliste hat keine doppelten Tab-Halte mehr.
     - In Kader und Transfers bleibt der Fokus mit der Tastatur in der Liste.

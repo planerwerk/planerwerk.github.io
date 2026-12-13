@@ -4248,3 +4248,10 @@ In Ordnung:
 **Nachtrag (popolupo):** Werbeangebote bei 1113×626.
 - Bis 650 px Höhe ist das Bild im Kopf der Ereignisfenster (`.ovb .ag-kopf>.ag-bild`) 58 statt 84 px groß.
 - Die Werbung rollte vorher um 22 px, jetzt passt sie. Alle Ereignisse einer Saison neu gemessen: keines rollt bei 1113×626.
+
+**Nachtrag (popolupo):** Lizenz-Fenster (Hauptquest) bei 1280×720 mit 100, 115 und 125 %.
+- Vorher rollte es bei 1026×720 in Stufe 2 schon ohne Nebenquests (+40), mit zwei Nebenquests in Stufe 1 (+31), mit drei in Stufe 2 um 142 px. Bei 1256×720 mit drei um 69 px.
+- **Belohnung:** eine Liste (`ul.qs-lohn`) im Fließtext neben der Überschrift statt bis zu 22 Chips (8 Zeilen bei 1026 px). Die Namen sind gelb unterlegt, die Trennpunkte stehen am Zeilenende, ab 641 px bricht kein Name in sich um. Der Bildschirmleser hört eine Liste.
+- **Fußzeile `.lz-unten`:** Knöpfe, Hinweis zum Abschalten (kleiner, darf zweizeilig werden) und Verlauf in einer Zeile. Die Klasse `.lz-fuss` gab es schon für die Lizenzkarte im Büro.
+- **Schritte ab 1001 px:** Symbol 26 statt 30 px, Text 14 px. „Einzelgespräch geführt oder Transferangebot abgegeben“ braucht drei statt vier Zeilen.
+- Gemessen bei 1026×720, 1113×626, 1256×720, 1366×698 und 1920×1080, Stufe 1 bis 3, ohne und mit Nebenquests: Nichts rollt. Bei 985×554 (130 %) rollt es, dort warnt die Größeneinstellung.
