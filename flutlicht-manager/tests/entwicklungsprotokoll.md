@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JB behoben**:
+    - Urlaub- und Auftakt-Knöpfe in der Sommerkarte haben wieder 8 px Abstand, wenn sie untereinander stehen.
+    - Im Live-Spiel passen bei 115 % jetzt auch Taktik mit Meldung und die Halbzeit mit Lernstufen-Hinweis.
+    - Nach „Alles Freie selbst machen“ im Fenster „Wer was macht“ steht der Fokus auf dem ersten Schalter.
+    - Eine wirkungslose Regel ist entfernt.
   - **Live-Spiel bei 115 % und auf dem Laptop** (1113×626, 1366×698): Bisher rollte der Inhalt in sich, bei Elf +56, Taktik +27, Halbzeitansprache +48 und Elf zur Halbzeit +78 px.
     - Bis 700 px Höhe sind Tafel, Reiter und Spielerzeilen enger.
     - Die Antworten der Halbzeitansprache stehen neben dem Kabinenbild statt darunter.

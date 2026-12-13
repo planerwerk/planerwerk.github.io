@@ -4341,3 +4341,23 @@ In Ordnung:
   - Spielerzeilen mindestens 22 statt 26 px, Gesichter 17×20 px;
   - die Halbzeitkarte `.lv-hz.lv-kabine` als Raster: Kabinenbild links, Antworten oder Hinweis rechts.
 - Gemessen vor dem Anpfiff, in der 44. Minute, zur Halbzeit und nach dem Abpfiff bei 1026×720, 1113×626, 1256×720 und 1366×698: Es rollt nur noch die Konferenz am Pokaltag mit 31 anderen Spielen, wie gewollt.
+
+## JB. Prüfung der Änderungen 546f8cd..24886bb (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden Kalender, Ligatabellen und Live-Spiel bei niedrigen Fenstern sowie die Behebung von Prüfung JA. Gemessen wurde der alte Stand 546f8cd gegen den neuen, bei 1026×720, 1113×626, 1256×720 und 1366×698, die Halbzeit dazu bei 1024×570.
+
+In Ordnung:
+- `.kt` gibt es nur im Kalender, `.lg-tab` nur in der Tabellen-Ansicht, `.lv-sp2` nur im Reiter Wechsel.
+- Kalender: Alle Monate mit sechs Wochenzeilen passen bei 1113×626. Kein Zellinhalt ragt heraus.
+- Ligatabellen: Die Wappen sind nicht verzerrt. Die 3. Liga passt jetzt bei 1113×626 (vorher +47) und 1366×698 (vorher +1).
+- Halbzeit:
+  - Die Spalten sind richtig belegt, die Sprechblase bleibt im Bild.
+  - Die Tab-Reihenfolge läuft nur über die sieben Ansprache-Knöpfe.
+- `lizenzTabelle(true)`: Schalter, Fokus und „Zurück“ gehen. JA2 ist behoben.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JB1 | Niedrig: `.so-wahl` ohne Zeilenabstand. In der schmalen Trainingsspalte klebten die Urlaub- und die Auftakt-Knöpfe aneinander (0 px, vorher 8 px), der Knopfschatten lag auf der Reihe darunter. Die Spalte rollt dort ohnehin, die 8 px sparten also kein Rollen (JA3 war ein Fehlschluss). | ✅ behoben: wieder 8 px Zeilenabstand, nebeneinander 28 px. Saisonbilanz bei 1026, 1113 und 1366 px weiter ohne Rollen. |
+| JB2 | Niedrig: `main .lg-tab td{line-height:1.15}` im 650er-Block wirkte nie, weil `main .grid.wide td` spezifischer ist. | ✅ behoben: Regel entfernt. |
+| JB3 | Niedrig: Live-Spiel bei 1113×626, Restüberlauf: Taktik mit Meldung +23 px, Halbzeit mit Lernstufen-Hinweis +3 px. | ✅ behoben: Bis 700 px Höhe haben die Überschriften im Reiter Taktik 2 px Rand, die Aufstellungsbilder sind 36 statt 44 px breit, die Halbzeitkarte hat 10 px Innenabstand oben und unten. Jetzt rollt bei 1113×626 und 1366×698, mit und ohne Lernstufen, nur noch die Konferenz. |
+| JB4 | Niedrig (schon vorher so): Nach „Alles Freie selbst machen“ im Fenster „Wer was macht“ landete der Fokus auf ✕, weil es den Knopf danach nicht mehr gibt. | ✅ behoben: Fokus auf den ersten Schalter. |
