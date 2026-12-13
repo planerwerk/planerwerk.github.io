@@ -4244,3 +4244,7 @@ In Ordnung:
 **Nachtrag (popolupo):** Medien mit Interview-Karte.
 - Alle Karten darunter (Pressekarte, Zeitung, Gerüchte) sind jetzt gleich hoch begrenzt und rollen in sich.
 - Gemessen bei 1026×720, 1113×626 und 1256×720: Die Seite rollt nicht mehr (vorher +31 und +97 px).
+
+**Nachtrag (popolupo):** Werbeangebote bei 1113×626.
+- Bis 650 px Höhe ist das Bild im Kopf der Ereignisfenster (`.ovb .ag-kopf>.ag-bild`) 58 statt 84 px groß.
+- Die Werbung rollte vorher um 22 px, jetzt passt sie. Alle Ereignisse einer Saison neu gemessen: keines rollt bei 1113×626.
