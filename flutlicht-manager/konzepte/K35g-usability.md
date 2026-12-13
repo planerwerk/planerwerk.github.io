@@ -186,3 +186,20 @@ Stand 5.12.2026, Claude. Geprüft: popolupo-alpha 79d7fe5 mit `konzepte/_usabili
   - Live-Spiel: enger, die Halbzeitansprache steht neben dem Kabinenbild.
 - **„Wer was macht ›“** im Lizenz-Fenster öffnet jetzt ein eigenes Fenster mit der Tabelle und „‹ Zurück zur Lizenz“.
 - **Rollen weiter bewusst:** Spielerkarte, Einstellungen, „Wer was macht“ (rund 60 Zeilen) und die Konferenz am Pokaltag (31 Spiele). Sie rollen jeweils im Fenster, nicht die Seite.
+
+**Nachtrag 13.12.2026, abends (popolupo):** Kontrastmodus echt angesehen, Vorschlag im Trainingsplan.
+- **Kontrastmodus:**
+  - Alle 22 Ansichten, die Spielerkarte, die Einstellungen, das Zielgespräch, der Gegnerbericht und das Live-Spiel sind mit erzwungenem Kontrastmodus (Edge `--force-high-contrast`) angesehen.
+  - Was nur Farbe war, hat jetzt Form, Buchstaben oder Rahmen:
+    - Balken und Stufen;
+    - Zonen an den Reglern (kritisch durchgezogen, Achtung gestrichelt, gut in Highlight);
+    - Tabellenzonen;
+    - Form;
+    - „Heute“;
+    - gewählte Stufen und Reiter.
+  - Die Zeile „Im echten Kontrastmodus ist das noch nicht angesehen“ oben ist damit erledigt.
+- **R4 im Trainingsplan:**
+  - Bei einer festen Vorlage ist die des Co-Trainers gestrichelt mit „Vorschlag“ markiert.
+  - Bei „Co-Trainer entscheidet“ steht, was er gerade nimmt.
+  - Offen bleiben nur Stellen ohne klare Regel für einen Vorschlag.
+- **Post:** Die linke Hälfte ist nie leer. Das letzte eigene Spiel steht im Spielstand und bleibt bis zum nächsten.
