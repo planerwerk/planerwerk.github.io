@@ -424,9 +424,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JA behoben** (Abschnitt JA in `konzepte/_konsistenzpruefung.md`):
+    - „Wer was macht“ hat zwei Spalten statt drei, vorher rollten die Tabellen quer.
+    - Danach gehen die Einstellungen wieder zugeklappt auf.
+    - Die Sommerkarte im Training ist nicht mehr 8 px höher.
+    - Das kleinere Wappen in Ligatabellen gilt bis 720 px Höhe, damit passt die 3. Liga auch bei 1366×698.
   - **Tabelle bei 115 %** (1113×626): Spät in der Saison rollte die 3. Liga (20 Vereine) um 47 px, die 2. Liga um 12 px. Bis 650 px Höhe ist das Wappen in Ligatabellen 14 statt 16 px hoch, die Legende hat 12 px Schrift, die Kopfzeile mit „1. Liga · 2. Liga · 3. Liga“ ist enger. Gemessen mit RWE, KSC und FCB an Tag 120 und 250: alle 22 Ansichten passen.
   - **Kalender bei 115 %** (1113×626): Monate mit sechs Wochenzeilen (zum Beispiel Januar 2028) rollten um 49 px. Bis 650 px Höhe sind die Tageszellen jetzt enger (mindestens 48 statt 58 px). Alle Monate von einem Jahr vorher bis einem Jahr nachher gemessen, bei 1026×720, 1113×626, 1256×720 und 1366×698, auch mit Lernstufen: Nichts rollt. Die zweite Saison bis Januar mit allen Ansichten und Ereignissen dazu: auch nichts.
-  - **„Wer was macht ›“ im Lizenz-Fenster** öffnet ein eigenes Fenster nur mit der Tabelle, bis zu drei Spalten breit, und „‹ Zurück zur Lizenz“. Vorher öffnete der Knopf die ganzen Einstellungen (bei 1256×720 3324 px hoch, jetzt 1280 px). Die Schalter in der Tabelle bleiben im Fenster und behalten den Fokus. In den Einstellungen steht die Tabelle wie bisher.
+  - **„Wer was macht ›“ im Lizenz-Fenster** öffnet ein eigenes Fenster nur mit der Tabelle in zwei Spalten und „‹ Zurück zur Lizenz“. Vorher öffnete der Knopf die ganzen Einstellungen (bei 1256×720 3324 px hoch, jetzt 1280 px). Die Schalter in der Tabelle bleiben im Fenster und behalten den Fokus. In den Einstellungen steht die Tabelle wie bisher.
   - **Werbeangebote bei 125 %** (1026×720): Sie rollten um 207 px, weil die Flächen erst ab 982 px nebeneinander standen.
     - Jetzt schon ab 862 px. Zwischen 1001 und 1199 px haben die Tabellen 13,5 px Schrift und engere Zellen.
     - Das Bild im Kopf der Ereignisfenster ist bis 760 px Fensterhöhe 58 px groß (vorher nur bis 650 px).

@@ -4308,3 +4308,27 @@ In Ordnung:
 - Die Zeilenhöhe kam vom Wappen (16 px, `vertical-align:-3px`). Bis 650 px Höhe: `main .lg-tab .wp` 12×14 px, Legende 12 px mit kleinerem ⓘ, h2 der Kopfzeile ohne unteren Rand.
 - Versucht und verworfen: die Legende als eigene Karte unter den Torjägern. Dann war die rechte Spalte zu hoch, auch die 1. Liga rollte.
 - RWE, KSC und FCB an Tag 120 und 250 gemessen: alle 22 Ansichten passen.
+
+## JA. Prüfung der Änderungen 9621916..546f8cd (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- das kleine Ereignisbild;
+- Werbeangebote, Lizenz-Fenster, Saisonbilanz und Sommerkarte;
+- das neue Fenster „Wer was macht“;
+- `zoomEcht`.
+
+Gemessen auf einer Kopie von 546f8cd gegen 9621916, bei 1026×720, 1113×626, 1256×720 und 1366×698, dazu bei 600 und 492 px Breite.
+
+In Ordnung:
+- Das Lizenz-Fenster rollt in Stufe 1 bis 5, ohne und mit drei Nebenquests, auch bei „Lernstufen aus“ und „Alle geschafft“, nirgends mehr (vorher bis +142 px). Schmal ist es kürzer als vorher.
+- Die Belohnung bleibt für den Bildschirmleser eine Liste. Der Kontrast auf der gelben Unterlegung ist etwa 8,2 : 1.
+- Die Saisonbilanz und die Werbeangebote (FCB, KSC, RWE, SCP) rollen weder nach unten noch quer.
+- Die Regel für das Ereignisbild trifft nur `.ovb .ag-kopf`.
+- „Wer was macht“: Fokus, Schalter, Escape, „Zurück zur Lizenz“, ohne `S.lizenz` und nach dem Neuladen gehen.
+- `zoomEcht` ist richtig, die Prüfwerkzeuge melden nichts.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JA1 | Mittel: Im Fenster „Wer was macht“ waren drei Spalten (`columns:3 300px`) zu schmal für Tabellen mit Schalter (mindestens 388 px). Sie rollten quer (1026 px: +92, 1366 px: +5), „Dem Trainerstab geben“ war abgeschnitten. | ✅ behoben: zwei Spalten wie in den Einstellungen. Gemessen bei allen vier Größen: keine Tabelle rollt quer. |
+| JA2 | Niedrig: „Wer was macht“ setzte `LZT.offen`. Danach öffneten sich die Einstellungen mit aufgeklappter Tabelle (bei 1256×720 +2341 statt +784 px). | ✅ behoben: `lizenzTabelle(fest)` zeichnet die Tabelle im eigenen Fenster immer offen, ohne `LZT` und ohne `ontoggle`. Gemessen: Die Einstellungen gehen danach zugeklappt auf. |
+| JA3 | Niedrig: `.so-wahl` hatte 8 px Zeilenabstand. In der schmalen rechten Spalte des Trainings rollte die Spalte dadurch 8 px mehr. | ✅ behoben: Zeilenabstand 0 wie vorher, nur nebeneinander 28 px. |

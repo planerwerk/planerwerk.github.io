@@ -91,7 +91,7 @@ table.fliess td{white-space:normal}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .facts b{font-family:var(--f-disp);font-size:20px;font-variant-numeric:tabular-nums}
 .facts .fact-breit{grid-column:span 2}
-.so-wahl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.so-wahl>.row{margin:0} .fact-sub{display:block;font-size:12px;line-height:1.3;margin-top:2px} /* AC7 */
+.so-wahl{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}.so-wahl>.row{margin:0} .fact-sub{display:block;font-size:12px;line-height:1.3;margin-top:2px} /* AC7 */
 .vs{display:grid;gap:2px} .vs b{font-family:var(--f-disp);font-size:28px;line-height:1.1} .vs span{color:var(--mist);font-size:13px}
 .news{display:grid;gap:6px;max-height:460px;overflow:auto}
 .news div{padding:7px 10px;border-left:3px solid var(--rule);background:var(--night);border-radius:0 6px 6px 0;font-size:14px}
@@ -371,7 +371,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .kachel.mitfarbe .k-kopf{background:var(--g);color:#fff;margin:-14px -16px 4px;padding:9px 16px;border-radius:11px 11px 0 0}
 .kachel.mitfarbe .k-kopf h2{color:#fff;font-size:13px}
 @media (min-width:1001px){.lz-grs{columns:2 440px;column-gap:18px}.lz-grs>h4{break-after:avoid;margin-top:6px}.lz-grs tr{break-inside:avoid}.lz-grs td{white-space:normal}.lz-grs td button{white-space:nowrap}} /* „Lernstufen: wer was macht“ in zwei Spalten: vorher 3650 px hoch, fünf Bildschirme (10.12.2026) */
-#lz-werwas .lz-tabelle>summary{display:none}@media (min-width:1001px){.ovb.ovb:has(#lz-werwas){width:min(1240px,100%)}#lz-werwas .lz-grs{columns:3 300px}} /* eigenes Fenster „wer was macht“ aus der Lizenz: breit, ab 1001 px bis drei Spalten (13.12.2026) */
+#lz-werwas .lz-tabelle>summary{display:none}@media (min-width:1001px){.ovb.ovb:has(#lz-werwas){width:min(1240px,100%)}} /* eigenes Fenster „wer was macht“ aus der Lizenz: breit, zwei Spalten wie in den Einstellungen (drei rollten quer, Prüfung JA1) */
 .mitnehmen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 14px} /* Trainerteam mitnehmen in Spalten: das Fenster „Entlassen!“ rollte bei 1280 × 720 um 41 px (10.12.2026) */
 @media (min-width:1001px) and (max-width:1199px){.k-kopf h2,.kachel.mitfarbe .k-kopf h2{letter-spacing:.02em;font-size:12px}.kachel.mitfarbe .k-kopf{padding-left:12px;padding-right:12px}} /* 125 %: „MANNSCH…“ und „DEIN LETZTES POKALSP…“ passten nicht (10.12.2026) */
 .kachel.mitfarbe .k-marke{background:#fff}
