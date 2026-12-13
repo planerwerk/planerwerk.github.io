@@ -171,7 +171,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 /* Form der letzten fünf Ligaspiele (K35c N36) */
 .form-z{display:flex;align-items:center;gap:4px;margin:4px 0;font-size:13px;font-weight:700;color:var(--mist)}
 .form-z i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;color:#fff;font-size:12px;font-weight:800}
-.form-z i.s{background:var(--good)} .form-z i.u{background:#8a94a6} .form-z i.n{background:var(--bad)}
+.form-z i.s{background:var(--good)} .form-z i.u{background:#5f6b7f} .form-z i.n{background:var(--bad)} /* U dunkler: 5,4:1 mit weisser Schrift, #8a94a6 hatte 3,1:1 (Pruefung JD4) */
 /* Ausblick (K35c N37): Zeitpunkt als Kopfzeile, darunter Wappen, Gegner und Ort; ohne Spiel gestrichelt mit Grund */
 .aw{display:grid;align-content:start;gap:3px;font-size:12px;line-height:1.2;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--turf2);min-height:30px;min-width:0}
 .aw-k{color:var(--mist);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
@@ -564,7 +564,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wahl-regler:not(:has(.wahl-vor)) .wahl-wert{padding:2px 7px;min-height:26px}
 .wahl-liste{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(520px,80vw);max-height:280px;overflow:auto;background:#fff;border:2px solid var(--kante);border-radius:10px;padding:6px;box-shadow:0 4px 0 var(--kante)}
 .wahl-liste[hidden]{display:none}
-.wahl-feld.vorschlag,.wahl-zahl.vorschlag{outline:2px dashed var(--signal-dunkel,#c99700);outline-offset:1px}
+.wahl-feld.vorschlag,.wahl-zahl.vorschlag,.opt.vorschlag{outline:2px dashed var(--signal-dunkel,#c99700);outline-offset:1px}
 .wahl-feld.geaendert,.wahl-zahl.geaendert{outline:3px solid var(--signal);outline-offset:1px}
 .wahl-vs{flex-basis:100%;font-size:10px;font-weight:700;color:var(--mist);line-height:1;padding-left:4px}
 .wahl-feld.aus{opacity:.6}
@@ -1460,7 +1460,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .gi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gi .card{margin:0}.gi h3{margin:0 0 8px}
 .gi-form{display:flex;gap:8px}
-.gi-kreis{width:22px;height:22px;border-radius:50%;border:2px solid var(--kante);display:inline-grid;place-items:center;font-size:11px;font-weight:800;line-height:1;color:#fff} /* Buchstabe S, U, N wie in der Form-Leiste im Buero, sonst nur Farbe (Pruefung JC3) */
+.gi-kreis{width:22px;height:22px;border-radius:50%;border:2px solid var(--kante);display:inline-grid;place-items:center;font-size:11px;font-weight:800;line-height:1;color:#fff} /* Buchstabe S, U, N wie in der Form-Leiste im Buero (die Farbe fuer U ist hier Gelb, dort Grau), sonst nur Farbe (Pruefung JC3, JD4) */
 .gi-kreis.good{background:var(--good)}.gi-kreis.warn{background:var(--gelb);color:var(--kante)}.gi-kreis.bad{background:var(--bad)}
 .gi-ausl{display:flex;flex-wrap:wrap;gap:8px}
 .gi-aus{display:grid;justify-items:center;position:relative;font-size:12px}
@@ -1474,7 +1474,7 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 /* Windows „Animationen anzeigen: aus“: alle übrigen Bewegungen kurz und einmalig, auch die ohne eigene Regel (10.12.2026). Kein Skript wartet auf animationend oder transitionend. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* Windows-Kontrastmodus: Gewähltes und Markiertes zeigt sich sonst nur über die Hintergrundfarbe, die Windows überschreibt. Hier ein Rahmen in der Systemfarbe (10.12.2026) */
-@media (forced-colors:active){[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]{outline:3px solid Highlight;outline-offset:1px}tr.me>td{border-top:2px solid Highlight;border-bottom:2px solid Highlight}tr.click:focus-visible,.erkl-i:focus-visible{outline:3px solid Highlight}.lz-i.ok{outline:2px solid Highlight}}
+@media (forced-colors:active){[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]{outline:3px solid Highlight;outline-offset:1px}.tabs [aria-pressed="true"]{outline-offset:-4px}tr.me>td{border-top:2px solid Highlight;border-bottom:2px solid Highlight}tr.click:focus-visible,.erkl-i:focus-visible{outline:3px solid Highlight}.lz-i.ok{outline:2px solid Highlight}}
 .nur-hk{display:none} /* nur im Kontrastmodus sichtbar, dort ersetzt es .ohne-hk: Tabellenzonen mit Zeichen statt Farben (13.12.2026) */
 /* Kontrastmodus, Balken (13.12.2026): Fuellungen sind Hintergruende oder Verlaeufe und fielen weg, Vorstand, Zuschauer, Frische und Druck waren leer. Jetzt Fuellung in Highlight (mit !important, sonst gewinnen .rg-fill.good und .lv-sb.gast i), die Spur mit Rahmen. Zonen und Marken auch mit !important, regler.css kommt spaeter; Achtung gestrichelt, kritisch durchgezogen, gut in Highlight */
-@media (forced-colors:active){.rg-fill,.rg-tug-bar>.a,i[style*="width:"]{forced-color-adjust:none;background:Highlight!important;box-shadow:none}.rg-tug-bar>.mid{forced-color-adjust:none;background:CanvasText!important}.ic{forced-color-adjust:none}.wt.heute,.kt.heute{outline:3px solid Highlight;outline-offset:-3px}.ba-stufe i,.zg-geduld i,.st-fig i{border:1px solid CanvasText}.ba-stufe i.an,.zg-geduld i.an,.st-fig i.an{forced-color-adjust:none;background:Highlight}.rg-zone{forced-color-adjust:none;background:CanvasText!important}.rg-zone.warn{background:repeating-linear-gradient(90deg,CanvasText 0 4px,transparent 4px 7px)!important}.rg-zone.good{background:Highlight!important}.rg-rec.fuzzy{border:1px dashed CanvasText!important}.rg-mk{forced-color-adjust:none;background:CanvasText!important}.nur-hk{display:inline}.ohne-hk{display:none}td.z1::before{content:"▲ "}td.z2::before{content:"△ "}td.z3::before{content:"◆ "}td.z4::before{content:"▼ "}.meter,.mb-bar,.tm-balken,.ba-balken,.lv-sb,.lv-zeit-bahn{border:1px solid CanvasText}}
+@media (forced-colors:active){.rg-fill,.rg-tug-bar>.a,i[style*="width:"]{forced-color-adjust:none;background:Highlight!important;box-shadow:none}.rg-tug-bar>.mid{forced-color-adjust:none;background:CanvasText!important}.ic.Y,.ic.R,.ic.I{forced-color-adjust:none}.wt.heute,.kt.heute{outline:3px solid Highlight;outline-offset:-3px}.ba-stufe i,.zg-geduld i,.st-fig i{border:1px solid CanvasText}.ba-stufe i.an,.zg-geduld i.an,.st-fig i.an{forced-color-adjust:none;background:Highlight}.rg-zone{forced-color-adjust:none;background:CanvasText!important}.rg-zone.warn{background:repeating-linear-gradient(90deg,CanvasText 0 4px,transparent 4px 7px)!important}.rg-zone.good{background:Highlight!important}.rg-rec.fuzzy{border:1px dashed CanvasText!important}.rg-mk{forced-color-adjust:none;background:CanvasText!important}.nur-hk{display:inline}.ohne-hk{display:none}td.z1::before{content:"▲ "}td.z2::before{content:"△ "}td.z3::before{content:"◆ "}td.z4::before{content:"▼ "}.meter,.mb-bar,.tm-balken,.ba-balken,.lv-sb,.lv-zeit-bahn{border:1px solid CanvasText}}

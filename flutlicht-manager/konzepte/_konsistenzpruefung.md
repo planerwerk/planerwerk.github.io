@@ -4416,3 +4416,30 @@ In Ordnung:
   - `.rg-rec.fuzzy`: gestrichelter Rahmen statt Verlauf;
   - `.zg-geduld i.an` und `.st-fig i.an`: gefüllt wie `.ba-stufe`.
 - Ebenfalls gefunden: `.ba-stufe` lief bei 12 Stufen (VIP-Logen) um 43 px aus der Karte. Die Stufen sind jetzt `flex:0 1 14px`.
+
+## JD. Prüfung der Änderungen 7205b73..761f179 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- die Behebung von JC (Gegnerbericht-Form, `aria-pressed` an Stufen und Live-Reitern, Kartensymbole, Kontrastmodus);
+- das Halbzeit-Raster ab 961 px;
+- die Bürokacheln bei großem Bildschirm;
+- die Tooltips im Europapokal;
+- der Stab bei 1280×642.
+
+Gemessen mit einer Kopie von jslauf mit `--force-high-contrast`.
+
+In Ordnung:
+- Buchstaben und Farben der `.gi-kreis` (alle mindestens 5,7:1);
+- `aria-pressed` bleibt nach jedem Umschalten richtig;
+- der Listener zeichnet nur mit Spielstand neu;
+- Halbzeit bei 961, 980 und 1000 px mit Lernstufen ohne Rollen;
+- Kacheln bei 1700×1200;
+- Prüfwerkzeuge ohne Befund.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JD1 | Mittel: Die Zonen- und Markenregeln aus JC9 verloren gegen `css/regler.css` (wird später geladen). In dunklen Kontrastthemen waren Ziel und Deckel kaum sichtbar (1,3 bis 1,6:1), die Zonen wieder rot, braun und grün. | ✅ schon in 8c59abe behoben (`!important`, Achtung gestrichelt), siehe Nachtrag zu JC9. |
+| JD2 | Niedrig: `.tabs` ist ein Rollbereich und schnitt den Rahmen des gedrückten Live-Reiters oben und unten ab. | ✅ behoben: Im Kontrastmodus liegt der Rahmen in `.tabs` innen (`outline-offset:-4px`). |
+| JD3 | Niedrig: `.ic{forced-color-adjust:none}` galt für alle Tickersymbole. Der Wechsel (`.ic.S`) verlor seinen Rahmen in CanvasText, Anpfiff und Halbzeit (`.ic.K`) hatten auf hellem Grund nur 1,5:1. | ✅ behoben: nur noch `.ic.Y`, `.ic.R`, `.ic.I`. |
+| JD4 | Niedrig (schon vorher): U in der Form-Leiste im Büro war weiß auf #8a94a6, nur 3,1:1. Der Kommentar zu `.gi-kreis` behauptete gleiche Farben. | ✅ behoben: #5f6b7f (5,4:1), Kommentar richtiggestellt. |
+| JD5 | Niedrig (schon vorher, Randbemerkung): `.ba-stufe` hatte ein `aria-label` ohne Rolle. „Heute“ in Wochenleiste und Kalender war für Bildschirmleser nicht erkennbar. | ✅ behoben: `role="img"`, `aria-current="date"`. |

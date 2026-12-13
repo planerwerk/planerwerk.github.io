@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Trainingsplan mit Vorschlag am Knopf, Prüfung JD behoben:**
+    - **Trainingsplan (K35e R4):**
+      - Bei einer festen Vorlage ist die Vorlage, die der Co-Trainer jetzt nähme, gestrichelt umrandet und mit „Vorschlag“ beschriftet. Wie bei Rollen und Kapitän.
+      - Bei „Co-Trainer entscheidet“ steht darunter, welche Vorlage er gerade nimmt, zum Beispiel „nimmt zurzeit: Standardwoche“.
+      - Der Satz mit „Ihn planen lassen“ bleibt.
+    - **Form-Leiste im Büro:** U ist dunkler grau, damit die weiße Schrift lesbar ist (5,4:1 statt 3,1:1).
+    - **Kontrastmodus:**
+      - Der Rahmen am gedrückten Live-Reiter liegt innen, vorher war er oben und unten abgeschnitten.
+      - Nur Gelb, Rot und Verletzung behalten ihre Farbe. Die übrigen Tickersymbole folgen wieder dem System.
+    - **Bildschirmleser:** „Heute“ in Wochenleiste und Kalender ist als heutiges Datum markiert. Die Bauplan-Stufen werden als „Stufe x von y“ vorgelesen.
   - **Post, Bauplan und Kontrastmodus in allen Ansichten:**
     - **Post:** Die Karte „Letztes Spiel“ mit den Noten kam nur aus dem Spieltag selbst. Schon am nächsten Spieltag anderer Vereine oder nach dem Laden war sie weg, und die linke Hälfte der Post blieb leer. Jetzt merkt sich der Spielstand das letzte eigene Spiel (`S.letztesSpiel`, etwa 190 Zeichen) und zeigt das Datum dazu. Nach einem Vereinswechsel ist es leer. Ist links gar nichts, steht dort „Nichts offen“.
     - **Bauplan:** Die Stufenleiste der VIP-Logen (12 Stufen) lief bei 1280×720 um 43 px aus der Karte. Die Stufen schrumpfen jetzt mit. Gemessen bei 1026, 1113, 1256 und 1366 px Breite.
