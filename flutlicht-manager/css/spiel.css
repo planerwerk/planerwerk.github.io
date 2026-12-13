@@ -101,6 +101,7 @@ table.fliess td{white-space:normal}
 .nw-weg:hover,.nw-weg:focus-visible{opacity:1}
 .nw-alle{font-size:13px;padding:3px 10px}
 .nw-klein{opacity:.72} /* Kleinigkeiten in der Post, nur auf Wunsch sichtbar (Test 8) */
+.nw-mehr{font-size:13px;padding:2px 10px;margin-left:6px}.tm-neu{display:inline-block;font-size:11px;font-weight:800;padding:0 6px;border-radius:8px;background:var(--signal);color:var(--kante)}.wl-tab{max-height:52vh;overflow:auto}.wl-filter{margin-bottom:6px} /* Neueste Wechsel (Test 8) */
 .news .good{border-color:var(--good)} .news .bad{border-color:var(--bad)} .news .offer{border-color:var(--amber)} .news .tr{border-color:var(--blue)}
 .ov{position:fixed;inset:0;background:color-mix(in srgb,var(--night) 88%,transparent);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .ovb{background:var(--night);border:3px solid var(--kante);border-radius:18px;padding:18px;width:min(1000px,100%);display:grid;gap:14px;min-width:0;box-shadow:0 6px 0 var(--kante)}
