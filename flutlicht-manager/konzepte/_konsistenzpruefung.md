@@ -4286,3 +4286,9 @@ In Ordnung:
 - Die Karte Sommerpause (`sommerKarte`, auch im Training) hat Urlaub und Trainingsauftakt in `.so-wahl` nebeneinander, wenn Platz ist. Die Erklärung zum Auftakt steht vor den Knöpfen und wandert wie vorher ins ⓘ.
 - Gemessen bei 1026×720, 1113×626, 1256×720 und 1366×698, mit und ohne Lernstufen: Nichts rollt.
 - **Bewusst weiter rollbar:** die Spielerkarte (bei 1256×720 eigen +473, fremd +534) und die Einstellungen, siehe Entwicklungsprotokoll („Bewusst gelassen“).
+
+**Nachtrag (popolupo):** Werbeangebote bei 1026×720 (125 %).
+- Sie rollten um 207 px: `.wb-raster{columns:2 480px}` braucht 982 px, bei 1026 px ist der Inhalt 905 px breit, also nur eine Spalte.
+- Jetzt `columns:2 420px`. Zwischen 1001 und 1199 px haben die Tabellen 13,5 px Schrift, 11 px Kopf und Zellen mit 4 px Abstand.
+- Das kleine Bild im Ereigniskopf (58 px) gilt jetzt bis 760 px Fensterhöhe, also auch bei 1280×720 mit 100 und 125 %.
+- Alle Ereignisse einer Saison bei 1026×720, 1113×626, 1256×720 und 1366×698 gemessen: keines rollt, nichts rollt quer.

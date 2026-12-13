@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Werbeangebote bei 125 %** (1026×720): Sie rollten um 207 px, weil die Flächen erst ab 982 px nebeneinander standen.
+    - Jetzt schon ab 862 px. Zwischen 1001 und 1199 px haben die Tabellen 13,5 px Schrift und engere Zellen.
+    - Das Bild im Kopf der Ereignisfenster ist bis 760 px Fensterhöhe 58 px groß (vorher nur bis 650 px).
+    - Alle Ereignisse einer Saison, mit und ohne Lernstufen, bei 1026×720, 1113×626, 1256×720 und 1366×698 gemessen: keines rollt.
   - **Saisonbilanz bei 125 % und 115 %:** Sie rollte am Saisonende bei 1026×720 um 191 px, bei 1113×626 um 40 px und bei 1366×698 um 2 px.
     - Alle Kennzahlen stehen in einer Zeile, die Ergebnisse haben eine etwas kleinere Schrift (14 px).
     - In der Karte Sommerpause stehen Urlaub und Trainingsauftakt nebeneinander, wenn Platz ist (`.so-wahl`, auch im Training).
