@@ -426,6 +426,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
   - **Fokus im Live-Spiel, Prüfung JE behoben:**
     - **Fokus im Live-Spiel:** Taktik, Zurufe und Wechsel zeichnen den Inhalt neu. Der Fokus fiel dabei auf die Seite, jetzt bleibt er auf demselben Knopf. Gibt es den Knopf nicht mehr, geht der Fokus auf den aktiven Reiter.
+    - **Fokus bei gesperrten Knöpfen:** Ist ein Knopf nach dem Klick gesperrt, zum Beispiel die Mannschaftsansprache, geht der Fokus auf die Überschrift davor („Mannschaftsansprache“) statt auf die Seite. Gemessen in Einstellungen, Live-Spiel (Taktik, Zurufe, Wechsel), Training, Finanzen und Kabine.
     - **Trainingsplan:**
       - „Vorschlag“ steht in derselben Zeile wie der Name. Die Spalte rollt bei 1280×720 nicht mehr.
       - Unter AUTO „Trainingsvorlage“ ist „Co-Trainer entscheidet“ gedrückt, auch wenn noch eine feste Vorlage gespeichert ist.
