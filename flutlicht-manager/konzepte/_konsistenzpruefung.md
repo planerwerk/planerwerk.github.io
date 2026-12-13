@@ -4363,3 +4363,14 @@ In Ordnung:
 | JB4 | Niedrig (schon vorher so): Nach „Alles Freie selbst machen“ im Fenster „Wer was macht“ landete der Fokus auf ✕, weil es den Knopf danach nicht mehr gibt. | ✅ behoben: Fokus auf den ersten Schalter. |
 
 **Nachtrag zu JB3 (popolupo):** Bei 1026×720 und 1256×720 rollte die Halbzeit mit Lernstufen-Hinweis noch +12 px, weil die Antworten dort unter dem Kabinenbild standen. Das Raster der Halbzeitkarte gilt jetzt ab 1001 px Breite in jeder Höhe. Gemessen bei 1026×720, 1113×626, 1256×720, 1366×698 und 1920×1080, mit und ohne Lernstufen: Die Halbzeit rollt nirgends, kein Knopf ist abgeschnitten.
+
+**Nachtrag (popolupo):** Kontrastmodus von Windows, erstmals angesehen.
+- **Wie:** Der Test-Edge kann ihn mit `--force-high-contrast` nachstellen, `matchMedia('(forced-colors: active)')` ist dann wahr. Ein echter Windows-Kontrastmodus ist weiter nicht angesehen.
+- **Balken:** Im Kontrastmodus fallen Hintergrundfarben und Verläufe weg. Vorstand im Kopf, Zuschauer, Frische im Wechsel-Reiter, Druck und die Spielstatistik waren deshalb leer.
+  - Jetzt gilt für `.rg-fill`, `.rg-tug-bar>.a` und alle `<i style="width:…">` `forced-color-adjust:none` mit `background:Highlight!important`. Das `!important` ist nötig, weil sonst `.rg-fill.good` und `.lv-sb.gast i` gewinnen.
+  - Die Spuren `.meter`, `.mb-bar`, `.tm-balken`, `.ba-balken`, `.lv-sb` und `.lv-zeit-bahn` haben einen Rahmen in CanvasText.
+- **Ligatabelle:** Die Zonen waren ein farbiger Schatten (`td.z1`–`z4`) und fehlten ganz, die Legende nannte nur Farben.
+  - Jetzt stehen im Kontrastmodus ▲ △ ◆ ▼ vor dem Platz.
+  - Die Legende hat einen zweiten Teil `.nur-hk` mit denselben Zeichen, der Farbteil `.ohne-hk` ist dort versteckt.
+  - `begriffeMarkieren` überspringt den jeweils versteckten Teil, sonst fehlte das ⓘ zu „Relegation“ im Kontrastmodus.
+- Ohne Kontrastmodus ist alles unverändert (Bildvergleich Tabelle). Alle Ansichten passen bei 1113×626 weiter.
