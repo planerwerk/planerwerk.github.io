@@ -4404,3 +4404,15 @@ In Ordnung:
 | JC8 | Niedrig (schon vorher): Der aktive Live-Reiter hatte nur `.on`. | ✅ behoben: `aria-pressed` beim Zeichnen und beim Umschalten. |
 | JC9 | Niedrig (schon vorher): Warnzonen `.rg-zone` verschwanden, Marken `.rg-mk` (Ziel, Deckel) waren nur Lücken. | ✅ behoben: Im Kontrastmodus Zonen in CanvasText (gut in Highlight), Marken in CanvasText. Gut, Achtung und kritisch bei `.mb-bar` und `.meter` bleiben einheitlich. Die Zahl steht daneben. |
 | JC10 | Niedrig (schon vorher): Bei 1000×720 rollte die Halbzeit mit Lernstufen 12 px. | ✅ behoben: Das Raster gilt schon ab 961 px Breite. Schmaler wären es fünf Knopfzeilen (880 px: +80 statt +53), deshalb nicht noch tiefer. |
+
+**Nachtrag zu JC9 (13.12.2026):**
+- Die Regeln für `.rg-zone` und `.rg-mk` im Kontrastmodus wirkten nicht. `css/regler.css` wird nach `css/spiel.css` geladen, und `.rg-zone.bad`, `.rg-zone.warn` und `.rg-zone.good` sind spezifischer.
+- Jetzt mit `!important`:
+  - kritisch durchgezogen in CanvasText;
+  - Achtung gestrichelt;
+  - gut in Highlight;
+  - Marken in CanvasText.
+- Im Kontrastmodus nachgezogen:
+  - `.rg-rec.fuzzy`: gestrichelter Rahmen statt Verlauf;
+  - `.zg-geduld i.an` und `.st-fig i.an`: gefüllt wie `.ba-stufe`.
+- Ebenfalls gefunden: `.ba-stufe` lief bei 12 Stufen (VIP-Logen) um 43 px aus der Karte. Die Stufen sind jetzt `flex:0 1 14px`.

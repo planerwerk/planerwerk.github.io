@@ -60,7 +60,7 @@ function tagesSpieleAbschliessenLauf(out){const d=out.tag;S.gespielt=d;
     else if(g.art==='supercup'){const r=g.list[0],w=winner(r);S.supercup.r={hg:r.hg,ag:r.ag,pen:r.pen||null,sieger:w};supercupPraemie(r,w);
       news(`Supercup: ${tn(r.h)} – ${tn(r.a)} ${r.hg}:${r.ag}${elfText(r.pen)}. ${tn(w)} holt den Supercup.`,mg?(w===S.my?'good':'bad'):'');}
     else if(g.art==='eu')euNachSpielen(g,mg);} // Europapokal (K37, U19a)
-  letztesSpielMerken(out.mine,d); // Joker und frühe Auswechslungen für Karten (K05c)
+  letztesSpielMerken(out.mine,d);letztesSpielSichern(out.mine,d); // Karte „Letztes Spiel“ in der Post. Joker und frühe Auswechslungen für Karten (K05c)
   trainerNachSpiel(out.mine,d); // Sperre des Trainers: ein Spiel abgesessen (K09g)
   presseNachSpiel(out.mine);spielfeldrandNachSpiel(out.mine); // Interview am Spielfeldrand (K29f). Kampfansagen prüfen, Pressekonferenz nach Krise, Serie, Kantersieg (K29 §5.4, U17a)
   S.trust=clamp(S.trust,0,100);vorstandPruefen();
