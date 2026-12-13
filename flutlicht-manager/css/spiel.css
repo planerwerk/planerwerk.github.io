@@ -28,6 +28,7 @@ button{cursor:pointer;background:#fff;border:2px solid var(--kante);border-radiu
 button:hover{background:var(--turf2)} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible,h3[tabindex="-1"]:focus-visible,.card[tabindex="-1"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px} /* Ziel des Fokus nach Ansichtswechsel oder gesperrtem Knopf (13.12.2026) */
 tr.click:focus-visible{outline:3px solid var(--amber);outline-offset:-3px} /* Zeilen mit der Tastatur (10.12.2026) */
 select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6px 8px;max-width:100%}
 textarea{width:100%;min-height:90px;font-size:12px}

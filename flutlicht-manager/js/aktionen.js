@@ -5,7 +5,9 @@ function tab(k,anker){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ov
 // zurück im Büro auf der Kachel, von der man kam. Nur wenn niemand sonst den Fokus gesetzt hat (Anker, Fenster, Tour).
 function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySelector||vor===TAB)return;const a=document.activeElement;if(a&&a!==document.body)return;
   try{let z=null;if(TAB==='buero'&&typeof kwKacheln==='function'){const l=kwKacheln(),k=l.find(x=>x.tab===vor&&!x.anker)||l.find(x=>x.tab===vor);z=k&&document.querySelector(`main .bk[data-nav="${k.id}"]`);}
-    if(!z){z=document.querySelector('.akopf h1')||document.querySelector('main h1');if(z)z.setAttribute('tabindex','-1');}if(z)z.focus({preventScroll:true});}catch(e){}} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
+    if(z)z.focus({preventScroll:true});else ansichtKopfFokus();}catch(e){}}
+// Fokus auf die Überschrift der Ansicht; im Büro ist sie unsichtbar (h1.sr), dort die erste Kachel. Letzter Rückfall, wenn sonst nichts den Fokus hat.
+function ansichtKopfFokus(){if(typeof document==='undefined'||!document.querySelector)return;const h=document.querySelector('.akopf h1'),z=h||(TAB==='buero'&&document.querySelector('main .bk:not(.zu)'))||document.querySelector('main h1');if(!z)return;if(/^H\d$/.test(z.tagName))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(e){}} // anker: zur Karte mit dieser Überschrift (Kachelwand, js/kachelwand.js)
 // Aufstellung ohne Auswahllisten (Testprotokoll T35.5): erst einen Platz, dann einen Spieler wählen oder umgekehrt; zwei Plätze nacheinander tauschen sie
 let AS_WAHL=null;
 function aufstWahl(i){const w=AS_WAHL;AS_WAHL=null;if(w&&w.p!=null){setSlot(i,w.p);return;}if(w&&w.s!=null&&w.s!==i){const x=myXI()[w.s];if(x!=null){setSlot(i,x);return;}}if(!w||w.s!==i)AS_WAHL={s:i};render();}

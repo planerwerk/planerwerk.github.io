@@ -429,7 +429,8 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - **Knopf weg nach dem Klick** (Stab „Entlassen“ und „Verlängern“, Karten in der Post): Der Fokus geht auf das Element an derselben Stelle der Tab-Reihenfolge, also das nächste. Gibt es in der Ansicht nichts mehr (Fans nach dem Gespräch), geht er auf die Überschrift der Ansicht.
     - **↺ am Zahlenfeld:** Nach „Vorschlag wiederherstellen“ verschwindet der Knopf. Der Fokus geht jetzt auf das Feld.
     - Eine fokussierte Überschrift behält den Fokus, wenn die Seite gleich noch einmal gezeichnet wird (Tour nach dem ersten Zielgespräch).
-    - Mit der Maus sieht man davon nichts: Den Ring gibt es nur bei Bedienung mit der Tastatur.
+    - Mit der Maus sieht man davon nichts: Den Ring gibt es nur bei Bedienung mit der Tastatur. Überschriften und Karten, die so den Fokus bekommen, haben denselben Ring wie die Knöpfe.
+    - **In Fenstern** (Spielerkarte, Stabmarkt, Transferfenster, Aufstellung, Eigene Vorlage, Kabine, Finanzen, Sponsorentag, Gespräch, Menü, Einstellungen; 195 Klicks): ◀ und ▶ einer Auswahl sind am Ende der Liste gesperrt. Der Fokus geht dann auf den Wert statt auf die Seite. Schließt sich ein Fenster, das von selbst aufging, geht der Fokus auf die Überschrift der Ansicht, im Büro auf die erste Kachel.
   - **Prüfung JF behoben, Live-Spiel mit der Tastatur:**
     - **Live-Inhalt nur bei Änderung neu:** Das laufende Spiel schrieb Taktik, Zurufe und Pausenkarte bei jedem Tick neu. Der Fokus auf der ⓘ sprang dabei auf den Reiter zurück, und man kam mit Tab nicht bis zu den Grundordnungen. Jetzt wird nur neu geschrieben, wenn sich etwas geändert hat.
     - **„Weiter ▶“ nimmt den Fokus nur einmal:** beim Erscheinen der Ereigniskarte und beim Abpfiff. Ton, Taste M und Tempo holten ihn vorher jedes Mal dorthin, ein Enter danach ließ das Spiel weiterlaufen.

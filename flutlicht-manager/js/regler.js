@@ -82,6 +82,8 @@ const zonenText=(w,z)=>{const q=zonenTreffer(w,z);return q&&q.text?q.text:'';};
 // zusammen höchstens WAHL.zeichen Zeichen) oder zu einem Regler „◀ Wert ▾ ▶“ mit aufklappbarer Liste. Zahlenfelder und Schieberegler bekommen − und +.
 // Die Liste bleibt unsichtbar als Quelle im Dokument: onchange, Formulare und Tests lesen sie weiter. data-vorschlag am Element: unverändert gestrichelt mit
 // „Vorschlag“ darunter, geändert voll mit ● am Wert und ↺ zurück zum Vorschlag. Gesperrt (Lizenz): blass mit 🔒. data-roh: bleibt, wie es ist.
+// Ziel für den Fokus nach dem Umschalten: ◀ oder ▶ sind am Ende der Liste gesperrt, dann der Wertknopf (13.12.2026, vorher fiel der Fokus auf die Seite)
+const wahlFokusZiel=(w,sel)=>{const b=w.querySelector(sel);return b&&!b.disabled?b:w.querySelector('.wahl-wert:not([disabled])')||w.querySelector('[aria-pressed="true"]:not([disabled])')||b;};
 const WAHL={knoepfe:6,zeichen:40};let WAHL_FOKUS=null,WAHL_NR=0;
 // Klasse wahl-feld (die Klasse wahl gibt es schon in Aufstellung und Sommerpause, Prüfung IF1). Name aus dem Label ohne Möglichkeiten und Ausgaben (IF3).
 function wahlName(el){const a=el.getAttribute('aria-label');if(a)return a;const L=el.labels&&el.labels[0];if(!L||!L.cloneNode)return'';const c=L.cloneNode(true);
@@ -94,7 +96,7 @@ function wahlAufbauen(wurzel){if(typeof document==='undefined'||!wurzel||!wurzel
     s.classList.add('wahl-quelle');s.tabIndex=-1;s.setAttribute('aria-hidden','true');s.after(w);
     s.addEventListener('change',()=>wahlZeichnen(s,w,n));wahlZeichnen(s,w,n);});
   [...wurzel.querySelectorAll('input[type=number]:not([data-roh]),input[type=range]:not([data-roh])')].forEach(e=>{if(!e.__wahl){e.__wahl=1;wahlZahl(e);}});
-  const f=WAHL_FOKUS;if(f&&f.wo===wahlWo(wurzel)&&(!document.activeElement||document.activeElement===document.body)){const s=alle[f.n],w=s&&s.nextElementSibling,b=w&&w.querySelector&&w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});WAHL_FOKUS=null;}catch(e){}}}
+  const f=WAHL_FOKUS;if(f&&f.wo===wahlWo(wurzel)&&(!document.activeElement||document.activeElement===document.body)){const s=alle[f.n],w=s&&s.nextElementSibling,b=w&&w.querySelector&&wahlFokusZiel(w,f.sel);if(b)try{b.focus({preventScroll:true});WAHL_FOKUS=null;}catch(e){}}}
 function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.disabled,geaendert=v!=null&&s.value!==''&&s.value!==v,i=s.selectedIndex,cur=o[i]||o[0]; /* leer („– wählen –“) gilt nicht als geändert (IF10) */
   const kurz=s.dataset.wahl==='kurz',knoepfe=!kurz&&o.length<=WAHL.knoepfe&&o.reduce((a,x)=>a+x.text.length,0)<=WAHL.zeichen,pkt=x=>geaendert&&x===cur?'● ':''; /* kurz: nur der Wert mit Liste (enge Zeilen) */
   const pid=s.id?s.id+'-':'',ida=x=>pid?` id="${pid}${x}"`:''; /* feste ids: render() und fensterInhaltSetzen geben den Fokus über die id zurück (IF4) */
@@ -112,7 +114,7 @@ function wahlZeichnen(s,w,n){const o=[...s.options],v=s.dataset.vorschlag,aus=s.
     if(b.classList.contains('wahl-zurueck')){setze(v,knoepfe?'[aria-pressed="true"]':'.wahl-wert');return;}
     const x=o[+b.dataset.k];if(x)setze(x.value,b.classList.contains('wahl-vor')?'.wahl-vor':b.classList.contains('wahl-nach')?'.wahl-nach':knoepfe?'[aria-pressed="true"]':'.wahl-wert');};
   w.onkeydown=e=>{const l=w.querySelector('.wahl-liste');if(e.key==='Escape'&&l&&!l.hidden){l.hidden=true;e.stopPropagation();const b=w.querySelector('.wahl-wert');if(b){b.setAttribute('aria-expanded','false');b.focus();}}};
-  const f=WAHL_FOKUS;if(f&&f.n===n&&f.wo===wahlWo(s)&&w.isConnected&&(!document.activeElement||document.activeElement===document.body)){const b=w.querySelector(f.sel);if(b)try{b.focus({preventScroll:true});}catch(e){}}}
+  const f=WAHL_FOKUS;if(f&&f.n===n&&f.wo===wahlWo(s)&&w.isConnected&&(!document.activeElement||document.activeElement===document.body)){const b=wahlFokusZiel(w,f.sel);if(b)try{b.focus({preventScroll:true});}catch(e){}}}
 // Zahlenfeld oder Schieberegler mit − und + (Schritt aus step, beim Schieberegler sonst ein Zwanzigstel der Spanne)
 function wahlZahl(e){const r=e.type==='range',st=+e.step||(r?((+e.max-+e.min)/20||1):1),z=document.createElement('span'),lab=wahlName(e),L=e.labels&&e.labels[0],
     host=e.parentElement&&e.parentElement.classList&&e.parentElement.classList.contains('rg-fwrap')?e.parentElement:e; /* Fader (rgFader): − und + außen, das Empfehlungsband bleibt am Regler */

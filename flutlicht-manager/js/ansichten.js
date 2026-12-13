@@ -71,7 +71,7 @@ function render(){if(RENDERING){RERENDER=1;return;}RENDERING=1;try{if(!S){render
   if(fin&&document.activeElement===document.body){const n=fid&&document.getElementById(fid)||foc&&(l=>l[foi]&&l[foi].tabIndex>=0?l[foi]:l.find(x=>x.tabIndex>=0))(aktionsListe(foc,app)), /* auch Knöpfe und Zeilen ohne id (Kaderliste mit der Tastatur) */h=!n&&fk&&document.querySelector(fk+' h2');try{if(n&&n.focus)n.focus({preventScroll:true});else if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
       if(document.activeElement===document.body&&fhT){const u=[...app.querySelectorAll('main h2, main h3, main h4')].find(x=>x.textContent===fhT);if(u){u.setAttribute('tabindex','-1');u.focus({preventScroll:true});}}
       if(document.activeElement===document.body&&fnr>=0){const l=fliste(),z=l[Math.min(fnr,l.length-1)];if(z)z.focus({preventScroll:true});}
-      if(document.activeElement===document.body&&(fnr>=0||fh1)){const z=document.querySelector('.akopf h1')||app.querySelector('main h1');if(z){z.setAttribute('tabindex','-1');z.focus({preventScroll:true});}}}catch(e){}} /* nichts mehr zum Fokussieren (Fans nach dem Gespräch): Überschrift der Ansicht */
+      if(document.activeElement===document.body&&(fnr>=0||fh1))ansichtKopfFokus();}catch(e){}} /* nichts mehr zum Fokussieren (Fans nach dem Gespräch): Überschrift der Ansicht */
   saisonSequenz();dialogNachRender();ereignisNachRender();if(typeof tourZeichnen==='function')tourZeichnen();} /* Ereignisse als Fenster (K35c W5c5) */ /* Kachelwand statt Reiter (Welle 5b, 30.11.): ins Büro und zurück */
   finally{RENDERING=0;if(RERENDER){RERENDER=0;setTimeout(render,0);}}}
 const V={};
