@@ -4297,3 +4297,8 @@ In Ordnung:
 - Vorher schloss der Knopf die Lizenz und öffnete die ganzen Einstellungen mit aufgeklappter Tabelle ganz unten (bei 1256×720 3324 px hoch).
 - Jetzt öffnet `lizenzWerWas(fokus)` ein eigenes Fenster `#lz-werwas`: Überschrift, die Tabelle (ihr `summary` ist dort ausgeblendet), ab 1001 px bis drei Spalten (`columns:3 300px`), links „‹ Zurück zur Lizenz“. Bei 1256×720 ist es 1280 px hoch und rollt weiter, die Tabelle hat rund 60 Zeilen.
 - `lizenzAuto` und `lizenzAllesSelbst` zeichnen dieses Fenster neu, wenn es offen ist, und setzen den Fokus auf den Schalter. In den Einstellungen bleibt alles wie bisher (zwei Spalten).
+
+**Nachtrag (popolupo):** Kalender bei 1113×626.
+- Monate mit sechs Wochenzeilen rollten um 49 px (zweite Saison, Januar 2028).
+- In der Regel bis 650 px Höhe: `main .kt` mindestens 48 px, Abstand 3 px, Zeilenhöhe 1.2.
+- 25 Monate (`KMON` −12 bis 12) bei 1026×720, 1113×626, 1256×720 und 1366×698 gemessen, auch mit Lernstufen: Nichts rollt.
