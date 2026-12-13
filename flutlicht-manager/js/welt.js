@@ -112,7 +112,7 @@ function zuschauerSpanne(t,preis){const Z=RF.zuschauer,pf=preisFaktor(t,preis),f
 
 function mkPlayer(o){const age=o.age,str=o.str,T=RP.talent;const p={id:o.id!=null?o.id:S.pid++,n:o.n||rname(),pos:o.pos,age,str,pot:o.pot||Math.round(str+riA((T.find(x=>age<=x[0])||[0,RP.talentSonst])[1])),form:RP.startForm,fit:riA(RP.startFitness),ko:riA(RP.startKondition),sv:0,sp:RP.startSpielpraxis,ent:S.tag,sw:Math.round(str),team:o.team,inj:0,sperre:{liga:{rot:0,gelb:0},pokal:{rot:0,gelb:0}},kt:{liga:0,pokal:0},g:0,pg:0,apps:0,ct:o.ct||riA(RP.vertrag),list:0,ask:0,seed:R()};p.sal=salaryFor(p.str);if(o.fp)p.fp=o.fp;spielerStart(p);p.nat=o.nat||natAusName(p);return p;} // Nationalität (K03): echte Spieler aus den Daten, erfundene aus dem Nachnamen. o.fp: feine Position vorgegeben (Kaderplan, K31)
 // Echte Daten der Spieler (K35c D1/D2, daten/spieler-tm.js): [Geburtsdatum, Größe, Fuß, im Verein seit, Vertrag bis, Marktwert, Aussehen, Position]. Schalter in RW.echteDaten.
-const datumAusIso=g=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(g||'');return m?`${m[3]}.${m[2]}.${m[1]}`:'';}; // 2011-07-01 → 01.07.2011
+const datumAusIso=g=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(g||'');return m?`${+m[3]}.${+m[2]}.${m[1]}`:'';}; // 2011-07-01 → 1.7.2011, ohne führende Nullen wie „Do 20.8.“ (K35g W5g7)
 const alterAusGeburt=(g,jahr)=>{const[y,m,t]=String(g).split('-').map(Number);return jahr-y-(m>7||(m===7&&t>1)?1:0);}; // Alter am 1. Juli der Saison
 function echteDatenSetzen(p,d,E){const[geb,cm,fuss,seit,bis,mw,aus,fp]=d;
   if(geb)p.geb=geb;if(cm)p.cm=cm;if(seit){p.imV=seit;p.imVT=p.team;} // nur Anzeige (Spielerkarte), „im Verein seit“ nur beim selben Verein. Nicht p.seit: das ist der Tag des Wechsels im Spiel (vertraege.js)
