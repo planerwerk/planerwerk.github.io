@@ -214,11 +214,14 @@ function liveRender(){const L=LIVE;if(!L)return;if(!document.getElementById('lv-
   if(!L.einlauf&&G.m===0&&!L.ende){L.einlauf=1;if(tafel&&tafel.classList)tafel.classList.remove('abpfiff-sieg','abpfiff-niederlage','abpfiff-remis');einlaufSequenz();} // Einlauf (K39 §3.4, W5e9): nur vor dem Anpfiff, Licht vom letzten Abpfiff aus (W5e12)
   document.getElementById('lv-druck').innerHTML=liveDruck();
   document.getElementById('lv-meldung').textContent=L.meldung||'';
+  /* Fokus im Inhalt oder in der Pausenkarte merken (13.12.2026): Taktik, Zurufe und Wechsel zeichnen neu, der Fokus fiel auf body. Gleicher Knopf (id, sonst onclick), sonst der aktive Reiter */
+  const inh0=document.getElementById('lv-inhalt'),pa0=document.getElementById('lv-pause'),fa0=document.activeElement,fk0=fa0&&fa0!==document.body&&((inh0&&inh0.contains(fa0))||(pa0&&pa0.contains(fa0)))&&!(fa0.matches&&fa0.matches('.lv-alle summary'))?(fa0.id?'#'+fa0.id:fa0.getAttribute('onclick')||''):null;
   const pz=L.tab!=='spiel'||L.ereignis?'':G.pause()==='elfmeter'&&!L.lauf?liveElfmeter():G.m===45&&!L.ende&&!L.lauf?liveHalbzeit():'';document.getElementById('lv-pause').innerHTML=pz; /* Halbzeit und Elfmeter nur im Reiter Spiel, dort statt des Tickers (Test 5 N160) */
   LV_TABS.map(x=>x[0]).forEach(k=>{const b=document.getElementById('lv-tab-'+k);if(b){b.classList.toggle('on',L.tab===k);b.setAttribute('aria-pressed',String(L.tab===k));}}); /* aria-pressed: Bildschirmleser und Kontrastmodus sehen den aktiven Reiter (Pruefung JC8) */
   const inh=document.getElementById('lv-inhalt'),fs=!!document.activeElement&&inh.contains(document.activeElement)&&document.activeElement.matches&&document.activeElement.matches('.lv-alle summary');
   inh.innerHTML=L.ereignis?liveEreignisKarte():pz?'':L.tab==='elf'?liveElf():L.tab==='taktik'?liveTaktikAnsicht():L.tab==='rufe'?liveZurufeAnsicht():L.tab==='stat'?liveStat():L.tab==='konf'?liveKonf():liveTicker(r);
   if(fs){const s=inh.querySelector('.lv-alle summary');if(s)s.focus();}
+  if(fk0!=null){const wo=[document.getElementById('lv-pause'),inh].filter(Boolean),n=fk0.startsWith('#')?document.getElementById(fk0.slice(1)):fk0?wo.map(c=>[...c.querySelectorAll('[onclick]')].find(b=>b.getAttribute('onclick')===fk0&&!b.disabled)).find(Boolean):null,m=n&&!n.disabled&&wo.some(c=>c.contains(n))?n:document.getElementById('lv-tab-'+L.tab);if(m&&document.activeElement!==m)try{m.focus({preventScroll:true});}catch(x){}}
   liveSteuer();}
 // Druckleiste (K05 §5.6): Ballbesitz der letzten 5 Minuten, gewichtet mit Chancen. Reine Anzeige.
 function liveDruck(){const L=LIVE,G=L.G,D=RL.druckleiste,von=G.m-D.minuten;let w=[0,0];
