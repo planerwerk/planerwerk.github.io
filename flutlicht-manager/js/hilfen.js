@@ -59,7 +59,7 @@ function news(t,c=''){if(c==='tr'&&/^Wechsel perfekt: /.test(t)){const z=t.repla
     S.newsZ=(S.newsZ||0)+1;S.news.unshift({t:'Neues vom Transfermarkt: 1 Wechsel',c,w:datumKurz(S.tag),l:[z],z:S.newsZ,m:1}); /* steht im Transfermarkt, in der Post nur als Kleinigkeit (Test 8) */newsKappen();return;}
   S.news.unshift(nurMedien(t,c)?{t,c,w:datumKurz(S.tag),m:1}:{t,c,w:datumKurz(S.tag)});S.newsZ=(S.newsZ||0)+1; /* Zähler für ungelesene Post (Kachelwand, Prüfung HK11) */newsKappen();}
 // Beim Kürzen zuerst die ältesten Kleinigkeiten (m), damit sie keine wichtigen Briefe verdrängen (Test 8: 48 von 80 Plätzen waren Kleinigkeiten)
-function newsKappen(){const M=REGELN.spielstand.nachrichtenMax;if(S.news.length<=M)return;for(let i=S.news.length-1;i>=0&&S.news.length>M;i--)if(S.news[i].m)S.news.splice(i,1);if(S.news.length>M)S.news.length=M;}
+function newsKappen(){const M=REGELN.spielstand.nachrichtenMax;if(S.news.length<=M)return;let w=0,k=0;S.news=S.news.filter(n=>n.m?++k<=M/2:++w<=M);} /* je eigene Grenze: wichtige bis nachrichtenMax, Kleinigkeiten bis zur Hälfte (für Zeitung und „Auch Kleinigkeiten“) */
 // Wechselliste (Test 8, 13.12.2026): jeder Wechsel als Eintrag (Spieler, Position, Alter, von, nach, Ablöse) für „Neueste Wechsel“ im Transfermarkt.
 // In die Post kommt nur eine Karte für Wechsel von oder in deine Liga („Wechsel in der 1. Bundesliga: 3 neu“), sie öffnet die Liste mit deiner Liga.
 const WL_MAX=600;

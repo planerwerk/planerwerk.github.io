@@ -52,6 +52,17 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 51, 13.12.2026: Test 8, Post, eine Seite eine Sache, Neueste Wechsel (Claude)
+
+- **Stand:** 5fc5635 bis zum Commit dieses Eintrags (K35l W5l9, W5l11, W5l12, W5l13).
+- **Ergebnis Node:** `code`, `ansichten-rauch` (188), `transfers`, `statistik`, `karten`, `leihe`, `presse`, `geruechte`, `erinnerungen`, `lizenz` grün.
+- **Ergebnis Browser (einzeln):** `ui-bedienung` (22 Ansichten, 315 Knöpfe, neu: „◀ Büro“ bei offenem Fenster, Post ohne Entscheidungskarten), `ui-lernstufen`, `ui-zugang` (ohne axe, nur Tastatur), `live-neuladen` ohne Problem.
+- **Proben:** Büro-Knopf aus 22 Ansichten und 58 Unterreitern führt ins Büro. Post Dortmund mit Lernstufen bis nach dem 2. Spieltag 20 statt 80 Briefe. Wechselliste: Post-Karte öffnet die Liste mit deiner Liga, Filter Position, Liga, Zeitraum, Sortierung, kein Überlauf.
+- **Fund T51.1 (behoben):** Die Post behielt 80 Einträge gemeinsam; Kleinigkeiten verdrängten wichtige Briefe (48 von 80), nach dem ersten Fix verdrängten wichtige alle Kleinigkeiten (Zeitung ohne Gerüchte). Jetzt je eigene Grenze: 80 wichtige, 40 Kleinigkeiten.
+- **Messung Wechselmenge** (Seed 11, eine Saison): 69 Wechsel, 40 mit Bundesligisten, etwa ein Drittel der echten Menge (K35l W5l13), Kalibrierung Priorität 2.
+
+---
+
 ## Lauf 50, 12.12.2026: Test 7 und Test 8 des Nutzers (Claude)
 
 - **Stand:** 4ba11fd bis 7e51248, K35k W5k12–W5k18 (Test 7) und K35l W5l1 „Beste Elf“ (Test 8).
