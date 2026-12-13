@@ -4361,3 +4361,5 @@ In Ordnung:
 | JB2 | Niedrig: `main .lg-tab td{line-height:1.15}` im 650er-Block wirkte nie, weil `main .grid.wide td` spezifischer ist. | ✅ behoben: Regel entfernt. |
 | JB3 | Niedrig: Live-Spiel bei 1113×626, Restüberlauf: Taktik mit Meldung +23 px, Halbzeit mit Lernstufen-Hinweis +3 px. | ✅ behoben: Bis 700 px Höhe haben die Überschriften im Reiter Taktik 2 px Rand, die Aufstellungsbilder sind 36 statt 44 px breit, die Halbzeitkarte hat 10 px Innenabstand oben und unten. Jetzt rollt bei 1113×626 und 1366×698, mit und ohne Lernstufen, nur noch die Konferenz. |
 | JB4 | Niedrig (schon vorher so): Nach „Alles Freie selbst machen“ im Fenster „Wer was macht“ landete der Fokus auf ✕, weil es den Knopf danach nicht mehr gibt. | ✅ behoben: Fokus auf den ersten Schalter. |
+
+**Nachtrag zu JB3 (popolupo):** Bei 1026×720 und 1256×720 rollte die Halbzeit mit Lernstufen-Hinweis noch +12 px, weil die Antworten dort unter dem Kabinenbild standen. Das Raster der Halbzeitkarte gilt jetzt ab 1001 px Breite in jeder Höhe. Gemessen bei 1026×720, 1113×626, 1256×720, 1366×698 und 1920×1080, mit und ohne Lernstufen: Die Halbzeit rollt nirgends, kein Knopf ist abgeschnitten.

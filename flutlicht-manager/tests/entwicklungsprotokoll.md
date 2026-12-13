@@ -426,7 +426,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
   - **Prüfung JB behoben**:
     - Urlaub- und Auftakt-Knöpfe in der Sommerkarte haben wieder 8 px Abstand, wenn sie untereinander stehen.
-    - Im Live-Spiel passen bei 115 % jetzt auch Taktik mit Meldung und die Halbzeit mit Lernstufen-Hinweis.
+    - Im Live-Spiel passen bei 115 % jetzt auch Taktik mit Meldung und die Halbzeit mit Lernstufen-Hinweis. Die Halbzeitansprache steht ab 1001 px Breite immer neben der Kabine, so rollt die Halbzeit mit Hinweis auch bei 1280Ã720 nicht mehr (vorher +12 px).
     - Nach „Alles Freie selbst machen“ im Fenster „Wer was macht“ steht der Fokus auf dem ersten Schalter.
     - Eine wirkungslose Regel ist entfernt.
   - **Live-Spiel bei 115 % und auf dem Laptop** (1113×626, 1366×698): Bisher rollte der Inhalt in sich, bei Elf +56, Taktik +27, Halbzeitansprache +48 und Elf zur Halbzeit +78 px.
