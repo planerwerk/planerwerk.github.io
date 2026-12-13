@@ -4332,3 +4332,12 @@ In Ordnung:
 | JA1 | Mittel: Im Fenster „Wer was macht“ waren drei Spalten (`columns:3 300px`) zu schmal für Tabellen mit Schalter (mindestens 388 px). Sie rollten quer (1026 px: +92, 1366 px: +5), „Dem Trainerstab geben“ war abgeschnitten. | ✅ behoben: zwei Spalten wie in den Einstellungen. Gemessen bei allen vier Größen: keine Tabelle rollt quer. |
 | JA2 | Niedrig: „Wer was macht“ setzte `LZT.offen`. Danach öffneten sich die Einstellungen mit aufgeklappter Tabelle (bei 1256×720 +2341 statt +784 px). | ✅ behoben: `lizenzTabelle(fest)` zeichnet die Tabelle im eigenen Fenster immer offen, ohne `LZT` und ohne `ontoggle`. Gemessen: Die Einstellungen gehen danach zugeklappt auf. |
 | JA3 | Niedrig: `.so-wahl` hatte 8 px Zeilenabstand. In der schmalen rechten Spalte des Trainings rollte die Spalte dadurch 8 px mehr. | ✅ behoben: Zeilenabstand 0 wie vorher, nur nebeneinander 28 px. |
+
+**Nachtrag (popolupo):** Live-Spiel bei 1113×626 und 1366×698.
+- Das Fenster hat eine feste Höhe, der Inhalt rollte in sich: Elf +56, Taktik +27, Halbzeitansprache +48, Elf zur Halbzeit +78 px; bei 1366×698 Halbzeit +14 und +18.
+- Neue Regel `(min-width:1001px) and (max-height:700px)` nach den Live-Regeln:
+  - Tafel 28 px statt 34 px;
+  - Kopf und Reiter enger;
+  - Spielerzeilen mindestens 22 statt 26 px, Gesichter 17×20 px;
+  - die Halbzeitkarte `.lv-hz.lv-kabine` als Raster: Kabinenbild links, Antworten oder Hinweis rechts.
+- Gemessen vor dem Anpfiff, in der 44. Minute, zur Halbzeit und nach dem Abpfiff bei 1026×720, 1113×626, 1256×720 und 1366×698: Es rollt nur noch die Konferenz am Pokaltag mit 31 anderen Spielen, wie gewollt.

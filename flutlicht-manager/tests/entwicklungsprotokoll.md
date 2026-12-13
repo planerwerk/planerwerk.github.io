@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Live-Spiel bei 115 % und auf dem Laptop** (1113×626, 1366×698): Bisher rollte der Inhalt in sich, bei Elf +56, Taktik +27, Halbzeitansprache +48 und Elf zur Halbzeit +78 px.
+    - Bis 700 px Höhe sind Tafel, Reiter und Spielerzeilen enger.
+    - Die Antworten der Halbzeitansprache stehen neben dem Kabinenbild statt darunter.
+    - Jetzt rollt nur noch die Konferenz am Pokaltag mit 31 anderen Spielen, so wie bei 1280×720.
   - **Prüfung JA behoben** (Abschnitt JA in `konzepte/_konsistenzpruefung.md`):
     - „Wer was macht“ hat zwei Spalten statt drei, vorher rollten die Tabellen quer.
     - Danach gehen die Einstellungen wieder zugeklappt auf.
