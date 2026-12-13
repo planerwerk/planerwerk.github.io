@@ -4462,3 +4462,22 @@ Die Tests unter `tests/` wurden gelesen. Keiner bricht.
 | JE5 | Niedrig: Im Kontrastmodus sah der unscharfe Vorschlag am Regler aus wie der scharfe. | ✅ behoben: unscharf gepunktet und 2 px stark, scharf gestrichelt. |
 
 Nebenbei gemeldet: Zwei gleichzeitige Läufe von `jslauf.pl` stören sich, weil sie Profil und Ordner teilen. Das ist kein Spielfehler. Prüf-Agenten nehmen eigene Kopien.
+
+## JF. Prüfung der Änderungen a6cf480..a9aadd2 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- der Ton-Knopf im Live-Spiel;
+- der Fokus in der Live-Leiste, im Live-Inhalt und nach `render()`, auch der neue Rückfall auf die Überschrift;
+- die Behebungen aus JE.
+
+Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl`. Die Tests unter `tests/` wurden gelesen. Keiner bricht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JF1 | Mittel: Das laufende Live-Spiel schrieb Inhalt und Pausenkarte bei jedem Tick neu. Die ⓘ in Taktik und Zurufe hat weder id noch onclick, deshalb sprang der Fokus nach jedem Tick auf den Reiter zurück. Mit der Tastatur kam man nicht bis zu den Grundordnungen und Zurufen. | ✅ behoben: Inhalt und Pausenkarte werden nur neu geschrieben, wenn sich etwas geändert hat. Elemente ohne id und onclick werden über ihre Stelle in der Liste wiedergefunden. Gemessen: Der Fokus bleibt nach drei Ticks auf der ⓘ. |
+| JF2 | Mittel: Bei offener Ereigniskarte holte jedes Neuzeichnen der Leiste (Ton, Taste M, Tempo) den Fokus auf „Weiter ▶“. Nach dem Abpfiff holte Taste M ihn auf „Weiter ▶“. Ein Enter danach ließ das Spiel weiterlaufen oder schloss das Live-Spiel. | ✅ behoben: „Weiter ▶“ bekommt den Fokus nur, wenn die Karte neu ist oder beim Abpfiff selbst. Danach bleibt er, wo er war. |
+| JF3 | Niedrig (schon vorher): Verschwand ein Knopf der Leiste durch seine eigene Aktion („Protestieren“, „Bis zur Halbzeit“), fiel der Fokus auf die Seite. | ✅ behoben: Er geht dann auf den Hauptknopf (Anpfiff oder Pause). |
+| JF4 | Niedrig (schon vorher): Unter AUTO „Trainingsvorlage“ nannte der Vorstand noch die gespeicherte feste Vorlage. Das Fenster „Eigene Vorlage“ ging von ihr aus. | ✅ behoben: Eine gemeinsame Regel `vorlageAkt()` für Training, Vorstand und das Fenster. |
+| JF5 | Niedrig (schon vorher): Der AUTO-Schalter änderte seinen onclick mit dem Zustand. Nach dem Umschalten fiel der Fokus auf die Seite. | ✅ behoben: gleicher onclick in beiden Zuständen (`lizenzAutoKlick`). Der Fokus bleibt auf dem Schalter. |
+
+Kleinigkeit: Der Ton-Knopf war 27 px hoch, die Tempo-Knöpfe 31 px. Jetzt sind alle gleich hoch.

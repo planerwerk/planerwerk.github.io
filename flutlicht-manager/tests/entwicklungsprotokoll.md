@@ -424,6 +424,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JF behoben, Live-Spiel mit der Tastatur:**
+    - **Live-Inhalt nur bei Änderung neu:** Das laufende Spiel schrieb Taktik, Zurufe und Pausenkarte bei jedem Tick neu. Der Fokus auf der ⓘ sprang dabei auf den Reiter zurück, und man kam mit Tab nicht bis zu den Grundordnungen. Jetzt wird nur neu geschrieben, wenn sich etwas geändert hat.
+    - **„Weiter ▶“ nimmt den Fokus nur einmal:** beim Erscheinen der Ereigniskarte und beim Abpfiff. Ton, Taste M und Tempo holten ihn vorher jedes Mal dorthin, ein Enter danach ließ das Spiel weiterlaufen.
+    - **Knopf weg durch die eigene Aktion** („Protestieren“, „Bis zur Halbzeit“): Der Fokus geht auf den Hauptknopf statt auf die Seite.
+    - **AUTO-Schalter behält den Fokus** nach dem Umschalten (gleicher onclick in beiden Zuständen).
+    - **Trainingsvorlage unter AUTO:** Vorstand und „Eigene Vorlage“ zeigen jetzt dasselbe wie die Trainingsansicht („Co-Trainer entscheidet“).
+    - Ton-Knopf so hoch wie die Tempo-Knöpfe.
+    - Gemessen bei 1280×720: alle Ansichten ohne Fehler, Fokusproben in Live-Leiste, Live-Inhalt, Kabine, Training und Finanzen ohne Sprung auf die Seite. Node-Tests nicht gelaufen (kein Node).
   - **Fokus im Live-Spiel, Prüfung JE behoben:**
     - **Fokus im Live-Spiel:** Taktik, Zurufe und Wechsel zeichnen den Inhalt neu. Der Fokus fiel dabei auf die Seite, jetzt bleibt er auf demselben Knopf. Gibt es den Knopf nicht mehr, geht der Fokus auf den aktiven Reiter.
     - **Fokus bei gesperrten Knöpfen:** Ist ein Knopf nach dem Klick gesperrt, zum Beispiel die Mannschaftsansprache, geht der Fokus auf die Überschrift davor („Mannschaftsansprache“) statt auf die Seite. Gemessen in Einstellungen, Live-Spiel (Taktik, Zurufe, Wechsel), Training, Finanzen und Kabine.

@@ -632,7 +632,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .lv-steuer{align-items:center;flex-wrap:wrap;gap:6px}
 .lv-tempo{display:inline-flex;gap:2px}
 .lv-tempo button{padding:4px 8px;font-size:13px;letter-spacing:-2px}
-.lv-ton{padding:2px 8px;font-size:16px;line-height:1.2} /* Ton an/aus neben dem Tempo (13.12.2026) */
+.lv-ton{padding:2px 8px;font-size:16px;line-height:1.2;min-height:31px} /* so hoch wie die Tempo-Knoepfe (Pruefung JF, Kleinigkeit) */ /* Ton an/aus neben dem Tempo (13.12.2026) */
 .lv-tempo button[aria-pressed=true]{background:var(--signal)}
 .lv-wechsel{font-size:16px}
 .lv-wechsel b{font-size:16px}
