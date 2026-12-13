@@ -424,6 +424,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Europapokal:** Im Turnierbaum „Deine Spiele“ wurden lange Vereinsnamen bei 115 % abgekürzt („FC Bayern Mün…“), ohne Tooltip. Jetzt zeigt der Tooltip den vollen Namen. Gemessen in allen Ansichten bei 1026×720, 1113×626 und 1366×698 (FCB spät, RWE mit Lernstufen): Nirgends wird Text ohne Tooltip abgekürzt.
   - **Kontrastmodus von Windows** (erstmals angesehen, im Test-Edge mit `--force-high-contrast`):
     - Die Balken für Vorstand, Frische, Druck, Spielstatistik, Bau und Lizenz waren leer, weil ihre Füllung eine Hintergrundfarbe ist. Jetzt sind sie in der Hervorhebungsfarbe gefüllt, und die Spur hat einen Rahmen.
     - Die Zonen der Ligatabelle (Champions League, Europa League, Relegation, Abstieg) fehlten ganz. Jetzt stehen dort ▲ △ ◆ ▼, und die Legende nennt diese Zeichen statt der Farben.
