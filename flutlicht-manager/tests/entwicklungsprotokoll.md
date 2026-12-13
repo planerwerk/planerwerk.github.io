@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Ton-Knopf im Live-Spiel:**
+    - In der Leiste unten steht neben dem Tempo 🔊 oder 🔇. Bisher ging das nur mit der Taste M oder über die Einstellungen, wo „Klang“ erst nach dem Rollen kommt.
+    - Der Knopf meldet sich als „Stumm“ und ist bei stummem Ton gedrückt. Die Taste M zieht ihn mit.
+    - Die Leiste bleibt bei 1026 und 1113 px einzeilig. Gemessen mit Klick, Taste M und bis zum Abpfiff.
+    - `konzepte/K40-usability.md` angepasst: Der Testplan nannte noch „Tag beenden“ und das helle Aussehen, das es seit dem 30.11. nur noch gibt.
   - **Trainingsplan mit Vorschlag am Knopf, Prüfung JD behoben:**
     - **Trainingsplan (K35e R4):**
       - Bei einer festen Vorlage ist die Vorlage, die der Co-Trainer jetzt nähme, gestrichelt umrandet und mit „Vorschlag“ beschriftet. Wie bei Rollen und Kapitän.

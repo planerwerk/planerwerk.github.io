@@ -85,11 +85,13 @@ const TEMPO_SYM=[['normal','▶','normal'],['schnell','▶▶','schnell'],['sehr
 function liveTempo(k){liveEinstSetzen('tempo',k);if(LIVE&&LIVE.lauf){liveStop();liveStart();}else liveSteuer();}
 function liveWechselOeffnen(){if(!LIVE||LIVE.ende)return;liveStop();LIVE.tab='elf';liveRender();}
 const liveWechselRest=L=>{const G=L.G,max=G.o.test?RTS.wechsel:RL.wechsel.anzahl+(G.m>=90&&G.o.ko?RL.wechsel.verlaengerung:0);return Math.max(0,max-G.wz[L.s]);};
+// Ton an und aus im Live-Spiel, wo der Ton läuft (13.12.2026). Bisher nur über die Taste M oder die Einstellungen; klangSetzen zeichnet die Leiste neu.
+function liveTonKnopf(){const an=typeof klangEinst==='function'&&klangEinst().an;return`<button type="button" class="lv-ton" aria-pressed="${!an}" aria-label="Stumm (Taste M)" title="${an?'Ton ausschalten':'Ton einschalten'} (Taste M)" onclick="klangUmschalten()">${an?'🔊':'🔇'}</button>`;}
 function liveSteuer(){const L=LIVE,el=document.getElementById('lv-steuer');if(!el||!L)return;
   if(L.ende){el.innerHTML=`<button class="go" id="lv-weiter" onclick="liveWeiter()">Weiter ▶</button>`;const b=document.getElementById('lv-weiter');if(b)b.focus();return;}
   const E=liveEinst(),G=L.G,fw=typeof G.wechselFrei==='function'?G.wechselFrei(L.s):{ok:true},rest=fw.ok&&G.bank&&G.bank[L.s]&&G.bank[L.s].length?liveWechselRest(L):0; /* ohne freies Fenster oder Bank kein Wechsel (Prüfung HV5) */
   const haupt=L.lauf||L.weiterT?`<button id="lv-pause-btn" onclick="liveStop()">⏸ Pause</button>`:`<button class="go" id="lv-los" onclick="LIVE.meldung='';LIVE.ereignis=null;liveStart()">${L.G.m===0?'Anpfiff':L.G.m===45?'2. Halbzeit':'Weiter ▶'}</button>`;
-  el.innerHTML=`<span class="lv-links"><span class="lv-tempo" role="group" aria-label="Tempo">${TEMPO_SYM.map(([k,s,l])=>`<button type="button" aria-pressed="${E.tempo===k}" onclick="liveTempo('${k}')" title="Tempo ${l}" aria-label="Tempo ${l}">${s}</button>`).join('')}</span>
+  el.innerHTML=`<span class="lv-links"><span class="lv-tempo" role="group" aria-label="Tempo">${TEMPO_SYM.map(([k,s,l])=>`<button type="button" aria-pressed="${E.tempo===k}" onclick="liveTempo('${k}')" title="Tempo ${l}" aria-label="Tempo ${l}">${s}</button>`).join('')}</span>${liveTonKnopf()}
     <button type="button" class="lv-wechsel" onclick="liveWechselOeffnen()" title="Wechseln: noch ${rest}" aria-label="Wechseln, noch ${rest}" ${rest?'':'disabled'}>⇄ <b>${rest}</b></button>
     ${protestOffen(L)?`<button onclick="liveProtest()"${lzAus('zurufe')} title="Weckt die Mannschaft auf, kann dir Gelb bringen">Protestieren</button>`:''}
     ${L.G.m<45?`<button class="lv-klein" onclick="liveSpulen('hz')">Bis zur Halbzeit</button>`:''}<button class="lv-klein" onclick="liveBisEnde()">${L.G.elf?'Alle Elfmeter':'Zum Abpfiff'}</button></span>${haupt}`;
