@@ -13,6 +13,11 @@ function fokusZurueck(v){if(!v||ovEl.innerHTML||typeof document==='undefined')re
   const el=v.el&&v.el.isConnected?v.el:(v.id&&document.getElementById(v.id))||(v.oc?(l=>l[v.on||0]||l[0])(aktionsListe(v.oc)):null);
   if(el&&el.focus&&!el.disabled&&el.getClientRects&&el.getClientRects().length)try{el.focus({preventScroll:true});}catch(e){}}
 function ov(h){ovVonMerken();if(typeof ereignisVerdraengt==='function')ereignisVerdraengt(h);const tt=document.getElementById('toast');if(tt&&!tt.hidden&&!toast.neu){tt.hidden=true;clearTimeout(toast.h);} /* AC8: alter Hinweis nicht über dem neuen Fenster */ovEl.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="ovb" tabindex="-1">${h}</div></div>`;
+// Test 8 N197 (13.12.2026): Bei offenem Fenster liegt der Kopf mit „◀ Büro“ und der Schnellwahl abgedunkelt darunter. Ein Klick dorthin tat nichts, man blieb im Fenster
+// und kam nur mit „Zurück“ heraus. Jetzt schließt ein Klick auf diese Knöpfe ein schließbares Fenster (mit ✕) und führt dorthin. Pflichtfenster ohne ✕ bleiben.
+const OV_DURCH='.akopf .zurueck, .akopf .schnell button';
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const o=e.target;if(!o||!o.classList||!o.classList.contains('ov')||!o.querySelector('.phead .x'))return;
+  const u=document.elementsFromPoint?document.elementsFromPoint(e.clientX,e.clientY):[],z=u.map(x=>x.closest&&x.closest(OV_DURCH)).find(Boolean);if(!z)return;closeOv();z.click();});
   erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);wahlAufbauen(ovEl);zeilenFokussierbar(ovEl);dialogBenennen();const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){const v=OV_VON;OV_VON=null;ovEl.innerHTML='';if(typeof tourZeichnen==='function'&&S&&S.tour)tourZeichnen();OV_ALT=v;if(v&&typeof queueMicrotask==='function')queueMicrotask(()=>{if(OV_ALT===v)OV_ALT=null;fokusZurueck(v);});else OV_ALT=null;} /* Blase der Tour nach dem Schließen wieder zeigen (Prüfung IA4) */
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).
@@ -188,7 +193,8 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
   if(inline){ /* In der Kader-Ansicht als Untermenü statt einer langen Spalte (Test 6, 11.12.2026: „sonst lieber ein Untermenü“, vorher 1300 px zu scrollen) */
     const teile=[['ueber','Überblick',`<div class="grid pk-oben">${werte}</div>`],['profil','Profil',`<div class="grid">${profil}</div>`],['stimmung','Stimmung',mine?`<div class="grid">${stimmungKarte(p)}</div>`:''],
       ...(()=>{const i=mine?act.search(/<div class="card[^"]*"><h3>Vertrag/):-1; /* eigener Spieler: Wechsel (Transferliste, Interesse) und Vertrag getrennt, das Vertragsformular ist lang */
-        return i>0?[['wechsel','Wechsel',`<div class="grid">${act.slice(0,i)}</div>`],['vertrag','Vertrag',`<div class="grid">${act.slice(i)}</div>`]]:[['vertrag',mine?'Vertrag':'Wechsel',act?`<div class="grid">${act}</div>`:'']];})(),['stat','Statistik',`<div class="grid">${leistungKarte(p,aus)}${statKarte(p)}</div>`]].filter(x=>x[2]);
+        const lk=mine&&typeof leiheKarte==='function'?leiheKarte(p):'',vt=act.slice(i),mit=i>0&&lk&&vt.includes(lk); /* Verleihen ist ein Wechsel, kein Vertrag (Test 8: eine Seite, eine Sache) */
+        return i>0?[['wechsel','Wechsel',`<div class="grid">${act.slice(0,i)}${mit?lk:''}</div>`],['vertrag','Vertrag',`<div class="grid">${mit?vt.replace(lk,''):vt}</div>`]]:[['vertrag',mine?'Vertrag':'Wechsel',act?`<div class="grid">${act}</div>`:'']];})(),['stat','Statistik',`<div class="grid">${leistungKarte(p,aus)}${statKarte(p)}</div>`]].filter(x=>x[2]);
     const an=teile.find(x=>x[0]===PK_TEIL.t)||teile[0];
     return`${spielerKopf(p,mine,aus,t,v,jung,inline)}<div class="pk-teile wahlreihe" role="group" aria-label="Teil der Spielerkarte">${teile.map(([k,n])=>`<button type="button" aria-pressed="${k===an[0]}" data-f="pk-${k}" onclick="pkTeil('${k}')">${n}</button>`).join('')}</div>${an[2]}`;}
   return`${spielerKopf(p,mine,aus,t,v,jung,inline)}

@@ -65,8 +65,12 @@ if(!(await pg.$('#kick')))note('Kein Spiel erreicht (80 Tage)');else{
   await pg.click('#lv-tab-spiel');await pg.evaluate(()=>liveSpulen('ende'));await pg.waitForTimeout(300);
   for(let i=0;i<6&&(await pg.$('#ov .lv, #lv-inhalt'));i++){const w=await pg.$('#lv-weiter, #ov button.go:text-matches("Weiter|Zum Büro|Schließen")');if(!w)break;await w.click();await pg.waitForTimeout(100);}
   if(await pg.evaluate(()=>!!LIVE))note('Live: nach dem Abpfiff hängt das Spiel');log.push(`Live-Spiel geprüft: Taktik ${pl}×, Halbzeit im Reiter ${hz.tab}, Wechsel mit Rückfrage`);}
+// 5b. „◀ Büro“ bei offenem Fenster (Test 8 N197): Klick auf den abgedunkelten Knopf schließt das Fenster und führt ins Büro
+ort='Büro durch ein Fenster';await ruhe();await pg.evaluate(()=>{tab('kader');gespraechDialog(squad(S.my)[3].id);});
+const bz=await pg.evaluate(()=>{const z=document.querySelector('.akopf .zurueck').getBoundingClientRect();return[z.x+z.width/2,z.y+z.height/2];});await pg.mouse.click(bz[0],bz[1]);
+if(await pg.evaluate(()=>TAB!=='buero'||!!document.querySelector('#ov .ov')))note('„◀ Büro“ bei offenem Fenster führt nicht ins Büro');
 // 6. Post und Lizenz
-ort='Post';await ruhe();await pg.evaluate(()=>tab('post'));if(await pg.$('main .nw-sp button:text-is("Verhandeln")'))note('Post: Verhandlungen in der Post');
+ort='Post';await ruhe();await pg.evaluate(()=>tab('post'));if(await pg.$('main .nw-sp button:text-is("Verhandeln")')||await pg.$('main .nw-sp .card button:not(.ev-zeile)'))note('Post: Verhandlungen oder Entscheidungen direkt in der Post (gehören auf ihre Seite)');
 const pz=await pg.evaluate(()=>({sichtbar:document.querySelectorAll('#nachrichten .nw-z').length,medien:S.news.filter(n=>n.m).length,alle:S.news.length}));log.push(`Post: ${pz.sichtbar} Nachrichten sichtbar, ${pz.medien} nur unter Medien, ${pz.alle} gesamt`);
 ort='Lizenz';await pg.evaluate(()=>showLizenz());if(!(await pg.$(AUSWEG)))note('Lizenzfenster ohne Knopf zum Schließen');await pg.evaluate(()=>closeOv());
 const e=await pg.evaluate(()=>__check());if(e.length)note('Daten: '+e.slice(0,3).join(' | '));
