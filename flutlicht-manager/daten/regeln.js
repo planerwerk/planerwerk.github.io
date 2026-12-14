@@ -410,7 +410,10 @@ const REGELN={
     angebotKI:[0.85,1],auslandMax:1.15,
     // Transferstatus „unverkäuflich“ (K19 §5, K19c, 22.11., GESCHÄTZT): bei Computer-Vereinen die schluessel stärksten Spieler mit mindestens bindungAb Jahren Vertrag,
     // nicht auf der Transferliste. Für dich gilt dann der Höchstpreis maxFaktor × Marktwert. Deine eigenen markierst du selbst.
-    unverkaeuflich:{schluessel:3,bindungAb:2}},
+    unverkaeuflich:{schluessel:3,bindungAb:2},
+    // Stammspieler gehen nicht nach unten (K35l W5l7, Test 8 N194; popolupo, 14.12.2026, vorläufig): Ein deutscher Verein mit mindestens abstand mehr Ansehen als deiner
+    // gibt dir keinen Stammspieler ab, zu keinem Preis. Ausnahmen: Transferliste (auch Notverkauf), Vorvertrag im letzten Vertragsjahr. 8: Dortmund (86) bekommt keinen Bayern-Stammspieler (95).
+    stammSchutz:{an:true,abstand:8}},
 
   // Verträge (K21 §5, §11, U10b): Gehaltsforderung, Verhandlung über ein Paket, Prämien je Spiel, Klauseln, Vorvertrag, Interesse beim Wechsel (K19 §5.3), Bankzeit (K14 §12).
   // Forderung = Gehalt nach Stärke × Alter (bis 23 ×0,8, ab 31 ×0,9) × Talent (bis 23 mit drei Sternen ×1,1) × Söldner 1,2 oder vereinstreu 0,9 × Zufall (0,95 bis 1,05),

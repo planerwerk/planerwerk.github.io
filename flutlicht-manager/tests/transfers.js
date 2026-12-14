@@ -31,7 +31,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   pruef(!zuHoch.length&&m(r)>=0.9&&m(r)<=1.4,'Keine Mondpreise: keine Forderung über dem 1,8-Fachen des Marktwerts, im Schnitt 0,9 bis 1,4',`Ø ${f2(m(r))}, höchstens ${f2(Math.max(...r))}, vorher Ø 1,39`);}
 
 // 3. Verhandlungsrunden beim Kauf (K19 §5.2): Gegenangebot in der Mitte, nie unter der Schmerzgrenze, Preisdruck, Spott, Abbruch mit Pause
-{const w=welt(),{S,F,ev,T,t}=w;t.cash=5e8;const kandidat=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&!q.list&&q.age<30&&ev('askPrice')(q)>2e6&&!F.unverkaeuflichKI(q)).sort((a,b)=>b.str-a.str); /* Unverkäufliche haben Schmerzgrenze = Forderung (K19c), kein Gegenangebot in der Mitte (Testlauf 10) */
+{const w=welt(),{S,F,ev,T,t}=w;t.cash=5e8;const kandidat=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&!q.list&&q.age<30&&ev('askPrice')(q)>2e6&&!F.unverkaeuflichKI(q)&&!(F.stammGeschuetzt&&F.stammGeschuetzt(q))).sort((a,b)=>b.str-a.str); /* Stammspieler eines viel größeren Vereins gibt es nicht (K35l W5l7). Unverkäufliche haben Schmerzgrenze = Forderung (K19c), kein Gegenangebot in der Mitte (Testlauf 10) */
   const p=kandidat.find(q=>{const I=ev('RM').interesse;return true;}),F0=ev('forderung')(p),sch=ev('schmerzgrenze')(p);
   const r1=ev('kaufRunde')(p,Math.round(F0*0.85/25000)*25000),f1=ev('forderung')(p);
   const r2=ev('kaufRunde')(p,sch-25000),f2v=ev('forderung')(p);

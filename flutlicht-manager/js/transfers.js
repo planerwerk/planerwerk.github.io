@@ -62,6 +62,17 @@ function unverkaeuflichKI(p){const U=RTR.unverkaeuflich;if(!p||p.team<0||p.team>
   return squad(p.team).slice().sort((a,b)=>b.str-a.str).slice(0,U.schluessel).some(q=>q.id===p.id);}
 // Deine Spieler: S.unv = {Spieler: 1}. Überraschungsangebote nur ab dem Höchstpreis (ablauf.js market), nicht zugleich auf der Transferliste.
 const unverkaeuflichDu=p=>!!(p&&S.unv&&S.unv[p.id]&&p.team===S.my);
+// Stammspieler gehen nicht nach unten (K35l W5l7, Test 8 N194; popolupo, 14.12.2026, vorläufig). Vorher verkaufte Bayern jeden Spieler an Dortmund, wenn der Preis stimmte.
+// Ein deutscher Computer-Verein mit mindestens stammSchutz.abstand mehr Ansehen als deiner gibt keinen Stammspieler ab. Stammspieler: Rolle Stamm oder Schlüssel
+// (krA, so verteilt der Co-Trainer jedes Vereins) oder jetzt in seiner besten Elf. Nicht auf der Transferliste (dann will der Verein ihn loswerden, auch Notverkauf).
+// Computer-Vereine kaufen untereinander ohnehin nur von der Liste oder aus der Abgabe (computer.js kiKandidat). Ausleihen prüft schon „gesetzt“ (ausleihenGrund).
+let STAMM_MERK=null; /* beste Elf je Verein, nur während einer Ansicht (V.transfer), damit 40 Karten nicht 40-mal rechnen */
+function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(tid);const t=S.teams[tid],s=new Set(t?bestXI(tid,t.form).filter(x=>x!=null):[]);if(STAMM_MERK)STAMM_MERK.set(tid,s);return s;}
+function stammGeschuetzt(p){const A=RTR.stammSchutz;if(!A||!A.an||!p||p.team<0||p.team>=AV0||p.team===S.my||p.list||istLeihe(p))return false;const t=S.teams[p.team],me=myT();
+  if(!t||!me||!aktiv(t)||t.rep-me.rep<A.abstand)return false;return p.krA==='stamm'||p.krA==='schluessel'||stammElf(p.team).has(p.id);}
+const stammText=p=>`${vereinName(p)} gibt ${p.n} nicht ab. Er ist dort Stammspieler, und an einen Verein mit weniger Ansehen verkauft ${vereinName(p)} keinen Stammspieler, zu keinem Preis.`;
+// Er will nicht (gehaltMitInteresse null): beim Verein mit mehr Ansehen als deinem „nicht zu einem kleineren Verein“ (K35l W5l7)
+const willNichtText=p=>{const v=istAusland(p)?avVon(p.team):p.team>=0?S.teams[p.team]:null;return v&&v.rep>myT().rep?`${p.n} will nicht zu einem kleineren Verein.`:`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',myT().name)}.`;};
 const forderungDu=p=>(unverkaeuflichKI(p)?value(p)*RTR.maxFaktor:forderungBasis(p))*(p.team>=0&&p.team<AV0&&S.teams[p.team]?bezAbloese(p.team):1)*abwFaktor(p)*gerFaktor(p)*deadlinePreis(p)*konkurrenzTischFaktor(p); // aufgeflogenes Abwerben +15 % (K20 §5.4, U15), bekanntes Interesse aus der Gerüchteküche (K29 §5.5, U17b)
 // Aktuelle Forderung: Grundforderung oder das letzte Gegenangebot
 // Nachlass aus einer Karte (K30c, K19f, Prüfung FA1): Anteil v.nlF bis zum absoluten Tag v.nlBis, nur für den Verein, für den du ihn bekommen hast (v.nlMy).
@@ -111,6 +122,7 @@ function kaufRunde(p,fee){const T=RTR,v=verhandlung(p),F=forderung(p),sch=schmer
   if(konkurrenzOffen(v)){if(fee>=v.konk.amt){v.konk=null;return{ok:true,preis:fee};}return{text:`${wer} hat ein höheres Angebot eines anderen Vereins vorliegen: ${fmt(v.konk.amt)}. Bis ${datumKurz(v.konk.bis)} kannst du mitgehen.${v.konk.dein!=null?` Will ${p.n} unbedingt zu dir, lehnt er das andere Angebot vielleicht ab.`:''}`,gegen:v.konk.amt};}
   if(v.pause>S.tag)return{text:`${wer} will bis ${datumKurz(v.pause)} nicht mehr über ${p.n} reden.`};
   // Schlechte Beziehung (K17 §5.2, U12c): Zu Beginn einer Verhandlung lehnt der Verein womöglich jedes Gespräch ab
+  if(stammGeschuetzt(p)){v.pause=S.tag+T.pause;return{text:stammText(p)};} /* K35l W5l7: zu keinem Preis, die Verhandlung endet sofort */
   if(v.r===0&&bezLehntAb(p.team)){v.pause=S.tag+T.pause;return{text:`${wer} will mit dir nicht über ${p.n} reden (Beziehung ${bezZahl(bezWirk(p.team))}). Frühestens am ${datumKurz(v.pause)} wieder.`};}
   if(fee>=F)return{ok:true,preis:fee};
   v.r++;let txt='';if(fee<F*T.spott){v.g--;txt=`${wer} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}

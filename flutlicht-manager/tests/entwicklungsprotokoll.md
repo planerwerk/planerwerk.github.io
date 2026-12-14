@@ -424,6 +424,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Top-Vereine verkaufen nicht jeden (K35l W5l7, N194, vorläufig):**
+    - Ein deutscher Verein mit mindestens 8 Punkten mehr Ansehen als deiner gibt dir keinen Stammspieler ab, zu keinem Preis (`stammGeschuetzt`, Regel `transfers.stammSchutz`). Stammspieler heißt: Rolle Stamm oder Schlüssel oder jetzt in seiner besten Elf.
+    - Ausnahmen: Er steht auf der Transferliste (auch beim Notverkauf), oder er unterschreibt im letzten Vertragsjahr einen Vorvertrag. Mit 8 bekommt Dortmund (86) keinen Bayern-Stammspieler (95) mehr.
+    - Man sieht es vor der Verhandlung: Auf der Karte im Transfermarkt steht „🔒 gibt ihn nicht ab“, in der Akte sagt es der Scout, der Knopf heißt „Nicht zu haben“. Die Spielerkarte erklärt es statt des Angebotsformulars.
+    - Fehlt dem Spieler das Interesse und kommt er von einem Verein mit mehr Ansehen, heißt es jetzt „will nicht zu einem kleineren Verein“.
+    - Computer-Vereine kaufen untereinander ohnehin nur von der Liste oder aus der Abgabe; Ausleihen prüft schon „gesetzt“. Daran ändert sich nichts.
+    - `tests/transfers-plausibel.js` ist grün (vorher rot). Bayern gibt Dortmund nur noch 11 statt 22 wechselwillige Spieler ab, alles Ersatzspieler. `tests/transfers.js` nimmt für die Verhandlungsprüfungen keinen geschützten Spieler mehr.
   - **Positionsfilter sichtbar (K35l W5l6, N193, vorläufig):**
     - Erste Filterzeile über der Liste: „Alle · TW · Abwehr · Mittelfeld · Sturm“. Darunter stehen die genauen Positionen, ohne Gruppe alle 14, sonst die der Gruppe (Mittelfeld: DM, ZM, SM, OM, LM, RM). Das kleine Spielfeld oben im Filterkasten ist weg.
     - Alle aktiven Filter stehen als Merkmal mit ✕ über der Liste („Mittelfeld ✕“, „bezahlbar ✕“, „bis 21 ✕“). Ein Klick nimmt den Filter weg.

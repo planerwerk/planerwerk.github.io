@@ -39,8 +39,14 @@ const fremde=S.pl.filter(p=>p.team>=0&&p.team<S.teams.length&&p.team!==S.my&&F.a
 const kaufEndet=(p,wie)=>{ruhig();let gegen=null;for(let i=1;i<=12;i++){const F0=F.forderung(p),fee=wie==='spott'?Math.round(F0*0.3):wie==='knapp'?Math.round((gegen||F0)*0.97):wie==='mitgehen'?(gegen!=null?gegen:Math.round(F0*0.8)):Math.round(F0*0.75);
     const r=F.kaufRunde(p,fee)||{};if(r.ok)return{i,wie:'Einigung'};const v=S.verh[p.id];if(v&&v.pause>S.tag)return{i,wie:'Abbruch'};if(r.gegen!=null)gegen=r.gegen;}return{i:13,wie:'Schleife'};};
 {const fehl=[],grenze=RTR.runden.kauf+1;let n=0;const st={Einigung:0,Abbruch:0};let mg=0,mgJa=0;
-  for(const p of fremde)for(const wie of ['spott','knapp','stur','mitgehen']){const e=kaufEndet(p,wie);n++;st[e.wie]=(st[e.wie]||0)+1;if(wie==='mitgehen'){mg++;if(e.wie==='Einigung')mgJa++;}if(e.wie==='Schleife'||e.i>grenze)fehl.push(`${p.n} (${wie}): ${e.wie} nach ${e.i}`);}
+  // Stammspieler eines Vereins mit deutlich mehr Ansehen (K35l W5l7, stammGeschuetzt): Abbruch beim ersten Gebot, zählen nicht zu „mitgehen“
+  const geschuetzt=new Set(fremde.filter(p=>F.stammGeschuetzt&&F.stammGeschuetzt(p)).map(p=>p.id)),schutzFehl=[];
+  for(const p of fremde)for(const wie of ['spott','knapp','stur','mitgehen']){const e=kaufEndet(p,wie);n++;st[e.wie]=(st[e.wie]||0)+1;
+    if(geschuetzt.has(p.id)){if(e.wie!=='Abbruch'||e.i!==1)schutzFehl.push(`${p.n} (${wie}): ${e.wie} nach ${e.i}`);}
+    else if(wie==='mitgehen'){mg++;if(e.wie==='Einigung')mgJa++;}
+    if(e.wie==='Schleife'||e.i>grenze)fehl.push(`${p.n} (${wie}): ${e.wie} nach ${e.i}`);}
   ruhig();pruef(!fehl.length,`Kaufverhandlung endet nach höchstens ${grenze} Geboten (${n} Verhandlungen: ${st.Einigung} Einigung, ${st.Abbruch} Abbruch)`,fehl.slice(0,5).join(' | ')||null);
+  pruef(!schutzFehl.length,`Geschützter Stammspieler: Abbruch beim ersten Gebot (${geschuetzt.size} Spieler)`,schutzFehl.slice(0,5).join(' | ')||null);
   pruef(mgJa>=mg*0.9,'Wer das Gegenangebot annimmt, einigt sich (mindestens 90 %; der Rest: Verein redet wegen der Beziehung nicht)',`${mgJa} von ${mg}`);}
 {const eigen=F.squad(S.my).filter(p=>!p.leihe).slice(0,15),fehl=[],grenze=RTR.runden.verkauf;let n=0;
   for(const p of eigen){const amt=Math.max(100000,Math.round(F.value(p)/100000)*100000),o={pid:p.id,tid:L1[0].id,amt,max:Math.round(amt*1.1)};S.offers=[o];let ende=null;
