@@ -16,7 +16,7 @@ function sommerTag(t,a,d){if(t.urlaub>0){t.urlaub--;if(t.urlaub===0)t.urlaubFert
     squad(t.id).forEach(p=>{p.koVor=p.ko;});kabineUrlaub(t,urlaubWochen(t));if(t.id===S.my)news(`Die Mannschaft geht in den Urlaub (${urlaubWochen(t)} Wochen).`);}}
 // Keine Pflichtspiele mehr in dieser Saison: nur in den letzten Wochen der Saison, ohne Spiel in Sicht und nach dem letzten bekannten Spieltag (Pokal und Relegation eingeschlossen)
 let LETZTER={key:null,m:null};
-function letzterSpieltag(d){const key=S.season+'/'+d;if(LETZTER.key===key)return LETZTER.m;const m=new Map();for(let x=S.plan.ende;x>=S.plan.ende-RSO.endphase;x--)spielendeAm(x).forEach(id=>{if(!m.has(id))m.set(id,x);});LETZTER={key,m};return m;}
+function letzterSpieltag(d){const key=S.season+'/'+d;if(LETZTER.key===key&&LETZTER.s===S)return LETZTER.m;const m=new Map();for(let x=S.plan.ende;x>=S.plan.ende-RSO.endphase;x--)spielendeAm(x).forEach(id=>{if(!m.has(id))m.set(id,x);});LETZTER={key,s:S,m};return m;}
 function saisonFertig(t,a,d){if(S.phase!=='play'||d<S.plan.ende-RSO.endphase||(a&&(a.next!=null||a.heute)))return false;const l=letzterSpieltag(d).get(t.id);return l==null||l<d;}
 // Laufplan (K12a §4): Spieler halten sich selbst fit, höchstens bis zum Stand vor dem Urlaub. Partylöwen lassen weiter nach.
 function laufplanTag(p){const L=RSO.laufplan;if(hatEig(p,'partyloewe')){p.ko=Math.max(0,p.ko+L.partyloewe);return;}

@@ -79,5 +79,10 @@ const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;
   const anzeige=F3.bankAnzeige(xi).includes('Bank:');
   pruef(!!drauf&&fest&&trib&&zurueck&&auto&&gleich&&anzeige,'Eigene Bankwahl: fest gesetzte Spieler auf der Bank, schließt die Tribüne aus, nicht unter der Automatik, sonst wie bisher',
     `fest ${fest}, Tribüne ${trib}, zurück ${zurueck}, Automatik ${auto}, unverändert ${gleich}, Anzeige ${anzeige}`);}
+// Neues Spiel ohne Neuladen (14.12.2026, popolupo): Der Stab-Index gehört zur Liste dieses Spielstands. Vorher lieferte stabVon nach einem zweiten
+// buildWorld (gleiche Länge, gleiche Version) den Stab des alten Spiels. Ebenso gelten Zwischenspeicher nach Saison und Tag nur für denselben Spielstand.
+{const {W,F}=neueWelt();F.buildWorld(SEED);const ev=W.ev,id=W.S.teams.findIndex(t=>t.lg===1),alt=W.S.stab;ev('stabVon')(id,'co');const ab1=ev('spielAbstand')(W.S.tag);
+  F.buildWorld(SEED+1);const co=ev('stabVon')(id,'co'),neu=co.length>0&&co.every(x=>W.S.stab.includes(x)&&!alt.includes(x)),ab2=ev('spielAbstand')(W.S.tag);
+  pruef(neu&&ab2!==ab1,'Neues Spiel ohne Neuladen: Stab und Spielabstand kommen aus dem neuen Spielstand',`Co ${co.map(x=>x.n).join(', ')}, aus der neuen Liste ${neu}, Abstand neu berechnet ${ab2!==ab1}`);}
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

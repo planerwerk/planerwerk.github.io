@@ -2,8 +2,8 @@
 // Mitarbeiter haben Qualität 1–20, Gehalt und Vertrag. Ohne Mitarbeiter wirkt eine Rolle wie Qualität 3.
 const STAB_ROLLEN=()=>Object.keys(RST.rollen);
 let STAB_IX=null;
-function stabIndex(){if(STAB_IX&&STAB_IX.n===S.stab.length&&STAB_IX.key===S.stabVersion)return STAB_IX.m;const m=new Map();(S.stab||[]).forEach(x=>{if(x.team<0)return;const k=x.team+'/'+x.r;if(!m.has(k))m.set(k,[]);m.get(k).push(x);});
-  STAB_IX={n:(S.stab||[]).length,key:S.stabVersion,m};return m;}
+function stabIndex(){if(STAB_IX&&STAB_IX.ref===S.stab&&STAB_IX.n===S.stab.length&&STAB_IX.key===S.stabVersion)return STAB_IX.m; /* ref: Liste dieses Spielstands (neues Spiel ohne Neuladen) */const m=new Map();(S.stab||[]).forEach(x=>{if(x.team<0)return;const k=x.team+'/'+x.r;if(!m.has(k))m.set(k,[]);m.get(k).push(x);});
+  STAB_IX={ref:S.stab,n:(S.stab||[]).length,key:S.stabVersion,m};return m;}
 const stabGeaendert=()=>{S.stabVersion=(S.stabVersion||0)+1;};
 const stabVon=(tid,r)=>stabIndex().get(tid+'/'+r)||[];
 // Haltung des Arztes (K16 §3.2, K16i, 25.11., popolupo, vorläufig): fest aus seiner Nummer, vorsichtig, ausgewogen (doppelt so oft) oder risikofreudig.
