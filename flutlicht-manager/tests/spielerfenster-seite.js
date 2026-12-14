@@ -1,0 +1,51 @@
+// Spielerfenster mit Akte und Handlung (Test 6 N179, W5k7 Rest, 15.12.2026), Teil im Browser. Läuft in der Seite: await pg.evaluate(require('./spielerfenster-seite')). Liefert {log, probleme}.
+// Gedacht für das Fenster der App (1280 × 860, ab 1001 px Breite). Vorher stand alles untereinander: fremder Spieler 1294 px hoch, eigener 1054 px.
+// 1. Fremder Spieler aus dem Transfermarkt: Fenster höchstens 830 px hoch, Angebot ohne Klick sichtbar (Ablöse, Laufzeit, „Angebot abgeben“), Ablöse und Vertrag nebeneinander.
+// 2. Akte: zuerst der Überblick, die anderen Teile verborgen, aber im Fenster. Ein Klick wechselt den Teil, ohne neu zu zeichnen: die Eingabe im Angebot bleibt.
+// 3. Nach einer Aktion (openP mit demselben Spieler) bleibt der Teil, ein anderer Spieler beginnt wieder mit dem Überblick.
+// 4. Eigene Spieler aus dem Büro: kein Fenster höher als 900 px (gemessen 820 px), Verleihen vor dem Vertrag.
+module.exports=async()=>{
+  const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),pruef=(ok,t)=>{if(!ok)P.push(t);},sicht=e=>!!e&&e.offsetParent!==null&&!e.closest('[hidden]'),kl=s=>{const b=document.querySelector(s);if(b)b.click();return!!b;},zu=k=>{const x=document.querySelector(`#ov [data-pkov="${k}"]`);return!x||x.hidden;};
+  const hoehe=()=>{const o=document.querySelector('#ov .ovb');return o?Math.round(o.getBoundingClientRect().height):0;},breit=innerWidth>=1001;
+  try{
+    for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();
+    // 1. fremder Spieler
+    const f=S.pl.filter(q=>q.team>=0&&q.team<S.teams.length&&q.team!==S.my&&!q.wech&&!q.leihe&&S.teams[q.team].lg===myT().lg&&!stammGeschuetzt(q)).sort((a,b)=>b.str-a.str)[2];
+    tab('transfer');await w(20);openP(f.id);await w(40);
+    const h1=hoehe(),fee=document.getElementById('fee'),yrs=document.getElementById('yrs'),knopf=[...document.querySelectorAll('#ov button.go')].find(b=>/Angebot abgeben|Vorvertrag/.test(b.textContent));
+    L.push(`Fremder Spieler ${f.n}: Fenster ${h1} px bei ${innerWidth} × ${innerHeight}`);
+    pruef(!!document.querySelector('#ov .pk-fenster .pk-akte')&&!!document.querySelector('#ov .pk-handlung .pk-angebot'),'Spielerfenster ohne Akte und Handlung');
+    if(breit)pruef(h1>0&&h1<=830,`Spielerfenster (fremder Spieler) ${h1} px hoch, erlaubt 830`);
+    pruef(sicht(fee)&&sicht(yrs)&&sicht(knopf),'Angebot nicht ohne Klick sichtbar (Ablöse, Laufzeit, Knopf)');
+    const sp=document.querySelector('#ov h3.pk-spalte');
+    if(breit&&sp&&fee)pruef(sp.getBoundingClientRect().left>fee.getBoundingClientRect().right,'Vertrag mit ihm steht nicht rechts neben der Ablöse');
+    // 2. Akte
+    const teile=[...document.querySelectorAll('#ov [data-pkov]')],an=teile.filter(x=>!x.hidden).map(x=>x.dataset.pkov);
+    pruef(an.length===1&&an[0]==='ueber','Akte beginnt nicht mit dem Überblick: '+an.join(','));
+    pruef(['ueber','profil','scout','stat'].every(k=>teile.some(x=>x.dataset.pkov===k)),'Akte des fremden Spielers ohne Profil, Scouting oder Statistik: '+teile.map(x=>x.dataset.pkov).join(','));
+    pruef(/Geboren/.test(document.getElementById('ov').textContent),'Profil (Geboren) nicht im Fenster');
+    fee.value='1.23';kl('#ov [data-f="pkov-scout"]');await w(20);
+    const an2=[...document.querySelectorAll('#ov [data-pkov]')].filter(x=>!x.hidden).map(x=>x.dataset.pkov);
+    pruef(an2.length===1&&an2[0]==='scout','Klick auf Scouting zeigt: '+an2.join(','));
+    const ap=k=>{const b=document.querySelector(`#ov [data-f="pkov-${k}"]`);return b&&b.getAttribute('aria-pressed');};pruef(ap('scout')==='true'&&ap('ueber')==='false','aria-pressed folgt dem Teil nicht');
+    pruef(document.getElementById('fee')===fee&&fee.value==='1.23','Eingabe im Angebot nach dem Wechsel des Teils verloren');
+    pruef(sicht([...document.querySelectorAll('#ov button')].find(b=>/Beobachten lassen/.test(b.textContent))),'Scouting: „Beobachten lassen“ nicht sichtbar');
+    if(breit)pruef(hoehe()<=830,`Spielerfenster mit Scouting ${hoehe()} px hoch`);
+    // 3. Aktion mit demselben Spieler, dann ein anderer
+    openP(f.id);await w(30);
+    pruef(!zu('scout'),'Nach openP mit demselben Spieler springt die Akte zurück');
+    closeOv();await w(10);openP(f.id);await w(30);
+    pruef(!zu('ueber'),'Neu geöffnet: Akte nicht beim Überblick');
+    kl('#ov [data-f="pkov-profil"]');const g=S.pl.find(q=>q.team>=0&&q.team!==S.my&&q.id!==f.id);openP(g.id);await w(30);
+    pruef(!zu('ueber'),'Anderer Spieler: Akte nicht beim Überblick');
+    closeOv();
+    // 4. eigene Spieler aus dem Büro
+    tab('buero');await w(20);let max=0,wer='',reihe=0;
+    for(const p of squad(S.my)){openP(p.id);await w(15);const h=hoehe();if(h>max){max=h;wer=p.n;}
+      const k=[...document.querySelectorAll('#ov .pk-handlung>.card')].map(c=>(c.querySelector('h3')||{}).textContent||''),iv=k.findIndex(x=>/^Vertrag/.test(x)),il=k.findIndex(x=>/^Verleihen/.test(x));
+      if(iv>=0&&il>=0&&il>iv)reihe++;closeOv();}
+    L.push(`Eigene Spieler (${squad(S.my).length}): höchstes Fenster ${max} px (${wer})`);
+    if(breit)pruef(max<=900,`Spielerfenster (eigener Spieler ${wer}) ${max} px hoch, erlaubt 900`);
+    pruef(reihe===0,`Verleihen steht bei ${reihe} eigenen Spielern hinter dem Vertrag`);
+  }finally{for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();}
+  return{log:L,probleme:P};};

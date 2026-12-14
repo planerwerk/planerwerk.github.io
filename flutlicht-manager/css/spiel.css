@@ -948,6 +948,25 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
   .ovb:has(> .pkopf)>.pkopf{column-span:all;margin-bottom:14px}
   .ovb:has(> .pkopf)>.grid{display:contents}
   .ovb:has(> .pkopf)>.grid>*{break-inside:avoid;margin:0 0 14px}}
+/* Spielerkarte als Fenster mit Akte und Handlung (Test 6 N179, W5k7 Rest, 15.12.2026): links ein Teil der Akte, rechts Angebot oder Vertrag, das Angebot in zwei Spalten
+   (Ablöse links, Vertrag rechts). Vorher bei 1280 × 860 1294 px hoch. Jugend und Zweite behalten die drei Spalten oben. */
+.pk-fenster{display:grid;gap:14px;align-items:start;min-width:0}
+.pk-akte,.pk-teil{display:grid;gap:14px;min-width:0;align-content:start}
+.pk-teil[hidden]{display:none}
+.pk-akte>.pk-teile{margin:0}
+.pk-handlung{min-width:0}.pk-handlung>*+*{margin-top:14px}
+@media (min-width:1001px){
+  .ovb:has(> .pk-fenster){display:grid;columns:auto}
+  .ovb:has(> .pk-fenster)>.pkopf{margin-bottom:0}
+  .pk-fenster{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .pk-fenster.ohne{grid-template-columns:minmax(0,1fr)}
+  .pk-fenster.ohne .pk-teil{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+  .pk-handlung{columns:2;column-gap:14px}
+  .pk-handlung>*,.pk-handlung>*+*{break-inside:avoid;margin:0 0 14px}
+  .pk-handlung>.pk-angebot{column-span:all}
+  .pk-handlung>.pk-angebot>.form{display:block;columns:2;column-gap:22px}
+  .pk-handlung>.pk-angebot>.form>*:not(.erkl-i){break-inside:avoid;margin:0 0 10px} /* das ⓘ neben „Vertrag mit ihm“ behält seinen Abstand */
+  .pk-handlung>.pk-angebot>.form>h3.pk-spalte{break-before:column;margin-top:0}}
 .pk-stat th,.pk-stat td{padding-left:5px;padding-right:5px}.pk-stat td:nth-child(2){max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovb .pk-stat{font-size:13px}.ovb .pk-stat th{letter-spacing:0}.ovb .pk-stat th,.ovb .pk-stat td{padding-left:4px;padding-right:4px}.ovb .pk-stat td:nth-child(2){max-width:7.5em} /* alle Spalten samt Pokal in der schmalen Spalte (10.12.2026) */
 @media (max-width:1199px){.ovb .pk-stat th,.ovb .pk-stat td{padding-left:2px;padding-right:2px}.ovb .pk-stat td:nth-child(2){max-width:5.5em}}@media (max-width:1099px){.ovb .pk-stat{font-size:12px}}@media (max-width:1040px){.ovb .pk-stat td:nth-child(2){max-width:4.8em}} /* drei Spalten auch bei 115 %: Statistik ohne Querrollen */
 .pk-klapp>summary{cursor:pointer;font-weight:700;padding:6px 0}

@@ -62,4 +62,14 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 
 ## 3. Offen
 
-- Spielerfenster und Vertragsformular ohne Scrollen (W5k7, Rest).
+- ~~Spielerfenster und Vertragsformular ohne Scrollen (W5k7, Rest).~~ Erledigt am 15.12.2026, siehe unten.
+
+## 4. Nachtrag 15.12.2026 (Claude)
+
+- **W5k7 Rest: Spielerfenster ohne Scrollen (N179), erledigt.**
+  - Das Fenster (aus Transfermarkt, Suche, Tabellen, Büro) hat links eine Akte mit Untermenü: Überblick, Profil, Stimmung (eigene Spieler), Scouting und Verein (fremde Spieler), Statistik.
+  - Rechts steht immer, was du tun kannst: das Angebot, beim eigenen Spieler Transferliste, Interesse, Verleihen und Vertrag. Das Angebot steht in zwei Spalten, links die Ablöse, rechts der Vertrag mit ihm.
+  - Gemessen bei 1280 × 860: fremder Spieler 799 statt 1294 px, eigene Spieler höchstens 843 statt bis zu 1183 px.
+  - Der Wechsel des Teils zeichnet nicht neu: Eingaben im Angebot bleiben stehen. Nach einer Aktion bleibt der Teil, ein anderer Spieler beginnt mit dem Überblick.
+  - Die Kader-Ansicht hatte das Untermenü schon. Jugend und Zweite haben eigene Karten und bleiben, wie sie sind.
+  - Neuer Seitentest `tests/spielerfenster-seite.js`: auf dem alten Stand 11 Funde, jetzt keiner (Freiburg und Bayern). `tests/ui-zwei-saisons.js` wählt vor Stimmung und Scouting den Teil der Akte (hier nicht gelaufen, Playwright).

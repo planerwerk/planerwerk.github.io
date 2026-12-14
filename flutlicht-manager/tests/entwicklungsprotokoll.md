@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Spielerfenster ohne Scrollen (Test 6 N179, W5k7 Rest, 15.12.):**
+    - Links eine Akte mit Untermenü, rechts Angebot oder Vertrag, das Angebot in zwei Spalten. Fremder Spieler 799 statt 1294 px hoch, eigene höchstens 843 px (1280 × 860).
+    - Neuer Seitentest `tests/spielerfenster-seite.js` (Freiburg und Bayern grün, alter Stand 11 Funde).
+    - Grün: `ansichten-rauch` (188 Prüfungen), Seitentests `verhandlung`, `gesichter`, `seed` und `layout`.
+    - Der Gesichter-Test fand einen Folgefehler, jetzt behoben: Der Vertrag nach der Einigung rollte den Kopf aus dem Bild. Jetzt wird nur so weit wie nötig gerollt.
+    - Hier nicht gelaufen: `tests/ui-zwei-saisons.js`. Er wählt jetzt vor Stimmung und Scouting den Teil der Akte.
   - **Prüfung JW: Gesamtprüfung von Sommerurlaub und Trainingsauftakt (15.12.):**
     - Die Prüfung fand zwei ältere Fehler: JW2 (Zweitmannschaft rutscht ohne Entlassung in die Regionalliga) und JW1 (Relegationsteilnehmer vorher im Urlaub). Dazu kleinere.
     - JW1 bis JW6, JW8 und JW9 sind behoben, JW7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).

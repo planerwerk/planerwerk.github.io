@@ -594,7 +594,7 @@ function spielerSucheOeffnen(id){closeOv();openP(id);}
 // Die ganze Spielerkarte als Fenster; trVertragZeigen springt dort zum Vertrag mit dem Spieler (Laufzeit #yrs)
 function trKarteGanz(id){if(PIX.get(id))ov(spielerHtml(id));}
 function trVertragZeigen(id){if(!PIX.get(id))return;ov(spielerHtml(id));if(typeof document==='undefined'||!document.getElementById)return;const y=document.getElementById('yrs'),c=y&&y.closest?y.closest('.card'):null;
-  if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'});if(y&&y.focus)try{y.focus({preventScroll:true});}catch(e){}}
+  if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'}); /* nur so weit wie nötig: das Angebot steht seit dem Umbau oben rechts, sonst rollte der Kopf mit dem Gesicht weg */if(y&&y.focus)try{y.focus({preventScroll:true});}catch(e){}}
 // Angebot als Gespräch (K35d W5d9 Teil 2, §6.1, Leitlinie 10, 3.12.2026, popolupo, vorläufig): Der Sportchef nennt seine Forderung, du bietest mit einem Schieber, auf Wunsch
 // in Raten. Sein Gesicht und die Geduld zeigen, ob er mitgeht. Dahinter dieselbe Verhandlung wie in der Spielerkarte (kaufRunde, Gegenangebot, Spott, Abbruch mit Pause,
 // Bieterwettstreit); am Ende ein Ergebnis. Einig: verhandlung(p).einig wie bisher (mit raten), dann folgt der Vertrag mit dem Spieler in der Karte.
