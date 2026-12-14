@@ -61,7 +61,9 @@ function spSpeichernUnter(ausMenue){if(!S)return;if(ausMenue!=null)SP_AUS_MENUE=
   ${l.length?platzTabelle(l.map(p=>platzZeile(p,`<button type="button" onclick="spUeberschreibenFragen(${p.n})">Überschreiben …</button>`)).join('')):'<p class="dim">Noch keine eigenen Plätze. „Automatisch“ speichert nach jedem Spieltag von selbst und lässt sich nicht überschreiben.</p>'}
   ${l.length<max?`<div class="card sp-neu"><label for="sp-name"><b>Neuer Platz</b></label><div class="row"><input id="sp-name" maxlength="40" value="${esc(vor)}" onkeydown="if(event.key==='Enter'){event.preventDefault();spNeu();}"><button type="button" class="go" onclick="spNeu()">Speichern</button></div></div>`:`<p class="dim">Alle ${max} Plätze sind belegt. Überschreibe einen oder lösche einen unter „Laden …“.</p>`}</div>`);
   const f=document.getElementById('sp-name');if(f){f.focus();f.select();}}
-function spNeu(){const l=plaetze(),f=document.getElementById('sp-name'),n=l.reduce((m,p)=>Math.max(m,p.n),0)+1;if(aufPlatzSpeichern(n,f&&f.value))closeOv();}
+function spNeu(){const l=plaetze(),f=document.getElementById('sp-name'),n=l.reduce((m,p)=>Math.max(m,p.n),0)+1;
+  if(!f||l.length>=(REGELN.spielstand.plaetzeMax||20)){toast('Alle Plätze sind belegt. Überschreibe einen oder lösche einen unter „Laden …“.');return;} /* Prüfung JJ1: Strg+S legte sonst Platz 21 an */
+  if(aufPlatzSpeichern(n,f.value))closeOv();}
 function spUeberschreibenFragen(n){const p=plaetze().find(x=>x.n===n);if(!p)return;
   ov(`<div class="phead"><h2>„${esc(p.name)}“ überschreiben?</h2><button class="x" onclick="spSpeichernUnter()" aria-label="Zurück">✕</button></div>
   <p>Dort liegt ${esc(p.mgr||'')} ${p.verein?esc(mitVerein('bei',p.verein)):''}, Saison ${p.season?saisonText(p.season):'–'}, ${esc(p.stand||'')}, gespeichert ${esc(gespeichertAm(p.zeit))}. Er wird durch deinen jetzigen Stand ersetzt.</p>
@@ -87,7 +89,7 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   e.preventDefault();if(!S||S.karriereEnde)return;
   // Prüfung JH2: Über Live-Spiel, Konferenz oder Szene nichts (das Spiel speichert nach dem Abpfiff selbst). Über einem fremden Fenster nur auf den eigenen Platz,
   // denn „Speichern unter …“ würde das Fenster ersetzen (Entlassung, Ereignisse ohne ✕).
-  if(LIVE||CONF){toast(LIVE&&LIVE.ende?'Erst mit „Weiter“ das Spiel abschließen, dann speichern.':'Während des Spiels speichert das Spiel von selbst. Auf einen Platz geht es nach dem Abpfiff.');return;} /* Prüfung JI7 */
+  if(LIVE||CONF){toast((LIVE&&LIVE.ende)||(CONF&&CONF.done)?'Erst mit „Weiter“ das Spiel abschließen, dann speichern.':'Während des Spiels speichert das Spiel von selbst. Auf einen Platz geht es nach dem Abpfiff.');return;} /* Prüfung JI7 */
   if(BUSY){toast('Einen Moment, das Spiel rechnet noch.');return;}
   if(typeof szeneOffen==='function'&&szeneOffen()){toast('Erst diese Szene schließen, dann speichern.');return;}
   const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!ovEl.querySelector('#sp-fenster, #sp-unter, #sp-laden');
@@ -95,6 +97,7 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   if(fremd&&(e.shiftKey||!platz)){toast('Erst dieses Fenster schließen, dann speichern.');return;}
   // Prüfung JI6: In „Speichern unter …“ speichert Strg+S mit dem eingetippten Namen (statt das Fenster neu zu zeichnen); aus „Speichern unter …“ und „Laden …“
   // bleibt das Ziel von ✕, wie es war.
-  const q=s=>ovEl&&ovEl.querySelector&&ovEl.querySelector(s),aus=q('#sp-fenster')?true:q('#sp-unter, #sp-laden')?undefined:false;
-  if(q('#sp-unter')){if(!e.shiftKey&&!platz)spNeu();else if(!e.shiftKey)spSpeichern(aus);return;}
+  // Prüfung JJ4, JJ6: In „Speichern unter …“ immer wie Enter (neuer Platz mit dem Namen), „Laden …“ gehört zum Spielstand-Fenster wie dieses.
+  const q=s=>ovEl&&ovEl.querySelector&&ovEl.querySelector(s),aus=q('#sp-fenster, #sp-laden')?true:q('#sp-unter')?undefined:false;
+  if(q('#sp-unter')){if(!e.shiftKey)spNeu();return;}
   if(e.shiftKey)spSpeichernUnter(aus);else spSpeichern(aus);});

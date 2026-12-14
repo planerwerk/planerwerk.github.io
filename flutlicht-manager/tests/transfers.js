@@ -50,7 +50,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   pruef(m===T.geduld+1&&!st[0]&&st[1]&&q.text.includes('nicht mehr als beim letzten Mal'),'Stillstand: Dasselbe Gebot noch einmal kostet Geduld, nach dem dritten bricht der Verein ab',`nach ${m} Angeboten: ${q.text}`);}
 
 // 4. Kauf außerhalb des Fensters: Einigung und Geld jetzt, der Spieler kommt zum nächsten Fensterbeginn (Winter), mit seinem Vertrag
-{const w=welt(),{S,F,ev,t}=w;t.cash=5e8;S.tag=100;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<29).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q)*1.0);return !msg||!msg.includes('kein Interesse');});
+{const w=welt(),{S,F,ev,t}=w;t.cash=5e8;S.tag=100;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<29&&!(F.stammGeschuetzt&&F.stammGeschuetzt(q))).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q)*1.0);return !msg||!msg.includes('kein Interesse');});
   const von=p&&p.wech?p.wech.von:null,cash=t.cash;
   pruef(p&&p.wech&&p.wech.nach===S.my&&p.team===von&&S.wechsel.includes(p.id)&&p.wech.ab===184,'Kauf außerhalb des Fensters: Einigung, der Spieler bleibt bis zum Winterfenster beim alten Verein',p&&`${p.n} (${S.teams[von].name}), Wechsel am Tag ${p.wech&&p.wech.ab}`);
   const vor=ev('forderung')(p);F.offer(p.id);pruef(ev('document').getElementById('msg').textContent.includes('wechselt schon'),'Ein zweites Angebot für ihn geht nicht');
@@ -58,7 +58,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   pruef(noch&&p.team===S.my&&!p.wech&&p.ct===3&&!S.wechsel.length&&S.pl.includes(p),'Winterfenster: Am 1. Januar wechselt er mit dem vereinbarten Vertrag',`Vertrag ${p.ct} Jahre`);}
 
 // 5. Kauf im Frühjahr: Wechsel im Sommer mit dem Saisonwechsel, der Vertrag läuft ab dann volle Jahre
-{const w=welt(),{S,F,ev,t}=w;t.cash=5e8;S.tag=250;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<28).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q),2);return !msg||!msg.includes('kein Interesse');});
+{const w=welt(),{S,F,ev,t}=w;t.cash=5e8;S.tag=250;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<28&&!(F.stammGeschuetzt&&F.stammGeschuetzt(q))).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q),2);return !msg||!msg.includes('kein Interesse');});
   pruef(p&&p.wech&&p.wech.ab===365,'Kauf im Frühjahr: Wechsel mit dem Sommerfenster');
   ev('wechselVollziehen')(true);pruef(p.team===S.my&&p.ct===3,'Sommer: Der Wechsel geschieht vor dem Saisonwechsel der Verträge (2 Jahre plus das laufende Jahr, nach dem Saisonwechsel 2)',`Vertrag ${p.ct}`);}
 
@@ -93,7 +93,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   ev('wechselTag')(184);pruef(p.team===b.id&&!p.wech,'Winterfenster: Der verkaufte Spieler wechselt');}
 
 // 9. Speichern und Laden mit einem vereinbarten Wechsel
-{const w=welt(),{S,F,ev,t,W}=w;t.cash=5e8;S.tag=100;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<29).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q));return !msg||!msg.includes('kein Interesse');});
+{const w=welt(),{S,F,ev,t,W}=w;t.cash=5e8;S.tag=100;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<29&&!(F.stammGeschuetzt&&F.stammGeschuetzt(q))).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q));return !msg||!msg.includes('kein Interesse');});
   W.S=JSON.parse(JSON.stringify(S));F.reindex();const q=ev('PIX').get(p.id);ev('wechselTag')(184);pruef(q&&q.team===W.S.my&&!q.wech,'Speichern und Laden: Der vereinbarte Wechsel bleibt erhalten und wird vollzogen');}
 
 // K20c. Bieterwettstreit beim Kauf (K20 §4.2): Nach dem Ja des Verkäufers bietet ein Computer-Verein mit Bedarf mehr, die Forderung steigt auf sein Gebot,
@@ -201,7 +201,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   const lg0=t.lg;t.lg=1;setz(1,'aufstieg');const auf1=!!(F.bonusAusFormular(4e6,false)||{}).fehler;t.lg=lg0;setz(0,'spiele');const ohne=F.bonusAusFormular(4e6,false)===null;
   const form=bw({b:2e6})===Math.round(2e6*B.wert)&&bw(null)===0&&zuViel&&!!gut&&gut.art==='spiele'&&gut.b===1e6&&ausl&&auf1&&ohne;
   t.cash=5e8;S.tag=100;let p=null,b=0;
-  for(const q of S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&x.age<29).sort((a,c)=>c.str-a.str).slice(0,30)){const a=ev('askPrice')(q);b=Math.round(a*0.2/RMr)*RMr;setz(b/1e6,'spiele');
+  for(const q of S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&x.age<29&&!(F.stammGeschuetzt&&F.stammGeschuetzt(x))).sort((a,c)=>c.str-a.str).slice(0,30)){const a=ev('askPrice')(q);b=Math.round(a*0.2/RMr)*RMr;setz(b/1e6,'spiele');
     kaufe(w,q,a-bw({b}));if(q.wech&&q.wech.nach===S.my){p=q;break;}}
   setz(0,'spiele');const x=p&&(S.boni||[]).find(y=>y.pid===p.id),vereinbart=!!x&&x.b===b&&x.art==='spiele'&&typeof x.st==='number'&&x.my===S.my; /* FH2: st beim Kauf */
   F.boniWoche();const wartet=!!p&&S.boni.includes(x);const von=p&&S.teams[p.wech.von];if(p)ev('wechselTag')(184);
@@ -225,7 +225,7 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   const ausl=!!(F.tauschPruefen(q.id,klein,true)||{}).fehler,km=M.kaeufer.kaderMax;M.kaeufer.kaderMax=0;const voll=!!(F.tauschPruefen(q.id,klein,false)||{}).fehler;M.kaeufer.kaderMax=km;
   const ohne=F.tauschPruefen('',klein,false)===null,pruefung=wert&&nein&&mitWunsch&&ausl&&voll&&ohne;
   t.cash=5e8;S.tag=100;let p=null,von=null;
-  for(const c of S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&x.age<29&&S.teams[x.team].rep>=t.rep-T.ansehenMinus&&ev('squad')(x.team).length<M.kaeufer.kaderMax).sort((a,b)=>b.str-a.str).slice(0,30)){
+  for(const c of S.pl.filter(x=>x.team>=0&&x.team<1000&&x.team!==S.my&&x.age<29&&S.teams[x.team].rep>=t.rep-T.ansehenMinus&&ev('squad')(x.team).length<M.kaeufer.kaderMax&&!(F.stammGeschuetzt&&F.stammGeschuetzt(x))).sort((a,b)=>b.str-a.str).slice(0,30)){
     doc.getElementById('tausch').value=String(q.id);kaufe(w,c,Math.max(0,ev('askPrice')(c)-tw(q,c.team)));if(c.wech&&c.wech.nach===S.my){p=c;von=c.wech.von;break;}}
   doc.getElementById('tausch').value='';
   const getauscht=!!p&&!!q.wech&&q.wech.nach===von&&q.wech.von===S.my&&S.wechsel.includes(q.id);ev('wechselTag')(184);const danach=!!p&&p.team===S.my&&q.team===von;

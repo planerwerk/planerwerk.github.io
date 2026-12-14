@@ -4550,4 +4550,25 @@ Ohne Befund blieben:
 | JI5 | Kleinigkeit: Die JH6-Prüfung griff nicht, sie nahm Manuel Neuer (Rolle Stamm), der ohnehin „gesetzt“ ist. | ✅ behoben: Die Prüfung sucht einen geschützten Spieler mit ausleihbarer Rolle und prüft Grund und Karte. |
 | JI6 | Kleinigkeit: Strg+S in „Speichern unter …“ zeichnete das Fenster neu, der eingetippte Name war weg und ✕ führte woandershin. | ✅ behoben: Strg+S speichert dort mit dem eingetippten Namen. Aus „Speichern unter …“ und „Laden …“ bleibt das Ziel von ✕. Geprüft. |
 | JI7 | Kleinigkeit: „Gespeichert wird nach dem Abpfiff“ stand auch über Szenen ohne Spiel und nach dem Abpfiff. | ✅ behoben: eigene Texte für Live-Spiel, nach dem Abpfiff, Rechnen und Szene. |
+## JJ. Prüfung von 6ef5d33 (PLAN U2) und 0b9fac2 (Korrekturen aus JI) (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden das Umstellen alter Spielstände, die Korrekturen aus JI und die neuen Prüfungen. Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl` mit eigenem Edge-Profil.
+
+Ohne Befund blieben:
+- Alle Ladewege laufen über `spielstandHeben`: „Weiterspielen“, „Automatisch“ in „Laden …“, `start()`, Datei, Text-Code und Platz. Die Windows-App nimmt denselben Weg.
+- Fehlt ein Schritt oder scheitert er, bleibt der automatische Stand unverändert. Zwei Schritte laufen in der richtigen Reihenfolge.
+- Mit den neutralen Kopien hängt die beste Elf nur noch an Stärke und Position.
+- `leiheKarte`, die Obergrenze des Reglers und JI4 (auch nachgebaut mit der Logik der Windows-App).
+- Die Gegenproben der neuen Prüfungen auf 6ef5d33 schlagen an wie angegeben.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JJ1 | Niedrig: Alle 20 Plätze belegt, der Stand auf keinem eigenen Platz: Das zweite Strg+S legte über `spNeu` Platz 21 an. | ✅ behoben: `spNeu` speichert nur mit Namensfeld und freiem Platz, sonst kommt ein Hinweis. |
+| JJ2 | Niedrig: Scheiterte bei „Weiterspielen“ der Aufbau, blieb der halbe Stand in `S`. Ein späteres `save()` (etwa „Speichern und beenden“ der Windows-App) hätte den automatischen Stand überschrieben. Das gab es schon vorher, mit U2 läuft das Umstellen aber genau hier. | ✅ behoben: Im Fehlerfall ist `S` wieder leer und der Startbildschirm steht. |
+| JJ3 | Kleinigkeit: „Weiterspielen“ meldete ältere und neuere Stände gleich und prüfte die Struktur nicht. | ✅ behoben: `loadLocal` nimmt `spielstandFehler(d,'auto')`, mit eigener Meldung für neuere Stände und für einen beschädigten automatischen Stand. |
+| JJ4 | Kleinigkeit: Mit eigenem Platz speicherte Strg+S in „Speichern unter …“ auf den eigenen Platz und überging den eingetippten Namen. | ✅ behoben: In „Speichern unter …“ wirkt Strg+S immer wie Enter (neuer Platz mit dem Namen). |
+| JJ5 | Kleinigkeit: Nach dem Abpfiff der Konferenz hieß es „Auf einen Platz geht es nach dem Abpfiff“. | ✅ behoben: Dann kommt „Erst mit ‚Weiter‘ das Spiel abschließen, dann speichern.“ |
+| JJ6 | Kleinigkeit: Aus „Laden …“ übernahm Strg+Umschalt+S ein veraltetes Ziel für ✕ (schon vorher so). | ✅ behoben: „Laden …“ zählt wie das Spielstand-Fenster, ✕ führt dorthin zurück. |
+| JJ7 | Kleinigkeit: `tests/spielstaende-seite.js` ließ einen geladenen Stand mit `probeU2` und einen um einen Tag weiteren Stand im automatischen Speicher. | ✅ behoben: Am Ende kommen der Stand vom Anfang und sein Tag zurück und werden gespeichert. |
+| JJ8 | Kleinigkeit: In `tests/verhandlung-seite.js` ließ Prüfung 9 die verstellte Verhandlung stehen und fiel ohne Logzeile weg. Die Leihe-Prüfung schlug außerhalb des Transferfensters fälschlich an. | ✅ behoben: Die Verhandlung wird zurückgesetzt, das Überspringen steht im Log, und „auch nicht leihweise“ wird nur im Fenster erwartet. |
 
