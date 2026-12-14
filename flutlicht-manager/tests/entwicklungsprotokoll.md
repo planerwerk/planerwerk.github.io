@@ -424,8 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
-  - **Tests nach K35l W5l10, Nr. 1 bis 10 (14.12.):**
-    - Neu: `beste-elf.js`, `transfers-plausibel.js` (rot bis W5l7), `ui-wege.js`, `ui-gesichter.js` (rot bis W5l4), `ui-mehrfach.js`, `ui-live-reiter.js`, `ui-layout.js`, `ui-speichern.js`, `ui-post.js` und `lizenz-ehrlich.js`. Die Playwright-Tests teilen sich den Start `tests/ui-start.js`, ihr Teil in der Seite steht je in `tests/*-seite.js`.
+  - **Tests nach K35l W5l10, alle 13 (14.12.):**
+    - Neu: `beste-elf.js`, `transfers-plausibel.js` (rot bis W5l7), `ui-wege.js`, `ui-gesichter.js` (rot bis W5l4), `ui-mehrfach.js`, `ui-live-reiter.js`, `ui-layout.js`, `ui-speichern.js`, `ui-post.js`, `lizenz-ehrlich.js`, `ui-texte.js`, `ui-axe.js` und `ui-saison-weiter.js`. Die Playwright-Tests teilen sich den Start `tests/ui-start.js`, ihr Teil in der Seite steht je in `tests/*-seite.js`.
+    - `ui-axe.js` braucht zusätzlich axe-core. Sein Ablauf lief hier mit einem nachgebauten axe.
+    - Texte (Nr. 11) und „nur Weiter“ (Nr. 13) fanden nichts. Freiburg kommt mit und ohne Lernstufen ohne Eingriff bis zur Sommerpause.
     - Hier nicht mit Node oder Playwright gelaufen. Die Teile in der Seite liefen im Browser, jeweils mit Gegenprobe: ein eingebauter Fehler wird gefunden.
     - **Doppelklick:** Der zweite Klick traf nach dem Neuzeichnen den nächsten Knopf an derselben Stelle. Ausflug doppelt gebucht, zwei Jugendspieler aufgerückt, im Zielgespräch die nächste Antwort mitgegeben, Teamprämie eine Stufe zu weit, zwei Kredite. Jetzt zählt er nur auf demselben Knopf (Monat ◀, Plus und Minus), bei Geld (`data-einmal`) nie.
     - **Post zum Saisonende:** In der letzten Woche kamen 15 Briefe. Die Ehrungen eigener Spieler stehen jetzt in einem Brief. Relegation, Aufsteiger und Torschützenkönig fremder Vereine sind Kleinigkeiten, ebenso der Meister, wenn du nicht in der 1. Liga bist. Jetzt höchstens 10 Briefe je Woche, 175 je Saison (Bayern), als Richtwert im Test.
