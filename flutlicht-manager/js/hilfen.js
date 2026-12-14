@@ -51,7 +51,7 @@ const KLEINIGKEIT=[/^Gerüchteküche, /,/^Interview: /,/ ist krank \(/,/ zurück
 const fremdesZitat=t=>{const m=/^[^:(]+ \(([^)]+)\) nach dem \d+:\d+ gegen /.exec(t);return!!(m&&S&&S.teams&&S.teams[S.my]&&m[1]!==S.teams[S.my].name);}; /* Stimmen anderer Vereine nach ihrem Spiel */
 // Saisonende fremder Ligen (Test ui-post, 14.12.2026: 15 Briefe in der letzten Woche): Relegation, Aufsteiger aus der Regionalliga, Torschützenkönig, Meister,
 // wenn dein Verein darin nicht vorkommt (der Meister nur, wenn du nicht in der 1. Liga bist). Stehen weiter in der Zeitung und hinter „Auch Kleinigkeiten“.
-const fremdesSaisonende=t=>{const me=S&&S.teams&&S.teams[S.my];if(!me||t.includes(me.name))return false;return/^(Relegation( 2\.\/3\. Liga)?: |Aus der Regionalliga steigen auf: |Torschützenkönig der )/.test(t)||(me.lg!==1&&/ ist Deutscher Meister \d/.test(t));};
+const fremdesSaisonende=t=>{const me=S&&S.teams&&S.teams[S.my];if(!me)return false;const i=t.indexOf(me.name);if(i>=0&&t.slice(i+me.name.length,i+me.name.length+3)!==' II')return false; /* Prüfung JH9: die zweite Mannschaft ist ein fremder Verein */return/^(Relegation( 2\.\/3\. Liga)?: |Aus der Regionalliga steigen auf: |Torschützenkönig der )/.test(t)||(me.lg!==1&&/ ist Deutscher Meister \d/.test(t));};
 const kleinigkeit=t=>KLEINIGKEIT.some(r=>r.test(t))||fremdesZitat(t)||fremdesSaisonende(t);
 // Ankündigungen, deren Entscheidung ohnehin oben in der Post unter „Offen“ steht, nicht noch einmal als Nachricht (N191)
 const POST_DOPPELT=[/Deine Entscheidung steht in der Post\.$/,/^Pressekonferenz (heute|morgen): .*In der Post hingehen/];

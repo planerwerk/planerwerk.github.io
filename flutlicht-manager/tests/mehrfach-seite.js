@@ -37,6 +37,20 @@ module.exports=async(o={})=>{
       if(fenName&&o.fenster!==false){fenster++;const wegF=()=>{setzen(basis);tab(k);const b=finde(document.querySelector('main'),n,i);if(!b)return null;b.click();return offen()?ovEl:null;};
         const w=wegF();if(!w)continue;const fl=[],fz={};for(const b of knoepfe(w)){const m=name(b);fz[m]=(fz[m]||0)+1;if(fz[m]<=1)fl.push([m,0]);}
         for(const [m,j] of fl.slice(0,o.jeFenster||12)){const ortF=`${ort} › „${fenName}“ › ${m}`;const f1=await drueck(wegF,m,j,false);if(!f1)continue;const f2=await drueck(wegF,m,j,true);if(!f2)continue;paare++;vergleich(f2.zweiter&&f2.zweiter!==m?`${ortF} (zweiter Klick trifft ${f2.zweiter})`:ortF,f1.s0,f1.s1,f2.s1);}}}}
+  // Prüfung JH1: Die Klick-Listener (Doppelklick-Schutz, Klick durch das Fenster auf die Schnellwahl) dürfen nicht mit jedem Fenster mehr werden.
+  // Zehn Fenster öffnen, dann ein Klick auf die abgedunkelte Schnellwahl: genau einmal tab(). Danach Doppelklick auf einen anderen Knopf: der zweite Klick zählt nicht.
+  {setzen(basis);tab('kader');const t0=tab;let n=0;tab=function(){n++;return t0.apply(this,arguments);};
+    try{for(let i=0;i<10;i++){ov('<div class="phead"><h2>Probe</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><p>Probe</p>');closeOv();}
+      ov('<div class="phead"><h2>Probe</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><p>Probe</p>');
+      const sw=document.querySelector('.akopf .schnell button'),o=document.querySelector('#ov .ov')||document.querySelector('.ov');
+      if(sw&&o){const r=sw.getBoundingClientRect();o.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
+        if(n!==1)note(`Klick durch das Fenster auf die Schnellwahl ruft tab() ${n}-mal auf statt einmal (Listener wachsen mit jedem Fenster)`);}
+      else L.push('Schnellwahl oder Fenster für die Listener-Probe nicht gefunden');}
+    finally{tab=t0;closeOv();}
+    setzen(basis);tab('buero');let z=0;window.__jh1=()=>{z++;};const host=document.querySelector('main');const a=document.createElement('button'),b=document.createElement('button');
+    a.textContent='Probe A';b.textContent='Probe B';a.setAttribute('onclick','__jh1()');b.setAttribute('onclick','__jh1()');host.appendChild(a);host.appendChild(b);
+    a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}));b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:2}));a.remove();b.remove();delete window.__jh1;
+    if(z!==1)note(`Doppelklick-Schutz: zweiter Klick auf einen anderen Knopf zählt (${z} statt 1)`);}
   setzen(basis);tab('buero');
   L.push(`${views.length} Ansichten, ${paare} Knöpfe einmal und zweimal gedrückt, ${fenster} Fenster, ${((Date.now()-t0)/1000).toFixed(0)} s`);
   return{log:L,probleme:P};};

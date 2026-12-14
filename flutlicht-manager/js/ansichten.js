@@ -625,10 +625,13 @@ const trZuWenig=p=>p.krA==='stamm'||p.krA==='schluessel'?'Für einen Stammspiele
 // Die Werte bleiben über die Runden stehen (TG.bau). Vorher gab es Bonus und Tausch nur in der ganzen Spielerkarte.
 function trBausteine(p,from){if(istAusland(p)||!from)return'';const B=RTR.boni,W=RTR.weiterverkauf,b=TG.bau||{};
   return`<details class="tg-bausteine"${TG.bauAuf?' open':''} ontoggle="if(TG)TG.bauAuf=this.open"><summary>Bausteine: Bonus, Tausch, Weiterverkauf</summary><div class="tg-bau">
-    <label>Bonus bei Erfolg (Mio €) <input id="bonus" type="number" step="0.1" min="0" value="${b.bonus||0}" oninput="trGebotAnzeigen()"></label>
-    <label>Bonus fällig <select id="bonusArt" onchange="trGebotAnzeigen()">${Object.entries(B.arten).filter(([k])=>k!=='aufstieg'||myT().lg>1).map(([k,x])=>`<option value="${k}"${b.art===k?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-    <label class="tg-breit">Spieler im Tausch <select id="tausch" onchange="trGebotAnzeigen()"><option value="">– kein Tausch –</option>${squad(S.my).filter(tauschMoeglich).sort((a,c)=>c.str-a.str).map(q=>`<option value="${q.id}"${String(b.tausch)===String(q.id)?' selected':''}>${esc(q.n)} · ${q.fp||q.pos} · ${Math.round(q.str)} · zählt etwa ${fmt(tauschWert(q,from.id))}</option>`).join('')}</select></label>
+    <label>Bonus bei Erfolg (Mio €) <input id="bonus" type="number" step="0.1" min="0" value="${b.bonus||0}" oninput="trGebotAnzeigen(1)"></label>
+    <label>Bonus fällig <select id="bonusArt" onchange="trGebotAnzeigen(1)">${Object.entries(B.arten).filter(([k])=>k!=='aufstieg'||myT().lg>1).map(([k,x])=>`<option value="${k}"${b.art===k?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <label class="tg-breit">Spieler im Tausch <select id="tausch" onchange="trGebotAnzeigen(1)"><option value="">– kein Tausch –</option>${squad(S.my).filter(tauschMoeglich).sort((a,c)=>c.str-a.str).map(q=>`<option value="${q.id}"${String(b.tausch)===String(q.id)?' selected':''}>${esc(q.n)} · ${q.fp||q.pos} · ${Math.round(q.str)} · zählt etwa ${fmt(tauschWert(q,from.id))}</option>`).join('')}</select></label>
     ${wvKaufMoeglich(p,false)?`<label class="pick tg-breit"><input type="checkbox" id="wv"${b.wv?' checked':''} onchange="trGebotAnzeigen()"> Weiterverkauf: ${esc(from.name)} bekommt ${Math.round(W.anteil*100)} % der Ablöse, wenn du ihn verkaufst</label>`:''}</div></details>`;}
+// Fester Wert der gemerkten Bausteine (Bonus, Tausch; ohne Weiterverkauf, der mit dem Gebot wächst) für die Grenzen des Reglers (Prüfung JH4)
+function trBauFest(p,from){const b=TG&&TG.bau;if(!b||!from||istAusland(p))return 0;const q=b.tausch?PIX.get(+b.tausch):null,bo=Math.round((+b.bonus||0)*1e6/RM.runden)*RM.runden;
+  return bonusWert(bo>0?{b:bo,art:b.art||'spiele'}:null)+(q&&q.team===S.my&&tauschMoeglich(q)?tauschWert(q,from.id):0);}
 // Bausteine aus dem Formular: {bonus, tausch, wv, bw angerechneter Wert} oder {fehler}
 function trBauLesen(p,fee){const aus=istAusland(p),from=trVon(p),bonus=bonusAusFormular(fee,aus);if(bonus&&bonus.fehler)return{fehler:bonus.fehler};
   const tausch=tauschAusFormular(from,aus);if(tausch&&tausch.fehler)return{fehler:tausch.fehler};const wv=wvAusFormular(p,aus);
@@ -639,7 +642,11 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
       <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${sym}</span>${trSportchef(from,E.art==='einig'?0.8:E.art==='aus'?-0.7:0,84)}</div><p class="zg-ziel">${esc(E.titel)}</p><p>${esc(E.text)}</p>
       ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${E.bonus?fact('Bonus',esc(bonusText(E.bonus))):''}${E.tausch&&PIX.get(E.tausch.pid)?fact('Im Tausch',esc(PIX.get(E.tausch.pid).n)):''}${E.wv?fact('Weiterverkauf',`${Math.round(RTR.weiterverkauf.anteil*100)} % für ${esc(from.name)}`):''}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
       <div class="zg-knoepfe">${E.art==='einig'?`<button onclick="closeOv()">Später</button><button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
-  const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,lo=Math.max(st,rundeAb(F*0.5)),hi=Math.max(lo+st,rundeAb(F*1.3)),wert=clamp(Math.max(rundeAb(konk?v.konk.amt:F*0.85),TG.letzt||0),lo,hi); /* nie unter dem eigenen letzten Gebot (T37.6) */
+  const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,bwF=trBauFest(p,from),lo=Math.max(st,rundeAb(F*0.5-bwF)),hi=Math.max(lo+st,rundeAb(F*1.3)),
+    letztN=TG.letzt!=null?TG.letzt:v.r>0&&v.letzt!=null&&!konk?Math.max(0,v.letzt-bwF):null,wert=clamp(Math.max(rundeAb((konk?v.konk.amt:F*0.85)-bwF),letztN!=null?letztN+st:0),lo,hi);
+  /* nie unter dem eigenen letzten Gebot (T37.6), sondern eine Stufe darüber: „Bieten“ ohne Verschieben ist sonst Stillstand. Nach neuem Öffnen aus v.letzt (Prüfung JH5).
+     Bausteine (Bonus, Tausch) senken Untergrenze und Startwert, sonst zahlte man mit Tausch zwangsweise zu viel (Prüfung JH4). */
+  TG.lo0=F*0.5;
   const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:p.list?`${trGrund(p)} Für ${fmt(F)} gehört er Ihnen.`:`${p.n}? ${trGrund(p)} Unter ${fmt(F)} geben wir ihn nicht her.`);
   ov(`<div class="phead"><h2>Angebot: ${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg tg">
     <div class="zg-tisch">${trSportchef(from,TG.laune,84)}<div><small>Sportchef ${esc(from.name)}</small><p class="zg-sagt">„${esc(satz)}“</p>
@@ -652,9 +659,11 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
     <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">ganze Spielerkarte ›</button></div>`);
   trGebotAnzeigen();const g=typeof document!=='undefined'&&document.getElementById&&document.getElementById('tg-fee');if(g&&g.focus)try{g.focus();}catch(e){}}
 // Gebot, was davon jetzt fällig ist und was vom Transferbudget bleibt (über dem Budget ist der Vorstand verstimmt, zgUeberBudget)
-function trGebotAnzeigen(){if(typeof document==='undefined'||!document.getElementById)return;const g=document.getElementById('tg-fee'),a=document.getElementById('tg-aus'),r=document.getElementById('tg-rest');if(!g||!a||!r)return;
+function trGebotAnzeigen(bauNeu){if(typeof document==='undefined'||!document.getElementById)return;const g=document.getElementById('tg-fee'),a=document.getElementById('tg-aus'),r=document.getElementById('tg-rest');if(!g||!a||!r)return;
   const fee=+g.value||0,t=myT(),jetzt=feeJetzt(fee),rest=transferBudget(t)-fee;a.textContent=fmt(fee);
   const p=TG&&PIX.get(TG.pid),bau=p?trBauLesen(p,fee):null,fehl=!!(bau&&bau.fehler); /* mit Bausteinen: was der Verein anrechnet (K35l W5l8) */
+  if(bauNeu&&p&&TG.lo0!=null){TG.bau=Object.assign({},TG.bau,{bonus:+((document.getElementById('bonus')||{}).value)||0,art:(document.getElementById('bonusArt')||{}).value,tausch:(document.getElementById('tausch')||{}).value});
+    const st=RM.runden||25000;g.min=String(Math.max(st,rundeAb(TG.lo0-trBauFest(p,trVon(p)))));if(+g.value!==fee){trGebotAnzeigen();return;}} /* Bonus oder Tausch geändert: Untergrenze neu, nur hier, nicht beim Ziehen (Prüfung JH4) */
   r.textContent=fehl?bau.fehler:(bau&&bau.bw?`Für den Verein zählt ${fmt(fee+bau.bw)}. `:'')+(t.cash<jetzt?'Dafür reicht dein Kontostand nicht.':rest<0?`${fmt(-rest)} über deinem Transferbudget, das gefällt dem Vorstand nicht.`:`Vom Transferbudget bleiben ${fmt(rest)}.`);if(r.classList)r.classList.toggle('bad',fehl||t.cash<jetzt||rest<0);}
 function trGespraechAbbruch(){const p=TG&&PIX.get(TG.pid),v=p&&verhandlungVon(p);TG=null;closeOv();toast(v&&v.r>0?'Du bietest erst einmal nicht weiter.':'Kein Angebot. Der Verein weiß von nichts.');}
 // Bieten: dieselben Schritte wie „Angebot abgeben“ in der Karte (offer, Schritt 1) ohne Bonus und Tausch

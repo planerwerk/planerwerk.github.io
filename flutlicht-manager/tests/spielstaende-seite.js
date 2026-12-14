@@ -3,6 +3,8 @@
 // 3. Strg+S speichert auf denselben Platz, danach ist nichts ungespeichert. 4. Überschreiben und Löschen fragen nach, „Doch nicht“ ändert nichts.
 // 5. „Laden …“: „Automatisch“ oben, nicht überschreibbar; Laden bei verändertem Stand fragt nach, danach ist der Stand wie gespeichert.
 // 6. Im Fenster „Spielstand“ keine Karriere, keine Fehlermeldung, kein „Neues Spiel“; die stehen in den Einstellungen. 7. Kaputte Datei: eigene Meldung.
+// 8. Prüfung JH2: Strg+S über einem fremden Fenster (ohne eigenen Platz) ersetzt es nicht, während der Konferenz geschieht nichts; Laden beendet eine laufende Konferenz.
+// 9. Prüfung JH7: Lässt sich das Verzeichnis nicht schreiben, gibt es kein „Gespeichert“, keinen unsichtbaren Platz und S.platz bleibt.
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),ov=document.getElementById('ov'),note=t=>{if(!P.includes(t))P.push(t);};
   const h2=()=>(ov.querySelector('h2')||{textContent:''}).textContent.trim(),knopf=t=>[...ov.querySelectorAll('button')].find(b=>b.textContent.trim()===t);
@@ -43,6 +45,21 @@ module.exports=async()=>{
     closeOv();menu('einst');await w(20);const ek=knoepfe().join('|');pruef(/Neues Spiel beginnen/.test(ek)&&/Fehlermeldung/.test(ek),'Einstellungen ohne „Neues Spiel“ oder Fehlermeldung');closeOv();
     // 7
     importSave('{"kaputt":1}','datei');await w(10);pruef(/kein Spielstand/.test(toastT()),`kaputte Datei: „${toastT()}“`);
+    // 8
+    {const strgS=sh=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'s',ctrlKey:true,shiftKey:!!sh,bubbles:true,cancelable:true})),pl0=S.platz;delete S.platz;
+      try{window.ov('<div class="phead"><h2>Fremdes Fenster</h2></div><p>Probe</p>');strgS();await w(10);pruef(h2()==='Fremdes Fenster',`Strg+S ersetzt ein fremdes Fenster durch „${h2()}“`);
+        strgS(1);await w(10);pruef(h2()==='Fremdes Fenster',`Strg+Umschalt+S ersetzt ein fremdes Fenster durch „${h2()}“`);closeOv();
+        CONF={timer:0,probe:1};try{strgS();await w(10);pruef(!ov.querySelector('#sp-unter'),'Strg+S öffnet während der Konferenz „Speichern unter …“');}finally{CONF=null;}
+        strgS();await w(10);pruef(!!ov.querySelector('#sp-unter'),'Strg+S ohne Platz und ohne Fenster öffnet „Speichern unter …“ nicht');
+        const x=ov.querySelector('#sp-unter .x');pruef(x&&/closeOv/.test(x.getAttribute('onclick')||''),'„Speichern unter …“ über Strg+S führt mit ✕ nicht zurück ins Spiel');closeOv();
+        const kopie=JSON.parse(JSON.stringify(S)),tm=setInterval(()=>{},100000);CONF={timer:tm,probe:1};spielstandUebernehmen(kopie);await w(10);
+        pruef(CONF===null,'Laden lässt die Konferenz des alten Stands stehen');if(CONF){clearInterval(tm);CONF=null;}}
+      finally{closeOv();if(pl0)S.platz=pl0;}}
+    // 9
+    {const alt=platzSchreiben,vz=platzVerzeichnis(),pl0=S.platz;platzSchreiben=(k,v)=>{if(k===vz)throw new Error('voll');return alt(k,v);};
+      try{const ok=aufPlatzSpeichern(3,'Probe voll');await w(10);
+        pruef(!ok&&S.platz===pl0&&!speicherLesen(platzSchluessel(3))&&!plaetze().some(x=>x.n===3)&&!/Gespeichert/.test(toastT()),`Verzeichnis voll: ${ok?'meldet Erfolg':'kein Erfolg'}, S.platz ${S.platz}, Platz 3 ${speicherLesen(platzSchluessel(3))?'bleibt unsichtbar liegen':'weg'}, Meldung „${toastT()}“`);}
+      finally{platzSchreiben=alt;platzWeg(platzSchluessel(3));if(pl0!=null)S.platz=pl0;else delete S.platz;}}
     L.push(`Plätze angelegt, mit Strg+S gespeichert, überschrieben gefragt, geladen und gelöscht; ${P.length} Probleme`);
   }finally{closeOv();[1,2].forEach(n=>platzWeg(platzSchluessel(n)));try{if(altVz)platzSchreiben(platzVerzeichnis(),altVz);else localStorage.removeItem(platzVerzeichnis());}catch(e){}if(plAlt)S.platz=plAlt;}
   return{log:L,probleme:P};};

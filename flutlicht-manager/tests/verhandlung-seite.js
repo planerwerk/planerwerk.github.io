@@ -5,6 +5,9 @@
 // 4. Einigung mit Bonus und Weiterverkauf, Vertrag in der Spielerkarte, Abschluss: Am Spieler hängt die Klausel für den Verkäufer.
 //    Verkaufst du ihn weiter, bekommt der Verkäufer seinen Anteil (Kasse und Buchung „Transfers: Weiterverkauf“).
 // 5. Spieler aus dem Ausland: keine Bausteine. Die ganze Spielerkarte hat das Kästchen für den Weiterverkauf.
+// 6. Prüfung JH5: Gespräch schließen und wieder öffnen: Der Regler steht über dem letzten Gebot, „Bieten“ ohne Verschieben ist kein Stillstand.
+// 7. Prüfung JH4: Mit einem Tauschspieler reicht der Regler unter die halbe Forderung.
+// 8. Prüfung JH3, JH6: Der Stammspielerschutz bleibt, wenn sich beim Verein Spieler verletzen; eine Einigung gilt trotzdem; ausleihen geht dann auch nicht.
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),note=t=>{if(!P.includes(t))P.push(t);},pruef=(ok,t)=>{if(!ok)note(t);};
   const el=id=>document.getElementById(id),satz=()=>((document.querySelector('#ov .zg-sagt')||{}).textContent||''),geduld=()=>document.querySelectorAll('#ov .zg-geduld i.an').length;
@@ -56,6 +59,29 @@ module.exports=async()=>{
       b1.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:x,clientY:y}));await w(20);
       const b2=document.querySelector('#ov .zg-knoepfe .go'); /* derselbe Knopf neu gezeichnet; steht er wegen eines längeren Satzes tiefer, verfehlt ihn die Maus ohnehin */if(b2)b2.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:2,clientX:x,clientY:y}));await w(20);
       const vd=verhandlungVon(d);pruef(vd&&vd.r===1,`Doppelklick auf „Bieten“ gibt ${vd?vd.r:0} Gebote ab statt einem`);TG=null;closeOv();}}
+    // 6
+    const schon=()=>[p.id,q.id].concat(S.verh?Object.keys(S.verh).map(Number):[]);
+    {const e=kandidat(schon());if(e){trAngebot(e.id);await w(30);const Fe=forderung(e),fe=Math.round(Fe*0.92/RM.runden)*RM.runden;setz(fe,0,0);trBieten();await w(20);
+      const ve=verhandlungVon(e);if(ve&&ve.r===1&&!(TG&&TG.erg)){TG=null;closeOv();trAngebot(e.id);await w(30);const start=+el('tg-fee').value;
+        pruef(start>ve.letzt,`Nach neuem Öffnen steht der Regler auf ${fmt(start)}, das letzte Gebot war ${fmt(ve.letzt)}`);const g0=ve.g;trBieten();await w(20);
+        pruef(!/bewegen sich ja gar nicht/.test(satz())&&!(ve.g<g0&&!(TG&&TG.erg)),`Nach neuem Öffnen ist „Bieten“ ohne Verschieben Stillstand: „${satz()}“`);}
+      else L.push('Erstes Gebot für die Probe JH5 schon angenommen, Probe übersprungen');TG=null;closeOv();}}
+    // 7
+    {const f=kandidat(schon());if(f){trAngebot(f.id);await w(30);const sel=el('tausch'),opt=sel?[...sel.options].filter(o=>o.value):[];
+      if(opt.length){const bester=opt.map(o=>[o.value,tauschWert(PIX.get(+o.value),f.team)]).sort((a,b)=>b[1]-a[1])[0];sel.value=bester[0];sel.dispatchEvent(new Event('change',{bubbles:true}));await w(10);
+        const halb=Math.round(forderung(f)*0.5/RM.runden)*RM.runden,mn=+el('tg-fee').min;
+        pruef(bester[1]<RM.runden||mn<halb,`Mit Tausch (zählt ${fmt(bester[1])}) beginnt der Regler bei ${fmt(mn)}, also bei der halben Forderung ${fmt(halb)}`);}
+      else L.push('Kein Tauschspieler für die Probe JH4');TG=null;closeOv();}}
+    // 8
+    {const gross=S.teams.filter(t=>aktiv(t)&&t.id!==S.my&&t.id<AV0&&t.rep-myT().rep>=RTR.stammSchutz.abstand).sort((a,b)=>b.rep-a.rep)[0];
+      if(gross){const kad=squad(gross.id),vor=kad.map(stammGeschuetzt),inj=kad.map(x=>x.inj),weg=kad.filter(stammGeschuetzt).slice(0,3);
+        try{weg.forEach(x=>{x.inj=30;});const nach=kad.map(stammGeschuetzt),anders=kad.filter((x,i)=>vor[i]!==nach[i]);
+          pruef(!anders.length,`Nach drei Verletzten bei ${gross.name} ändert sich der Schutz für ${anders.map(x=>x.n).join(', ')}`);}
+        finally{kad.forEach((x,i)=>{x.inj=inj[i];});}
+        const s=kad.find(stammGeschuetzt);if(s){pruef(ausleihenGrund(s),`${s.n} ist „zu keinem Preis“ zu haben, aber ausleihbar`);
+          const neu=!(S.verh&&S.verh[s.id]),vs=verhandlung(s),e0=vs.einig;vs.einig={fee:1,bis:S.tag+5};pruef(!stammGeschuetzt(s),`Einigung über ${s.n} gilt nicht mehr, weil er Stammspieler ist`);
+          if(neu)delete S.verh[s.id];else vs.einig=e0;}}
+      else L.push('Kein Verein mit deutlich mehr Ansehen für die Probe JH3');}
     // 5. Ausland: keine Bausteine; ganze Spielerkarte mit Kästchen
     const a=S.ausland&&S.ausland.pl.find(x=>!x.wech&&gehaltMitInteresse(x,wechselInteresse(x))!=null&&!trKaufHindernis(x));
     if(a){trAngebot(a.id);await w(30);pruef(!document.querySelector('#ov .tg-bausteine'),'Ausland: Bausteine im Gespräch, die es dort nicht gibt');closeOv();TG=null;}

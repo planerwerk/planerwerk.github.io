@@ -51,7 +51,7 @@ function fristenSaisonwechsel(dt){const z=x=>x==null?x:x-dt;
   (S.offers||[]).forEach(o=>{if(o&&o.bis!=null)o.bis=z(o.bis);});
   const gesehen=new Set();[...(S.pl||[]),...(S.zw||[]),...((S.ausland&&S.ausland.pl)||[])].forEach(p=>{if(!p||gesehen.has(p))return;gesehen.add(p);if(p.bieterF!=null)p.bieterF=z(p.bieterF);});} /* auch Zweite und Ausland (Prüfung FF4), jeder Spieler einmal */
 // Jobwechsel (Prüfung FC3): Einigungen über eine Ablöse galten für den alten Verein (womöglich samt dessen Nachlass), sie verfallen.
-function verhJobwechsel(){Object.values(S.verh||{}).forEach(v=>{if(v)v.einig=null;});}
+function verhJobwechsel(){Object.values(S.verh||{}).forEach(v=>{if(v){v.einig=null;delete v.letzt;}});} /* das letzte Gebot war das des alten Vereins (Prüfung JH5) */
 // Grundforderung an dich: mit deiner Beziehung zum Verein (K17 §5.2, U12c, nur inländische Vereine). Preise unter Computer-Vereinen nutzen forderungBasis ohne Beziehung.
 // Deadline Day (K20 §4.3, K20b): Forderung deutscher Computer-Vereine schwankt in den letzten Tagen des Fensters, fest je Spieler und Tag (eigener Strom), Transferliste billiger
 function deadlinePreis(p){const D=RAW.deadline;if(!D.preis||!(p.team>=0&&p.team<1000&&p.team!==S.my)||!deadlineTage())return 1;const u=mitStrom(strom('deadlinePreis',S.season,absTag(S.tag),p.id),()=>R());
@@ -65,10 +65,13 @@ const unverkaeuflichDu=p=>!!(p&&S.unv&&S.unv[p.id]&&p.team===S.my);
 // Stammspieler gehen nicht nach unten (K35l W5l7, Test 8 N194; popolupo, 14.12.2026, vorläufig). Vorher verkaufte Bayern jeden Spieler an Dortmund, wenn der Preis stimmte.
 // Ein deutscher Computer-Verein mit mindestens stammSchutz.abstand mehr Ansehen als deiner gibt keinen Stammspieler ab. Stammspieler: Rolle Stamm oder Schlüssel
 // (krA, so verteilt der Co-Trainer jedes Vereins) oder jetzt in seiner besten Elf. Nicht auf der Transferliste (dann will der Verein ihn loswerden, auch Notverkauf).
-// Computer-Vereine kaufen untereinander ohnehin nur von der Liste oder aus der Abgabe (computer.js kiKandidat). Ausleihen prüft schon „gesetzt“ (ausleihenGrund).
+// Computer-Vereine kaufen untereinander ohnehin nur von der Liste oder aus der Abgabe (computer.js kiKandidat). Ausleihen prüft „gesetzt“ und diesen Schutz (ausleihenGrund).
+// Prüfung JH3: Die beste Elf zählt alle Spieler als gesund und spielberechtigt. Sonst schoben Verletzungen und Sperren Ersatzleute täglich hinein und wieder hinaus,
+// und eine schon erreichte Einigung kam plötzlich nicht mehr zustande. Bei vorgemerktem Wechsel (p.wech) oder gültiger Einigung gilt der Schutz nicht.
 let STAMM_MERK=null; /* beste Elf je Verein, nur während einer Ansicht (V.transfer), damit 40 Karten nicht 40-mal rechnen */
-function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(tid);const t=S.teams[tid],s=new Set(t?bestXI(tid,t.form).filter(x=>x!=null):[]);if(STAMM_MERK)STAMM_MERK.set(tid,s);return s;}
-function stammGeschuetzt(p){const A=RTR.stammSchutz;if(!A||!A.an||!p||p.team<0||p.team>=AV0||p.team===S.my||p.list||istLeihe(p))return false;const t=S.teams[p.team],me=myT();
+function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(tid);const t=S.teams[tid],alle=t?squad(tid).map(q=>Object.assign({},q,{inj:0,lsp:null,sperre:null,sus:0})):[],s=new Set(t?bestXI(tid,t.form,alle).filter(x=>x!=null):[]);if(STAMM_MERK)STAMM_MERK.set(tid,s);return s;}
+function stammGeschuetzt(p){const A=RTR.stammSchutz;if(!A||!A.an||!p||p.wech||p.team<0||p.team>=AV0||p.team===S.my||p.list||istLeihe(p))return false;const t=S.teams[p.team],me=myT(),vh=verhandlungVon(p);
+  if(vh&&vh.einig&&vh.einig.bis>=S.tag)return false;
   if(!t||!me||!aktiv(t)||t.rep-me.rep<A.abstand)return false;return p.krA==='stamm'||p.krA==='schluessel'||stammElf(p.team).has(p.id);}
 const stammText=p=>`${vereinName(p)} gibt ${p.n} nicht ab. Er ist dort Stammspieler, und an einen Verein mit weniger Ansehen verkauft ${vereinName(p)} keinen Stammspieler, zu keinem Preis.`;
 // Er will nicht (gehaltMitInteresse null): beim Verein mit mehr Ansehen als deinem „nicht zu einem kleineren Verein“ (K35l W5l7)
@@ -119,12 +122,12 @@ const schmerzgrenze=p=>unverkaeuflichKI(p)?rundeAb(forderungDu(p)):rundeAb(forde
 // Eine Runde: dein Angebot an den Verein. Rückgabe {ok,preis} oder {text,gegen}
 function kaufRunde(p,fee){const T=RTR,v=verhandlung(p),F=forderung(p),sch=schmerzgrenze(p),wer=vereinName(p);
   // Bieterwettstreit (K20c): Solange das Gegenangebot gilt, zählt nur, ob du mitgehst (vor Pause und Beziehung, Prüfung DD2: der Verkäufer hat schon Ja gesagt). Gehst du mit, zieht der andere zurück.
-  if(konkurrenzOffen(v)){if(fee>=v.konk.amt){v.konk=null;return{ok:true,preis:fee};}return{text:`${wer} hat ein höheres Angebot eines anderen Vereins vorliegen: ${fmt(v.konk.amt)}. Bis ${datumKurz(v.konk.bis)} kannst du mitgehen.${v.konk.dein!=null?` Will ${p.n} unbedingt zu dir, lehnt er das andere Angebot vielleicht ab.`:''}`,gegen:v.konk.amt};}
+  if(konkurrenzOffen(v)){if(fee>=v.konk.amt){v.konk=null;delete v.letzt;return{ok:true,preis:fee};}return{text:`${wer} hat ein höheres Angebot eines anderen Vereins vorliegen: ${fmt(v.konk.amt)}. Bis ${datumKurz(v.konk.bis)} kannst du mitgehen.${v.konk.dein!=null?` Will ${p.n} unbedingt zu dir, lehnt er das andere Angebot vielleicht ab.`:''}`,gegen:v.konk.amt};}
   if(v.pause>S.tag)return{text:`${wer} will bis ${datumKurz(v.pause)} nicht mehr über ${p.n} reden.`};
   // Schlechte Beziehung (K17 §5.2, U12c): Zu Beginn einer Verhandlung lehnt der Verein womöglich jedes Gespräch ab
-  if(stammGeschuetzt(p)){v.pause=S.tag+T.pause;return{text:stammText(p)};} /* K35l W5l7: zu keinem Preis, die Verhandlung endet sofort */
+  if(stammGeschuetzt(p)){v.pause=S.tag+T.pause;v.r=0;v.g=T.geduld;delete v.letzt;return{text:stammText(p)};} /* K35l W5l7: zu keinem Preis, die Verhandlung endet sofort */
   if(v.r===0&&bezLehntAb(p.team)){v.pause=S.tag+T.pause;return{text:`${wer} will mit dir nicht über ${p.n} reden (Beziehung ${bezZahl(bezWirk(p.team))}). Frühestens am ${datumKurz(v.pause)} wieder.`};}
-  if(fee>=F)return{ok:true,preis:fee};
+  if(fee>=F){delete v.letzt;return{ok:true,preis:fee};}
   v.r++;let txt='',stur=0;if(fee<F*T.spott){v.g--;txt=`${wer} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}
   else if(v.letzt!=null&&fee<=v.letzt){v.g--;stur=1;txt='Sie bieten nicht mehr als beim letzten Mal. ';} /* wer sich nicht bewegt, kostet Geduld (K35l W5l8) */
   v.letzt=fee;
@@ -177,6 +180,9 @@ const wvbBindet=p=>!!p.wvb&&(p.wvb.von==null||p.wvb.von===S.my);
 // Weiterverkaufsbeteiligung beim Kauf (K35l W5l8; popolupo, 14.12.2026, vorläufig): umgekehrt wie beim Verkauf. Der deutsche Verkäufer bekommt anteil der Ablöse, wenn du
 // ihn weiterverkaufst (p.wvb = {tid: Verkäufer, anteil, von: dein Verein}, gezahlt über statTransfer und weiterverkaufPruefen), und rechnet sie jetzt mit
 // bewertung × anteil × Ablöse an. Nicht, wenn schon eine Klausel am Spieler hängt; nicht im Ausland.
+// „Dein Bonus zählt“, „Bonus und Tausch zählen“, „Bonus, Tausch und Weiterverkauf zählen“: was bei einem Gebot mitzählt (Prüfung JH8)
+const bausteinWort=(bonus,tausch,wv)=>{const l=[bonus&&bonus.b>0?'Bonus':'',tausch?'Tausch':'',wv?'Weiterverkauf':''].filter(Boolean);
+  return l.length>1?`${l.slice(0,-1).join(', ')} und ${l[l.length-1]} zählen`:l[0]==='Tausch'?'Der Tausch zählt':l[0]==='Weiterverkauf'?'Die Weiterverkaufsbeteiligung zählt':'Dein Bonus zählt';};
 const wvKaufMoeglich=(p,aus)=>!aus&&!!p&&!p.wvb;
 const wvKaufWert=(fee,wv)=>wv?Math.round(fee*RTR.weiterverkauf.bewertung*RTR.weiterverkauf.anteil/RM.runden)*RM.runden:0;
 function wvAusFormular(p,aus){const e=typeof document!=='undefined'&&document.getElementById&&document.getElementById('wv');return !!(e&&e.checked)&&wvKaufMoeglich(p,aus);}

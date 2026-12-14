@@ -24,13 +24,15 @@ function platzAngaben(d){d=d||S;const t=d.teams[d.my]||{},sp=(d.res&&d.res[t.lg]
 function ungespeichert(){if(!S)return false;const j=JSON.stringify(S);if(PLATZ_J!=null)return j!==PLATZ_J;
   if(S.platz){try{if(speicherLesen(platzSchluessel(S.platz))===j){PLATZ_J=j;return false;}}catch(e){}}return true;}
 // Speichern auf Platz n (neu oder überschreiben), name nur bei einem neuen Platz
-function aufPlatzSpeichern(n,name){if(!S)return false;const l=plaetze(),alt=l.find(p=>p.n===n);S.platz=n;let j;
-  try{j=JSON.stringify(S);platzSchreiben(platzSchluessel(n),j);}catch(e){toast(APP_SPEICHER()?'Der Spielstand ließ sich nicht speichern. Ist die Festplatte voll?':'Der Browser hat den Spielstand nicht gespeichert, sein Speicher ist voll. Lösche einen Platz oder nimm „Exportieren …“.');return false;}
+// Prüfung JH7: S.platz erst nach dem Schreiben festhalten; ließ sich das Verzeichnis nicht schreiben, ist der Platz unsichtbar: dann wieder weg und sagen
+function aufPlatzSpeichern(n,name){if(!S)return false;const l=plaetze(),alt=l.find(p=>p.n===n),vorher=S.platz;S.platz=n;let j;
+  try{j=JSON.stringify(S);platzSchreiben(platzSchluessel(n),j);}catch(e){S.platz=vorher;toast(APP_SPEICHER()?'Der Spielstand ließ sich nicht speichern. Ist die Festplatte voll?':'Der Browser hat den Spielstand nicht gespeichert, sein Speicher ist voll. Lösche einen Platz oder nimm „Exportieren …“.');return false;}
   const z=Date.now(),e={n,name:String(name||(alt&&alt.name)||`Platz ${n}`).trim().slice(0,40)||`Platz ${n}`,zeit:z,...platzAngaben()};
-  try{platzSchreiben(platzVerzeichnis(),JSON.stringify(alt?l.map(p=>p.n===n?e:p):l.concat([e])));}catch(err){}
+  try{platzSchreiben(platzVerzeichnis(),JSON.stringify(alt?l.map(p=>p.n===n?e:p):l.concat([e])));}catch(err){S.platz=vorher;if(!alt)try{platzWeg(platzSchluessel(n));}catch(e2){}
+    toast(APP_SPEICHER()?'Der Spielstand ließ sich nicht speichern. Ist die Festplatte voll?':'Der Browser hat den Spielstand nicht gespeichert, sein Speicher ist voll. Lösche einen Platz oder nimm „Exportieren …“.');return false;}
   PLATZ_J=j;save();toast(`Gespeichert ${uhrzeit(z)}`);return true;}
 // „Speichern“ und Strg+S: auf den Platz, von dem der Stand kommt, sonst wie „Speichern unter …“
-function spSpeichern(){if(!S)return;const p=S.platz&&plaetze().find(x=>x.n===S.platz);if(!p){spSpeichernUnter();return;}
+function spSpeichern(ausMenue){if(!S)return;const p=S.platz&&plaetze().find(x=>x.n===S.platz);if(!p){spSpeichernUnter(!!ausMenue);return;}
   if(aufPlatzSpeichern(p.n)&&typeof ovEl!=='undefined'&&ovEl&&ovEl.querySelector&&ovEl.querySelector('#sp-fenster'))menu();}
 const platzZeile=(p,knoepfe)=>`<tr><td class="sp-name"><b>${esc(p.name)}</b></td><td>${p.sh||p.verein?`${wappenVon(p.col,p.sh,-1,16,p.verein)} ${esc(p.verein)}`:'–'}</td><td>${p.season?`${saisonText(p.season)}, ${esc(p.stand||'')}`:'–'}</td><td>${esc(p.datum||'–')}</td><td>${esc(gespeichertAm(p.zeit))}</td><td class="sp-knoepfe">${knoepfe}</td></tr>`;
 const platzTabelle=zeilen=>`<div class="tbl-wrap sp-liste"><table class="tbl"><thead><tr><th scope="col">Name</th><th scope="col">Verein</th><th scope="col">Saison</th><th scope="col">Datum im Spiel</th><th scope="col">Gespeichert</th><th scope="col"><span class="sr">Aktion</span></th></tr></thead><tbody>${zeilen}</tbody></table></div>`;
@@ -39,8 +41,9 @@ function autoZeile(laden){let d=S;if(!d){try{const t=speicherLesen(REGELN.spiels
   if(!d||!d.teams)return platzZeile({name:'Automatisch',verein:''},'<span class="dim">leer</span>');
   const p={name:'Automatisch',zeit:S?SPEICHER_ZEIT:null,...platzAngaben(d)};
   return platzZeile(p,S?'<span class="dim">läuft gerade</span>':laden?`<button type="button" onclick="closeOv();loadLocal()">Laden</button>`:'');}
-function spSpeichernUnter(){if(!S)return;const l=plaetze(),max=REGELN.spielstand.plaetzeMax||20,vor=`${myT().name} ${saisonText(S.season)}`;
-  ov(`<div id="sp-unter"><div class="phead"><h2>Speichern unter …</h2><button class="x" onclick="menu()" aria-label="Zurück zum Spielstand">✕</button></div>
+let SP_AUS_MENUE=true; /* Prüfung JH2: „Speichern unter …“ über Strg+S schließt mit ✕ zurück ins Spiel, aus dem Spielstand-Fenster dorthin */
+function spSpeichernUnter(ausMenue){if(!S)return;if(ausMenue!=null)SP_AUS_MENUE=!!ausMenue;const l=plaetze(),max=REGELN.spielstand.plaetzeMax||20,vor=`${myT().name} ${saisonText(S.season)}`;
+  ov(`<div id="sp-unter"><div class="phead"><h2>Speichern unter …</h2>${SP_AUS_MENUE?'<button class="x" onclick="menu()" aria-label="Zurück zum Spielstand">✕</button>':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>
   ${l.length?platzTabelle(l.map(p=>platzZeile(p,`<button type="button" onclick="spUeberschreibenFragen(${p.n})">Überschreiben …</button>`)).join('')):'<p class="dim">Noch keine eigenen Plätze. „Automatisch“ speichert nach jedem Spieltag von selbst und lässt sich nicht überschreiben.</p>'}
   ${l.length<max?`<div class="card sp-neu"><label for="sp-name"><b>Neuer Platz</b></label><div class="row"><input id="sp-name" maxlength="40" value="${esc(vor)}" onkeydown="if(event.key==='Enter'){event.preventDefault();spNeu();}"><button type="button" class="go" onclick="spNeu()">Speichern</button></div></div>`:`<p class="dim">Alle ${max} Plätze sind belegt. Überschreibe einen oder lösche einen unter „Laden …“.</p>`}</div>`);
   const f=document.getElementById('sp-name');if(f){f.focus();f.select();}}
@@ -67,4 +70,11 @@ function spLoeschen(n){platzWeg(platzSchluessel(n));try{platzSchreiben(platzVerz
   if(S&&S.platz===n){delete S.platz;PLATZ_J=null;save();}toast('Platz gelöscht.');spLadenFenster();}
 // Strg+S speichert, Strg+Umschalt+S fragt nach dem Platz (wie in Programmen üblich). Nicht im Startbildschirm und nicht nach dem Ende der Karriere.
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||String(e.key).toLowerCase()!=='s')return;
-  e.preventDefault();if(!S||S.karriereEnde)return;if(e.shiftKey)spSpeichernUnter();else spSpeichern();});
+  e.preventDefault();if(!S||S.karriereEnde)return;
+  // Prüfung JH2: Über Live-Spiel, Konferenz oder Szene nichts (das Spiel speichert nach dem Abpfiff selbst). Über einem fremden Fenster nur auf den eigenen Platz,
+  // denn „Speichern unter …“ würde das Fenster ersetzen (Entlassung, Ereignisse ohne ✕).
+  if(LIVE||CONF||BUSY||(typeof szeneOffen==='function'&&szeneOffen())){toast('Gespeichert wird nach dem Abpfiff, das Spiel macht das von selbst.');return;}
+  const fremd=typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML&&ovEl.innerHTML.trim()&&!ovEl.querySelector('#sp-fenster, #sp-unter, #sp-laden');
+  const platz=S.platz&&plaetze().find(x=>x.n===S.platz);
+  if(fremd&&(e.shiftKey||!platz)){toast('Erst dieses Fenster schließen, dann speichern.');return;}
+  if(e.shiftKey)spSpeichernUnter(!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('#sp-fenster')));else spSpeichern(!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('#sp-fenster')));});

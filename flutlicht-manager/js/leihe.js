@@ -35,6 +35,7 @@ function zurueckholen(p){if(!istLeihe(p)||p.leihe.von!==S.my)return'Er ist nicht
 // ausleihenGrund: alle Prüfungen ohne Wirkung (Grund oder null), auch für die Karte „Hilfe in der Not“ (K17b, Prüfung EE2)
 function ausleihenGrund(p){if(transferSperre())return'Transfersperre wegen der Lizenzauflagen: In dieser Saison darfst du nicht ausleihen.';if(!p||p.team<0||p.team===S.my||istAusland(p)||p.wech||istLeihe(p))return'Diesen Spieler kannst du nicht ausleihen.';if(!fensterOffen())return'Leihen geht nur im Transferfenster.';
   if(!RLE.holenRollen.includes(kaderRolle(p)))return`${tn(p.team)} gibt ${p.n} nicht ab, er ist dort gesetzt.`;
+  if(typeof stammGeschuetzt==='function'&&stammGeschuetzt(p))return`${tn(p.team)} gibt ${p.n} nicht ab, auch nicht leihweise: Er ist dort Stammspieler.`; /* Prüfung JH6: wie beim Kauf (K35l W5l7) */
   if(einsatzSchaetzung(p,S.my)<RVT.einsatz.rotation)return`${p.n} will Spielzeit. Bei dir sähe er die Bank.`;if(squad(S.my).length>=RM.kaderMax)return`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`;
   if(!leihErlaubt(p,p.team,S.my))return leihKontingentText(); // U11d1
   return null;}

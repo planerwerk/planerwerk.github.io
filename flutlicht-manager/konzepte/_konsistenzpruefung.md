@@ -4498,3 +4498,33 @@ Geprüft wurden die Rückfälle für den Fokus: beim Wechsel der Ansicht, nach d
 | JG8 | Kleinigkeit: Der Kommentar zu `tab()` stand nach dem Verschieben bei `ansichtKopfFokus`. | ✅ behoben |
 
 Gemessen: `fliste()` braucht höchstens 0,2 ms, `render()` 8 bis 74 ms. Kein `oninput` ruft `render` auf.
+## JH. Prüfung der Änderungen b41427e bis ab6cfdd (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden:
+- der Fokus (b41427e, 94bf3fa, d532f58);
+- der Doppelklick-Schutz (f032b4f);
+- die Kleinigkeiten in der Post (01dbc1f) und der Lizenztext (ec38f2d);
+- die Spielstände mit Plätzen und Strg+S (4af5703);
+- der Positionsfilter (347dbbd);
+- der Stammspielerschutz der Top-Vereine (d834824);
+- die lebendigere Verhandlung mit Bausteinen und Weiterverkaufsbeteiligung (ab6cfdd).
+
+Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl` mit eigenem Edge-Profil und stellte die Funde headless im Spiel nach. Ohne Befund blieben:
+- der Fokus;
+- der Lizenztext;
+- der Positionsfilter (`TF` ist nur Oberfläche);
+- `STAMM_MERK`;
+- die Weiterverkaufsbeteiligung bei verschobenem Wechsel, Medizincheck, geplatztem Wechsel, Verkauf ins In- und Ausland und Rückverkauf;
+- vier gepackte Plätze neben dem automatischen Stand im Browser-Speicher.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JH1 | Hoch: Der Doppelklick-Schutz und der Klick durch das Fenster auf die Schnellwahl standen in `ov()`. Jedes Fenster hängte zwei weitere Listener an. Nach 21 Fenstern löste ein Klick auf die Schnellwahl 22-mal `render()` aus. Vor dem ersten Fenster wirkte der Schutz gar nicht, danach blockte er erlaubte zweite Klicks (Plus und Minus in Fenstern). | ✅ behoben: Beide Listener stehen einmal auf oberster Ebene. `tests/mehrfach-seite.js` prüft nach zehn Fenstern, dass ein Klick auf die Schnellwahl `tab()` einmal aufruft (vorher 19-mal), und dass ein Doppelklick auf einen anderen Knopf einmal zählt. |
+| JH2 | Mittel: Ohne eigenen Platz legte Strg+S „Speichern unter …“ über jedes Fenster: Live-Spiel, Konferenz, Entlassung, Ereignisse. Laden danach übernahm die laufende Konferenz des alten Stands. ✕ im über Strg+S geöffneten Dialog führte zu „Spielstand“. | ✅ behoben: Über Live-Spiel, Konferenz und Szene speichert Strg+S nicht (Hinweis: das Spiel speichert nach dem Abpfiff). Über einem fremden Fenster speichert es nur auf den eigenen Platz, sonst kommt der Hinweis „Erst dieses Fenster schließen“. Laden beendet Konferenz, Sperre und Gespräch. ✕ führt zurück, woher man kam. Geprüft in `tests/spielstaende-seite.js` (vorher 5 Probleme). |
+| JH3 | Mittel: Die „beste Elf“ für den Stammspielerschutz rechnete mit Verletzten, Sperren und Länderspielreisen. Ersatzleute rutschten täglich hinein und wieder hinaus, eine schon erreichte Einigung kam dann nicht mehr zustande. Spieler mit vorgemerktem Wechsel hatten das 🔒. | ✅ behoben: Die beste Elf zählt alle als gesund und spielberechtigt. Bei gültiger Einigung und bei vorgemerktem Wechsel gilt der Schutz nicht. Geprüft in `tests/verhandlung-seite.js`: drei Verletzte bei Bayern ändern nichts (vorher bei drei Spielern), eine Einigung gilt. |
+| JH4 | Mittel: Der Regler im Gespräch begann bei der halben Forderung, auch mit Bonus oder Tausch. Mit einem Tauschspieler zahlte man zwangsweise zu viel, und der Sportchef nannte feste Ablösen, die der Regler nicht zuließ. | ✅ behoben: Bonus und Tausch senken Untergrenze und Startwert. Ändert man sie, wird die Untergrenze neu gesetzt (nicht beim Ziehen). Geprüft: Mit Tausch beginnt der Regler unter der halben Forderung. |
+| JH5 | Niedrig bis mittel: Nach Schließen und neuem Öffnen des Gesprächs stand der Regler unter dem letzten Gebot. „Bieten“ ohne Verschieben galt dann als Stillstand und kostete Geduld. `v.letzt` blieb nach Abbruch durch den Schutz, Jobwechsel und Einigung stehen. | ✅ behoben: Der Regler steht eine Stufe über dem letzten Gebot, auch nach neuem Öffnen (aus `v.letzt`). `v.letzt` wird bei Abbruch, Einigung und Jobwechsel gelöscht. Geprüft: nach neuem Öffnen kein Stillstand (vorher „Sie bewegen sich ja gar nicht“). |
+| JH6 | Niedrig: Dieselbe Karte sagte „gibt ihn nicht ab, zu keinem Preis“ und „würde ihn bis zum Saisonende abgeben“ (Leihe). | ✅ behoben: `ausleihenGrund` prüft den Stammspielerschutz auch. |
+| JH7 | Niedrig: `aufPlatzSpeichern` setzte `S.platz` vor dem Schreiben. Scheiterte das Verzeichnis, hieß es trotzdem „Gespeichert“, und ein unsichtbarer Platz blieb liegen. | ✅ behoben: `S.platz` erst nach Erfolg. Scheitert das Verzeichnis, wird der Platz wieder entfernt, und eine Meldung erscheint. Geprüft mit vollem Verzeichnis. |
+| JH8 | Kleinigkeit: Im Bieterwettstreit stand „Dein Bonus zählt“, auch wenn nur die Weiterverkaufsbeteiligung oder nur der Tausch dabei war. | ✅ behoben: `bausteinWort` nennt, was dabei ist. |
+| JH9 | Kleinigkeit: `fremdesSaisonende` hielt „SC Freiburg II“ für den eigenen Verein. Der Prüf-Agent meinte außerdem, die Einstufung geschehe erst beim Anzeigen. | ✅ behoben für die zweite Mannschaft. Die Einstufung geschieht schon beim Anlegen (`news` setzt `m`), dort ist nichts zu tun. |
