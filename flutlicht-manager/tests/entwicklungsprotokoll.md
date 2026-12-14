@@ -427,7 +427,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Prüfung JR und lange Fuzz-Karrieren (14.12. abends):**
     - JR1 (mittel, Rückschritt durch JQ6), JR2, JR4 und JR5 sind behoben, JR3 und JR6 bleiben bewusst offen.
     - `flutlicht-tools/fuzzbau.pl` hat ein viertes Argument für die Endsaison bekommen.
-    - Drei Vereine liefen über fünf Saisons (2026 bis 2031, Versatz 9000). Ein Befund kam bei Freiburg, Seed 10006: Nach dem Saisonwechsel 2031 lag ein abgelaufenes Angebot noch vor. Er wird untersucht.
+    - Drei Vereine liefen über fünf Saisons (2026 bis 2031, Versatz 9000). Ein Befund kam bei Freiburg, Seed 10006: Nach dem Saisonwechsel 2031 lag ein abgelaufenes Angebot noch vor. Ursache: Der erste Saisontag läuft ohne `taeglich`. Behoben in `newSeasonLauf`; die neue Prüfung in `tests/sommer.js` (7 grün) ist auf dem alten Stand rot.
     - Grün: `erinnerungen` (6) und die Stufen-Probe in der Hülle, `speichern`, `live`, `seed` und `spielstaende` als Seitentests.
   - **Prüfung JQ und zweiter Fuzz-Lauf (14.12. abends):**
     - JQ1 (mittel, Rückschritt durch JP2) und JQ3 bis JQ7 sind behoben, JQ2 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
