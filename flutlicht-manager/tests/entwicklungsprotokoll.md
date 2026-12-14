@@ -424,6 +424,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Spielstände nach Konvention (K35l W5l5, N201, vorläufig):**
+    - Die Diskette öffnet „Spielstand“ mit „Laden …“, „Speichern unter …“ und „Speichern“ (Hauptknopf rechts). Strg+S speichert, Strg+Umschalt+S fragt nach dem Platz.
+    - Spielstände als Liste mit Plätzen: Name, Verein mit Wappen, Saison und Spieltag, Datum im Spiel, gespeichert am („heute 14:32“). „Automatisch“ steht oben und lässt sich nicht überschreiben. Höchstens 20 eigene Plätze.
+    - Überschreiben und Löschen fragen nach. Laden fragt, wenn der laufende Stand seit dem letzten Speichern verändert ist. Nach dem Speichern kommt „Gespeichert 14:32“.
+    - Datei: „Importieren …“ und „Exportieren …“. Der Text-Code steht zugeklappt unter „Erweitert“. Eine kaputte Datei meldet „Diese Datei ist kein Spielstand von Flutlicht Manager.“ statt „Der Code ist ungültig.“
+    - Karriere, Angaben für eine Fehlermeldung und „Neues Spiel beginnen …“ stehen jetzt in den Einstellungen.
+    - In der Windows-App liegt jeder Platz als eigene Datei im Ordner der Spielstände. Im Browser passen weitere Plätze neben dem automatischen Stand meist nur gepackt.
+    - Neuer Test `tests/ui-spielstaende.js`. `ui-sicherung.js`, `desktop.js` und `ui-zwei-saisons.js` suchen die neuen Knöpfe.
   - **Tests nach K35l W5l10, alle 13 (14.12.):**
     - Neu: `beste-elf.js`, `transfers-plausibel.js` (rot bis W5l7), `ui-wege.js`, `ui-gesichter.js` (rot bis W5l4), `ui-mehrfach.js`, `ui-live-reiter.js`, `ui-layout.js`, `ui-speichern.js`, `ui-post.js`, `lizenz-ehrlich.js`, `ui-texte.js`, `ui-axe.js` und `ui-saison-weiter.js`. Die Playwright-Tests teilen sich den Start `tests/ui-start.js`, ihr Teil in der Seite steht je in `tests/*-seite.js`.
     - `ui-axe.js` braucht zusätzlich axe-core. Sein Ablauf lief hier mit einem nachgebauten axe.

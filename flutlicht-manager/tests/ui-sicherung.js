@@ -1,5 +1,5 @@
-// Spielstand als Datei (Lücke L1 in konzepte/_luecken.md, 26.11.): „Als Datei sichern“ im Menü liefert eine Datei mit genau dem Spielstand,
-// „Datei laden“ im Menü und auf dem Startbildschirm stellt ihn wieder her. Eine kaputte Datei ändert nichts. Der Text-Code bleibt daneben bestehen.
+// Spielstand als Datei (Lücke L1 in konzepte/_luecken.md, 26.11.): „Exportieren …“ im Menü liefert eine Datei mit genau dem Spielstand,
+// „Importieren …“ im Menü und „Datei importieren …“ auf dem Startbildschirm stellen ihn wieder her. Eine kaputte Datei ändert nichts. Der Text-Code steht unter „Erweitert“ (K35l W5l5, 14.12.).
 // Aufruf: node tests/ui-sicherung.js. Braucht Playwright.
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');const os=require('os');
 const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=>console.log('✓ '+t),fehl=t=>{probleme.push(t);console.log('✗ '+t);};
@@ -12,12 +12,12 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
 
   // 1. Menü zeigt die Größe und die Knöpfe
   const menueTab=async()=>{await require('./vor-tag-ende')(pg);await pg.click('header button.menue');}; /* Entscheidungsfenster zuerst schließen (T36.1) */ /* Menü im Kopf seit dem Alpha-Check AC6 */await menueTab();
-  const kopf=await pg.textContent('.ov h3:has-text("Spielstand sichern")');
+  const kopf=await pg.textContent('.ov h3:has-text("Text-Code")'); /* unter „Erweitert“ seit W5l5 */
   if(/% des Browser-Speichers/.test(kopf||''))ok('Menü zeigt die Größe mit Anteil am Browser-Speicher: '+kopf.trim());else fehl('Menü zeigt keinen Anteil am Browser-Speicher: '+kopf);
   if(await pg.$('#exp'))ok('Text-Code bleibt daneben bestehen');else fehl('Text-Code fehlt im Menü');
 
   // 2. Als Datei sichern: Datei mit genau dem Spielstand und sprechendem Namen
-  const [dl]=await Promise.all([pg.waitForEvent('download'),pg.click('button:text-is("Als Datei sichern")')]);
+  const [dl]=await Promise.all([pg.waitForEvent('download'),pg.click('button:text-is("Exportieren …")')]);
   const datei=path.join(tmp,dl.suggestedFilename());await dl.saveAs(datei);const inhalt=fs.readFileSync(datei,'utf8');
   if(/^flutlicht-[a-z0-9]+-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()))ok('Dateiname: '+dl.suggestedFilename());else fehl('Dateiname unerwartet: '+dl.suggestedFilename());
   if(inhalt===vorher)ok(`Datei enthält genau den Spielstand (${Math.round(inhalt.length/1024)} KB)`);else fehl('Datei weicht vom Spielstand ab');
@@ -42,7 +42,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   const kaputt=path.join(tmp,'kaputt.json');fs.writeFileSync(kaputt,'{"v":1,"teams":[],"pl":[]');
   await pg.evaluate(()=>{menu();document.getElementById('toast').textContent='';});await pg.setInputFiles('#datei-laden',kaputt);await pg.waitForTimeout(300);
   const meldung=await pg.evaluate(()=>document.getElementById('toast').textContent);
-  if((await pg.evaluate(()=>JSON.stringify(S)))===perCode&&/ungültig/.test(meldung))ok('Datei mit Syntaxfehler: gelesen, gemeldet, nichts geändert');else fehl('Datei mit Syntaxfehler: Spielstand verändert oder keine Meldung ('+meldung+')');
+  if((await pg.evaluate(()=>JSON.stringify(S)))===perCode&&/kein Spielstand/.test(meldung)) /* Meldung für Dateien seit W5l5 */ok('Datei mit Syntaxfehler: gelesen, gemeldet, nichts geändert');else fehl('Datei mit Syntaxfehler: Spielstand verändert oder keine Meldung ('+meldung+')');
   const leer=path.join(tmp,'leer.json');fs.writeFileSync(leer,JSON.stringify({v:await pg.evaluate(()=>REGELN.spielstand.version),teams:[],pl:[]}));
   await pg.evaluate(()=>menu());await pg.setInputFiles('#datei-laden',leer);await pg.waitForTimeout(300);
   const nachLeer=await pg.evaluate(()=>[JSON.stringify(S),localStorage.getItem(REGELN.spielstand.schluessel),!!document.getElementById('laden-ja')]);

@@ -14,6 +14,7 @@ const REGELN={
     alteSchluessel:['flutlicht-manager-v1','flutlicht-manager-v2','flutlicht-manager-v3'], // Spielstände älterer Testversionen, werden beim Start gelöscht
     nachrichtenMax:80,               // so viele Nachrichten bleiben im Posteingang
     browserGrenze:5200000,           // etwa so viele Zeichen nimmt der Browser je Seite (Chromium im Test vom 26.11.: 5,24 Mio., MDN: 5 MiB); nur für die Anzeige im Menü
+    plaetzeMax:20,                   // eigene Speicherplätze neben „Automatisch“ (K35l W5l5)
     dateiName:'flutlicht',           // Anfang des Dateinamens beim Sichern als Datei (Lücke L1, konzepte/_luecken.md)
     sicherungSchluessel:'flutlicht-sicherung' // je Gerät: Saison der letzten Sicherung als Datei, für die Erinnerung zum Saisonende (nicht im Spielstand)
   },

@@ -24,7 +24,7 @@ const start=()=>electron.launch({executablePath:require(path.join(DESK,'node_mod
   if(fs.existsSync(datei)&&fs.readFileSync(datei,'utf8')===stand)ok(`Spielstand als Datei gespeichert (${Math.round(stand.length/1024)} KB)`);else fehl('Spielstand-Datei fehlt oder weicht ab');
   if(!(await pg.evaluate(()=>localStorage.getItem(REGELN.spielstand.schluessel))))ok('Nicht im localStorage');else fehl('Spielstand steht auch im localStorage');
   // 6
-  await pg.evaluate(()=>menu());const kopf=await pg.textContent('.ov h3:has-text("Spielstand sichern")');
+  await pg.evaluate(()=>menu());const kopf=await pg.textContent('.sp-auto'); /* Zeile „Automatisch gespeichert …“ seit K35l W5l5 */
   if(/als Datei auf diesem Rechner/.test(kopf))ok('Menü nennt die Datei: '+kopf.trim());else fehl('Menü nennt nicht die Datei: '+kopf);
   await pg.evaluate(()=>closeOv());
   const vorher=await pg.evaluate(()=>S.news.length);await pg.evaluate(()=>sicherungErinnern());
