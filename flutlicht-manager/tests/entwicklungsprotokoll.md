@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JX: Nacharbeit zu JW (15.12.):**
+    - Neu: `ligenFolge(sm)` mit `sm.bleibt`, `sm.zweiteRunter` und `sm.naechste`, dazu `abgestiegen(sm,id)` für alle Leser, und `auftaktSperre(vorher,satz)`. Die Sperre gilt nur noch, wenn eine Änderung den Auftakt später legt, auch für die Automatik.
+    - `tests/sommer.js`: 18 grüne Prüfungen. Die zu JX1 und JX3 ist auf dem alten Stand von `aktionen.js` und `lizenz.js` rot.
+    - JX4 und JX8 bleiben bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
   - **Spielerfenster ohne Scrollen (Test 6 N179, W5k7 Rest, 15.12.):**
     - Links eine Akte mit Untermenü, rechts Angebot oder Vertrag, das Angebot in zwei Spalten. Fremder Spieler 799 statt 1294 px hoch, eigene höchstens 843 px (1280 × 860).
     - Neuer Seitentest `tests/spielerfenster-seite.js` (Freiburg und Bayern grün, alter Stand 11 Funde).

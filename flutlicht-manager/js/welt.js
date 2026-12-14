@@ -47,7 +47,7 @@ function stufeMitwachsen(sm,titelAlt){const M=REGELN.schwierigkeit.mitwachsend;i
   if([sm.champ,sm.champ2,sm.champ3][(sm.lg||1)-1]===m){w+=E.meister;if((sm.gap||0)>E.abstandAb)w+=Math.min(E.abstandMax,(sm.gap-E.abstandAb)*E.abstandJe);}
   if(hat(sm.up)||hat(sm.up3)||hat(sm.up4)||(sm.rel&&sm.rel[1]===m&&sm.rw===m)||(sm.rel2&&sm.rel2[1]===m&&sm.rw2===m))w+=E.aufstieg;
   if(sm.cup===m)w+=E.pokal;if(ti&&['cl','el','ecl'].some(x=>ti[x]===m))w+=E.europa;
-  if(hat(sm.down)||hat(sm.down2)||hat(sm.down3)||(sm.rel&&sm.rel[0]===m&&sm.rw!==m)||(sm.rel2&&sm.rel2[0]===m&&sm.rw2!==m))w+=E.abstieg;
+  if(abgestiegen(sm,m))w+=E.abstieg; /* Prüfung JX2 */
   const e=clamp(E.gedaechtnis*(S.mitw.e||0)+w,-E.grenze,E.grenze),b=Math.abs(e),s=Math.sign(e)*Math.min(1,Math.max(0,b-W.totzone)/(W.voll-W.totzone));
   S.mitw.e=Math.round(e*100)/100;S.mitw.s=Math.round(s*100)/100;S.mitw.verlauf=[...(S.mitw.verlauf||[]),{s:sm.season,w:Math.round(w*10)/10,e:S.mitw.e,a:S.mitw.s}].slice(-12);
   // Partner nur für den Verein, mit dem die Durststrecke war (nach einem Jobwechsel am Saisonende nicht für den neuen, Hinweis aus Prüfung GH)

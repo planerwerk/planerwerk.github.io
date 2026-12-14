@@ -21,12 +21,13 @@ function stabVerlaengern(id){if(!darf('stab','vertragOderStab'))return;const x=S
 function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;if(x.r==='co'&&stabVon(S.my,'co').length<=1){toast('Ein Co-Trainer ist Pflicht. Stell erst einen neuen ein.');return;}
   const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${stabRolle(x)} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
 // Sommerpause (K12a): Urlaubslänge (auch im laufenden Urlaub änderbar) und Trainingsauftakt früher oder später
-function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;const vor=S.sommer,t=myT(),alt=[t.urlaub,t.urlaubGesamt,t.urlaubEnde];S.sommer=Object.assign({},S.sommer||{},{urlaub:w});
-  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=vorbei+t.urlaub;t.urlaubEnde=absTag(S.tag)+t.urlaub;} /* Gesamt = schon genommen + Rest (Prüfung JW4) */
-  const k=auftaktKonflikt();if(k){S.sommer=vor;[t.urlaub,t.urlaubGesamt,t.urlaubEnde]=alt;toast(`${k}. Sag es zuerst ab, dann lässt sich der Urlaub verlängern.`);return;} /* Prüfung JW3 */
+function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;const vor=S.sommer,t=myT(),alt=[t.urlaub,t.urlaubGesamt,t.urlaubEnde],vorA=auftaktIst(t);S.sommer=Object.assign({},S.sommer||{},{urlaub:w});let schon=0;
+  if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;if(w*7<=vorbei)schon=vorbei;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=vorbei+t.urlaub;t.urlaubEnde=absTag(S.tag)+t.urlaub;} /* Gesamt = schon genommen + Rest (Prüfung JW4) */
+  if(auftaktSperre(vorA,'Der Urlaub muss vorher enden.')){S.sommer=vor;[t.urlaub,t.urlaubGesamt,t.urlaubEnde]=alt;return;} /* Prüfung JW3, JX1 */
+  if(schon)toast(`Die Mannschaft hatte schon ${schon} Tage Urlaub. Er endet morgen.`); /* kürzer als schon genommen (Prüfung JX6) */
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
-function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;const vor=S.sommer;S.sommer=Object.assign({},S.sommer||{},{versatz:v});
-  const k=auftaktKonflikt();if(k){S.sommer=vor;toast(`${k}. Sag es zuerst ab, dann lässt sich der Auftakt später legen.`);return;} /* Prüfung JW3 */
+function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;const vor=S.sommer,vorA=auftaktIst(myT());S.sommer=Object.assign({},S.sommer||{},{versatz:v});
+  if(auftaktSperre(vorA,'Der Trainingsauftakt kann nicht dahinter liegen.')){S.sommer=vor;return;} /* Prüfung JW3, JX1 */
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
 const bilanzOffen=()=>!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('.sb-titel')); // nur die offene Saisonbilanz neu zeichnen, sonst die Seite (Prüfung IS3)
 // Training (K07): Vorlage des Wochenplans, Umschulung auf eine neue Position (belegt einen Einzeltrainingsplatz)

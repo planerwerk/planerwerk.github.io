@@ -263,7 +263,7 @@ function rufSaison(sm){const F=RV.ruf,me=S.my,soll=zgRufSoll(sm.target);let d=(F
   if(sm.pos<soll)d+=(soll-sm.pos)*F.jePlatzUeber;else if(sm.pos>sm.target+RV.saisonWeitAb)d+=F.verfehlt;
   if(sm.champ===me)d+=F.meister;if(sm.cup===me)d+=F.pokal;
   if(sm.up.includes(me)||sm.up3.includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me))d+=F.aufstieg;
-  if(sm.down.includes(me)||sm.down2.includes(me)||sm.down3.includes(me)||(sm.lg===1&&sm.rel[0]===me&&sm.rw!==me)||(sm.lg===2&&sm.rel2[0]===me&&sm.rw2!==me))d+=F.abstieg;
+  if(abgestiegen(sm,me))d+=F.abstieg; /* Prüfung JX2 */
   rufAendern(d);S.ult=null;}
 
 // ---------- Trainervertrag (K28 §5.5, U12g) ----------
@@ -313,9 +313,9 @@ function naechsteWahl(t){let s=S.season;while(!wahlFaellig(t,s))s++;return s;}
 // Mitglieder als Stimmen (U12m): Gewicht der Fanstimmung nach Mitgliedern je Platz (wahlFansGewicht)
 const wahlFansGewicht=t=>{const W=RV.praesident.wahl,M=W.mitglieder,k=t?kapOhneBau(t):0,mp=k>0?mitgliederVon(t)/k:0; /* Plätze ohne Bau-Abzug (ES5) */return M[0]+(M[1]-M[0])*Math.min(1,mp/W.mitgliederVoll);};
 function wahlChance(t,sm){const W=RV.praesident.wahl,r=table(t.lg).find(x=>x.id===t.id),ppg=r&&r.sp?r.p/r.sp:W.mitte;let c=W.bleiben+(ppg-W.mitte)*W.jePunkt+(fanst(t)-50)*W.fans*wahlFansGewicht(t);
-  if(sm){const id=t.id,relAuf=(r,w)=>!!r&&w===id&&r[1]===id,relAb=(r,w)=>!!r&&w!=null&&w!==id&&r[0]===id; /* Relegation wie in rufSaison (Prüfung DQ6) */
+  if(sm){const id=t.id,relAuf=(r,w)=>!!r&&w===id&&r[1]===id; /* Relegation wie in rufSaison (Prüfung DQ6), Abstieg über abgestiegen (Prüfung JX2) */
     if([...(sm.up||[]),...(sm.up3||[]),...(sm.up4||[])].includes(id)||relAuf(sm.rel,sm.rw)||relAuf(sm.rel2,sm.rw2))c+=W.aufstieg;
-    if([...(sm.down||[]),...(sm.down2||[]),...(sm.down3||[])].includes(id)||relAb(sm.rel,sm.rw)||relAb(sm.rel2,sm.rw2))c+=W.abstieg;}
+    if(abgestiegen(sm,id))c+=W.abstieg;} /* Prüfung JX2 */
   c+=wahlEmpfSchub(t); /* deine Wahlempfehlung (K28 §5.16), sonst 0 */
   return clamp(c,W.grenzen[0],W.grenzen[1]);}
 // Kandidat mit Programm (K28 §5.15, 29.11., popolupo, vorläufig): Der Herausforderer ist der Präsident, der bei einer Abwahl käme (prw + 1, gleicher Name und gleiche Werte).

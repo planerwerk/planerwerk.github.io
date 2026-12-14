@@ -296,8 +296,9 @@ function showSummary(){const sm=S.summary;if(!sm)return;let szT=false;if(!sm.sze
   <div class="facts">${fact('Dein Platz',sm.pos+'. ('+sm.lg+'. Liga)')}${fact('Ziel',sm.ok?'erreicht':'verfehlt')}${fact('Finanzsaldo',fmt(sm.fin))}${fact('Vorstand',Math.round(S.trust)+' %')}${S.privat?fact('Privatkonto',fmt(S.privat.konto)):''}${(v=>{const i=v.indexOf(', ');return`<div class="fact-breit"><span class="lbl">Verletzungen</span><b>${i>0?v.slice(0,i):v}</b>${i>0?`<span class="dim fact-sub">${v.slice(i+2)}</span>`:''}</div>`;})(String(sm.verl!=null?sm.verl:verletzungsBilanzText(S.my)))}</div>
   <p>Deutscher Meister: <b>${esc(tn(sm.champ))}</b> · Meister 2. Liga: <b>${esc(tn(sm.champ2))}</b> · Meister 3. Liga: <b>${esc(tn(sm.champ3))}</b></p>
   <p><b>1./2. Liga:</b> Absteiger ${L(sm.down)} · Aufsteiger ${L(sm.up)} · Relegation: ${esc(sm.relRes)} → <b>${esc(tn(sm.rw))}</b> spielt in der 1. Liga.</p>
-  <p><b>2./3. Liga:</b> Absteiger ${L(sm.down2)} · Aufsteiger ${L(sm.up3)} · Relegation: ${esc(sm.rel2Res)} → <b>${esc(tn(sm.rw2))}</b> spielt in der 2. Liga.</p>
-  <p><b>3. Liga/Regionalliga:</b> Absteiger ${L(sm.down3)} · Aufsteiger ${L(sm.up4)}${sm.rlText?` <span class="dim">(${esc(sm.rlText)})</span>`:''}</p>
+  <p><b>2./3. Liga:</b> Absteiger ${L(sm.down2.filter(id=>!(sm.bleibt||[]).includes(id)))} · Aufsteiger ${L(sm.up3)} · Relegation: ${esc(sm.rel2Res)} → <b>${esc(tn(sm.rw2))}</b> spielt in der 2. Liga.</p>
+  <p><b>3. Liga/Regionalliga:</b> Absteiger ${L(sm.down3.filter(id=>!(sm.bleibt||[]).includes(id)))} · Aufsteiger ${L(sm.up4)}${sm.rlText?` <span class="dim">(${esc(sm.rlText)})</span>`:''}</p>
+  ${(sm.zweiteRunter||[]).length?`<p class="dim">Zweite Mannschaften dürfen nicht in derselben Liga spielen wie die erste: ${L(sm.zweiteRunter)} ${sm.zweiteRunter.length===1?'muss':'müssen'} eine Liga tiefer${(sm.bleibt||[]).length?`, dafür ${sm.bleibt.length===1?'bleibt':'bleiben'} ${L(sm.bleibt)} drin`:''}.</p>`:''}
   <p>DFB-Pokalsieger: <b>${sm.cup!=null?esc(tn(sm.cup)):'–'}</b> · Torschützenkönig: ${esc(sm.ts)}</p>${sm.zw?`
   <p><b>Zweite Mannschaft:</b> ${esc(sm.zw)}</p>`:''}
   ${S.fired?"":sommerKarte()} <!-- Sommerpause nach den Ergebnissen, direkt über den Knöpfen (10.12.2026) -->

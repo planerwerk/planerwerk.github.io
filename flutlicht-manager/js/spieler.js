@@ -61,7 +61,7 @@ const svWort=sv=>SV_WORTE[clamp(Math.round((sv||0)+3),0,6)];
 function spielendeAm(d){const s=new Set();for(const e of termineAm(d)){
     if(e.art==='liga')e.idx.forEach(i=>{const f=S.fx[e.lg][e.md][i];s.add(f[0]);s.add(f[1]);});
     else if(e.art==='pokal'&&S.cup.hist.length===e.r)S.cup.alive.forEach(id=>{if(id<1000&&pokalSpaetIst(e.r,id)===!!e.spaet)s.add(id);});
-    else if(e.art==='rel'||e.art==='rel2'){const r=relTeams(e.art),[la,lb]=e.art==='rel'?[1,2]:[2,3];if(ligaFertig(la)&&r[0]!=null)s.add(r[0]);if(ligaFertig(lb)&&r[1]!=null)s.add(r[1]);} /* wer schon feststeht, spielt: sonst ging der 16. der 1. Liga zwei Tage vor der Relegation in den Urlaub (Prüfung JW1) */
+    else if(e.art==='rel'||e.art==='rel2'){const [la,lb]=e.art==='rel'?[1,2]:[2,3],fa=ligaFertig(la),fb=ligaFertig(lb);if(fa||fb){const r=relTeams(e.art);if(fa&&r[0]!=null)s.add(r[0]);if(fb&&r[1]!=null)s.add(r[1]);}} /* Tabellen erst, wenn eine Liga fertig ist (Prüfung JX5) */ /* wer schon feststeht, spielt: sonst ging der 16. der 1. Liga zwei Tage vor der Relegation in den Urlaub (Prüfung JW1) */
     else if(e.art==='supercup'){s.add(S.supercup.h);s.add(S.supercup.a);}
     else if(e.art==='eu')euSpieleAm(e).forEach(m=>{if(euDe(m.h))s.add(m.h);if(euDe(m.a))s.add(m.a);});} // Europapokal (K37, U19a)
   return s;}

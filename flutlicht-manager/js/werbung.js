@@ -70,7 +70,7 @@ function werbungSaison(){werbSkandale();const Z=RF.werbung.zufriedenheit;S.werbA
   werbungOffen();}
 // Saisonende (K24c, saison.js): Zufriedenheit aller laufenden Verträge, Abstiegsklausel
 function werbungSaisonende(sm){const Z=RF.werbung.zufriedenheit,t=myT(),me=S.my;
-  const ab=sm.down.includes(me)||sm.down2.includes(me)||(sm.down3||[]).includes(me)||(!!sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(!!sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me);
+  const ab=abgestiegen(sm,me); /* Prüfung JX2 */
   const ww=S.mk&&S.mk.ww!=null&&typeof RMK!=='undefined'?S.mk.ww-t.rep*RMK.werbewert.startJeAnsehen:0;
   const d=clamp(Z.jePlatz*(sm.target-sm.pos),-Z.erfolgMax,Z.erfolgMax)+clamp((fanst(t)-RFS.start)*Z.fans,-Z.fansMax,Z.fansMax)+clamp(ww*Z.werbewert,-Z.werbewertMax,Z.werbewertMax)+(ab?Z.abstieg:0);
   werbFlaechenAlle().forEach(f=>{const c=werbVertrag(f);if(!c)return;c.z=clamp(Math.round((c.z!=null?c.z:Z.start)+d),0,100);

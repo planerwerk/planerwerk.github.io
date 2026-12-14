@@ -37,6 +37,13 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
   const tsTest={id:-99,tag:3,gegner:S.teams.find(x=>x.id!==VEREIN&&x.lg===2).id,heim:true,stand:'zugesagt'};S.testspiele=(S.testspiele||[]).concat([tsTest]);W.ev('setAuftakt')(7);const gesperrt=S.sommer.versatz===-7;
   tsTest.stand='abgesagt';W.ev('setAuftakt')(7);const frei=S.sommer.versatz===7;S.testspiele=S.testspiele.filter(x=>x!==tsTest);S.sommer=Object.assign({},S.sommer,{versatz:-7});
   pruef(gesperrt&&frei,'Testspiel vor dem neuen Termin: Auftakt lässt sich nicht dahinter verlegen, nach der Absage schon (Prüfung JW3)',`gesperrt ${gesperrt}, nach Absage verlegt ${frei}`);
+  // Prüfung JX1, JX3: Der Hinweis nennt die Grenze (eine Absage gibt es nicht), mit bestehendem Konflikt geht früher, die Automatik legt den Auftakt nicht dahinter
+  {W.ev('toast=function(m){(globalThis.__tl=globalThis.__tl||[]).push(String(m));}');const P=S.plan.trainingsauftakt,ts2={id:-98,tag:P-1,gegner:tsTest.gegner,heim:true,stand:'zugesagt'};S.testspiele=S.testspiele.concat([ts2]);
+    W.ev('setAuftakt')(7);const tl=W.ev('globalThis.__tl')||[],satz=tl[tl.length-1]||'',gesperrt2=S.sommer.versatz===-7;
+    S.sommer=Object.assign({},S.sommer,{versatz:7});W.ev('setAuftakt')(0);const frueher=S.sommer.versatz===0;S.sommer=Object.assign({},S.sommer,{versatz:-7});
+    const lz=S.lizenz;if(!lz)W.ev('lizenzStart')(false); /* ohne Lernstufen: alles frei, Automatik schaltbar */let auto='ohne Automatik';if(W.ev('bereich')('sommer').auto){W.ev('lizenzAuto')('sommer',true);auto=S.lizenz.auto.sommer?'an':'gesperrt';delete S.lizenz.auto.sommer;}if(!lz)delete S.lizenz;
+    S.testspiele=S.testspiele.filter(x=>x!==ts2);W.ev('toast=function(){}');
+    pruef(gesperrt2&&/Testspiel/.test(satz)&&!/absag/i.test(satz)&&frueher&&auto==='gesperrt','Testspiel vor dem Standardtermin: Hinweis ohne Absage, früher geht trotz Konflikt, Automatik nicht dahinter (Prüfung JX1, JX3)',`gesperrt ${gesperrt2}, „${satz}“, früher ${frueher}, Automatik ${auto}`);}
   while(k<3000&&!(S.season===2027&&S.tag>=20)){k++;
     if(S.season===2027&&da==null){da=S.offers.includes(gesetzt);alt=S.offers.filter(o=>!(o.bis>=S.tag)).length;lnGleich=!!ln&&S.teams.every(x=>ln.get(x.id)===x.lg);
       const M=S.teams[VEREIN];M.urlaub=3;M.urlaubGesamt=3;M.urlaubFertig=false;M.urlaubEnde=W.ev('absTag(0)')+3;W.ev('globalThis.__auft=[];globalThis.__lt=[]');
@@ -79,6 +86,8 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
     const T=l=>ev('table')(l),down3=T(3).filter(r=>r.id!==z.id).slice(-4).map(r=>r.id);
     const sm={down:[T(1)[15].id,T(1)[16].id],up:[],rel:[T(1)[14].id,-1],rw:T(1)[14].id, /* 1. Liga hat hier 17 Vereine */down2:[e.id],up3:[],rel2:[T(2)[16].id,-1],rw2:T(2)[16].id,down3,up4:[]};
     const L=ev('ligenNaechste')(sm),ret=down3.map(id=>S.teams[id]).filter(x=>x.zweite<0).sort((a,b)=>(a.lastPos||99)-(b.lastPos||99))[0];
+    ev('ligenFolge')(sm);const ab=id=>ev('abgestiegen')(sm,id),andere=down3.find(id=>id!==ret.id);
+    pruef(sm.bleibt.includes(ret.id)&&sm.zweiteRunter.includes(z.id)&&sm.naechste===4&&!ab(ret.id)&&ab(andere)&&ab(e.id),'Saisonende: Der beste Absteiger bleibt und gilt nicht als abgestiegen, die Zweitmannschaft muss runter, du wirst entlassen (Prüfung JX2)',`bleibt ${sm.bleibt.map(id=>S.teams[id].name)}, runter ${sm.zweiteRunter.map(id=>S.teams[id].name)}, deine Liga ${sm.naechste}`);
     const setze=(ids,lg)=>ids.forEach(id=>{S.teams[id].lg=lg;});setze(sm.down,2);setze(sm.down2,3);setze(sm.down3,4);F.zweiteRegeln();const gleich=S.teams.every(x=>L.get(x.id)===x.lg);
     pruef(L.get(z.id)===4&&L.get(ret.id)===3&&gleich,'Zweitmannschaft muss wegen der ersten in die Regionalliga: Probelauf wie der echte Saisonwechsel, bester Absteiger bleibt (Prüfung JW2)',`${z.name}: Liga ${L.get(z.id)}, ${ret.name} danach Liga ${L.get(ret.id)}, gleich ${gleich}`);}}
 

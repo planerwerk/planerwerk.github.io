@@ -13,10 +13,14 @@ const urlaubEndeTag=t=>t&&t.urlaub>0?(t.urlaubEnde!=null?t.urlaubEnde-absTag(0):
 // Wochen des laufenden Urlaubs, sonst die Wahl (Sommerkarte und Checkliste; Prüfung JW5)
 const urlaubWochenIst=t=>t&&t.urlaub>0&&t.urlaubGesamt?Math.round(t.urlaubGesamt/7):urlaubWochen(t);
 // Urlaub oder Laufplan an Tag d, gleich in der Wochenleiste im Büro und in der Trainingsvorschau (Prüfung HR4, HS4, JW9)
-const urlaubArt=(t,d)=>(imUrlaub()&&d<auftaktIst(t))||(t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb)?'Urlaub':t.urlaubFertig&&d>=S.plan.ende-RSO.endphase?'Laufplan':'';
+const urlaubArt=(t,d)=>{if((t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb))return'Urlaub';
+  const nach=t.urlaub>0||t.urlaubFertig;if(imUrlaub()&&d<auftaktIst(t))return nach?'Laufplan':'Urlaub';return nach&&d>=S.plan.ende-RSO.endphase?'Laufplan':'';}; /* nach dem Urlaub bis zum Auftakt Laufplan wie auf der Sommerkarte, auch im Juli (Prüfung JX7) */
 // Schon angesetzte Testspiele und Trainingslager vor dem Auftakt: Dahinter lässt sich der Auftakt nicht verlegen, sonst liefen sie im Urlaub (Prüfung JW3)
 function auftaktKonflikt(){if(S.phase!=='play')return'';const a=auftaktIst(myT()),ts=(S.testspiele||[]).find(x=>x.stand!=='abgesagt'&&x.tag>S.tag&&x.tag<a),lg=(S.lager||[]).find(x=>x.saison===S.season&&x.bis>S.tag&&x.von<a);
   return ts?`Am ${datumKurz(ts.tag)} ist ein Testspiel angesetzt`:lg?`Ab ${datumKurz(Math.max(lg.von,S.tag+1))} ist ein Trainingslager gebucht`:'';}
+// Sperre nach einer Änderung (Urlaub, Auftakt, Automatik): nur wenn der Auftakt dadurch später liegt als vorher und dann ein Termin davor läge.
+// Früher oder kürzer geht immer, auch wenn schon ein Konflikt besteht (Prüfung JX1, JX3). Absagen kannst du Testspiele und Lager nicht, also nennt der Satz nur die Grenze.
+function auftaktSperre(vorher,satz){const k=S.teams&&auftaktIst(myT())>vorher?auftaktKonflikt():'';if(k)toast(`${k}. ${satz}`);return!!k;}
 // Spielstände von vor Prüfung JS kennen auftaktAm nicht: einmal beim Laden nachtragen, still (Prüfung JU1, JU3, JU4).
 // Nur ohne Marke S.auftaktNeu (neue Spiele und umgestellte Stände haben sie), sonst träfe es auch die erste Saison eines neuen Spiels (Prüfung JV1).
 // Hing ein Verein fest (Urlaub fertig nach dem Termin, im Sommer ohne angesetzten Urlaub; JS1), kommt der Auftakt still; der Saisonend-Urlaub kann dann beginnen (JV3).

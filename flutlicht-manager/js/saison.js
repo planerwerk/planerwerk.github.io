@@ -46,11 +46,12 @@ function seasonEndLauf(){
   news(`Aus der Regionalliga steigen auf: ${sm.up4.map(tn).join(', ')}.`);
   S.hist.push({s:S.season,team:me.name,lg:me.lg,pos,ok:sm.ok});
   sm.zw=mitStrom(strom('zweiteErgebnis',S.season),()=>zweiteSaisonEnde(sm)); // zweite Mannschaft (K08 §5.6)
+  ligenFolge(sm); /* wer trotz Abstiegsplatz bleibt, welche Zweitmannschaft runter muss, deine Liga danach (Prüfung JW2, JX2) */
   sm.verl=verletzungsBilanzText(S.my);S.summary=sm;S.phase='end'; /* Ausfalltage beim Saisonende festhalten (Prüfung DZ5) */
   nebenzieleSaison(); // Nebenziele des Vorstands (K28 §5.7, U12b), vor der Prüfung auf Entlassung
   rufSaison(sm);privatSaison(sm); // Prämien aufs Privatkonto (K35d-karriere §4); Ruf als Trainer (K28 §5.4, U12a), vor einer Entlassung, damit die Jobangebote schon den neuen Ruf sehen
   statistikSaison(sm);trainerSaison(sm);finanzenSaisonende();marketingSaisonende(sm);werbungSaisonende(sm);sicherungErinnern(); // Ruf der Computer-Trainer (K32 §3.3b, U18a); Ehrungen, Saisonarchiv, Vitrine, Karrierezeilen (K34, U13), nach dem Ruf (Trainer der Saison +5) und vor einer Entlassung
-  if(ligenNaechste(sm).get(S.my)>3)entlassen(sm.down3.includes(S.my)?`${me.name} steigt in die Regionalliga ab. Der Verein trennt sich von dir.`:`${me.name} muss in die Regionalliga, weil die erste Mannschaft (${tn(me.zweite)}) in die 3. Liga kommt. Der Verein trennt sich von dir.`); /* auch eine Zweitmannschaft, die wegen der ersten runter muss; wer dafür als Absteiger drin bleibt, bleibt auch (Prüfung JW2) */
+  if(sm.naechste>3)entlassen(sm.down3.includes(S.my)?`${me.name} steigt in die Regionalliga ab. Der Verein trennt sich von dir.`:`${me.name} muss in die Regionalliga, weil die erste Mannschaft (${tn(me.zweite)}) in die 3. Liga kommt. Der Verein trennt sich von dir.`); /* auch eine Zweitmannschaft, die wegen der ersten runter muss; wer dafür als Absteiger drin bleibt, bleibt auch (Prüfung JW2) */
   if(S.trust<B.entlassenSaisonUnter)entlassen();questSaisonEnde(); /* nach der Prüfung, eine verpasste Quest ist nicht der letzte Tropfen (Prüfung IC7) */vertragSaisonende();lizenzRueckblick();kreditAuto();save();} /* Trainervertrag (K28 §5.5, U12g): Gehalt der Saison, Verlängerung */
 // Regionalliga (K32a): je Staffel wird ein Meister gelost, gewichtet nach Ansehen. West und Südwest steigen direkt auf,
 // von Nord, Nordost und Bayern eine Staffel im Wechsel, die beiden anderen Meister spielen Aufstiegsspiele.

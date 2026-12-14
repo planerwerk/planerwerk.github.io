@@ -4810,4 +4810,26 @@ Ohne Befund blieben:
 | JW7 | Kleinigkeit: Stände vom 14.12. (55933bd bis 8507a12) haben `auftaktAm`, aber keine Marke, und werden einmal umgestellt. | offen, bewusst: betrifft nur Teststände eines Tages |
 | JW8 | Kleinigkeit: Das Datum auf der Sommerkarte übersah einen angesetzten, noch nicht begonnenen Urlaub. | ✅ behoben |
 | JW9 | Kleinigkeit: Wochenleiste im Büro und Trainingsvorschau zeigten Urlaub und Laufplan verschieden. | ✅ behoben: gemeinsame Funktion `urlaubArt(t,d)` |
+## JX. Prüfung von 7b2ca39 (Prüfung JW) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- `ligenNaechste` ist genau gleich wie `newSeasonLauf` mit `zweiteRegeln`: Reihenfolge, Tausch nach der Relegation und der Durchlauf der Zweitmannschaften.
+- Zeitpunkt von `mkJobs`.
+- Die Relegationsteilnehmer stehen fest, sobald ihre Liga fertig ist, und kein Relegationstag fällt auf einen Spieltag.
+- Die Caches.
+- `testspielTage` schließt keinen gültigen Tag aus.
+- Der Zustand wird beim Sperren vollständig zurückgesetzt.
+- `toast` gibt es überall, wo es gebraucht wird.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JX1 | Mittel: Der Hinweis der Sperre verlangte eine Absage („Sag es zuerst ab“), aber Testspiele und Trainingslager lassen sich im Spiel nicht absagen. | ✅ behoben: Der Hinweis nennt nur die Grenze („Der Trainingsauftakt kann nicht dahinter liegen.“, „Der Urlaub muss vorher enden.“). |
+| JX2 | Mittel, selten: Ein Absteiger aus der 3. Liga, der drin bleibt, weil eine Zweitmannschaft runter muss, wurde nicht mehr entlassen. Saisonbilanz, Szene „Abgestiegen“, Ruf, Sponsoren, Präsidentenwahl, Mitwachsend und Trainerruf behandelten ihn aber weiter als Absteiger. | ✅ behoben: `ligenFolge(sm)` (wettbewerbe.js) legt zum Saisonende `sm.bleibt`, `sm.zweiteRunter` und `sm.naechste` fest. `abgestiegen(sm,id)` gilt in allen Lesern. Die Saisonbilanz nennt den Grund („Zweite Mannschaften dürfen nicht in derselben Liga spielen wie die erste: … muss eine Liga tiefer, dafür bleibt … drin“). Neue Prüfung im konstruierten Fall Hoffenheim II. Die Klassenerhalt-Prämie bleibt aus, wie bei EI2. |
+| JX3 | Niedrig: Die Automatik für den Sommer umging die Sperre. Mit einem Konflikt war außerdem jede Änderung gesperrt, auch „früher“. | ✅ behoben: `auftaktSperre(vorher,…)` sperrt nur, wenn der Auftakt später käme. Sie gilt für Urlaub, Auftakt, das Einschalten der Automatik und „Alles selbst machen“ (dabei bleibt die Sommerplanung bei der Automatik). Neue Prüfung: auf dem alten Stand rot (Hinweis mit „Sag es zuerst ab“, früher gesperrt, Automatik an). |
+| JX4 | Niedrig: Einen Tag lang (So 23.5.) zeigt die Trainingsvorschau für einen schon feststehenden Relegationsteilnehmer „Spiel“, das Büro noch „kein Gegner“. | offen, bewusst: einen Tag, danach stimmen beide |
+| JX5 | Kleinigkeit: `spielendeAm` baute an Relegationstagen bei jedem Aufruf Tabellen. | ✅ behoben: Die Tabellen kommen erst, wenn eine der beiden Ligen fertig ist. |
+| JX6 | Kleinigkeit: Ein Urlaub, der kürzer gewählt wird als schon genommen, zeigte weiter die längere Wahl ohne Erklärung. | ✅ behoben: Hinweis „Die Mannschaft hatte schon … Tage Urlaub. Er endet morgen.“ |
+| JX7 | Kleinigkeit: Nach dem Urlaub zeigten Büro und Vorschau im Juli bis zum Auftakt „Urlaub“, die Sommerkarte „Laufplan“. | ✅ behoben: nach dem Urlaub „Laufplan“, auch im Juli und nach einem laufenden Urlaub in der Sommerpause |
+| JX8 | Kleinigkeit: Ein alter Stand, in der Sommerpause geladen, meldet beim Laden „Die Mannschaft geht in den Urlaub“. | offen, bewusst: Die Meldung stimmt, der Urlaub beginnt in dem Moment. |
+| JX9 | Kleinigkeit: Nach dem letzten Pflichtspiel nannte die Testspielkarte als Grund „Abstand zu Pflichtspielen“. | ✅ behoben: „Die Saison geht zu Ende: Nach dem letzten Pflichtspiel beginnt der Urlaub …“ |
 

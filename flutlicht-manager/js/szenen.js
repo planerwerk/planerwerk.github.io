@@ -97,7 +97,7 @@ function szeneAbpfiffSpiel(m){if(!m||!S)return;try{const s=m.h===S.my?0:m.a===S.
   szeneAbpfiff(d>0,d===0,!!(m.ko||m.cup||m.supercup||A||m.pen),m);}catch(e){}} /* K.o. steht nicht im Ergebnis: Pokal und Supercup sind immer K.o. (Prüfung IJ3) */
 // Saisonende: Meister, Pokal, Aufstieg, Abstieg (die größte Nachricht zuerst)
 function szeneSaison(sm,danach){if(!sm||!S||S.fired)return false;const me=S.my;
-  const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=['down','down2','down3'].some(k=>(sm[k]||[]).includes(me))||(sm.rel&&sm.rel[0]===me&&sm.rw!==me)||(sm.rel2&&sm.rel2[0]===me&&sm.rw2!==me); /* auch die verlorene Relegation (Prüfung ID7) */
+  const auf=(sm.up||[]).includes(me)||(sm.up3||[]).includes(me)||(sm.lg===2&&sm.rw===me)||(sm.lg===3&&sm.rw2===me),ab=abgestiegen(sm,me); /* auch die verlorene Relegation (Prüfung ID7) */
   const k=sm.champ===me?['szene_meisterschale','Meister!']:sm.cup===me?['szene_pokal','Pokalsieger!']:auf?['szene_aufstieg','Aufstieg!']:ab?['szene_abstieg','Abgestiegen']:null;
   try{if(k&&typeof jingle==='function')jingle(ab&&k[0]==='szene_abstieg'?'abstieg':'aufstieg');}catch(e){}
   return k?szeneZeigen(k[0],{art:'zoom',dauer:RSZ().dauer+1500,text:k[1],immer:true,danach}):false;}

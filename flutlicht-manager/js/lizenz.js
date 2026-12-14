@@ -65,9 +65,11 @@ function lizenzAbschalten(){const L=S.lizenz;if(!L||!L.an)return;Object.keys(RLZ
 // Vorher fragen (Test 6, 11.12.2026: „lernstufen freischalten, vorher frage ob man sicher ist!“)
 function lizenzAbschaltenFragen(){const L=S.lizenz;if(!L||!L.an)return;ov(`<h2>Lernstufen abschalten?</h2><p>Dann ist sofort alles frei, auch was du noch nicht gelernt hast. Was bisher der Trainerstab macht, macht er weiter, bis du selbst eingreifst.</p>
   <p><b>Das lässt sich in diesem Spiel nicht zurücknehmen.</b></p><div class="row zg-knoepfe"><button type="button" class="go" onclick="showLizenz()">Doch nicht</button><button type="button" onclick="lizenzAbschalten()">Ja, abschalten</button></div>`);}
-function lizenzAuto(b,an){const L=S.lizenz;if(!L||!bereich(b).auto||!frei(b))return;if(an)L.auto[b]=1;else delete L.auto[b];
+function lizenzAuto(b,an){const L=S.lizenz;if(!L||!bereich(b).auto||!frei(b))return;const vorA=b==='sommer'&&S.teams?auftaktIst(myT()):null;if(an)L.auto[b]=1;else delete L.auto[b];
+  if(vorA!=null&&auftaktSperre(vorA,`${an?'Mit':'Ohne'} Automatik läge der Trainingsauftakt dahinter.`)){if(an)delete L.auto[b];else L.auto[b]=1;return;} /* Automatik legt den Auftakt anders (Prüfung JX3) */
   if(b==='aufstellung'&&!an)S.lineup=myXI();save();render();if(document.getElementById('lz-werwas'))lizenzWerWas('lz-'+b);else if(document.getElementById('lz-ansicht'))showLizenz();} /* Schalter in den Einstellungen (Prüfung HY1) */
-function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});S.lineup=myXI();save();render();if(document.getElementById('lz-werwas'))lizenzWerWas('lz-alle');else showLizenz();}
+function lizenzAllesSelbst(){const L=S.lizenz;if(!L)return;const vorA=L.auto.sommer&&S.teams?auftaktIst(myT()):null;Object.keys(L.auto).forEach(b=>{if(frei(b))delete L.auto[b];});
+  if(vorA!=null&&!L.auto.sommer&&auftaktSperre(vorA,'Die Sommerplanung bleibt deshalb bei der Automatik.'))L.auto.sommer=1; /* Prüfung JX3 */S.lineup=myXI();save();render();if(document.getElementById('lz-werwas'))lizenzWerWas('lz-alle');else showLizenz();}
 function lizenzKarteZu(ansehen){if(S.lizenz)S.lizenz.karte=null;save();render();if(ansehen)showLizenz();}
 // Kleine Aufgabe (K36 §8, K36d): Die Aufstiegskarte schlägt die erste offene Aufgabe der nächsten Lizenz vor, mit Ort und einem Satz, wie es geht (RLZ.aufgabenOrt).
 // „Merken“ legt sie als kleine Karte ins Büro (S.lizenz.merk), bis sie erledigt ist, du sie wegklickst oder die nächste Lizenz kommt. Kein Halt, keine Wirkung auf den Aufstieg.
