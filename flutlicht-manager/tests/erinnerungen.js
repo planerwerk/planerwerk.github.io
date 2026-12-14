@@ -49,7 +49,11 @@ const SEED=4711;
 {const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;S.my=19;S.mgr='Test';F.setTarget();S.tag=ev('meineLigaspiele()')[0].tag;
   const hat=()=>ev('erinnerungenAnsehen()').some(e=>/einsatzfähige Spieler/.test(e.text));const voll=hat();
   ev('squad')(S.my).sort((a,b)=>b.str-a.str).slice(7).forEach(p=>{p.team=-1;});F.reindex();const klein=hat(),text=(ev('erinnerungenAnsehen()').find(e=>/einsatzfähige/.test(e.text))||{}).text||'';
-  pruef(!voll&&klein&&/nur 7 einsatzfähige/.test(text),'Zu wenige Spieler für eine Elf: Erinnerung am Spieltag, mit voller Elf nicht',`voller Kader ${voll}, 7 Spieler ${klein}: ${text}`);}
+  pruef(!voll&&klein&&/nur 7 einsatzfähige/.test(text),'Zu wenige Spieler für eine Elf: Erinnerung am Spieltag, mit voller Elf nicht',`voller Kader ${voll}, 7 Spieler ${klein}: ${text}`);
+  // Prüfung JS8: Entscheidest du selbst über die Medizin, nennt die Erinnerung leicht Verletzte, die sich heute fit spritzen lassen
+  const art=Object.keys(ev('RMD').arten).find(k=>ev('RMD').arten[k].spritzen),q=S.pl.find(p=>p.team===-1&&p.inj<=0);q.team=S.my;q.inj=4;q.vl={art,q:1};F.reindex();
+  const t2=(ev('erinnerungenAnsehen()').find(e=>/einsatzfähige/.test(e.text))||{}).text||'',selbst=!ev("stabMacht(S.my,'medizin')");
+  pruef(selbst&&/nur 7 einsatzfähige Spieler, dazu 1 leicht verletzte, die du heute in der Medizin fit spritzen/.test(t2),'Zu wenige Spieler: leicht Verletzte, die sich fit spritzen lassen, stehen im Text, wenn du selbst entscheidest (Prüfung JS8)',`selbst ${selbst}: ${t2}`);}
 
 // Prüfung JR4: Ein alter Spielstand auf „Schwer“ (keine Erinnerungen) kannte „kader“ nicht. Beim Laden wird die neue Art ausgeschaltet;
 // was der Spieler selbst wieder eingeschaltet hatte, bleibt an. Auf „Normal“ ändert sich nichts.

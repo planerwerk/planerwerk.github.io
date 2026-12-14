@@ -133,10 +133,13 @@ function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot ${esc(mitVerein('von',tn(o.tid)))} für ${esc(p.n)} gilt nur noch heute: ${esc(angebotBetrag(o))}.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
   if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});
     /* Zu wenige Spieler für eine Elf: Vorher trat die Mannschaft still in Unterzahl an (Fuzz-Lauf 14.12., vorläufig). Gezählt wird wie bei der Aufstellung (avail).
-       Wer leicht verletzt ist und gespritzt werden könnte, steht nur im Text: Der Arzt spritzt nur vor wichtigen Spielen (Prüfung JR1, JR2). */
+       Wer leicht verletzt ist und gespritzt werden könnte, steht nur im Text: Der Arzt spritzt nur vor wichtigen Spielen und nur Stammkräfte mit kurzer Verletzung
+       (wie kiSpritzen); entscheidest du selbst, geht es heute in der Medizin (Prüfung JR1, JR2, JS8). */
     const fit=m?squad(S.my).filter(p=>avail(p)).length:11;
-    if(m&&fit<11&&erinnerungAn('kader')){const spr=squad(S.my).filter(p=>!avail(p)&&p.inj>0&&p.inj<=10&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&!gesperrt(p)&&!beiNationalteam(p)).length;
-      E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler${spr&&stabMacht(S.my,'medizin')?`, dazu ${spr} leicht verletzte, die der Arzt vor wichtigen Spielen fit spritzen kann`:''}. Fehlen Spieler für die Elf, spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});}
+    if(m&&fit<11&&erinnerungAn('kader')){const sq=squad(S.my),arzt=stabMacht(S.my,'medizin'),elfter=(sq.map(p=>p.str).sort((a,b)=>b-a)[10])||0;
+      const spr=sq.filter(p=>!avail(p)&&p.inj>0&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&!gesperrt(p)&&!beiNationalteam(p)&&(!arzt||(p.inj<=10&&p.str>=elfter))).length;
+      const hinweis=!spr?'':arzt?`, dazu ${spr} leicht verletzte Stammkräfte, die der Arzt vor wichtigen Spielen fit spritzen kann`:frei('medizin')?`, dazu ${spr} leicht verletzte, die du heute in der Medizin fit spritzen lassen kannst`:'';
+      E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler${hinweis}. Fehlen Spieler für die Elf, spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});}
    if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
      if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}.${fit<11?'':' Ohne Änderung stellt das Spiel automatisch Ersatz auf.'}`,tab:'aufst',knopf:'Zur Aufstellung'});}
   if(m&&m.art==='liga'&&erinnerungAn('gelbsperre')&&!autoB('aufstellung')){const g=gelbsperreDroht(S.tag);if(g)E.push(g);} /* Gelbsperre vor Derby oder Spitzenspiel (K09, K09b) */

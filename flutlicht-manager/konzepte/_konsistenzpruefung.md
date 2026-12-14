@@ -4724,7 +4724,7 @@ Ohne Befund blieben:
 | JS5 | Niedrig: Die Bereinigung aus 4bb1f7a lief vor dem Abgleich mit dem Kader. Ging ein Spieler mit Versprechen „Wechsel“ zum Saisonwechsel und war sein Angebot am 30. Juni abgelaufen, galt das Versprechen als gebrochen. | ✅ behoben: `newSeasonLauf` entfernt nur still die Angebote für gegangene Spieler. Den Rest erledigt die Tagesroutine des 1. Juli. |
 | JS6 | Mittel: „Mitwachsend“ wechselt mit der Pro-Lizenz auf „Schwer“. Beim nächsten Laden hätte `erinnerungenUmstellen` nur „kader“ abgeschaltet. | ✅ behoben: Bei „mitwachsend“ schaltet das Laden nie ab. Auf allen Stufen mit Erinnerungen bleibt der Stand beim Laden unberührt. Ein erster Versuch, `bekannt` immer zu schreiben, machte den Rundlauf in `seed-seite` rot; der Test fing das. |
 | JS7 | Niedrig: Neue Spiele auf „Schwer“ galten beim ersten Laden als alte Stände. | ✅ behoben: `stufeAnwenden` merkt die bekannten Arten. |
-| JS8 | Kleinigkeit: Der Hinweis auf gespritzte Spieler kommt nur bei Arzt-Automatik. Die Regel „nur Stammkräfte“ fehlt im Text. | offen, bewusst (nur Text) |
+| JS8 | Kleinigkeit: Der Hinweis auf gespritzte Spieler kommt nur bei Arzt-Automatik. Die Regel „nur Stammkräfte“ fehlt im Text. | ✅ behoben (15.12.): Mit Arzt-Automatik werden nur Stammkräfte mit kurzer Verletzung gezählt, wie in `kiSpritzen`. Entscheidest du selbst, nennt die Erinnerung die Spieler, die du heute in der Medizin fit spritzen lassen kannst. Neue Prüfung in `tests/erinnerungen.js`; auf dem alten Stand rot. |
 | JS9 | Kleinigkeit: Der Test in `tests/sommer.js` konnte einen Spieler mit auslaufendem Vertrag nehmen und dann auch ohne die Korrektur grün sein. | ✅ behoben: Spieler mit Vertrag über die Saison hinaus |
 ## JT. Prüfung von d5c8ab6 (popolupo, Prüf-Agent nur lesend)
 

@@ -424,6 +424,9 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **JS8 nachgezogen (15.12.):** Die Erinnerung „zu wenige Spieler“ nennt fit spritzbare Spieler jetzt auch, wenn du selbst über die Medizin entscheidest. Mit Arzt-Automatik zählt sie nur Stammkräfte.
+    - Fuzz: St. Pauli und Bayern je acht Saisons bis 2034 (Versatz 31000, 33000) fehlerfrei, darunter 9 und 6 Jobwechsel.
+    - `erinnerungen` 7 grün; die neue Prüfung ist auf dem alten Stand rot.
   - **Prüfung JV: Umstellung nur für alte Stände (Marke `S.auftaktNeu`) (15.12. früh):**
     - JV1 bis JV6 sind behoben (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - `tests/sommer.js` hat 12 grüne Prüfungen. Die beiden neuen sind rot, wenn die Marke nicht beachtet wird oder `sommerTag` das Urlaubsende nicht merkt.
