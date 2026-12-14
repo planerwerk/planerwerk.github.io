@@ -87,5 +87,11 @@ const punkte=(G,s)=>{const d=G.sc[s]-G.sc[1-s];return d>0?3:d===0?1:0;};
   const co=String(F2.liveWeiter).includes('if(!co)anspracheWirkt(L)')&&String(F2.liveWeiter).includes('S.live.anspCo'); /* FS4: nicht nach der Ansprache des Co-Trainers */
   pruef(wende&&andere&&ohne&&co,'Ansprache wirkt: nach „Fordern“ und einer Wende Glaubwürdigkeit und Meldung, sonst nichts, nicht beim Co-Trainer',`Wende ${wende}, andere Ansprache ${andere}, ohne Wende ${ohne}, Co-Trainer ausgeschlossen ${co}`);}
 
+// Prüfung JO3: Scheitert die Vorbereitung des Spieltags (hier: Fehler beim Trainer vor dem eigenen Spiel), gilt der Tag nicht als gespielt.
+// Vorher blieb S.gespielt stehen, „Weiter“ übersprang den Spieltag still, samt deinem Spiel. Eigene Welt, damit die obigen Prüfungen unberührt bleiben.
+{const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);const S2=W2.S;S2.my=0;S2.mgr='Test';const d=W2.ev('meineLigaspiele()')[0].tag;S2.tag=d;const vor=S2.gespielt;
+  W2.ev('trainerVorSpiel=function(){throw new Error("Probe JO3")}');let fehler='';try{W2.ev('tagesSpieleVorbereiten')(d,true);}catch(e){fehler=e.message;}
+  pruef(fehler==='Probe JO3'&&S2.gespielt===vor,'Scheitert die Vorbereitung des Spieltags, gilt er nicht als gespielt (Prüfung JO3)',`Fehler „${fehler}“, gespielt ${S2.gespielt} (vorher ${vor}, Spieltag ${d})`);}
+
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

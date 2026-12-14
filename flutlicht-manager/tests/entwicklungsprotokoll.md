@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JO und neuer Seitentest `seed-seite` (14.12. abends):**
+    - JO1, JO2, JO3 und JO6 sind behoben, JO4 und JO5 bleiben bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - JO3 war ein echter älterer Fehler: Scheiterte die Vorbereitung eines Spieltags, fiel er still aus. Die neue Prüfung in `tests/live.js` ist grün (14) und auf dem alten Stand rot.
+    - `tests/seed-seite.js` baut `tests/seed.js` (Playwright) für die Seite nach, ohne Neuladen. Fünf Läufe mit je 70 Halten:
+      - neues Spiel mit gleichem Seed,
+      - anderer Seed,
+      - Speichern mit `loadLocal` nach Halt 33,
+      - `spielstandUebernehmen` nach Halt 33.
+    - In Edge grün, etwa 72 s. Auf `65b1d03` sind D und E rot (Stab-Fehler), auf `dd5359f` grün.
+    - Gelaufen ohne Befund: `speichern`, `spielstaende`, `live`, `saison-weiter` (Seiten) sowie `ansichten-rauch` (188) und `stab` (11) in der Hülle.
   - **Prüfung JN und weitere Node-Tests in der Hülle (14.12. abends):**
     - JN1, JN3 und JN4 sind behoben, JN2 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - `liveFortsetzen` fängt Fehler jetzt selbst ab, auf allen Ladewegen.

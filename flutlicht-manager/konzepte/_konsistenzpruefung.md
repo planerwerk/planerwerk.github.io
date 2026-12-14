@@ -4635,4 +4635,22 @@ Ohne Befund blieben:
 | JN2 | Niedrig: Wird `S.live` verworfen, bleibt, was im abgebrochenen Spiel schon wirkte (etwa Trainersperre und Gelb nach Protest). Die Sperre gilt dann für die Neuauflage desselben Spiels. | offen, bewusst (vorläufig): seltener Doppelfehler (App zu im Spiel und Fortsetzen scheitert). Das ist besser als ein Tag, der sich nicht beenden lässt. Steht als Kommentar in `liveFortsetzen`. |
 | JN3 | Niedrig: Scheiterte das Übernehmen eines Spielstands, kam der alte zurück, aber ohne seine Reste (letztes Spiel, Vergleich, „zuletzt gespeichert“, Speicherfehler-Merker). | ✅ behoben: `standGewechselt()` gibt einen Rückweg zurück, den der `catch` in `spielstandUebernehmen` aufruft. Er ist in `tests/stab.js` geprüft. |
 | JN4 | Kleinigkeit: `KF.w`, `TF.selW` und `SAISON_STAND` hielten noch den alten Spielstand fest. Der Test prüfte `TLG` und `PACK_FEHL_TAG` nicht. | ✅ behoben: Alle drei vergleichen `STAND_NR`, auch in `js/fenster.js` und `tests/ansichten-rauch.js`. Der Test prüft beide Werte. |
+## JO. Prüfung von a6cb71d (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Nach einem abgefangenen Fehler in `liveFortsetzen` führt `tagBeenden` zum Spieltag-Fenster des eigenen Spiels. Es wird nichts ohne dich simuliert und nichts doppelt gezählt (`liveAbpfiff` trägt nichts ein).
+- Das `closeOv` im `catch` schadet in keinem der vier Aufrufer.
+- Die Zuweisung `({LAST,…}=alt)` an die `let`-Namen ist gültig.
+- Jede Zuweisung an `S` zählt `STAND_NR` hoch. Die Startwerte treffen die Nummer nie.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JO1 | Niedrig: Die automatische Wahl im Kader setzte noch `KF.w=S`. Änderte man die Sortierung, ohne jemanden angeklickt zu haben, sprang die Karte auf den neuen Ersten. | ✅ behoben: `KF.w=STAND_NR` |
+| JO2 | Niedrig: Scheiterte das Übernehmen einer Datei, nachdem eine laufende Tour schon gespeichert hatte, lag die „nicht geladene“ Datei im automatischen Speicher. Der Rückweg setzte zudem den Merker „zuletzt geschrieben“ zurück, sodass der bisherige Stand nicht neu geschrieben wurde. Beim nächsten „Weiterspielen“ kam die Datei. | ✅ behoben: Im `catch` wird der bisherige Stand sofort wieder geschrieben. |
+| JO3 | Niedrig, älter: Scheiterte `tagesSpieleVorbereiten` nach `S.gespielt=d`, blieb der Tag als gespielt markiert. „Weiter“ übersprang dann still den ganzen Spieltag, samt deinem Spiel. | ✅ behoben (vorläufig): Bei einem Fehler kommt `S.gespielt` zurück, der Fehler geht weiter. Neue Prüfung in `tests/live.js`, die auf dem alten Stand rot ist. |
+| JO4 | Kleinigkeit: Scheitert das Übernehmen und danach das Fortsetzen des alten Live-Spiels, überschreibt die zweite Meldung die erste. | offen, bewusst: Die stehende Meldung („Datei ließ sich nicht laden“) ist die wichtigere. |
+| JO5 | Kleinigkeit: Der Rückweg zählt `STAND_NR` weiter hoch, statt die alte Nummer zurückzusetzen. Die Auswahl im Kader und auf dem Transfermarkt geht dabei verloren. | offen, bewusst: Die alte Nummer zurückzusetzen wäre falsch. Das nächste Laden bekäme sonst dieselbe Nummer wie der gescheiterte Versuch, dessen Zwischenspeicher dann als gültig gälten. |
+| JO6 | Kleinigkeit (nur die Hülle): `nodehuelle.pl` setzte `STAND_NR` je Welt auf 0 zurück, die Auswahl in `KF` und `TF` aber nicht. | ✅ behoben: `STAND_NR` steigt in der Hülle nur, wie im Spiel. |
+
+Neu ist dazu der Seitentest `tests/seed-seite.js`. Er prüft die Wiederholbarkeit in einer Seite ohne Neuladen: neues Spiel, `loadLocal` und `spielstandUebernehmen`, jeweils mit gleichem Verlauf. Er ist grün und auf `65b1d03` (vor der Stab-Korrektur) rot in den Läufen D und E.
 
