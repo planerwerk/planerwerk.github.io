@@ -4832,4 +4832,27 @@ Ohne Befund blieben:
 | JX7 | Kleinigkeit: Nach dem Urlaub zeigten Büro und Vorschau im Juli bis zum Auftakt „Urlaub“, die Sommerkarte „Laufplan“. | ✅ behoben: nach dem Urlaub „Laufplan“, auch im Juli und nach einem laufenden Urlaub in der Sommerpause |
 | JX8 | Kleinigkeit: Ein alter Stand, in der Sommerpause geladen, meldet beim Laden „Die Mannschaft geht in den Urlaub“. | offen, bewusst: Die Meldung stimmt, der Urlaub beginnt in dem Moment. |
 | JX9 | Kleinigkeit: Nach dem letzten Pflichtspiel nannte die Testspielkarte als Grund „Abstand zu Pflichtspielen“. | ✅ behoben: „Die Saison geht zu Ende: Nach dem letzten Pflichtspiel beginnt der Urlaub …“ |
+## JY. Prüfung von 5869bcc (Spielerfenster) und 1156a39 (Prüfung JX) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Akte und Handlung in allen Zweigen (Leihe, vereinbarter Wechsel, geschützter Stammspieler, Ausland, gesperrt).
+- Ids im Fenster, Tour und Quests, Wahl-Bausteine, Beziehung, Treffen und Scouting aus der Akte.
+- CSS von Jugend und Zweite, schmale Fenster, Barrierefreiheit (Fokus, verborgene Teile).
+- `ligenFolge` am richtigen Zeitpunkt.
+- `abgestiegen` ist gleichwertig zu allen ersetzten Bedingungen.
+- Kein Leser des Abstiegs fehlt, kein anderer Weg verschiebt den Auftakt.
+- `urlaubArt`.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JY1 | Mittel (Test): `tests/ui-zwei-saisons.js` klickte an drei weiteren Stellen auf Knöpfe in verborgenen Teilen: Gespräch, Rolle und Tribüne, Umschulung. | ✅ behoben: vorher `akteTeil(…)` (hier nicht gelaufen, Playwright) |
+| JY2 | Mittel: Knöpfe mit Ziel öffneten das Fenster beim Überblick, das Ziel war verborgen. Betroffen: „Zum Gespräch“, die Kabinenliste, Einzeltraining („Ändern in der Spielerkarte“) und „Zurück zur Spielerkarte“ aus dem Gespräch. | ✅ behoben: `openP(id, teil)`. Gespräch, Kabine und „Zurück“ öffnen die Stimmung, Einzeltraining das Profil. In der Kader-Ansicht gilt der Teil auch. Neue Prüfungen in `tests/spielerfenster-seite.js`. |
+| JY3 | Mittel: Die Spaltentrennung im Angebot griff nicht. Das „Vertrag mit ihm“ mit ⓘ ist inline, `break-before` wirkt dort nicht. Beim Vorvertrag rutschte der Vertrag nach links, sonst Tausch oder Weiterverkauf nach rechts. | ✅ behoben: Ablöse (`.pk-ab`) und Vertrag (`.pk-vt`) sind je ein Block in einem Raster. Neue Prüfung: Ablöse, Tausch und Weiterverkauf links, Vertrag oben rechts. |
+| JY4 | Mittel: Die Sperre aus JX3 ließ sich umgehen. `darf()` schaltet die Automatik vor dem Vergleich ab, dadurch galt ein gespeichertes „später“ wieder, ohne Prüfung. | ✅ behoben: Der alte Auftakt wird vor `darf()` gelesen, bei Ablehnung ist die Automatik wieder an. Neue Prüfung in `tests/sommer.js`, auf dem alten Stand rot. |
+| JY5 | Niedrig: Tagestext im Büro und Kopf im Training sagten „Urlaub“, die Wochenleiste „Laufplan“. | ✅ behoben: „Laufplan bis zum Trainingsauftakt am …“, in der Sommerpause „Laufplan bis zur neuen Saison“, Kopf „Heute: Laufplan“. Der Sommerurlaub nennt sein eigenes Ende. |
+| JY6 | Niedrig: Der Trainerruf der Computer-Trainer zählte die verlorene Relegation nicht als Abstieg. | ✅ behoben: auch dort `abgestiegen()` |
+| JY7 | Frage: Ein Verein, der wegen einer Zweitmannschaft drin bleibt, hat sein Ziel nach Tabellenplatz trotzdem verfehlt (Vertrauen, Saisonziel). | offen, bewusst (vorläufig): Das Ziel gilt dem Platz, der Klassenerhalt kam durch Glück. Wie EI2. |
+| JY8 | Niedrig: Bei Spielern aus dem Ausland landete das ⓘ zur Stärke an der Überschrift „Profil“ in einem verborgenen Teil. | ✅ behoben: Ein Teil der Akte ist die Grenze für `erklaerungenFalten`, ohne Überschrift steht das ⓘ an Ort und Stelle. |
+| JY9 | Kleinigkeit: Aufgeklapptes „Verleihen“ ließ den Vertrag in die andere Spalte springen. | ✅ behoben: Die Handlung hat feste Spalten, links Wechsel und Verleihen, rechts der Vertrag. |
+| JY10 | Kleinigkeit: Text „Die Saison geht zu Ende“ für einen Verein, der noch in die Relegation kommen kann. Das ist dasselbe Fenster wie JX4. | offen, bewusst |
 

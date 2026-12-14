@@ -93,8 +93,8 @@ function meineLigaspiele(){const lg=myT().lg;return(S.fx[lg]||[]).map((md,k)=>{c
 const pauseAm=(d,lg)=>S.plan.pausen.find(p=>d>=p.von&&d<=p.bis&&p.ligen.includes(lg));
 const imUrlaub=()=>S.phase==='sommer'||!!sommerStatus(myT())||S.tag<auftaktIst(myT());
 function ersterPflichttermin(){const l=meineLigaspiele();let d=l.length?l[0].tag:S.plan.ende;if(S.cup.alive.includes(S.my)&&!S.cup.hist.length)d=Math.min(d,S.plan.pokal[0][0]+(pokalSpaetIst(0,S.my)?1:0));return d;} // am zweiten Tag der 1. Runde einen Tag später (K13l, Prüfung GT)
-function tagesText(d){if(S.phase==='sommer')return'Sommerpause – die Mannschaft ist im Urlaub';const e=meinSpiel(d);if(e)return spielName(e);
-  if(d<auftaktIst(myT()))return`Sommerurlaub bis ${datumKurz(auftaktIst(myT())-1)}`;if(d===auftaktIst(myT()))return'Trainingsauftakt – die Mannschaft ist zurück';
+function tagesText(d){const t=myT(),ua=urlaubArt(t,d);if(S.phase==='sommer')return ua==='Laufplan'?'Sommerpause – Laufplan bis zur neuen Saison':'Sommerpause – die Mannschaft ist im Urlaub';const e=meinSpiel(d);if(e)return spielName(e);
+  if(d<auftaktIst(t))return ua==='Laufplan'?`Laufplan bis zum Trainingsauftakt am ${datumKurz(auftaktIst(t))}`:`Sommerurlaub bis ${datumKurz((t.urlaub>0?Math.min(urlaubEndeTag(t),auftaktIst(t)):auftaktIst(t))-1)}`; /* wie Wochenleiste und Sommerkarte (Prüfung JY5) */if(d===auftaktIst(myT()))return'Trainingsauftakt – die Mannschaft ist zurück';
   const p=pauseAm(d,myT().lg);if(p)return p.name+' – spielfrei';if(d<ersterPflichttermin())return'Saisonvorbereitung';const l=meineLigaspiele();if(l.length&&d>l[l.length-1].tag)return'Saisonende naht';return'spielfrei';}
 const meineSpieltage=()=>meineLigaspiele().filter(e=>e.tag<S.tag||(e.tag===S.tag&&S.gespielt===e.tag)).length;
 const heuteMeinSpiel=()=>S.phase==='play'&&S.gespielt!==S.tag&&!!meinSpiel(S.tag);

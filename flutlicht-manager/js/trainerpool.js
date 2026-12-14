@@ -25,7 +25,7 @@ function trainerJobwechsel(alt,neuId){trainerS();const t=S.teams[neuId];if(t)tra
 // Saisonende (saison.js seasonEndLauf, nach der Statistik): Ruf nach Platz gegen Erwartung, Titel, Abstieg; freie vergessen; Alter
 function trainerSaison(sm){const Q=RTP.saison;trainerS().forEach(x=>{const t=x.tid!=null?S.teams[x.tid]:null;
   if(t&&t.lastPos){let d=clamp((t.expPos||t.lastPos)-t.lastPos,-Q.platzMax/Q.jePlatz,Q.platzMax/Q.jePlatz)*Q.jePlatz;if([sm.champ,sm.champ2,sm.champ3].includes(t.id))d+=Q.meister;
-    if([...sm.down,...sm.down2,...sm.down3].includes(t.id)&&!(sm.bleibt||[]).includes(t.id))d+=Q.abstieg; /* Prüfung JX2 */x.ruf=clamp(Math.round(x.ruf+d),0,100);}
+    if(abgestiegen(sm,t.id))d+=Q.abstieg; /* auch die verlorene Relegation, wie überall (Prüfung JX2, JY6) */x.ruf=clamp(Math.round(x.ruf+d),0,100);}
   else if(x.tid==null)x.ruf=Math.round(x.ruf+(Q.mitte-x.ruf)*Q.vergessen);x.alter++;});}
 // Echte Spieler (daten/spieler.js) werden keine Trainer: Trainer reden in Meldungen und Pressekonferenzen, dort gibt es keine echten Personen (K29 §12 Nr. 3)
 let ECHTE_NAMEN=null;

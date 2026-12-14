@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JY: Nacharbeit zu Spielerfenster und JX (15.12.):**
+    - `openP(id, teil)`, Angebot in zwei Blöcken, feste Spalten in der Handlung. Die Sperre liest den Auftakt vor `darf()`. Tagestext und Trainingskopf zeigen den Laufplan.
+    - Grün: `tests/spielerfenster-seite.js` mit Freiburg und Bayern (neu: Teil beim Öffnen, Rückweg aus dem Gespräch, Ablöse links, Vertrag rechts). `tests/sommer.js` mit 19 Prüfungen, die zu JY4 auf dem alten Stand rot.
+    - Breite Runde (39 Node-Tests in Edge): grün bis auf `spielstand` (bekannt), `presse`, `kabine` und `karriere` (je eine Prüfung). Diese vier sind auf dem Stand a6f451c von heute Morgen genauso rot. Es sind Prüfungen über mehrere Welten, die die Edge-Hülle nicht trennt.
+    - Nicht lauffähig in der Hülle: `code`, `pruefungen`, `vor-tag-ende`, `gegnerinfo` (lesen Dateien), außerdem die Playwright-Tests.
+    - Fuzz fehlerfrei: Leipzig, Hannover, Essen und Havelse bis 2030.
   - **Prüfung JX: Nacharbeit zu JW (15.12.):**
     - Neu: `ligenFolge(sm)` mit `sm.bleibt`, `sm.zweiteRunter` und `sm.naechste`, dazu `abgestiegen(sm,id)` für alle Leser, und `auftaktSperre(vorher,satz)`. Die Sperre gilt nur noch, wenn eine Änderung den Auftakt später legt, auch für die Automatik.
     - `tests/sommer.js`: 18 grüne Prüfungen. Die zu JX1 und JX3 ist auf dem alten Stand von `aktionen.js` und `lizenz.js` rot.

@@ -21,13 +21,13 @@ function stabVerlaengern(id){if(!darf('stab','vertragOderStab'))return;const x=S
 function stabEntlassen(id){if(!darf('stab'))return;const x=S.stab.find(y=>y.id===id);if(!x||x.team!==S.my)return;if(x.r==='co'&&stabVon(S.my,'co').length<=1){toast('Ein Co-Trainer ist Pflicht. Stell erst einen neuen ein.');return;}
   const ab=Math.round(x.sal*x.ct*RST.abfindung);money('Abfindungen',-ab);x.team=-1;stabGeaendert();auftraegeAufraeumen();news(`${stabRolle(x)} ${x.n} entlassen, Abfindung ${fmt(ab)}.`);save();render();}
 // Sommerpause (K12a): Urlaubslänge (auch im laufenden Urlaub änderbar) und Trainingsauftakt früher oder später
-function setUrlaub(w){if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;const vor=S.sommer,t=myT(),alt=[t.urlaub,t.urlaubGesamt,t.urlaubEnde],vorA=auftaktIst(t);S.sommer=Object.assign({},S.sommer||{},{urlaub:w});let schon=0;
+function setUrlaub(w){const vorA=auftaktIst(myT()),autoVor=autoB('sommer');if(!darf('sommer','sommerplan'))return;if(!RSO.urlaubWochen.includes(w))return;const vor=S.sommer,t=myT(),alt=[t.urlaub,t.urlaubGesamt,t.urlaubEnde];S.sommer=Object.assign({},S.sommer||{},{urlaub:w});let schon=0;
   if(t.urlaub>0){const vorbei=(t.urlaubGesamt||t.urlaub)-t.urlaub;if(w*7<=vorbei)schon=vorbei;t.urlaub=Math.max(1,w*7-vorbei);t.urlaubGesamt=vorbei+t.urlaub;t.urlaubEnde=absTag(S.tag)+t.urlaub;} /* Gesamt = schon genommen + Rest (Prüfung JW4) */
-  if(auftaktSperre(vorA,'Der Urlaub muss vorher enden.')){S.sommer=vor;[t.urlaub,t.urlaubGesamt,t.urlaubEnde]=alt;return;} /* Prüfung JW3, JX1 */
+  if(auftaktSperre(vorA,'Der Urlaub muss vorher enden.')){S.sommer=vor;[t.urlaub,t.urlaubGesamt,t.urlaubEnde]=alt;if(autoVor)S.lizenz.auto.sommer=1;return;} /* Prüfung JW3, JX1; vorA vor darf(), das die Automatik abschaltet (Prüfung JY4) */
   if(schon)toast(`Die Mannschaft hatte schon ${schon} Tage Urlaub. Er endet morgen.`); /* kürzer als schon genommen (Prüfung JX6) */
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
-function setAuftakt(v){if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;const vor=S.sommer,vorA=auftaktIst(myT());S.sommer=Object.assign({},S.sommer||{},{versatz:v});
-  if(auftaktSperre(vorA,'Der Trainingsauftakt kann nicht dahinter liegen.')){S.sommer=vor;return;} /* Prüfung JW3, JX1 */
+function setAuftakt(v){const vorA=auftaktIst(myT()),autoVor=autoB('sommer');if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;const vor=S.sommer;S.sommer=Object.assign({},S.sommer||{},{versatz:v});
+  if(auftaktSperre(vorA,'Der Trainingsauftakt kann nicht dahinter liegen.')){S.sommer=vor;if(autoVor)S.lizenz.auto.sommer=1;return;} /* Prüfung JW3, JX1, JY4 */
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
 const bilanzOffen=()=>!!(ovEl&&ovEl.querySelector&&ovEl.querySelector('.sb-titel')); // nur die offene Saisonbilanz neu zeichnen, sonst die Seite (Prüfung IS3)
 // Training (K07): Vorlage des Wochenplans, Umschulung auf eine neue Position (belegt einen Einzeltrainingsplatz)
@@ -179,16 +179,16 @@ function setKapitaen(v){if(!darf('kapitaen'))return;const t=myT(),id=+v,neu=PIX.
 // Gespräch als Fenster (K35c W5c7, N21): nicht mehr Thema und Haltung als Auswahllisten einstellen, sondern ein kleines Gespräch mit Gesicht:
 // erst das Thema (große Knöpfe, mit Hinweis), dann die Haltung, dann seine Antwort. Zusagen nur, wenn die Lizenz sie erlaubt, sonst erscheinen sie nicht.
 function gespraechDialog(id,thema){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;
-  const kopf=`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>`;
+  const kopf=`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id},'stimmung')" aria-label="Zurück zur Spielerkarte">✕</button></div>`;
   if(!thema){const l=Object.keys(THEMEN).filter(k=>!RGS.versprechen[k]||frei('versprechen'));
     ov(`${kopf}<p class="ag-text">Worüber willst du mit ihm reden?</p><div class="ein-wahl gs-themen">${l.map(k=>{const ohne=themaAnlass(p,k);return`<button type="button" class="ein-gross" data-thema="${k}" onclick="gespraechDialog(${id},'${k}')"><b>${esc(THEMEN[k])}</b><small>${esc(THEMA_HILFE[k]||'')}${ohne?' Gerade gibt es keinen Anlass dafür.':''}</small></button>`;}).join('')}</div>
-      <div class="row"><button type="button" class="zurueck" onclick="openP(${id})">◀ Zurück zur Spielerkarte</button></div>`);return;}
+      <div class="row"><button type="button" class="zurueck" onclick="openP(${id},'stimmung')">◀ Zurück zur Spielerkarte</button></div>`);return;}
   ov(`${kopf}<p class="ag-text">${esc(THEMEN[thema]||thema)}: Wie gehst du ins Gespräch?</p><div class="ein-wahl">${Object.entries(HALTUNGEN).map(([k,n])=>`<button type="button" class="ein-gross" data-haltung="${k}" onclick="gespraechAusfuehren(${id},'${thema}','${k}')"><b>${esc(n[0].toUpperCase()+n.slice(1))}</b></button>`).join('')}</div>
     <div class="row"><button type="button" class="zurueck" onclick="gespraechDialog(${id})">◀ Anderes Thema</button></div>`);}
 function gespraechAusfuehren(id,thema,haltung){const p=PIX.get(id);if(!p||!darf('gespraeche'))return;if(RGS.versprechen[thema]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,thema,haltung);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();render();
-  ov(`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id})" aria-label="Zurück zur Spielerkarte">✕</button></div>
-    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" onclick="closeOv()">Schließen</button><button type="button" class="go" onclick="openP(${id})">Zur Spielerkarte</button></div>`);}
+  ov(`<div class="phead">${gesicht(p,72)}<div style="flex:1"><small class="dim">Gespräch</small><h2>${esc(p.n)}</h2></div><button class="x" onclick="openP(${id},'stimmung')" aria-label="Zurück zur Spielerkarte">✕</button></div>
+    <p id="gmsg" class="ag-text" aria-live="polite">${esc(r.text||'')}</p><div class="row ag-nav"><button type="button" onclick="closeOv()">Schließen</button><button type="button" class="go" onclick="openP(${id},'stimmung')">Zur Spielerkarte</button></div>`);}
 function gespraechUI(id){const th=document.getElementById('gthema'),ha=document.getElementById('ghaltung');if(!th||!ha||!darf('gespraeche'))return;
   if(RGS.versprechen[th.value]&&!darf('versprechen'))return; // Zusagen ab der B-Lizenz (K36)
   const r=gespraechFuehren(id,th.value,ha.value);if(r.ok){aufgabe('gespraechOderTransfer');if(r.versprechen)aufgabe('kaderrolleOderVersprechen');}save();

@@ -19,6 +19,10 @@ module.exports=async()=>{
     pruef(sicht(fee)&&sicht(yrs)&&sicht(knopf),'Angebot nicht ohne Klick sichtbar (Ablöse, Laufzeit, Knopf)');
     const sp=document.querySelector('#ov h3.pk-spalte');
     if(breit&&sp&&fee)pruef(sp.getBoundingClientRect().left>fee.getBoundingClientRect().right,'Vertrag mit ihm steht nicht rechts neben der Ablöse');
+    { /* Prüfung JY3: Ablöse und Vertrag je ein Block, der Vertrag beginnt oben rechts, nichts aus der Ablöse rutscht nach rechts */
+      const ab=document.querySelector('#ov .pk-angebot .pk-ab'),vt=document.querySelector('#ov .pk-angebot .pk-vt'),wv=document.getElementById('tausch');
+      pruef(!!ab&&!!vt&&ab.contains(fee)&&(!wv||ab.contains(wv))&&vt.contains(yrs)&&vt.contains(sp),'Angebot nicht in Ablöse und Vertrag geteilt');
+      if(breit&&ab&&vt)pruef(vt.getBoundingClientRect().left>ab.getBoundingClientRect().right&&Math.abs(vt.getBoundingClientRect().top-ab.getBoundingClientRect().top)<4,'Vertrag steht nicht oben rechts neben der Ablöse');}
     // 2. Akte
     const teile=[...document.querySelectorAll('#ov [data-pkov]')],an=teile.filter(x=>!x.hidden).map(x=>x.dataset.pkov);
     pruef(an.length===1&&an[0]==='ueber','Akte beginnt nicht mit dem Überblick: '+an.join(','));
@@ -42,10 +46,16 @@ module.exports=async()=>{
     // 4. eigene Spieler aus dem Büro
     tab('buero');await w(20);let max=0,wer='',reihe=0;
     for(const p of squad(S.my)){openP(p.id);await w(15);const h=hoehe();if(h>max){max=h;wer=p.n;}
-      const k=[...document.querySelectorAll('#ov .pk-handlung>.card')].map(c=>(c.querySelector('h3')||{}).textContent||''),iv=k.findIndex(x=>/^Vertrag/.test(x)),il=k.findIndex(x=>/^Verleihen/.test(x));
-      if(iv>=0&&il>=0&&il>iv)reihe++;closeOv();}
+      const kt=s=>[...document.querySelectorAll(`#ov .pk-handlung ${s}>.card`)].map(c=>(c.querySelector('h3')||{}).textContent||''),links=kt('.pk-hl'),rechts=kt('.pk-hr');
+      if(links.some(x=>/^Vertrag/.test(x))||rechts.some(x=>/^Verleihen/.test(x))||(rechts.length&&!/^Vertrag/.test(rechts[0])))reihe++;closeOv();} /* links Wechsel und Verleihen, rechts der Vertrag (Prüfung JY9) */
     L.push(`Eigene Spieler (${squad(S.my).length}): höchstes Fenster ${max} px (${wer})`);
     if(breit)pruef(max<=900,`Spielerfenster (eigener Spieler ${wer}) ${max} px hoch, erlaubt 900`);
-    pruef(reihe===0,`Verleihen steht bei ${reihe} eigenen Spielern hinter dem Vertrag`);
+    pruef(reihe===0,`Verleihen oder Vertrag steht bei ${reihe} eigenen Spielern in der falschen Spalte`);
+    // 5. Knöpfe mit Ziel (Prüfung JY2): „Zum Gespräch“ öffnet die Stimmung, Einzeltraining das Profil, „Zurück zur Spielerkarte“ aus dem Gespräch die Stimmung
+    const e=squad(S.my)[0];openP(e.id,'stimmung');await w(20);pruef(!zu('stimmung')&&sicht(document.querySelector('#ov [data-pkov="stimmung"] .card')),'openP mit Teil Stimmung zeigt die Stimmung nicht');
+    closeOv();openP(e.id,'profil');await w(20);pruef(!zu('profil'),'openP mit Teil Profil zeigt das Profil nicht');closeOv();
+    openP(e.id);await w(20);pruef(!zu('ueber'),'Nach openP mit Teil beginnt das nächste Öffnen nicht beim Überblick');closeOv();
+    gespraechDialog(e.id);await w(20);const zur=document.querySelector('#ov button.zurueck');
+    if(zur){zur.click();await w(20);pruef(!zu('stimmung'),'Aus dem Gespräch zurück: Spielerkarte nicht bei der Stimmung');}else L.push('Gesprächsfenster ohne „Zurück zur Spielerkarte“ (Gespräch gesperrt?)');closeOv();
   }finally{for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();}
   return{log:L,probleme:P};};
