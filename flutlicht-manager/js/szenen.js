@@ -71,7 +71,8 @@ function szeneWeg(){clearTimeout(SZ_T);SZ_T=null;const el=typeof document!=='und
   if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}
   const f=SZ_FOKUS;SZ_FOKUS=null;if(drin&&f&&f.isConnected&&f.focus)try{f.focus();}catch(e){}
   const d=SZ_DANACH;SZ_DANACH=null;if(d)try{d();}catch(e){if(typeof console!=='undefined')console.error(e);}
-  else if(typeof ereignisNachRender==='function')try{ereignisNachRender();}catch(e){}} /* ein Ereignis, das während der Szene wartete, geht jetzt auf (K35g W5g3, T40.3) */
+  else if(typeof ereignisNachRender==='function')try{ereignisNachRender();}catch(e){}
+  if(drin&&(!document.activeElement||document.activeElement===document.body)){if(typeof ovEl!=='undefined'&&ovEl&&ovEl.innerHTML){const x=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(x)try{x.focus();}catch(e){}}else if(typeof fokusRueckfall==='function')fokusRueckfall(-1);}} /* ohne Ziel nicht auf der Seite liegen lassen: ins offene Fenster, sonst Stelle oder Überschrift der Ansicht (Prüfung JG2) */ /* ein Ereignis, das während der Szene wartete, geht jetzt auf (K35g W5g3, T40.3) */
 const szeneOffen=()=>{const el=typeof document!=='undefined'&&document.getElementById&&document.getElementById('szene');return!!(el&&!el.hidden&&el.innerHTML);};
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{const el=document.getElementById('szene');
   if(el&&!el.hidden&&el.innerHTML&&(e.key===' '||e.key==='Escape'||e.key==='Enter')){e.preventDefault();e.stopPropagation();szeneWeg();}

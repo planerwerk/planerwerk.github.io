@@ -4481,3 +4481,20 @@ Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl`. Die Tests unter `tests/`
 | JF5 | Niedrig (schon vorher): Der AUTO-Schalter änderte seinen onclick mit dem Zustand. Nach dem Umschalten fiel der Fokus auf die Seite. | ✅ behoben: gleicher onclick in beiden Zuständen (`lizenzAutoKlick`). Der Fokus bleibt auf dem Schalter. |
 
 Kleinigkeit: Der Ton-Knopf war 27 px hoch, die Tempo-Knöpfe 31 px. Jetzt sind alle gleich hoch.
+
+## JG. Prüfung der Änderungen 002f656..970c4df (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden die Rückfälle für den Fokus: beim Wechsel der Ansicht, nach dem Neuzeichnen, nach dem Schließen eines Fensters und am Zahlenfeld. Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl`. Er ließ 70 Tage „Weiter“ nur mit der Tastatur laufen, dazu Live-Spiel, Zielgespräch, Saisonbilanz und Tour. Die Tests unter `tests/` wurden gelesen. Keiner hängt am Fokus.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JG1 | Mittel (schon vorher): Verschwand der Auslöser eines Fensters durch dessen Aktion (Post → Verhandeln → Unterschreiben, Spielerkarte → Vertrag auflösen), blieb der Fokus nach dem Schließen auf der Seite. | ✅ behoben: Fenster merken sich die Stelle des Auslösers in der Tab-Reihenfolge. Danach kommt das Element an dieser Stelle dran, sonst die Überschrift der Ansicht (`fokusRueckfall`). |
+| JG2 | Niedrig (schon vorher): Ging direkt nach `closeOv();render()` eine Szene auf, fand niemand mehr den Auslöser. Nach der Szene lag der Fokus auf der Seite, auch wenn darunter ein Fenster offen war. | ✅ behoben: Das Fenster gibt sein Ziel an die Szene weiter. Nach der Szene geht der Fokus ins offene Fenster, sonst an die Stelle oder auf die Überschrift der Ansicht. |
+| JG3 | Niedrig (schon vorher): Eine Karte, auf die `ankerZeigen` den Fokus setzt, verlor ihn beim nächsten Neuzeichnen an die Überschrift der vorigen Karte oder an die Seite. | ✅ behoben: Sie wird über ihre eigene Überschrift wiedergefunden. Der letzte Rückfall greift jetzt für jeden Fokus in `main`. |
+| JG4 | Niedrig: Bei schmalem Fenster lag die Kachel, auf die man zurückkam, außerhalb des Bildes. | ✅ behoben: Sie wird ins Bild gerollt. |
+| JG5 | Niedrig: Vom Kalender zurück ins Büro landete der Fokus auf der ersten Kachel. Bei laufender Tour lag er auf irgendeiner Kachel statt auf ihrem Ziel. | ✅ behoben: Er geht auf den Kalender im Kopf beziehungsweise auf das Ziel der Tour. |
+| JG6 | Niedrig (schon vorher): Nach „Später“ bei einem Ereignis, das nach „Weiter“ von selbst aufging, landete der Fokus auf „Tabelle · 1. Liga“ statt auf „Weiter“. | ✅ behoben: `ereignisFokus` geht zuerst zum Auslöser des Fensters zurück. |
+| JG7 | Kleinigkeit: h4 und Spalten mit `tabindex=-1` hatten den Standardring des Browsers. | ✅ behoben: derselbe Ring wie bei den Knöpfen. |
+| JG8 | Kleinigkeit: Der Kommentar zu `tab()` stand nach dem Verschieben bei `ansichtKopfFokus`. | ✅ behoben |
+
+Gemessen: `fliste()` braucht höchstens 0,2 ms, `render()` 8 bis 74 ms. Kein `oninput` ruft `render` auf.
