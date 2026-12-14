@@ -4588,4 +4588,15 @@ Geprüft wurde nur durch Lesen. Ohne Befund blieben:
 | JK5 | Kleinigkeit: `tests/spielstaende-seite.js` löschte vorhandene Plätze 1 und 2 und zeichnete nach dem Aufräumen nicht neu. In `tests/verhandlung-seite.js` war das Sichern der Verhandlung toter Code, und die Logzeile unterschied nicht, ob überhaupt verhandelt wurde. | ✅ behoben: Vorhandene Plätze kommen roh zurück, danach wird neu gezeichnet. Die Logzeile nennt den Grund. |
 
 Neue Prüfung in `tests/speichern-seite.js` zu JJ2, JK1 und JK2: Scheitert der Aufbau (`experimenteAnwenden` wirft), bleibt `S` leer, und es kommt eine Meldung. Ein Speichern ohne Stand ändert den automatischen Stand nicht. Scheitert nur das Zeichnen, bleibt der Stand.
+## JL. Prüfung von f2d6b53 (Korrekturen aus JK) (popolupo, Prüf-Agent nur lesend)
+
+Die Spielteile von JK sind richtig. `speicherJetzt` ohne Stand brauchte kein Weg: Der Schließ-Haken der Windows-App prüft `S` selbst, und „Neue Karriere“ behält `S` bis `newGame`. `closeOv()` im Aufbau-Fehler kann nicht vor `renderStart()` scheitern. Der Aufbau öffnet weder Fenster noch Live-Spiel.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JL1 | Niedrig: `tests/spielstaende-seite.js` sicherte nur die Plätze 1 und 2, Prüfung 9 schreibt und löscht aber Platz 3. Ein echter Platz 3 wäre danach weg gewesen, das zurückgeschriebene Verzeichnis hätte ihn noch gezeigt. | ✅ behoben: Plätze 1 bis 3 kommen roh zurück. |
+| JL2 | Niedrig: Dieselbe Prüfung leerte und entfernte das Verzeichnis nur im Browser-Speicher, in der Windows-App wirkungslos. | ✅ behoben: über `platzWeg`, wie das Spiel selbst |
+| JL3 | Niedrig: Scheiterte beim „Weiterspielen“ das Zeichnen im fortgesetzten Live-Spiel, blieb ein halbes Live-Fenster ohne Ausweg. Strg+S lehnte ab, solange `LIVE` stand. Daten gingen nicht verloren. | ✅ behoben: Im Fehlerfall wird das Live-Spiel angehalten, das Fenster geschlossen und neu gezeichnet. |
+| JL4 | Kleinigkeit: Die neue Probe in `tests/speichern-seite.js` prüfte die Meldung nach dem Zeichenfehler nicht. Kam der Stand nicht zurück, warf das Aufräumen. | ✅ behoben |
+| JL5 | Kleinigkeit: Im gepackten Modus verwarf „Ja, neues Spiel“ ein noch wartendes Speichern. Seit JK2 fielen damit die letzten Änderungen des alten Spiels still weg (vorher wurde „null“ geschrieben, schlimmer). | ✅ behoben: Ein wartendes Speichern wird vorher geschrieben. |
 

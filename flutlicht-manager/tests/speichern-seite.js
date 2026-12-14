@@ -54,8 +54,8 @@ module.exports=async(o={})=>{
     const leer=S===null,m1=toastText();if(!leer)note('Aufbau scheitert beim Weiterspielen: ein halber Stand bleibt in S (Prüfung JJ2)');if(!m1)note('Aufbau scheitert beim Weiterspielen: keine Meldung');
     S=null;speicherJetzt();if(speicherLesen(k)!==alt)note('Ohne Spielstand hat das Speichern den automatischen Stand überschrieben (Prüfung JK2)');
     zurueck=ersatz('render',()=>{throw new Error('Probe');});if(t)t.hidden=true;S=null;try{loadLocal();}finally{zurueck();}await warte(10);const m2=toastText();
-    if(!S||JSON.stringify(S)!==vorher)note('Zeichnen scheitert nach vollständigem Aufbau: der Stand ist weg (Prüfung JK1)');
+    if(!S||JSON.stringify(S)!==vorher)note('Zeichnen scheitert nach vollständigem Aufbau: der Stand ist weg (Prüfung JK1)');if(!m2)note('Zeichnen scheitert: keine Meldung');
     L.push(`Aufbau scheitert: S ${leer?'leer':'nicht leer'}, „${m1}“; Zeichnen scheitert: Stand ${S?'bleibt':'weg'}, „${m2}“`);
-    if(!S){speicherSchreiben(k,alt);loadLocal();}ruhig();render();}
+    if(!S){speicherSchreiben(k,alt);loadLocal();}if(S){ruhig();render();}else note('Nach der Probe kommt der Stand nicht zurück');}
   tab('buero');L.push(`${runden} Rundreisen, ${((Date.now()-t0)/1000).toFixed(0)} s`);
   return{log:L,probleme:P};};
