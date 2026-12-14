@@ -305,7 +305,7 @@ const tauschAusFormular=(from,aus)=>{const e=typeof document!=='undefined'&&docu
 // Abschluss (aktionen.js offer): dein Spieler q geht zum Verkäufer b
 function tauschAbgeben(q,b){if(!tauschMoeglich(q)||!b)return;S.offers=S.offers.filter(x=>x.pid!==q.id);fansAbgang(q,S.my); /* die Fans reagieren bei der Einigung */
   if(!fensterOffen()){wechselVormerken(q,b.id,{ct:riA(RM.neuerVertrag),preis:0});news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(q.wech.ab)}`,'tr');return;}
-  kabineAbgang(q,S.my);vertragEnde(q);q.seit=absTag(S.tag);q.abl=0;q.team=b.id;q.list=0;q.ct=riA(RM.neuerVertrag);news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}.`,'tr');}
+  kabineAbgang(q,S.my);vertragEnde(q);q.seit=absTag(S.tag);q.abl=0;q.team=b.id;q.list=0;q.ct=riA(RM.neuerVertrag);statTransfer(q,0,S.my,b.id);news(`Tausch: ${q.n} geht im Gegenzug ${mitVerein('zu',b.name)}.`,'tr');} /* Wechselliste wie beim vorgemerkten Tausch (tests/wechselliste.js) */
 
 // ---------- Anzeige ----------
 function wechselKarte(){const l=(S.wechsel||[]).map(id=>PIX.get(id)).filter(p=>p&&p.wech&&(p.wech.nach===S.my||p.wech.von===S.my));if(!l.length)return'';

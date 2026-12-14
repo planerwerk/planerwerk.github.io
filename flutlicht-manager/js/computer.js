@@ -211,7 +211,7 @@ function kiVorstandSaison(){const V=RCV.vorstand;S.teams.forEach(t=>{if(t.id===S
 function planAuffuellen(t,P,liste){const Z=RS,F=RCV.fuellen,base=grundStaerke(t.rep),neu=[];
   RCV.gruppen.forEach(g=>{const G=P.gr[g];for(let have=G.l.length;have<G.soll&&liste.length<RM.kaeufer.kaderMax;have++){
       const fa=S.pl.filter(p=>p.team===-1&&planGruppe(p)===g&&p.str<=base+F.vereinslosBis).sort((a,b)=>b.str-a.str||a.id-b.id)[0];let p;
-      if(fa&&R()<F.vereinslosChance){p=fa;p.team=t.id;p.list=0;p.ask=0;p.ct=riA(Z.vertrag.jahre);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=0;}
+      if(fa&&R()<F.vereinslosChance){p=fa;p.team=t.id;p.list=0;p.ask=0;p.ct=riA(Z.vertrag.jahre);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=0;if(typeof wlMerken==='function')wlMerken(p,-1,t.id,0);} /* in die Wechselliste (tests/wechselliste.js) */
       else{const grob=RCV.grob[g],w={};Object.keys(RP.positionen[grob]).forEach(k=>{if(RCV.gruppeVon[k]===g)w[k]=RP.positionen[grob][k];});
         p=addP(mkPlayer({pos:grob,fp:waehleGewichtet(w),age:riA(Z.auffuellAlter),str:Math.round(base-Z.auffuellAbschlag+riA(Z.auffuellStreuung)),team:t.id}));}
       neuzugang(p,t.id);liste.push(p);neu.push(p);}});
