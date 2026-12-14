@@ -610,43 +610,71 @@ function trAngebot(id){const p=PIX.get(id);if(!p||p.team===S.my)return;if(!frei(
   const from=trVon(p),v=verhandlungVon(p),ein=v&&v.einig&&v.einig.bis>=S.tag;if(!from||ein||(p.ct===1&&vorvertragZeit())){trVertragZeigen(id);return;}
   const h=trKaufHindernis(p);if(h){toast(h);return;}TG={pid:id,satz:null,laune:0.35,erg:null};trGespraechZeigen();}
 function trSportchef(from,laune,px){return gesicht({n:'Sportchef '+(from?from.name:''),nat:'GER',age:52,team:from&&from.id<1000?from.id:-1,laune},px);}
+// Der Sportchef begründet (K35l W5l8, Test 8 N195; popolupo, 14.12.2026, vorläufig): warum er so viel will, aus Liste, Vertrag, Rolle und Alter. Ausland: nur Vertrag und Alter.
+function trGrund(p){const ct=p.ct||1,bis=S.season+ct,aus=istAusland(p),jung=p.age<=21&&(p.pot||0)>=p.str+5;
+  if(p.list)return p.nv===S.season?'Wir brauchen das Geld, er steht auf der Liste.':'Er steht bei uns auf der Liste.';
+  if(ct===1)return'Sein Vertrag läuft aus, darum reden wir überhaupt.';
+  if(!aus&&unverkaeuflichKI(p))return`Er ist einer unserer Besten und hat Vertrag bis ${bis}.`;
+  if(!aus&&p.krA==='schluessel')return`Er ist einer unserer Schlüsselspieler, Vertrag bis ${bis}.`;
+  if(!aus&&p.krA==='stamm')return`Er ist Stammspieler und hat Vertrag bis ${bis}.`;
+  if(jung)return`Er ist ${p.age} und wird noch besser.`;
+  if(aus)return`Er hat Vertrag bis ${bis}.`;
+  return p.krA==='rotation'?'Er spielt oft bei uns.':'Bei uns kommt er wenig zum Zug, aber verschenken werden wir ihn nicht.';}
+const trZuWenig=p=>p.krA==='stamm'||p.krA==='schluessel'?'Für einen Stammspieler ist das zu wenig.':p.age<=21?'Für einen so jungen Spieler ist das zu wenig.':'Das ist zu wenig.';
+// Bausteine im Gespräch (K35l W5l8): Bonus bei Erfolg (K19i), Spieler im Tausch (K19j), Weiterverkaufsbeteiligung; Raten stehen darüber. Nur bei deutschen Vereinen.
+// Die Werte bleiben über die Runden stehen (TG.bau). Vorher gab es Bonus und Tausch nur in der ganzen Spielerkarte.
+function trBausteine(p,from){if(istAusland(p)||!from)return'';const B=RTR.boni,W=RTR.weiterverkauf,b=TG.bau||{};
+  return`<details class="tg-bausteine"${TG.bauAuf?' open':''} ontoggle="if(TG)TG.bauAuf=this.open"><summary>Bausteine: Bonus, Tausch, Weiterverkauf</summary><div class="tg-bau">
+    <label>Bonus bei Erfolg (Mio €) <input id="bonus" type="number" step="0.1" min="0" value="${b.bonus||0}" oninput="trGebotAnzeigen()"></label>
+    <label>Bonus fällig <select id="bonusArt" onchange="trGebotAnzeigen()">${Object.entries(B.arten).filter(([k])=>k!=='aufstieg'||myT().lg>1).map(([k,x])=>`<option value="${k}"${b.art===k?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <label class="tg-breit">Spieler im Tausch <select id="tausch" onchange="trGebotAnzeigen()"><option value="">– kein Tausch –</option>${squad(S.my).filter(tauschMoeglich).sort((a,c)=>c.str-a.str).map(q=>`<option value="${q.id}"${String(b.tausch)===String(q.id)?' selected':''}>${esc(q.n)} · ${q.fp||q.pos} · ${Math.round(q.str)} · zählt etwa ${fmt(tauschWert(q,from.id))}</option>`).join('')}</select></label>
+    ${wvKaufMoeglich(p,false)?`<label class="pick tg-breit"><input type="checkbox" id="wv"${b.wv?' checked':''} onchange="trGebotAnzeigen()"> Weiterverkauf: ${esc(from.name)} bekommt ${Math.round(W.anteil*100)} % der Ablöse, wenn du ihn verkaufst</label>`:''}</div></details>`;}
+// Bausteine aus dem Formular: {bonus, tausch, wv, bw angerechneter Wert} oder {fehler}
+function trBauLesen(p,fee){const aus=istAusland(p),from=trVon(p),bonus=bonusAusFormular(fee,aus);if(bonus&&bonus.fehler)return{fehler:bonus.fehler};
+  const tausch=tauschAusFormular(from,aus);if(tausch&&tausch.fehler)return{fehler:tausch.fehler};const wv=wvAusFormular(p,aus);
+  return{bonus,tausch,wv,bw:bonusWert(bonus)+(tausch?tausch.w:0)+wvKaufWert(fee,wv)};}
 function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from=trVon(p),v=verhandlung(p),t=myT(),F=forderung(p),Rk=RTR.runden.kauf;
   if(TG.erg){const E=TG.erg,sym={einig:'🤝',konkurrenz:'⚖️',aus:'🚪'}[E.art]||'🤝';
     ov(`<div class="phead"><h2>${E.art==='einig'?'Einigung!':E.art==='konkurrenz'?'Bieterwettstreit':'Gespräch beendet'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg">
       <div class="zg-bild"><span class="zg-hand" aria-hidden="true">${sym}</span>${trSportchef(from,E.art==='einig'?0.8:E.art==='aus'?-0.7:0,84)}</div><p class="zg-ziel">${esc(E.titel)}</p><p>${esc(E.text)}</p>
-      ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
+      ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${E.bonus?fact('Bonus',esc(bonusText(E.bonus))):''}${E.tausch&&PIX.get(E.tausch.pid)?fact('Im Tausch',esc(PIX.get(E.tausch.pid).n)):''}${E.wv?fact('Weiterverkauf',`${Math.round(RTR.weiterverkauf.anteil*100)} % für ${esc(from.name)}`):''}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
       <div class="zg-knoepfe">${E.art==='einig'?`<button onclick="closeOv()">Später</button><button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
   const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,lo=Math.max(st,rundeAb(F*0.5)),hi=Math.max(lo+st,rundeAb(F*1.3)),wert=clamp(Math.max(rundeAb(konk?v.konk.amt:F*0.85),TG.letzt||0),lo,hi); /* nie unter dem eigenen letzten Gebot (T37.6) */
-  const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:`${p.n}? Unter ${fmt(F)} geben wir ihn nicht her.`);
+  const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:p.list?`${trGrund(p)} Für ${fmt(F)} gehört er Ihnen.`:`${p.n}? ${trGrund(p)} Unter ${fmt(F)} geben wir ihn nicht her.`);
   ov(`<div class="phead"><h2>Angebot: ${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg tg">
     <div class="zg-tisch">${trSportchef(from,TG.laune,84)}<div><small>Sportchef ${esc(from.name)}</small><p class="zg-sagt">„${esc(satz)}“</p>
       <div class="zg-geduld" role="img" aria-label="Geduld: ${Math.max(0,v.g)} von ${RTR.geduld}, Runde ${v.r} von ${Rk}"><span>Geduld</span>${[...Array(RTR.geduld)].map((_,i)=>`<i class="${i<v.g?'an':''}"></i>`).join('')}<span class="tg-runde">Runde ${Math.min(Rk,v.r+1)} von ${Rk}</span></div></div></div>
     ${pause?'':`<div class="tg-gebot"><label for="tg-fee">Dein Gebot</label><input type="range" id="tg-fee" min="${lo}" max="${hi}" step="${st}" value="${wert}" oninput="trGebotAnzeigen()"><output id="tg-aus" for="tg-fee">${fmt(wert)}</output></div>
-      <label class="pick"><input type="checkbox" id="raten" onchange="trGebotAnzeigen()"> In Raten: die Hälfte jetzt, der Rest mit ${Math.round(RFP.raten.aufschlag*100)} % Aufschlag in ${RFP.raten.monate} Monaten</label>
+      <label class="pick"><input type="checkbox" id="raten"${TG.raten?' checked':''} onchange="trGebotAnzeigen()"> In Raten: die Hälfte jetzt, der Rest mit ${Math.round(RFP.raten.aufschlag*100)} % Aufschlag in ${RFP.raten.monate} Monaten</label>
+      ${trBausteine(p,from)}
       <p class="tg-rest" id="tg-rest" aria-live="polite"></p>`}
     <div class="zg-knoepfe">${pause?`<button class="go" onclick="closeOv()">Alles klar</button>`:`<button onclick="trGespraechAbbruch()">Lieber nicht</button><button class="go" onclick="trBieten()">🤝 Bieten</button>`}</div>
-    <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">Mit Bonus oder Tausch: ganze Spielerkarte ›</button></div>`);
+    <button type="button" class="tm-mehr" onclick="trKarteGanz(${p.id})">ganze Spielerkarte ›</button></div>`);
   trGebotAnzeigen();const g=typeof document!=='undefined'&&document.getElementById&&document.getElementById('tg-fee');if(g&&g.focus)try{g.focus();}catch(e){}}
 // Gebot, was davon jetzt fällig ist und was vom Transferbudget bleibt (über dem Budget ist der Vorstand verstimmt, zgUeberBudget)
 function trGebotAnzeigen(){if(typeof document==='undefined'||!document.getElementById)return;const g=document.getElementById('tg-fee'),a=document.getElementById('tg-aus'),r=document.getElementById('tg-rest');if(!g||!a||!r)return;
   const fee=+g.value||0,t=myT(),jetzt=feeJetzt(fee),rest=transferBudget(t)-fee;a.textContent=fmt(fee);
-  r.textContent=t.cash<jetzt?'Dafür reicht dein Kontostand nicht.':rest<0?`${fmt(-rest)} über deinem Transferbudget, das gefällt dem Vorstand nicht.`:`Vom Transferbudget bleiben ${fmt(rest)}.`;if(r.classList)r.classList.toggle('bad',t.cash<jetzt||rest<0);}
+  const p=TG&&PIX.get(TG.pid),bau=p?trBauLesen(p,fee):null,fehl=!!(bau&&bau.fehler); /* mit Bausteinen: was der Verein anrechnet (K35l W5l8) */
+  r.textContent=fehl?bau.fehler:(bau&&bau.bw?`Für den Verein zählt ${fmt(fee+bau.bw)}. `:'')+(t.cash<jetzt?'Dafür reicht dein Kontostand nicht.':rest<0?`${fmt(-rest)} über deinem Transferbudget, das gefällt dem Vorstand nicht.`:`Vom Transferbudget bleiben ${fmt(rest)}.`);if(r.classList)r.classList.toggle('bad',fehl||t.cash<jetzt||rest<0);}
 function trGespraechAbbruch(){const p=TG&&PIX.get(TG.pid),v=p&&verhandlungVon(p);TG=null;closeOv();toast(v&&v.r>0?'Du bietest erst einmal nicht weiter.':'Kein Angebot. Der Verein weiß von nichts.');}
 // Bieten: dieselben Schritte wie „Angebot abgeben“ in der Karte (offer, Schritt 1) ohne Bonus und Tausch
 function trBieten(){const p=TG&&PIX.get(TG.pid);if(!p||typeof document==='undefined'||!document.getElementById)return;if(!darf('transfers'))return;const t=myT(),aus=istAusland(p),from=trVon(p);if(!from)return;
   const h=trKaufHindernis(p);if(h){TG.erg={art:'aus',titel:'Geht nicht',text:h};trGespraechZeigen();return;}
   const g=document.getElementById('tg-fee'),fee=Math.round(+(g&&g.value)||0),raten=ratenGewaehlt(),F0=forderung(p),Fg=gehaltMitInteresse(p,wechselInteresse(p)),o=vtPaket(p,Fg,3,!from);
+  const feld=id=>{const e=document.getElementById(id);return e?e.value:'';};TG.raten=raten;TG.bau={bonus:+feld('bonus')||0,art:feld('bonusArt'),tausch:feld('tausch'),wv:!!(document.getElementById('wv')||{}).checked}; /* bleibt beim neuen Zeichnen stehen */
+  const bau=trBauLesen(p,fee);if(bau.fehler){toast(bau.fehler);return;}const{bonus,tausch,wv,bw}=bau,wert=fee+bw; /* Bonus zur Hälfte, Tausch mit seinem Wert, Weiterverkauf (K35l W5l8) */
   if(t.cash<feeJetzt(fee)+o.hg){toast('Dafür reicht dein Kontostand nicht.');return;}
-  TG.letzt=fee;const r=kaufRunde(p,fee),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
+  TG.letzt=fee;const r=kaufRunde(p,wert),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
   if(!r.ok){if(v.pause>S.tag){TG.erg={art:'aus',titel:`${from.name} hat genug`,text:r.text};save();render();trGespraechZeigen();return;}
     if(!r.gegen){TG.erg={art:'aus',titel:'Kein Gespräch',text:r.text};save();render();trGespraechZeigen();return;}
-    const spott=fee<F0*RTR.spott;TG.laune=clamp(TG.laune-(spott?0.6:fee>=F0*RTR.anstaendig?0.15:0.35),-1,1);
-    TG.satz=konkurrenzOffen(v)?r.text:`${spott?'Das ist kein ernstes Angebot. ':fee>=F0*RTR.anstaendig?'Wir kommen Ihnen entgegen: ':''}${fmt(r.gegen)}, und er gehört Ihnen.`;save();render();trGespraechZeigen();return;}
-  const k=aus?null:konkurrenzKauf(p,fee,{fee,bonus:null,tausch:null});
+    // Ausdruck und Satz mit Begründung (K35l W5l8): Spott und Stillstand ärgern ihn, ein anständiges Gebot stimmt ihn kaum milder
+    const spott=wert<F0*RTR.spott,nah=wert>=F0*RTR.anstaendig;TG.laune=clamp(TG.laune-(spott?0.6:r.stur?0.45:nah?0.1:0.35),-1,1);
+    TG.satz=konkurrenzOffen(v)?r.text:`${spott?'Das ist kein ernstes Angebot. ':r.stur?'Sie bewegen sich ja gar nicht. ':nah?'Wir kommen Ihnen entgegen: ':`${trZuWenig(p)} `}${fmt(r.gegen)}, und er gehört Ihnen.${bw?` Mit Ihren Bausteinen (${fmt(bw)}) heißt das ${fmt(Math.max(0,r.gegen-bw))} feste Ablöse.`:''}${v.g===1?' Meine Geduld ist bald am Ende.':''}`;save();render();trGespraechZeigen();return;}
+  const k=aus?null:konkurrenzKauf(p,wert,{fee,bonus,tausch,wv:wv?1:0});
   if(k){const bis=datumKurz(verhandlung(p).konk.bis);news(`Bieterwettstreit: Für ${p.n} bietet ein anderer Verein ${fmt(k)}. Frist bis ${bis}`,'offer');
-    TG.erg={art:'konkurrenz',titel:`${from.name} sagt Ja, aber …`,text:`Ein anderer Verein bietet ${fmt(k)}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag.`};save();render();trGespraechZeigen();return;}
-  verhandlung(p).einig={fee,bonus:null,tausch:null,bis:S.tag+14,raten:raten?1:0};
-  TG.erg={art:'einig',titel:`${from.name} sagt Ja`,text:`Jetzt fehlt nur noch der Vertrag mit ${p.n}.`,fee,raten};save();render();trGespraechZeigen();}
+    TG.erg={art:'konkurrenz',titel:`${from.name} sagt Ja, aber …`,text:`Ein anderer Verein bietet ${fmt(k)}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag.${bw?` Deine Bausteine zählen mit ${fmt(bw)}.`:''}`};save();render();trGespraechZeigen();return;}
+  verhandlung(p).einig={fee,bonus,tausch,wv:wv?1:0,bis:S.tag+14,raten:raten?1:0};
+  TG.erg={art:'einig',titel:`${from.name} sagt Ja`,text:`Jetzt fehlt nur noch der Vertrag mit ${p.n}.`,fee,raten,bonus,tausch,wv};save();render();trGespraechZeigen();}
 // Beobachten: auf die Beobachtungsliste (S.merk); ist ein Scout frei und der Bereich offen, sieht er ihn sich zwei Wochen an (K18). Noch einmal: von der Liste
 function trMerken(id){const p=PIX.get(id);if(!p||p.team===S.my)return;const l=S.merk||(S.merk=[]),i=l.indexOf(id);if(i>=0){l.splice(i,1);save();render();return;}
   l.push(id);let txt=`${p.n} steht auf deiner Beobachtungsliste.`;

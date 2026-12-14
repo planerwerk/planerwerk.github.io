@@ -42,8 +42,12 @@ const kaufe=(w,p,fee,yrs=3)=>{const els=w.W.ev('document');els.getElementById('f
   pruef(!s1.ok&&!s2.ok&&s2.text.includes('bricht')&&v.pause===S.tag+T.pause&&!s3.ok&&s3.text.includes('nicht mehr'),'Spott: Nach zwei Spottangeboten bricht der Verein ab und redet vier Wochen nicht, auch nicht über ein hohes Angebot',s2.text);
   // Seit U12c kosten Spottangebote Beziehung, die Forderung steigt dadurch leicht: nach der Pause die aktuelle Forderung bieten (T1.5)
   S.tag+=T.pause;const F1=ev('forderung')(p),s4=ev('kaufRunde')(p,F1);S.tag-=T.pause;pruef(s4.ok&&F1>=F0,'Nach der Pause wird wieder verhandelt (zur aktuellen Forderung, nach zwei Spottangeboten nicht billiger)',`${F0} → ${F1}`);
-  delete S.verh[p.id];let n=0,r;do{r=ev('kaufRunde')(p,Math.round(F0*0.7));n++;}while(!r.text?.includes('bricht')&&n<10);
-  pruef(n===T.runden.kauf,'Höchstens vier Runden: Danach bricht der Verein ab',`nach ${n} Angeboten`);}
+  // Jedes Gebot etwas höher (gleich hoch kostet seit K35l W5l8 Geduld, siehe unten)
+  delete S.verh[p.id];let n=0,r;do{r=ev('kaufRunde')(p,Math.round(F0*(0.66+0.02*n)));n++;}while(!r.text?.includes('bricht')&&n<10);
+  pruef(n===T.runden.kauf,'Höchstens vier Runden: Danach bricht der Verein ab',`nach ${n} Angeboten`);
+  // Stillstand (K35l W5l8): wer nicht mehr bietet als beim letzten Mal, verliert Geduld; bei Geduld 2 ist nach dem dritten gleichen Gebot Schluss
+  delete S.verh[p.id];let m=0,q;const st=[];do{q=ev('kaufRunde')(p,Math.round(F0*0.7));st.push(!!q.stur);m++;}while(!q.text?.includes('bricht')&&m<10);
+  pruef(m===T.geduld+1&&!st[0]&&st[1]&&q.text.includes('nicht mehr als beim letzten Mal'),'Stillstand: Dasselbe Gebot noch einmal kostet Geduld, nach dem dritten bricht der Verein ab',`nach ${m} Angeboten: ${q.text}`);}
 
 // 4. Kauf außerhalb des Fensters: Einigung und Geld jetzt, der Spieler kommt zum nächsten Fensterbeginn (Winter), mit seinem Vertrag
 {const w=welt(),{S,F,ev,t}=w;t.cash=5e8;S.tag=100;const p=S.pl.filter(q=>q.team>=0&&q.team!==S.my&&q.age<29).sort((a,b)=>b.str-a.str).find(q=>{const msg=kaufe(w,q,ev('askPrice')(q)*1.0);return !msg||!msg.includes('kein Interesse');});

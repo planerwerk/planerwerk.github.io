@@ -718,6 +718,13 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tg-rest{font-size:13px;font-weight:700;margin:4px 0 0;color:var(--mist)}
 .tg-rest.bad{color:var(--bad)}
 .tg-runde{margin-left:10px;font-weight:800}
+/* Bausteine im Gespräch (K35l W5l8): Bonus, Tausch, Weiterverkauf */
+.tg-bausteine{margin:8px 0 0;border:2px solid var(--rule);border-radius:10px;padding:2px 10px}
+.tg-bausteine>summary{cursor:pointer;font-weight:800;font-size:13px;padding:5px 0}
+.tg-bau{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:2px 0 8px}
+.tg-bau label{display:grid;gap:2px;font-size:12px;font-weight:700}
+.tg-bau .tg-breit{grid-column:1/-1}
+.tg-bau label.pick{display:flex;gap:6px;align-items:center}
 .zg-erg .zg-knoepfe{justify-content:flex-end}
 .zg-erg .facts{justify-content:center;justify-items:center}
 .zg-bild{display:flex;justify-content:center;align-items:center;gap:12px}

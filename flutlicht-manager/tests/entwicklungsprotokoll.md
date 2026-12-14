@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Lebendigere Verhandlung mit dem Verein (K35l W5l8, N195, vorläufig):**
+    - Der Sportchef begründet seine Forderung: „Er ist Stammspieler und hat Vertrag bis 2028. Unter 1,03 Mio € geben wir ihn nicht her.“ Die Gründe kommen aus Transferliste, Vertrag, Rolle und Alter. Beim Gegenangebot heißt es etwa „Für einen Stammspieler ist das zu wenig.“
+    - Wer dasselbe oder weniger bietet als beim letzten Mal, verliert Geduld („Sie bewegen sich ja gar nicht.“), das Gesicht wird ärgerlicher. Nach dem dritten gleichen Gebot bricht der Verein ab. Bei nur noch einem Punkt Geduld warnt er.
+    - Bausteine stehen jetzt im Gespräch selbst, nicht nur in der ganzen Spielerkarte: Bonus bei Erfolg, Spieler im Tausch und neu eine Weiterverkaufsbeteiligung für den Verkäufer (15 %, zählt jetzt mit 3 % der Ablöse, Werte wie beim eigenen Verkauf). Der Satz nennt, was die Bausteine zählen und welche feste Ablöse das heißt; unter dem Regler steht, was der Verein anrechnet. Raten gab es schon.
+    - Die Beteiligung hängt nach dem Kauf am Spieler. Verkaufst du ihn weiter, zahlt dein Verein dem früheren Verein den Anteil (vorhandene Zahlung über `weiterverkaufPruefen`).
+    - Neuer Test `tests/ui-verhandlung.js`. `tests/transfers.js` prüft vier Runden jetzt mit steigenden Geboten und zusätzlich den Abbruch nach drei gleichen Geboten.
   - **Top-Vereine verkaufen nicht jeden (K35l W5l7, N194, vorläufig):**
     - Ein deutscher Verein mit mindestens 8 Punkten mehr Ansehen als deiner gibt dir keinen Stammspieler ab, zu keinem Preis (`stammGeschuetzt`, Regel `transfers.stammSchutz`). Stammspieler heißt: Rolle Stamm oder Schlüssel oder jetzt in seiner besten Elf.
     - Ausnahmen: Er steht auf der Transferliste (auch beim Notverkauf), oder er unterschreibt im letzten Vertragsjahr einen Vorvertrag. Mit 8 bekommt Dortmund (86) keinen Bayern-Stammspieler (95) mehr.

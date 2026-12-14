@@ -100,7 +100,7 @@ function konkurrenzKauf(p,fee,teile){const v=verhandlung(p),B=RAW.bieter,K=RAW.k
   if(!kand.length)return null;
   return mitStrom(strom('konkurrenzKauf',S.season,p.id),()=>{if(R()>=K.chance)return null;const b=pick(kand),be=beraterVon(p),gier=be&&be.prof==='gierig'?B.gierig:0;
     const amt=rundeAb(Math.min(fee*(1+B.plus[0]+R()*(B.plus[1]-B.plus[0])+gier),Math.max(fee,value(p)*RTR.maxFaktor),b.cash*RM.angebote.kontoAnteil));if(amt<=fee)return null;
-    v.konk={tid:b.id,amt,bis:S.tag+B.frist,dein:fee,my:S.my,teile:teile&&(teile.bonus||teile.tausch)?teile:null};return amt;});} /* dein: deine angenommene Ablöse, my: dein Verein beim Gebot (K20d, DP6), teile: mit Bonus oder Tausch */
+    v.konk={tid:b.id,amt,bis:S.tag+B.frist,dein:fee,my:S.my,teile:teile&&(teile.bonus||teile.tausch||teile.wv)?teile:null};return amt;});} /* dein: deine angenommene Ablöse, my: dein Verein beim Gebot (K20d, DP6), teile: mit Bonus oder Tausch */
 // Recht des Spielers (K20 §4.2, K20d): Will er unbedingt zu dir, lehnt er den Höchstbietenden ab. Chance nach seinem Interesse an dir, kleiner, wenn der andere Verein
 // mehr Ansehen hat als deiner. Eigener Strom je Spieler und Saison.
 function spielerLehntAb(p,b){const N=RAW.konkurrenz.nein,i=wechselInteresse(p);if(i<N.ab)return false;const c=Math.min(N.max,N.basis+(i-N.ab)*N.jePunkt)*(b.rep>myT().rep?N.besser:1);
@@ -111,7 +111,7 @@ function spielerLehntAb(p,b){const N=RAW.konkurrenz.nein,i=wechselInteresse(p);i
 function konkurrenzTag(d){if(!S.verh)return;Object.keys(S.verh).forEach(id=>{const v=S.verh[id],k=v&&v.konk;if(!k||d<=k.bis)return;v.konk=null;const p=PIX.get(+id),b=S.teams[k.tid];
   if(!p||p.team!==v.team||p.team===S.my||k.tid===S.my||p.wech||p.leihe||!fensterOffen(d)||squad(p.team).length<=RM.verkaeufer.kaderMin)return;
   const deins=k.dein!=null&&(k.my==null||k.my===S.my),T=k.teile,zusage=txt=>{v.f=k.dein;v.fMy=S.my;v.fNl=0;delete v.fAlt;
-    v.einig=T?{fee:T.fee,bonus:T.bonus||null,tausch:T.tausch||null,bis:d+RAW.konkurrenz.zusageTage}:{fee:k.dein,bis:d+RAW.konkurrenz.zusageTage};news(txt,'good');}; /* mit Bonus und Tausch (Prüfung FH1) */
+    v.einig=T?{fee:T.fee,bonus:T.bonus||null,tausch:T.tausch||null,wv:T.wv?1:0,bis:d+RAW.konkurrenz.zusageTage}:{fee:k.dein,bis:d+RAW.konkurrenz.zusageTage};news(txt,'good');}; /* mit Bonus und Tausch (Prüfung FH1) */
   if(!b||!aktiv(b)||b.cash<k.amt||squad(b.id).length>=RM.kaeufer.kaderMax){if(deins)zusage(`Der andere Verein zieht sein Angebot für ${p.n} zurück. ${vereinName(p)} bleibt bei ${T?'deinem Angebot':`deinen ${fmt(k.dein)}`}.`);return;}
   if(deins&&spielerLehntAb(p,b)){zusage(`${p.n} lehnt das Angebot ${mitVerein('von',b.name)} ab, er will ${mitVerein('zu',myT().name)}. ${vereinName(p)} nimmt jetzt ${T?'dein Angebot':`deine ${fmt(k.dein)}`}.`);return;}
   delete S.verh[id];kiWechsel(p,b,k.amt);news(`Bieterwettstreit verloren: ${p.n} wechselt für ${fmt(k.amt)} ${mitVerein('zu',b.name)}.`,'bad');});}
@@ -125,12 +125,14 @@ function kaufRunde(p,fee){const T=RTR,v=verhandlung(p),F=forderung(p),sch=schmer
   if(stammGeschuetzt(p)){v.pause=S.tag+T.pause;return{text:stammText(p)};} /* K35l W5l7: zu keinem Preis, die Verhandlung endet sofort */
   if(v.r===0&&bezLehntAb(p.team)){v.pause=S.tag+T.pause;return{text:`${wer} will mit dir nicht über ${p.n} reden (Beziehung ${bezZahl(bezWirk(p.team))}). Frühestens am ${datumKurz(v.pause)} wieder.`};}
   if(fee>=F)return{ok:true,preis:fee};
-  v.r++;let txt='';if(fee<F*T.spott){v.g--;txt=`${wer} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}
-  if(v.g<=0||v.r>=T.runden.kauf){v.pause=S.tag+T.pause;v.f=null;delete v.fAlt;v.r=0;v.g=T.geduld;return{text:txt+`${wer} bricht die Verhandlung ab. Frühestens am ${datumKurz(v.pause)} wieder.`};}
+  v.r++;let txt='',stur=0;if(fee<F*T.spott){v.g--;txt=`${wer} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}
+  else if(v.letzt!=null&&fee<=v.letzt){v.g--;stur=1;txt='Sie bieten nicht mehr als beim letzten Mal. ';} /* wer sich nicht bewegt, kostet Geduld (K35l W5l8) */
+  v.letzt=fee;
+  if(v.g<=0||v.r>=T.runden.kauf){v.pause=S.tag+T.pause;v.f=null;delete v.fAlt;v.r=0;v.g=T.geduld;delete v.letzt;return{text:txt+`${wer} bricht die Verhandlung ab. Frühestens am ${datumKurz(v.pause)} wieder.`};}
   let f=Math.max(sch,rundeAb((F+fee)/2));
   if(fee>=F*T.anstaendig&&S.tag-v.druck>=T.preisdruck.tage){f=Math.max(sch,rundeAb(f*(1-T.preisdruck.prozent)));v.druck=S.tag;}
   const nl=nachlassFaktor(v)<1;if(!nl)delete v.fAlt;else if(!v.fNl&&gegenGilt(v))v.fAlt={f:v.f,my:v.fMy}; /* Prüfung FC5: das ältere Gegenangebot ohne Nachlass merken */
-  f=Math.min(f,F);v.f=f;v.fMy=S.my;v.fNl=nl?1:0;return{text:txt+`${wer}: Gegenangebot ${fmt(f)} (Runde ${v.r} von ${T.runden.kauf}).`,gegen:f};} /* nie über der eigenen Forderung, auch wenn die Schmerzgrenze nach einem Nachlass gestiegen ist (Prüfung EF1) */
+  f=Math.min(f,F);v.f=f;v.fMy=S.my;v.fNl=nl?1:0;return{text:txt+`${wer}: Gegenangebot ${fmt(f)} (Runde ${v.r} von ${T.runden.kauf}).`,gegen:f,stur};} /* nie über der eigenen Forderung, auch wenn die Schmerzgrenze nach einem Nachlass gestiegen ist (Prüfung EF1) */
 
 // ---------- Angebote für deine Spieler (K19 §5.4) und deine Gegenforderung (§4.2) ----------
 // Gebot eines Bieters: 85–100 % seines Vereinswerts, höchstens die Forderung der Transferliste. Obergrenze = sein Vereinswert.
@@ -172,6 +174,14 @@ function weiterverkaufPruefen(p,fee,von,nach){const w=p&&p.wvb;if(!w||!(fee>0)||
   else if(S.teams[w.tid])S.teams[w.tid].cash+=x;}
 // Bindet eine bestehende Klausel deinen Verein? Nur dann gibt es keine neue (Prüfung EB8). Eine fremde Klausel endet beim Verkauf ohnehin ohne Zahlung, alte ohne von zählen mit.
 const wvbBindet=p=>!!p.wvb&&(p.wvb.von==null||p.wvb.von===S.my);
+// Weiterverkaufsbeteiligung beim Kauf (K35l W5l8; popolupo, 14.12.2026, vorläufig): umgekehrt wie beim Verkauf. Der deutsche Verkäufer bekommt anteil der Ablöse, wenn du
+// ihn weiterverkaufst (p.wvb = {tid: Verkäufer, anteil, von: dein Verein}, gezahlt über statTransfer und weiterverkaufPruefen), und rechnet sie jetzt mit
+// bewertung × anteil × Ablöse an. Nicht, wenn schon eine Klausel am Spieler hängt; nicht im Ausland.
+const wvKaufMoeglich=(p,aus)=>!aus&&!!p&&!p.wvb;
+const wvKaufWert=(fee,wv)=>wv?Math.round(fee*RTR.weiterverkauf.bewertung*RTR.weiterverkauf.anteil/RM.runden)*RM.runden:0;
+function wvAusFormular(p,aus){const e=typeof document!=='undefined'&&document.getElementById&&document.getElementById('wv');return !!(e&&e.checked)&&wvKaufMoeglich(p,aus);}
+function wvKaufVereinbaren(p,tid){if(!p||p.wvb)return;p.wvb={tid,anteil:RTR.weiterverkauf.anteil,von:S.my};
+  news(`Weiterverkaufsbeteiligung: ${tn(tid)} bekommt ${Math.round(RTR.weiterverkauf.anteil*100)} % der Ablöse, wenn du ${p.n} verkaufst.`,'');}
 // wv: mit Weiterverkaufsbeteiligung (nur an deutsche Vereine). Der Käufer zahlt dafür bewertung × anteil weniger (K19 §5.2).
 function verkaufAbschluss(o,wv){const p=o&&PIX.get(o.pid);if(!p||p.team!==S.my||p.wech)return;if((p.ww||0)>=3)beraterBeziehung(p,RBE.beziehung.wunschVerkauf); // einen wechselwilligen Mandanten ziehen lassen (K22)
   if(o.tid<AV0&&kiTransferSperre(S.teams[o.tid])){S.offers=S.offers.filter(x=>x!==o);news(`${S.teams[o.tid].name} hat eine Transfersperre und zieht das Angebot zurück.`,'bad');return;} // Lizenzsperre (K23g, Prüfung DF2)
