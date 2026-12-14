@@ -147,7 +147,7 @@ function buildWorld(seed){const W=RW;
   const sp=spielplanFuer(S.season);S.fx=sp.fx;S.plan.zeit=sp.zeit;initCup();
   mitStrom(strom('profil'),()=>S.teams.forEach(t=>{t.stil=profilStil();})); // Lieblingsstil jedes Vereins (K06 §7, bis K31)
   mitStrom(strom('vereinsprofil'),profileAufbau); // zweites Vereinsprofil (K31 §3.2, U11b), eigener Strom
-  S.teams.forEach(t=>{t.urlaubFertig=true;});S.pl.forEach(p=>{p.koVor=p.ko;if(p.team>=0&&p.de==null&&deutschVon(p)<100)p.de=deutschVon(p);}); /* Deutsch der Startkader schon jetzt (Prüfung FL4), ohne Zufall */
+  S.teams.forEach(t=>{t.urlaubFertig=true;});S.auftaktNeu=1; /* kennt auftaktAm, auftaktUmstellen lässt es in Ruhe (Prüfung JV1) */S.pl.forEach(p=>{p.koVor=p.ko;if(p.team>=0&&p.de==null&&deutschVon(p)<100)p.de=deutschVon(p);}); /* Deutsch der Startkader schon jetzt (Prüfung FL4), ohne Zufall */
   mitStrom(strom('stab'),stabAufbau);mitStrom(strom('scouts'),scoutsAufbau);mitStrom(strom('jugendstab'),jugendStabAufbau);kabineStart();mitStrom(strom('ausland'),auslandAufbau); // Auslandspool zuletzt und mit eigenem Strom (K32 §3.1)
   europaAnlegen(null); // Europapokal mit den echten Startern 2026/27 (K37, U19a), eigener Strom
   tvSaison(); // TV-Gelder der ersten Saison (K23c), ohne Zufall

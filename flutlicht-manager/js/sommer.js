@@ -11,9 +11,13 @@ function auftaktIst(t){if(t&&t.auftaktAm&&t.auftaktAm.s===S.season)return t.auft
 // Tag (dieser Saison), an dem der laufende Urlaub endet. Absolut gemerkt, gilt also auch vor sommerTag des Tages (Prüfung JU2); alte Stände rechnen ab heute
 const urlaubEndeTag=t=>t&&t.urlaub>0?(t.urlaubEnde!=null?t.urlaubEnde-absTag(0):S.tag+t.urlaub):null;
 // Spielstände von vor Prüfung JS kennen auftaktAm nicht: einmal beim Laden nachtragen, still (Prüfung JU1, JU3, JU4).
-// Urlaub fertig nach dem Termin ohne angesetzten Saisonend-Urlaub hing fest (JS1); sonst war der Auftakt schon.
-function auftaktUmstellen(){if(!S||!S.teams||S.phase!=='play')return;S.teams.forEach(t=>{if(t.auftaktAm||!aktiv(t)||t.urlaub>0||t.urlaubAb!=null)return;const a=auftaktTag(t);
-  if(t.urlaubFertig){if(S.tag>=a)sommerAuftakt(t,a);}else sommerAuftakt(t,S.tag>=a?a:S.tag-1);});}
+// Nur ohne Marke S.auftaktNeu (neue Spiele und umgestellte Stände haben sie), sonst träfe es auch die erste Saison eines neuen Spiels (Prüfung JV1).
+// Hing ein Verein fest (Urlaub fertig nach dem Termin, im Sommer ohne angesetzten Urlaub; JS1), kommt der Auftakt still; der Saisonend-Urlaub kann dann beginnen (JV3).
+// War der Auftakt schon, wird er eingetragen, vor einem später verlegten Termin auf Tag 0 (JV4). Ein offener Saisonend-Urlaub (urlaubAb ohne „fertig“) bleibt (JV2).
+function auftaktUmstellen(){if(!S||!S.teams||S.auftaktNeu)return;const p=S.phase==='play';
+  S.teams.forEach(t=>{if(t.auftaktAm||!aktiv(t)||t.urlaub>0||(t.urlaubAb!=null&&!t.urlaubFertig))return;const a=auftaktTag(t);
+    if(t.urlaubFertig){if(p?S.tag>=a:t.urlaubAb==null)sommerAuftakt(t,a);}else if(p)sommerAuftakt(t,S.tag>=a?a:0);});
+  S.auftaktNeu=1;}
 // Urlaubswahl deines Vereins (Wochen) mit Vorschlag des Co-Trainers nach der Saisonbelastung der Stammspieler
 const urlaubWochen=t=>t&&t.id===S.my&&S.sommer&&S.sommer.urlaub&&!autoB('sommer')?S.sommer.urlaub:RSO.urlaubStandard;
 function urlaubVorschlag(tid){const sq=squad(tid).sort((a,b)=>(b.sb||0)-(a.sb||0)).slice(0,14),m=sq.length?sq.reduce((a,p)=>a+(p.sb||0),0)/sq.length:0;

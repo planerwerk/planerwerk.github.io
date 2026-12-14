@@ -4768,4 +4768,23 @@ Ohne Befund blieben:
 | JU5 | Niedrig: Der Test in `tests/sommer.js` war zu großzügig. | ✅ behoben: Neue Prüfung für 2026 („früher“ ergibt Tag 1). Halt „Trainingsauftakt“ nur am tatsächlichen Tag. Verlegt an Tag 3, Plan danach Tag 11. Neue Prüfung für die Umstellung beim Laden. |
 | JU6 | Kleinigkeit: Die Knöpfe ignorierten einen laufenden Urlaub. Bei Automatik war der eigene Versatz markiert. | ✅ behoben: Das Datum berücksichtigt das Urlaubsende, bei Automatik ist „Standard“ markiert. |
 | JU7 | Kleinigkeit, älter: Wird der Auftakt auf einen schon vergangenen Tag verlegt, zeigen die Anzeigen den vergangenen Tag; der Auftakt kommt am nächsten Tag. | offen, bewusst: Ein Versuch („kommt morgen“) machte `tests/testspiele.js` (4) und `tests/erinnerungen.js` (1) rot. Diese Tests setzen den Tag direkt ohne Auftakt. |
+## JV. Prüfung von 38be7c0 und 8507a12 (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- die Ladereihenfolge: `auftaktUmstellen` liest nur Felder aus dem Stand und läuft auf allen Ladewegen, beliebig oft ohne weitere Wirkung;
+- aktuelle Stände in späteren Saisons und in den Phasen „end“ und „sommer“;
+- `urlaubEnde` beim Urlaubsbeginn, in `setUrlaub` und über den Saisonwechsel (absolut, braucht keine Verschiebung);
+- das Speichern: Der ganze Stand geht durch `JSON.stringify`, es gibt keine Feldliste, also werden `urlaubEnde` und `auftaktAm` mitgespeichert;
+- der Leistungstest bei neuem Spiel, Jobwechsel und Laden am Auftakttag;
+- die Ersatzfunktionen im Test laufen in eigenem Kontext;
+- 38be7c0.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JV1 | Mittel: `auftaktUmstellen` traf auch aktuelle Stände in der ersten Saison eines neuen Spiels. Wurde dort der Auftakt vor dem ersten Termin auf heute oder früher verlegt und dann neu geladen, kam er still: ohne Meldung, ohne Halt, ohne Leistungstest. Ohne Neuladen war er laut, also derselbe Spielverlauf mit und ohne Laden verschieden. | ✅ behoben: Neue Marke `S.auftaktNeu`, gesetzt von `buildWorld` und von der Umstellung selbst. Umgestellt werden nur Stände ohne Marke. |
+| JV2 | Niedrig: Ein Urlaub über den 1. Juli hinterlässt ein altes `urlaubAb`. Ein alter, festhängender Verein mit diesem Wert wurde übersprungen. | ✅ behoben: Übersprungen wird nur ein offener Saisonend-Urlaub (`urlaubAb` ohne „fertig“). |
+| JV3 | Niedrig: Alte Stände, die in Saisonbilanz oder Sommerpause geladen wurden, behielten den festhängenden Verein: kein Urlaub, Saisonbelastung nicht abgebaut. | ✅ behoben: Auch dort wird umgestellt (fertig ohne angesetzten Urlaub). Der Saisonend-Urlaub kann dann beginnen. |
+| JV4 | Kleinigkeit: Ein Auftakt, der vor einem später verlegten Termin schon war, wurde auf gestern gesetzt. Die automatischen Testspiele zählten frühere Testspiele dann nicht mit. | ✅ behoben: Tag 0 |
+| JV5 | Niedrig: Der Test setzte `urlaubEnde` von Hand, das Merken in `sommerTag` und `setUrlaub` war ungeprüft. | ✅ behoben: Neue Prüfung; rot, wenn `sommerTag` es nicht setzt. |
+| JV6 | Kleinigkeit: Die Prüfung der Umstellung war schwach, unter anderem fehlte „aktueller Stand bleibt unberührt“. | ✅ behoben: Die Prüfung umfasst jetzt einen Stand mit Marke; rot, wenn die Marke nicht beachtet wird. |
 

@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JV: Umstellung nur für alte Stände (Marke `S.auftaktNeu`) (15.12. früh):**
+    - JV1 bis JV6 sind behoben (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - `tests/sommer.js` hat 12 grüne Prüfungen. Die beiden neuen sind rot, wenn die Marke nicht beachtet wird oder `sommerTag` das Urlaubsende nicht merkt.
+    - Grün: `welt` (57); `spielstand` 17 grün, 1 rot (bekannte Grenze der Hülle beim gepackten Speichern); Seitentests `saison-weiter`, `speichern` und `seed`.
+    - Fuzz Schalke, Paderborn, Kaiserslautern über fünf Saisons bis 2031 (Versatz 27000, mit Sommerplan) fehlerfrei auf dem Stand JU.
+    - Bildschirmfotos der Sommerkarte bei 1024×576: im Training passen zwei Knöpfe je Zeile, in der Saisonbilanz alle sechs in eine Zeile. Die Daten beziehen sich auf die nächste Saison.
   - **Prüfung JU: alte Spielstände beim Laden umstellen, Urlaubsende absolut (14.12. nachts):**
     - JU1 bis JU6 sind behoben, JU7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - Neu: `auftaktUmstellen()` auf den drei Ladewegen, `t.urlaubEnde` und `urlaubEndeTag(t)`.

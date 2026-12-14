@@ -32,7 +32,7 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
 // kein zweiter Auftakt, ein Leistungstest am Tag nach dem tatsächlichen Auftakt (vorher auch einer mitten im Urlaub).
 // Prüfung JU1, JU3: Ein Stand ohne auftaktAm (von vor JS) wird beim Laden still umgestellt; ein festhängender Verein bekommt seinen Auftakt nachgetragen.
 {const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREIN;S.mgr='T';F.setTarget();F.sponsOffers();F.sponsorWaehlen(0);S.lineup=F.bestXI(VEREIN,W.ev('myT()').form);
-  S.sommer=Object.assign({},S.sommer,{versatz:-7});let k=0,gesetzt=null,da=null,alt=null,verlegt=null,am26=null;const halte=[];
+  S.sommer=Object.assign({},S.sommer,{versatz:-7});let k=0,gesetzt=null,da=null,alt=null,verlegt=null,am26=null,ue=null;const halte=[];
   while(k<3000&&!(S.season===2027&&S.tag>=20)){k++;
     if(S.season===2027&&da==null){da=S.offers.includes(gesetzt);alt=S.offers.filter(o=>!(o.bis>=S.tag)).length;
       const M=S.teams[VEREIN];M.urlaub=3;M.urlaubGesamt=3;M.urlaubFertig=false;M.urlaubEnde=W.ev('absTag(0)')+3;W.ev('globalThis.__auft=[];globalThis.__lt=[]');
@@ -40,6 +40,8 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
       W.ev('leistungstest=(o=>function(){__lt.push(S.tag);return o.apply(this,arguments);})(leistungstest)');}
     if(S.season===2027&&verlegt==null&&S.teams[VEREIN].auftaktAm&&S.teams[VEREIN].auftaktAm.s===2027){S.sommer=Object.assign({},S.sommer,{versatz:7});verlegt=S.tag;}
     if(S.season===2026&&!am26&&S.tag>=6)am26=Object.assign({},S.teams[VEREIN].auftaktAm);
+    if(S.season===2026&&!ue&&S.teams[VEREIN].urlaub>0){const M=S.teams[VEREIN],ende=()=>M.urlaubEnde!=null&&M.urlaubEnde-W.ev('absTag(0)')===S.tag+M.urlaub; /* Urlaubsende aus sommerTag, dann aus setUrlaub (Prüfung JU2, JV5) */
+      const a1=ende(),w=W.ev('urlaubWochen')(M)===3?2:3;W.ev('setUrlaub')(w);ue={a1,a2:ende(),rest:M.urlaub};}
     if(S.phase==='end'){F.sommerpause();continue;}
     const L=W.ev('tageDerSaison()')-1;
     if(S.phase==='sommer'&&!gesetzt&&S.tag>=L-40&&S.tag<L){const p=S.pl.find(x=>x.team===VEREIN&&!x.wech&&!x.leihe&&x.ct>1),t=S.teams.find(x=>x.id!==VEREIN&&W.ev('aktiv')(x));
@@ -53,9 +55,12 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
   const ha=halte.filter(h=>h[1]==='Trainingsauftakt').map(h=>h[0]),plan=W.ev('auftaktTag')(T);
   pruef(au.length===1&&au[0]===3&&lts.length===1&&lts[0]===4&&verlegt===3&&plan===11&&ha.join()==='3','Auftakt nach Urlaub über den Termin: einmal, auch nach dem Verlegen; ein Leistungstest am Tag danach, Halt nur am tatsächlichen Tag (Prüfung JT1, JT2, JU5)',`Auftakt an Tagen [${au}], verlegt am Tag ${verlegt} (Plan danach Tag ${plan}), Leistungstest an Tagen [${lts}], Halt „Trainingsauftakt“ an Tagen [${ha}]`);
   // Alter Stand: auftaktAm fehlt überall, der eigene Verein hängt fest (Urlaub fertig, kein Saisonend-Urlaub angesetzt)
-  S.teams.forEach(x=>{delete x.auftaktAm;});T.urlaubFertig=true;T.urlaubAb=null;const n0=S.news.length,n0t=JSON.stringify(S.news[0]||null);F.auftaktUmstellen();
+  pruef(ue&&ue.a1&&ue.a2,'Urlaubsende wird beim Urlaubsbeginn und beim Ändern der Urlaubslänge gemerkt (Prüfung JU2, JV5)',JSON.stringify(ue));
+  S.teams.forEach(x=>{delete x.auftaktAm;});T.urlaubFertig=true;T.urlaubAb=null;const n0=S.news.length,n0t=JSON.stringify(S.news[0]||null);
+  F.auftaktUmstellen();const neuRuhe=T.urlaubFertig&&!T.auftaktAm; /* Stand mit Marke (neues Spiel): unberührt (Prüfung JV1) */
+  delete S.auftaktNeu;F.auftaktUmstellen();
   const andere=S.teams.filter(x=>x.id!==VEREIN&&W.ev('aktiv')(x)&&!x.urlaubFertig&&!(x.urlaub>0)),still=S.news.length===n0&&JSON.stringify(S.news[0]||null)===n0t;
-  pruef(!T.urlaubFertig&&T.auftaktAm&&T.auftaktAm.s===2027&&andere.length>0&&andere.every(x=>x.auftaktAm&&x.auftaktAm.s===2027)&&still&&!W.ev('imUrlaub()'),'Alter Stand beim Laden: festhängender Auftakt still nachgetragen, die anderen Vereine bekommen ihren Auftakt eingetragen (Prüfung JU1, JU3)',`eigener ${JSON.stringify(T.auftaktAm)}, Urlaub fertig ${T.urlaubFertig}, andere ${andere.length} alle eingetragen ${andere.every(x=>x.auftaktAm)}, ohne Meldung ${still}`);}
+  pruef(!T.urlaubFertig&&T.auftaktAm&&T.auftaktAm.s===2027&&andere.length>0&&andere.every(x=>x.auftaktAm&&x.auftaktAm.s===2027)&&still&&neuRuhe&&S.auftaktNeu===1,'Alter Stand beim Laden: festhängender Auftakt still nachgetragen, die anderen Vereine bekommen ihren Auftakt eingetragen; ein Stand mit Marke bleibt unberührt (Prüfung JU1, JU3, JV1)',`eigener ${JSON.stringify(T.auftaktAm)}, Urlaub fertig ${T.urlaubFertig}, andere ${andere.length} alle eingetragen ${andere.every(x=>x.auftaktAm)}, ohne Meldung ${still}, mit Marke unberührt ${neuRuhe}, Marke danach ${S.auftaktNeu}`);}
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
