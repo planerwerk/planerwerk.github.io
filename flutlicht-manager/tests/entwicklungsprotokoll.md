@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JU: alte Spielstände beim Laden umstellen, Urlaubsende absolut (14.12. nachts):**
+    - JU1 bis JU6 sind behoben, JU7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - Neu: `auftaktUmstellen()` auf den drei Ladewegen, `t.urlaubEnde` und `urlaubEndeTag(t)`.
+    - Neue Prüfung „Alter Stand beim Laden“ in `tests/sommer.js`: rot, wenn die Umstellung abgeschaltet ist.
+    - Ein Rückschritt ist vor dem Commit aufgefallen und wurde zurückgenommen: Die Regel „Auftakt nach dem Termin kommt morgen“ (JU7) machte `testspiele` und `erinnerungen` rot.
+    - Der breite Durchlauf fand dazu einen Rückschritt aus JS: In `taeglichLauf` stand ein Kommentar zwischen `finanzenTag(d);` und `tvRatenTag(d)`, `tests/finanzen.js` prüft diese Reihenfolge im Quelltext (behoben in 38be7c0).
+    - Grün in der Hülle: `sommer` (11), `testspiele` (21), `erinnerungen` (6), `training` (21), `vorbereitung` (7), `ansichten-rauch` (188 Prüfungen).
+    - Ebenfalls grün im breiten Durchlauf: `berater`, `beziehungen`, `disziplin`, `europapokal`, `fans`, `finanzen` (29), `geruechte`, `jugend`, `karriereende`, `leihe`, `marketing`, `medizin`, `scouting`, `stab`, `stadion`, `statistik`, `transfers` (39), `vertraege`, `vorstand` (33), `wechselliste`, `welt` (57), `zweite` (30), `live` (16).
+    - Seitentests `saison-weiter`, `speichern` und `seed` grün.
+    - Fuzz Freiburg, Wolfsburg, Cottbus, Düsseldorf bis 2030 (Versatz 21000, mit Sommerplan) fehlerfrei auf dem Stand JT.
   - **Prüfung JT: Trainingsauftakt einmal je Saison, Anzeigen am tatsächlichen Tag (14.12. nachts):**
     - JT1 bis JT7 sind behoben (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - Neue Hilfsfunktion `auftaktIst(t)`, Knöpfe der Sommerkarte mit Datum.

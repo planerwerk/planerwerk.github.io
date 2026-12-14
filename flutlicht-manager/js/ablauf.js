@@ -81,9 +81,8 @@ function taeglichLauf(d){const T=RT;praegungTag(d);wechselTag(d);konkurrenzTag(d
   const ab=S.phase==='play'?spielAbstand(d):new Map(),status=new Map();
   S.teams.forEach(t=>{if(!aktiv(t))return;sommerTag(t,ab.get(t.id),d);const st=sommerStatus(t);status.set(t.id,st);
     const a=auftaktTag(t),schon=!!(t.auftaktAm&&t.auftaktAm.s===S.season); /* einmal je Saison, auch wenn der Termin danach noch verlegt wird (Prüfung JT1) */
-    if(S.phase==='play'&&!schon&&d>a+RSO.auftaktSpaetMax&&d<S.plan.ende-RSO.endphase&&t.urlaubFertig&&!(t.urlaub>0)){sommerAuftakt(t,a);status.set(t.id,'');} /* Stand von vor Prüfung JS ohne Auftakt: still nachholen (Prüfung JT3) */
-    else if(S.phase==='play'&&!schon&&(d===a||(d>a&&d<S.plan.ende-RSO.endphase&&t.urlaubFertig))&&st!=='urlaub'){sommerAuftakt(t,d); /* auch nach dem Termin, wenn der Urlaub darüber lief (Prüfung JS1) */status.set(t.id,'');if(t.id===S.my){news('Trainingsauftakt: Die Mannschaft ist zurück. Morgen ist Leistungstest.');neuzugaengeAuftakt();}} /* Neuzugänge mit Integration (K12a §8, K07h) */
-    if(S.phase==='play'&&t.id===S.my){const am=t.auftaktAm,von=am&&am.s===S.season?am.d:am==null&&!t.urlaubFertig&&!(t.urlaub>0)?a:null;if(von!=null&&d===von+RSO.leistungstest.tag)leistungstest();} /* nur nach dem tatsächlichen Auftakt, alte Stände ohne auftaktAm wie geplant (Prüfung JT2) */
+    if(S.phase==='play'&&!schon&&(d===a||(d>a&&d<S.plan.ende-RSO.endphase&&t.urlaubFertig))&&st!=='urlaub'){sommerAuftakt(t,d); /* auch nach dem Termin, wenn der Urlaub darüber lief (Prüfung JS1) */status.set(t.id,'');if(t.id===S.my){news('Trainingsauftakt: Die Mannschaft ist zurück. Morgen ist Leistungstest.');neuzugaengeAuftakt();}} /* Neuzugänge mit Integration (K12a §8, K07h) */
+    if(S.phase==='play'&&t.id===S.my){const am=t.auftaktAm;if(am&&am.s===S.season&&d===am.d+RSO.leistungstest.tag)leistungstest();} /* nur nach dem tatsächlichen Auftakt (Prüfung JT2); alte Stände trägt auftaktUmstellen nach (JU1) */
     if(!status.get(t.id))trainingVerein(t,ab.get(t.id),d);});
   // Je Spieler ein eigener Strom für das Training des Tages (Verletzung im Training, K02 §3.1, T29.4): Vorher würfelten alle Spieler nacheinander aus dem Tagesstrom,
   // ein Unterschied bei einem Verein verschob die Würfe aller Spieler dahinter (lizenz Nr. 5a, Gleichschritt).

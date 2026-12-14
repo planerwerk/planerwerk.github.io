@@ -152,7 +152,7 @@ try{REGELN.spielstand.alteSchluessel.forEach(k=>localStorage.removeItem(k));}cat
 themaAnwenden(themaLesen()); // Darstellung je Gerät (K35b §13.3, W5b), vor dem ersten Zeichnen
 function loadLocal(){let fertig=false;
   try{const s=speicherLesen(REGELN.spielstand.schluessel);if(!s)return;const d=JSON.parse(s);spielstandHeben(d);const f=spielstandFehler(d,'auto');if(f){toast(f);return;} /* Prüfung JJ3: eigene Meldung für neuere Stände */
-    S=d;standGewechselt();delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();erinnerungenUmstellen();experimenteAnwenden();fertig=true;}
+    S=d;standGewechselt();delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();erinnerungenUmstellen();auftaktUmstellen();experimenteAnwenden();fertig=true;}
   // Prüfung JJ2, JK1: Scheitert der Aufbau, bleibt kein halber Stand in S (ein späteres save() hätte den automatischen Stand damit überschrieben)
   catch(e){S=null;STAB_IX=null;PIX=new Map();try{closeOv();renderStart();}catch(e2){}toast('Spielstand konnte nicht geladen werden.');return;}
   if(!fertig)return;
@@ -188,5 +188,5 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
 window.FM={get S(){return S;},buildWorld,weiter,sommerpause,tagesSpiele,meinSpiel,heuteMeinSpiel,seasonEnd,newSeason,takeJob,render,V,tab,table};
 // Start, mit Erhalt des Spielstands bei Live-Updates
 try{window.claude?.hot?.snapshot?.(()=>({S,TAB}));}catch(e){}
-function start(d){if(d&&d.S)spielstandHeben(d.S);if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;standGewechselt();TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();erinnerungenUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();else if(S&&S.tour&&typeof tourNachLaden==='function')tourNachLaden();else if(!S&&typeof introZeigen==='function')introZeigen();} /* Intro-Video vor dem Startbildschirm (W5d1, N45) */
+function start(d){if(d&&d.S)spielstandHeben(d.S);if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;standGewechselt();TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();erinnerungenUmstellen();auftaktUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();else if(S&&S.tour&&typeof tourNachLaden==='function')tourNachLaden();else if(!S&&typeof introZeigen==='function')introZeigen();} /* Intro-Video vor dem Startbildschirm (W5d1, N45) */
 try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}catch(e){start({});}
