@@ -954,8 +954,8 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .pk-akte,.pk-teil{display:grid;gap:14px;min-width:0;align-content:start}
 .pk-teil[hidden]{display:none}
 .pk-akte>.pk-teile{margin:0}
-.pk-handlung,.pk-hl,.pk-hr,.pk-ab,.pk-vt{display:grid;gap:14px;min-width:0;align-content:start}
-.pk-ab,.pk-vt{gap:10px}.pk-vt>h3:first-child,.pk-vt>.erkl-kopf:first-child h3{margin-top:0} /* Angebot: Ablöse und Vertrag je ein Block (Prüfung JY3) */
+.pk-handlung,.pk-hl,.pk-hr,.pk-ab,.pk-vt,.pk-det,.pk-end,.vt-detail{display:grid;gap:14px;min-width:0;align-content:start}
+.pk-ab,.pk-vt,.pk-det,.pk-end,.vt-detail{gap:10px}.kd-karte .vt-detail{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:6px}.kd-karte .vt-detail>p{grid-column:1/-1}.pk-vt>h3:first-child,.pk-vt>.erkl-kopf:first-child h3{margin-top:0} /* Angebot: Ablöse und Vertrag je ein Block (Prüfung JY3) */
 @media (min-width:1001px){
   .ovb:has(> .pk-fenster){display:grid;columns:auto}
   .ovb:has(> .pk-fenster)>.pkopf{margin-bottom:0}
@@ -963,7 +963,14 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
   .pk-fenster.ohne{grid-template-columns:minmax(0,1fr)}
   .pk-fenster.ohne .pk-teil{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
   .pk-handlung.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-  .pk-handlung>.pk-angebot>.form.pk-zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;align-items:start}}
+  .pk-handlung>.pk-angebot>.form.pk-zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"vt end";column-gap:22px;align-items:start}
+  .pk-handlung>.pk-angebot>.form.pk-zwei:is(.mit-ab,.mit-det){grid-template-rows:auto 1fr}
+  .pk-handlung>.pk-angebot>.form.pk-zwei.mit-ab{grid-template-areas:"ab vt" "ab end"}
+  .pk-handlung>.pk-angebot>.form.pk-zwei.mit-det{grid-template-areas:"vt det" "end det"}
+  .pk-handlung>.pk-angebot>.form.pk-zwei.mit-ab.mit-det{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);column-gap:14px;grid-template-areas:"ab vt det" "ab end det"}
+  .pk-fenster:has(.form.pk-zwei.mit-ab.mit-det){grid-template-columns:minmax(0,1fr) minmax(0,3fr)} /* drei Spalten im Angebot: die Akte rückt zusammen (Prüfung JZ1) */
+  .pk-angebot .form.pk-zwei .wahl-zahl{display:flex;flex-wrap:wrap}.pk-angebot .form.pk-zwei .wahl-zahl>input{flex:1 1 0;min-width:0;width:auto}.pk-angebot .form.pk-zwei .wahl-zahl>.wahl-vs{flex-basis:100%}
+  .form.pk-zwei>.pk-ab{grid-area:ab}.form.pk-zwei>.pk-vt{grid-area:vt}.form.pk-zwei>.pk-det{grid-area:det}.form.pk-zwei>.pk-end{grid-area:end}} /* Ablöse, Vertrag, Prämien, Abschluss (Prüfung JY3, JZ1) */
 .pk-stat th,.pk-stat td{padding-left:5px;padding-right:5px}.pk-stat td:nth-child(2){max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovb .pk-stat{font-size:13px}.ovb .pk-stat th{letter-spacing:0}.ovb .pk-stat th,.ovb .pk-stat td{padding-left:4px;padding-right:4px}.ovb .pk-stat td:nth-child(2){max-width:7.5em} /* alle Spalten samt Pokal in der schmalen Spalte (10.12.2026) */
 @media (max-width:1199px){.ovb .pk-stat th,.ovb .pk-stat td{padding-left:2px;padding-right:2px}.ovb .pk-stat td:nth-child(2){max-width:5.5em}}@media (max-width:1099px){.ovb .pk-stat{font-size:12px}}@media (max-width:1040px){.ovb .pk-stat td:nth-child(2){max-width:4.8em}} /* drei Spalten auch bei 115 %: Statistik ohne Querrollen */
 .pk-klapp>summary{cursor:pointer;font-weight:700;padding:6px 0}

@@ -4855,4 +4855,19 @@ Ohne Befund blieben:
 | JY8 | Niedrig: Bei Spielern aus dem Ausland landete das ⓘ zur Stärke an der Überschrift „Profil“ in einem verborgenen Teil. | ✅ behoben: Ein Teil der Akte ist die Grenze für `erklaerungenFalten`, ohne Überschrift steht das ⓘ an Ort und Stelle. |
 | JY9 | Kleinigkeit: Aufgeklapptes „Verleihen“ ließ den Vertrag in die andere Spalte springen. | ✅ behoben: Die Handlung hat feste Spalten, links Wechsel und Verleihen, rechts der Vertrag. |
 | JY10 | Kleinigkeit: Text „Die Saison geht zu Ende“ für einen Verein, der noch in die Relegation kommen kann. Das ist dasselbe Fenster wie JX4. | offen, bewusst |
+## JZ. Prüfung von 5bdc035 (Prüfung JY) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Die Blöcke im Angebot sind in allen Zweigen ausgeglichen (Vorvertrag, vereinbarte Ablöse, Ausland, vereinslos).
+- Das Angebot gibt es nur im Fenster. Keine Regel und kein Skript hängt an direkten Kindern von `.form`.
+- `openP(id, teil)`: Kein Aufruf gibt aus Versehen einen zweiten Wert mit, `PK_OV.next` bleibt nirgends stehen. Die Teile `stimmung` und `profil` gibt es auch in der Kader-Ansicht.
+- `auftaktIst` vor `darf()` wirft nicht. Ist der Bereich gesperrt, bleibt die Automatik unverändert.
+- `tagesText` wird nur mit dem heutigen Tag aufgerufen.
+- Der Halt in `erklaerungenFalten` greift nur bei Spielern aus dem Ausland.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JZ1 | Mittel: Mit „Prämien und Klauseln“ (bleibt für die Sitzung offen) wurde die Vertragsspalte etwa 810 px lang. Der vereinslose Spieler hatte nur noch eine Spalte, das Fenster rollte, „Verpflichten“ lag unter dem Rand. | ✅ behoben: Prämien und Klauseln sind ein eigener Block (`.vt-detail`), im Fenster eine eigene Spalte. Laufzeit und Knopf stehen im Abschluss-Block unter dem Vertrag. Beim fremden Spieler gibt es drei Spalten, die Akte rückt etwas zusammen, die Zahlenfelder im Angebot dürfen schrumpfen. Der vereinslose Spieler hat immer zwei Spalten. Gemessen bei 1280 × 860: fremder Spieler 801 px mit und ohne Prämien, vereinsloser Spieler 714 px. Neue Prüfungen in `tests/spielerfenster-seite.js`. |
+| JZ2 | Niedrig: Mit Automatik zeigt die Sommerkarte Standard, eine ältere Wahl („später“, andere Wochen) bleibt gespeichert. Der erste Klick (`darf()` schaltet die Automatik ab) ließ sie still wieder gelten: Der Auftakt rückte ohne Hinweis eine Woche nach hinten. Mit Testspiel dazwischen wurde sogar ein kürzerer Urlaub abgelehnt. | ✅ behoben: War die Automatik an, fallen ältere Wahlen weg (`sommerOhneAuto`). Es gilt, was die Karte zeigte. Die Prüfung in `tests/sommer.js` deckt beide Fälle ab und ist auf dem alten Stand rot. |
+| JZ3 | Niedrig, schon vorher da: Hinweise zur Ablöse landeten im ⓘ an „Vertrag mit ihm“ in der anderen Spalte. Betroffen waren „Das Transferfenster ist zu …“ und „Schlüsselspieler … unverkäuflich“. | ✅ behoben: Das geschlossene Transferfenster bleibt als Zeile sichtbar (`data-bleibt`). Andere Hinweise aus dem Ablöse-Block gehen an „Transferangebot“. Neue Prüfung mit einem Tag ohne offenes Fenster. |
 

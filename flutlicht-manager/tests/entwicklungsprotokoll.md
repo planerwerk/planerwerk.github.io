@@ -424,6 +424,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JZ: Prämien als eigene Spalte, Sommerwahl nach der Automatik (15.12.):**
+    - Angebot im Spielerfenster: Ablöse, Vertrag, Prämien und Abschluss sind eigene Blöcke. Mit Prämien hat der fremde Spieler drei Spalten (801 px statt rund 1080). Der vereinslose Spieler hat immer zwei.
+    - Mit Automatik gilt beim ersten Klick, was die Sommerkarte zeigte. Hinweise zur Ablöse bleiben links.
+    - Grün:
+      - `tests/spielerfenster-seite.js` mit Freiburg und Bayern. Neu: Prämien offen, vereinsloser Spieler, Leistungstabelle ganz, geschlossenes Fenster sichtbar, Hinweis „unverkäuflich“ nicht am Vertrag.
+      - `tests/sommer.js` mit 19 Prüfungen.
+      - Weitere Tests: `vertraege`, `training`, `ansichten-rauch`, `verhandlung`, `gesichter`, `layout`.
+    - Gegenprobe auf 5bdc035: Die neuen Prüfungen in beiden Tests sind rot (Spielerfenster: 7 Funde, alter Stand 1118 px mit Prämien).
+    - Noch offen: `seed`, `saison-weiter`, `texte` und `wege`. Der Lauf wurde wegen Speichermangel auf dem Rechner abgebrochen, er ist hier nicht gelaufen.
   - **Prüfung JY: Nacharbeit zu Spielerfenster und JX (15.12.):**
     - `openP(id, teil)`, Angebot in zwei Blöcken, feste Spalten in der Handlung. Die Sperre liest den Auftakt vor `darf()`. Tagestext und Trainingskopf zeigen den Laufplan.
     - Grün: `tests/spielerfenster-seite.js` mit Freiburg und Bayern (neu: Teil beim Öffnen, Rückweg aus dem Gespräch, Ablöse links, Vertrag rechts). `tests/sommer.js` mit 19 Prüfungen, die zu JY4 auf dem alten Stand rot.

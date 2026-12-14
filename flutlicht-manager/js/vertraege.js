@@ -142,10 +142,10 @@ function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT
   const sv=(vtVorschlag(F)/1e6).toFixed(2),hv=(hg/1e6).toFixed(2);
   return`<p data-bleibt>Forderung: etwa ${fmt(z[0])} bis ${fmt(z[1])} pro Jahr</p><p class="dim">Prämien, Handgeld und Klauseln zählen mit. Junge wollen eher kurze, Ältere lange Laufzeiten.</p>
     ${feld('vt_sal','Gehalt (Mio € pro Jahr)',sv,'0.01',sv,spanneUm(+sv,0.5,2))}${feld('vt_hg','Handgeld (Mio €, einmalig)',hv,'0.01',hv,+hv>0?spanneUm(+hv,0,3):spanneUm(+sv,0,1))}
-    ${det?`${feld('vt_a','Auflaufprämie (Tsd € je Spiel)',0,'1')}${feld('vt_p','Punktprämie (Tsd € je Punkt)',0,'1')}${feld('vt_t','Torprämie (Tsd € je Tor)',0,'1')}${p.pos==='TW'||p.pos==='AB'?feld('vt_z','Zu-Null-Prämie (Tsd € je Spiel)',0,'1'):''}
+    ${det?`<div class="vt-detail">${feld('vt_a','Auflaufprämie (Tsd € je Spiel)',0,'1')}${feld('vt_p','Punktprämie (Tsd € je Punkt)',0,'1')}${feld('vt_t','Torprämie (Tsd € je Tor)',0,'1')}${p.pos==='TW'||p.pos==='AB'?feld('vt_z','Zu-Null-Prämie (Tsd € je Spiel)',0,'1'):''}
       ${feld('vt_ak','Ausstiegsklausel (Mio €, leer = keine)','')}<label>Ligaklausel <select id="vt_lk">${RVT.ligaklausel.stufen.map(x=>`<option value="${x*100}">${x?`−${x*100} % Gehalt bei Abstieg`:'keine'}</option>`).join('')}</select></label>
       <label>Zielvorgabe <select id="vt_zv"><option value="">keine</option><option value="1"${p.zv&&p.team===S.my?' selected':''}>ab ${RVT.zielvorgabe.spiele} Pflichtspielen Gehalt +${Math.round(RVT.zielvorgabe.plus*100)} %</option></select></label>
-      <p class="dim">Prämien sieht er mit seinem Erwartungswert, Vorsichtige mit Abschlag. Eine Ausstiegsklausel nimmt ihm Gehalt ab, eine Ligaklausel kostet extra.</p>`
+      <p class="dim">Prämien sieht er mit seinem Erwartungswert, Vorsichtige mit Abschlag. Eine Ausstiegsklausel nimmt ihm Gehalt ab, eine Ligaklausel kostet extra.</p></div>` /* eigener Block: im Spielerfenster eine eigene Spalte (Prüfung JZ1) */
       :`<button onclick="vertragDetails(${p.id})"${lzAus('praemien')}>Prämien und Klauseln</button>${lzHinweis('praemien')}`}
     ${pr?`<p class="dim">Laufende Prämien: bei einer üblichen Saison etwa ${fmt(Math.round(pr.erw/1000)*1000)}, höchstens ${fmt(Math.round(pr.max/1000)*1000)}.</p>`:''}`;}
 // Zeile in der Spielerkarte: was im Vertrag steht

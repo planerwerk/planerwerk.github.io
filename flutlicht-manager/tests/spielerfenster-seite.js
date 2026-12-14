@@ -20,8 +20,8 @@ module.exports=async()=>{
     const sp=document.querySelector('#ov h3.pk-spalte');
     if(breit&&sp&&fee)pruef(sp.getBoundingClientRect().left>fee.getBoundingClientRect().right,'Vertrag mit ihm steht nicht rechts neben der Ablöse');
     { /* Prüfung JY3: Ablöse und Vertrag je ein Block, der Vertrag beginnt oben rechts, nichts aus der Ablöse rutscht nach rechts */
-      const ab=document.querySelector('#ov .pk-angebot .pk-ab'),vt=document.querySelector('#ov .pk-angebot .pk-vt'),wv=document.getElementById('tausch');
-      pruef(!!ab&&!!vt&&ab.contains(fee)&&(!wv||ab.contains(wv))&&vt.contains(yrs)&&vt.contains(sp),'Angebot nicht in Ablöse und Vertrag geteilt');
+      const ab=document.querySelector('#ov .pk-angebot .pk-ab'),vt=document.querySelector('#ov .pk-angebot .pk-vt'),en=document.querySelector('#ov .pk-angebot .pk-end'),wv=document.getElementById('tausch');
+      pruef(!!ab&&!!vt&&!!en&&ab.contains(fee)&&(!wv||ab.contains(wv))&&en.contains(yrs)&&vt.contains(sp),'Angebot nicht in Ablöse, Vertrag und Abschluss geteilt');
       if(breit&&ab&&vt)pruef(vt.getBoundingClientRect().left>ab.getBoundingClientRect().right&&Math.abs(vt.getBoundingClientRect().top-ab.getBoundingClientRect().top)<4,'Vertrag steht nicht oben rechts neben der Ablöse');}
     // 2. Akte
     const teile=[...document.querySelectorAll('#ov [data-pkov]')],an=teile.filter(x=>!x.hidden).map(x=>x.dataset.pkov);
@@ -57,5 +57,23 @@ module.exports=async()=>{
     openP(e.id);await w(20);pruef(!zu('ueber'),'Nach openP mit Teil beginnt das nächste Öffnen nicht beim Überblick');closeOv();
     gespraechDialog(e.id);await w(20);const zur=document.querySelector('#ov button.zurueck');
     if(zur){zur.click();await w(20);pruef(!zu('stimmung'),'Aus dem Gespräch zurück: Spielerkarte nicht bei der Stimmung');}else L.push('Gesprächsfenster ohne „Zurück zur Spielerkarte“ (Gespräch gesperrt?)');closeOv();
+    // 6. Angebot mit Prämien und Klauseln, Hinweise zur Ablöse (Prüfung JZ1, JZ3)
+    { /* Prüfung JZ1: „Prämien und Klauseln“ offen (bleibt für die Sitzung offen): eigene Spalte, das Fenster rollt nicht, auch beim vereinslosen Spieler; die Leistungstabelle bleibt ganz */
+      const fa=S.pl.filter(q=>q.team===-1&&!q.ret&&!istJugend(q)).sort((a,b)=>b.str-a.str)[0],vd=VT_DETAIL;VT_DETAIL=1;
+      for(const [nm,q] of [['fremder Spieler',f],['vereinsloser Spieler',fa]]){if(!q)continue;closeOv();openP(q.id);await w(30);
+        const det=document.querySelector('#ov .pk-angebot .pk-det'),vt=document.querySelector('#ov .pk-angebot .pk-vt'),ak=document.getElementById('vt_a'),k=[...document.querySelectorAll('#ov button.go')].find(b=>/Angebot abgeben|Vorvertrag|Verpflichten/.test(b.textContent));
+        L.push(`Mit Prämien und Klauseln, ${nm}: Fenster ${hoehe()} px`);
+        if(!frei('praemien')){L.push('Prämien gesperrt (Lernstufe), Prüfung übersprungen');break;}
+        pruef(!!det&&!!ak&&det.contains(ak)&&!!vt&&!vt.contains(ak),`Prämien und Klauseln ohne eigenen Block (${nm})`);
+        if(breit){pruef(hoehe()<=830,`Spielerfenster mit Prämien und Klauseln (${nm}) ${hoehe()} px hoch, erlaubt 830`);pruef(sicht(k),`Knopf nicht sichtbar mit Prämien und Klauseln (${nm})`);
+          if(det&&vt)pruef(det.getBoundingClientRect().left>vt.getBoundingClientRect().right&&Math.abs(det.getBoundingClientRect().top-vt.getBoundingClientRect().top)<4,`Prämien stehen nicht oben rechts neben dem Vertrag (${nm})`);
+          const tb=document.querySelector('#ov .pk-akte table');if(tb){const kr=tb.parentElement.getBoundingClientRect(),zr=[...tb.querySelectorAll('tr')].map(r=>r.lastElementChild).filter(Boolean).map(c=>c.getBoundingClientRect().right);pruef(zr.every(x=>x<=kr.right+1),`Leistungstabelle abgeschnitten mit Prämien (${nm}): ${Math.round(Math.max(...zr))} > ${Math.round(kr.right)}`);}}}
+      VT_DETAIL=vd;closeOv();openP(f.id);await w(30);}
+    { /* Prüfung JZ3: Hinweise zur Ablöse bleiben links; das geschlossene Transferfenster steht sichtbar da, nicht im ⓘ an „Vertrag mit ihm“ */
+      const tag0=S.tag;let d=S.tag;while(fensterOffen(d)&&d<S.tag+400)d++;S.tag=d; /* ein Tag mit geschlossenem Fenster, nur zum Zeigen */const u=S.pl.find(q=>unverkaeuflichKI(q)&&!stammGeschuetzt(q)&&!q.wech&&!q.leihe)||f;closeOv();openP(u.id);await w(30);
+      const ab=document.querySelector('#ov .pk-ab'),sp2=document.querySelector('#ov h3.pk-spalte'),ip=sp2&&sp2.closest('.erkl-kopf')?sp2.closest('.erkl-kopf').querySelector('.erkl-i'):sp2&&sp2.nextElementSibling;
+      L.push(`Hinweise zur Ablöse: ${u.n}${u!==f?' (unverkäuflich)':''}`);pruef(!!ab&&/Einigungen gelten ab/.test(ab.textContent),'Geschlossenes Transferfenster nicht sichtbar bei der Ablöse');
+      pruef(!ip||!/Transferfenster|Schlüsselspieler/.test(ip.getAttribute('data-tip')||''),'Hinweis zur Ablöse im ⓘ an „Vertrag mit ihm“: '+(ip&&ip.getAttribute('data-tip')||'').slice(0,80));
+      S.tag=tag0;closeOv();}
   }finally{for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();}
   return{log:L,probleme:P};};

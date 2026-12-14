@@ -44,14 +44,17 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
     const lz=S.lizenz;if(!lz)W.ev('lizenzStart')(false); /* ohne Lernstufen: alles frei, Automatik schaltbar */let auto='ohne Automatik';if(W.ev('bereich')('sommer').auto){W.ev('lizenzAuto')('sommer',true);auto=S.lizenz.auto.sommer?'an':'gesperrt';delete S.lizenz.auto.sommer;}if(!lz)delete S.lizenz;
     S.testspiele=S.testspiele.filter(x=>x!==ts2);W.ev('toast=function(){}');
     pruef(gesperrt2&&/Testspiel/.test(satz)&&!/absag/i.test(satz)&&frueher&&auto==='gesperrt','Testspiel vor dem Standardtermin: Hinweis ohne Absage, früher geht trotz Konflikt, Automatik nicht dahinter (Prüfung JX1, JX3)',`gesperrt ${gesperrt2}, „${satz}“, früher ${frueher}, Automatik ${auto}`);}
-  // Prüfung JY4: Automatik an, „später“ gespeichert, Testspiel zwischen Standard und später. Ein Klick auf der Sommerkarte schaltet die Automatik ab (darf),
-  // das darf den Auftakt nicht unbemerkt hinter das Testspiel legen; abgelehnt bleibt die Automatik an
-  {const lz=S.lizenz,sv=S.sommer;if(!lz)W.ev('lizenzStart')(false);const P=S.plan.trainingsauftakt,ts3={id:-97,tag:P+3,gegner:tsTest.gegner,heim:true,stand:'zugesagt'};let ok='ohne Automatik';
-    if(W.ev('bereich')('sommer').auto){S.lizenz.auto.sommer=1;S.sommer=Object.assign({},S.sommer,{versatz:7});S.testspiele=S.testspiele.concat([ts3]);const a0=W.ev('auftaktIst(myT())');
-      W.ev('setUrlaub')(W.ev('RSO.urlaubWochen')[0]);const a1=W.ev('auftaktIst(myT())');ok=a1===a0&&!!S.lizenz.auto.sommer?'ja':`Auftakt ${a0} → ${a1}, Automatik ${S.lizenz.auto.sommer?'an':'aus'}`;
-      S.testspiele=S.testspiele.filter(x=>x!==ts3);delete S.lizenz.auto.sommer;}
+  // Prüfung JY4, JZ2: Automatik an, „später“ von früher gespeichert. Die Karte zeigt mit Automatik Standard. Ein Klick darauf schaltet die Automatik ab (darf);
+  // danach gilt, was die Karte zeigte: Der Auftakt bleibt, mit Testspiel dazwischen ohne Ablehnung, ohne Testspiel ohne stille Verschiebung um eine Woche
+  {const lz=S.lizenz,sv=S.sommer;if(!lz)W.ev('lizenzStart')(false);const P=S.plan.trainingsauftakt,ts3={id:-97,tag:P+3,gegner:tsTest.gegner,heim:true,stand:'zugesagt'},erg=[];let ok='ohne Automatik';
+    if(W.ev('bereich')('sommer').auto){W.ev('toast=function(m){(globalThis.__tl=globalThis.__tl||[]).push(String(m));}');
+      for(const mitTs of [true,false]){S.lizenz.auto.sommer=1;S.sommer=Object.assign({},sv,{versatz:7});if(mitTs)S.testspiele=S.testspiele.concat([ts3]);const a0=W.ev('auftaktIst(myT())');W.ev('globalThis.__tl=[]');
+        W.ev('setUrlaub')(W.ev('RSO.urlaubWochen')[0]);const a1=W.ev('auftaktIst(myT())'),tl=W.ev('globalThis.__tl')||[];
+        if(a1!==a0||tl.some(m=>/Testspiel/.test(m))||S.sommer.versatz!=null)erg.push(`${mitTs?'mit':'ohne'} Testspiel: Auftakt ${a0} → ${a1}, Versatz ${S.sommer.versatz}, Meldung „${tl.join(' | ')}“`);
+        S.testspiele=S.testspiele.filter(x=>x!==ts3);delete S.lizenz.auto.sommer;}
+      W.ev('toast=function(){}');ok=erg.length?erg.join('; '):'ja';}
     S.sommer=sv;if(!lz)delete S.lizenz;
-    pruef(ok==='ja','Automatik an, „später“ gespeichert, Testspiel dazwischen: Urlaub wählen legt den Auftakt nicht dahinter, die Automatik bleibt (Prüfung JY4)',ok);}
+    pruef(ok==='ja','Automatik an, „später“ von früher gespeichert: Urlaub wählen lässt den Auftakt beim Standard, den die Karte zeigte, ohne Ablehnung (Prüfung JY4, JZ2)',ok);}
   while(k<3000&&!(S.season===2027&&S.tag>=20)){k++;
     if(S.season===2027&&da==null){da=S.offers.includes(gesetzt);alt=S.offers.filter(o=>!(o.bis>=S.tag)).length;lnGleich=!!ln&&S.teams.every(x=>ln.get(x.id)===x.lg);
       const M=S.teams[VEREIN];M.urlaub=3;M.urlaubGesamt=3;M.urlaubFertig=false;M.urlaubEnde=W.ev('absTag(0)')+3;W.ev('globalThis.__auft=[];globalThis.__lt=[]');
