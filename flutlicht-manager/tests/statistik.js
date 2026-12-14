@@ -1,7 +1,7 @@
 // Statistik und Historie (K34 §5.3 bis §5.9, §10, U13): Tore der Spieler gegen die Tabelle, Vorlagen nach Opta-Regel, Ehrungen je Liga, Rekorde mit echten Startwerten,
 // Karriere des Trainers, Marktwert nach Ehrung, Speicher, alte Spielstände, Ansicht. Und: Die Statistik ändert kein Ergebnis.
 // Aufruf: node tests/statistik.js [Saisons, Standard 2]. Für den Speicher-Test über 20 Saisons: node tests/statistik.js 20 (dauert lange). Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U13 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U13 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const N=Math.max(1,+(process.argv[2]||2)),SEED=4711,VEREIN=6;

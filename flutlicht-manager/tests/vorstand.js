@@ -1,6 +1,6 @@
 // Vorstand (K28 §5.6, U12a): Formel des Vertrauens, träger Anteil je Woche, schneller Anteil je Spiel mit halbem Gewicht, Ultimatum statt sofortiger Entlassung,
 // Ruf als Trainer zum Saisonende und bei Entlassung, Jobangebote nach Ruf. Aufruf: node tests/vorstand.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U12a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U12a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711,nah=(a,b,e=0.01)=>Math.abs(a-b)<=e;
@@ -204,7 +204,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
     &&n1===faellig&&prw1===1&&trust1===65&&n2===0&&t.prw===1&&S.trust===65,
     'Präsidentenwahl: Werte, Takt, Chance, Abwahl mit Vertrauen zur Mitte, Wiederwahl ohne Folgen',
     `andere Werte bei ${anders} von ${alle.length}, Takt ${takt}, Chance ${c0.toFixed(2)} / Aufstieg ${cAuf.toFixed(2)} / Abstieg ${cAb.toFixed(2)} / Fans 80 ${cFans.toFixed(2)}, abgewählt ${n1} von ${faellig}, Vertrauen ${trust1}, danach ${n2}`);}
-// 17b. Namen der Präsidenten (K28 §5.12, 28.11., noch nie gelaufen): fest je Verein und ohne Zufallszahl, fast alle verschieden, nach der Abwahl ein anderer,
+// 17b. Namen der Präsidenten (K28 §5.12, 28.11., seit 14.12. grün in der Node-Hülle): fest je Verein und ohne Zufallszahl, fast alle verschieden, nach der Abwahl ein anderer,
 //      die Meldung nennt den alten und den neuen, das Büro den aktuellen
 {const {S,F,ev,B}=welt(),W=B.praesident.wahl,t=ev('myT()'),nm=ev('praesidentName'),alle=S.teams.filter(x=>ev('aktiv')(x));
   const zu=JSON.stringify(S.zufall),n0=nm(t),fest=nm(t)===n0&&JSON.stringify(S.zufall)===zu,nv=new Set(alle.map(nm)).size,verschieden=nv>=alle.length*0.9;
@@ -212,7 +212,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
     meldung=S.news.some(x=>String(x.t).includes(n0)&&String(x.t).includes(n1)),buero=String(ev('saisonzielKarte')).includes('praesidentName(t)'); /* Karte Saisonziel, seit W5h2 auf der Seite Vorstand; braucht die Oberfläche, darum nur der Aufruf im Quelltext (Prüfung HK1) */
   pruef(fest&&verschieden&&n1!==n0&&meldung&&buero,'Präsidenten mit Namen: fest je Verein, verschieden, nach der Abwahl ein neuer, Meldung mit beiden, Vorstand mit dem neuen',
     `${n0} → ${n1}, ohne Zufall ${fest}, verschieden ${nv} von ${alle.length}, Meldung ${meldung}, Büro ${buero}`);}
-// 17c. Kandidat mit Programm (K28 §5.15, 29.11., noch nie gelaufen): Der Gegenkandidat im Büro ist der, der bei einer Abwahl käme; Programm nach seinen Werten;
+// 17c. Kandidat mit Programm (K28 §5.15, 29.11., seit 14.12. grün in der Node-Hülle): Der Gegenkandidat im Büro ist der, der bei einer Abwahl käme; Programm nach seinen Werten;
 //      Stand heute nach der Chance; nur in der Saison der Wahl und nicht nach einer Entlassung; ohne Zufallszahl; die Meldung zur Wiederwahl nennt ihn
 {const w=welt(),{S,F,ev}=w,t=ev('myT()'),nm=ev('praesidentName'),hf=ev('herausforderer'),prog=F.kandidatProgramm;
   const p1=prog({ehrgeiz:20,sparsam:20,geduld:1}),p2=prog({ehrgeiz:1,sparsam:1,geduld:20}),p3=prog({ehrgeiz:10,sparsam:10,geduld:10});
@@ -230,7 +230,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   w.W.ev('wahlChance=function(){return 0;}');F.praesidentenWahlen(null);const neu=nm(t)===h;
   pruef(programm&&nicht&&ohneZufall&&anzeige&&entlassen&&klar&&hinten&&wieder&&neu,'Kandidat mit Programm: Gegenkandidat im Büro ist der spätere Präsident, Programm nach Werten, Stand heute, Meldung zur Wiederwahl',
     `Programm ${programm} („${p1}“ / „${p2}“ / „${p3}“ / „${p4}“), außerhalb der Wahlsaison leer ${nicht}, ohne Zufall ${ohneZufall}, Anzeige ${anzeige}, entlassen leer ${entlassen}, klar ${klar}, Herausforderer vorn ${hinten}, Meldung ${wieder}, gewählt ${neu}`);}
-// 17d. Wahlempfehlung (K28 §5.16, 29.11., noch nie gelaufen): nur in der Saison der Wahl und einmal; Ruf 50 verschiebt die Chance um 5 Punkte zu deinem Kandidaten,
+// 17d. Wahlempfehlung (K28 §5.16, 29.11., seit 14.12. grün in der Node-Hülle): nur in der Saison der Wahl und einmal; Ruf 50 verschiebt die Chance um 5 Punkte zu deinem Kandidaten,
 //      andere Vereine unverändert; den Herausforderer zu unterstützen kostet sofort 3 Vertrauen; nach der Wahl +5 (gewonnen) oder −10 (verloren),
 //      beim neuen Präsidenten nach dem Rücken zur Mitte; ohne Empfehlung wie bisher; keine Zufallszahl beim Empfehlen
 {const vorb=()=>{const w=welt(),{S,ev}=w,t=ev('myT()');while(ev('wahlFaellig')(t,S.season))S.season++;w.frueh=ev('wahlEmpfOffen')();
@@ -266,7 +266,7 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const b=welt();b.S.trust=50;b.W.ev('bgChance=function(){return 0;}');b.F.budgetGespraech();const nein=b.S.bg&&b.S.bg.ok===0&&b.S.trust===50+B.abgelehnt&&b.ev('zgBudgetFaktor')()===1;
   pruef(Math.abs(c0-B.basis)<1e-9&&Math.abs(c1-B.basis*B.glaubFaktor)<1e-9&&ja&&einmal&&nein,'Budgetgespräch: Chance, Zusage mit mehr Budget, einmal je Saison, Ablehnung kostet Vertrauen',
     `Chance ${c0.toFixed(2)} / bei wenig Glaubwürdigkeit ${c1.toFixed(2)}, zugesagt ${ja}, einmal ${einmal}, abgelehnt ${nein}`);}
-// 19b. Budgetgespräch über den Gehaltsrahmen (K28 §5.14, 29.11., noch nie gelaufen): Zusage um gehaltSchwerer seltener; zugesagt Gehaltsrahmen × 1,1 nur für deinen Verein,
+// 19b. Budgetgespräch über den Gehaltsrahmen (K28 §5.14, 29.11., seit 14.12. grün in der Node-Hülle): Zusage um gehaltSchwerer seltener; zugesagt Gehaltsrahmen × 1,1 nur für deinen Verein,
 //      das Transferbudget bleibt; danach kein zweites Gespräch in der Saison
 {const w=welt(),B=w.B.budgetgespraech,{S,F,ev}=w,t=ev('myT()'),o=S.teams.find(x=>x.id!==S.my&&x.lg===t.lg),GR=ev('gehaltsRahmen'); /* const, also über ev, nicht F */w.W.ev('praesident=function(){return{geduld:10,ehrgeiz:10,sparsam:10};}');S.trust=50;S.ruf=w.B.ruf.start;t.glaub=60;
   const ct=F.bgChance('transfer'),cg=F.bgChance('gehalt'),r0=GR(t),o0=GR(o),f0=ev('zgBudgetFaktor')();

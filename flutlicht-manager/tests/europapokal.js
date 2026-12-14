@@ -1,6 +1,6 @@
 // Europapokal (K37, U19a): Teilnehmer, Auslosung der Ligaphase, Kurzrechnung, Auslandsverein in der Engine, Sperren je Wettbewerb, eine ganze Saison im Ablauf, Saisonwechsel.
 // Aufruf: node tests/europapokal.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U19a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U19a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711;

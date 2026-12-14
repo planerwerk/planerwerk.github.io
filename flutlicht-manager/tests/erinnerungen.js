@@ -1,5 +1,5 @@
 // Erinnerungen vor „Tag beenden“ (K01, kalender.js erinnerungen): Einzelfälle, die neu dazukommen. Aufruf: node tests/erinnerungen.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. Es entstand am 22.11.2026 (K09b) auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. Es entstand am 22.11.2026 (K09b) auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const SEED=4711;

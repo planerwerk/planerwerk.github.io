@@ -1,6 +1,6 @@
 // Ereigniskarten der Spielwelt (K32 §8, U18b): Altstar (Vereinsloser für ein Jahr), Abschiedsspiel (Ehemaliger mit Namen), Heimweh (Interesse +15), England ruft (Angebot).
 // Aufruf: node tests/spielwelt-karten.js. Nur Node.js. Den Katalog prüft tests/karten.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U18b entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U18b entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711,nah=(a,b,e=0.02)=>Math.abs(a-b)<=e*Math.max(1,Math.abs(b));

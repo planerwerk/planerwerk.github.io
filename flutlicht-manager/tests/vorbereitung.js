@@ -1,7 +1,7 @@
 // Saisonvorbereitung (K12b §5, §10, U14): Liste „Vor dem Saisonstart“ mit drei Zuständen, Kaderplanung, Erinnerung höchstens einmal je Woche,
 // Saisoneröffnung am letzten Samstag vor dem ersten Pflichtspiel für alle Vereine (einmal, Einnahme, Regen), Mannschaftsfoto, Nachzügler, Automatik.
 // Aufruf: node tests/vorbereitung.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U14 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U14 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711;

@@ -1,7 +1,7 @@
 // Karriereende (K32 §5.1, 22.11., popolupo): Grundwert nach Alter (Torhüter zwei Jahre später), Niveau (zu schwach für die Liga ×1,5, Stammspieler ×0,7),
 // Kreuzbandriss in den letzten zwölf Monaten ab 32 ×1,5, Vorbildprofi ×0,8, eigener Strom je Spieler, Schnitt des Karriereendes, eine Saison im Ablauf.
 // Aufruf: node tests/karriereende.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. Es entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. Es entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711,nah=(a,b,e=0.001)=>Math.abs(a-b)<=e;

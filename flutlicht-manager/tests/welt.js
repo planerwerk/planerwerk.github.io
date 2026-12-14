@@ -4,7 +4,7 @@
 // Seit U11d1 auch Leihen unter Computer-Vereinen (Nr. 6d, im Ablauf jede Leihe im Moment der Leihe) und das Leihkontingent. Seit U11d2 Vorstand und Trainerwechsel (Nr. 6e, im Ablauf gezählt).
 // Die Zielwerte aus K31 §10, die zehn Saisons brauchen (Langzeit-Spannung, ausgewogene Kader, Stars wandern nach oben), zählen erst ab zehn Saisons, sonst werden sie nur ausgegeben.
 // Aufruf: node tests/welt.js [Saisons=2] [Seed=5] [investor: mit Investoren bei allen Vereinen, L4b]. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U11a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U11a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
 const N=+(process.argv[2]||2),SEED=+(process.argv[3]||5),INV=process.argv[4]==='investor',probleme=[],t0=Date.now();
 const pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
@@ -55,7 +55,7 @@ const mitLeihProtokoll=(F,getS,C)=>{const log=[],orig=F.kiLeihe;
   pruef(P.abgabe.size===0&&b3.some(n=>n.grund==='wechselwunsch'&&n.g==='IV'),'Regel B: Ein Stammspieler mit Wechselwunsch wird nicht abgegeben, solange die Gruppe nicht überbesetzt ist. Erst kaufen, dann verkaufen',gruende(k));
   k.push(sp('IV',70));P=plan(k);
   pruef(P.abgabe.get(k[3].id)==='wechselwunsch'&&!F.planBedarf(P).some(n=>n.grund==='wechselwunsch'),'Nach dem Ersatzkauf darf er gehen, und der Bedarf ist weg (eine Lücke, ein Kauf)',[...P.abgabe.values()].join(', '));
-  // Seit Lauf 30 (T29.2, noch nie gelaufen): Auch ein Ersatzspieler mit Wechselwunsch bekommt erst einen Nachfolger für seinen Rang, dann steht er zum Verkauf (vorher saß er in der vollen Gruppe fest)
+  // Seit Lauf 30 (T29.2, seit 14.12. grün in der Node-Hülle): Auch ein Ersatzspieler mit Wechselwunsch bekommt erst einen Nachfolger für seinen Rang, dann steht er zum Verkauf (vorher saß er in der vollen Gruppe fest)
   k=basis();k[5].ww=3;P=plan(k);const wn=bedarf(k).find(n=>n.grund==='wechselwunsch'&&n.g==='IV');k.push(sp('IV',66));const P4=plan(k);
   // Prüfung GS1: Ein junger Ersatzspieler mit Wechselwunsch wird nach dem Kauf zum Talent und darf trotzdem gehen. GS2: Der Nachfolger muss stärker sein als er (statt).
   {const kj=basis();Object.assign(kj[6],{age:20,pot:75,ww:3});kj.push(sp('IV',66));const PJ=plan(kj);

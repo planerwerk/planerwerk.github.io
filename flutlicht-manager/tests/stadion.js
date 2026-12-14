@@ -1,7 +1,7 @@
 // Stadion und Anlagen (K26 §4, §5.1, §10, K26a): Bauprozess (Genehmigung, Auflagen, Bau, Verzögerung, Mehrkosten), Tribüne mit weniger Plätzen während des Baus,
 // Wirkungen der Anlagen, Instandhaltung, Anteil der Verzögerungen, alter Spielstand mit Baustelle im alten Format.
 // Aufruf: node tests/stadion.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. K26a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. K26a entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711,nah=(a,b,e=1e-9)=>Math.abs(a-b)<=e;

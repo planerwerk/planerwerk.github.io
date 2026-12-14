@@ -1,7 +1,7 @@
 // Fanstimmung (K27 §5.4b, §10, U16): Faktor für Zuschauer, Preise, wöchentlicher Schritt, Derby, Pokal, Verkauf eines Lieblings, Baustein im Vorstand,
 // Pfiffe bei Protest, Fan-Gespräch, Lizenz, und eine Saison im Ablauf (70 % der Vereine zwischen 40 und 80).
 // Aufruf: node tests/fans.js. Nur Node.js.
-// ACHTUNG: Dieses Skript ist noch nie gelaufen. U16 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
+// Stand 14.12.2026: vollständig grün in Edge über die Node-Hülle (flutlicht-tools/nodehuelle.pl), unter Node selbst noch nicht gelaufen. U16 entstand auf einem Rechner ohne Node.js. Fehler können im Spiel oder im Skript selbst liegen.
 const {neueWelt,saisons}=require('./sim');
 const probleme=[],pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const VEREIN=6,SEED=4711,nah=(a,b,e=0.01)=>Math.abs(a-b)<=e;
@@ -80,7 +80,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   pruef(fw(bvb)===1&&fw(tsg)===0&&nah(bu.entscheid,E.lieblingVerkauf*(1+E.fankultur))&&nah(bt.entscheid,E.lieblingVerkauf)&&grenze===E.spanne[0]&&ohne.entscheid===0&&ohne.fkF===1&&weg,
     'Fankultur: Entscheidungen bei Dortmund × 1,5, bei Hoffenheim einfach, Grenze −15, ohne Anlass nichts, kleine Anlässe verblassen ganz',`Wirkung Dortmund ${fw(bvb)}, Hoffenheim ${fw(tsg)}; Entscheidungen ${bu.entscheid} / ${bt.entscheid}, bei −20 ${grenze}, ohne Anlass ${ohne.entscheid}, nach dem Verblassen ${bvb.fanD} / ${tsg.fanD}`);}
 
-// L5. Fan-Stimmen im Netz (K27 §5.4f, 28.11., noch nie gelaufen): drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, ohne Zufallsstrom und ohne Änderung am Spielstand,
+// L5. Fan-Stimmen im Netz (K27 §5.4f, 28.11., seit 14.12. grün in der Node-Hülle): drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, ohne Zufallsstrom und ohne Änderung am Spielstand,
 //     ein Publikumsliebling wird genannt, unter 30 kommt der Protest zuerst, die Fan-Karte zeigt das Forum, mit stimmen.an=false nichts davon
 {const {F,S,ev,t}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,KZ=ev('KZ'),p=ev('squad')(VEREIN)[0],z=[];z[KZ.s]=S.season-1;z[KZ.tid]=VEREIN;z[KZ.lg]=t.lg;z[KZ.sp]=60;z[KZ.min]=5000;for(let i=0;i<=KZ.mw;i++)if(z[i]==null)z[i]=0;p.kar=[z];
   t.fanE=0;t.fanD=0;t.fanU=0;t.fanst=60;t.price=ev('richtPreis')(t);const L=F.fanBausteine(t).lieb.map(x=>x.n);
@@ -91,7 +91,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   pruef(a.length===St.anzahl&&gleich&&lieb&&namen&&protest&&karte&&aus,'Fan-Stimmen: drei Beiträge mit verschiedenen Namen, gleich bei gleichem Stand, Spielstand unberührt, Liebling genannt, Protest zuerst, abschaltbar',
     `${a.length} Beiträge, gleich ${gleich}, Liebling ${lieb}, Namen ${namen}, Protest ${protest}, Karte ${karte}, aus ${aus}`);}
 
-// L5 Derby (Prüfung GR9, noch nie gelaufen): Ist dein nächstes Ligaspiel in den nächsten sieben Tagen ein Derby, kommt ein Beitrag mit dem Namen des Gegners. Spielplan im Test gesetzt.
+// L5 Derby (Prüfung GR9, seit 14.12. grün in der Node-Hülle): Ist dein nächstes Ligaspiel in den nächsten sieben Tagen ein Derby, kommt ein Beitrag mit dem Namen des Gegners. Spielplan im Test gesetzt.
 {const {W,F,S,ev}=welt(false),dz=ev('istDerby'),T=ev('FANSTIMMEN'),a=S.teams.find(x=>x.lg<=3&&S.teams.some(y=>y.id!==x.id&&dz(x.id,y.id))),g=a&&S.teams.find(y=>y.id!==a.id&&dz(a.id,y.id));
   let ok=false,wert='kein Derby gefunden';
   if(a&&g){S.my=a.id;S.phase='play';S.gespielt=-1;W.ev(`meinSpiel=d=>d===S.tag+2?{art:'liga'}:null`);W.ev(`paarung=e=>[${a.id},${g.id}]`);
@@ -99,7 +99,7 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
     ok=nr===g.id&&!!d&&weit===null;wert=`${a.name} gegen ${g.name}: ${nr===g.id?'erkannt':'nicht erkannt'}, Beitrag ${d?d.text:'fehlt'}, in neun Tagen ${weit===null?'noch keiner':'schon einer'}`;}
   pruef(ok,'Fan-Stimmen: Derby in zwei Tagen gibt einen Beitrag mit dem Gegner, in neun Tagen noch nicht',wert);}
 
-// L5b. Mehr im Fanforum (K27 §5.4f, 28.11., noch nie gelaufen): das letzte Spiel mit Gegner und Ergebnis (4:0 als Kantersieg), nach fünf Tagen nicht mehr;
+// L5b. Mehr im Fanforum (K27 §5.4f, 28.11., seit 14.12. grün in der Node-Hülle): das letzte Spiel mit Gegner und Ergebnis (4:0 als Kantersieg), nach fünf Tagen nicht mehr;
 //      verlorenes Derby: Häme eines Fans des Rivalen mit dem Ergebnis aus seiner Sicht; teurer und billiger Neuzugang mit Namen, nach drei Wochen nicht mehr; ohne Zufallszahl
 {const {W,F,S,ev}=welt(false),T=ev('FANSTIMMEN'),St=ev('RFS').stimmen,dz=ev('istDerby'),tn=ev('tn'),abs=ev('absTag');
   const a=S.teams.find(x=>x.lg<=3&&S.teams.some(y=>y.id!==x.id&&y.lg===x.lg&&dz(x.id,y.id))),g=a&&S.teams.find(y=>y.id!==a.id&&y.lg===a.lg&&dz(a.id,y.id));
