@@ -82,9 +82,10 @@ const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;
 // Neues Spiel ohne Neuladen (14.12.2026, popolupo): Der Stab-Index gehört zur Liste dieses Spielstands. Vorher lieferte stabVon nach einem zweiten
 // buildWorld (gleiche Länge, gleiche Version) den Stab des alten Spiels. Ebenso gelten Zwischenspeicher nach Saison und Tag nur für denselben Spielstand.
 {const {W,F}=neueWelt();F.buildWorld(SEED);const ev=W.ev,id=W.S.teams.findIndex(t=>t.lg===1),alt=W.S.stab;ev('stabVon')(id,'co');const ab1=ev('spielAbstand')(W.S.tag);
-  ev('LAST={mine:{h:0,a:1}};TDAY=3;VGL=[1,2];AS_WAHL={p:1};SPEICHER_FEHLER=true'); /* Reste des alten Spiels (Prüfung JM1, JM2, JM3, JM8) */
+  ev('LAST={mine:{h:0,a:1}};TDAY=3;TLG=2;VGL=[1,2];AS_WAHL={p:1};SPEICHER_FEHLER=true;PACK_FEHL_TAG=5'); /* Reste des alten Spiels (Prüfung JM1, JM2, JM3, JM8) */
   F.buildWorld(SEED+1);const co=ev('stabVon')(id,'co'),neu=co.length>0&&co.every(x=>W.S.stab.includes(x)&&!alt.includes(x)),ab2=ev('spielAbstand')(W.S.tag);
-  const weg=ev('LAST===null&&TDAY===null&&VGL.length===0&&AS_WAHL===null&&!SPEICHER_FEHLER');
-  pruef(neu&&ab2!==ab1&&weg,'Neues Spiel ohne Neuladen: Stab und Spielabstand kommen aus dem neuen Spielstand, letztes Spiel, Vergleich, Auswahl und Speicherfehler des alten sind weg',`Co ${co.map(x=>x.n).join(', ')}, aus der neuen Liste ${neu}, Abstand neu berechnet ${ab2!==ab1}, Reste weg ${weg}`);}
+  const weg=ev('LAST===null&&TDAY===null&&TLG===0&&VGL.length===0&&AS_WAHL===null&&!SPEICHER_FEHLER&&PACK_FEHL_TAG===null');
+  ev('LAST={x:1};VGL=[7]');const rueck=ev('standGewechselt')(),leer=ev('LAST===null&&VGL.length===0');rueck();const zurueck=leer&&ev('LAST&&LAST.x===1&&VGL[0]===7'); /* Prüfung JN3 */
+  pruef(neu&&ab2!==ab1&&weg&&zurueck,'Neues Spiel ohne Neuladen: Stab und Spielabstand kommen aus dem neuen Spielstand, letztes Spiel, Vergleich, Auswahl und Speicherfehler des alten sind weg',`Co ${co.map(x=>x.n).join(', ')}, aus der neuen Liste ${neu}, Abstand neu berechnet ${ab2!==ab1}, Reste weg ${weg}, Rückweg ${zurueck}`);}
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

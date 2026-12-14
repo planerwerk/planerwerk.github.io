@@ -20,10 +20,14 @@ function liveAufbauen(v,meldung){const G=v.G,s=G.hid===S.my?0:1;
 // Fortsetzen nach Neuladen (K05 §3.3): Das Spiel wird mit denselben Eingriffen bis zur gespeicherten Minute nachgespielt. Die Würfe jeder Minute sind fest (K02), also kommt dasselbe heraus.
 function liveFortsetzen(){if(!S.live||LIVE)return;if(S.live.tag!==S.tag||S.phase!=='play'){S.live=null;return;}
   let v=null;try{v=tagesSpieleVorbereiten(S.live.tag,true);}catch(e){console.error(e);}if(!v||!v.G){S.live=null;return;}
-  const G=v.G,s=G.hid===S.my?0:1,E=S.live.eing;let i=0,spulenBis=-1;
+  try{const G=v.G,s=G.hid===S.my?0:1,E=S.live.eing;let i=0,spulenBis=-1;
   const anwenden=()=>{while(i<E.length&&E[i].m===G.m&&(!G.elf||E[i].k==null||E[i].k===G.elf.k))liveEingriffAnwenden(G,s,E[i++],b=>{spulenBis=b;});};
   while(!G.ende&&(G.m<S.live.m||(G.elf&&G.elf.k<S.live.k))){anwenden();G.auto[s]=G.m<spulenBis;G.minute();}
   G.auto[s]=false;anwenden();liveAufbauen(v,'Fortgesetzt: Das Spiel steht wieder da, wo du aufgehört hast.');if(G.ende)liveAbpfiff();}
+  // Prüfung JM7, JN1: Scheitert das Fortsetzen, kein halbes Live-Fenster und kein Versuch bei jedem „Weiter“. Das Spiel wird neu angepfiffen;
+  // was im abgebrochenen Spiel schon wirkte (etwa eine Trainersperre nach Protest, JN2), bleibt (vorläufig, besser als ein Tag, der sich nicht beenden lässt).
+  catch(e){console.error(e);if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}
+    try{closeOv();}catch(e2){}S.live=null;if(typeof toast==='function')toast('Das unterbrochene Spiel ließ sich nicht fortsetzen. Es wird neu angepfiffen.');}}
 function liveEingriffAnwenden(G,s,e,spulen){const x=e.x||[];
   if(e.a==='zuruf')G.zuruf(s,x[0]);else if(e.a==='spieler')G.spielerZuruf(s,x[0],x[1]);else if(e.a==='taktik')G.taktik(s,x[0]);
   else if(e.a==='wechsel')G.wechseln(s,x[0],x[1]);else if(e.a==='ansprache')G.ansprache(s,x[0],x[1]);else if(e.a==='reihe')G.elfmeterReihe[s]=x[0].slice();else if(e.a==='spulen')spulen(x[0]);}
@@ -166,9 +170,9 @@ function konfetti(farbe,n=28){if(typeof document==='undefined')return;const box=
   document.body.appendChild(box);setTimeout(()=>box.remove(),2400);}
 // Saisonwechsel (K39 §3.3 und §3.4, W5e8): kurzer Bildschirm „Neue Saison“ mit Anzeigetafel und einem Tipp. Er blockiert nichts (pointer-events: none)
 // und verschwindet von selbst; nicht beim ersten Zeichnen nach dem Laden. Tipp fest aus Seed und Saison (hash32), kein Spielzufall, nichts im Spielstand.
-let SAISON_GESEHEN=null,SAISON_STAND=null; // SAISON_STAND: das Spielstand-Objekt, zu dem die gemerkte Saison gehört (Prüfung GA2: Laden und neues Spiel setzen zurück)
+let SAISON_GESEHEN=null,SAISON_STAND=-1; // SAISON_STAND: Nummer des Spielstands (STAND_NR, Prüfung JN4), zu dem die gemerkte Saison gehört (Prüfung GA2: Laden und neues Spiel setzen zurück)
 function saisonSequenz(){if(typeof document==='undefined'||typeof document.createElement!=='function'||typeof S==='undefined'||!S)return;const k=`${S.seed}|${S.season}`;
-  if(SAISON_STAND!==S||SAISON_GESEHEN===null){SAISON_STAND=S;SAISON_GESEHEN=k;return;}if(SAISON_GESEHEN===k)return;SAISON_GESEHEN=k;if(!sequenzAn()||!document.body)return;
+  if(SAISON_STAND!==STAND_NR||SAISON_GESEHEN===null){SAISON_STAND=STAND_NR;SAISON_GESEHEN=k;return;}if(SAISON_GESEHEN===k)return;SAISON_GESEHEN=k;if(!sequenzAn()||!document.body)return;
   const kurz=sequenzStufe()==='kurz',tipp=TIPPS.length?TIPPS[hash32('tipp|'+k)%TIPPS.length]:'',el=document.createElement('div');el.className='saisonwechsel';el.setAttribute('role','status');
   el.innerHTML=`<div class="sw-tafel"><span>Neue Saison</span><b>${S.season}/${String((S.season+1)%100).padStart(2,'0')}</b></div>${tipp?`<p class="sw-tipp"><b>Tipp:</b> ${esc(tipp)}</p>`:''}`;
   document.body.appendChild(el);setTimeout(()=>el.classList.add('weg'),kurz?1200:2600);setTimeout(()=>el.remove(),kurz?1700:3100);}

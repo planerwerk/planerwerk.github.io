@@ -185,7 +185,7 @@ function faehigkeitenKarte(p,kad){const s=Math.round(p.str),zeile=(lbl,w,max,art
 function openP(id){const p=PIX.get(id);if(!p)return;if(istJugend(p))return openJ(p);if(istZweite(p))return openZ(p);
   if(TAB==='kader'&&p.team!==S.my&&typeof document!=='undefined'&&document.querySelector&&document.querySelector('.kd-schirm')){const kt=kwKacheln().find(k=>k.id==='transfers');if(!kt||!kwSperre(kt)){closeOv();tab('transfer');trWahl(id);return;}} /* fremder Spieler aus dem Kader: auf dem Transfermarkt zeigen (Prüfung HR1) */
   const sch=TAB==='kader'?'.kd-schirm':''; /* der Transfermarkt zeigt seit K35d W5d9 eine Akte ohne Felder, die Karte geht dort als Fenster auf */
-  if(TAB==='transfer'&&p.team!==S.my){TF.sel=id;TF.selW=S;}
+  if(TAB==='transfer'&&p.team!==S.my){TF.sel=id;TF.selW=STAND_NR;}
   if(sch&&typeof document!=='undefined'&&document.querySelector&&document.querySelector(sch)){closeOv();(TAB==='kader'?kaderWahl:trWahl)(id);return;} /* auf Transfermarkt und Kader nur eine Karte, sonst lesen Angebot und Vertrag die Felder der falschen (Prüfung HP1) */
   ov(spielerHtml(id));}
 function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.team===S.my,aus=istAusland(p),t=aus?avVon(p.team):p.team>=0?S.teams[p.team]:null,v=mine?value(p):wertSicht(p);let act=''; // aus: Spieler eines Auslandsvereins (K32)
@@ -364,10 +364,10 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
   <p>Er ersetzt ${jetzt?`deinen laufenden Spielstand: <b>${esc(S.mgr||'Trainer')}</b> ${esc(mitVerein('bei',jetzt.name))}, Saison ${saisonText(S.season)}`:'die Karriere, die '+speicherOrt()+' gespeichert ist'}. Das lässt sich nicht rückgängig machen.</p>
   <div class="row zg-knoepfe"><button id="laden-nein" onclick="${ab()}">Doch nicht</button>${S?'<button onclick="saveDatei()">Erst den aktuellen Stand exportieren</button>':''}<button class="go" id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button></div>`);} /* R1 (K35e): Nebenknöpfe links, Hauptknopf rechts und gelb */
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
-function spielstandUebernehmen(d){const alt=S;
-  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}if(CONF){clearInterval(CONF.timer);CONF=null;}BUSY=false;if(typeof TG!=='undefined')TG=null;S=d;standGewechselt(); /* Prüfung JH2: keine Konferenz und kein Gespräch des alten Stands */delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
+function spielstandUebernehmen(d){const alt=S;let resteZurueck=null;
+  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}if(CONF){clearInterval(CONF.timer);CONF=null;}BUSY=false;if(typeof TG!=='undefined')TG=null;S=d;resteZurueck=standGewechselt(); /* Prüfung JH2: keine Konferenz und kein Gespräch des alten Stands */delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
     reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();window.scrollTo(0,0);if(typeof TOUR_GUT!=='undefined')TOUR_GUT=null;if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* oben anfangen (AC4); eine laufende Tour beginnt ihren Schritt neu (Prüfung IH3) */
-  catch(e){S=alt;STAND_NR++;STAB_IX=null;try{if(S){reindex();render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
+  catch(e){S=alt;if(resteZurueck)resteZurueck();else STAND_NR++;STAB_IX=null;try{if(S){reindex();render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
   PLATZ_J=null;save();toast('Spielstand geladen.');if(S.live)liveFortsetzen();}
 // Spielstand als Datei (Lücke L1 in konzepte/_luecken.md, 26.11.): Sicherung gegen vollen oder gelöschten Browserspeicher und zum Umziehen auf ein
 // anderes Gerät. Inhalt wie der Text-Code (JSON des Spielstands), geladen wird über importSave mit denselben Prüfungen. Der Text-Code bleibt als Ausweg.

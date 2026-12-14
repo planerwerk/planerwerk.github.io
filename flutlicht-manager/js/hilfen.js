@@ -129,8 +129,10 @@ function save(){if(SPEICHER_GEPACKT&&!APP_SPEICHER()&&typeof window!=='undefined
 // alten Spielstand fest (Prüfung JM6). Was zum alten Spiel gehört, geht weg: letztes Spiel, gewählter Spieltag, Spielervergleich, halbe Auswahl in der
 // Aufstellung, Merker für gescheitertes Speichern (Prüfung JM1, JM2, JM3, JM8). Die Kartensammlung gilt fürs Gerät und bleibt.
 let STAND_NR=0;
-function standGewechselt(){STAND_NR++;LAST=null;TDAY=null;TLG=0;SPEICHER_FEHLER=false;PACK_FEHL_TAG=null;LETZT_GESCHRIEBEN=null;SPEICHER_ZEIT=null;
-  try{VGL=[];AS_WAHL=null;}catch(e){}}
+function standGewechselt(){const alt={LAST,TDAY,TLG,SPEICHER_FEHLER,PACK_FEHL_TAG,LETZT_GESCHRIEBEN,SPEICHER_ZEIT};let vgl=null,asw=null;try{vgl=VGL;asw=AS_WAHL;}catch(e){}
+  STAND_NR++;LAST=null;TDAY=null;TLG=0;SPEICHER_FEHLER=false;PACK_FEHL_TAG=null;LETZT_GESCHRIEBEN=null;SPEICHER_ZEIT=null;try{VGL=[];AS_WAHL=null;}catch(e){}
+  // Rückweg für den Fall, dass das Installieren scheitert und der bisherige Stand bleibt (Prüfung JN3)
+  return()=>{STAND_NR++;({LAST,TDAY,TLG,SPEICHER_FEHLER,PACK_FEHL_TAG,LETZT_GESCHRIEBEN,SPEICHER_ZEIT}=alt);try{VGL=vgl;AS_WAHL=asw;}catch(e){}};}
 function speicherJetzt(){if(SPEICHER_TIMER){clearTimeout(SPEICHER_TIMER);SPEICHER_TIMER=null;}if(!S)return; /* Prüfung JK2 */const j=JSON.stringify(S),app=!!APP_SPEICHER(),gepackt=SPEICHER_GEPACKT&&!app;
   if((gepackt||app)&&j===LETZT_GESCHRIEBEN)return;if(gepackt&&SPEICHER_FEHLER&&S&&PACK_FEHL_TAG===S.tag)return;
   try{speicherSchreiben(REGELN.spielstand.schluessel,j);SPEICHER_FEHLER=false;SPEICHER_ZEIT=Date.now();LETZT_GESCHRIEBEN=app||SPEICHER_GEPACKT?j:null;}catch(e){if(SPEICHER_GEPACKT&&S)PACK_FEHL_TAG=S.tag;if(!SPEICHER_FEHLER&&S){SPEICHER_FEHLER=true;news(APP_SPEICHER()?'Der Spielstand ließ sich nicht als Datei speichern, vermutlich ist die Festplatte voll oder der Ordner gesperrt. Was seit dem letzten Speichern passiert ist, geht beim Schließen verloren. Sichere ihn über die Diskette oben rechts („Exportieren …“) an einem anderen Ort.':'Der Browser hat den Spielstand nicht gespeichert, vermutlich ist sein Speicher voll. Was seit dem letzten Speichern passiert ist, geht beim Schließen verloren. Sichere ihn jetzt als Datei (Diskette oben rechts, „Exportieren …“) und gib in den Browser-Einstellungen Speicher frei.','bad');}}} /* Hinweis auf die Datei: Prüfung GK7 */

@@ -4619,4 +4619,20 @@ Die Spielteile von JK sind richtig. `speicherJetzt` ohne Stand brauchte kein Weg
 | JM9 | Kleinigkeit: `euStaerke` und `eroeffnungTag` waren nach Seed geschlüsselt, nicht nach Spielstand. | ✅ behoben: `STAND_NR` im Schlüssel |
 
 Die Prüfung in `tests/stab.js` („Neues Spiel ohne Neuladen“) prüft jetzt auch, dass letztes Spiel, Vergleich, Auswahl und Speicherfehler weg sind.
+## JN. Prüfung von 50f1cd2 (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- `buildWorld` läuft nur aus `newGame` (auch über `karriereNeu` → `einstieg`) und aus Tests. Es gibt keine Vorschau- oder Hintergrundwelt; jedes `S=` ist ein echter Wechsel.
+- Was `LAST` liest, verträgt `null`.
+- Ein leeres `LETZT_GESCHRIEBEN` kostet nach dem Wechsel nur ein Schreiben mehr.
+- Alle Aufrufer laufen nach dem Laden aller Skripte.
+- `planGeaendert` erreicht die `let`-Namen der anderen Dateien.
+- Nach `S.live=null` wird das Spiel genau einmal gespielt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JN1 | Niedrig: Der Schutz aus JM7 galt nur für `loadLocal`. Beim Laden von Platz, Datei oder Text-Code und in `start()` blieb ein halbes Live-Fenster oder `S.live` stehen. Jedes „Weiter“ scheiterte dann erneut. | ✅ behoben: `liveFortsetzen` (js/live.js) schützt sich selbst. Scheitert das Fortsetzen, räumt es das Live-Fenster ab, verwirft `S.live` und meldet „Es wird neu angepfiffen“. Der Sonderweg in `loadLocal` ist entfallen. |
+| JN2 | Niedrig: Wird `S.live` verworfen, bleibt, was im abgebrochenen Spiel schon wirkte (etwa Trainersperre und Gelb nach Protest). Die Sperre gilt dann für die Neuauflage desselben Spiels. | offen, bewusst (vorläufig): seltener Doppelfehler (App zu im Spiel und Fortsetzen scheitert). Das ist besser als ein Tag, der sich nicht beenden lässt. Steht als Kommentar in `liveFortsetzen`. |
+| JN3 | Niedrig: Scheiterte das Übernehmen eines Spielstands, kam der alte zurück, aber ohne seine Reste (letztes Spiel, Vergleich, „zuletzt gespeichert“, Speicherfehler-Merker). | ✅ behoben: `standGewechselt()` gibt einen Rückweg zurück, den der `catch` in `spielstandUebernehmen` aufruft. Er ist in `tests/stab.js` geprüft. |
+| JN4 | Kleinigkeit: `KF.w`, `TF.selW` und `SAISON_STAND` hielten noch den alten Spielstand fest. Der Test prüfte `TLG` und `PACK_FEHL_TAG` nicht. | ✅ behoben: Alle drei vergleichen `STAND_NR`, auch in `js/fenster.js` und `tests/ansichten-rauch.js`. Der Test prüft beide Werte. |
 

@@ -157,9 +157,8 @@ function loadLocal(){let fertig=false;
   catch(e){S=null;STAB_IX=null;PIX=new Map();try{closeOv();renderStart();}catch(e2){}toast('Spielstand konnte nicht geladen werden.');return;}
   if(!fertig)return;
   // Der Stand ist vollständig: Scheitert erst das Anzeigen oder ein Schritt danach, bleibt er (wie beim Laden eines Platzes)
-  let live=false;
-  try{TAB='buero';render();window.scrollTo(0,0);if(S.karriereEnde&&typeof karriereAbschluss==='function')karriereAbschluss(true);else if(S.live){live=true;liveFortsetzen();}else if(S.auf&&S.auf.length)aufgehenZeigen();else if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* beendete Karriere: Abschlussseite (K35d-karriere §5) */
-  catch(e){try{if(live&&S)S.live=null; /* Prüfung JM7: sonst versuchte jedes „Weiter“ es erneut, der Tag ließ sich nicht beenden (vorläufig) */if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}closeOv();render();}catch(e2){} /* Prüfung JL3: kein halbes Live-Fenster ohne Ausweg */
+  try{TAB='buero';render();window.scrollTo(0,0);if(S.karriereEnde&&typeof karriereAbschluss==='function')karriereAbschluss(true);else if(S.live)liveFortsetzen();else if(S.auf&&S.auf.length)aufgehenZeigen();else if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* beendete Karriere: Abschlussseite (K35d-karriere §5) */
+  catch(e){try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}closeOv();render();}catch(e2){} /* Prüfung JL3: kein halbes Live-Fenster ohne Ausweg */
     toast('Der Spielstand ist geladen, beim Anzeigen ging aber etwas schief.');}}
 function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex(c=>c.kurz==='SCF')),name=String(EIN.name||'Trainer').trim().slice(0,40)||'Trainer'; /* gleiche Grenze wie im Einstieg, sonst fehlte das Ende des Nachnamens (Prüfung HX5) */ // Werte aus dem Einstieg (K35c W5c1)
   const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();if(typeof musikStop==='function')musikStop(); /* die Zeitung kommt ohne render: Titelmusik hier ausblenden (W5c9) */

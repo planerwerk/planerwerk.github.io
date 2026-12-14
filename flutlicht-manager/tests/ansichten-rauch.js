@@ -49,14 +49,14 @@ pruefe('Wochenleiste mit Ausblick',()=>{const h=a.F.wochenLeiste();if(/class="aw
   for(const e of W.ev('offeneEreignisse()'))pruefe(`Ereignis ${e[0]}`,()=>{F.ereignisOeffnen(e[0]);const h=a.ov();if(!/ev-dlg/.test(h))melde('Ereignis '+e[0],'kein Fenster');return h;});
   pruefe('Ereignis nach dem Zeichnen',()=>{W.ev("TAB='buero'");F.ereignisNachRender();return a.ov();});}
 // Transfermarkt mit eingebetteter Karte und seinen Fenstern (K35c W5c13, Prüfung HP4)
-{const {W,F}=a;pruefe('Transfermarkt mit Karten und Akte',()=>{W.ev("TF.sel=S.pl.find(p=>p.team>=0&&p.team!==S.my).id;TF.selW=S;TAB='transfer'");const h=W.ev('V.transfer()');if(!/tm-akte/.test(h)||!/class="tm-k"/.test(h))melde('Transfermarkt','keine Akte oder keine Spielerkarten');
+{const {W,F}=a;pruefe('Transfermarkt mit Karten und Akte',()=>{W.ev("TF.sel=S.pl.find(p=>p.team>=0&&p.team!==S.my).id;TF.selW=STAND_NR;TAB='transfer'");const h=W.ev('V.transfer()');if(!/tm-akte/.test(h)||!/class="tm-k"/.test(h))melde('Transfermarkt','keine Akte oder keine Spielerkarten');
   W.ev("TF.ans='liste';TF.lg='a'");const l=W.ev('V.transfer()');if(!/tr-tab/.test(l))melde('Transfermarkt','Liste fehlt');W.ev("TF.ans='karten';TF.lg='';TF.sel=null");return h;}); /* Markt seit K35d W5d9 */
   pruefe('Angebot als Gespräch',()=>{if(!W.ev("frei('transfers')"))return'';const id=W.ev("(S.pl.find(p=>p.team>=0&&p.team<1000&&p.team!==S.my&&!(p.ct===1&&vorvertragZeit())&&!trKaufHindernis(p))||{}).id");if(id==null)return'';
     W.ev("TAB='transfer'");F.trAngebot(id);const h=a.ov();if(!/tg-fee/.test(h))melde('Transfermarkt','Angebot ohne Gespräch mit dem Verein');W.ev('TG=null');return h;}); /* W5d9 Teil 2 */
   pruefe('Bauantrag Stadion',()=>{W.ev("TAB='stadion'");F.bauAntrag('cap');const h=a.ov();if(W.ev("frei('stadion')")&&!/ba-ja/.test(h))melde('Stadion','Bauantrag ohne Knopf');const c0=W.ev('!!S.constr');W.ev("STF.r='gelaende'");const g=W.ev('V.stadion()');W.ev("STF.r='stadion'");if(!/gelände|Trainingsplätze/i.test(g))melde('Stadion','Gelände fehlt');if(W.ev('!!S.constr')!==c0)melde('Stadion','Bau ohne Rückfrage');return h+g;}); /* W5d10 */
   for(const k of ['wechsel','berater','suche','liste'])pruefe(`Transfermarkt: Fenster ${k}`,()=>W.ev(`trDialogInhalt('${k}')`));
   pruefe('Stab: Rollen erklärt',()=>{F.stabRollenDialog();return a.ov();});
-  pruefe('Kader mit Karte',()=>{W.ev("KF.sel=squad(S.my)[0].id;KF.w=S;TAB='kader'");const h=W.ev('V.kader()');if(!/pkopf/.test(h))melde('Kader','keine eingebettete Karte');W.ev('KF.sel=null');return h;});}
+  pruefe('Kader mit Karte',()=>{W.ev("KF.sel=squad(S.my)[0].id;KF.w=STAND_NR;TAB='kader'");const h=W.ev('V.kader()');if(!/pkopf/.test(h))melde('Kader','keine eingebettete Karte');W.ev('KF.sel=null');return h;});}
 // Echte Daten (K35c D1/D2, daten/spieler-tm.js): Marktwert, Aussehen, Alter, Vertrag, Anteil, Gehaltssumme je Verein wie im Modell, Spielerkarte
 {const {W,F}=a,S=W.S,such=nm=>S.pl.find(p=>p.n===nm),chk=(was,ok,text)=>{n++;if(!ok)melde('Echte Daten: '+was,text);};
   const sv=such('Mattias Svanberg'),ge=such('Yannick Gerhardt'),ne=such('Manuel Neuer');
