@@ -29,12 +29,14 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
 // traf dann, was jetzt an derselben Stelle liegt: den nächsten Jugendspieler („Aufrücken“), die nächste Antwort im Zielgespräch, den Ausflug ein zweites Mal.
 // Jetzt zählt der zweite Klick (e.detail ab 2, nur echte Maus) nur auf demselben Knopf oder einem neu gezeichneten mit gleicher Beschriftung und Aktion
 // (Monat ◀, Plus und Minus). Knöpfe mit data-einmal (Geld, zum Beispiel Kredit) zählen beim Doppelklick nur einmal, auch wenn sie gleich wiederkommen.
+// Ebenso Entscheidungen in Gesprächen (.zg-antw, .zg-knoepfe): Die nächste Runde zeigt dieselben Knöpfe, sonst gab ein Doppelklick auf „Das ist zu viel“
+// im Zielgespräch zwei Antworten und auf „🤝 Bieten“ zwei Gebote (14.12.2026).
 // Tastatur und Klicks aus dem Code haben detail 0 und sind nie betroffen.
 let KLICK_ERSTER=null;
 const klickZiel=t=>t&&t.closest?t.closest('button, a, input, select, textarea, label, [role="button"], [onclick]')||t:null;
 const klickGleich=(a,b)=>!!a&&!!b&&a.tagName===b.tagName&&(a.getAttribute('onclick')||'')===(b.getAttribute('onclick')||'')&&(a.getAttribute('aria-label')||a.textContent||'').trim()===(b.getAttribute('aria-label')||b.textContent||'').trim();
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const z=klickZiel(e.target);if(!(e.detail>=2)){KLICK_ERSTER=z;return;}
-  if(z===KLICK_ERSTER||(klickGleich(z,KLICK_ERSTER)&&!(z.closest&&z.closest('[data-einmal]'))))return;e.stopImmediatePropagation();e.preventDefault();},true);
+  if(z===KLICK_ERSTER||(klickGleich(z,KLICK_ERSTER)&&!(z.closest&&z.closest('[data-einmal], .zg-antw, .zg-knoepfe'))))return;e.stopImmediatePropagation();e.preventDefault();},true);
   erklaerungenFalten(ovEl);begriffeMarkieren(ovEl);wahlAufbauen(ovEl);zeilenFokussierbar(ovEl);dialogBenennen();const f=ovEl.querySelector('.ovb .x')||ovEl.querySelector('.ovb');if(f&&f.focus)f.focus();if(typeof tourZeichnen==='function')tourZeichnen();}
 function closeOv(){const v=OV_VON;OV_VON=null;ovEl.innerHTML='';if(typeof tourZeichnen==='function'&&S&&S.tour)tourZeichnen();OV_ALT=v;if(v&&typeof queueMicrotask==='function')queueMicrotask(()=>{if(OV_ALT===v)OV_ALT=null;fokusZurueck(v);});else{OV_ALT=null;if(S&&typeof queueMicrotask==='function')queueMicrotask(()=>{if(!ovEl.innerHTML)fokusRueckfall(-1);});}} /* ohne Auslöser (Fenster von selbst geöffnet): Überschrift der Ansicht statt Seite (13.12.2026) */ /* Blase der Tour nach dem Schließen wieder zeigen (Prüfung IA4) */
 // Inhalt eines offenen Fensters nach dem Zeichnen erneuern (Ereignisse, Aufstellung): nur bei Änderung, der Fokus bleibt an derselben Stelle (Prüfung HO9).

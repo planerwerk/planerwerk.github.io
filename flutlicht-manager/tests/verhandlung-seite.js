@@ -51,6 +51,11 @@ module.exports=async()=>{
         pruef((S.fin['Transfers: Weiterverkauf']||0)-f0===-teil&&vq.cash-kv===teil&&!q.wvb,`Weiterverkauf zahlt nicht ${fmt(teil)} an ${vq.name} (Buchung ${(S.fin['Transfers: Weiterverkauf']||0)-f0}, Kasse ${vq.cash-kv})`);
         L.push(`Einigung mit ${vq.name} über ${q.n} mit Bonus und Weiterverkauf, abgeschlossen, weiterverkauft an ${b.name}: ${fmt(teil)} an ${vq.name}`);}}
     TG=null;closeOv();
+    // Doppelklick auf „🤝 Bieten“ wie mit der Maus (zweiter Klick mit detail 2 an derselben Stelle, nach dem Neuzeichnen): nur ein Gebot
+    {const d=kandidat([p.id,q.id]);if(d){trAngebot(d.id);await w(30);const b1=document.querySelector('#ov .zg-knoepfe .go'),r=b1.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      b1.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:x,clientY:y}));await w(20);
+      const b2=document.querySelector('#ov .zg-knoepfe .go'); /* derselbe Knopf neu gezeichnet; steht er wegen eines längeren Satzes tiefer, verfehlt ihn die Maus ohnehin */if(b2)b2.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:2,clientX:x,clientY:y}));await w(20);
+      const vd=verhandlungVon(d);pruef(vd&&vd.r===1,`Doppelklick auf „Bieten“ gibt ${vd?vd.r:0} Gebote ab statt einem`);TG=null;closeOv();}}
     // 5. Ausland: keine Bausteine; ganze Spielerkarte mit Kästchen
     const a=S.ausland&&S.ausland.pl.find(x=>!x.wech&&gehaltMitInteresse(x,wechselInteresse(x))!=null&&!trKaufHindernis(x));
     if(a){trAngebot(a.id);await w(30);pruef(!document.querySelector('#ov .tg-bausteine'),'Ausland: Bausteine im Gespräch, die es dort nicht gibt');closeOv();TG=null;}
