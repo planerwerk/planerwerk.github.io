@@ -4528,3 +4528,26 @@ Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl` mit eigenem Edge-Profil u
 | JH7 | Niedrig: `aufPlatzSpeichern` setzte `S.platz` vor dem Schreiben. Scheiterte das Verzeichnis, hieß es trotzdem „Gespeichert“, und ein unsichtbarer Platz blieb liegen. | ✅ behoben: `S.platz` erst nach Erfolg. Scheitert das Verzeichnis, wird der Platz wieder entfernt, und eine Meldung erscheint. Geprüft mit vollem Verzeichnis. |
 | JH8 | Kleinigkeit: Im Bieterwettstreit stand „Dein Bonus zählt“, auch wenn nur die Weiterverkaufsbeteiligung oder nur der Tausch dabei war. | ✅ behoben: `bausteinWort` nennt, was dabei ist. |
 | JH9 | Kleinigkeit: `fremdesSaisonende` hielt „SC Freiburg II“ für den eigenen Verein. Der Prüf-Agent meinte außerdem, die Einstufung geschehe erst beim Anzeigen. | ✅ behoben für die zweite Mannschaft. Die Einstufung geschieht schon beim Anlegen (`news` setzt `m`), dort ist nichts zu tun. |
+## JI. Prüfung der Korrekturen aa52314 und 3e78b14 (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden die Korrekturen aus JH: Klick-Listener, Strg+S, `aufPlatzSpeichern`, Stammspielerschutz, Gebotsregler, Leihe und die neuen Prüfungen. Der Prüf-Agent nahm eine eigene Kopie von `jslauf.pl` mit eigenem Edge-Profil, als Freiburg ab Tag 26.
+
+Ohne Befund blieben:
+- `ov()`: Es fehlt nichts, und die Listener gibt es einmal. Der Schutz lässt Plus, Minus und Monat ◀ frei.
+- `spielstandUebernehmen`.
+- die Prüfung auf ein fremdes Fenster.
+- `stammGeschuetzt` mit `p.wech` und Einigung, das Löschen von `v.letzt` und `bausteinWort`.
+- Untergrenze und `trGebotAnzeigen(1)`.
+- „ II“ in `fremdesSaisonende`.
+- Die neuen Prüfungen stellen her, was sie anfassen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JI1 | Mittel: JH3 war nur halb behoben. Die beste Elf rechnete weiter mit Frische, Form und Spielpraxis. Nach jedem Spiel fielen müde Stammkräfte heraus. Gemessen: 170 Wechsel des Schutzes in 40 Tagen bei 4 Vereinen. Ein Gespräch begann, das zweite Gebot hieß dann „zu keinem Preis“. | ✅ behoben: Die Kopien für die beste Elf sind auch frisch, in mittlerer Form, mit Spielpraxis, ohne Stimmung und Integration (gemessen vom Prüf-Agenten: 6 statt 170 Wechsel). `tests/verhandlung-seite.js` prüft jetzt auch müde Spieler außer Form (vorher bei Bayern 7 Spieler mit wechselndem Schutz). `tests/transfers-plausibel.js` nimmt als Stammspieler jetzt dieselbe Elf (`stammElf`), sonst galt Terrier (Leverkusen) wegen seiner Tagesform als Stammspieler. |
+| JI2 | Niedrig: JH6 war nur in `ausleihenGrund` behoben. Die Karte „Ausleihen“ bot einen geschützten Ergänzungsspieler weiter an, erst der Klick lehnte ab (Baku, Seiwald). | ✅ behoben: `leiheKarte` prüft den Schutz auch. Geprüft mit einem geschützten Spieler, dessen Rolle sonst ausleihbar wäre. |
+| JI3 | Niedrig: Nach neuem Öffnen stand der Regler eine Stufe über dem letzten Gebot, auch wenn die Forderung inzwischen gesunken war (Nachlass, Deadline Day, Liste). „Bieten“ ohne Verschieben zahlte dann zu viel. | ✅ behoben: Der Startwert liegt nie über der Forderung (außer im Bieterwettstreit). Geprüft. |
+| JI4 | Niedrig: Beim Überschreiben eines Platzes war der neue Stand schon geschrieben, wenn das Verzeichnis scheiterte. Die Meldung sagte „nicht gespeichert“, der alte Stand war aber weg. | ✅ behoben: Der alte Inhalt wird vorher roh gelesen (ohne Entpacken) und bei Fehler zurückgeschrieben. Geprüft. |
+| JI5 | Kleinigkeit: Die JH6-Prüfung griff nicht, sie nahm Manuel Neuer (Rolle Stamm), der ohnehin „gesetzt“ ist. | ✅ behoben: Die Prüfung sucht einen geschützten Spieler mit ausleihbarer Rolle und prüft Grund und Karte. |
+| JI6 | Kleinigkeit: Strg+S in „Speichern unter …“ zeichnete das Fenster neu, der eingetippte Name war weg und ✕ führte woandershin. | ✅ behoben: Strg+S speichert dort mit dem eingetippten Namen. Aus „Speichern unter …“ und „Laden …“ bleibt das Ziel von ✕. Geprüft. |
+| JI7 | Kleinigkeit: „Gespeichert wird nach dem Abpfiff“ stand auch über Szenen ohne Spiel und nach dem Abpfiff. | ✅ behoben: eigene Texte für Live-Spiel, nach dem Abpfiff, Rechnen und Szene. |
+

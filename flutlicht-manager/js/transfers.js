@@ -66,10 +66,11 @@ const unverkaeuflichDu=p=>!!(p&&S.unv&&S.unv[p.id]&&p.team===S.my);
 // Ein deutscher Computer-Verein mit mindestens stammSchutz.abstand mehr Ansehen als deiner gibt keinen Stammspieler ab. Stammspieler: Rolle Stamm oder Schlüssel
 // (krA, so verteilt der Co-Trainer jedes Vereins) oder jetzt in seiner besten Elf. Nicht auf der Transferliste (dann will der Verein ihn loswerden, auch Notverkauf).
 // Computer-Vereine kaufen untereinander ohnehin nur von der Liste oder aus der Abgabe (computer.js kiKandidat). Ausleihen prüft „gesetzt“ und diesen Schutz (ausleihenGrund).
-// Prüfung JH3: Die beste Elf zählt alle Spieler als gesund und spielberechtigt. Sonst schoben Verletzungen und Sperren Ersatzleute täglich hinein und wieder hinaus,
+// Prüfung JH3, JI1: Die beste Elf zählt alle Spieler als gesund, spielberechtigt, frisch, in mittlerer Form, mit Spielpraxis und ohne Stimmung. Sonst schoben
+// Verletzungen, Sperren und Müdigkeit nach jedem Spiel Ersatzleute hinein und wieder hinaus (gemessen: 170 Wechsel des Schutzes in 40 Tagen, jetzt 6),
 // und eine schon erreichte Einigung kam plötzlich nicht mehr zustande. Bei vorgemerktem Wechsel (p.wech) oder gültiger Einigung gilt der Schutz nicht.
 let STAMM_MERK=null; /* beste Elf je Verein, nur während einer Ansicht (V.transfer), damit 40 Karten nicht 40-mal rechnen */
-function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(tid);const t=S.teams[tid],alle=t?squad(tid).map(q=>Object.assign({},q,{inj:0,lsp:null,sperre:null,sus:0})):[],s=new Set(t?bestXI(tid,t.form,alle).filter(x=>x!=null):[]);if(STAMM_MERK)STAMM_MERK.set(tid,s);return s;}
+function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(tid);const t=S.teams[tid],alle=t?squad(tid).map(q=>Object.assign({},q,{inj:0,lsp:null,sperre:null,sus:0,fit:100,form:RP.form.mitte,sp:100,st:null,int:null})):[],s=new Set(t?bestXI(tid,t.form,alle).filter(x=>x!=null):[]);if(STAMM_MERK)STAMM_MERK.set(tid,s);return s;}
 function stammGeschuetzt(p){const A=RTR.stammSchutz;if(!A||!A.an||!p||p.wech||p.team<0||p.team>=AV0||p.team===S.my||p.list||istLeihe(p))return false;const t=S.teams[p.team],me=myT(),vh=verhandlungVon(p);
   if(vh&&vh.einig&&vh.einig.bis>=S.tag)return false;
   if(!t||!me||!aktiv(t)||t.rep-me.rep<A.abstand)return false;return p.krA==='stamm'||p.krA==='schluessel'||stammElf(p.team).has(p.id);}

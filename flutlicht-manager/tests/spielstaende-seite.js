@@ -53,7 +53,12 @@ module.exports=async()=>{
         strgS(1);await w(10);pruef(h2()==='Fremdes Fenster',`Strg+Umschalt+S ersetzt ein fremdes Fenster durch „${h2()}“`);closeOv();
         CONF={timer:0,probe:1};try{strgS();await w(10);pruef(!ov.querySelector('#sp-unter'),'Strg+S öffnet während der Konferenz „Speichern unter …“');}finally{CONF=null;}
         strgS();await w(10);pruef(!!ov.querySelector('#sp-unter'),'Strg+S ohne Platz und ohne Fenster öffnet „Speichern unter …“ nicht');
-        const x=ov.querySelector('#sp-unter .x');pruef(x&&/closeOv/.test(x.getAttribute('onclick')||''),'„Speichern unter …“ über Strg+S führt mit ✕ nicht zurück ins Spiel');closeOv();
+        const x=ov.querySelector('#sp-unter .x');pruef(x&&/closeOv/.test(x.getAttribute('onclick')||''),'„Speichern unter …“ über Strg+S führt mit ✕ nicht zurück ins Spiel');
+        // Prüfung JI6: Strg+S in „Speichern unter …“ speichert mit dem eingetippten Namen
+        const nm=document.getElementById('sp-name');if(nm){const n0=plaetze().length;nm.value='Probe Strg S';strgS();await w(10);const neu=plaetze().find(p=>p.name==='Probe Strg S');
+          pruef(neu&&plaetze().length===n0+1,`Strg+S in „Speichern unter …“ speichert nicht mit dem eingetippten Namen (${plaetze().map(p=>p.name).join(', ')})`);
+          if(neu){platzWeg(platzSchluessel(neu.n));platzSchreiben(platzVerzeichnis(),JSON.stringify(plaetze().filter(p=>p.n!==neu.n)));}delete S.platz;}
+        closeOv();
         const kopie=JSON.parse(JSON.stringify(S)),tm=setInterval(()=>{},100000);CONF={timer:tm,probe:1};spielstandUebernehmen(kopie);await w(10);
         pruef(CONF===null,'Laden lässt die Konferenz des alten Stands stehen');if(CONF){clearInterval(tm);CONF=null;}}
       finally{closeOv();if(pl0)S.platz=pl0;}}
@@ -61,7 +66,12 @@ module.exports=async()=>{
     {const alt=platzSchreiben,vz=platzVerzeichnis(),pl0=S.platz;platzSchreiben=(k,v)=>{if(k===vz)throw new Error('voll');return alt(k,v);};
       try{const ok=aufPlatzSpeichern(3,'Probe voll');await w(10);
         pruef(!ok&&S.platz===pl0&&!speicherLesen(platzSchluessel(3))&&!plaetze().some(x=>x.n===3)&&!/Gespeichert/.test(toastT()),`Verzeichnis voll: ${ok?'meldet Erfolg':'kein Erfolg'}, S.platz ${S.platz}, Platz 3 ${speicherLesen(platzSchluessel(3))?'bleibt unsichtbar liegen':'weg'}, Meldung „${toastT()}“`);}
-      finally{platzSchreiben=alt;platzWeg(platzSchluessel(3));if(pl0!=null)S.platz=pl0;else delete S.platz;}}
+      finally{platzSchreiben=alt;platzWeg(platzSchluessel(3));if(pl0!=null)S.platz=pl0;else delete S.platz;}
+      // Prüfung JI4: Überschreiben eines bestehenden Platzes bei vollem Verzeichnis: Der alte Inhalt bleibt
+      try{const ok0=aufPlatzSpeichern(3,'Probe alt');pruef(ok0,'Platz 3 für die Probe JI4 nicht gespeichert');S.probeJI4=1;platzSchreiben=(k,v)=>{if(k===vz)throw new Error('voll');return alt(k,v);};
+        const ok=aufPlatzSpeichern(3);platzSchreiben=alt;const inhalt=speicherLesen(platzSchluessel(3))||'';
+        pruef(!ok&&inhalt&&!/probeJI4/.test(inhalt),`Überschreiben bei vollem Verzeichnis: ${ok?'meldet Erfolg':'kein Erfolg'}, Platz 3 hat ${/probeJI4/.test(inhalt)?'schon den neuen Stand':'den alten Stand'}`);}
+      finally{platzSchreiben=alt;delete S.probeJI4;platzWeg(platzSchluessel(3));try{platzSchreiben(vz,JSON.stringify(plaetze().filter(p=>p.n!==3)));}catch(e){}if(pl0!=null)S.platz=pl0;else delete S.platz;}}
     // 10
     {const V=REGELN.spielstand.version,roh=JSON.stringify(S),vorV=n=>{const d=JSON.parse(roh);d.v=V-n;return d;},S0=S,alt1=SPIELSTAND_SCHRITTE[V-1],alt2=SPIELSTAND_SCHRITTE[V-2];
       try{delete SPIELSTAND_SCHRITTE[V-1];delete SPIELSTAND_SCHRITTE[V-2];

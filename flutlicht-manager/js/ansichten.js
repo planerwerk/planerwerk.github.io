@@ -643,9 +643,10 @@ function trGespraechZeigen(){const p=TG&&PIX.get(TG.pid);if(!p)return;const from
       ${E.art==='einig'?`<div class="facts">${fact('Ablöse',fmt(E.fee))}${fact('Zahlung',E.raten?'in Raten':'sofort')}${E.bonus?fact('Bonus',esc(bonusText(E.bonus))):''}${E.tausch&&PIX.get(E.tausch.pid)?fact('Im Tausch',esc(PIX.get(E.tausch.pid).n)):''}${E.wv?fact('Weiterverkauf',`${Math.round(RTR.weiterverkauf.anteil*100)} % für ${esc(from.name)}`):''}${fact('Gilt bis',datumKurz(v.einig?v.einig.bis:S.tag))}</div>`:''}
       <div class="zg-knoepfe">${E.art==='einig'?`<button onclick="closeOv()">Später</button><button class="go" onclick="trVertragZeigen(${p.id})">Weiter zum Vertrag ›</button>`:`<button class="go" onclick="closeOv()">Alles klar</button>`}</div></div>`);return;}
   const pause=v.pause>S.tag,konk=konkurrenzOffen(v),gegen=gegenGilt(v),st=RM.runden||25000,bwF=trBauFest(p,from),lo=Math.max(st,rundeAb(F*0.5-bwF)),hi=Math.max(lo+st,rundeAb(F*1.3)),
-    letztN=TG.letzt!=null?TG.letzt:v.r>0&&v.letzt!=null&&!konk?Math.max(0,v.letzt-bwF):null,wert=clamp(Math.max(rundeAb((konk?v.konk.amt:F*0.85)-bwF),letztN!=null?letztN+st:0),lo,hi);
+    letztN=TG.letzt!=null?TG.letzt:v.r>0&&v.letzt!=null&&!konk?Math.max(0,v.letzt-bwF):null,wert=clamp(Math.min(Math.max(rundeAb((konk?v.konk.amt:F*0.85)-bwF),letztN!=null?letztN+st:0),konk?Infinity:Math.ceil((F-bwF)/st)*st),lo,hi);
   /* nie unter dem eigenen letzten Gebot (T37.6), sondern eine Stufe darüber: „Bieten“ ohne Verschieben ist sonst Stillstand. Nach neuem Öffnen aus v.letzt (Prüfung JH5).
-     Bausteine (Bonus, Tausch) senken Untergrenze und Startwert, sonst zahlte man mit Tausch zwangsweise zu viel (Prüfung JH4). */
+     Bausteine (Bonus, Tausch) senken Untergrenze und Startwert, sonst zahlte man mit Tausch zwangsweise zu viel (Prüfung JH4).
+     Nie über der Forderung: Sank sie seit dem letzten Gebot (Deadline Day, Nachlass, Liste), zahlte „Bieten“ ohne Verschieben sonst zu viel (Prüfung JI3). */
   TG.lo0=F*0.5;
   const satz=TG.satz||(pause?`Über ${p.n} reden wir bis ${datumKurz(v.pause)} nicht mehr.`:konk?`Ein anderer Verein bietet ${fmt(v.konk.amt)}. Gehen Sie mit, gehört er Ihnen.`:gegen?`Unser letztes Wort war ${fmt(F)}.`:p.list?`${trGrund(p)} Für ${fmt(F)} gehört er Ihnen.`:`${p.n}? ${trGrund(p)} Unter ${fmt(F)} geben wir ihn nicht her.`);
   ov(`<div class="phead"><h2>Angebot: ${esc(p.n)}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg tg">

@@ -1,7 +1,8 @@
 // Transfers plausibel (K35l W5l10 Nr. 3, Test 8 N194; popolupo, 14.12.2026, hier nicht gelaufen: kein Node.js auf dem Rechner).
 // 1. Stammspieler der drei Vereine mit dem höchsten Ansehen gehen nicht an Vereine unter Platz 10 (Ansehen): kein Stammspieler, der zugleich wechseln
 //    will (gehaltMitInteresse) und den sein Verein auch für jeden Preis abgibt (kaufRunde mit einer Milliarde). Ausnahme: Ausstiegsklausel.
-//    Stammspieler = in seiner besten Elf (bestXI). Käufer: Bundesliga Platz 11 bis 18 nach Ansehen, dazu je drei aus der 2. und 3. Liga.
+//    Stammspieler = in seiner besten Elf nach Stärke und Position (stammElf: alle gesund, frisch, in mittlerer Form, Prüfung JI1; die Elf von heute
+//    mit Tagesform wechselt nach jedem Spiel). Käufer: Bundesliga Platz 11 bis 18 nach Ansehen, dazu je drei aus der 2. und 3. Liga.
 // 2. Anteil wechselbereiter Spieler je Paar als Richtwert (damit ein Anstieg auffällt); ein stärkerer Käufer bekommt nicht weniger als ein viel schwächerer.
 // 3. Jede Verhandlung endet mit Einigung oder Abbruch, nie in einer Schleife: Kauf (Spottangebot, knapp unter dem Gegenangebot, stur gleich, Gegenangebot annehmen),
 //    Verkauf deines Spielers (Gegenforderung über dem Höchstgebot), Vertrag (zu wenig Gehalt, für deinen und einen fremden Spieler).
@@ -22,7 +23,7 @@ const gibtAb=p=>{ruhig();const r=F.kaufRunde(p,MRD);ruhig();return!!(r&&r.ok);};
 console.log(`Seed ${SEED}. Oben: ${top.map(t=>`${t.name} (${t.rep})`).join(', ')}`);
 // 1. und 2.
 const zuViel=[],anteil={};
-for(const T of top){const stamm=F.bestXI(T.id,T.form).filter(x=>x!=null).map(id=>S.pl.find(p=>p.id===id)),kader=F.squad(T.id);anteil[T.sh]=[];
+for(const T of top){const stamm=[...(F.stammElf?F.stammElf(T.id):new Set(F.bestXI(T.id,T.form).filter(x=>x!=null)))].map(id=>S.pl.find(p=>p.id===id)),kader=F.squad(T.id);anteil[T.sh]=[];
   for(const K of kaeufer){ichBin(K);const bereit=kader.filter(willWechseln).length;anteil[T.sh].push([K,bereit,kader.length]);
     const gehen=stamm.filter(p=>!p.ak&&willWechseln(p)&&gibtAb(p));
     if(gehen.length)zuViel.push(`${T.sh}→${K.sh} (${K.rep}): ${gehen.length} (${gehen.slice(0,3).map(p=>p.n).join(', ')}${gehen.length>3?' …':''})`);}}

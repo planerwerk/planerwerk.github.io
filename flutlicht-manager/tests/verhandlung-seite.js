@@ -7,7 +7,9 @@
 // 5. Spieler aus dem Ausland: keine Bausteine. Die ganze Spielerkarte hat das Kästchen für den Weiterverkauf.
 // 6. Prüfung JH5: Gespräch schließen und wieder öffnen: Der Regler steht über dem letzten Gebot, „Bieten“ ohne Verschieben ist kein Stillstand.
 // 7. Prüfung JH4: Mit einem Tauschspieler reicht der Regler unter die halbe Forderung.
-// 8. Prüfung JH3, JH6: Der Stammspielerschutz bleibt, wenn sich beim Verein Spieler verletzen; eine Einigung gilt trotzdem; ausleihen geht dann auch nicht.
+// 8. Prüfung JH3, JH6, JI1, JI2: Der Stammspielerschutz bleibt, wenn sich beim Verein Spieler verletzen oder müde und außer Form sind; eine Einigung gilt trotzdem;
+//    ein geschützter Ergänzungs- oder Rotationsspieler ist auch nicht auszuleihen, und seine Karte bietet es nicht an.
+// 9. Prüfung JI3: Ist die Forderung seit dem letzten Gebot gesunken, steht der Regler nach neuem Öffnen nicht über der Forderung.
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),note=t=>{if(!P.includes(t))P.push(t);},pruef=(ok,t)=>{if(!ok)note(t);};
   const el=id=>document.getElementById(id),satz=()=>((document.querySelector('#ov .zg-sagt')||{}).textContent||''),geduld=()=>document.querySelectorAll('#ov .zg-geduld i.an').length;
@@ -75,13 +77,25 @@ module.exports=async()=>{
     // 8
     {const gross=S.teams.filter(t=>aktiv(t)&&t.id!==S.my&&t.id<AV0&&t.rep-myT().rep>=RTR.stammSchutz.abstand).sort((a,b)=>b.rep-a.rep)[0];
       if(gross){const kad=squad(gross.id),vor=kad.map(stammGeschuetzt),inj=kad.map(x=>x.inj),weg=kad.filter(stammGeschuetzt).slice(0,3);
+        const zu=kad.map(x=>[x.fit,x.form,x.sp]);
         try{weg.forEach(x=>{x.inj=30;});const nach=kad.map(stammGeschuetzt),anders=kad.filter((x,i)=>vor[i]!==nach[i]);
-          pruef(!anders.length,`Nach drei Verletzten bei ${gross.name} ändert sich der Schutz für ${anders.map(x=>x.n).join(', ')}`);}
-        finally{kad.forEach((x,i)=>{x.inj=inj[i];});}
+          pruef(!anders.length,`Nach drei Verletzten bei ${gross.name} ändert sich der Schutz für ${anders.map(x=>x.n).join(', ')}`);
+          kad.forEach((x,i)=>{x.inj=inj[i];if(vor[i]){x.fit=55;x.form=2;x.sp=10;}});const muede=kad.map(stammGeschuetzt),anders2=kad.filter((x,i)=>vor[i]!==muede[i]);
+          pruef(!anders2.length,`Müde und außer Form: bei ${gross.name} ändert sich der Schutz für ${anders2.map(x=>x.n).join(', ')}`);}
+        finally{kad.forEach((x,i)=>{x.inj=inj[i];[x.fit,x.form,x.sp]=zu[i];});}
         const s=kad.find(stammGeschuetzt);if(s){pruef(ausleihenGrund(s),`${s.n} ist „zu keinem Preis“ zu haben, aber ausleihbar`);
           const neu=!(S.verh&&S.verh[s.id]),vs=verhandlung(s),e0=vs.einig;vs.einig={fee:1,bis:S.tag+5};pruef(!stammGeschuetzt(s),`Einigung über ${s.n} gilt nicht mehr, weil er Stammspieler ist`);
           if(neu)delete S.verh[s.id];else vs.einig=e0;}}
-      else L.push('Kein Verein mit deutlich mehr Ansehen für die Probe JH3');}
+      else L.push('Kein Verein mit deutlich mehr Ansehen für die Probe JH3');
+      const r=S.pl.find(x=>stammGeschuetzt(x)&&RLE.holenRollen.includes(kaderRolle(x))&&!x.wech&&!istLeihe(x));
+      if(r){pruef(/auch nicht leihweise/.test(ausleihenGrund(r)||''),`${r.n} (${kaderRolle(r)}) ist geschützt, aber ausleihbar: „${ausleihenGrund(r)}“`);
+        pruef(!/würde ihn bis zum Saisonende abgeben/.test(leiheKarte(r)),`Karte von ${r.n} bietet „Ausleihen“ an, obwohl er zu keinem Preis zu haben ist`);}
+      else L.push('Kein geschützter Ergänzungs- oder Rotationsspieler für die Probe JI2');}
+    // 9
+    {const h=kandidat(schon());if(h){trAngebot(h.id);await w(30);const Fh=forderung(h),st=RM.runden||25000;setz(Math.round(Fh*0.92/st)*st,0,0);trBieten();await w(20);
+      const vh=verhandlungVon(h);if(vh&&vh.r===1&&!(TG&&TG.erg)){TG=null;closeOv();vh.letzt=Math.round(forderung(h)*1.3/st)*st;trAngebot(h.id);await w(30);
+        const start=+el('tg-fee').value,Fn=forderung(h);pruef(start<=Math.ceil(Fn/st)*st,`Forderung ${fmt(Fn)}, letztes Gebot ${fmt(vh.letzt)}: Regler startet bei ${fmt(start)}, über der Forderung`);}
+      TG=null;closeOv();}}
     // 5. Ausland: keine Bausteine; ganze Spielerkarte mit Kästchen
     const a=S.ausland&&S.ausland.pl.find(x=>!x.wech&&gehaltMitInteresse(x,wechselInteresse(x))!=null&&!trKaufHindernis(x));
     if(a){trAngebot(a.id);await w(30);pruef(!document.querySelector('#ov .tg-bausteine'),'Ausland: Bausteine im Gespräch, die es dort nicht gibt');closeOv();TG=null;}
