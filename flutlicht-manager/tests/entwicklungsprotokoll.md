@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Positionsfilter sichtbar (K35l W5l6, N193, vorläufig):**
+    - Erste Filterzeile über der Liste: „Alle · TW · Abwehr · Mittelfeld · Sturm“. Darunter stehen die genauen Positionen, ohne Gruppe alle 14, sonst die der Gruppe (Mittelfeld: DM, ZM, SM, OM, LM, RM). Das kleine Spielfeld oben im Filterkasten ist weg.
+    - Alle aktiven Filter stehen als Merkmal mit ✕ über der Liste („Mittelfeld ✕“, „bezahlbar ✕“, „bis 21 ✕“). Ein Klick nimmt den Filter weg.
+    - Sortierung und Ansicht stehen rechts in der Positionszeile, damit die Liste nicht kleiner wird. Karten und Liste nennen die genaue Position („ZM“ statt „MF“).
+    - Dabei gefunden: Im Ausland-Filter wurden lange Vereinsnamen auf den Karten ohne Tooltip abgeschnitten. Name und Verein haben jetzt einen Tooltip.
+    - Neuer Test `tests/ui-positionsfilter.js`.
   - **Spielstände nach Konvention (K35l W5l5, N201, vorläufig):**
     - Die Diskette öffnet „Spielstand“ mit „Laden …“, „Speichern unter …“ und „Speichern“ (Hauptknopf rechts). Strg+S speichert, Strg+Umschalt+S fragt nach dem Platz.
     - Spielstände als Liste mit Plätzen: Name, Verein mit Wappen, Saison und Spieltag, Datum im Spiel, gespeichert am („heute 14:32“). „Automatisch“ steht oben und lässt sich nicht überschreiben. Höchstens 20 eigene Plätze.

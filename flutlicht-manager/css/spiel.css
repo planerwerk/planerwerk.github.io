@@ -867,9 +867,18 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tm-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:350px}
 .tm-seite>.as-kopf,.tm-seite>.tm-filter{flex:none}
 .tm-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;min-height:0}
-.tm-markt-sp{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:0}
+.tm-markt-sp{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;padding:0} /* Positionszeile (W5l6), Zeile mit Zahl und Sortierung, Liste, Hinweis */
 .tm-markt-sp>p{margin:4px 10px 6px}
 .tm-reihe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-bottom:2px solid var(--rule)}
+/* Position als erste Filterzeile über der Liste (K35l W5l6): Gruppen groß, genaue Positionen darunter, aktive Filter als Merkmal mit ✕ */
+.tm-posreihe{display:grid;gap:5px;padding:7px 10px 6px;border-bottom:2px solid var(--rule)}
+.tm-posoben{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tm-posoben .tm-rechts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tm-posreihe .aus{opacity:.45}
+.tm-posgruppen .tm-chip{font-size:14px;min-height:32px;padding:3px 14px}
+.tm-posfein .tm-chip{font-size:11px;min-height:24px;padding:1px 8px}
+.tm-aktiv{display:inline-flex;flex-wrap:wrap;gap:5px}
+.tm-chip.tm-merkmal{background:var(--signal);border-color:var(--chalk)}
 .tm-reihe>b{font-size:15px}
 .tm-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max-content;gap:10px;padding:10px;overflow:auto;align-content:start;min-height:0}
 .tm-liste{overflow:auto;padding:6px 10px;min-height:0}
