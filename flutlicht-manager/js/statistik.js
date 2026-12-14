@@ -136,7 +136,9 @@ function statistikSaison(sm){const st=statS(),s=S.season,E=RSTAT.ehrung,L=saison
   const geehrt=new Map();LIGEN.forEach(lg=>{const x=a.ehr[lg],g=(e,was)=>{if(!e)return;const p=PIX.get(e[0]);if(!p)return;p.ehj=s;if(!geehrt.has(p))geehrt.set(p,[]);geehrt.get(p).push(was+(lg>1?` (${ligaName(lg)})`:''));};
     x.ts.forEach(e=>g(e,'Torschützenkönig'));x.elf.forEach(e=>g(e,'Elf des Jahres'));g(x.sp,'Spieler der Saison');g(x.ta,'Talent der Saison');
     if(x.tr&&x.tr[0]===S.my){rufAendern(E.trainerRuf);st.vit.push({s,k:'trainer',lg,tid:S.my});news(`Du bist Trainer der Saison${lg>1?` in der ${ligaName(lg)}`:''}! Ruf +${E.trainerRuf}.`,'good');}});
-  geehrt.forEach((w,p)=>{if(p.team===S.my)news(`Ehrung für ${p.n}: ${w.join(', ')}.`,'good');});
+  // Eigene Geehrte in einem Brief, nach Ehrung geordnet (Test ui-post, 14.12.2026: vorher ein Brief je Spieler, sechs für die Elf des Jahres)
+  {const je=new Map();geehrt.forEach((w,p)=>{if(p.team!==S.my)return;w.forEach(x=>{if(!je.has(x))je.set(x,[]);je.get(x).push(p.n);});});
+    if(je.size)news(`Ehrungen für deine Spieler: ${[...je].map(([x,l])=>`${x}: ${l.join(', ')}`).join('; ')}.`,'good');}
   const e1=a.ehr[1];if(e1.ts.length)news(`Torschützenkönig der 1. Bundesliga: ${e1.ts.map(x=>`${x[1]} (${tn(x[2])}, ${x[3]} Tore)`).join(' und ')}.${e1.sp?` Spieler der Saison: ${e1.sp[1]} (${tn(e1.sp[2])}).`:''}`);
   // Vitrine (K34 §5.7)
   const v=(k,lg)=>st.vit.push({s,k,lg,tid:S.my});a.m.forEach((id,i)=>{if(id===S.my)v('meister',i+1);});if(sm.cup===S.my)v('pokal',0);if(sc===S.my)v('supercup',0);

@@ -49,7 +49,10 @@ const KLEINIGKEIT=[/^Gerüchteküche, /,/^Interview: /,/ ist krank \(/,/ zurück
   /^Pokalsensation/,/^Höchster Sieg der Vereinsgeschichte/,/^Dauerkarten: /,/^Letzter Transfertag/,/^Kaderliste /,/^Europapokal: Startgeld/,/ vorläufig gesperrt/,/^Sportgericht: Der Verein nimmt die Strafe an/,
   /^Verletzung \([^)]*\): .*Erste Einschätzung: (\d+(–\d+)? Tage?|1(–2)? Wochen?)\./];
 const fremdesZitat=t=>{const m=/^[^:(]+ \(([^)]+)\) nach dem \d+:\d+ gegen /.exec(t);return!!(m&&S&&S.teams&&S.teams[S.my]&&m[1]!==S.teams[S.my].name);}; /* Stimmen anderer Vereine nach ihrem Spiel */
-const kleinigkeit=t=>KLEINIGKEIT.some(r=>r.test(t))||fremdesZitat(t);
+// Saisonende fremder Ligen (Test ui-post, 14.12.2026: 15 Briefe in der letzten Woche): Relegation, Aufsteiger aus der Regionalliga, Torschützenkönig, Meister,
+// wenn dein Verein darin nicht vorkommt (der Meister nur, wenn du nicht in der 1. Liga bist). Stehen weiter in der Zeitung und hinter „Auch Kleinigkeiten“.
+const fremdesSaisonende=t=>{const me=S&&S.teams&&S.teams[S.my];if(!me||t.includes(me.name))return false;return/^(Relegation( 2\.\/3\. Liga)?: |Aus der Regionalliga steigen auf: |Torschützenkönig der )/.test(t)||(me.lg!==1&&/ ist Deutscher Meister \d/.test(t));};
+const kleinigkeit=t=>KLEINIGKEIT.some(r=>r.test(t))||fremdesZitat(t)||fremdesSaisonende(t);
 // Ankündigungen, deren Entscheidung ohnehin oben in der Post unter „Offen“ steht, nicht noch einmal als Nachricht (N191)
 const POST_DOPPELT=[/Deine Entscheidung steht in der Post\.$/,/^Pressekonferenz (heute|morgen): .*In der Post hingehen/];
 const nurMedien=(t,c)=>(!c&&NUR_MEDIEN.some(r=>r.test(t)))||POST_DOPPELT.some(r=>r.test(t))||kleinigkeit(t);

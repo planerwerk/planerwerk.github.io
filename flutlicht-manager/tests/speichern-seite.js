@@ -22,7 +22,7 @@ module.exports=async(o={})=>{
     importSave(a);await warte(10);if(!document.getElementById('laden-ja'))note(`${ort}: „Datei laden“ fragt nicht vor dem Ersetzen`);else{document.getElementById('laden-ja').click();await warte(20);}ruhig();
     const c=JSON.stringify(S),c0=ohneUi(c);if(a0!==c0)note(`${ort}: nach „Datei laden“ anders (${unterschied(a0,c0)})`);runden++;L.push(`${ort}: Tag ${S.tag} (${datumKurz(S.tag)}), Phase ${S.phase}, ${Math.round(a.length/1024)} KB, Rundreise ${a0===b0&&a0===c0?'gleich':'ANDERS'}`);};
   const tag=()=>{ruhig();weiter();ruhig();};
-  const bis=(bed,max,was)=>{for(let i=0;i<max&&!bed();i++){try{tag();}catch(e){note(`weiter (${was}): ${e.message}`);return false;}}if(!bed()){note(`${was} nicht erreicht (${max} Tage)`);return false;}return true;};
+  const bis=(bed,max,was)=>{for(let i=0;i<max&&!bed()&&!S.fired;i++){try{tag();}catch(e){note(`weiter (${was}): ${e.message}`);return false;}}if(!bed()){if(S.fired)L.push(`${was}: vorher entlassen (${datumKurz(S.tag)}), nicht geprüft`);else note(`${was} nicht erreicht (${max} Tage)`);return false;}return true;};
   // Vorbereitung
   ruhig();await rund(`Vorbereitung`);
   // unterbrochenes Live-Spiel
