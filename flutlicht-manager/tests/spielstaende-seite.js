@@ -5,6 +5,8 @@
 // 6. Im Fenster „Spielstand“ keine Karriere, keine Fehlermeldung, kein „Neues Spiel“; die stehen in den Einstellungen. 7. Kaputte Datei: eigene Meldung.
 // 8. Prüfung JH2: Strg+S über einem fremden Fenster (ohne eigenen Platz) ersetzt es nicht, während der Konferenz geschieht nichts; Laden beendet eine laufende Konferenz.
 // 9. Prüfung JH7: Lässt sich das Verzeichnis nicht schreiben, gibt es kein „Gespeichert“, keinen unsichtbaren Platz und S.platz bleibt.
+// 10. PLAN U2: Ein Stand der Vorversion bleibt ohne Schritt abgelehnt („ältere Version“). Mit eingetragenen Schritten wird er Schritt für Schritt umgestellt
+//     (auch über zwei Versionen, in der richtigen Reihenfolge) und lässt sich als Datei laden. Ein Schritt mit Fehler lässt den Stand abgelehnt.
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),ov=document.getElementById('ov'),note=t=>{if(!P.includes(t))P.push(t);};
   const h2=()=>(ov.querySelector('h2')||{textContent:''}).textContent.trim(),knopf=t=>[...ov.querySelectorAll('button')].find(b=>b.textContent.trim()===t);
@@ -60,6 +62,17 @@ module.exports=async()=>{
       try{const ok=aufPlatzSpeichern(3,'Probe voll');await w(10);
         pruef(!ok&&S.platz===pl0&&!speicherLesen(platzSchluessel(3))&&!plaetze().some(x=>x.n===3)&&!/Gespeichert/.test(toastT()),`Verzeichnis voll: ${ok?'meldet Erfolg':'kein Erfolg'}, S.platz ${S.platz}, Platz 3 ${speicherLesen(platzSchluessel(3))?'bleibt unsichtbar liegen':'weg'}, Meldung „${toastT()}“`);}
       finally{platzSchreiben=alt;platzWeg(platzSchluessel(3));if(pl0!=null)S.platz=pl0;else delete S.platz;}}
+    // 10
+    {const V=REGELN.spielstand.version,roh=JSON.stringify(S),vorV=n=>{const d=JSON.parse(roh);d.v=V-n;return d;},S0=S,alt1=SPIELSTAND_SCHRITTE[V-1],alt2=SPIELSTAND_SCHRITTE[V-2];
+      try{delete SPIELSTAND_SCHRITTE[V-1];delete SPIELSTAND_SCHRITTE[V-2];
+        const a=vorV(1);pruef(!spielstandHeben(a)&&a.v===V-1,'Vorversion ohne Schritt gilt als umgestellt');
+        importSave(JSON.stringify(vorV(1)),'datei');await w(10);pruef(S===S0&&/älteren Version/.test(toastT()),`Vorversion ohne Schritt als Datei: „${toastT()}“`);closeOv();
+        const folge=[];SPIELSTAND_SCHRITTE[V-2]=d=>{folge.push(d.v);d.probeU2=1;};SPIELSTAND_SCHRITTE[V-1]=d=>{folge.push(d.v);d.probeU2=(d.probeU2||0)*10+2;};
+        const b=vorV(2);pruef(spielstandHeben(b)&&b.v===V&&b.probeU2===12&&folge.join()===`${V-2},${V-1}`,`Zwei Schritte: Version ${b.v}, Reihenfolge ${folge.join()}, Wert ${b.probeU2}`);
+        SPIELSTAND_SCHRITTE[V-1]=()=>{throw new Error('Probe');};const c=vorV(1);pruef(!spielstandHeben(c),'Schritt mit Fehler gilt als umgestellt');
+        SPIELSTAND_SCHRITTE[V-1]=d=>{d.probeU2=7;};importSave(JSON.stringify(vorV(1)),'datei');await w(10);const ja=document.getElementById('laden-ja');if(ja)ja.click();await w(30);
+        pruef(S!==S0&&S.v===V&&S.probeU2===7,`Vorversion mit Schritt als Datei nicht geladen (Version ${S.v}, Meldung „${toastT()}“)`);}
+      finally{if(alt1)SPIELSTAND_SCHRITTE[V-1]=alt1;else delete SPIELSTAND_SCHRITTE[V-1];if(alt2)SPIELSTAND_SCHRITTE[V-2]=alt2;else delete SPIELSTAND_SCHRITTE[V-2];if(S&&S.probeU2!=null)delete S.probeU2;closeOv();}}
     L.push(`Plätze angelegt, mit Strg+S gespeichert, überschrieben gefragt, geladen und gelöscht; ${P.length} Probleme`);
   }finally{closeOv();[1,2].forEach(n=>platzWeg(platzSchluessel(n)));try{if(altVz)platzSchreiben(platzVerzeichnis(),altVz);else localStorage.removeItem(platzVerzeichnis());}catch(e){}if(plAlt)S.platz=plAlt;}
   return{log:L,probleme:P};};

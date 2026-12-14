@@ -7,6 +7,17 @@
 // weil der geladene Stand auch „Automatisch“ ersetzt). Export und Import als Datei, der Text-Code steht unter „Erweitert“.
 // Karriere, Angaben für eine Fehlermeldung und „Neues Spiel“ stehen seitdem in den Einstellungen.
 let PLATZ_J=null; // der Spielstand als Text beim letzten Speichern auf einem Platz oder Laden davon (für „nicht gespeichert“)
+// Alte Spielstände umstellen statt ablehnen (PLAN U2, konzepte/_luecken.md L1, Prüfung GK5; popolupo, 14.12.2026, vorläufig). Wer REGELN.spielstand.version
+// von v auf v+1 erhöht, trägt hier den Schritt SPIELSTAND_SCHRITTE[v] ein: eine Funktion, die den Stand der Version v umbaut (neue Felder mit Startwerten,
+// umbenannte Felder, neu berechnete Werte). spielstandHeben führt alle Schritte nacheinander aus, beim automatischen Stand, bei Plätzen und bei Dateien.
+// Fehlt ein Schritt, bleibt es bei der Meldung „ältere Version“. Bisher gibt es keinen: Version 4 gilt seit K03, ältere Stände lassen sich nicht umstellen.
+// Kleine Ergänzungen ohne neue Version (verhUmstellen, vertragUmstellen …) laufen wie bisher nach dem Laden.
+const SPIELSTAND_SCHRITTE={
+  // 4: d=>{ /* Beispiel: for(const p of d.pl)if(p.neu==null)p.neu=0; */ },
+};
+function spielstandHeben(d){const V=REGELN.spielstand.version;if(!d||typeof d!=='object'||!Number.isInteger(d.v)||d.v>=V)return!!d&&d.v===V;
+  while(d.v<V){const f=SPIELSTAND_SCHRITTE[d.v];if(typeof f!=='function')return false;const v0=d.v;try{f(d);}catch(e){return false;}if(d.v===v0)d.v=v0+1;}
+  return d.v===V;}
 const platzSchluessel=n=>`${REGELN.spielstand.schluessel}-platz-${n}`,platzVerzeichnis=()=>`${REGELN.spielstand.schluessel}-plaetze`;
 function plaetze(){try{const t=speicherLesen(platzVerzeichnis());const l=t?JSON.parse(t):[];return Array.isArray(l)?l.filter(p=>p&&Number.isInteger(p.n)):[];}catch(e){return[];}}
 // Im Browser passt ein zweiter Stand neben dem automatischen oft nur gepackt (etwa 5 Mio. Zeichen je Seite)
@@ -59,9 +70,9 @@ function spLadenFenster(){const l=plaetze();
 function spLadenFragen(n){const p=plaetze().find(x=>x.n===n);if(!p)return;if(!ungespeichert()){spLaden(n);return;}
   ov(`<div class="phead"><h2>„${esc(p.name)}“ laden?</h2><button class="x" onclick="spLadenFenster()" aria-label="Zurück">✕</button></div>
   <p>Dein laufender Stand (${esc(myT().name)}, Saison ${saisonText(S.season)}, ${esc(datumKurz(S.tag))}) ${S.platz?'ist seit dem letzten Speichern verändert. Beim Laden gehen die Änderungen verloren.':'liegt auf keinem eigenen Platz. Beim Laden geht er verloren.'}</p>
-  <div class="row zg-knoepfe"><button type="button" id="sp-nein" onclick="spLadenFenster()">Doch nicht</button><button type="button" onclick="spSpeichernUnter()">Erst speichern unter …</button><button type="button" class="go" id="sp-ja" onclick="spLaden(${n})">Laden</button></div>`);}
+  <div class="row zg-knoepfe"><button type="button" id="sp-nein" onclick="spLadenFenster()">Doch nicht</button><button type="button" onclick="spSpeichernUnter(true)">Erst speichern unter …</button><button type="button" class="go" id="sp-ja" onclick="spLaden(${n})">Laden</button></div>`);}
 function spLaden(n){let d=null;try{const t=speicherLesen(platzSchluessel(n));d=t?JSON.parse(t):null;}catch(e){d=null;}
-  const f=d?spielstandFehler(d,'platz'):'Dieser Platz ist leer.';if(f){toast(f);return;}d.platz=n;spielstandUebernehmen(d);if(S===d)PLATZ_J=JSON.stringify(S);}
+  if(d)spielstandHeben(d);const f=d?spielstandFehler(d,'platz'):'Dieser Platz ist leer.';if(f){toast(f);return;}d.platz=n;spielstandUebernehmen(d);if(S===d)PLATZ_J=JSON.stringify(S);}
 function spLoeschenFragen(n){const p=plaetze().find(x=>x.n===n);if(!p)return;
   ov(`<div class="phead"><h2>„${esc(p.name)}“ löschen?</h2><button class="x" onclick="spLadenFenster()" aria-label="Zurück">✕</button></div>
   <p>${esc(p.mgr||'')} ${p.verein?esc(mitVerein('bei',p.verein)):''}, Saison ${p.season?saisonText(p.season):'–'}, gespeichert ${esc(gespeichertAm(p.zeit))}. Das lässt sich nicht rückgängig machen.</p>

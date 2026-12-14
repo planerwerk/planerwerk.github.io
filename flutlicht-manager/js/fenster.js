@@ -355,7 +355,7 @@ function spielstandFehler(d,quelle){const V=REGELN.spielstand.version;if(!d||typ
   return'';}
 const saisonText=s=>`${s}/${String((s+1)%100).padStart(2,'0')}`;
 function importSave(txt,quelle){let d=null;try{d=JSON.parse(txt!=null?txt:document.getElementById('imp').value);}catch(e){}
-  const f=spielstandFehler(d,quelle);if(f){toast(f);return;}delete d.platz; /* ein eingeführter Stand gehört zu keinem Platz dieses Rechners (W5l5) */
+  spielstandHeben(d);const f=spielstandFehler(d,quelle);if(f){toast(f);return;}delete d.platz; /* ein eingeführter Stand gehört zu keinem Platz dieses Rechners (W5l5) */
   if(S||hasSave()){LADE_KANDIDAT=d;ladenFragen(d);return;}
   spielstandUebernehmen(d);}
 function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KANDIDAT=null;closeOv()`;
