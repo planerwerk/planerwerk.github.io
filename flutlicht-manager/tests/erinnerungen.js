@@ -57,7 +57,7 @@ const SEED=4711;
   delete S.einst.aus.kader;delete S.einst.bekannt;delete S.einst.aus.frist; /* wie ein Stand von vorher, „frist“ selbst wieder an */
   ev('erinnerungenUmstellen()');const neuAus=!ev("erinnerungAn('kader')"),fristAn=ev("erinnerungAn('frist')"),bekannt=(S.einst.bekannt||[]).includes('kader');
   delete S.einst.aus.kader;ev('erinnerungenUmstellen()');const zweitesMal=ev("erinnerungAn('kader')"); /* bekannt: ein zweites Laden schaltet nicht erneut ab */
-  const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);W2.S.my=19;W2.S.mgr='T';F2.setTarget();F2.stufeAnwenden('normal');W2.ev('erinnerungenUmstellen()');const normal=W2.ev("erinnerungAn('kader')")&&!(W2.S.einst&&W2.S.einst.bekannt);
-  pruef(neuAus&&fristAn&&bekannt&&zweitesMal&&normal,'Alter Spielstand auf Schwer: neue Erinnerungsart beim Laden aus, selbst Eingeschaltetes bleibt an, auf Normal unverändert (Prüfung JR4)',`kader aus ${neuAus}, frist an ${fristAn}, gemerkt ${bekannt}, danach wieder einschaltbar ${zweitesMal}, Normal ${normal}`);}
+  const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);W2.S.my=19;W2.S.mgr='T';F2.setTarget();F2.stufeAnwenden('normal');W2.ev('erinnerungenUmstellen()');const normal=W2.ev("erinnerungAn('kader')")&&!(W2.S.einst&&W2.S.einst.bekannt); /* Normal: Stand bleibt unberührt */
+  pruef(neuAus&&fristAn&&bekannt&&zweitesMal&&normal,'Alter Spielstand auf Schwer: neue Erinnerungsart beim Laden aus, selbst Eingeschaltetes bleibt an, auf Normal bleibt sie an (Prüfung JR4, JS6)',`kader aus ${neuAus}, frist an ${fristAn}, gemerkt ${bekannt}, danach wieder einschaltbar ${zweitesMal}, Normal ${normal}`);}
 
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

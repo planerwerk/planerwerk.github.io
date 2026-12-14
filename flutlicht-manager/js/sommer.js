@@ -2,7 +2,8 @@
 // Saisonbelastung als verdeckter Wert, Leistungstest beim Auftakt, Springen im Sommer bis zum nächsten echten Halt.
 
 // Trainingsauftakt deines Vereins: Standard aus dem Kalender, früher oder später nach deiner Wahl (K12a §4.1). Computer-Vereine nehmen den Standard.
-const auftaktTag=t=>S.plan.trainingsauftakt+(t&&t.id===S.my&&S.sommer&&!autoB('sommer')?S.sommer.versatz||0:0);
+// Frühestens Tag 1 (2. Juli): „eine Woche früher“ lag sonst in manchen Jahren vor der Saison oder auf Tag 0 und kam nie (Prüfung JS1)
+const auftaktTag=t=>Math.max(1,S.plan.trainingsauftakt+(t&&t.id===S.my&&S.sommer&&!autoB('sommer')?S.sommer.versatz||0:0));
 // Urlaubswahl deines Vereins (Wochen) mit Vorschlag des Co-Trainers nach der Saisonbelastung der Stammspieler
 const urlaubWochen=t=>t&&t.id===S.my&&S.sommer&&S.sommer.urlaub&&!autoB('sommer')?S.sommer.urlaub:RSO.urlaubStandard;
 function urlaubVorschlag(tid){const sq=squad(tid).sort((a,b)=>(b.sb||0)-(a.sb||0)).slice(0,14),m=sq.length?sq.reduce((a,p)=>a+(p.sb||0),0)/sq.length:0;
@@ -24,7 +25,7 @@ function laufplanTag(p){const L=RSO.laufplan;if(hatEig(p,'partyloewe')){p.ko=Mat
 // Neue Saison: Urlaubszustand für alle zurücksetzen, die schon fertig sind (der Zähler läuft weiter, falls jemand noch im Urlaub ist)
 function sommerNeueSaison(){S.teams.forEach(t=>{if(t.urlaub>0)return;if(!t.urlaubFertig&&t.urlaubAb==null)return;t.urlaubAb=null;});}
 // Nach dem Auftakt: Merker zurücksetzen, damit der nächste Sommer neu beginnt
-function sommerAuftakt(t){t.urlaubFertig=false;t.urlaubAb=null;}
+function sommerAuftakt(t,d){t.urlaubFertig=false;t.urlaubAb=null;if(d!=null)t.auftaktAm={s:S.season,d};}
 // Leistungstest (K12a §5.2) am zweiten Tag nach dem Auftakt: genaue Kondition, Auffällige
 function leistungstest(){const sq=squad(S.my).filter(p=>p.inj<=0&&!beiNationalteam(p)); /* FQ3: wer noch beim Turnier ist, fehlt beim Test */if(!sq.length)return;const m=sq.reduce((a,p)=>a+p.ko,0)/sq.length,T=RSO.leistungstest;
   const dick=sq.filter(p=>p.ko<=m-T.uebergewichtAb).sort((a,b)=>a.ko-b.ko).slice(0,T.meldungenMax),top=sq.filter(p=>p.koVor!=null&&p.ko>p.koVor+0.5).sort((a,b)=>(b.ko-b.koVor)-(a.ko-a.koVor)).slice(0,T.meldungenMax);

@@ -424,6 +424,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JS: der erste Tag jeder Saison und der Trainingsauftakt (14.12. abends):**
+    - JS1 (hoch, älter): „Trainingsauftakt eine Woche früher“ kam in fast keiner Saison. Danach lief bis zu acht Wochen kein Training.
+    - JS2 bis JS7 und JS9 sind behoben, JS8 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - Der 1. Juli bekommt jetzt seine Tagesroutine.
+    - `tests/seed-seite.js` fand einen Rückschritt im ersten Versuch zu JS6, der vor dem Commit behoben wurde.
+    - Grün in der Hülle: `sommer` (8, die zwei neuen Prüfungen auf dem alten Stand rot), `erinnerungen` (6), `vorbereitung` (7), `testspiele` (21), `training` (21), `wettbewerbe` (23).
+    - Grün als Seitentests: `saison-weiter`, `speichern` und `seed`.
   - **Prüfung JR und lange Fuzz-Karrieren (14.12. abends):**
     - JR1 (mittel, Rückschritt durch JQ6), JR2, JR4 und JR5 sind behoben, JR3 und JR6 bleiben bewusst offen.
     - `flutlicht-tools/fuzzbau.pl` hat ein viertes Argument für die Endsaison bekommen.

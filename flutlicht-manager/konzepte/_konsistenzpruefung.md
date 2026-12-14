@@ -4705,4 +4705,25 @@ Ohne Befund blieb die Sperre aus JQ1. Alle Spiele eines Tages entstehen in einer
 | JR5 | Kleinigkeit: Der Vorbericht sagte auch bei unter elf Spielern „werden automatisch ersetzt“. | ✅ behoben: dann „für eine volle Elf fehlen Spieler“ |
 | JR6 | Kleinigkeit: Der neue Test deckt nur die Sperre ab, nicht den Weg über den Fehler im Abschluss. | offen, bewusst |
 **Fuzz-Befund nach JR (14.12.):** Lange Karrieren (fünf Saisons, Versatz 9000) fanden bei Freiburg (Seed 10006) nach dem Saisonwechsel ein abgelaufenes Angebot. Ursache: Der erste Tag jeder Saison läuft ohne die tägliche Routine (`newSeason`, dann `break` in `weiter`). Ein Angebot mit Frist 30. Juni stand deshalb bis zum 2. Juli in der Liste und ließ sich am 1. Juli noch annehmen. ✅ behoben in `newSeasonLauf` (js/saison.js): Nach dem Verschieben der Fristen gehen abgelaufene Angebote, sie zählen wie abgelehnt. Neue Prüfung in `tests/sommer.js`, die auf dem alten Stand rot ist.
+## JS. Prüfung von 089a842 und 4bb1f7a, dazu der erste Tag jeder Saison (popolupo, Prüf-Agent nur lesend)
+
+Der erste Tag jeder neuen Saison (1. Juli) lief ohne Tagesroutine: In `weiter` folgte auf `newSeason()` sofort `break`. Seit 4bb1f7a ist bekannt, dass dadurch abgelaufene Angebote stehen blieben. Die Prüfung fand mehr.
+
+Ohne Befund blieben:
+- `versprechenAngebot` beim Saisonwechsel;
+- Fristen, die `fristenSaisonwechsel` verschiebt (alle mit `>`, `>=`, `<=` verglichen, nie mit `===`);
+- was `newSeasonLauf` schon erledigt (`wechselVollziehen`, `leiheEnde`, `lizenzNachweis`, Finanzbuchungen);
+- `erinnerungenUmstellen` auf allen drei Ladewegen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JS1 | Hoch, älter: „Trainingsauftakt eine Woche früher“ lag 2026 bis 2028 und ab 2031 vor dem 1. Juli, 2030 genau auf dem 1. Juli. Er kam also nie. Folgen: Die Mannschaft blieb in den letzten 60 Tagen im Laufplan. `imUrlaub()` stimmte, sodass etwa 8 Wochen lang für alle Spieler kein Training lief. Es gab keinen Leistungstest, keine Integration der Neuzugänge und im nächsten Jahr keinen Urlaub. | ✅ behoben (vorläufig): Der Auftakt ist frühestens am 2. Juli (Tag 1). Läuft der Urlaub über den Termin hinaus, kommt der Auftakt danach, vor der Schlussphase der Saison. Der Leistungstest folgt dem tatsächlichen Auftakt. Neue Prüfung in `tests/sommer.js`, die auf dem alten Stand rot ist. |
+| JS2 | Mittel: Fiel der 1. Juli auf einen Montag (2030, 2041), entfiel die ganze Wochenroutine einmal. Betroffen waren Markt (erste Woche des Sommerfensters), Scouting, Verträge, Berater, Kabine, Jugend, Zweite, Fans, Presse, Vorstand, Ereigniskarten und Monatsstatistik. | ✅ behoben: Nach `newSeason()` läuft `tagBeginn` für den 1. Juli wie für jeden Tag. Nur `finanzenTag` entfällt an Tag 0, denn Monatsabschluss, Raten und Unterhalt bucht schon der Saisonwechsel. |
+| JS3 | Niedrig: Jede Saison fehlte der 1. Juli bei den täglichen Zählern: Verletzungen, Urlaubstage, Tageswerte, Krankheitswürfe. | ✅ behoben (wie JS2) |
+| JS4 | Niedrig: Monatliche Wirkungen für Juli fehlten: Fan-Abzug bei umstrittenem Sponsor, Rückgang des Werbewerts. | ✅ behoben (wie JS2). `kiInsolvenzPruefen` hängt an `finanzenTag` und bleibt für Juli aus, wie vorher. |
+| JS5 | Niedrig: Die Bereinigung aus 4bb1f7a lief vor dem Abgleich mit dem Kader. Ging ein Spieler mit Versprechen „Wechsel“ zum Saisonwechsel und war sein Angebot am 30. Juni abgelaufen, galt das Versprechen als gebrochen. | ✅ behoben: `newSeasonLauf` entfernt nur still die Angebote für gegangene Spieler. Den Rest erledigt die Tagesroutine des 1. Juli. |
+| JS6 | Mittel: „Mitwachsend“ wechselt mit der Pro-Lizenz auf „Schwer“. Beim nächsten Laden hätte `erinnerungenUmstellen` nur „kader“ abgeschaltet. | ✅ behoben: Bei „mitwachsend“ schaltet das Laden nie ab. Auf allen Stufen mit Erinnerungen bleibt der Stand beim Laden unberührt. Ein erster Versuch, `bekannt` immer zu schreiben, machte den Rundlauf in `seed-seite` rot; der Test fing das. |
+| JS7 | Niedrig: Neue Spiele auf „Schwer“ galten beim ersten Laden als alte Stände. | ✅ behoben: `stufeAnwenden` merkt die bekannten Arten. |
+| JS8 | Kleinigkeit: Der Hinweis auf gespritzte Spieler kommt nur bei Arzt-Automatik. Die Regel „nur Stammkräfte“ fehlt im Text. | offen, bewusst (nur Text) |
+| JS9 | Kleinigkeit: Der Test in `tests/sommer.js` konnte einen Spieler mit auslaufendem Vertrag nehmen und dann auch ohne die Korrektur grün sein. | ✅ behoben: Spieler mit Vertrag über die Saison hinaus |
 

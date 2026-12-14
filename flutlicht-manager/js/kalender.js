@@ -110,7 +110,7 @@ function tagEnde(d){S.stabT=S.stabT||[];try{if(S.phase==='play'&&S.gespielt!==d)
 // Beendet den heutigen Tag und springt zum nächsten Halt, höchstens RK.maxSprung Tage weit. Am 1. Juli beginnt die neue Saison.
 function weiter(){let n=0;spielfeldrandWeiter();tagEnde(S.tag);
   while(S.phase!=='end'&&!S.fired){S.tag++;n++;S.gespielt=-1;
-    if(S.tag>=tageDerSaison()){S.stabT=S.stabT||[];try{newSeason();}finally{stabBericht();}break;} /* Verlängerungen des Saisonwechsels gesammelt (DY2) */
+    if(S.tag>=tageDerSaison()){S.stabT=S.stabT||[];try{newSeason();}finally{stabBericht();}tagBeginn(S.tag);break;} /* 1. Juli mit Tagesroutine wie jeder Tag (Prüfung JS2, JS3) */ /* Verlängerungen des Saisonwechsels gesammelt (DY2) */
     tagBeginn(S.tag);if(haltGrund(S.tag)||(n>=RK.maxSprung&&!sommerSprung()))break;tagEnde(S.tag);}
   save();return n;}
 // Nach der Saisonbilanz: weiter in die Sommerpause (Urlaub bis zum Trainingsauftakt der neuen Saison)
@@ -120,7 +120,8 @@ function sommerpause(){if(S.phase==='end'&&!S.fired){S.phase='sommer';save();}}
 const erinnerungAn=k=>!(S.einst&&S.einst.aus&&S.einst.aus[k]);
 // Neue Erinnerungsarten in alten Spielständen (Prüfung JR4): Auf einer Stufe ohne Erinnerungen bleiben auch später hinzugekommene aus. Bis 14.12.2026 kannte
 // jeder Spielstand alle außer „kader“. Läuft beim Laden auf allen Wegen (Weiterspielen, Platz, Datei, Text-Code).
-function erinnerungenUmstellen(){if(!S||stufe().erinnerungen)return;const alle=Object.keys(RK.erinnerungen);S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};
+function erinnerungenUmstellen(){if(!S||S.mitw||stufe().erinnerungen)return; /* mitwachsend schaltet Erinnerungen nie selbst ab (Prüfung JS6); sonst bleibt der Stand unberührt (Rundlauf gleich) */
+  const alle=Object.keys(RK.erinnerungen);S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};
   const bekannt=new Set(S.einst.bekannt||alle.filter(k=>k!=='kader'));alle.forEach(k=>{if(!bekannt.has(k))S.einst.aus[k]=1;});S.einst.bekannt=alle;}
 // Nur was echte Folgen hat, hält „Weiter“ mit einem Fenster auf (Frist heute, Versprechen kippt, Verträge laufen aus). Der Rest steht als 💡 neben „Weiter“ (K35g W5g4, Lauf 40: 47 Nachfragen je Saison).
 const ERINNERUNG_HART=new Set(['frist','versprechen','vertrag']);

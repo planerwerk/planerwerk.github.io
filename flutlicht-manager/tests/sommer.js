@@ -25,18 +25,21 @@ const zweiB=lauf(2,90),vierB=lauf(4,90);
 pruef(zweiB.sb>vierB.sb+10,'Urlaubswahl: nach 2 Wochen Urlaub tragen belastete Stammspieler deutlich mehr Saisonbelastung in die neue Saison',`${f1(zweiB.sb)} gegen ${f1(vierB.sb)}`);
 pruef(zweiB.erholung<vierB.erholung,'Urlaubswahl: nach 10 Ligaspielen erholen sie sich nach 2 Wochen Urlaub langsamer als nach 4',`Erholung ×${zweiB.erholung.toFixed(3)} gegen ×${vierB.erholung.toFixed(3)}`);
 pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondition zum Auftakt',`${f1(zweiB.auftakt)} gegen ${f1(vierB.auftakt)}`);
-// Saisonwechsel (Fuzz-Lauf 14.12.): Ein Angebot mit Frist 30. Juni ist am 1. Juli weg. Der erste Tag der Saison läuft ohne die tägliche Bereinigung,
-// vorher stand es bis zum 2. Juli in der Liste und ließ sich noch annehmen.
+// Saisonwechsel (Fuzz-Lauf 14.12.): Ein Angebot mit Frist 30. Juni ist am 1. Juli weg. Vorher lief der erste Tag der Saison ohne die tägliche Bereinigung,
+// es stand bis zum 2. Juli in der Liste und ließ sich noch annehmen. Dazu Prüfung JS1: „Trainingsauftakt eine Woche früher“ (−7) lag 2027 vor dem 1. Juli
+// und kam nie; die Mannschaft blieb ohne Auftakt und Leistungstest. Jetzt kommt er frühestens am 2. Juli.
 {const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREIN;S.mgr='T';F.setTarget();F.sponsOffers();F.sponsorWaehlen(0);S.lineup=F.bestXI(VEREIN,W.ev('myT()').form);
-  let k=0,gesetzt=null;
-  while(k<3000&&S.season===2026){k++;
+  S.sommer=Object.assign({},S.sommer,{versatz:-7});let k=0,gesetzt=null,da=null,alt=null;
+  while(k<3000&&!(S.season===2027&&S.tag>=20)){k++;
+    if(S.season===2027&&da==null){da=S.offers.includes(gesetzt);alt=S.offers.filter(o=>!(o.bis>=S.tag)).length;}
     if(S.phase==='end'){F.sommerpause();continue;}
     const L=W.ev('tageDerSaison()')-1;
-    if(S.phase==='sommer'&&!gesetzt&&S.tag>=L-40&&S.tag<L){const p=S.pl.find(x=>x.team===VEREIN&&!x.wech&&!x.leihe),t=S.teams.find(x=>x.id!==VEREIN&&W.ev('aktiv')(x));
+    if(S.phase==='sommer'&&!gesetzt&&S.tag>=L-40&&S.tag<L){const p=S.pl.find(x=>x.team===VEREIN&&!x.wech&&!x.leihe&&x.ct>1),t=S.teams.find(x=>x.id!==VEREIN&&W.ev('aktiv')(x));
       gesetzt={pid:p.id,tid:t.id,amt:1e6,max:2e6,bis:L};S.offers.push(gesetzt);}
     if(W.ev('heuteMeinSpiel()'))F.tagesSpiele(S.tag);F.weiter();if(S.fired)S.fired=0;}
-  const da=S.offers.includes(gesetzt),alt=S.offers.filter(o=>!(o.bis>=S.tag)).length;
-  pruef(!!gesetzt&&S.season===2027&&!da&&alt===0,'Saisonwechsel: Ein am 30. Juni abgelaufenes Angebot ist am 1. Juli weg',`gesetzt ${!!gesetzt}, Saison ${S.season}, Tag ${S.tag}, noch da ${da}, abgelaufene ${alt}`);}
+  pruef(!!gesetzt&&da===false&&alt===0,'Saisonwechsel: Ein am 30. Juni abgelaufenes Angebot ist am 1. Juli weg',`gesetzt ${!!gesetzt}, Saison ${S.season}, Tag ${S.tag}, noch da ${da}, abgelaufene ${alt}`);
+  const T=S.teams[VEREIN],am=T.auftaktAm,lt=S.news.some(n=>/Leistungstest/.test(n.t||n.text||JSON.stringify(n))),st=W.ev('sommerStatus')(T);
+  pruef(am&&am.s===2027&&am.d>=1&&am.d<=3&&!T.urlaubFertig&&st!=='laufplan','Trainingsauftakt eine Woche früher kommt (frühestens 2. Juli), danach kein Laufplan mehr (Prüfung JS1)',`Auftakt ${am?am.s+' Tag '+am.d:'keiner'}, Status am Tag ${S.tag} „${st}“, Leistungstest-Meldung ${lt}`);}
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

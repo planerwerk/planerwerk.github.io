@@ -25,7 +25,7 @@ const STUFE_MITW={};
 const stufe=()=>{const St=REGELN.schwierigkeit.stufen,s=St[S.stufe]||St[REGELN.schwierigkeit.standard];return S.mitw&&s.ohneCL?(STUFE_MITW[S.stufe]||(STUFE_MITW[S.stufe]=Object.assign({},s,{ohneCL:false}))):s;}; // Mitwachsend auf „leicht“: mit Champions League (W5j11)
 function stufeAnwenden(k,lizenzAn){const M=REGELN.schwierigkeit.mitwachsend;if(k==='mitwachsend'&&M){S.mitw={e:0,s:0,verlauf:[]};k=lizenzAn&&M.lizenz?M.lizenz[0]:M.basis;}else delete S.mitw; // K43 §5, mit Lernstufen beginnt es leicht (W5j11)
   S.stufe=REGELN.schwierigkeit.stufen[k]?k:REGELN.schwierigkeit.standard;const St=stufe(),t=myT();t.cash=Math.round(t.cash*St.konto);
-  if(!St.erinnerungen){S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};Object.keys(RK.erinnerungen).forEach(e=>S.einst.aus[e]=1);}
+  if(!St.erinnerungen){S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};Object.keys(RK.erinnerungen).forEach(e=>S.einst.aus[e]=1);S.einst.bekannt=Object.keys(RK.erinnerungen);} /* Prüfung JS7 */
   if(typeof euOhneClStart==='function')euOhneClStart(); // Leicht: keine Champions League, auch nicht in der ersten Saison (K43); vor setTarget, sonst Nebenziel „Champions League“ (Prüfung GD1)
   setTarget();}
 // Mitwachsend (K43 §5, Fassung vom 26.11. abends, vorläufig): Ausschlag s von −1 (Durststrecke, etwas leichter) bis +1 (Erfolg, etwas anspruchsvoller), sonst 0.

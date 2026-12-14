@@ -80,8 +80,8 @@ function taeglichLauf(d){const T=RT;praegungTag(d);wechselTag(d);konkurrenzTag(d
   if(S.phase==='play')testspieleTag(d);
   const ab=S.phase==='play'?spielAbstand(d):new Map(),status=new Map();
   S.teams.forEach(t=>{if(!aktiv(t))return;sommerTag(t,ab.get(t.id),d);const st=sommerStatus(t);status.set(t.id,st);
-    if(S.phase==='play'&&d===auftaktTag(t)&&st!=='urlaub'){sommerAuftakt(t);status.set(t.id,'');if(t.id===S.my){news('Trainingsauftakt: Die Mannschaft ist zurück. Morgen ist Leistungstest.');neuzugaengeAuftakt();}} /* Neuzugänge mit Integration (K12a §8, K07h) */
-    if(S.phase==='play'&&d===auftaktTag(t)+RSO.leistungstest.tag&&t.id===S.my)leistungstest();
+    if(S.phase==='play'&&(d===auftaktTag(t)||(d>auftaktTag(t)&&d<S.plan.ende-RSO.endphase&&t.urlaubFertig))&&st!=='urlaub'){sommerAuftakt(t,d); /* auch nach dem Termin, wenn der Urlaub darüber lief (Prüfung JS1) */status.set(t.id,'');if(t.id===S.my){news('Trainingsauftakt: Die Mannschaft ist zurück. Morgen ist Leistungstest.');neuzugaengeAuftakt();}} /* Neuzugänge mit Integration (K12a §8, K07h) */
+    if(S.phase==='play'&&t.id===S.my&&d===(t.auftaktAm&&t.auftaktAm.s===S.season?t.auftaktAm.d:auftaktTag(t))+RSO.leistungstest.tag)leistungstest();
     if(!status.get(t.id))trainingVerein(t,ab.get(t.id),d);});
   // Je Spieler ein eigener Strom für das Training des Tages (Verletzung im Training, K02 §3.1, T29.4): Vorher würfelten alle Spieler nacheinander aus dem Tagesstrom,
   // ein Unterschied bei einem Verein verschob die Würfe aller Spieler dahinter (lizenz Nr. 5a, Gleichschritt).
@@ -92,7 +92,7 @@ function taeglichLauf(d){const T=RT;praegungTag(d);wechselTag(d);konkurrenzTag(d
   S.offers=S.offers.filter(o=>o.bis>=d&&PIX.get(o.pid)&&PIX.get(o.pid).team===S.my&&!PIX.get(o.pid).wech&&(o.tid>=AV0?!!avVon(o.tid):S.teams[o.tid]&&aktiv(S.teams[o.tid])));
   kartenAuto(d-1); // offene Ereigniskarten von gestern entscheidet der Co-Trainer (K30, U12d)
   if(S.karten&&S.karten.kette&&S.karten.kette.length)mitStrom(strom('ereignisse',S.season,d,'kette'),()=>kartenKette(d)); // fällige Folgekarten (K30c), eigener Strom
-  medizinTag(d);sportgerichtTag(d);kontrolleTag(d);verfahrenTag(d);pokalAuslosungTag(d);versprechenTag();testspieleAuto(d);lizenzTag(d);vorbereitungTag(d);deadlineTag(d);presseTag(d);finanzenTag(d);tvRatenTag(d);marketingTag(d);werbungTag(d); // Saisoneröffnung aller Vereine (K12b §5.2, U14) und zusätzlicher Markttag am Deadline Day (K20 §5.4, U15), je mit eigenem Strom
+  medizinTag(d);sportgerichtTag(d);kontrolleTag(d);verfahrenTag(d);pokalAuslosungTag(d);versprechenTag();testspieleAuto(d);lizenzTag(d);vorbereitungTag(d);deadlineTag(d);presseTag(d);if(d>0)finanzenTag(d); /* 1. Juli: Monatsabschluss, Raten und Unterhalt bucht schon der Saisonwechsel (Prüfung JS2) */tvRatenTag(d);marketingTag(d);werbungTag(d); // Saisoneröffnung aller Vereine (K12b §5.2, U14) und zusätzlicher Markttag am Deadline Day (K20 §5.4, U15), je mit eigenem Strom
   bauTag(d);euTag(d);} // Bau mit Genehmigung, Verzögerung und Ende (K26 §4, K26a, js/stadion.js), Auslosungen im Europapokal (K37, U19a, js/europa.js)
 // Werte pro Woche (montags): Training und Entwicklung, Transfermarkt, Vorstand bei Minus auf dem Konto.
 function woechentlich(d){return mitStrom(strom('woche',S.season,d),()=>woechentlichLauf(d));}
