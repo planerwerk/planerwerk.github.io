@@ -10,13 +10,20 @@ function auftaktIst(t){if(t&&t.auftaktAm&&t.auftaktAm.s===S.season)return t.auft
   return t.urlaub>0?Math.max(a,urlaubEndeTag(t)):a;}
 // Tag (dieser Saison), an dem der laufende Urlaub endet. Absolut gemerkt, gilt also auch vor sommerTag des Tages (Prüfung JU2); alte Stände rechnen ab heute
 const urlaubEndeTag=t=>t&&t.urlaub>0?(t.urlaubEnde!=null?t.urlaubEnde-absTag(0):S.tag+t.urlaub):null;
+// Wochen des laufenden Urlaubs, sonst die Wahl (Sommerkarte und Checkliste; Prüfung JW5)
+const urlaubWochenIst=t=>t&&t.urlaub>0&&t.urlaubGesamt?Math.round(t.urlaubGesamt/7):urlaubWochen(t);
+// Urlaub oder Laufplan an Tag d, gleich in der Wochenleiste im Büro und in der Trainingsvorschau (Prüfung HR4, HS4, JW9)
+const urlaubArt=(t,d)=>(imUrlaub()&&d<auftaktIst(t))||(t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb)?'Urlaub':t.urlaubFertig&&d>=S.plan.ende-RSO.endphase?'Laufplan':'';
+// Schon angesetzte Testspiele und Trainingslager vor dem Auftakt: Dahinter lässt sich der Auftakt nicht verlegen, sonst liefen sie im Urlaub (Prüfung JW3)
+function auftaktKonflikt(){if(S.phase!=='play')return'';const a=auftaktIst(myT()),ts=(S.testspiele||[]).find(x=>x.stand!=='abgesagt'&&x.tag>S.tag&&x.tag<a),lg=(S.lager||[]).find(x=>x.saison===S.season&&x.bis>S.tag&&x.von<a);
+  return ts?`Am ${datumKurz(ts.tag)} ist ein Testspiel angesetzt`:lg?`Ab ${datumKurz(Math.max(lg.von,S.tag+1))} ist ein Trainingslager gebucht`:'';}
 // Spielstände von vor Prüfung JS kennen auftaktAm nicht: einmal beim Laden nachtragen, still (Prüfung JU1, JU3, JU4).
 // Nur ohne Marke S.auftaktNeu (neue Spiele und umgestellte Stände haben sie), sonst träfe es auch die erste Saison eines neuen Spiels (Prüfung JV1).
 // Hing ein Verein fest (Urlaub fertig nach dem Termin, im Sommer ohne angesetzten Urlaub; JS1), kommt der Auftakt still; der Saisonend-Urlaub kann dann beginnen (JV3).
 // War der Auftakt schon, wird er eingetragen, vor einem später verlegten Termin auf Tag 0 (JV4). Ein offener Saisonend-Urlaub (urlaubAb ohne „fertig“) bleibt (JV2).
 function auftaktUmstellen(){if(!S||!S.teams||S.auftaktNeu)return;const p=S.phase==='play';
   S.teams.forEach(t=>{if(t.auftaktAm||!aktiv(t)||t.urlaub>0||(t.urlaubAb!=null&&!t.urlaubFertig))return;const a=auftaktTag(t);
-    if(t.urlaubFertig){if(p?S.tag>=a:t.urlaubAb==null)sommerAuftakt(t,a);}else if(p)sommerAuftakt(t,S.tag>=a?a:0);});
+    if(t.urlaubFertig){if(p?S.tag>=a:t.urlaubAb==null){sommerAuftakt(t,a);if(S.phase==='sommer')sommerTag(t,null,S.tag);}}else if(p)sommerAuftakt(t,S.tag>=a?a:0);}); /* Sommerpause: Urlaub gleich beginnen, am letzten Tag käme er sonst nicht mehr (Prüfung JW6) */
   S.auftaktNeu=1;}
 // Urlaubswahl deines Vereins (Wochen) mit Vorschlag des Co-Trainers nach der Saisonbelastung der Stammspieler
 const urlaubWochen=t=>t&&t.id===S.my&&S.sommer&&S.sommer.urlaub&&!autoB('sommer')?S.sommer.urlaub:RSO.urlaubStandard;
@@ -46,14 +53,14 @@ function leistungstest(){const sq=squad(S.my).filter(p=>p.inj<=0&&!beiNationalte
   S.lt={s:S.season,tid:S.my,tag:S.tag,ids:dick.map(p=>p.id)}; /* für die Karte „Übergewicht“ (K12c, Prüfung ED5) */
   news(`Leistungstest: Kondition im Schnitt ${Math.round(m)}.${dick.length?` Mit Übergewicht aus dem Urlaub: ${dick.map(p=>`${p.n} (${Math.round(p.ko)})`).join(', ')}.`:''}${top.length?` Im Urlaub durchgezogen: ${top.map(p=>`${p.n} (${Math.round(p.ko)})`).join(', ')}.`:''}`,dick.length?'bad':'');}
 // Sommerkarte (Training und Saisonbilanz): Urlaubslänge und Trainingsauftakt wählen
-function sommerKarte(){const t=myT(),st=sommerStatus(t),v=urlaubVorschlag(S.my),w=urlaubWochen(t),vs=autoB('sommer')?0:(S.sommer&&S.sommer.versatz)||0; /* Automatik: Standard (Prüfung JU6) */
+function sommerKarte(){const t=myT(),st=sommerStatus(t),v=urlaubVorschlag(S.my),w=urlaubWochenIst(t),vs=autoB('sommer')?0:(S.sommer&&S.sommer.versatz)||0; /* Automatik: Standard (Prüfung JU6) */
   const lage=st==='urlaub'?`Die Mannschaft ist im Urlaub, noch ${nWort(t.urlaub,'Tag','Tage')}.`:st==='laufplan'?`Laufplan bis zum Trainingsauftakt.`:'Der Urlaub beginnt zwei Tage nach dem letzten Pflichtspiel der Saison.';
   return`<div class="card"><h2>Sommerpause</h2><p>${lage}</p>${lzHinweis('sommer')}<p class="dim">Co-Trainer: ${v.wochen} Wochen (Saisonbelastung der Stammspieler ${v.belastung}). Langer Urlaub baut die Belastung ab, kostet aber Kondition. Viel eingesetzte Spieler brauchen ihn.</p>
     <p class="dim" style="margin-top:8px">Trainingsauftakt: früher heißt längere Vorbereitung, später mehr Zeit für den Laufplan.</p>
     <div class="so-wahl"><div class="row">${RSO.urlaubWochen.map(x=>`<button class="wahl ${x===w?'on':''}" aria-pressed="${x===w}" onclick="setUrlaub(${x})"${lzAus('sommer')}>${x} Wochen Urlaub</button>`).join('')}</div>
     <div class="row">${RSO.auftaktVersatz.map(x=>`<button class="wahl ${x===vs?'on':''}" aria-pressed="${x===vs}" onclick="setAuftakt(${x})"${lzAus('sommer')}>${x<0?'früher':x>0?'später':'Standard'}, ${auftaktDatum(t,x)}</button>`).join('')}</div></div></div>`;} /* Urlaub und Auftakt nebeneinander, wenn Platz ist (Saisonbilanz bei 1280x720 mit 125 %) */
 // Datum des Auftakts bei Verschiebung x: diese Saison, solange er noch nicht war, sonst die nächste (Prüfung JT5)
-function auftaktDatum(t,x){const n=S.phase!=='play'||!!(t&&t.auftaktAm&&t.auftaktAm.s===S.season),P=n?planFuer(S.season+1).trainingsauftakt:S.plan.trainingsauftakt,o=n?tageDerSaison():0,u=urlaubEndeTag(t);
+function auftaktDatum(t,x){const n=S.phase!=='play'||!!(t&&t.auftaktAm&&t.auftaktAm.s===S.season),P=n?planFuer(S.season+1).trainingsauftakt:S.plan.trainingsauftakt,o=n?tageDerSaison():0,u=urlaubEndeTag(t)!=null?urlaubEndeTag(t):n&&t&&!t.urlaubFertig&&!(t.urlaub>0)&&(t.urlaubAb!=null||S.phase!=='play')?Math.max(t.urlaubAb!=null?t.urlaubAb:0,S.tag+1)+urlaubWochen(t)*7:null; /* Urlaub angesetzt, noch nicht begonnen (Prüfung JW8) */
   return datumKurz(o+Math.max(1,P+x,u!=null?u-o:1));} /* läuft der Urlaub länger, kommt der Auftakt erst danach (Prüfung JU6) */
 // Saisonbelastung (K12a §3.1): bremst ab 50 die Erholung und erhöht das Verletzungsrisiko
 const belastungErholung=p=>1-RSO.belastung.erholung*Math.max(0,(p.sb||0)-RSO.belastung.ab);

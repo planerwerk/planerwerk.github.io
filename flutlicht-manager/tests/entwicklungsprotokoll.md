@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JW: Gesamtprüfung von Sommerurlaub und Trainingsauftakt (15.12.):**
+    - Die Prüfung fand zwei ältere Fehler: JW2 (Zweitmannschaft rutscht ohne Entlassung in die Regionalliga) und JW1 (Relegationsteilnehmer vorher im Urlaub). Dazu kleinere.
+    - JW1 bis JW6, JW8 und JW9 sind behoben, JW7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - `tests/sommer.js` hat 16 grüne Prüfungen. Die zu JW1 und JW3 sind rot, wenn `spieler.js` und `aktionen.js` auf dem alten Stand sind. Der Probelauf zu JW2 ist gegen das echte `zweiteRegeln` geprüft.
+    - Grün: `testspiele` (21), `training` (21), `vorbereitung` (7), `wettbewerbe` (23), `erinnerungen` (7), `vorstand` (33), `transfers` (39), `ansichten-rauch` (188 Prüfungen), Seitentests `saison-weiter`, `speichern` und `seed`.
+    - Fuzz vorher, jeweils fehlerfrei: Essen, Ingolstadt, Stuttgart II und Havelse bis 2029; Dortmund, Leverkusen, Leipzig und Stuttgart bis 2030.
   - **JS8 nachgezogen (15.12.):** Die Erinnerung „zu wenige Spieler“ nennt fit spritzbare Spieler jetzt auch, wenn du selbst über die Medizin entscheidest. Mit Arzt-Automatik zählt sie nur Stammkräfte.
     - Fuzz: St. Pauli und Bayern je acht Saisons bis 2034 (Versatz 31000, 33000) fehlerfrei, darunter 9 und 6 Jobwechsel.
     - `erinnerungen` 7 grün; die neue Prüfung ist auf dem alten Stand rot.

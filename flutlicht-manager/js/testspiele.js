@@ -9,8 +9,9 @@ const inVorbereitung=d=>d>=auftaktIst(myT())&&d<ersterPflichttermin();
 function pflichtspielNah(tid,d,k){for(let x=d-k;x<=d+k;x++){if(spielendeAm(x).has(tid))return true;if(S.supercup&&S.supercup.tag===x&&[S.supercup.h,S.supercup.a].includes(tid))return true;
     const P=S.plan.pokal.findIndex(z=>z[0]===x);if(P>=0&&S.cup.alive.includes(tid)&&S.cup.hist.length<=P)return true;}return false;}
 // Mögliche Tage für ein Testspiel: ab übermorgen plus Antwortzeit, kein Urlaub, Abstand zu eigenen Pflichtspielen, höchstens eins pro Tag
-function testspielTage(){const T=RTS,l=[],von=S.tag+T.vorlaufTage,bis=Math.min(S.plan.ende-1,S.tag+T.planTage),alle=testspielBelegt(),belegt=new Set(alle);
-  for(let d=von;d<=bis;d++){if(belegt.has(d)||d<auftaktIst(myT())||pflichtspielNah(S.my,d,T.abstandPflichtspiel))continue;
+function testspielTage(){const T=RTS,l=[],von=S.tag+T.vorlaufTage,bis=Math.min(S.plan.ende-1,S.tag+T.planTage),alle=testspielBelegt(),belegt=new Set(alle),schluss=S.plan.ende-RSO.endphase;
+  const letzt=bis>=schluss&&S.phase==='play'?letzterSpieltag(S.tag).get(S.my):null; /* nach dem letzten Pflichtspiel beginnt der Urlaub (Prüfung JW3) */
+  for(let d=von;d<=bis;d++){if(belegt.has(d)||d<auftaktIst(myT())||pflichtspielNah(S.my,d,T.abstandPflichtspiel)||(d>=schluss&&!(letzt!=null&&d<letzt)))continue;
     const w=Math.floor(d/7),n=alle.filter(x=>Math.floor(x/7)===w).length;if(n>=T.maxProWoche)continue;l.push(d);}return l;}
 // Belegte Testspieltage (nicht abgesagt), dazu Tag 2 eines angemeldeten Sommerturniers, solange er noch nicht eingetragen ist (Prüfung DW1)
 function testspielBelegt(){const U=S.turnier,l=(S.testspiele||[]).filter(x=>x.stand!=='abgesagt').map(x=>x.tag);

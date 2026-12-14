@@ -128,6 +128,15 @@ function zweiteRegeln(){const out=[];S.teams.forEach(t=>{if(t.zweite<0)return;co
   const lg=t.lg;t.lg=lg+1;out.push(t.id);const ret=S.teams.filter(x=>x.lg===lg+1&&x.lastLg===lg&&x.id!==t.id&&x.zweite<0).sort((a,b)=>(a.lastPos||99)-(b.lastPos||99))[0];
   if(ret){ret.lg=lg;if(ret.id===S.my)news(`${t.name} muss wegen der ersten Mannschaft absteigen. Dein Verein bleibt deshalb in der ${ligaName(lg)}!`,'good');}
   if(t.id===S.my)news(`Deine Mannschaft muss absteigen, weil die erste Mannschaft (${erste.name}) jetzt in derselben Liga spielt.`,'bad');});return out;}
+// Ligen der nächsten Saison zum Saisonende, ohne etwas zu ändern: Auf- und Abstieg wie in newSeasonLauf (saison.js), dann zweiteRegeln.
+// Für Entlassung und Jobangebote (Prüfung JW2). Muss zu beiden passen; tests/sommer.js vergleicht mit dem echten Saisonwechsel.
+function ligenNaechste(sm){const L=new Map(S.teams.map(t=>[t.id,t.lg])),setze=(ids,lg)=>ids.forEach(id=>L.set(id,lg));
+  setze(sm.down,2);setze(sm.up,1);if(sm.rw===sm.rel[1]){L.set(sm.rel[1],1);L.set(sm.rel[0],2);}
+  setze(sm.down2,3);setze(sm.up3,2);if(sm.rw2===sm.rel2[1]){L.set(sm.rel2[1],2);L.set(sm.rel2[0],3);}
+  setze(sm.down3,4);setze(sm.up4,3);
+  S.teams.forEach(t=>{if(t.zweite<0)return;const e=S.teams[t.zweite],lg=L.get(t.id);if(!e||L.get(e.id)!==lg||lg>3)return;L.set(t.id,lg+1);
+    const ret=S.teams.filter(x=>L.get(x.id)===lg+1&&x.lastLg===lg&&x.id!==t.id&&x.zweite<0).sort((a,b)=>(a.lastPos||99)-(b.lastPos||99))[0];if(ret)L.set(ret.id,lg);});
+  return L;}
 
 // Prämien des Supercups (K13 §12 Nr. 12, K13b): Sieger und Verlierer nach RWB.supercup.praemie, für deinen Verein als Buchung „Supercup“, für Computer-Vereine aufs Konto
 function supercupPraemie(r,w){const P=RWB.supercup.praemie;[r.h,r.a].forEach(id=>{const x=id===w?P.sieger:P.verlierer;if(!x||id==null||id<0||id>=1000)return;

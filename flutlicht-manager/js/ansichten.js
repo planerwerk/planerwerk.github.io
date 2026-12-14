@@ -119,7 +119,7 @@ function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag
     if(sp.length)h+=`<div class="aw" role="group" aria-label="${esc(`${kopf}: ${txt}`)}"><span class="aw-k">${kopf}</span>${sp.length?sp.slice(0,2).map(zeile).join(''):`<i>${esc(grund)}</i>`}</div>`;}
   if(naechster==null)for(let d=S.tag+35;d<=ende;d++)if(meinSpiel(d)){naechster=d;break;} // erstes Spiel auch nach den vier Wochen nennen (Sommer)
   return{html:h?`<div class="ausblick">${h}</div>`:'',naechster};}
-function wochenLeiste(){let h='',spiele=0,frei=0,vorher='';for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktIst(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
+function wochenLeiste(){let h='',spiele=0,frei=0,vorher='';for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),ua=urlaubArt(myT(),d),u=S.phase==='sommer'||!!ua,p=u?{name:d>=tageDerSaison()?'Neue Saison':ua||'Urlaub'}:pauseAm(d,myT().lg); /* wie die Trainingsvorschau (Prüfung JW9) */
     if(/\bsp\b/.test(k.cls))spiele++;if(p&&!k.kurz)frei++;h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}"${d===S.tag?' aria-current="date"':''} title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p&&p.name!==vorher?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;vorher=!k.kurz&&p?p.name:'';}
   const ab=ausblickWochen(),keiner=!spiele?`<p class="kein-gegner"><b>Diese Woche kein Gegner.</b>${ab.naechster!=null&&S.phase==='sommer'?` Das nächste Spiel ist am ${datumKurz(ab.naechster)}`:''}</p>`:''; // N9
   return`${frei<7?`<div class="woche" aria-label="Die nächsten 7 Tage">${h}</div>`:''}${keiner}${ab.html}`;} /* sieben gleiche Urlaubstage sagen nichts (W5g6), der Tagestext oben nennt das Ende */
@@ -899,7 +899,7 @@ V.training=()=>{const t=myT(),akt=vorlageAkt(t),fv=frei('vorlage'),sq=squad(S.my
   const punkte=e=>{const n=e[0]==='frei'?0:TG_PUNKTE[e[1]]||0;return`<span class="tg-pk" role="img" aria-label="Intensität ${n} von 3">${'●'.repeat(n)}${'○'.repeat(3-n)}</span>`;};
   // Vorschau: die nächsten sieben Tage mit Einheit nach Abstand zum Spiel (K07 §3.2)
   /* Urlaub: vor dem Auftakt, im laufenden Urlaub nach dem letzten Spiel und ab seinem Beginn (Prüfung HR4) */
-  const urlaubTag=d=>(imUrlaub()&&d<auftaktIst(t))||(t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb)?'Urlaub':t.urlaubFertig&&d>=S.plan.ende-RSO.endphase?'Laufplan':''; /* Laufplan nach dem Urlaub am Saisonende (Prüfung HS4) */
+  const urlaubTag=d=>urlaubArt(t,d); /* Laufplan nach dem Urlaub am Saisonende (Prüfung HS4) */
   const tage=[];for(let d=S.tag;d<S.tag+7&&d<=S.plan.ende;d++){const a=spielAbstand(d).get(S.my)||{},u=urlaubTag(d),e=u?null:einheitVerein(t,a,d);
     tage.push(`<div class="tg-tag${a.heute?' spiel':''}${d===S.tag?' heute':''}"><span class="tg-d">${esc(datumKurz(d))}</span><b>${a.heute?'Spiel':u?u:e?esc(EINHEIT_NAME[e[0]]):'–'}</b>${!a.heute&&e?punkte(e):'<span></span>'}</div>`);}
   if(!tage.length)tage.push('<p class="dim">Sommerpause: Das Training beginnt mit dem Auftakt der neuen Saison.</p>');

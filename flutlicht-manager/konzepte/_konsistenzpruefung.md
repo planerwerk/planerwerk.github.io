@@ -4787,4 +4787,27 @@ Ohne Befund blieben:
 | JV4 | Kleinigkeit: Ein Auftakt, der vor einem später verlegten Termin schon war, wurde auf gestern gesetzt. Die automatischen Testspiele zählten frühere Testspiele dann nicht mit. | ✅ behoben: Tag 0 |
 | JV5 | Niedrig: Der Test setzte `urlaubEnde` von Hand, das Merken in `sommerTag` und `setUrlaub` war ungeprüft. | ✅ behoben: Neue Prüfung; rot, wenn `sommerTag` es nicht setzt. |
 | JV6 | Kleinigkeit: Die Prüfung der Umstellung war schwach, unter anderem fehlte „aktueller Stand bleibt unberührt“. | ✅ behoben: Die Prüfung umfasst jetzt einen Stand mit Marke; rot, wenn die Marke nicht beachtet wird. |
+## JW. Gesamtprüfung von Sommerurlaub und Trainingsauftakt auf 976ebac (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurden alle Zustände und Übergänge je Verein (Laufplan, Saison, Urlaub angesetzt, Urlaub, Urlaub fertig), dazu Saisonwechsel, Jobwechsel, Auf- und Abstieg zwischen 3. Liga und Regionalliga, Automatik, neues Spiel und Laden in jeder Phase.
+
+Ohne Befund blieben:
+- ein Auftakt je Saison;
+- die Vorhersage für Halt, Kalender, Tagestext, Vorschau und Sommerkarte;
+- jeder Urlaub beginnt und endet;
+- Relegation 2./3. Liga für den Zweitligisten, Europapokal- und Pokalfinale;
+- `auftaktUmstellen` auf allen Ladewegen;
+- alle anderen Leser von `urlaub`, `urlaubFertig`, `imUrlaub()` und `sommerStatus()`.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JW1 | Mittel: Der 16. der 1. Liga und der Relegationskandidat der 3. Liga gingen zwei Tage vor der Relegation in den Urlaub. `spielendeAm` kannte Relegationsteilnehmer erst, wenn beide Ligen fertig waren, und die 2. Liga endet einen Tag später. In der Relegation dann kein Training, Kondition sinkt, Entwicklung aller Spieler angehalten. | ✅ behoben: Wer schon feststeht, zählt an den Relegationstagen als spielend. Neue Prüfung in `tests/sommer.js`; auf dem alten Stand rot (zwei Vereine im Urlaub an Tag 334). |
+| JW2 | Hoch, selten: Kam die erste Mannschaft in die 3. Liga, musste die eigene Zweitmannschaft in die Regionalliga. Es gab keine Entlassung. Der Kader wurde frei, der Verein war inaktiv, und Büro und Wochenroutine brachen ab (`table(4)`). Solche Vereine standen auch in den Jobangeboten. Umgekehrt wurde der beste Absteiger der 3. Liga entlassen, obwohl er wegen der Zweitmannschaft drin blieb. | ✅ behoben: Neue Funktion `ligenNaechste(sm)` (wettbewerbe.js) rechnet die Ligen der nächsten Saison zum Saisonende vor, wie `newSeasonLauf` und `zweiteRegeln`. Entlassung und Jobangebote nutzen sie. Zwei neue Prüfungen: Probelauf gleich echtem Saisonwechsel; konstruierter Fall Hoffenheim II. |
+| JW3 | Niedrig: Testspiele und Trainingslager konnten in Urlaub oder Laufplan fallen: am Saisonende nach dem letzten Pflichtspiel, oder wenn der Auftakt nach der Buchung nach hinten verlegt oder der Urlaub verlängert wurde. | ✅ behoben: Nach dem letzten Pflichtspiel der Saison sind keine Testspieltage mehr wählbar. Liegt ein angesetztes Testspiel oder Trainingslager vor dem neuen Termin, lassen sich Auftakt und Urlaub nicht dahinter verlegen; ein Hinweis sagt, was zuerst abzusagen ist (`auftaktKonflikt`). Neue Prüfung; auf dem alten Stand rot. |
+| JW4 | Niedrig: Zweimal `setUrlaub` während des Urlaubs konnte ihn über vier Wochen strecken. | ✅ behoben: Gesamt = schon genommen + Rest |
+| JW5 | Niedrig: Sommerkarte und Checkliste zeigten die Wahl, nicht den laufenden Urlaub (etwa nach Jobwechsel im Sommer). | ✅ behoben: `urlaubWochenIst(t)` |
+| JW6 | Kleinigkeit: Ein alter Stand, am letzten Sommertag geladen, ließ den Sommerurlaub aus. | ✅ behoben: In der Sommerpause beginnt der Urlaub bei der Umstellung sofort. |
+| JW7 | Kleinigkeit: Stände vom 14.12. (55933bd bis 8507a12) haben `auftaktAm`, aber keine Marke, und werden einmal umgestellt. | offen, bewusst: betrifft nur Teststände eines Tages |
+| JW8 | Kleinigkeit: Das Datum auf der Sommerkarte übersah einen angesetzten, noch nicht begonnenen Urlaub. | ✅ behoben |
+| JW9 | Kleinigkeit: Wochenleiste im Büro und Trainingsvorschau zeigten Urlaub und Laufplan verschieden. | ✅ behoben: gemeinsame Funktion `urlaubArt(t,d)` |
 
