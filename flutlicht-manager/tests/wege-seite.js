@@ -27,7 +27,7 @@ module.exports=async()=>{
   const ANTWORT='#ev-spaeter, #ev-ok, .ev-dlg .opts button, .ovb button.go, .ovb .opts button';
   const views=TABS.map(([k,n])=>[k,n]).filter(([k])=>typeof V[k]==='function'&&k!=='buero');
   let ansichten=0,unter=0,fenster=0,pflicht=0,teile=0;
-  // Prüft ein gerade geöffnetes Fenster; oeffne() öffnet es neu (für ✕, Esc und Büro je ein frischer Versuch)
+  // Prüft ein gerade geöffnetes Fenster. Die Funktion oeffne öffnet es neu: für ✕, Esc und Büro je ein frischer Versuch
   const fensterPruefen=async(ort,oeffne)=>{const t0=titel(),x=ovEl.querySelector('.ovb .x');fenster++;
     if(!x){pflicht++;const a=[...ovEl.querySelectorAll(ANTWORT)].find(b=>!b.disabled&&!TABU.test(name(b))&&!TABU_FN.test(b.getAttribute('onclick')||''));
       if(!a){note(`${ort}: Fenster „${t0}“ ohne ✕ und ohne Antwort`);ruhe();return;}
