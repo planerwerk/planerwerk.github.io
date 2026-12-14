@@ -424,6 +424,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JR und lange Fuzz-Karrieren (14.12. abends):**
+    - JR1 (mittel, Rückschritt durch JQ6), JR2, JR4 und JR5 sind behoben, JR3 und JR6 bleiben bewusst offen.
+    - `flutlicht-tools/fuzzbau.pl` hat ein viertes Argument für die Endsaison bekommen.
+    - Drei Vereine liefen über fünf Saisons (2026 bis 2031, Versatz 9000). Ein Befund kam bei Freiburg, Seed 10006: Nach dem Saisonwechsel 2031 lag ein abgelaufenes Angebot noch vor. Er wird untersucht.
+    - Grün: `erinnerungen` (6) und die Stufen-Probe in der Hülle, `speichern`, `live`, `seed` und `spielstaende` als Seitentests.
   - **Prüfung JQ und zweiter Fuzz-Lauf (14.12. abends):**
     - JQ1 (mittel, Rückschritt durch JP2) und JQ3 bis JQ7 sind behoben, JQ2 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - JQ1: Ein schon eingetragener Spieltag wird beim zweiten Anpfiff nicht mehr doppelt gerechnet. Neue Prüfung in `tests/live.js` (16 grün), die auf dem alten Stand rot ist.

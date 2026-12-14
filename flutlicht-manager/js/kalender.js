@@ -118,6 +118,10 @@ function sommerpause(){if(S.phase==='end'&&!S.fired){S.phase='sommer';save();}}
 
 // Erinnerungen vor „Tag beenden“: nur, wenn wirklich etwas offen ist. Jede Art ist im Menü abschaltbar. ev: öffnet das Ereignisfenster statt einer Seite (Prüfung HO6).
 const erinnerungAn=k=>!(S.einst&&S.einst.aus&&S.einst.aus[k]);
+// Neue Erinnerungsarten in alten Spielständen (Prüfung JR4): Auf einer Stufe ohne Erinnerungen bleiben auch später hinzugekommene aus. Bis 14.12.2026 kannte
+// jeder Spielstand alle außer „kader“. Läuft beim Laden auf allen Wegen (Weiterspielen, Platz, Datei, Text-Code).
+function erinnerungenUmstellen(){if(!S||stufe().erinnerungen)return;const alle=Object.keys(RK.erinnerungen);S.einst=S.einst||{aus:{}};S.einst.aus=S.einst.aus||{};
+  const bekannt=new Set(S.einst.bekannt||alle.filter(k=>k!=='kader'));alle.forEach(k=>{if(!bekannt.has(k))S.einst.aus[k]=1;});S.einst.bekannt=alle;}
 // Nur was echte Folgen hat, hält „Weiter“ mit einem Fenster auf (Frist heute, Versprechen kippt, Verträge laufen aus). Der Rest steht als 💡 neben „Weiter“ (K35g W5g4, Lauf 40: 47 Nachfragen je Saison).
 const ERINNERUNG_HART=new Set(['frist','versprechen','vertrag']);
 // Die Erinnerungen „höchstens einmal je Woche“ merken sich den Tag, an dem sie kamen (S.planEr, S.lpEr, S.tsEr, S.vb.er). 💡 und „Sicher?“ sehen nur nach,
@@ -127,9 +131,11 @@ const erinnerungenHart=()=>erinnerungenAnsehen().filter(e=>ERINNERUNG_HART.has(e
 function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot ${esc(mitVerein('von',tn(o.tid)))} für ${esc(p.n)} gilt nur noch heute: ${esc(angebotBetrag(o))}.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
   if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});
-   /* Zu wenige Spieler für eine Elf: Vorher trat die Mannschaft still in Unterzahl an (Fuzz-Lauf 14.12., vorläufig). Wen der Arzt fit spritzen kann, zählt mit (Prüfung JQ6). */
-   const fit=m?squad(S.my).filter(p=>avail(p)||(p.inj>0&&p.inj<=10&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&stabMacht(S.my,'medizin'))).length:11;
-   if(m&&fit<11&&erinnerungAn('kader'))E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler. Ohne Verstärkung spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});
+    /* Zu wenige Spieler für eine Elf: Vorher trat die Mannschaft still in Unterzahl an (Fuzz-Lauf 14.12., vorläufig). Gezählt wird wie bei der Aufstellung (avail).
+       Wer leicht verletzt ist und gespritzt werden könnte, steht nur im Text: Der Arzt spritzt nur vor wichtigen Spielen (Prüfung JR1, JR2). */
+    const fit=m?squad(S.my).filter(p=>avail(p)).length:11;
+    if(m&&fit<11&&erinnerungAn('kader')){const spr=squad(S.my).filter(p=>!avail(p)&&p.inj>0&&p.inj<=10&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&!gesperrt(p)&&!beiNationalteam(p)).length;
+      E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler${spr&&stabMacht(S.my,'medizin')?`, dazu ${spr} leicht verletzte, die der Arzt vor wichtigen Spielen fit spritzen kann`:''}. Fehlen Spieler für die Elf, spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});}
    if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
      if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}.${fit<11?'':' Ohne Änderung stellt das Spiel automatisch Ersatz auf.'}`,tab:'aufst',knopf:'Zur Aufstellung'});}
   if(m&&m.art==='liga'&&erinnerungAn('gelbsperre')&&!autoB('aufstellung')){const g=gelbsperreDroht(S.tag);if(g)E.push(g);} /* Gelbsperre vor Derby oder Spitzenspiel (K09, K09b) */

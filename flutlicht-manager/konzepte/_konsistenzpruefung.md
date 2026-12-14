@@ -4692,4 +4692,16 @@ Ohne Befund blieben:
 | JQ7 | Kleinigkeit: Ein Fehler in `kartenAuto` vor dem `try` blockierte „Weiter“ weiter für immer. | ✅ behoben: eigenes `try`, die Karte hält den Spieltag nicht auf. |
 
 **Zweiter Fuzz-Lauf (Versatz 5000, Seeds 6000 bis 6050):** 13 Vereine mit je zwei Saisons, keine Fehler, keine Seitenfehler.
+## JR. Prüfung von 43d7c33 (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieb die Sperre aus JQ1. Alle Spiele eines Tages entstehen in einer Vorbereitung, also ist nach „eingetragen“ kein Spiel mehr offen. Vorbericht und Testspiel-Vorbericht setzen ohnehin einen ungespielten Tag voraus. Die neue Art „kader“ behandeln Menü, Stufe „Schwer“ (bei neuen Spielen), Hinweisfenster und Tests allgemein.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JR1 | Mittel, Rückschritt durch JQ6: Leicht Verletzte, die der Arzt fit spritzen könnte, zählten immer als einsatzfähig. Der Arzt spritzt aber nur vor wichtigen Spielen (ab Pokalrunde 3, Supercup, Relegation, K.-o.-Spiele im Europapokal) und nur Stammkräfte. Am häufigsten Fall, einem Ligaspiel mit 9 Gesunden und 2 leicht Verletzten, blieb die Warnung weg. | ✅ behoben: Gezählt wird wieder wie bei der Aufstellung (`avail`). Wer gespritzt werden könnte, nennt nur der Text („dazu 2 leicht verletzte, die der Arzt vor wichtigen Spielen fit spritzen kann“). |
+| JR2 | Niedrig: Ein Gesperrter mit leichter Verletzung zählte mit. | ✅ behoben (wie JR1; im Text nur ohne Sperre und Länderspiel) |
+| JR3 | Niedrig: Der Hinweis „Spieltag fällt aus“ am unteren Rand wird meist gleich von „n Tage weiter“ überschrieben. | offen, bewusst: Die rote Meldung in der Post bleibt. |
+| JR4 | Niedrig: Neue Erinnerungsarten erschienen in alten Spielständen auf einer Stufe ohne Erinnerungen („Schwer“). | ✅ behoben: `erinnerungenUmstellen()` (js/kalender.js) läuft auf allen Ladewegen. Es schaltet dort unbekannte Arten aus und merkt sich die bekannten. Was der Spieler selbst wieder einschaltet, bleibt an. Neue Prüfung in `tests/erinnerungen.js`. |
+| JR5 | Kleinigkeit: Der Vorbericht sagte auch bei unter elf Spielern „werden automatisch ersetzt“. | ✅ behoben: dann „für eine volle Elf fehlen Spieler“ |
+| JR6 | Kleinigkeit: Der neue Test deckt nur die Sperre ab, nicht den Weg über den Fehler im Abschluss. | offen, bewusst |
 

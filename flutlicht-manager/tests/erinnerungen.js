@@ -51,4 +51,13 @@ const SEED=4711;
   ev('squad')(S.my).sort((a,b)=>b.str-a.str).slice(7).forEach(p=>{p.team=-1;});F.reindex();const klein=hat(),text=(ev('erinnerungenAnsehen()').find(e=>/einsatzfähige/.test(e.text))||{}).text||'';
   pruef(!voll&&klein&&/nur 7 einsatzfähige/.test(text),'Zu wenige Spieler für eine Elf: Erinnerung am Spieltag, mit voller Elf nicht',`voller Kader ${voll}, 7 Spieler ${klein}: ${text}`);}
 
+// Prüfung JR4: Ein alter Spielstand auf „Schwer“ (keine Erinnerungen) kannte „kader“ nicht. Beim Laden wird die neue Art ausgeschaltet;
+// was der Spieler selbst wieder eingeschaltet hatte, bleibt an. Auf „Normal“ ändert sich nichts.
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;S.my=19;S.mgr='Test';F.setTarget();F.stufeAnwenden('schwer');
+  delete S.einst.aus.kader;delete S.einst.bekannt;delete S.einst.aus.frist; /* wie ein Stand von vorher, „frist“ selbst wieder an */
+  ev('erinnerungenUmstellen()');const neuAus=!ev("erinnerungAn('kader')"),fristAn=ev("erinnerungAn('frist')"),bekannt=(S.einst.bekannt||[]).includes('kader');
+  delete S.einst.aus.kader;ev('erinnerungenUmstellen()');const zweitesMal=ev("erinnerungAn('kader')"); /* bekannt: ein zweites Laden schaltet nicht erneut ab */
+  const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);W2.S.my=19;W2.S.mgr='T';F2.setTarget();F2.stufeAnwenden('normal');W2.ev('erinnerungenUmstellen()');const normal=W2.ev("erinnerungAn('kader')")&&!(W2.S.einst&&W2.S.einst.bekannt);
+  pruef(neuAus&&fristAn&&bekannt&&zweitesMal&&normal,'Alter Spielstand auf Schwer: neue Erinnerungsart beim Laden aus, selbst Eingeschaltetes bleibt an, auf Normal unverändert (Prüfung JR4)',`kader aus ${neuAus}, frist an ${fristAn}, gemerkt ${bekannt}, danach wieder einschaltbar ${zweitesMal}, Normal ${normal}`);}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
