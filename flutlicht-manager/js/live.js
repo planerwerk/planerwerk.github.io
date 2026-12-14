@@ -8,7 +8,7 @@ const ANSPRACHE_HILFE={loben:'passt bei Führung',motivieren:'passt bei knappem 
 const liveEinst=()=>{const e=(S.einst&&S.einst.live)||{};return{tempo:e.tempo||'normal',anhalten:Object.assign({},RL.anhalten,e.anhalten||{})};};
 function liveEinstSetzen(k,v){S.einst=S.einst||{aus:{}};S.einst.live=S.einst.live||{};if(k==='tempo')S.einst.live.tempo=v;else{S.einst.live.anhalten=S.einst.live.anhalten||{};S.einst.live.anhalten[k]=v;}}
 
-function kickoffLive(){if(BUSY||CONF||LIVE)return;BUSY=true;let v=null;
+function kickoffLive(){if(BUSY||CONF||LIVE)return;if(S.gespielt===S.tag){closeOv();weiterUI();return;} /* Prüfung JQ1 */BUSY=true;let v=null;
   try{v=tagesSpieleVorbereiten(S.tag,true);}catch(e){fehlerToast(e);}finally{BUSY=false;}
   if(!v)return;if(!v.G){LAST=tagesSpieleAbschliessen(v.out);save();if(LAST.list.length)showConf(LAST);else weiterUI();return;}
   S.live={tag:S.tag,eing:[],m:0,k:0};
@@ -19,7 +19,7 @@ function liveAufbauen(v,meldung){const G=v.G,s=G.hid===S.my?0:1;
   liveFrame();liveRender();}
 // Fortsetzen nach Neuladen (K05 §3.3): Das Spiel wird mit denselben Eingriffen bis zur gespeicherten Minute nachgespielt. Die Würfe jeder Minute sind fest (K02), also kommt dasselbe heraus.
 function liveFortsetzen(){if(!S.live||LIVE)return;if(S.live.tag!==S.tag||S.phase!=='play'){S.live=null;return;}
-  let v=null;try{v=tagesSpieleVorbereiten(S.live.tag,true);}catch(e){console.error(e);}if(!v||!v.G){S.live=null;return;}
+  let v=null;try{v=tagesSpieleVorbereiten(S.live.tag,true);}catch(e){console.error(e);VORB_FEHL=null; /* Prüfung JQ3: der sichtbare Anpfiff ist der erste Versuch */}if(!v||!v.G){S.live=null;return;}
   try{const G=v.G,s=G.hid===S.my?0:1,E=S.live.eing;let i=0,spulenBis=-1;
   const anwenden=()=>{while(i<E.length&&E[i].m===G.m&&(!G.elf||E[i].k==null||E[i].k===G.elf.k))liveEingriffAnwenden(G,s,E[i++],b=>{spulenBis=b;});};
   while(!G.ende&&(G.m<S.live.m||(G.elf&&G.elf.k<S.live.k))){anwenden();G.auto[s]=G.m<spulenBis;G.minute();}

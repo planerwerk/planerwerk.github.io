@@ -96,5 +96,13 @@ const punkte=(G,s)=>{const d=G.sc[s]-G.sc[1-s];return d>0?3:d===0?1:0;};
   let fehler2='',v=null;try{v=W2.ev('tagesSpieleVorbereiten')(d,true);}catch(e){fehler2=e.message;}const post=S2.news.some(n=>/fällt aus/.test(n.t||n.text||JSON.stringify(n)));
   pruef(!fehler2&&v&&!v.G&&v.out.list.length===0&&S2.gespielt===d&&post,'Zweiter Fehler am selben Spieltag: Er fällt aus, mit Meldung in der Post (Prüfung JP1)',`Fehler ${fehler2||'keiner'}, gespielt ${S2.gespielt}, Meldung ${post}`);}
 
+// Prüfung JQ1: Ist der Spieltag schon eingetragen (Fehler im Abschluss, dann zweiter Klick auf „Sofort berechnen“ oder „Live“), wird er nicht noch einmal
+// gerechnet, sondern es geht weiter wie früher. Vorher kamen Ergebnisse, Tabelle und Finanzen doppelt.
+{const {W:W3,F:F3}=neueWelt();F3.buildWorld(SEED);const S3=W3.S;S3.my=0;S3.mgr='Test';const d=W3.ev('meineLigaspiele()')[0].tag;S3.tag=d;S3.phase='play';S3.gespielt=d;
+  W3.ev(`__jq1=0;__jq1alt=tagesSpiele;tagesSpiele=function(x){if(x===${d})__jq1++;return __jq1alt(x);};__jq1v=tagesSpieleVorbereiten;tagesSpieleVorbereiten=function(a,b){if(a===${d})__jq1++;return __jq1v(a,b);}`);
+  let fehler='',t1=0;try{F3.kickoffLive();t1=S3.tag;S3.tag=d;S3.gespielt=d;W3.ev('BUSY=false;CONF=null');F3.kickoff();}catch(e){fehler=e.message;}const n=W3.ev('__jq1'); /* nur Aufrufe für den schon eingetragenen Tag zählen */
+  W3.ev('tagesSpiele=__jq1alt;tagesSpieleVorbereiten=__jq1v');
+  pruef(!fehler&&n===0&&t1>d&&S3.tag>d,'Schon eingetragener Spieltag wird beim zweiten Anpfiff nicht noch einmal gerechnet (Prüfung JQ1)',`Aufrufe für Tag ${d}: ${n}, weiter nach Live ${t1}, nach Sofort ${S3.tag}${fehler?', Fehler '+fehler:''}`);}
+
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

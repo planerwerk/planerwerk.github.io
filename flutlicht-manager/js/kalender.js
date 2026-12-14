@@ -127,10 +127,11 @@ const erinnerungenHart=()=>erinnerungenAnsehen().filter(e=>ERINNERUNG_HART.has(e
 function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(erinnerungAn('frist'))S.offers.filter(o=>o.bis===d).forEach(o=>{const p=PIX.get(o.pid);if(p)E.push({art:'frist',text:`Das Angebot ${esc(mitVerein('von',tn(o.tid)))} für ${esc(p.n)} gilt nur noch heute: ${esc(angebotBetrag(o))}.`,tab:'buero',ev:'angebote',knopf:'Zum Angebot'});});
   if(erinnerungAn('frist')&&!autoB('sportgericht'))meineVerfahren().filter(v=>v.stand==='antrag'&&v.frist===d).forEach(v=>{const p=PIX.get(v.pid);E.push({art:'frist',text:`Sportgericht: Die Frist für ${esc(p.n)} (Antrag ${v.antrag} Spiel${v.antrag===1?'':'e'}) endet heute. Ohne Antwort gilt der Antrag als angenommen.`,tab:'buero',ev:'sportgericht',knopf:'Zum Sportgericht'});});
-  if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
-    if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}. Ohne Änderung stellt das Spiel automatisch Ersatz auf.`,tab:'aufst',knopf:'Zur Aufstellung'});
-     /* Zu wenige Spieler für eine Elf: Vorher trat die Mannschaft still in Unterzahl an (Fuzz-Lauf 14.12., vorläufig) */
-     const fit=squad(S.my).filter(p=>avail(p)).length;if(fit<11)E.push({art:'aufstellung',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler. Ohne Verstärkung spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});}
+   /* Zu wenige Spieler für eine Elf: Vorher trat die Mannschaft still in Unterzahl an (Fuzz-Lauf 14.12., vorläufig). Wen der Arzt fit spritzen kann, zählt mit (Prüfung JQ6). */
+   const fit=m?squad(S.my).filter(p=>avail(p)||(p.inj>0&&p.inj<=10&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&stabMacht(S.my,'medizin'))).length:11;
+   if(m&&fit<11&&erinnerungAn('kader'))E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler. Ohne Verstärkung spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});
+   if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
+     if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}.${fit<11?'':' Ohne Änderung stellt das Spiel automatisch Ersatz auf.'}`,tab:'aufst',knopf:'Zur Aufstellung'});}
   if(m&&m.art==='liga'&&erinnerungAn('gelbsperre')&&!autoB('aufstellung')){const g=gelbsperreDroht(S.tag);if(g)E.push(g);} /* Gelbsperre vor Derby oder Spitzenspiel (K09, K09b) */
   if(erinnerungAn('plan')&&S.phase==='play'){const pl=planPasstNicht(S.tag);if(pl)E.push(pl);} /* Plan passt nicht (K07, K07b), höchstens einmal je Woche */
   if(erinnerungAn('spielfrei')){const sf=spielfreiOhneTestspiel(S.tag);if(sf)E.push(sf);} /* spielfreie Woche ohne Testspiel (K01 H9, K11d), höchstens einmal je Woche */

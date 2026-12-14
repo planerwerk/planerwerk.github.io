@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JQ und zweiter Fuzz-Lauf (14.12. abends):**
+    - JQ1 (mittel, Rückschritt durch JP2) und JQ3 bis JQ7 sind behoben, JQ2 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - JQ1: Ein schon eingetragener Spieltag wird beim zweiten Anpfiff nicht mehr doppelt gerechnet. Neue Prüfung in `tests/live.js` (16 grün), die auf dem alten Stand rot ist.
+    - Die Erinnerung „Zu wenige Spieler für eine Elf“ ist jetzt eine eigene, abschaltbare Art.
+    - Der zweite Fuzz-Lauf mit Versatz 5000 war fehlerfrei.
+    - Ebenfalls grün: `erinnerungen` (5) und `regeln-fest` in der Hülle, `live`, `saison-weiter`, `seed` und `speichern` als Seitentests.
   - **Prüfung JP, erster Fuzz-Lauf, Erinnerung bei zu kleinem Kader (14.12. abends):**
     - JP1 (mittel), JP2, JP3, JP4, JP5, JP6 und JP8 sind behoben, JP7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - JP1: Ein Spieltag, der zweimal scheitert, fällt mit Meldung aus, statt „Weiter“ zu blockieren.

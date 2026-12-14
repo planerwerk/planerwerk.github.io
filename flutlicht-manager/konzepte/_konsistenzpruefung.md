@@ -4669,4 +4669,27 @@ Ohne Befund blieb der zweite Versuch nach JO3. Vor dem `try` läuft nur `kartenA
 | JP8 | Kleinigkeit: Ein Fehler beim Speichern im Rückweg hätte Zeichnen und Fortsetzen übersprungen. | ✅ behoben: eigenes `try` |
 
 **Fuzz-Lauf (14.12.):** `tests/fuzz-karrieren.js` lief zum ersten Mal, über einen Nachbau für Edge. Es waren 13 Vereine mit je zwei Saisons und zufälligen Aktionen, dazu die Datenprüfungen jedes Tages und Texte ohne `undefined`/`NaN`. Ergebnis: keine Fehler, keine Seitenfehler. Aufgefallen ist St. Pauli: Nach Verkäufen standen nur 7 Spieler im Kader, die Mannschaft trat 7 gegen 11 an, und keine Erinnerung warnte. Neu (vorläufig): Am Spieltag erinnert das Spiel, wenn weniger als elf Spieler einsatzfähig sind („Zum Transfermarkt“). Die Prüfung steht in `tests/erinnerungen.js`.
+## JQ. Prüfung von 51e7bb8 (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Ein ausgefallener Tag wirkt wie ein Tag ohne Spiele. Finanzen, Verletzungen und Fristen laufen in `taeglich` weiter.
+- Die Konferenz wird mit leerer Liste nicht geöffnet.
+- Den Europapokal holt `euNachholen` nach.
+- Das Saisonende hängt nicht daran, dass alle Spiele gespielt sind.
+- Zur neuen Erinnerung:
+  - Testspiele, Liga-Sperren an Pokaltagen und verliehene Spieler zählen richtig.
+  - Die Spiel-Engine wählt aus derselben Menge.
+  - Vereinslose lassen sich auch außerhalb des Transferfensters holen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JQ1 | Mittel, Rückschritt durch JP2: Scheiterte der Abschluss eines Spieltags, blieb der Vorbericht stehen. Ein zweiter Klick („Sofort berechnen“ oder „Live“) rechnete den Tag noch einmal; Ergebnisse, Tabelle und Finanzen kamen doppelt. | ✅ behoben: `kickoff` und `kickoffLive` prüfen zuerst, ob der Tag schon eingetragen ist, und gehen dann weiter wie früher. Scheitert `kickoff`, nachdem schon etwas eingetragen ist, geht es ebenfalls weiter. Neue Prüfung in `tests/live.js`, die auf dem alten Stand rot ist. |
+| JQ2 | Mittel: Fällt ein Spieltag aus, fehlen seine Spiele für immer. Ohne gespielte Liga gibt es keine Relegation (dein Relegationsspiel wird zum Saisonende still simuliert), und Aufstiegsprämie sowie Platzsturm-Karte stimmen nicht. Ein Pokal bleibt hängen, und bei geteilter Runde scheiden die Sieger des ausgefallenen Tags aus. Nur der Europapokal hat `euNachholen`. | offen, bewusst (vorläufig): Der Ausfall tritt nur ein, wenn derselbe Spieltag zweimal an einem Programmfehler scheitert. Vor JO3 fiel er beim ersten Mal still aus, jetzt mit Meldung. Ein Nachholen hätte vermutlich denselben Fehler. Kommt der Fall vor, ist der Programmfehler zu beheben. |
+| JQ3 | Niedrig: Der Merker für den ersten Fehler galt über das Laden hinweg und wurde nach Erfolg nicht gelöscht. Das gescheiterte Fortsetzen eines Live-Spiels verbrauchte still den ersten Versuch. | ✅ behoben: Schlüssel mit `STAND_NR`, gelöscht nach Erfolg und nach dem Fortsetzen. |
+| JQ4 | Niedrig: Der Ausfall stand nur als neutrale Meldung in der Post. | ✅ behoben: rote Meldung und Hinweis am unteren Rand |
+| JQ5 | Niedrig: Die neue Erinnerung teilte sich die Art „aufstellung“. Abschalten der Startelf-Erinnerung schaltete sie mit ab. Zugleich sagte die Startelf-Erinnerung „stellt automatisch Ersatz auf“, was bei unter elf Spielern nicht stimmt. | ✅ behoben: eigene Art „kader“ („Zu wenige Spieler für eine Elf“ in `daten/regeln.js`), einzeln abschaltbar. Der Satz zum Ersatz entfällt, wenn weniger als elf Spieler einsatzfähig sind. Sie bleibt ein 💡-Hinweis und hält „Weiter“ nicht an (vorläufig). |
+| JQ6 | Niedrig: Verletzte, die der Arzt vor wichtigen Spielen fit spritzt, zählten als nicht einsatzfähig. An Europapokal-Abenden zählen Spieler ohne UEFA-Meldung nicht, und „Zum Transfermarkt“ hilft dann nicht. | ✅ teilweise: Wer fit gespritzt werden kann, zählt mit. Der Europapokal-Fall bleibt (die Warnung stimmt, nur der Knopf hilft wenig). |
+| JQ7 | Kleinigkeit: Ein Fehler in `kartenAuto` vor dem `try` blockierte „Weiter“ weiter für immer. | ✅ behoben: eigenes `try`, die Karte hält den Spieltag nicht auf. |
+
+**Zweiter Fuzz-Lauf (Versatz 5000, Seeds 6000 bis 6050):** 13 Vereine mit je zwei Saisons, keine Fehler, keine Seitenfehler.
 
