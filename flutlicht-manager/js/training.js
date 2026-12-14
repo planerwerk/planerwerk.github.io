@@ -5,9 +5,9 @@ const INTENSITAET_NAME={leicht:'leicht',normal:'normal',hoch:'hoch'};
 
 // Letzter und nächster Spieltag je Verein um den Tag d (bis RT.blick Tage zurück und voraus), einmal pro Tag gerechnet
 let ABSTAND={key:null,m:null};
-function spielAbstand(d){const key=S.season+'/'+d;if(ABSTAND.key===key&&ABSTAND.s===S)return ABSTAND.m;const m=new Map(),get=id=>{let x=m.get(id);if(!x){x={};m.set(id,x);}return x;};
+function spielAbstand(d){const key=S.season+'/'+d;if(ABSTAND.key===key&&ABSTAND.n===STAND_NR)return ABSTAND.m;const m=new Map(),get=id=>{let x=m.get(id);if(!x){x={};m.set(id,x);}return x;};
   for(let k=1;k<=RT.blick;k++){spielendeAm(d-k).forEach(id=>{const x=get(id);if(x.last==null)x.last=d-k;});spielendeAm(d+k).forEach(id=>{const x=get(id);if(x.next==null)x.next=d+k;});}
-  spielendeAm(d).forEach(id=>{get(id).heute=true;});ABSTAND={key,s:S,m};return m;}
+  spielendeAm(d).forEach(id=>{get(id).heute=true;});ABSTAND={key,n:STAND_NR,m};return m;}
 // Vorlage, die der Co-Trainer (und jeder Computer-Verein) wählt (K07 §7): englische Woche bei höchstens 4 Tagen zwischen zwei Spielen, Aufbau in Pausen, Vorbereitung vor dem ersten Pflichtspiel
 function vorlageAuto(a,d,t){if(!a||a.next==null)return'aufbau';if(a.last==null&&d<auftaktTag(t)+RT.vorbereitungTage)return'vorbereitung';
   const gap=a.last!=null?a.next-a.last:99;return gap<=RT.englischBis?'englisch':a.next-d>RT.pauseAb?'aufbau':'standard';}
@@ -52,8 +52,8 @@ function lernplatzFrei(d){if(S.phase!=='play'||autoB('lernziel')||!frei('lernzie
   return{art:'lernplatz',text:`${n-belegt} von ${n} Plätzen im Einzeltraining ${n-belegt===1?'ist':'sind'} frei. Ein Lernziel oder eine Umschulung bringt einen Spieler weiter.`,tab:'training',knopf:'Zum Training'};}
 // Schonung (Test 5 N155, 9.12.): Fehlen schon mehrere Spieler verletzt, nimmt das Trainerteam Tempo aus dem Training. Ab ab[0] Verletzten Risiko × f[0], ab ab[1] × f[1].
 // Zählung einmal je Tag für alle Vereine (SCHON_T, SCHON_N), Krankheiten zählen nicht.
-let SCHON_T=-1,SCHON_N=null,SCHON_S=null;
-function schonFaktor(tid){const R=RT.verletzung.schonung;if(!R)return 1;if(SCHON_T!==S.tag||SCHON_S!==S||!SCHON_N){SCHON_T=S.tag;SCHON_S=S;SCHON_N={};S.pl.forEach(p=>{if(p.inj>0&&!(p.vl&&p.vl.q==='krankheit'))SCHON_N[p.team]=(SCHON_N[p.team]||0)+1;});}
+let SCHON_T=-1,SCHON_N=null,SCHON_S=-1;
+function schonFaktor(tid){const R=RT.verletzung.schonung;if(!R)return 1;if(SCHON_T!==S.tag||SCHON_S!==STAND_NR||!SCHON_N){SCHON_T=S.tag;SCHON_S=STAND_NR;SCHON_N={};S.pl.forEach(p=>{if(p.inj>0&&!(p.vl&&p.vl.q==='krankheit'))SCHON_N[p.team]=(SCHON_N[p.team]||0)+1;});}
   const n=SCHON_N[tid]||0;return n>=R.ab[1]?R.f[1]:n>=R.ab[0]?R.f[0]:1;}
 function sprungFaktor(q){const V=RT.verletzung;return q<=V.sprungAb?1:Math.min(V.sprungMax||Infinity,1+V.sprungJe01*(q-V.sprungAb)/0.1);} // höchstens sprungMax (Test 5 N155: nach dem Urlaub sonst bis zu 11 Verletzte in der ersten Woche)
 

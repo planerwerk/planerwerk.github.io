@@ -152,13 +152,14 @@ try{REGELN.spielstand.alteSchluessel.forEach(k=>localStorage.removeItem(k));}cat
 themaAnwenden(themaLesen()); // Darstellung je Gerät (K35b §13.3, W5b), vor dem ersten Zeichnen
 function loadLocal(){let fertig=false;
   try{const s=speicherLesen(REGELN.spielstand.schluessel);if(!s)return;const d=JSON.parse(s);spielstandHeben(d);const f=spielstandFehler(d,'auto');if(f){toast(f);return;} /* Prüfung JJ3: eigene Meldung für neuere Stände */
-    S=d;delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();fertig=true;}
+    S=d;standGewechselt();delete S.stabT;STAB_IX=null;reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();fertig=true;}
   // Prüfung JJ2, JK1: Scheitert der Aufbau, bleibt kein halber Stand in S (ein späteres save() hätte den automatischen Stand damit überschrieben)
   catch(e){S=null;STAB_IX=null;PIX=new Map();try{closeOv();renderStart();}catch(e2){}toast('Spielstand konnte nicht geladen werden.');return;}
   if(!fertig)return;
   // Der Stand ist vollständig: Scheitert erst das Anzeigen oder ein Schritt danach, bleibt er (wie beim Laden eines Platzes)
-  try{TAB='buero';render();window.scrollTo(0,0);if(S.karriereEnde&&typeof karriereAbschluss==='function')karriereAbschluss(true);else if(S.live)liveFortsetzen();else if(S.auf&&S.auf.length)aufgehenZeigen();else if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* beendete Karriere: Abschlussseite (K35d-karriere §5) */
-  catch(e){try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}closeOv();render();}catch(e2){} /* Prüfung JL3: kein halbes Live-Fenster ohne Ausweg */
+  let live=false;
+  try{TAB='buero';render();window.scrollTo(0,0);if(S.karriereEnde&&typeof karriereAbschluss==='function')karriereAbschluss(true);else if(S.live){live=true;liveFortsetzen();}else if(S.auf&&S.auf.length)aufgehenZeigen();else if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* beendete Karriere: Abschlussseite (K35d-karriere §5) */
+  catch(e){try{if(live&&S)S.live=null; /* Prüfung JM7: sonst versuchte jedes „Weiter“ es erneut, der Tag ließ sich nicht beenden (vorläufig) */if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}closeOv();render();}catch(e2){} /* Prüfung JL3: kein halbes Live-Fenster ohne Ausweg */
     toast('Der Spielstand ist geladen, beim Anzeigen ging aber etwas schief.');}}
 function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex(c=>c.kurz==='SCF')),name=String(EIN.name||'Trainer').trim().slice(0,40)||'Trainer'; /* gleiche Grenze wie im Einstieg, sonst fehlte das Ende des Nachnamens (Prüfung HX5) */ // Werte aus dem Einstieg (K35c W5c1)
   const se=String(EIN.seed||'').trim(),seed=/^\d+$/.test(se)?(+se)>>>0:neuerSeed();if(typeof musikStop==='function')musikStop(); /* die Zeitung kommt ohne render: Titelmusik hier ausblenden (W5c9) */
@@ -188,5 +189,5 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
 window.FM={get S(){return S;},buildWorld,weiter,sommerpause,tagesSpiele,meinSpiel,heuteMeinSpiel,seasonEnd,newSeason,takeJob,render,V,tab,table};
 // Start, mit Erhalt des Spielstands bei Live-Updates
 try{window.claude?.hot?.snapshot?.(()=>({S,TAB}));}catch(e){}
-function start(d){if(d&&d.S)spielstandHeben(d.S);if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();else if(S&&S.tour&&typeof tourNachLaden==='function')tourNachLaden();else if(!S&&typeof introZeigen==='function')introZeigen();} /* Intro-Video vor dem Startbildschirm (W5d1, N45) */
+function start(d){if(d&&d.S)spielstandHeben(d.S);if(d&&d.S&&d.S.v===REGELN.spielstand.version){S=d.S;standGewechselt();TAB=d.TAB||'buero';reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();experimenteAnwenden();}render();if(S&&S.live)liveFortsetzen();else if(S&&S.auf&&S.auf.length)aufgehenZeigen();else if(S&&S.tour&&typeof tourNachLaden==='function')tourNachLaden();else if(!S&&typeof introZeigen==='function')introZeigen();} /* Intro-Video vor dem Startbildschirm (W5d1, N45) */
 try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}catch(e){start({});}

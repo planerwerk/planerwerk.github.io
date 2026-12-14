@@ -21,7 +21,7 @@ function slotsVerein(t,form){const f=form||t.form,sl=slots(f).slice(),r=t&&t.rol
 
 // Ligaschnitt der Teamwerte (für die Umsetzung), einmal pro Tag gerechnet
 let LIGA_W={key:null,w:{}};
-function ligaWerte(lg){const key=S.season+'/'+S.tag;if(LIGA_W.key!==key||LIGA_W.s!==S)LIGA_W={key,s:S,w:{}};if(LIGA_W.w[lg])return LIGA_W.w[lg];
+function ligaWerte(lg){const key=S.season+'/'+S.tag;if(LIGA_W.key!==key||LIGA_W.n!==STAND_NR)LIGA_W={key,n:STAND_NR,w:{}};if(LIGA_W.w[lg])return LIGA_W.w[lg];
   const ts=S.teams.filter(t=>t.lg===lg&&squad(t.id).length),acc={};ts.forEach(t=>{const w=side(t.id,false,true).w;for(const k in w)acc[k]=(acc[k]||0)+w[k]/ts.length;});return LIGA_W.w[lg]=acc;}
 
 // Voraussetzungen eines Stils (K06 §5.2), 0 bis 1: zur Hälfte ein Grundwert, zur Hälfte passende Merkmale mit abnehmendem Ertrag

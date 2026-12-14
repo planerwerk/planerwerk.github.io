@@ -52,7 +52,7 @@ function ligaVerlegen(d,ids,grund,opt){const M=RWB.spielplan.mindestTage,O=opt||
     const frei=x=>belegt.every(s=>{for(let j=1-M;j<M;j++)if(s.has(x+j))return false;return true;}),kand=(vor?[d-M,d-M-1,d-M-2,d+M,d+M+1]:[d+M,d+M+1,d+M+2,d-M,d-M-1]).filter(x=>wochentag(x)!==1&&(O.ab==null||x>=O.ab));
     const neu=kand.find(frei);if(neu==null&&O.nurFrei)return;if(neu!=null)z[0]=neu;else if(vor){z[0]=d-M;while(wochentag(z[0])===0||wochentag(z[0])===1)z[0]--;}else{z[0]=d+M;ligaNachziehen(lg,k,h,a,z[0]);}n++; /* Testlauf 10: nach dem Notfall danach das nächste Ligaspiel nachziehen */
     if(h===S.my||a===S.my)news(`Wegen ${grund} wird dein Ligaspiel gegen ${tn(h===S.my?a:h)} von ${datumKurz(alt)} auf ${datumKurz(z[0])} verlegt.`);})));
-  if(n)TAGINDEX.plan=null;return n;}
+  if(n)planGeaendert();return n;}
 // Seit Testlauf 10: Bleibt nach dem Termin nur der Notfall (drei Tage danach), rückt das nächste Ligaspiel beider Vereine nach hinten (Dienstag → Mittwoch wie
 // planReparieren), wenn der neue Tag für beide Vereine dieses Spiels drei Tage Abstand zu allen ihren Spielen hat. Nicht am letzten Spieltag (zeitgleich), nie auf einen Montag.
 function ligaNachziehen(lg,k,h,a,x){const M=RWB.spielplan.mindestTage,F=S.fx[lg],Z=S.plan.zeit[lg],ziel=x+M;if(!F||!Z||k+1>=F.length-1||wochentag(ziel)===1)return;
@@ -76,7 +76,7 @@ function verlegungTag(e){const M=RWB.spielplan.mindestTage,V=RWB.verlegung,Z=S.p
 function spielVerlegenLauf(){const V=RWB.verlegung,l=verlegungLage();if(!l)return'In den nächsten Tagen hast du kein Ligaspiel.';
   if(!l.grund)return`Die Liga lehnt ab: ${l.n} Spieler sind einsatzfähig, darunter ein Torwart.`;if(((S.verlegt||{})[S.season]||0)>=V.proSaison)return'In dieser Saison hast du schon eine Verlegung bekommen.';
   const x=verlegungTag(l.e);if(x==null)return'Die Liga findet keinen Ersatztermin.';const z=S.plan.zeit[l.e.lg][l.e.md][l.e.i],alt=z[0],[h,a]=S.fx[l.e.lg][l.e.md][l.e.i];
-  z[0]=x;TAGINDEX.plan=null;S.verlegt=Object.assign({},S.verlegt,{[S.season]:((S.verlegt||{})[S.season]||0)+1});
+  z[0]=x;planGeaendert();S.verlegt=Object.assign({},S.verlegt,{[S.season]:((S.verlegt||{})[S.season]||0)+1});
   news(`Spielverlegung: Die Liga verlegt dein Spiel gegen ${tn(h===S.my?a:h)} vom ${datumKurz(alt)} auf den ${datumKurz(x)}`,'good');return null;}
 // Karte im Büro, nur wenn ein Antrag Aussicht hat
 function verlegungKarte(){if(S.fired||S.phase!=='play')return'';const l=verlegungLage();if(!l||!l.grund||((S.verlegt||{})[S.season]||0)>=RWB.verlegung.proSaison)return'';

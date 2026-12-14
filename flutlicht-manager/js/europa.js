@@ -23,7 +23,7 @@ const euPlan=()=>S.plan.eu||(S.plan.eu=euPlanFuer(S.season,S.plan.ende));
 // ---------- Teamstärke der Auslandsvereine ----------
 // Mittel der elf Besten aus Kernspielern (K32 §3.1) und Ergänzung mit der Grundstärke aus dem Ansehen, mal Faktor (Kalibrierung, AW13). Je Tag zwischengespeichert.
 let EUST={k:null,m:null};
-function euStaerke(id){const k=S.seed+'/'+S.season+'/'+S.tag+'/'+(S.ausland?S.ausland.pl.length:0);if(EUST.k!==k)EUST={k,m:new Map()};if(EUST.m.has(id))return EUST.m.get(id);
+function euStaerke(id){const k=STAND_NR+'/'+S.seed+'/'+S.season+'/'+S.tag+'/'+(S.ausland?S.ausland.pl.length:0);if(EUST.k!==k)EUST={k,m:new Map()};if(EUST.m.has(id))return EUST.m.get(id);
   const v=avVon(id),g=avStaerke(v),l=avKader(id).map(p=>p.str).sort((a,b)=>b-a).slice(0,11);while(l.length<11)l.push(g);
   const x=REU.staerke.faktor*l.reduce((s,y)=>s+y,0)/11;EUST.m.set(id,x);return x;}
 // Torschützen eines Auslandsvereins: Stürmer doppelt, übrige Feldspieler einfach

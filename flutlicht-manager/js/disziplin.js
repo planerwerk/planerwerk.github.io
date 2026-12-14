@@ -22,8 +22,8 @@ const verfahrenVon=(p,wb)=>(S.verfahren||[]).find(v=>v.pid===p.id&&(!wb||v.wb===
 
 // Für welchen Wettbewerb gerade aufgestellt wird. In der Engine gesetzt, sonst gilt das nächste eigene Spiel (Ansichten, Aufstellung).
 let WB=null,WB_NAECHST={k:null,wb:'liga'};
-function naechsterWb(){if(!S.plan)return'liga';const k=S.season+'/'+S.tag+'/'+S.gespielt+'/'+S.cup.hist.length;
-  if(WB_NAECHST.k!==k||WB_NAECHST.s!==S){const e=S.phase==='play'?naechstesSpiel(S.gespielt===S.tag?S.tag+1:S.tag):null;WB_NAECHST={k,s:S,wb:e&&e.art==='pokal'?'pokal':e&&e.art==='eu'?'eu':'liga'};}return WB_NAECHST.wb;}
+function naechsterWb(){if(!S.plan)return'liga';const k=S.season+'/'+S.tag+'/'+S.gespielt+'/'+S.cup.hist.length+'/'+S.my; /* Prüfung JM4 */
+  if(WB_NAECHST.k!==k||WB_NAECHST.n!==STAND_NR){const e=S.phase==='play'?naechstesSpiel(S.gespielt===S.tag?S.tag+1:S.tag):null;WB_NAECHST={k,n:STAND_NR,wb:e&&e.art==='pokal'?'pokal':e&&e.art==='eu'?'eu':'liga'};}return WB_NAECHST.wb;}
 const gesperrt=(p,wb)=>{const w=wb||WB||(p.team===S.my?naechsterWb():'liga');return sperreIn(p,w)>0||(w==='eu'&&!euSpielberechtigt(p));}; // im Europapokal nur mit Meldung (K37 §5.6, U19d1)
 function mitWettbewerb(wb,fn){const alt=WB;WB=wb;try{return fn();}finally{WB=alt;}}
 

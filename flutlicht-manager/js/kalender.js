@@ -56,6 +56,8 @@ function planReparieren(fx,zeit){const M=RWB.spielplan.mindestTage,tagVon=(lg,k,
 
 // Welche Ligaspiele finden an welchem Tag statt? (Index, nicht gespeichert)
 let TAGINDEX={plan:null,map:null};
+// Spielplan am selben Tag geändert (Verlegung): alles verwerfen, was am Plan hängt (Prüfung JM5)
+function planGeaendert(){TAGINDEX.plan=null;ABSTAND={key:null,m:null};LETZTER={key:null,m:null};WB_NAECHST={k:null,wb:'liga'};}
 function spieleAm(d){if(TAGINDEX.plan!==S.plan){const m=new Map();LIGEN.forEach(lg=>(S.plan.zeit[lg]||[]).forEach((md,k)=>md.forEach(([t,mi],i)=>{if(!m.has(t))m.set(t,[]);m.get(t).push({lg,md:k,i,min:mi});})));TAGINDEX={plan:S.plan,map:m};}return TAGINDEX.map.get(d)||[];}
 // Termine eines Tages: Ligaspiele (je Liga und Spieltag), Pokalrunde, Relegationen, Saisonende
 function termineAm(d){const P=S.plan,L=[],g={};

@@ -10,7 +10,7 @@ function ersterPflichttag(tid){const t=S.teams[tid];if(!t||!S.plan)return null;l
   return d===Infinity?null:d;}
 // Saisoneröffnung: letzter Samstag vor dem ersten Pflichtspiel. Je Saison einmal berechnet (Zwischenspeicher, nicht im Spielstand).
 let VB_TAGE={k:'',m:null};
-function eroeffnungTag(tid){const k=S.seed+'/'+S.season;if(VB_TAGE.k!==k)VB_TAGE={k,m:new Map()};const m=VB_TAGE.m;
+function eroeffnungTag(tid){const k=STAND_NR+'/'+S.seed+'/'+S.season;if(VB_TAGE.k!==k)VB_TAGE={k,m:new Map()};const m=VB_TAGE.m;
   if(!m.has(tid)){const d=ersterPflichttag(tid);let x=d==null?null:d-1;if(x!=null)while(wochentag(x)!==6)x--;m.set(tid,x);}return m.get(tid);}
 // Täglich (ablauf.js taeglichLauf): Saisoneröffnung aller Vereine an ihrem Tag
 function vorbereitungTag(d){if(S.phase!=='play')return;S.teams.forEach(t=>{if(!aktiv(t)||t.eroe===S.season||eroeffnungTag(t.id)!==d)return;t.eroe=S.season;mitStrom(strom('eroeffnung',S.season,t.id),()=>eroeffnung(t,d));});}

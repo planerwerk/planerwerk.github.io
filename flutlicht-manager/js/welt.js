@@ -129,7 +129,7 @@ const lgIds=lg=>S.teams.filter(t=>t.lg===lg).map(t=>t.id);
 const grundStaerke=rep=>RW.grund.basis+rep*RW.grund.jeAnsehen;
 function buildWorld(seed){const W=RW;
   S={v:REGELN.spielstand.version,seed:seed>>>0,zufall:zufallStart(seed),pid:1,season:W.startSaison,tag:0,gespielt:-1,plan:null,relSp:[],relSp2:[],einst:{aus:{}},my:0,mgr:'',teams:[],pl:[],am:[],news:[],offers:[],fin:{},loan:0,trust:W.startVertrauen,train:W.startTraining,target:W.startZiel,hist:[],phase:'play',lineup:[],spons:null,sponsOffers:null,constr:null,res:{1:[],2:[],3:[]},att:[0,0],fired:0,k23c:1};
-  S.plan=planFuer(S.season);S.tag=S.plan.start;
+  standGewechselt();S.plan=planFuer(S.season);S.tag=S.plan.start;
   S.am=AMATEURE.map(n=>({name:n,str:riA(W.amateurStaerke)}));
   PIX=new Map();
   VEREINE.forEach((c,i)=>{

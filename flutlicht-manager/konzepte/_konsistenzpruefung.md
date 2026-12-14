@@ -4599,4 +4599,24 @@ Die Spielteile von JK sind richtig. `speicherJetzt` ohne Stand brauchte kein Weg
 | JL3 | Niedrig: Scheiterte beim „Weiterspielen“ das Zeichnen im fortgesetzten Live-Spiel, blieb ein halbes Live-Fenster ohne Ausweg. Strg+S lehnte ab, solange `LIVE` stand. Daten gingen nicht verloren. | ✅ behoben: Im Fehlerfall wird das Live-Spiel angehalten, das Fenster geschlossen und neu gezeichnet. |
 | JL4 | Kleinigkeit: Die neue Probe in `tests/speichern-seite.js` prüfte die Meldung nach dem Zeichenfehler nicht. Kam der Stand nicht zurück, warf das Aufräumen. | ✅ behoben |
 | JL5 | Kleinigkeit: Im gepackten Modus verwarf „Ja, neues Spiel“ ein noch wartendes Speichern. Seit JK2 fielen damit die letzten Änderungen des alten Spiels still weg (vorher wurde „null“ geschrieben, schlimmer). | ✅ behoben: Ein wartendes Speichern wird vorher geschrieben. |
+## JM. Prüfung von 65b1d03 und dd5359f, dazu alle Modulvariablen, die nach Laden oder neuem Spiel Altes behalten (popolupo, Prüf-Agent nur lesend)
+
+`S` wird nur durch Zuweisen eines neuen Objekts ersetzt, nie an Ort und Stelle. Die Prüfung auf denselben Spielstand trifft also nur, wenn wirklich ein anderer installiert ist. Sie kostet je Aufruf einen Vergleich. Ohne Befund blieben unter anderem:
+- `BZI`, `TAGINDEX`, `EUINDEX`, die WeakMaps in `js/live.js` und `js/gesichter.js`, `TG`, `CONF`, `LIVE`, `BUSY`, `TOUR_GUT`;
+- die festen Verzeichnisse (`NAT_IX`, `NAMEN_IX`, `DERBY_MAP`, …);
+- die mit `try/finally` begrenzten (`WB`, `LS_TAG`, `ZS`, `KARTEN_ZIEL`, `STAMM_MERK`).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JM1 | Mittel: `LAST` wurde beim Installieren eines Spielstands nie geleert. Nach „Neues Spiel“ zeigte die Tabelle unter „Letztes Spiel“ das Ergebnis des alten Spiels mit fremden Spielern, bis zum ersten eigenen Spiel. Auch `TDAY` und `TLG` blieben stehen. | ✅ behoben: `standGewechselt()` (js/hilfen.js) läuft in `buildWorld`, `loadLocal`, `start` und `spielstandUebernehmen` und leert diese Werte. |
+| JM2 | Niedrig: Der Spielervergleich (`VGL`) behielt die IDs des alten Spiels und zeigte nach dem Laden fremde Spieler. | ✅ behoben (wie JM1) |
+| JM3 | Niedrig: Eine halbe Auswahl in der Aufstellung (`AS_WAHL`) überlebte das Laden. Der erste Klick ersetzte dann still einen Spieler. | ✅ behoben (wie JM1) |
+| JM4 | Niedrig: `naechsterWb` kannte den eigenen Verein nicht. Nach einem Jobwechsel am selben Tag galten bis zum nächsten Tag die Sperren des alten Wettbewerbs. | ✅ behoben: `S.my` im Schlüssel |
+| JM5 | Niedrig: Eine Verlegung am selben Tag setzte nur `TAGINDEX` zurück. Abstand zum nächsten Spiel und Wettbewerb für Sperren galten bis zum Abend weiter. | ✅ behoben: `planGeaendert()` (js/kalender.js) verwirft alles, was am Plan hängt. |
+| JM6 | Niedrig: `LETZTER` hielt über `s:S` einen ersetzten Spielstand bis zum Saisonende des neuen im Speicher. | ✅ behoben: Alle Zwischenspeicher vergleichen jetzt die Nummer `STAND_NR` statt `S`. |
+| JM7 | Niedrig: Scheiterte beim „Weiterspielen“ das Fortsetzen des Live-Spiels, versuchte jedes „Weiter“ es erneut, und der Tag ließ sich nicht beenden. | ✅ behoben (vorläufig): In diesem Fall wird `S.live` verworfen, das Spiel läuft dann normal. |
+| JM8 | Niedrig: Die Merker für gescheitertes Speichern (`SPEICHER_FEHLER`, `PACK_FEHL_TAG`) blieben nach Laden oder neuem Spiel stehen. Scheiterte das Speichern weiter, kam keine Meldung mehr. Unter „Spielstand“ stand die Uhrzeit des alten Spiels. | ✅ behoben (wie JM1) |
+| JM9 | Kleinigkeit: `euStaerke` und `eroeffnungTag` waren nach Seed geschlüsselt, nicht nach Spielstand. | ✅ behoben: `STAND_NR` im Schlüssel |
+
+Die Prüfung in `tests/stab.js` („Neues Spiel ohne Neuladen“) prüft jetzt auch, dass letztes Spiel, Vergleich, Auswahl und Speicherfehler weg sind.
 
