@@ -431,6 +431,8 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
     - `tests/seed-seite.js` fand einen Rückschritt im ersten Versuch zu JS6, der vor dem Commit behoben wurde.
     - Grün in der Hülle: `sommer` (8, die zwei neuen Prüfungen auf dem alten Stand rot), `erinnerungen` (6), `vorbereitung` (7), `testspiele` (21), `training` (21), `wettbewerbe` (23).
     - Grün als Seitentests: `saison-weiter`, `speichern` und `seed`.
+    - `tests/fuzz-karrieren.js`: Der Bot wählt jetzt auch Urlaubswochen und Trainingsauftakt. Neue Prüfung je Halt: Nach dem Auftakt und vor der Schlussphase hat kein aktiver Verein mehr „Urlaub fertig“.
+    - Lauf Bayern, Freiburg, Schalke bis 2029: neuer Stand fehlerfrei, alter Stand meldet bei Bayern und Schalke „kein Trainingsauftakt in 2027“. Wolfsburg, Hertha, Osnabrück über fünf Saisons ebenfalls fehlerfrei.
   - **Prüfung JR und lange Fuzz-Karrieren (14.12. abends):**
     - JR1 (mittel, Rückschritt durch JQ6), JR2, JR4 und JR5 sind behoben, JR3 und JR6 bleiben bewusst offen.
     - `flutlicht-tools/fuzzbau.pl` hat ein viertes Argument für die Endsaison bekommen.

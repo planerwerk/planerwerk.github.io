@@ -30,6 +30,7 @@ const res=await pg.evaluate(VERSATZ=>{const out=[];
      else if(r<0.40){const sq=squad(S.my).sort((a,b)=>a.str-b.str);if(sq.length>18){openP(sq[0].id);release(sq[0].id);}}
      else if(r<0.42){const p=rnd(S.pl);openP(p.id);if(document.getElementById('e_s')||typeof saveEdit!=='undefined')log.errors.push('Bearbeiten im Spiel ist noch vorhanden');closeOv();}
      else if(r<0.44){tab('aufst');}
+      else if(r<0.46){setUrlaub(rnd(RSO.urlaubWochen));setAuftakt(rnd(RSO.auftaktVersatz));} // Sommerplan: Urlaubswochen und Trainingsauftakt (Prüfung JS1)
      if(S.sponsOffers&&T()<0.5)pickSponsor(Math.floor(T()*3));
      TF.lg=T()<0.2?'a':'';TF.land=TF.lg&&T()<0.5?rnd(auslandGruppen()):''; // Transfermarkt auch mit dem Filter Ausland prüfen (K32)
      for(const k in V){const h=V[k]().replace(/<[^>]+>/g,' ');const m=h.match(/.{0,50}(undefined|NaN|\[object|Infinity|(?<![Zz]u )\bnull\b).{0,30}/); /* „Spiele zu null“ ist kein Fehler (T2.8) */if(m)log.errors.push('Text '+k+': '+m[0]);}
@@ -42,6 +43,8 @@ const res=await pg.evaluate(VERSATZ=>{const out=[];
     if(heuteMeinSpiel()){LAST=tagesSpiele(S.tag);}
     const s0=S.season,t1=S.tag,sp0=sommerSprung(),n=weiter(),sp=sp0||sommerSprung()||S.phase==='end'||myT().urlaub>0||!!myT().urlaubFertig;/* im Urlaub und Laufplan darf der Kalender weiter springen (K12a) */log.stops++;
     if(S.season!==s0){log.seasons.push(`  → ${S.season}: ${myT().name} in Liga ${myT().lg}${lgVor!==myT().lg?(myT().lg<lgVor?' (AUFGESTIEGEN)':' (ABGESTIEGEN)'):''}, Kader ${squad(S.my).length}, Konto ${fmt(myT().cash)}, Start ${datumKurz(S.tag)}`);const ce=__check();if(ce.length)log.errors.push('nach Saisonwechsel: '+[...new Set(ce)].slice(0,4).join('; '));continue;}if(!sp&&(n>7||(S.season===s0&&S.tag-t1>7)))log.errors.push(`Sprung über ${S.tag-t1} Tage`);
+     // Nach dem Auftakt und vor der Schlussphase hat kein aktiver Verein mehr „Urlaub fertig“ (Prüfung JS1: sonst Laufplan am Saisonende, kein Urlaub im Sommer)
+     if(S.phase==='play'&&S.tag<S.plan.ende-RSO.endphase)S.teams.forEach(t=>{if(aktiv(t)&&t.urlaubFertig&&!(t.urlaub>0)&&S.tag>auftaktTag(t)+1)log.errors.push(`${t.id===S.my?'Eigener Verein':t.name}: kein Trainingsauftakt in ${S.season} (Auftakt Tag ${auftaktTag(t)})`);});
     const ce=__check();if(ce.length)log.errors.push(`S${S.season} ${datumKurz(S.tag)}: `+[...new Set(ce)].slice(0,4).join('; '));}
    if(bad)log.errors.push(bad+'× gesperrter/verletzter Spieler eingesetzt');
    if(steps>=500)log.errors.push('Zwei Saisons nicht in 500 Schritten geschafft');
