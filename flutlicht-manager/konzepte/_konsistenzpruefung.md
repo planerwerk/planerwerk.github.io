@@ -4726,4 +4726,24 @@ Ohne Befund blieben:
 | JS7 | Niedrig: Neue Spiele auf „Schwer“ galten beim ersten Laden als alte Stände. | ✅ behoben: `stufeAnwenden` merkt die bekannten Arten. |
 | JS8 | Kleinigkeit: Der Hinweis auf gespritzte Spieler kommt nur bei Arzt-Automatik. Die Regel „nur Stammkräfte“ fehlt im Text. | offen, bewusst (nur Text) |
 | JS9 | Kleinigkeit: Der Test in `tests/sommer.js` konnte einen Spieler mit auslaufendem Vertrag nehmen und dann auch ohne die Korrektur grün sein. | ✅ behoben: Spieler mit Vertrag über die Saison hinaus |
+## JT. Prüfung von d5c8ab6 (popolupo, Prüf-Agent nur lesend)
+
+Seit JS kommt der Trainingsauftakt auch nach dem geplanten Termin, wenn der Urlaub darüber lief. Der 1. Juli läuft durch die Tagesroutine. Die Prüfung fand Folgefehler daraus.
+
+Ohne Befund blieben:
+- keine doppelten Buchungen oder Meldungen am 1. Juli;
+- Zustand nach `newSeason` (Phase, Plan, Spielplan, Pokal und Europapokal sind neu, bevor die Tagesroutine läuft);
+- alles, was an `d>0` oder am Vortag hängt;
+- Computervereine beim späten Auftakt;
+- `Math.max(1,…)` bei „Standard“ und „später“.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JT1 | Mittel, neu durch JS: Wird der Auftakt nach dem Auftakt noch verlegt (Sommerkarte im Training, Automatik, Jobwechsel), kam ein zweiter Auftakt mit zweitem Leistungstest. Die Tage dazwischen galten als Urlaub, ohne Entwicklung und ohne Testspiele. | ✅ behoben: Der Auftakt kommt einmal je Saison (`auftaktAm`). Neue Hilfsfunktion `auftaktIst(t)`: der tatsächliche Auftakt dieser Saison, sonst der geplante, bei Urlaub über den Termin der Tag, an dem er endet. `imUrlaub` und `sommerStatus` nutzen sie. |
+| JT2 | Niedrig: Kam der Auftakt zwei oder mehr Tage zu spät, lief ein Leistungstest mitten im Urlaub und ein zweiter nach dem Auftakt. | ✅ behoben: Der Leistungstest folgt nur dem tatsächlichen Auftakt. Ältere Spielstände ohne `auftaktAm` testen wie geplant, wenn der Auftakt schon war. |
+| JT3 | Niedrig: Spielstände von vor JS mit „früher“ hatten die ganze Saison „Urlaub fertig“. Beim Laden kam mitten in der Saison ein Auftakt mit Meldung, Neuzugangs-Liste und Leistungstest. | ✅ behoben: Liegt der Termin mehr als `RSO.auftaktSpaetMax` (28) Tage zurück, wird der Auftakt still nachgeholt. |
+| JT4 | Niedrig: Halt, Kalender, Tagestext, Vorschau, Trainingsszene, Testspieltage, Vorbereitungswochen, Karten, Lizenzpunkte und die Meldung zum Saisonstart nutzten den geplanten Tag, nicht den tatsächlichen. | ✅ behoben: Alle nutzen `auftaktIst`. Nur der Auslöser in `taeglich` und die Rückkehr von Turnierspielern (`wettbewerbe.js`) bleiben beim Plan. |
+| JT5 | Kleinigkeit: „eine Woche früher“ heißt wegen des 2. Juli oft weniger als eine Woche (2028 nur einen Tag). | ✅ behoben: Die Knöpfe heißen „früher“, „Standard“ und „später“, jeweils mit dem Datum (diese Saison, solange der Auftakt noch nicht war, sonst die nächste). |
+| JT6 | Kleinigkeit: Am 1. Juli kamen zwei Bündel Stabsmeldungen (Saisonwechsel und Tagesroutine). | ✅ behoben: ein Bündel; bei einem Fehler im Saisonwechsel wird wie vorher sofort gemeldet. |
+| JT7 | Kleinigkeit: Kommentare in `finanzen.js` und `saison.js` sagten noch, der 1. Juli laufe nie durch `taeglich`. | ✅ behoben |
 

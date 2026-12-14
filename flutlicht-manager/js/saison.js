@@ -109,7 +109,7 @@ function newSeasonLauf(){lizenzNachweis();wechselVollziehen(true);leiheEnde();ve
     const sq=squad(t.id);if(sq.length>Z.kaderMax)sq.sort((a,b)=>a.str-b.str).slice(0,sq.length-Z.kaderMax).forEach(p=>{p.team=-1;p.list=0;});});
   const fa=S.pl.filter(p=>p.team===-1);if(fa.length>Z.vereinsloseMax){fa.sort((a,b)=>a.str-b.str).slice(0,fa.length-Z.vereinsloseMax).forEach(p=>p.team=-2);statistikAbschied(fa.filter(p=>p.team===-2));S.pl=S.pl.filter(p=>p.team!==-2);reindex();}
   S.am.forEach(a=>a.str=riA(RW.amateurStaerke));
-  finanzenMonat(tageDerSaison(),true); // Monatsbericht Juni zum 1. Juli, der Tag läuft sonst nie durch taeglich (K23a)
+  finanzenMonat(tageDerSaison(),true); // Monatsbericht Juni zum 1. Juli, finanzenTag läuft an diesem Tag nicht (K23a, Prüfung JS2)
   const tag0=absTag(0);S.season++;S.plan=planFuer(S.season);S.tag=S.plan.start;fristenSaisonwechsel(absTag(0)-tag0); /* Fristen in Saisontagen rücken mit (Prüfung FC1) */
   /* Angebote für Spieler, die zum Saisonwechsel gegangen sind, gehen still. Am 30. Juni abgelaufene behandelt die Tagesroutine des 1. Juli wie an jedem Tag (Fuzz-Lauf 14.12., Prüfung JS5) */
   S.offers=(S.offers||[]).filter(o=>PIX.get(o.pid)&&PIX.get(o.pid).team===S.my);S.gespielt=-1;S.relSp=[];S.relSp2=[];S.res={1:[],2:[],3:[]};
@@ -118,7 +118,7 @@ function newSeasonLauf(){lizenzNachweis();wechselVollziehen(true);leiheEnde();ve
   stufeMitwachsen(sm,euTitelAlt); /* Mitwachsend (K43 §5): nach finanzenSaisonstart, damit ein Zuschuss in den Finanzen der neuen Saison steht (Prüfung GH1), vor setTarget wegen des Saisonziels */
   setTarget();werbungSaison();if(S.vhSkill!=null&&typeof vhLernen==='function')vhLernen(RF.werbung.verhandlung.lernen.saison); /* jede Saison etwas Erfahrung im Verhandeln (K35i) */if(!S.spons)sponsOffers(); /* alle Werbeflächen samt Brust zählen in werbungSaison herunter (K24a, seit K24c auch die Brust) */
   turnierSommer();S.lineup=besteElfDu();kabineNachSaisonwechsel();jubilaeumJahre(); /* EM/WM im Sommer (K13k, nur mit Länderspielen) */ // 10 Jahre im Verein (K34 §8, U13); Elf ohne Tribüne (Prüfung FI4)
-  news(`Neue Saison ${S.season}/${(S.season+1)%100} in der ${ligaName(myT().lg)}: ${zielPlatz(S.target)} (mehr beim Vorstand). Trainingsauftakt am ${datumMittel(auftaktTag(myT()))}`,'good');save();}
+  news(`Neue Saison ${S.season}/${(S.season+1)%100} in der ${ligaName(myT().lg)}: ${zielPlatz(S.target)} (mehr beim Vorstand). Trainingsauftakt am ${datumMittel(auftaktIst(myT()))}`,'good');save();}
 // Kader auf die Sollstärke je Position bringen: zuerst Vereinslose, sonst erzeugte Spieler. Im Sommer für alle Computer-Vereine, und wenn du einen Verein mit zu kleinem Kader verlässt.
 function kaderAuffuellen(t,base){const Z=RS,need=Z.kaderSoll;
   for(const pos in need){let have=squad(t.id).filter(p=>p.pos===pos).length;while(have<need[pos]){const fa=S.pl.filter(p=>p.team===-1&&p.pos===pos&&p.str<=base+Z.vereinslosBis).sort((a,b)=>b.str-a.str)[0];

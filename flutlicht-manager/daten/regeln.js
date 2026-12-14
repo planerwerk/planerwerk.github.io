@@ -936,7 +936,7 @@ const REGELN={
     // Computer-Trainer (K06 §7): Außenseiter mauern oder kontern, Favoriten pressen oder haben den Ball, Reaktion auf deinen Lieblingsstil (Stufe „normal“)
     ki:{aussenseiter:0.95,favorit:1.05,reaktion:0.25,rueckblick:5,profil:{ausgewogen:3,pressing:1,ballbesitz:1,konter:1,mauern:1,fluegel:1},ordnungTreue:1.02,ordnungAlleWochen:4,wichtigAbRunde:3,kreislaufGewicht:0.3}},
   // Sommerpause (K12a §11): Urlaub 2–4 Wochen ab zwei Tage nach dem letzten eigenen Pflichtspiel, Laufplan bis zum Auftakt, Saisonbelastung, Leistungstest
-  sommer:{urlaubWochen:[2,3,4],urlaubStandard:3,urlaubBeginnNach:2,endphase:60,auftaktVersatz:[-7,0,7],
+  sommer:{urlaubWochen:[2,3,4],urlaubStandard:3,urlaubBeginnNach:2,endphase:60,auftaktVersatz:[-7,0,7],auftaktSpaetMax:28,
     laufplan:{proTag:0.3,profiTeiler:10,partyloewe:-0.3},
     leistungstest:{tag:1,uebergewichtAb:12,meldungenMax:2},
     vorschlag:[45,70], // Co-Trainer: ab Saisonbelastung 45 der Stammspieler drei Wochen, ab 70 vier

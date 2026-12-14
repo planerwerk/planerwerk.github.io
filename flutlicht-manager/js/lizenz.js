@@ -82,7 +82,7 @@ function lizenzMerkKarte(){const L=S.lizenz;if(!L||!L.an||!L.merk||L.karte)retur
 
 // ---------- Automatik, die es vor UL nicht gab ----------
 // Testspiele (K36 §5.2, K11): Der Co-Trainer plant in der Vorbereitung zwei Testspiele gegen Amateure
-function testspieleAuto(d){if(S.phase!=='play'||!autoB('testspiele')||!inVorbereitung(d))return;const von=auftaktTag(myT());
+function testspieleAuto(d){if(S.phase!=='play'||!autoB('testspiele')||!inVorbereitung(d))return;const von=auftaktIst(myT());
   const da=(S.testspiele||[]).filter(x=>x.stand!=='abgesagt'&&x.tag>=von);if(da.length>=RLZ.testspieleAuto)return;
   const tage=testspielTage().filter(t=>inVorbereitung(t)&&!da.some(x=>Math.abs(x.tag-t)<RLZ.testspielAbstand));if(!tage.length)return;
   const t=tage[0],g=testspielGegner(t).find(x=>x.am);if(!g)return;const x=testspielAnfragen(g.id,t);if(x)stabMeldung(`Der Co-Trainer hat ein Testspiel ${mitVerein('bei',tn(g.id))} am ${datumKurz(t)} angefragt.`);}

@@ -424,6 +424,14 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JT: Trainingsauftakt einmal je Saison, Anzeigen am tatsächlichen Tag (14.12. nachts):**
+    - JT1 bis JT7 sind behoben (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - Neue Hilfsfunktion `auftaktIst(t)`, Knöpfe der Sommerkarte mit Datum.
+    - Neue Prüfung in `tests/sommer.js`: Der Urlaub läuft über den Termin, danach wird der Auftakt verlegt. Neu: Auftakt an Tag 3, Leistungstest an Tag 4. Mit dem alten `ablauf.js`: Auftakt an Tag 3 und 11, Leistungstest an Tag 2, 4 und 12.
+    - Grün in der Hülle: `sommer` (9), `abwerben` (10), `karten` (74), `lizenz-ehrlich` (2), `spielermodell` (33), `testspiele` (21), `training` (21), `verletzt-auftakt` (2), `wettbewerbe` (23), `vorbereitung` (7), `ansichten-rauch` (188 Prüfungen).
+    - Grün als Seitentests: `saison-weiter`, `speichern` und `seed`.
+    - `lizenz` liest Dateien mit `require` und läuft in der Hülle nicht; `js/aktionen.js` ist unverändert.
+    - Fuzz Elversberg, Paderborn, St. Pauli, Kaiserslautern bis 2030 (Versatz 3000, mit Sommerplan) fehlerfrei, noch auf dem Stand vor JT.
   - **Prüfung JS: der erste Tag jeder Saison und der Trainingsauftakt (14.12. abends):**
     - JS1 (hoch, älter): „Trainingsauftakt eine Woche früher“ kam in fast keiner Saison. Danach lief bis zu acht Wochen kein Training.
     - JS2 bis JS7 und JS9 sind behoben, JS8 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).

@@ -4,12 +4,16 @@
 // Trainingsauftakt deines Vereins: Standard aus dem Kalender, früher oder später nach deiner Wahl (K12a §4.1). Computer-Vereine nehmen den Standard.
 // Frühestens Tag 1 (2. Juli): „eine Woche früher“ lag sonst in manchen Jahren vor der Saison oder auf Tag 0 und kam nie (Prüfung JS1)
 const auftaktTag=t=>Math.max(1,S.plan.trainingsauftakt+(t&&t.id===S.my&&S.sommer&&!autoB('sommer')?S.sommer.versatz||0:0));
+// Tatsächlicher Auftakt dieser Saison: schon erfolgt (auftaktAm), sonst geplant. Läuft der Urlaub über den Termin, der Tag, an dem er endet.
+// Für Anzeigen, Halte, Urlaub und Vorbereitung; auftaktTag bleibt der Plan (Prüfung JT1, JT4)
+function auftaktIst(t){if(t&&t.auftaktAm&&t.auftaktAm.s===S.season)return t.auftaktAm.d;const a=auftaktTag(t);
+  return t&&S.phase==='play'&&t.urlaub>0&&S.tag<S.plan.ende-RSO.endphase?Math.max(a,S.tag+t.urlaub):a;}
 // Urlaubswahl deines Vereins (Wochen) mit Vorschlag des Co-Trainers nach der Saisonbelastung der Stammspieler
 const urlaubWochen=t=>t&&t.id===S.my&&S.sommer&&S.sommer.urlaub&&!autoB('sommer')?S.sommer.urlaub:RSO.urlaubStandard;
 function urlaubVorschlag(tid){const sq=squad(tid).sort((a,b)=>(b.sb||0)-(a.sb||0)).slice(0,14),m=sq.length?sq.reduce((a,p)=>a+(p.sb||0),0)/sq.length:0;
   return{wochen:m>=RSO.vorschlag[1]?4:m>=RSO.vorschlag[0]?3:2,belastung:Math.round(m)};}
 // Status eines Vereins: 'urlaub', 'laufplan' oder '' (Training oder Spielbetrieb)
-function sommerStatus(t){if(!t)return'';if(t.urlaub>0)return'urlaub';if(t.urlaubFertig&&(S.phase!=='play'||S.tag<auftaktTag(t)||S.tag>=S.plan.ende-RSO.endphase))return'laufplan';return'';}
+function sommerStatus(t){if(!t)return'';if(t.urlaub>0)return'urlaub';if(t.urlaubFertig&&(S.phase!=='play'||S.tag<auftaktIst(t)||S.tag>=S.plan.ende-RSO.endphase))return'laufplan';return'';}
 // Täglich je Verein: Urlaub beginnt zwei Tage nach dem letzten eigenen Pflichtspiel der Saison, läuft herunter, danach Laufplan bis zum Auftakt
 function sommerTag(t,a,d){if(t.urlaub>0){t.urlaub--;if(t.urlaub===0)t.urlaubFertig=true;return;}
   if(!t.urlaubFertig&&t.urlaubAb==null&&(S.phase==='sommer'||saisonFertig(t,a,d))){t.urlaubAb=S.phase==='sommer'?d:d+RSO.urlaubBeginnNach;}
@@ -37,7 +41,10 @@ function sommerKarte(){const t=myT(),st=sommerStatus(t),v=urlaubVorschlag(S.my),
   return`<div class="card"><h2>Sommerpause</h2><p>${lage}</p>${lzHinweis('sommer')}<p class="dim">Co-Trainer: ${v.wochen} Wochen (Saisonbelastung der Stammspieler ${v.belastung}). Langer Urlaub baut die Belastung ab, kostet aber Kondition. Viel eingesetzte Spieler brauchen ihn.</p>
     <p class="dim" style="margin-top:8px">Trainingsauftakt: früher heißt längere Vorbereitung, später mehr Zeit für den Laufplan.</p>
     <div class="so-wahl"><div class="row">${RSO.urlaubWochen.map(x=>`<button class="wahl ${x===w?'on':''}" aria-pressed="${x===w}" onclick="setUrlaub(${x})"${lzAus('sommer')}>${x} Wochen Urlaub</button>`).join('')}</div>
-    <div class="row">${RSO.auftaktVersatz.map(x=>`<button class="wahl ${x===vs?'on':''}" aria-pressed="${x===vs}" onclick="setAuftakt(${x})"${lzAus('sommer')}>${x<0?'eine Woche früher':x>0?'eine Woche später':'Standard'}</button>`).join('')}</div></div></div>`;} /* Urlaub und Auftakt nebeneinander, wenn Platz ist (Saisonbilanz bei 1280x720 mit 125 %) */
+    <div class="row">${RSO.auftaktVersatz.map(x=>`<button class="wahl ${x===vs?'on':''}" aria-pressed="${x===vs}" onclick="setAuftakt(${x})"${lzAus('sommer')}>${x<0?'früher':x>0?'später':'Standard'}, ${auftaktDatum(t,x)}</button>`).join('')}</div></div></div>`;} /* Urlaub und Auftakt nebeneinander, wenn Platz ist (Saisonbilanz bei 1280x720 mit 125 %) */
+// Datum des Auftakts bei Verschiebung x: diese Saison, solange er noch nicht war, sonst die nächste (Prüfung JT5)
+function auftaktDatum(t,x){const n=S.phase!=='play'||!!(t&&t.auftaktAm&&t.auftaktAm.s===S.season),P=n?planFuer(S.season+1).trainingsauftakt:S.plan.trainingsauftakt;
+  return datumKurz((n?tageDerSaison():0)+Math.max(1,P+x));}
 // Saisonbelastung (K12a §3.1): bremst ab 50 die Erholung und erhöht das Verletzungsrisiko
 const belastungErholung=p=>1-RSO.belastung.erholung*Math.max(0,(p.sb||0)-RSO.belastung.ab);
 const belastungRisiko=p=>1+RSO.belastung.risiko*Math.max(0,(p.sb||0)-RSO.belastung.ab);

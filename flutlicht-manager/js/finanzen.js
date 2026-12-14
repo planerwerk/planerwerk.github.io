@@ -28,7 +28,7 @@ const monatName=mo=>(typeof MONL!=='undefined'?MONL:MON)[(+mo+11)%12];
 function finanzenTag(d){const k=mmtt(d);if(k.slice(3)==='01'){finanzenMonat(d);kiInsolvenzPruefen();privatMonat();}if(S.phase==='play'&&k===RFP.lizenzTag){lizenzPruefung();kiLizenzPruefen(false);}if(k===RFP.nachweisTag){lizenzNachweis();kiLizenzPruefen(true);}} // Computer-Vereine seit K23g
 // Reihenfolge: erst die Insolvenz (ein Schuldenschnitt gehört in den abgelaufenen Monat), dann der Bericht, dann der neue Stand, dann Tilgung und Raten (gehören in den neuen Monat).
 // k: Kreditflüsse des Monats (Aufnahme +, Tilgung −), getrennt von Einnahmen und Ausgaben (K23e).
-// ohneZahlungen: zum Saisonwechsel (der 1. Juli selbst läuft nie durch taeglich), Tilgung und Raten bucht dann finanzenSaisonstart in die neue Saison.
+// ohneZahlungen: zum Saisonwechsel (am 1. Juli läuft finanzenTag nicht, Prüfung JS2), Tilgung und Raten bucht dann finanzenSaisonstart in die neue Saison.
 // Ohne Stand (neues Spiel, Vereinswechsel) gilt S.fin seit dem Anfang als Grundlage, so kommt der erste Bericht schon am nächsten Monatsersten.
 function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,mo:mmtt(d-1).slice(0,2),fin:{},cash:t.cash,k:0};const mo=mmtt(d).slice(0,2);
   if(M&&M.s!==S.season){M={s:S.season,mo:M.mo,fin:{},cash:M.cash,k:0};S.finV=[];} // neue Saison: S.fin und die Kreditflüsse beginnen bei null
@@ -40,7 +40,7 @@ function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,
     news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Bilanz ${ein+aus<0?'▼':'▲'} ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
   S.finM={s:S.season,mo,fin:Object.assign({},fin),cash:t.cash,k:kreditNetto()};if(!ohneZahlungen){monatsRaten();instandhaltung();}} // Instandhaltung der Bauten (K26 §5.1)
 // Saisonwechsel (saison.js newSeasonLauf, nach S.fin={}): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
-function finanzenSaisonstart(){S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash,k:0};monatsRaten();instandhaltung();if(typeof privatMonat==='function')privatMonat();} /* Juli-Gehalt: der 1. Juli läuft nicht durch finanzenTag (Prüfung IB1) */
+function finanzenSaisonstart(){S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash,k:0};monatsRaten();instandhaltung();if(typeof privatMonat==='function')privatMonat();} /* Juli-Gehalt: taeglich ruft finanzenTag am 1. Juli nicht auf (Prüfung IB1, JS2) */
 // Insolvenz (K23 §5.4): an zwei Monatsersten nacheinander unter dem negativen Kreditrahmen. Punktabzug, Vertrauen, Schuldenschnitt, höchstens einmal je Saison.
 function insolvenzPruefen(){const t=myT(),L=lzpS(),I=RFP.insolvenz;if(L.unter!=null){t.fu=L.unter;delete L.unter;} /* alter Spielstand: Zähler einmal übernehmen (Prüfung EV1) */if(t.cash+tvHeute(t)<-kreditRahmen(t))t.fu=(t.fu||0)+1;else t.fu=0; /* Zähler am Verein wie bei den Computer-Vereinen, überlebt einen Jobwechsel (Prüfung EU2, vorher S.lzp.unter) */
   if((t.fu||0)<I.monate||L.ins===S.season||t.fins===S.season||S.phase!=='play')return; /* t.fins: Sperre am Verein, überlebt einen Jobwechsel (Prüfung ET1) */

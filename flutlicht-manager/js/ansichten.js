@@ -40,7 +40,7 @@ function status(p){if(p.inj>0||gesperrt(p))return`<span class="tag bad">${ausfal
 const HALT_SYM={Spiel:'⚽',Testspiel:'⚽',Lizenz:'🎓',Auslosung:'🎱',Frist:'⏳','Gesprächswunsch':'🤝',Ereignis:'✉️','Letzter Transfertag':'🔁',Pressekonferenz:'🎤',Trainingsauftakt:'🏃',Saisonende:'🏁','Neue Saison':'📅'};
 function knopf(){if(S.karriereEnde)return['Karriere-Abschluss ▶','du hast deine Karriere beendet']; /* wie tagBeenden (W5g1, Prüfung IJ5) */if(S.phase==='end')return['Saisonbilanz ▶','die Saison ist zu Ende'];if(S.fired)return['Jobangebote ▶','du wurdest entlassen'];
   if(heuteMeinSpiel())return['⚽ Zum Anpfiff',spielName(meinSpiel(S.tag))];if(heuteTestLive())return['⚽ Zum Anpfiff','Testspiel'];
-  const h=naechsterHalt(),ende=S.phase==='sommer'?tageDerSaison():S.plan.ende,g=h>=ende?(S.phase==='sommer'?'Neue Saison':'Saisonende'):haltGrund(h)||(S.phase==='play'&&h===auftaktTag(myT())?'Trainingsauftakt':''); /* Saisonende und neue Saison mit Grund (Prüfung IF5) */
+  const h=naechsterHalt(),ende=S.phase==='sommer'?tageDerSaison():S.plan.ende,g=h>=ende?(S.phase==='sommer'?'Neue Saison':'Saisonende'):haltGrund(h)||(S.phase==='play'&&h===auftaktIst(myT())?'Trainingsauftakt':''); /* Saisonende und neue Saison mit Grund (Prüfung IF5) */
   return['Weiter ▶',(h===S.tag+1?'bis morgen':'bis '+datumKurz(h))+(g?` · ${HALT_SYM[g]?HALT_SYM[g]+' ':''}${g}`:'')];}
 // Vereinsschild (Welle 5b, 30.11.): Wappen, Verein, Abreißkalender (Klick führt zum Kalender), Kasse und Vorstand, „Weiter“ (früher „Tag beenden“), oben rechts Diskette (Spielstand)
 // und Zahnrad (Einstellungen). Der Stumm-Knopf ist in die Einstellungen gewandert (Klang), stumm schalten geht weiter mit der Taste M.
@@ -97,7 +97,7 @@ function kalTermin(d){const r={kurz:'',cls:'',titel:''},l=meineLigaspiele().find
     if(e.art==='rel'||e.art==='rel2'){const x=S[e.art==='rel'?'relSp':'relSp2'][e.leg],mine=x?(x.h===S.my||x.a===S.my):(relBereit(e.art)&&relTeams(e.art).includes(S.my));
       if(mine){r.kurz='Relegation';r.cls='sp';r.titel=spielName(e);if(x)r.erg=`${x.hg}:${x.ag}${x.pen?' i.E.':''}`;return r;}if(!r.kurz){r.kurz='Relegation';r.cls='fremd';r.titel=spielName(e);}}
     if(e.art==='ende'){r.kurz='Saisonende';r.cls='ende';r.titel='Saisonende';return r;}}
-  if(d===auftaktTag(myT())&&!r.kurz){r.kurz='Training';r.cls='ende';r.titel='Trainingsauftakt';}
+  if(d===auftaktIst(myT())&&!r.kurz){r.kurz='Training';r.cls='ende';r.titel='Trainingsauftakt';}
   const ts=(S.testspiele||[]).find(x=>x.tag===d&&x.stand!=='abgesagt');if(ts&&!r.kurz){r.kurz=`Test ${ts.gegner>=AV0?'Ausl.':ts.gegner>=1000?'Amat.':S.teams[ts.gegner].sh}`;r.cls='sp test';r.titel=`Testspiel ${ts.heim?'gegen':'bei'} ${tn(ts.gegner)}${ts.stand==='angefragt'?' (angefragt)':''}`;if(ts.erg)r.erg=`${ts.heim?ts.erg.hg:ts.erg.hg}:${ts.erg.ag}`;}
   const la=lagerAktiv(d);if(la&&!r.kurz){r.kurz='Lager';r.cls='ende';r.titel=`Trainingslager ${RLA.orte[la.ort].name}`;}
   return r;}
@@ -113,13 +113,13 @@ function ausblickWochen(){const ende=S.plan&&S.plan.ende!=null?S.plan.ende:S.tag
   for(let w=1;w<=4;w++){const a=S.tag+7*w;if(a>ende)break;const sp=[];
     for(let d=a;d<a+7&&d<=ende;d++){const e=meinSpiel(d);if(e){const f=paarung(e),heim=f?f[0]===S.my:null,o=f?(f[0]===S.my?f[1]:f[0]):null;sp.push({d,e,o,heim});if(naechster==null)naechster=d;}}
     const kopf=`in ${w} ${w===1?'Woche':'Wochen'}`;let grund='';
-    const erstes=(meineLigaspiele()[0]||{}).tag;if(!sp.length){const p=S.phase==='sommer'||a<auftaktTag(t)?{name:'Sommerpause'}:erstes!=null&&a+6<erstes?{name:'Vorbereitung'}:(()=>{for(let d=a;d<a+7&&d<=ende;d++){const q=pauseAm(d,t.lg);if(q)return q;}return null;})();grund=p&&p.name?p.name:'spielfrei';}
+    const erstes=(meineLigaspiele()[0]||{}).tag;if(!sp.length){const p=S.phase==='sommer'||a<auftaktIst(t)?{name:'Sommerpause'}:erstes!=null&&a+6<erstes?{name:'Vorbereitung'}:(()=>{for(let d=a;d<a+7&&d<=ende;d++){const q=pauseAm(d,t.lg);if(q)return q;}return null;})();grund=p&&p.name?p.name:'spielfrei';}
     const zeile=x=>{const wp=x.o!=null&&(x.o<1000||x.o>=AV0)?wappen(x.o,24):'<span class="aw-pk" aria-hidden="true">🏆</span>';return`<div class="aw-sp">${wp}<b>${x.o!=null?esc(tn(x.o)):esc(spielName(x.e))}</b><small>${esc(ortVon(x.e,x.heim))} · ${datumKurz(x.d)}</small></div>`;};
     const txt=sp.length?sp.map(x=>`${datumKurz(x.d)} ${x.o!=null?tn(x.o):spielName(x.e)}, ${ortVon(x.e,x.heim)}`).join('; '):grund;
     if(sp.length)h+=`<div class="aw" role="group" aria-label="${esc(`${kopf}: ${txt}`)}"><span class="aw-k">${kopf}</span>${sp.length?sp.slice(0,2).map(zeile).join(''):`<i>${esc(grund)}</i>`}</div>`;}
   if(naechster==null)for(let d=S.tag+35;d<=ende;d++)if(meinSpiel(d)){naechster=d;break;} // erstes Spiel auch nach den vier Wochen nennen (Sommer)
   return{html:h?`<div class="ausblick">${h}</div>`:'',naechster};}
-function wochenLeiste(){let h='',spiele=0,frei=0,vorher='';for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktTag(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
+function wochenLeiste(){let h='',spiele=0,frei=0,vorher='';for(let d=S.tag;d<S.tag+7;d++){const dt=datumVon(d),k=kalTermin(d),u=S.phase==='sommer'||d<auftaktIst(myT()),p=u?{name:d>=tageDerSaison()?'Neue Saison':'Urlaub'}:pauseAm(d,myT().lg);
     if(/\bsp\b/.test(k.cls))spiele++;if(p&&!k.kurz)frei++;h+=`<div class="wt ${d===S.tag?'heute':''} ${p&&!k.kurz?'pause':''} ${k.cls}"${d===S.tag?' aria-current="date"':''} title="${esc(datumLang(d)+(k.titel?': '+k.titel:p?': '+p.name:''))}"><span>${WT[dt.getUTCDay()]}</span><b>${dt.getUTCDate()}.${dt.getUTCMonth()+1}.</b><i>${esc(k.kurz||(p&&p.name!==vorher?p.name.replace('Länderspielpause','Länderspiele'):''))}</i></div>`;vorher=!k.kurz&&p?p.name:'';}
   const ab=ausblickWochen(),keiner=!spiele?`<p class="kein-gegner"><b>Diese Woche kein Gegner.</b>${ab.naechster!=null&&S.phase==='sommer'?` Das nächste Spiel ist am ${datumKurz(ab.naechster)}`:''}</p>`:''; // N9
   return`${frei<7?`<div class="woche" aria-label="Die nächsten 7 Tage">${h}</div>`:''}${keiner}${ab.html}`;} /* sieben gleiche Urlaubstage sagen nichts (W5g6), der Tagestext oben nennt das Ende */
@@ -899,7 +899,7 @@ V.training=()=>{const t=myT(),akt=vorlageAkt(t),fv=frei('vorlage'),sq=squad(S.my
   const punkte=e=>{const n=e[0]==='frei'?0:TG_PUNKTE[e[1]]||0;return`<span class="tg-pk" role="img" aria-label="Intensität ${n} von 3">${'●'.repeat(n)}${'○'.repeat(3-n)}</span>`;};
   // Vorschau: die nächsten sieben Tage mit Einheit nach Abstand zum Spiel (K07 §3.2)
   /* Urlaub: vor dem Auftakt, im laufenden Urlaub nach dem letzten Spiel und ab seinem Beginn (Prüfung HR4) */
-  const urlaubTag=d=>(imUrlaub()&&d<auftaktTag(t))||(t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb)?'Urlaub':t.urlaubFertig&&d>=S.plan.ende-RSO.endphase?'Laufplan':''; /* Laufplan nach dem Urlaub am Saisonende (Prüfung HS4) */
+  const urlaubTag=d=>(imUrlaub()&&d<auftaktIst(t))||(t.urlaub>0&&d<S.tag+t.urlaub)||(t.urlaubAb!=null&&!t.urlaubFertig&&!(t.urlaub>0)&&d>=t.urlaubAb)?'Urlaub':t.urlaubFertig&&d>=S.plan.ende-RSO.endphase?'Laufplan':''; /* Laufplan nach dem Urlaub am Saisonende (Prüfung HS4) */
   const tage=[];for(let d=S.tag;d<S.tag+7&&d<=S.plan.ende;d++){const a=spielAbstand(d).get(S.my)||{},u=urlaubTag(d),e=u?null:einheitVerein(t,a,d);
     tage.push(`<div class="tg-tag${a.heute?' spiel':''}${d===S.tag?' heute':''}"><span class="tg-d">${esc(datumKurz(d))}</span><b>${a.heute?'Spiel':u?u:e?esc(EINHEIT_NAME[e[0]]):'–'}</b>${!a.heute&&e?punkte(e):'<span></span>'}</div>`);}
   if(!tage.length)tage.push('<p class="dim">Sommerpause: Das Training beginnt mit dem Auftakt der neuen Saison.</p>');

@@ -3,14 +3,14 @@
 // stärkerem Training, Zusammenhalt, Lagerkoller, Ablenkung und Wetter. Computer-Vereine spielen noch keine Testspiele und fahren in kein Lager.
 
 // Phase und Vorbereitungswoche des eigenen Vereins an Tag d
-const vorbereitungsWoche=d=>Math.floor((d-auftaktTag(myT()))/7)+1;
-const inVorbereitung=d=>d>=auftaktTag(myT())&&d<ersterPflichttermin();
+const vorbereitungsWoche=d=>Math.floor((d-auftaktIst(myT()))/7)+1;
+const inVorbereitung=d=>d>=auftaktIst(myT())&&d<ersterPflichttermin();
 // Pflichtspiele eines Vereins in [d−k, d+k] (Liga, Pokal-Auslosung, Relegation, Supercup)
 function pflichtspielNah(tid,d,k){for(let x=d-k;x<=d+k;x++){if(spielendeAm(x).has(tid))return true;if(S.supercup&&S.supercup.tag===x&&[S.supercup.h,S.supercup.a].includes(tid))return true;
     const P=S.plan.pokal.findIndex(z=>z[0]===x);if(P>=0&&S.cup.alive.includes(tid)&&S.cup.hist.length<=P)return true;}return false;}
 // Mögliche Tage für ein Testspiel: ab übermorgen plus Antwortzeit, kein Urlaub, Abstand zu eigenen Pflichtspielen, höchstens eins pro Tag
 function testspielTage(){const T=RTS,l=[],von=S.tag+T.vorlaufTage,bis=Math.min(S.plan.ende-1,S.tag+T.planTage),alle=testspielBelegt(),belegt=new Set(alle);
-  for(let d=von;d<=bis;d++){if(belegt.has(d)||d<auftaktTag(myT())||pflichtspielNah(S.my,d,T.abstandPflichtspiel))continue;
+  for(let d=von;d<=bis;d++){if(belegt.has(d)||d<auftaktIst(myT())||pflichtspielNah(S.my,d,T.abstandPflichtspiel))continue;
     const w=Math.floor(d/7),n=alle.filter(x=>Math.floor(x/7)===w).length;if(n>=T.maxProWoche)continue;l.push(d);}return l;}
 // Belegte Testspieltage (nicht abgesagt), dazu Tag 2 eines angemeldeten Sommerturniers, solange er noch nicht eingetragen ist (Prüfung DW1)
 function testspielBelegt(){const U=S.turnier,l=(S.testspiele||[]).filter(x=>x.stand!=='abgesagt').map(x=>x.tag);

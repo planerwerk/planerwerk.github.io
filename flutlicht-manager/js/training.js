@@ -9,7 +9,7 @@ function spielAbstand(d){const key=S.season+'/'+d;if(ABSTAND.key===key&&ABSTAND.
   for(let k=1;k<=RT.blick;k++){spielendeAm(d-k).forEach(id=>{const x=get(id);if(x.last==null)x.last=d-k;});spielendeAm(d+k).forEach(id=>{const x=get(id);if(x.next==null)x.next=d+k;});}
   spielendeAm(d).forEach(id=>{get(id).heute=true;});ABSTAND={key,n:STAND_NR,m};return m;}
 // Vorlage, die der Co-Trainer (und jeder Computer-Verein) wählt (K07 §7): englische Woche bei höchstens 4 Tagen zwischen zwei Spielen, Aufbau in Pausen, Vorbereitung vor dem ersten Pflichtspiel
-function vorlageAuto(a,d,t){if(!a||a.next==null)return'aufbau';if(a.last==null&&d<auftaktTag(t)+RT.vorbereitungTage)return'vorbereitung';
+function vorlageAuto(a,d,t){if(!a||a.next==null)return'aufbau';if(a.last==null&&d<auftaktIst(t)+RT.vorbereitungTage)return'vorbereitung';
   const gap=a.last!=null?a.next-a.last:99;return gap<=RT.englischBis?'englisch':a.next-d>RT.pauseAb?'aufbau':'standard';}
 // Eigene Vorlagen (K07 §6, K07f): S.eigV = {e1: {name, p1, p1rest, p2, mitte: [3 × [Einheit, Intensität]], m2, m1}}, höchstens RT.eigeneMax, nur für deinen Verein.
 // Ein anderer Verein (auch dein früherer) findet sie nicht und plant nach vorlageAuto.
@@ -27,7 +27,7 @@ function eigeneVorlageLoeschenLauf(k){if(!S.eigV||!S.eigV[k])return;delete S.eig
 // Einheit eines Spielers an Tag d: [Einheit, Intensität] oder null (Spieltag). MD+1 regenerieren nur Spieler mit mindestens 60 Minuten.
 function einheitFuer(p,t,a,d){a=a||{};if(a.heute)return null;const key=vorlageVon(t,a,d),V=vorlageDef(key,t);
   const L=a.last!=null?d-a.last:null,N=a.next!=null?a.next-d:null;
-  if(key==='vorbereitung'){if(N===1)return V.m1;const a0=auftaktTag(t),w=Math.max(0,Math.floor((d-a0)/7)),l=V.wochen[Math.min(w,V.wochen.length-1)];return l[((d-a0)%l.length+l.length)%l.length];}
+  if(key==='vorbereitung'){if(N===1)return V.m1;const a0=auftaktIst(t),w=Math.max(0,Math.floor((d-a0)/7)),l=V.wochen[Math.min(w,V.wochen.length-1)];return l[((d-a0)%l.length+l.length)%l.length];}
   if(L===1)return p&&p.ltag===a.last&&p.lmin>=RT.startspielerAb?V.p1:V.p1rest;if(N===1)return V.m1;if(L===2)return V.p2;if(N===2)return V.m2;
   const i=L!=null?L-3:d;return V.mitte[((i%V.mitte.length)+V.mitte.length)%V.mitte.length];}
 const STARTER={ltag:null,lmin:90};

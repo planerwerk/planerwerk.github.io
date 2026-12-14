@@ -91,18 +91,18 @@ function naechstesSpiel(ab){for(let d=ab;d<=S.plan.ende;d++){const e=meinSpiel(d
 // Deine Ligaspiele der Saison mit Tag (auch vergangene)
 function meineLigaspiele(){const lg=myT().lg;return(S.fx[lg]||[]).map((md,k)=>{const i=md.findIndex(f=>f[0]===S.my||f[1]===S.my);return i<0?null:{art:'liga',lg,md:k,i,tag:S.plan.zeit[lg][k][i][0],min:S.plan.zeit[lg][k][i][1]};}).filter(Boolean);}
 const pauseAm=(d,lg)=>S.plan.pausen.find(p=>d>=p.von&&d<=p.bis&&p.ligen.includes(lg));
-const imUrlaub=()=>S.phase==='sommer'||!!sommerStatus(myT())||S.tag<auftaktTag(myT());
+const imUrlaub=()=>S.phase==='sommer'||!!sommerStatus(myT())||S.tag<auftaktIst(myT());
 function ersterPflichttermin(){const l=meineLigaspiele();let d=l.length?l[0].tag:S.plan.ende;if(S.cup.alive.includes(S.my)&&!S.cup.hist.length)d=Math.min(d,S.plan.pokal[0][0]+(pokalSpaetIst(0,S.my)?1:0));return d;} // am zweiten Tag der 1. Runde einen Tag später (K13l, Prüfung GT)
 function tagesText(d){if(S.phase==='sommer')return'Sommerpause – die Mannschaft ist im Urlaub';const e=meinSpiel(d);if(e)return spielName(e);
-  if(d<auftaktTag(myT()))return`Sommerurlaub bis ${datumKurz(auftaktTag(myT())-1)}`;if(d===auftaktTag(myT()))return'Trainingsauftakt – die Mannschaft ist zurück';
+  if(d<auftaktIst(myT()))return`Sommerurlaub bis ${datumKurz(auftaktIst(myT())-1)}`;if(d===auftaktIst(myT()))return'Trainingsauftakt – die Mannschaft ist zurück';
   const p=pauseAm(d,myT().lg);if(p)return p.name+' – spielfrei';if(d<ersterPflichttermin())return'Saisonvorbereitung';const l=meineLigaspiele();if(l.length&&d>l[l.length-1].tag)return'Saisonende naht';return'spielfrei';}
 const meineSpieltage=()=>meineLigaspiele().filter(e=>e.tag<S.tag||(e.tag===S.tag&&S.gespielt===e.tag)).length;
 const heuteMeinSpiel=()=>S.phase==='play'&&S.gespielt!==S.tag&&!!meinSpiel(S.tag);
 
 // Halt-Regeln: Hier hält „Tag beenden“ an.
-function haltGrund(d){if(S.phase==='end')return'Saisonende';if(S.fired)return'Entlassen';if(S.phase==='play'&&meinSpiel(d))return'Spiel';if(S.phase==='play'&&testLiveAn()&&testspielHeute(d).length)return'Testspiel'; /* nur mit „Testspiele live ansehen“ (K11) */if(S.lizenz&&S.lizenz.karte&&S.lizenz.karte.tag===d&&S.lizenz.karte.s===S.season)return'Lizenz';if(pokalLosHeute(d)||euLosHeute(d))return'Auslosung';if(S.offers.some(o=>o.bis===d)||(!autoB('sportgericht')&&meineVerfahren().some(v=>v.stand==='antrag'&&v.frist===d))||(!autoB('testspiele')&&tsKIOffen(d)&&S.tsKI.bis===d)||vereinsstrafeFrist(d)||kiAbwFrist(d))return'Frist';if((S.gw||[]).some(g=>g.tag===d&&g.s===S.season))return'Gesprächswunsch';if(((S.karten&&S.karten.offen)||[]).some(k=>k.tag===d&&k.s===S.season))return'Ereignis';if(S.phase==='play'&&erinnerungAn('deadline')&&deadlineLetzter(d))return'Letzter Transfertag';if(S.pk&&S.pk.tag===d&&S.pk.s===S.season&&!autoB('presse'))return'Pressekonferenz';if(S.phase==='play'&&d===auftaktTag(myT()))return'Trainingsauftakt';return'';}
+function haltGrund(d){if(S.phase==='end')return'Saisonende';if(S.fired)return'Entlassen';if(S.phase==='play'&&meinSpiel(d))return'Spiel';if(S.phase==='play'&&testLiveAn()&&testspielHeute(d).length)return'Testspiel'; /* nur mit „Testspiele live ansehen“ (K11) */if(S.lizenz&&S.lizenz.karte&&S.lizenz.karte.tag===d&&S.lizenz.karte.s===S.season)return'Lizenz';if(pokalLosHeute(d)||euLosHeute(d))return'Auslosung';if(S.offers.some(o=>o.bis===d)||(!autoB('sportgericht')&&meineVerfahren().some(v=>v.stand==='antrag'&&v.frist===d))||(!autoB('testspiele')&&tsKIOffen(d)&&S.tsKI.bis===d)||vereinsstrafeFrist(d)||kiAbwFrist(d))return'Frist';if((S.gw||[]).some(g=>g.tag===d&&g.s===S.season))return'Gesprächswunsch';if(((S.karten&&S.karten.offen)||[]).some(k=>k.tag===d&&k.s===S.season))return'Ereignis';if(S.phase==='play'&&erinnerungAn('deadline')&&deadlineLetzter(d))return'Letzter Transfertag';if(S.pk&&S.pk.tag===d&&S.pk.s===S.season&&!autoB('presse'))return'Pressekonferenz';if(S.phase==='play'&&d===auftaktIst(myT()))return'Trainingsauftakt';return'';}
 function naechsterHalt(){const ende=S.phase==='sommer'?tageDerSaison():S.plan.ende,bis=typeof sommerSprung==='function'&&sommerSprung()?ende:S.tag+RK.maxSprung; /* in der Sommerpause springt weiter() ohne die Grenze von RK.maxSprung Tagen (Prüfung IF5) */
-  for(let d=S.tag+1;d<=bis;d++){if(d>=ende||haltGrund(d)||(S.phase==='play'&&d===auftaktTag(myT())))return Math.min(d,ende);}return bis;}
+  for(let d=S.tag+1;d<=bis;d++){if(d>=ende||haltGrund(d)||(S.phase==='play'&&d===auftaktIst(myT())))return Math.min(d,ende);}return bis;}
 
 // Tageswechsel
 function tagBeginn(d){S.stabT=S.stabT||[];try{taeglich(d);if(wochentag(d)===RK.wochenTag)woechentlich(d);if(S.phase==='play'&&d>=S.plan.ende)seasonEnd();}finally{stabBericht();}} // Meldungen des Stabs gesammelt (K36c)
@@ -110,7 +110,7 @@ function tagEnde(d){S.stabT=S.stabT||[];try{if(S.phase==='play'&&S.gespielt!==d)
 // Beendet den heutigen Tag und springt zum nächsten Halt, höchstens RK.maxSprung Tage weit. Am 1. Juli beginnt die neue Saison.
 function weiter(){let n=0;spielfeldrandWeiter();tagEnde(S.tag);
   while(S.phase!=='end'&&!S.fired){S.tag++;n++;S.gespielt=-1;
-    if(S.tag>=tageDerSaison()){S.stabT=S.stabT||[];try{newSeason();}finally{stabBericht();}tagBeginn(S.tag);break;} /* 1. Juli mit Tagesroutine wie jeder Tag (Prüfung JS2, JS3) */ /* Verlängerungen des Saisonwechsels gesammelt (DY2) */
+    if(S.tag>=tageDerSaison()){S.stabT=S.stabT||[];try{newSeason();}catch(e){stabBericht();throw e;}tagBeginn(S.tag);break;} /* 1. Juli mit Tagesroutine wie jeder Tag (Prüfung JS2, JS3); Meldungen des Saisonwechsels und des Tages in einem Bündel (DY2, Prüfung JT6) */
     tagBeginn(S.tag);if(haltGrund(S.tag)||(n>=RK.maxSprung&&!sommerSprung()))break;tagEnde(S.tag);}
   save();return n;}
 // Nach der Saisonbilanz: weiter in die Sommerpause (Urlaub bis zum Trainingsauftakt der neuen Saison)

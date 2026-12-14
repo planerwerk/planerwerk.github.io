@@ -151,7 +151,7 @@ const AUSLOESER={
   heimweh(){const H=RKT.integration,l=squad(S.my).filter(p=>p.int!=null&&p.int<H.heimwehUnter&&(p.wiv||0)>=H.heimwehWochen&&deutschVon(p)<100&&hatEig(p,'heimweh'));return l.length?{spieler:pick(l).id}:null;},
   // Trainingsweltmeister übertreibt (K03 §8, K07 §8, K07h): Trainingsweltmeister oder Vorbildprofi deines Kaders, gesund, in der Vorbereitung (RT.vorbereitungTage ab
   // dem Trainingsauftakt) oder mit Belastungssprung (lastQuote über RT.verletzung.sprungAb)
-  uebertreibt(){const t=myT(),a=auftaktTag(t),vorb=S.tag>=a&&S.tag<a+RT.vorbereitungTage;
+  uebertreibt(){const t=myT(),a=auftaktIst(t),vorb=S.tag>=a&&S.tag<a+RT.vorbereitungTage;
     const l=squad(S.my).filter(p=>p.inj<=0&&(hatEig(p,'trainingsweltmeister')||hatEig(p,'vorbildprofi'))&&(vorb||lastQuote(p)>RT.verletzung.sprungAb));return l.length?{spieler:pick(l).id}:null;},
   traumtor(){const L=S.letztTest;if(!L||L.s!==S.season||S.tag-L.tag<0||S.tag-L.tag>RKT.spiel.nachTage)return null;const l=(L.tore||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&p.int!=null);return l.length?{spieler:pick(l).id}:null;},
   // Länderspiele (K13 §8, K13g): nur mit RWB.laenderspiele.an, sonst gibt es keine Abstellung. Erste Nominierung (p.lspN 1, gerade bei der Nationalmannschaft);
