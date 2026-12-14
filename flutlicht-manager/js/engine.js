@@ -22,8 +22,10 @@ function zustandMit(p,fr){if(fr===p.fit)return zustand(p);const a=p.fit;p.fit=fr
 // Aufstellung: erst Spieler auf ihrer eigenen Position, dann aus derselben Gruppe, dann nach Wirkung
 function fillXI(sl,pool,xi,used){sl.forEach((pos,i)=>{if(xi[i]!=null)return;let best=null,bv=-1;for(const p of pool){if(used.has(p.id))continue;const v=eff(p,pos);if(v>bv){bv=v;best=p;}}xi[i]=best?best.id:null;if(best)used.add(best.id);});return xi;}
 function bestXI(tid,form,kader){const sl=slotsVerein(S.teams[tid],form),pool=(kader||squad(tid)).filter(avail),used=new Set(),xi=Array(sl.length).fill(null);
-  const pass=ok=>sl.forEach((pos,i)=>{if(xi[i]!=null)return;let best=null,bv=-1;for(const p of pool){if(used.has(p.id)||!ok(p,pos))continue;const v=eff(p,pos);if(v>bv){bv=v;best=p;}}if(best){xi[i]=best.id;used.add(best.id);}});
-  pass((p,pos)=>(p.fp||STD_POS[p.pos])===pos);pass((p,pos)=>posGruppe(p.fp||STD_POS[p.pos])===posGruppe(pos));
+  // Plätze und Spieler derselben Gruppe gemeinsam nach effektiver Stärke vergeben (eff enthält den Abzug für die falsche Position). Vorher kamen erst alle
+  // Spieler genau dieser Position zum Zug: ein gekaufter OM (88, auf ZM 74) saß hinter einem ZM mit 65 auf der Bank (Test 8 N198, K35l W5l1)
+  const paare=[];sl.forEach((pos,i)=>{const g=posGruppe(pos);for(const p of pool)if(posGruppe(p.fp||STD_POS[p.pos])===g)paare.push([eff(p,pos)+((p.fp||STD_POS[p.pos])===pos?0.01:0),i,p]);});
+  paare.sort((a,b)=>b[0]-a[0]);for(const [,i,p] of paare){if(xi[i]!=null||used.has(p.id))continue;xi[i]=p.id;used.add(p.id);}
   return fillXI(sl,pool,xi,used);}
 function myXI(){if(autoB('aufstellung'))return bestXI(S.my,myT().form); // Automatik (K36): der Co-Trainer stellt auf
   const t=myT(),sl=slotsVerein(t),pool=squad(S.my).filter(avail),used=new Set();
@@ -261,11 +263,12 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
     G.wz[s]++;if(!G.pause()&&!G.gel[s].includes(G.m))G.gel[s].push(G.m);G.wechsel.push({s,m:G.m,aus:aus.id,ein:p.id});
     ev.push({m:G.m,s,t:'S',p:p.id,n:p.n,aus:aus.n,ausId:aus.id});W=werte(G.m);return{ok:true};};
   // Taktik im Spiel (K05 §5.1): Grundordnung nach 5 Minuten, Ausrichtung und Einsatz nach 2. In der Halbzeit wirken Ausrichtung und Einsatz sofort, mit „Taktik betonen“ auch die Grundordnung.
-  G.taktik=(s,{form,tac,ein,stil})=>{const U=RL.umstellung,hz=!!G.pause(),sofortOrdnung=hz&&G.ansp[s]&&G.ansp[s].art==='taktik';
-    if(stil&&stil!==Ss[s].stil&&!Ss[s].am)G.plan[s].push({art:'stil',wert:stil,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
-    if(form&&form!==Ss[s].form)G.plan[s].push({art:'form',wert:form,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
-    if(tac&&tac!==Ss[s].tac)G.plan[s].push({art:'tac',wert:tac,ab:G.m+1+(hz?0:U.ausrichtung)});
-    if(ein&&ein!==Ss[s].ein)G.plan[s].push({art:'ein',wert:ein,ab:G.m+1+(hz?0:U.ausrichtung)});};
+  // Dieselbe Umstellung noch einmal angeklickt: nicht ein zweites Mal planen (Test 7 N185b, vorher dreimal „Ausrichtung → Offensiv ab 23′“)
+  G.taktik=(s,{form,tac,ein,stil})=>{const U=RL.umstellung,hz=!!G.pause(),sofortOrdnung=hz&&G.ansp[s]&&G.ansp[s].art==='taktik';const schon=(art,wert)=>G.plan[s].some(x=>x.art===art&&x.wert===wert);
+    if(stil&&stil!==Ss[s].stil&&!Ss[s].am&&!schon('stil',stil))G.plan[s].push({art:'stil',wert:stil,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
+    if(form&&form!==Ss[s].form&&!schon('form',form))G.plan[s].push({art:'form',wert:form,ab:G.m+1+(sofortOrdnung?0:U.ordnung)});
+    if(tac&&tac!==Ss[s].tac&&!schon('tac',tac))G.plan[s].push({art:'tac',wert:tac,ab:G.m+1+(hz?0:U.ausrichtung)});
+    if(ein&&ein!==Ss[s].ein&&!schon('ein',ein))G.plan[s].push({art:'ein',wert:ein,ab:G.m+1+(hz?0:U.ausrichtung)});};
   const umstellen=(s,x)=>{const sd=Ss[s];if(x.art==='tac')sd.tac=x.wert;else if(x.art==='ein')sd.ein=x.wert;else if(x.art==='stil'){sd.stil=x.wert;taktikWirkung(Ss);}
     else if(x.art==='form'){const sl=slots(x.wert),da=sd.xp.filter(y=>!off.has(y.p.id)),weg=sd.xp.filter(y=>off.has(y.p.id)),neu=[],frei=new Set(da.map(y=>y.p.id));
       sl.forEach(pos=>{let b=null,bv=-1;da.forEach(y=>{if(!frei.has(y.p.id))return;const v=eff(y.p,pos,fr[y.p.id]);if(v>bv){bv=v;b=y.p;}});if(b){frei.delete(b.id);neu.push({p:b,pos});}});

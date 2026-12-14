@@ -52,6 +52,108 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 51, 13.12.2026: Test 8, Post, eine Seite eine Sache, Neueste Wechsel (Claude)
+
+- **Stand:** 5fc5635 bis zum Commit dieses Eintrags (K35l W5l9, W5l11, W5l12, W5l13).
+- **Ergebnis Node:** `code`, `ansichten-rauch` (188), `transfers`, `statistik`, `karten`, `leihe`, `presse`, `geruechte`, `erinnerungen`, `lizenz` grün.
+- **Ergebnis Browser (einzeln):** `ui-bedienung` (22 Ansichten, 315 Knöpfe, neu: „◀ Büro“ bei offenem Fenster, Post ohne Entscheidungskarten), `ui-lernstufen`, `ui-zugang` (ohne axe, nur Tastatur), `live-neuladen` ohne Problem.
+- **Proben:** Büro-Knopf aus 22 Ansichten und 58 Unterreitern führt ins Büro. Post Dortmund mit Lernstufen bis nach dem 2. Spieltag 20 statt 80 Briefe. Wechselliste: Post-Karte öffnet die Liste mit deiner Liga, Filter Position, Liga, Zeitraum, Sortierung, kein Überlauf.
+- **Fund T51.1 (behoben):** Die Post behielt 80 Einträge gemeinsam; Kleinigkeiten verdrängten wichtige Briefe (48 von 80), nach dem ersten Fix verdrängten wichtige alle Kleinigkeiten (Zeitung ohne Gerüchte). Jetzt je eigene Grenze: 80 wichtige, 40 Kleinigkeiten.
+- **Messung Wechselmenge** (Seed 11, eine Saison): 69 Wechsel, 40 mit Bundesligisten, etwa ein Drittel der echten Menge (K35l W5l13), Kalibrierung Priorität 2.
+
+---
+
+## Lauf 50, 12.12.2026: Test 7 und Test 8 des Nutzers (Claude)
+
+- **Stand:** 4ba11fd bis 7e51248, K35k W5k12–W5k18 (Test 7) und K35l W5l1 „Beste Elf“ (Test 8).
+- **Neu:** `tests/ui-bedienung.js` (Bedien-Test): 22 Ansichten, 313 Knöpfe, Live-Spiel mit Taktik dreimal, Halbzeit aus dem Reiter Wechsel, Ansprache, Wechsel mit „Sicher?“. Erster Lauf fand drei Fehler, behoben: Kalender (Nächste Termine) 65 px quer, Statistik › Rekorde 231 px quer, Tabelle der 1. Liga rollte bei 1280 × 900 um 27 px. Danach PROBLEME (0).
+- **Ergebnis Node:** `code`, `ansichten-rauch` (188), `geruechte`, `lizenz`, `presse`, `karten`, `testspiele`, `taktik`, `seed`, `transfers` grün. `kalibrierung` grün, auch die bisher gelben oder roten Werte (Punkte des Letzten 19 bis 27, Favoritensieg 69 %), vermutlich weil Computer-Vereine nach W5l1 ihre Besten aufstellen; Heimsieg gleich Starker 47 % und Pokal 94 % gelb innerhalb der Schwankung.
+- **Ergebnis Browser (einzeln):** `ui-bedienung`, `live-neuladen`, `ui-lernstufen`, `ui-zwei-saisons` (Handy-Überlauf keiner), `ui-zugang` ohne Problem.
+- **Fund T50.1 (behoben, W5l1):** `bestXI` vergab erst Plätze genau nach Position, dann nach Gruppe. Ein gekaufter OM mit 88 saß hinter einem ZM mit 65. Jetzt gemeinsam nach effektiver Stärke.
+- **Für popolupo:** K35l §3, 13 Tests für alles, was ohne Menschen zu finden ist.
+
+---
+
+## Lauf 49, 11.12.2026: Zusatzziel und wenig scrollen (Claude)
+
+- **Stand:** auf 942a7c6, W5k6 Zusatzziel und W5k7 Untermenüs (konzepte/K35k-test6.md).
+- **Ergebnis:** `vorstand` (neu 10c Zusatzziel), `code`, `lizenz`, `zweite`, `sommer`, `statistik` grün. Browser: `ansichten-rauch` 188 Prüfungen, `ui-zugang` mit axe, `ui-lernstufen` ohne Problem. axe auf allen neuen Untermenüs (Spielerkarte, Zweite, Statistik Europapokal, Wer was macht): 0 Verstöße. Keine Seitenfehler.
+- **Messung Punkte und Tore** (tests/sim.js, Seeds 1 und 2 × 3 Saisons): Erster der Liga im Schnitt 2,07 / 2,07 / 2,12 Punkte und 1,97 / 1,93 / 2,01 Tore je Spiel in Liga 1 / 2 / 3. Daraus `RV.zielgespraech.zusatz` (GESCHÄTZT, Kalibrierung später).
+- **Messung Scrollen** (eigene Probe, 1280 × 860, Frankfurt, ohne Lernstufen, Februar): keine Ansicht scrollt als Ganzes. Spalten vorher → nachher: Spielerkarte 1299 → 0 bis 110 (Vertrag bei auslaufendem Vertrag 435), Zweite 1479 → 95, Statistik links 1070 → 0, Wer was macht 463 → 18. Listen unverändert (Post 4450, Transfermarkt 1550, Kader 451, Spielplan 619).
+- **Browser Zielgespräch** (Bayern): „mehr“ → Pokal Viertelfinale (92,8 → 102,1 Mio), „mehr“ → 71 Punkte (111,4 Mio), danach kein „mehr“ mehr. Ergebniskarte nennt beide Zusatzziele.
+- **Nachtrag `ui-zwei-saisons`** (auf 8e66199): 1 Fund, T49.1: Die Zweite öffnete mit „Stärke“, der Test erwartet die Budget-Stufen sofort. Behoben: Untermenü beginnt mit „Budget“. Dazu Vertragsformular in der Kader-Ansicht zweispaltig (435 → 339 px). Danach `ansichten-rauch`, `ui-zugang`, `zweite` grün. `ui-zwei-saisons` danach: T49.2 Testfehler, der Test klickte einen Spieler der Zweiten an, der jetzt unter „Kader“ steht; Test angepasst (7c569d9). Dritter Lauf: 0 Probleme. Der Handy-Überlauf im Kalender (+119 px, lange Wettbewerbszeile) trat im zweiten Lauf auf, im dritten nicht (hängt vom gezogenen Spielplan ab, offen).
+- **Nicht gelaufen:** volle Reihe.
+
+
+## Lauf 48, 11.12.2026: Test 6 des Nutzers, Zielgespräch und Lizenzfenster (Claude)
+
+- **Stand:** Korrekturen zu Test 6 (konzepte/K35k-test6.md, W5k1–W5k5) auf 685b6b3.
+- **Ergebnis:** `vorstand`, `code`, `lizenz` grün. Browser: `ui-lernstufen` grün (Prüfung neu: Abschalten fragt vorher nach), `ansichten-rauch` 188 Prüfungen ohne Problem, `ui-zugang` mit axe ohne Problem. Keine Seitenfehler.
+- **Angepasste Prüfungen:** `tests/vorstand.js` erwartet den neuen Namen „Gehälter: …“ statt „Kader: …“. `tests/ui-lernstufen.js` klickt nach „Lernstufen abschalten“ auf „Ja, abschalten“.
+- **Eigene Proben** (1280×800, VfL Wolfsburg, 2. Liga): „zu viel“ → Platz 3 („Für Transfers gibt es dann weniger: 30,3 Mio € statt 35,7 Mio €“), „mehr“ zurück auf Platz 2: „Für Transfers bleibt es bei 35,7 Mio €“ (vorher: „Dafür gebe ich mehr Geld frei“, T48.1, behoben). Tausch des Nebenziels mit ganzen Sätzen, „neu“ in der Liste und in der Ergebniskarte. Lizenzfenster: „Hingehen“ nur bei zwei von vier Aufgaben, die Live-Aufgaben mit Satz. „Wer was macht“ als eigenes Fenster: 788 px statt 1450 px hoch. axe auf Lizenz, Wer was macht, Abfrage und Zielgespräch: 0 Verstöße.
+- **Nicht gelaufen:** volle Reihe aller Node- und Browser-Tests. Geändert sind nur Texte, Oberfläche und der Ablauf des Zielgesprächs, die Rechnung des Budgets ist unverändert.
+
+
+## Lauf 47, 10.12.2026 abends: K44 Stärken und Schwächen, popolupo-alpha 9621916 (Claude)
+
+- **Stand:** 41d7cb2 = K44 §4.4 Stärken und Schwächen des Gegners (80ded3b, neue Prüfungen in `tests/gegnerinfo.js` Teil 5) plus popolupo-alpha bis 9621916 (Prüfung IY, Medien mit Interview-Karte). Ohne Konflikt zusammengeführt. Danach nur noch CSS und ein Rollentext (2033561, Gegner-Bericht auf dem Handy einspaltig).
+- **Ergebnis:** Node-Tests 51 von 54 grün, Browser-Tests 9 von 9 grün. Rot sind nur die bekannten T44.3 (Gleichgewicht 2. Liga, 69,5 → 72,0) und T44.4 (Punkte des Letzten, 31 bei Ziel bis 30). `akzeptanz` war unter Last mit 4,26 ms knapp rot, allein am Schluss grün (3,78 ms). Keine neuen Funde.
+- **Gegner-Bericht im Browser** (eigene Probe, 1280×900 und 390×844): Karte „Stärken und Schwächen“ mit Videoanalyst, ohne Analyst und Scout nur der Hinweis. Auf dem Handy schnitt das Raster „Ausgewogen“ in der Karte „Erwartete Aufstellung“ ab; seit 2033561 ist es dort einspaltig. Keine Seitenfehler.
+- **Nachtrag:** `ui-zugang` prüft jetzt auch den Gegner-Bericht (Karte da, axe, Escape). Im Container fehlte axe-core, der Lauf oben prüfte darum nur die Tastatur. Mit axe-core 4.10.2 (nachinstalliert, nicht im Repo) danach erneut: 31 axe-Prüfungen, alle ohne schwere Verstöße, 0 Probleme.
+- **Langlauf** `schwierigkeit-langlauf` (5 Saisons, 1188 s, auf 8149f55): 0 Probleme. Auffällig für die Kalibrierung (Priorität 2, Finanzmodell): Der Kontostand des FC Bayern liegt im Schnitt der fünf Saisons bei 0,8 bis 1,06 Mrd. €, Gladbach auf Leicht bei 396 Mio. €. Der Karlsruher SC wird auf Schwer siebenmal entlassen (zwei Pleiten), auf Normal zweimal.
+- **Zusatzläufe:** `kabine` mit Seed 6 und 7 je 0 Probleme, `wettbewerbe 3 4 zweiTage` 0 Probleme. `finanzmodell 3`: 7 ✓, 2 ✗ (1. Liga 2027 und 2028 mit gut 16 Mio. statt 11 Mio. je Verein, Kalibrierung, Priorität 2). Die Zeilen wörtlich:
+
+```
+✓ Saldo 1. Liga Saison 2026: 10.0 Mio je Verein (Ziel 11.0 Mio ± 1.5) · TV 49.8 Mio, Werbung/Sonstiges 63.5 Mio, Spieltag 24.4 Mio, Gehalt+Stab 75.5 Mio (Kader 28.3 Spieler, Ø Gehalt 2.55 Mio, Ø Stärke 73.5), Betrieb 1.5 Mio, Verwaltung 49.3 Mio
+✓ Saldo 2. Liga Saison 2026: 0.9 Mio je Verein (Ziel 0.0 Mio ± 1.5) · TV 12.4 Mio, Werbung/Sonstiges 10.9 Mio, Spieltag 9.6 Mio, Gehalt+Stab 18.7 Mio (Kader 28.5 Spieler, Ø Gehalt 0.64 Mio, Ø Stärke 65.7), Betrieb 1.0 Mio, Verwaltung 11.0 Mio
+✓ Saldo 3. Liga Saison 2026: -1.5 Mio je Verein (Ziel -1.0 Mio ± 1.5) · TV 1.3 Mio, Werbung/Sonstiges 4.8 Mio, Spieltag 4.5 Mio, Gehalt+Stab 8.1 Mio (Kader 28.2 Spieler, Ø Gehalt 0.28 Mio, Ø Stärke 61.0), Betrieb 0.7 Mio, Verwaltung 1.8 Mio
+✗ Saldo 1. Liga Saison 2027: 16.3 Mio je Verein (Ziel 11.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges −0.4, Spieltag +1.8, Gehalt+Stab −4.8 (Kader 28.3 → 27.1 Spieler, Ø Gehalt 2.55 → 2.51 Mio, Ø Stärke 73.5 → 74.3), Betrieb +0.1, Verwaltung −0.2, Jugend +0.0 · abgestiegen 0, aufgestiegen 2 (Saldo 23.6 Mio, Ø Gehalt 0.97 Mio), geblieben 16 (Saldo 15.4 Mio, Ø Gehalt 2.72 Mio)
+✓ Saldo 2. Liga Saison 2027: 0.4 Mio je Verein (Ziel 0.0 Mio ± 1.5) · gegenüber Vorsaison: TV −0.0, Werbung/Sonstiges −0.7, Spieltag −0.7, Gehalt+Stab −0.5 (Kader 28.5 → 28.4 Spieler, Ø Gehalt 0.64 → 0.64 Mio, Ø Stärke 65.7 → 66.3), Betrieb −0.1, Verwaltung −0.3, Jugend +0.0 · abgestiegen 2 (Saldo -2.2 Mio, Ø Gehalt 0.63 Mio), aufgestiegen 2 (Saldo 1.0 Mio, Ø Gehalt 0.45 Mio), geblieben 14 (Saldo 0.7 Mio, Ø Gehalt 0.67 Mio)
+✓ Saldo 3. Liga Saison 2027: -2.1 Mio je Verein (Ziel -1.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges −0.1, Spieltag +0.1, Gehalt+Stab +0.6 (Kader 28.2 → 28.5 Spieler, Ø Gehalt 0.28 → 0.30 Mio, Ø Stärke 61.0 → 61.6), Betrieb −0.0, Verwaltung −0.0, Jugend +0.0 · abgestiegen 2 (Saldo -3.1 Mio, Ø Gehalt 0.35 Mio), aufgestiegen 4 (Saldo -2.4 Mio, Ø Gehalt 0.22 Mio), geblieben 14 (Saldo -1.9 Mio, Ø Gehalt 0.32 Mio)
+✗ Saldo 1. Liga Saison 2028: 16.6 Mio je Verein (Ziel 11.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges −0.3, Spieltag −2.3, Gehalt+Stab −2.6 (Kader 27.1 → 27.6 Spieler, Ø Gehalt 2.51 → 2.43 Mio, Ø Stärke 74.3 → 73.6), Betrieb −0.2, Verwaltung −0.1, Jugend +0.0 · abgestiegen 0, aufgestiegen 3 (Saldo 13.5 Mio, Ø Gehalt 1.01 Mio), geblieben 15 (Saldo 17.2 Mio, Ø Gehalt 2.74 Mio)
+✓ Saldo 2. Liga Saison 2028: -0.4 Mio je Verein (Ziel 0.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +1.3, Spieltag +2.9, Gehalt+Stab +4.2 (Kader 28.4 → 28.1 Spieler, Ø Gehalt 0.64 → 0.79 Mio, Ø Stärke 66.3 → 67.6), Betrieb +0.2, Verwaltung +0.6, Jugend +0.0 · abgestiegen 3 (Saldo 1.0 Mio, Ø Gehalt 1.32 Mio), aufgestiegen 2 (Saldo 2.5 Mio, Ø Gehalt 0.60 Mio), geblieben 13 (Saldo -1.1 Mio, Ø Gehalt 0.71 Mio)
+✓ Saldo 3. Liga Saison 2028: -2.4 Mio je Verein (Ziel -1.0 Mio ± 1.5) · gegenüber Vorsaison: TV +0.0, Werbung/Sonstiges +0.2, Spieltag −0.1, Gehalt+Stab +0.3 (Kader 28.5 → 28.2 Spieler, Ø Gehalt 0.30 → 0.32 Mio, Ø Stärke 61.6 → 61.9), Betrieb −0.0, Verwaltung +0.1, Jugend +0.0 · abgestiegen 2 (Saldo -1.4 Mio, Ø Gehalt 0.36 Mio), aufgestiegen 4 (Saldo -4.5 Mio, Ø Gehalt 0.32 Mio), geblieben 14 (Saldo -1.9 Mio, Ø Gehalt 0.31 Mio)
+```
+- **Zufalls-Karrieren mit neuen Seeds** (`FUZZ_VERSATZ=5000` und `9000`, je 13 Vereine über zwei Saisons): keine Fehler, keine Seitenfehler.
+- **`welt 10`:** 2 ✗. (1) Saison 2032 nur 11 Wechsel mit Ablöse (Grenze 12), schwankt wie bekannt um die Grenze (T29.2). (2) Stars wandern nach oben: 10 von 16 (Grenze 70 %). Die sechs „unten“ stehen alle in der 1. Liga, fünf davon bei Vereinen mit Ansehen 70 bis 75 (Dortmund 73, Hertha 75, Gladbach 73, St. Pauli 73, Hoffenheim 70), einer in Magdeburg (59). Kein Fehler im Ablauf, sondern Kalibrierung (Ansehen Dortmunds nach zehn Saisons, harte Grenze 75). Ursache des Abstiegs: Das Ansehen folgt dem Platz gegen die Erwartung (`Z.ansehen.faktor` 0,6 je Platz, Erwartung = Rang nach Ansehen). Dortmund startet mit 86 als Zweiter; wird es meist Dritter bis Fünfter, verliert es 0,6 bis 1,8 je Saison. Der Test nennt die Spieler seit diesem Lauf mit Stärke, Alter, Verein, Ansehen und Restvertrag.
+- **Jagd auf T46.1:** `ui-zwei-saisons` elfmal hintereinander (je etwa 8 Minuten, mit der neuen Meldung samt Spieler, Wettbewerb und Grund): alle 0 Probleme. Die Bank im Live-Spiel filtert wie das Spiel nach Wettbewerb (`bankWaehlen` unter `mitWettbewerb`), dort liegt es nicht. Dazu der Simulator-Check (Schnappschuss vor jedem Spieltag, alle Spiele des Tages) mit den Seeds 5 bis 10 über je zwei Saisons: 0 Fälle (vorher Seeds 1 bis 4: 0). T46.1 bleibt sporadisch und nicht nachgestellt; im Simulator tritt es nie auf, also, wenn überhaupt, nur im Browser-Ablauf (Live-Spiel, Halbzeitwechsel).
+
+## Lauf 46, 10.12.2026 gegen 17 Uhr: popolupo-alpha 80fc8b7 und edfe2cb, gezielt (Claude)
+
+- **Stand:** 6689b2e (Laptop 1366×768, Lernstufen-Tabelle in zwei Spalten, K35g Nachtrag), danach 7d86203 (Prüfung IX). Beide ohne Konflikt zusammengeführt.
+- **Auf 6689b2e:** code, ansichten-rauch, lizenz, ui-lernstufen, ui-zugang, ui-sicherung grün. ui-zwei-saisons im ersten Lauf 1 Problem (T46.1), im zweiten Lauf grün.
+- **Auf 7d86203:** code, ansichten-rauch, ui-zugang grün.
+- **Auf 8c55a4a** (3739ba6, Fenster bei 1280×720 mit 115 %): code, ansichten-rauch, ui-zugang, ui-lernstufen grün.
+- **Auf 4c5af86** (26cdcff, niedrige Fenster bis 650 px): code, ansichten-rauch, ui-zugang grün.
+- **Auf c3db532** (Lizenz-Fenster bei 115 %, letzter Stand vor 17 Uhr): code, ansichten-rauch, ui-lernstufen grün.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T46.1 | `ui-zwei-saisons`: „[2027/28 Do 25.5. W47] 1 gesperrte/verletzte Spieler eingesetzt“. Seit Lauf 45 änderte sich am Code nur die Lernstufen-Tabelle (`js/lizenz.js`, Anzeige). Der zweite Lauf auf demselben Stand war grün. | sporadisch, nicht nachgestellt. Wer es wieder sieht: Die Prüfung zählt alle Spiele des Tages (`LAST.list`), auch die der Computer-Vereine |
+
+## Lauf 45, 10.12.2026 nachmittags: popolupo-alpha ab1481b (Claude)
+
+- **Stand:** 7c5a1fe = Lauf 44 plus popolupo-alpha bis ab1481b (Fenster Entlassen, Berater und Lizenz bei 1280×720, Prüfung IW). Ohne Konflikt zusammengeführt.
+- **Ergebnis:** Node-Tests 51 von 54 grün, Browser-Tests 9 von 9 grün. Rot sind nur die bekannten T44.2 (Tempo 9,3 ms unter Last), T44.3 (Gleichgewicht 2. Liga) und T44.4 (Punkte des Letzten). Keine neuen Funde.
+
+## Lauf 44, 10.12.2026 nachmittags: popolupo-alpha 3e172a4 mit Paket 5 (Claude)
+
+- **Stand:** 269698e = popolupo-alpha 3e172a4 (77 Commits: Zoom 115 und 125 %, Fokus, Tab im Fenster, Bildschirmleser, Kontrastmodus, med-schirm) zusammengeführt mit Paket 5 (dc27759, bcbde2a: 24 Vereinsstadien, Bilder in Ereigniskarten, Arzt, Gegner-Bericht, 67 Clips).
+- **Konflikte:** `js/szenen.js` (Anpfiff: eure `szeneSpielArt` der Paarung plus Vereinsstadion; Weiter ▶ mit Clip je Fassung) und `js/ansichten.js` (Medizin: euer `med-schirm` plus Arztbild daneben). Beide aufgelöst, eure Fassung bleibt jeweils erhalten.
+- **Umfang:** 54 Node-Tests ohne Sweeps und Langlauf (vier gleichzeitig), 9 Browser-Tests einzeln nacheinander (desktop mit `xvfb-run`).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Node-Tests | 50 von 54 grün, nach T44.1 51 |
+| Browser-Tests | 9 von 9 grün: ui-zugang, ui-lernstufen, ui-sicherung, live-neuladen, offline, seed, fuzz-karrieren, ui-zwei-saisons, desktop |
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| T44.1 | `lizenz`: „Jede Aktion in js/aktionen.js prüft ihren Bereich“ meldete `bilanzNeu` (e9acb86). Die Funktion zeichnet nur die Saisonbilanz neu, die Aktion davor prüft den Bereich. | ✅ als Helfer in die Ausnahmeliste, 0 Probleme |
+| T44.2 | `akzeptanz`: nur das Tempo (6,06 ms je Spiel, Grenze 4 ms), Browser-Tests liefen gleichzeitig. | Last, wie T43.5 |
+| T44.3 | `spielermodell`: Gleichgewicht 2. Liga 69,5 → 72,0 (Spanne 2,5, Grenze 2). | bekannt (T28.1), Priorität 2 |
+| T44.4 | `kalibrierung`: Punkte des Letzten (bester Wert). | bekannt, Priorität 2 |
+
 ## Lauf 43, 6.12.2026 abends: alle Tests nach dem ComfyUI-Paket (Claude)
 
 - **Stand:** c790b44 (Verhandlungsgesichter mit Ausdruck, Paket für ComfyUI) und die Korrekturen danach.

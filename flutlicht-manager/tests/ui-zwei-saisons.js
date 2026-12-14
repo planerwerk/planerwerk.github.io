@@ -58,7 +58,7 @@ async function actions(s,tag){const wk=s.wk,yr=s.season,K=yr+':'+wk+':';
    if(!await pg.$(zk+' .opt'))note(tag,'Zweite: keine Karte mit Budget (Freiburg hat eine Zweite in der Regionalliga Südwest)');
    else{await pg.click(zk+' .opt:has(b:text-is("Stufe 5"))');const z0=await pg.evaluate(()=>zweiteKader().length);const jb=await pg.$('.card:has(h2:text-is("Jugendkader")) button:text-is("In die Zweite")');
      if(jb)await jb.click();const z1=await pg.evaluate(()=>({n:zweiteKader().length,stufe:zweiteStufe(),liga:zweiteLigaName()}));if(z1.stufe!==5||(jb&&z1.n!==z0+1))note(tag,'Zweite: Stufe oder Wechsel aus der Jugend ohne Wirkung '+JSON.stringify(z1));
-     await pg.click(zk+' tbody tr');await pg.waitForTimeout(60);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte der Zweiten: '+sc);
+     await pg.click(zk+' button[data-f="zw-kader"]'); /* Untermenü der Zweiten (Test 6, W5k7): der Kader steht unter „Kader“ */await pg.click(zk+' tbody tr');await pg.waitForTimeout(60);const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spielerkarte der Zweiten: '+sc);
      const k0=await pg.evaluate(()=>squad(S.my).length);const hoch=await pg.$('button:text-is("In den Profikader holen")');if(hoch){await hoch.click();if(await pg.evaluate(()=>squad(S.my).length)!==k0+1)note(tag,'Zweite: Aufrücken ohne Wirkung');}else{note(tag,'Zweite: Spielerkarte ohne Aufrücken');await closeModal();}
      actlog.push(tag+` Zweite (${z1.liga}): Stufe 5, Jugendspieler hin, einer zu den Profis`);}}
  if((wk===3||wk===18)&&once(K+'kauf')){const id=await pg.evaluate(()=>{const t=myT(),lv=teamLevel(S.my);const c=S.pl.filter(p=>p.team>=0&&p.team!==S.my&&p.list&&p.str>lv-3&&askPrice(p)<t.cash*0.7).sort((a,b)=>b.str-a.str);return c.length?c[0].id:null;});
@@ -165,7 +165,8 @@ async function advance(tag){await tabClick('Büro');const t0=await pg.evaluate((
      await pg.click('.ovb button:text-is("Zum Abpfiff")',{timeout:4000});}
    await pg.waitForSelector('#cf-next, #lv-weiter',{timeout:6000});const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Spiel: '+sc);
    if(await pg.$('#lv-weiter'))await pg.click('#lv-weiter');
-   const bad=await pg.evaluate(u=>{const m=new Map(u.map(x=>[x[0],x]));return LAST.list.flatMap(r=>{const w=wbVon(r);return[...r.xi.flat(),...(r.ein||[]).flat()].filter(id=>{const x=m.get(id),p=PIX.get(id);return x&&((x[1]&&!(p&&p.spritzeAm===LAST.tag))||(w==='liga'?x[2]:w==='eu'?x[4]:x[3]));});}).length;},unav);if(bad)note(tag,bad+' gesperrte/verletzte Spieler eingesetzt');
+   const bad=await pg.evaluate(u=>{const m=new Map(u.map(x=>[x[0],x]));return LAST.list.flatMap(r=>{const w=wbVon(r);return[...r.xi.flat(),...(r.ein||[]).flat()].filter(id=>{const x=m.get(id),p=PIX.get(id);return x&&((x[1]&&!(p&&p.spritzeAm===LAST.tag))||(w==='liga'?x[2]:w==='eu'?x[4]:x[3]));}).map(id=>{const x=m.get(id),p=PIX.get(id); /* T46.1: genug für die Suche, falls es wieder vorkommt */
+     return`${p?p.n:id} (${p?tn(p.team):'?'}, ${r.rel?'Relegation':r.supercup?'Supercup':w}, ${tn(r.h)}–${tn(r.a)}, ${x[1]?'verletzt '+(p?p.inj:''):'gesperrt'}${(r.ein||[]).flat().includes(id)?', eingewechselt':''}${r.h===S.my||r.a===S.my?', eigenes Spiel':''})`;});});},unav);if(bad.length)note(tag,bad.length+' gesperrte/verletzte Spieler eingesetzt: '+bad.join('; '));
    if(await pg.$('#cf-next'))await pg.click('#cf-next');continue;}
   if(ov.includes('Entlassen!')){actlog.push(tag+' ENTLASSEN – nehme Job');await pg.click('.ovb .opt');continue;}
   if(ov.includes('Saisonbilanz')){const sc=await pg.evaluate(()=>__scan());if(sc)note(tag,'Bilanz: '+sc);

@@ -29,7 +29,7 @@ const REGELN={
       wetter:{flutlichtAb:18*60,flutlichtSommerAb:20*60,daemmerungAb:15*60,daemmerungWinterAb:13*60,schnee:30,regen:12,regenWinter:25},
       // Clips aus ComfyUI (bilder/videos, 5 s) statt des Standbilds: je Szene das Wetter, zu dem der Clip passt (null: jedes), und der Anteil der Tage in Prozent.
       // Nicht dabei: Studio (Publikum magenta, Fantasieschrift), Kabine (kein Panorama, Halbzeit zeichnet ständig neu), Tor (Szene dauert nur 1,1 s), Fans (nur Kopfbild).
-      videos:{szene_sieg_jubel:{wetter:[1],anteil:60},szene_stadion_nacht:{wetter:null,anteil:60},szene_meisterschale:{wetter:null,anteil:100},szene_vorstand_entlassung:{wetter:null,anteil:100}},videoMax:9000},
+      videos:{szene_sieg_jubel:{wetter:[1],anteil:60},szene_stadion_nacht:{wetter:null,anteil:60},szene_meisterschale:{wetter:null,anteil:100},szene_vorstand_entlassung:{wetter:null,anteil:100}},videoFassung:{wetter:null,anteil:50},videoMax:9000}, // videoFassung: Paket 5, Clips je Fassung (Stadien, neue Szenen) an jedem zweiten Tag
     intro:{schluessel:'flutlicht-intro',standard:'an',stufen:{an:'Intro beim Start',aus:'Kein Intro'},datei:'bilder/videos/intro.webm',ueberspringenAb:1000,max:60000}, // W5d1, N45: Intro-Video einmal je Programmstart, Zahnrad schaltet es ab // W5d15: Vollbild höchstens einmal je Woche und Szene, Dauer in ms (überspringbar); Wetter der Szenen aus Runde 2: Anstoß in Minuten, Schnee und Regen in Prozent der Tage (js/szenen.js szeneWetter)
     kachelbild:{schluessel:'flutlicht-kachelbild',standard:'zeichnung',stufen:{zeichnung:'Zeichnungen',bild:'Bilder'}}, // W5e13: Bilder auf den Kacheln (bilder/LIESMICH.md); Standard Zeichnung, bis alle Kacheln ein Bild haben (vorläufig)
     echteWappen:true,                // echte Vereinswappen aus bilder/wappen (daten/wappen.js), Wunsch des Nutzers 1.12.2026, nur private Alpha; false: erzeugte Wappen
@@ -49,7 +49,7 @@ const REGELN={
     atmo:{pegel:0.35,weich:0.8,grund:0.35,groesse:0.5,voll:60000,rueckstand:0.65,schluss:0.2,schlussAb:75,tor:0.5,torSek:6,pause:0.6},
     // Klang aus Dateien (Klang-Paket aus ComfyUI, 9.12.2026, Claude, vorläufig): Anteil an der Lautstärke. musik und jingle hängen am Regler „Musik“, fans am Regler „Stadion“.
     // fans: ein Gesang alle abstand Sekunden im Live-Spiel (erster nach erster), unmut, wenn die eigene Elf ab Minute unmutAb mit 2 oder mehr zurückliegt; jingleNach: Millisekunden nach dem Abpfiff; blende: Sekunden, über die ein Menütitel in den nächsten überblendet (Test 5 N128).
-    datei:{musik:0.35,jingle:0.45,fans:0.3,abstand:55,erster:12,unmutAb:60,jingleNach:2500,blende:6}
+    datei:{musik:0.35,jingle:0.45,fans:0.3,torMal:1.6,abstand:55,erster:12,unmutAb:60,jingleNach:2500,blende:6}
   },
   // Neue Regeln ausprobieren (K02 §4.4, K02a, 24.11., popolupo, vorläufig): Schalter, die noch aus sind, weil sie die Kalibrierung aller Vereine verschieben.
   // Im Menü je Spielstand einschaltbar (S.einst.exp). pfad: Objekt in REGELN mit dem Feld an.
@@ -941,7 +941,7 @@ const REGELN={
   stab:{frauen:30, /* W5d14 (Prüfung IC2): so viele Prozent der neuen Stabsleute sind Frauen, fest über hash32, ohne Spielzufall */rollen:{co:{name:'Co-Trainer',nameW:'Co-Trainerin',plaetze:2,pflicht:true,gehalt:1,text:'Automatik, Lernen, Umschulung, Vertrautheit, Einzeltrainingsplätze, Einschätzungen'},
       torwart:{name:'Torwarttrainer',nameW:'Torwarttrainerin',plaetze:1,gehalt:0.5,text:'Entwicklung und Lernen der Torwarte'},athletik:{name:'Athletiktrainer',nameW:'Athletiktrainerin',plaetze:1,gehalt:0.6,text:'weniger Trainingsverletzungen, mehr Kondition'},
       arzt:{name:'Mannschaftsarzt',nameW:'Mannschaftsärztin',plaetze:1,gehalt:0.6,text:'genauere Diagnosen und Ausfallzeiten'},physio:{name:'Physiotherapeut',nameW:'Physiotherapeutin',plaetze:2,gehalt:0.4,text:'kürzere Ausfallzeiten'},
-      video:{name:'Videoanalyst',nameW:'Videoanalystin',plaetze:1,gehalt:0.5,text:'Spielvorbereitung wirkt doppelt (ab Qualität 10)'},standard:{name:'Standardtrainer',nameW:'Standardtrainerin',plaetze:1,gehalt:0.4,text:'Standard-Einheiten wirken stärker'},
+      video:{name:'Videoanalyst',nameW:'Videoanalystin',plaetze:1,gehalt:0.5,text:'Spielvorbereitung wirkt doppelt (ab Qualität 10), nennt im Gegner-Bericht Stärken und Schwächen des Gegners (ab Qualität 10 drei, sonst zwei)'},standard:{name:'Standardtrainer',nameW:'Standardtrainerin',plaetze:1,gehalt:0.4,text:'Standard-Einheiten wirken stärker'},
       psycho:{name:'Sportpsychologe',nameW:'Sportpsychologin',plaetze:1,gehalt:0.5,text:'Selbstvertrauen erholt sich schneller, Nervenschwache leiden weniger'},
       jugend:{name:'Jugendtrainer',nameW:'Jugendtrainerin',plaetze:2,gehalt:0.35,text:'hebt das Talent der Jahrgänge und das Tempo der Entwicklung im Jugendkader'},
       scout:{name:'Scout',nameW:'Scoutin',plaetze:4,gehalt:0.35,text:'beobachtet Spieler und sucht Kandidaten: schmalere Spannen, weniger Fehlkäufe. Im eigenen Gebiet (Inland, Jugend oder Ausland) lernt er schneller, außerhalb langsamer'}},
@@ -1215,7 +1215,10 @@ const REGELN={
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).
   // ziel: Saisonziel um so viele Plätze leichter (+) oder strenger (−). sterneGenau: Talentsterne eigener Spieler sofort genau. sterneWochen: Faktor auf die Zeit, bis sie genau sind.
   // Gegner-Infos (K44, Test 5 N135): Neigung des Gegners zum Umstellen (Grundwert, je Sieg in Folge, Untergrenze, nach zwei Niederlagen, je fehlendem Stammspieler) und die Grenzen für „sicher“ und „vermutlich“
-  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4}},
+  gegnerinfo:{umstellen:{basis:0.15,jeSieg:-0.05,min:0.02,zweiNiederlagen:0.2,jeAusfall:0.15},sicher:{sicher:0.2,vermutlich:0.45},stammJeTeil:3,besonderes:{chance:0.15,wahrZeitung:0.6,wahrScout:0.8,auswahl:5,streitAnteil:0.4},
+    // Stärken und Schwächen (K44 §4.4): profil = übliche Abweichung jeder Reihe vom Mittel ihres Mannschaftsteils (Startelf, Saison 2026/27 gemessen), angriff/abwehr/torwart: Schwellen in Punkten,
+    // kopfball [stark, schwach], standards, tempo [schnell, langsam]: Spieler mit dem Merkmal in der Startelf; jeSpieler: Gewicht zum Sortieren; rauschen: Würfel bei Qualität 0 (bei 20 keiner); vollAb: Videoanalyst ab dann drei Punkte
+    staerken:{profil:{AL:-3.5,AM:5.9,AR:-3.1,DL:-3,DM:5.9,DR:-2.7,TW:10.2},angriff:5,abwehr:3.5,torwart:4,kopfball:[3,2],standards:3,tempo:[3,2],jeSpieler:2,rauschen:3,vollAb:10}},
   schwierigkeit:{standard:'normal',startWahl:'mitwachsend', // startWahl: vorgewählt beim Spielstart (Test 5 N130)
     
     // Mitwachsend (K43 §5 in der Fassung vom 26.11. abends, vorläufig): Grundlage ist die Stufe basis. Zu Beginn jeder Saison wird die abgelaufene bewertet (erfolg),
@@ -1273,7 +1276,9 @@ const REGELN={
     zwischenbilanz:{abstand:4,hoch:1,senken:1,antrag:{basis:0.5,jeVertrauen:0.005,jeRuf:0.005,grenzen:[0.05,0.95]},abgelehnt:-3,nebenzielNeu:-2,
       vonSichAus:6}, // U12k (22.11., GESCHÄTZT): ab so vielen Plätzen hinter dem Ziel senkt ein geduldiger Präsident (Geduld ab ruf.geduldig) von sich aus um senken
     // tausch (K28 §5.2 „Nebenziele verhandeln“, U12p, 25.11., popolupo, vorläufig): Zusage für einen Tausch je Saison wie beim Tiefstapeln, abgelehnt Vertrauen abgelehnt
-    zielgespraech:{maxPlaetze:2,budgetHoch:0.1,budgetTief:0.15,rufHoch:2,tief:{basis:0.6,weiterer:0.2,jeVertrauen:0.005,jeRuf:0.005,ehrgeiz:0.15,ruhigBis:7,grenzen:[0.05,0.95]},tausch:{basis:0.5,jeVertrauen:0.005,jeRuf:0.005,grenzen:[0.05,0.95],abgelehnt:-2},abgelehnt:-3,ueberBudget:-1,ueberMax:-10},
+    zielgespraech:{maxPlaetze:2,budgetHoch:0.1,budgetTief:0.15,rufHoch:2,tief:{basis:0.6,weiterer:0.2,jeVertrauen:0.005,jeRuf:0.005,ehrgeiz:0.15,ruhigBis:7,grenzen:[0.05,0.95]},tausch:{basis:0.5,jeVertrauen:0.005,jeRuf:0.005,grenzen:[0.05,0.95],abgelehnt:-2},abgelehnt:-3,ueberBudget:-1,ueberMax:-10,
+      // Zusatzziele beim höchsten Ligaziel (Test 6, N165, 11.12.2026, Claude, vorläufig): Punkte und Tore je Ligaspiel, so viele wie im Schnitt der Erste der Liga (tests/sim.js, 2 Seeds × 3 Saisons: Punkte 2,07 / 2,07 / 2,12, Tore 1,97 / 1,93 / 2,01 je Spiel in Liga 1 / 2 / 3). gefaehrdetAb: erst ab so vielen Ligaspielen „gefährdet“
+      zusatz:{punkte:{1:2.1,2:2.05,3:2.1},tore:{1:2.0,2:1.95,3:2.0},gefaehrdetAb:10}},
     entlassenUnter:12,schonfristSpieltage:6, // entlassen erst nach mehr als so vielen eigenen Ligaspieltagen. Die Schwierigkeit ersetzt beide Werte.
     pokalAus:-6,pokalWeiter:1.5,pokalSieg:10,
     saisonErreicht:20,saisonWeitAb:3,saisonWeit:-25,saisonVerfehlt:-8,entlassenSaisonUnter:15,

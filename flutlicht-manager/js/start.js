@@ -85,7 +85,8 @@ const EIN_LAGE={spitze:['Ein Spitzenverein: viel Geld, hohe Erwartungen.','Titel
   unten:['Eine schwere Aufgabe: Jeder Punkt zählt.','Wenig Geld, viel Kampf.','Der Klassenerhalt wäre schon ein Erfolg.']};
 // Karte des Vereins (K35f W5f2, N102, N103, 5.12.2026, popolupo, vorläufig): feste Größe rechts neben der Liste, vor der Wahl ein grauer Platzhalter, damit nichts springt.
 // Weniger Text, mehr Bild: Wappen groß, darunter das Gründungsjahr, ein Stadionbild mit Plätzen und Mitgliedern daneben, die Erwartung als 🎯 und ein Satz zur Lage.
-function vereinStadion(c){if(typeof szenenDa!=='function'||!szenenDa()||!SZENEN.v.szene_stadion_tag)return'';const v=SZENEN.v.szene_stadion_tag.filter(x=>!x||x[0]==='1'),f=v[hash32('stadion|'+c.kurz)%v.length]; /* eins je Verein fest aus den sonnigen Fassungen, später ein eigenes */
+function vereinStadion(c){if(typeof szenenDa!=='function'||!szenenDa())return'';const n='stadion5_'+c.kurz,e=SZENEN.v[n]&&szeneId(n,'wahl','tag');if(e)return szeneSvg(n,e,c.farbe||'#2e9e57','ein-stadion-bild'); /* Paket 5: eigenes Stadion mit Wahrzeichen */
+  if(!SZENEN.v.szene_stadion_tag)return'';const v=SZENEN.v.szene_stadion_tag.filter(x=>!x||x[0]==='1'),f=v[hash32('stadion|'+c.kurz)%v.length]; /* eins je Verein fest aus den sonnigen Fassungen, später ein eigenes */
   return szeneSvg('szene_stadion_tag',f?`szene_stadion_tag_${f}`:'szene_stadion_tag',c.farbe||'#2e9e57','ein-stadion-bild');}
 function vereinKarte(i){if(i==null)return`<div class="ein-info leer" aria-live="polite"><span class="ein-info-wp" aria-hidden="true"></span><div class="ein-stadion"><span class="ein-stadion-bild" aria-hidden="true"></span></div><p>Wähl einen Verein</p></div>`;
   const c=VEREINE[i],{r,n,t}=einstiegZiel(i),k=r<=3?(c.liga===1?'spitze':'favorit'):r<=8?'gut':r<=n-5?'mitte':'unten',L=EIN_LAGE[k],lage=L[hash32('lage|'+c.kurz)%L.length];

@@ -68,6 +68,7 @@ await pg.evaluate(()=>closeOv());await tabClick('Büro');await pg.evaluate(()=>e
 await tabClick('Stab');if(await pg.evaluate(()=>!frei('stab')))note('Stab nach der B-Lizenz gesperrt');await scan('Stab');
 // Abschalten
 await pg.click('.lzchip');await pg.click('button:has-text("Lernstufen abschalten")');
+if(!(await pg.evaluate(()=>S.lizenz.an&&/abschalten\?/.test((document.querySelector('.ovb h2')||{}).textContent||''))))note('Abschalten fragt nicht vorher nach (Test 6, N176)');await pg.click('button:has-text("Ja, abschalten")');
 if(!(await pg.evaluate(()=>!S.lizenz.an&&frei('stadion')&&frei('sportgericht')&&autoB('sportgericht'))))note('Abschalten macht nicht alles frei oder nimmt die Automatik weg');
 if(await pg.$('.lzchip'))note('Lizenz steht nach dem Abschalten noch in der Kopfzeile');
 await pg.evaluate(()=>closeOv());await tabClick('Stadion');if(!(await pg.$('button.opt:not([disabled])')))note('Stadion nach dem Abschalten nicht bedienbar');

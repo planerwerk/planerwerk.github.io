@@ -109,7 +109,7 @@ const monatNetto=()=>S.tvt&&!S.fired?Math.round(S.tvt.geh/12*RKR.privat.netto/10
 function privatBuchen(b,text){if(!b)return;const P=privatS();P.konto+=b;P.buch.unshift([S.tag,S.season,b,text]);if(P.buch.length>RKR.privat.buchMax)P.buch.length=RKR.privat.buchMax;}
 // Am Monatsersten (finanzen.js finanzenTag): Nettogehalt aufs Privatkonto
 function privatMonat(){if(!S||S.fired)return;const b=monatNetto();if(b>0)privatBuchen(b,'Gehalt');const l=typeof zhLaufend==='function'?zhLaufend():0;if(l>0)privatBuchen(-l,'Wohnen und Auto');if(privatS().konto<0)news('Dein Privatkonto ist im Minus. Wohnen und Auto kosten jeden Monat, ein kleineres Zuhause hilft.','bad');} /* laufende Kosten von Zuhause (§5) */
-const privatMini=()=>S&&S.privat?`<small class="tk-privat" title="Dein Privatkonto (getrennt vom Vereinskonto)">🐷 Privat ${fmt(S.privat.konto)}</small>`:'';
+const privatMini=()=>S&&S.privat?`<small class="tk-privat" title="Dein Privatkonto (getrennt vom Vereinskonto)">👛 Privat ${fmt(S.privat.konto)}</small>`:'';
 // Prämien zum Saisonende (§4, saison.js nach rufSaison): Saisonziel erreicht, Aufstieg, Meister, Pokal in Monatsgehältern netto (RKR.privat.praemien)
 function privatSaison(sm){if(!S||S.fired||!sm)return;const me=S.my,Pm=RKR.privat.praemien,teile=[];
   if(sm.ok)teile.push(['Saisonziel',Pm.ziel]);
@@ -130,7 +130,7 @@ function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||
   ov(`<div class="phead"><h2>${ende?'Deine Karriere':'Karriere beenden?'}</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
     ${kopf?`<div class="sz-kopf-rahmen">${kopf}</div>`:''}<div class="ka-mitte"><div class="ka-links"><div class="ka-kopf">${trainerGesicht(110)}<div><b class="ka-name">${esc(S.mgr)}</b><small>${saisons===1?'eine Saison':saisons+' Saisons'} als ${trainerIn('Trainer')} · ${(st.st||[]).length} ${((st.st||[]).length===1)?'Verein':'Vereine'}</small></div></div>
     <div class="ka-reihe" role="list" aria-label="Titel">${titel}</div><div class="ka-reihe ka-stationen" aria-label="Stationen">${stationen}</div>
-    <div class="facts">${fact('🐷 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div></div>
+    <div class="facts">${fact('👛 Privatkonto',fmt(v.konto))}${fact('🏡 Zuhause und Auto',fmt(v.sachen))}${fact('Vermögen',fmt(v.summe))}</div></div>
     <div class="ka-zuhause">${zuhauseBild()}</div></div> <!-- Haus neben den Angaben, nicht darunter: 915 px hoch bei 1280 × 720 (10.12.2026) -->
     <div class="zg-knoepfe">${ende?`<button type="button" id="ka-weiter" onclick="karriereWeiter()">Doch weitermachen</button><button type="button" class="go" id="ka-neu" onclick="karriereNeu()">Neue Karriere ▶</button>`:`<button type="button" id="ka-nein" onclick="closeOv()">Weitermachen</button><button type="button" class="go" id="ka-ja" onclick="karriereBeenden()">Karriere beenden</button>`}</div>`);
   const b=!ende&&document.getElementById('ka-nein');if(b&&b.focus)try{b.focus({preventScroll:true});const r=b.getBoundingClientRect();if(r.bottom+8>innerHeight||r.top<0)b.scrollIntoView({block:'center'});}catch(e){b.focus();}} /* bei geringer Höhe (130 %) lag der Knopf mit dem Fokus außerhalb des Bildes: dann so weit rollen, dass er samt Fokusrahmen sichtbar ist (Prüfung IT6) */ /* nach dem Ende bleibt der Fokus auf ✕ wie in jedem Fenster (ov): ein Enter wählt weder „Doch weitermachen“ noch eine neue Karriere (Prüfung IJ5) */

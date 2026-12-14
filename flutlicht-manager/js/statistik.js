@@ -91,7 +91,7 @@ function vereinsRekord(tid,k,n,o,besser){if(tid!==S.my)return;const v=statS().re
 // Zuschauer (ablauf.js heimspielEinnahmen)
 function statZuschauer(m,att){vereinsRekord(S.my,'zus',att,{txt:`gegen ${tn(m.a)}`,wann:`${datumKurz(S.tag)} ${stSaison(S.season)}`});}
 // Transfers mit Ablöse: Rekordtransfer der Spielwelt (Zugang eines deutschen Vereins) und Vereinsrekorde
-function statTransfer(p,fee,von,nach){if(!p||!(fee>0))return;weiterverkaufPruefen(p,fee,von,nach);fansAbgang(p,von); // Verkauf eines Publikumslieblings (K27, U16)
+function statTransfer(p,fee,von,nach){if(p&&typeof wlMerken==='function')wlMerken(p,von,nach,fee); /* Wechselliste (Test 8) */if(!p||!(fee>0))return;weiterverkaufPruefen(p,fee,von,nach);fansAbgang(p,von); // Verkauf eines Publikumslieblings (K27, U16)
   const st=statS(),de0=id=>id!=null&&id>=0&&id<1000&&!!S.teams[id],wann=stSaison(S.season);
   if(de0(nach)){const a=rekWelt().transfer;if(!a||fee>a.n){st.rek.welt.transfer={n:fee,pid:p.id,txt:`${p.n}, ${stVerein(von)} → ${stVerein(nach)}`,wann};
     if(a)news( /* seit K34d gibt es immer einen echten Startwert, also immer melden (Prüfung DY5) */`Rekordtransfer: ${p.n} wechselt für ${fmt(fee)} von ${stVerein(von)} zu ${stVerein(nach)}. Bisher: ${a.txt} (${fmt(a.n)}).`,'tr');}
@@ -177,8 +177,9 @@ function stSaisonSchirm(st){const lg=STLG||myT().lg,l=[...saisonSammeln(S.season
     tw:['🧤 Zu null',l.filter(a=>a.p.pos==='TW'&&a.sp>0).sort((a,b)=>b.zn-a.zn||b.pa-a.pa),a=>`${a.zn} <span class="dim">· ${a.pa} Paraden</span>`,'Noch keine Spiele']},cur=L[STLI]||L.tore;
   const chip=(id,an,klick,txt)=>`<button type="button" class="tm-chip" id="${id}" aria-pressed="${an}" onclick="${klick};render()">${txt}</button>`;
   const kopf=`<div class="as-kopf tm-kopf"><b class="sa-titel">Statistik ${stSaison(S.season)}</b><span class="tm-chips" role="group" aria-label="Seiten">${ST_SEITEN.map(([k,x])=>chip('st-s-'+k,STV===k,`STV='${k}'`,x)).join('')}</span><span class="tm-chips" role="group" aria-label="Liga">${LIGEN.map(x=>chip('st-lg-'+x,x===lg,`STLG=${x}`,x+'. Liga')).join('')}</span></div>`;
-  const links=`<div class="as-spalte"><div class="tm-chips" role="group" aria-label="Bestenliste">${Object.entries(L).map(([k,[n]])=>chip('st-li-'+k,(L[STLI]?STLI:'tore')===k,`STLI='${k}'`,n)).join('')}</div>
-    ${cur[1].length?`<table><tbody>${cur[1].slice(0,20).map((a,i)=>`<tr class="click ${a.p.team===S.my?'me':''}" onclick="openP(${a.p.id})"><td class="num">${i+1}.</td><td>${esc(a.p.n)}<br><span class="dim">${esc(stVerein(a.tid))}</span></td><td class="num"><b>${cur[2](a)}</b></td></tr>`).join('')}</tbody></table>`:`<p class="dim">${cur[3]}</p>`}${stEuropaTorjaeger()}</div>`;
+  const eu=stEuropaTorjaeger(); /* Europapokal als eigener Knopf statt unter der Liste, Bestenliste die ersten 10 (Test 6: ohne langes Scrollen, vorher 1070 px) */
+  const links=`<div class="as-spalte"><div class="tm-chips" role="group" aria-label="Bestenliste">${Object.entries(L).map(([k,[n]])=>chip('st-li-'+k,STLI!=='eu'&&(L[STLI]?STLI:'tore')===k,`STLI='${k}'`,n)).join('')}${eu?chip('st-li-eu',STLI==='eu',`STLI='eu'`,'🌍 Europapokal'):''}</div>
+    ${STLI==='eu'&&eu?eu:cur[1].length?`<table><tbody>${cur[1].slice(0,10).map((a,i)=>`<tr class="click ${a.p.team===S.my?'me':''}" onclick="openP(${a.p.id})"><td class="num">${i+1}.</td><td>${esc(a.p.n)}<br><span class="dim">${esc(stVerein(a.tid))}</span></td><td class="num"><b>${cur[2](a)}</b></td></tr>`).join('')}</tbody></table>`:`<p class="dim">${cur[3]}</p>`}</div>`;
   return`<div class="st-seite">${kopf}${stVergleich()}<div class="st-schirm sa-schirm">${links}<div class="as-spalte">${stKaderTabelle()}</div></div></div>`;}
 function statistikAnsicht(){const st=statS();if(!STV||STV==='saison')return stSaisonSchirm(st);const f={saison:stAnsichtSaison,ehrungen:stAnsichtEhrungen,rekorde:stAnsichtRekorde,archiv:stAnsichtArchiv,karriere:stAnsichtKarriere,sammlung:sammlungAnsicht}[STV]||stAnsichtSaison;
   return`<div class="card"><div class="row between"><h2>Statistik</h2><div class="row">${ST_SEITEN.map(([k,l])=>`<button class="${STV===k?'go':''}" aria-pressed="${STV===k}" onclick="STV='${k}';render()">${l}</button>`).join('')}</div></div>
@@ -208,10 +209,10 @@ function stAnsichtEhrungen(st){const lg=STLG||myT().lg,A=st.arch.slice().reverse
       <p><b>Torschützenkönig:</b> ${x.ts.length?x.ts.map(e=>`${stLink(e)}, ${e[3]} Tore`).join(' und '):'–'}</p><p><b>Spieler der Saison:</b> ${stLink(x.sp)}</p><p><b>Talent der Saison:</b> ${stLink(x.ta)}</p>
       <p><b>Trainer der Saison:</b> ${tr}</p><p><b>Elf des Jahres (4-3-3):</b><br>${elf.join('<br>')||'–'}</p></div>`;}).join('')}</div>`;}
 function stAnsichtRekorde(st){const zeile=(k,r,f)=>`<tr><td>${k}</td><td>${r?f(r):'<span class="dim">noch keiner</span>'}</td></tr>`,wann=r=>` <span class="dim">${esc(r.wann||'')}${r.echt?' · echter Rekord':''}</span>`;
-  const liga=lg=>{const R0=rekLiga(lg);return`<div class="card"><h3>${ligaName(lg)}</h3><table><tbody>${zeile('Höchster Sieg',R0.sieg,r=>`<b>${r.hg}:${r.ag}</b> ${esc(r.txt)}${wann(r)}`)}
+  const liga=lg=>{const R0=rekLiga(lg);return`<div class="card"><h3>${ligaName(lg)}</h3><table class="fliess"><tbody>${zeile('Höchster Sieg',R0.sieg,r=>`<b>${r.hg}:${r.ag}</b> ${esc(r.txt)}${wann(r)}`)}
     ${zeile('Meiste Tore einer Saison',R0.tore,r=>`<b>${r.n}</b> ${esc(r.txt)}${wann(r)}`)}${zeile('Längste Serie ohne Niederlage',R0.serie,r=>`<b>${r.n} Spiele</b> ${esc(r.txt)}${wann(r)}`)}</tbody></table>
     ${lg===1?'<p class="dim">Startwerte sind die echten Bundesliga-Rekorde.</p>':RSTAT.rekord.allzeit[lg]?`<p class="dim">Startwerte sind die echten Rekorde der ${ligaName(lg)}.</p>`:'<p class="dim">Rekorde seit Spielbeginn.</p>'}</div>`;};
-  const v=Object.entries(st.rek.v).map(([tid,r])=>`<div class="card"><h3>Vereinsrekorde ${esc(stVerein(+tid))}</h3><table><tbody>${zeile('Zuschauer',r.zus,x=>`<b>${de(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}
+  const v=Object.entries(st.rek.v).map(([tid,r])=>`<div class="card"><h3>Vereinsrekorde ${esc(stVerein(+tid))}</h3><table class="fliess"><tbody>${zeile('Zuschauer',r.zus,x=>`<b>${de(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}
     ${zeile('Höchster Sieg',r.sieg,x=>`<b>${x.hg}:${x.ag}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Zugang',r.zu,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}${zeile('Teuerster Abgang',r.ab,x=>`<b>${fmt(x.n)}</b> ${esc(x.txt)}${wann(x)}`)}</tbody></table>
     <p class="dim">Seit Spielbeginn, nur in deiner Zeit als ${trainerIn('Trainer')}.</p></div>`).join('');
   const w=rekWelt().transfer;

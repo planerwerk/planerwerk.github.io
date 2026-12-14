@@ -38,10 +38,38 @@ const squad=tid=>S.pl.filter(p=>p.team===tid);
 const tn=id=>id>=AV0?avVon(id).name:id>=1000?S.am[id-1000].name:S.teams[id].name; // ab 2000 Auslandsvereine (js/ausland.js), ab 1000 Amateure
 const last=n=>n.split(' ').slice(-1)[0];
 // Wechsel anderer Vereine (c 'tr', „Wechsel perfekt: …“) landen in einer Sammelnachricht „Neues vom Transfermarkt“, bis du die Post öffnest (Test 5 N154).
+// Weniger Post (Test 7 N191, 12.12.2026): Gerüchte über fremde Spieler, Interviews fremder Spieler und Pressekonferenzen des Co-Trainers stehen nur unter Medien
+// (Zeitung, Gerüchteküche), nicht in der Post (m:1). Gerüchte über deine Spieler (Art tr) und Interviews deiner Spieler (gut/schlecht) bleiben in der Post.
+const NUR_MEDIEN=[/^Gerüchteküche, /,/^Interview: /,/^Pressekonferenz[^:]*: Der Co-Trainer geht hin/];
+// Test 8 (13.12.2026): Nach zwei Spieltagen nur mit „Weiter“ lagen 80 Briefe in der Post (Dortmund, Start bis 2. Spieltag). Die Post enthält jetzt nur, was dich
+// als Trainer angeht: Entscheidungen des Vereins, längere Verletzungen, Sperren, eigene Ergebnisse, Auslosungen, Verlegungen, Monatsbericht, Folgen verpasster Antworten.
+// Alles andere ist „Kleinigkeit“ (m:1): steht weiter in S.news (Zeitung, Statistik), in der Post nur mit „Auch Kleinigkeiten zeigen“. Messung: 80 → unter 25.
+const KLEINIGKEIT=[/^Gerüchteküche, /,/^Interview: /,/ ist krank \(/,/ zurück im Mannschaftstraining/,/^Trainingsauftakt/,/^Leistungstest/,/^Der Co-Trainer hat ein Testspiel/,/^Testspiel am [^:]*: .* sagt (zu|ab)/,/^Testspiel: /,
+  /^Der Co-Trainer kennt jetzt/,/^Wochenbericht des Co-Trainers/,/^Kabine: /,/ ist traurig über den Abschied/,/^Dorfverein/,/ fehlt auf dem Mannschaftsfoto/,/^Der Joker sticht/,/^Saisoneröffnung/,/^Trikotvorstellung/,
+  /^Pokalsensation/,/^Höchster Sieg der Vereinsgeschichte/,/^Dauerkarten: /,/^Letzter Transfertag/,/^Kaderliste /,/^Europapokal: Startgeld/,/ vorläufig gesperrt/,/^Sportgericht: Der Verein nimmt die Strafe an/,
+  /^Verletzung \([^)]*\): .*Erste Einschätzung: (\d+(–\d+)? Tage?|1(–2)? Wochen?)\./];
+const fremdesZitat=t=>{const m=/^[^:(]+ \(([^)]+)\) nach dem \d+:\d+ gegen /.exec(t);return!!(m&&S&&S.teams&&S.teams[S.my]&&m[1]!==S.teams[S.my].name);}; /* Stimmen anderer Vereine nach ihrem Spiel */
+const kleinigkeit=t=>KLEINIGKEIT.some(r=>r.test(t))||fremdesZitat(t);
+// Ankündigungen, deren Entscheidung ohnehin oben in der Post unter „Offen“ steht, nicht noch einmal als Nachricht (N191)
+const POST_DOPPELT=[/Deine Entscheidung steht in der Post\.$/,/^Pressekonferenz (heute|morgen): .*In der Post hingehen/];
+const nurMedien=(t,c)=>(!c&&NUR_MEDIEN.some(r=>r.test(t)))||POST_DOPPELT.some(r=>r.test(t))||kleinigkeit(t);
+const postNews=n=>!n.weg&&!n.m;
 function news(t,c=''){if(c==='tr'&&/^Wechsel perfekt: /.test(t)){const z=t.replace(/^Wechsel perfekt: /,''),b=S.news.find(n=>!n.weg&&n.l&&(n.z||0)>(S.postGesehen||0));
     if(b){b.l.unshift(z);b.w=datumKurz(S.tag);b.t=`Neues vom Transfermarkt: ${b.l.length} Wechsel`;S.news.splice(S.news.indexOf(b),1);S.news.unshift(b);return;}
-    S.newsZ=(S.newsZ||0)+1;S.news.unshift({t:'Neues vom Transfermarkt: 1 Wechsel',c,w:datumKurz(S.tag),l:[z],z:S.newsZ});if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;return;}
-  S.news.unshift({t,c,w:datumKurz(S.tag)});S.newsZ=(S.newsZ||0)+1; /* Zähler für ungelesene Post (Kachelwand, Prüfung HK11) */if(S.news.length>REGELN.spielstand.nachrichtenMax)S.news.length=REGELN.spielstand.nachrichtenMax;}
+    S.newsZ=(S.newsZ||0)+1;S.news.unshift({t:'Neues vom Transfermarkt: 1 Wechsel',c,w:datumKurz(S.tag),l:[z],z:S.newsZ,m:1}); /* steht im Transfermarkt, in der Post nur als Kleinigkeit (Test 8) */newsKappen();return;}
+  S.news.unshift(nurMedien(t,c)?{t,c,w:datumKurz(S.tag),m:1}:{t,c,w:datumKurz(S.tag)});S.newsZ=(S.newsZ||0)+1; /* Zähler für ungelesene Post (Kachelwand, Prüfung HK11) */newsKappen();}
+// Beim Kürzen zuerst die ältesten Kleinigkeiten (m), damit sie keine wichtigen Briefe verdrängen (Test 8: 48 von 80 Plätzen waren Kleinigkeiten)
+function newsKappen(){const M=REGELN.spielstand.nachrichtenMax;if(S.news.length<=M)return;let w=0,k=0;S.news=S.news.filter(n=>n.m?++k<=M/2:++w<=M);} /* je eigene Grenze: wichtige bis nachrichtenMax, Kleinigkeiten bis zur Hälfte (für Zeitung und „Auch Kleinigkeiten“) */
+// Wechselliste (Test 8, 13.12.2026): jeder Wechsel als Eintrag (Spieler, Position, Alter, von, nach, Ablöse) für „Neueste Wechsel“ im Transfermarkt.
+// In die Post kommt nur eine Karte für Wechsel von oder in deine Liga („Wechsel in der 1. Bundesliga: 3 neu“), sie öffnet die Liste mit deiner Liga.
+const WL_MAX=600;
+const wlLiga=id=>id==null||id<0?'f':id>=AV0?'a':S.teams[id]?String(S.teams[id].lg):'?';
+const wlVerein=id=>id==null||id<0?'vereinslos':id>=AV0?((typeof avVon==='function'&&avVon(id))||{}).name||'Ausland':(S.teams[id]||{}).name||'?';
+function wlMerken(p,von,nach,fee){if(!S||!p)return;const L=S.wl||(S.wl=[]);L.unshift({d:absTag(S.tag),w:datumKurz(S.tag),id:p.id,n:p.n,pos:p.pos,a:p.age,v:von,z:nach,f:fee||0});if(L.length>WL_MAX)L.length=WL_MAX;
+  if(von===S.my||nach===S.my||!S.teams[S.my])return;const lg=String(myT().lg);if(wlLiga(von)!==lg&&wlLiga(nach)!==lg)return;
+  const b=S.news.find(n=>!n.weg&&n.wl&&(n.z||0)>(S.postGesehen||0)),k=b?b.k+1:1,t=`Wechsel in der ${ligaName(+lg)}: ${k} neu`;
+  if(b){b.k=k;b.t=t;b.w=datumKurz(S.tag);S.news.splice(S.news.indexOf(b),1);S.news.unshift(b);return;}
+  S.newsZ=(S.newsZ||0)+1;S.news.unshift({t,c:'tr',w:datumKurz(S.tag),wl:1,k,ab:absTag(S.tag),z:S.newsZ});newsKappen();}
 function money(k,v){myT().cash+=v;S.fin[k]=(S.fin[k]||0)+v;}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;toast.neu=1;setTimeout(()=>toast.neu=0,0); /* neu im selben Klick: ov() lässt ihn stehen (Prüfung HH2) */clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,Math.min(7000,Math.max(3200,1000+50*String(m).length)));} /* Lesezeit nach Länge: 60 Zeichen 4 s, ab 120 Zeichen 7 s (10.12.2026) */
 // Speichern im Browser. Scheitert es (meist: Speicher voll), sagt das Spiel es einmal im Posteingang, statt still nicht mehr zu speichern (T2.5).
