@@ -92,11 +92,11 @@ module.exports=async()=>{
         pruef(!/würde ihn bis zum Saisonende abgeben/.test(leiheKarte(r)),`Karte von ${r.n} bietet „Ausleihen“ an, obwohl er zu keinem Preis zu haben ist`);}
       else L.push('Kein geschützter Ergänzungs- oder Rotationsspieler für die Probe JI2');}
     // 9
-    {const h=kandidat(schon()),vh0=h&&S.verh&&S.verh[h.id]?JSON.stringify(S.verh[h.id]):null;if(h){trAngebot(h.id);await w(30);const Fh=forderung(h),st=RM.runden||25000;setz(Math.round(Fh*0.92/st)*st,0,0);trBieten();await w(20);
+    {const h=kandidat(schon());if(h){ /* kandidat nimmt nur Spieler ohne Verhandlung (Prüfung JK5) */trAngebot(h.id);await w(30);const Fh=forderung(h),st=RM.runden||25000;setz(Math.round(Fh*0.92/st)*st,0,0);trBieten();await w(20);
       const vh=verhandlungVon(h);if(vh&&vh.r===1&&!(TG&&TG.erg)){TG=null;closeOv();vh.letzt=Math.round(forderung(h)*1.3/st)*st;trAngebot(h.id);await w(30);
         const start=+el('tg-fee').value,Fn=forderung(h);pruef(start<=Math.ceil(Fn/st)*st,`Forderung ${fmt(Fn)}, letztes Gebot ${fmt(vh.letzt)}: Regler startet bei ${fmt(start)}, über der Forderung`);}
-      else L.push('Erstes Gebot für die Probe JI3 schon angenommen, Probe übersprungen');
-      TG=null;closeOv();if(vh0)S.verh[h.id]=JSON.parse(vh0);else if(S.verh)delete S.verh[h.id];}}
+      else L.push(vh?'Erstes Gebot für die Probe JI3 schon angenommen, Probe übersprungen':'Keine Verhandlung für die Probe JI3 entstanden, Probe übersprungen');
+      TG=null;closeOv();if(S.verh)delete S.verh[h.id];}}
     // 5. Ausland: keine Bausteine; ganze Spielerkarte mit Kästchen
     const a=S.ausland&&S.ausland.pl.find(x=>!x.wech&&gehaltMitInteresse(x,wechselInteresse(x))!=null&&!trKaufHindernis(x));
     if(a){trAngebot(a.id);await w(30);pruef(!document.querySelector('#ov .tg-bausteine'),'Ausland: Bausteine im Gespräch, die es dort nicht gibt');closeOv();TG=null;}

@@ -4571,4 +4571,21 @@ Ohne Befund blieben:
 | JJ6 | Kleinigkeit: Aus „Laden …“ übernahm Strg+Umschalt+S ein veraltetes Ziel für ✕ (schon vorher so). | ✅ behoben: „Laden …“ zählt wie das Spielstand-Fenster, ✕ führt dorthin zurück. |
 | JJ7 | Kleinigkeit: `tests/spielstaende-seite.js` ließ einen geladenen Stand mit `probeU2` und einen um einen Tag weiteren Stand im automatischen Speicher. | ✅ behoben: Am Ende kommen der Stand vom Anfang und sein Tag zurück und werden gespeichert. |
 | JJ8 | Kleinigkeit: In `tests/verhandlung-seite.js` ließ Prüfung 9 die verstellte Verhandlung stehen und fiel ohne Logzeile weg. Die Leihe-Prüfung schlug außerhalb des Transferfensters fälschlich an. | ✅ behoben: Die Verhandlung wird zurückgesetzt, das Überspringen steht im Log, und „auch nicht leihweise“ wird nur im Fenster erwartet. |
+## JK. Prüfung von 27fa063 (Korrekturen aus JJ) (popolupo, Prüf-Agent nur lesend)
+
+Geprüft wurde nur durch Lesen. Ohne Befund blieben:
+- `spielstandFehler` mit `'auto'` lehnt keinen gültigen automatischen Stand ab, denn die Plätze prüfen dieselbe Struktur.
+- Der Strg+S-Handler in allen Fensterlagen.
+- `spNeu` bei vollem Verzeichnis.
+- Die Filter in `tests/transfers.js` und die Leihe-Prüfung im Transferfenster.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JK1 | Mittel: Der `catch` in `loadLocal` leerte `S` bei jedem Fehler, auch nach dem vollständigen Aufbau, etwa in `tourNachLaden` oder `liveFortsetzen`. Ein Fehler in einem Zusatzschritt machte „Weiterspielen“ dauerhaft unmöglich, obwohl derselbe Stand als Platz lud. Ein Live-Fenster konnte über dem Startbildschirm stehen bleiben. | ✅ behoben: Nur ein Fehler beim Aufbau (Heben, Prüfen, Umstellen) leert `S`, schließt das Fenster und zeigt den Start. Scheitert erst das Zeichnen oder ein Schritt danach, bleibt der vollständige Stand mit eigener Meldung. |
+| JK2 | Niedrig: `speicherJetzt` schrieb auch ohne Spielstand. Ein laufender Speicher-Zeitgeber im gepackten Modus hätte nach einem gescheiterten Laden (oder nach „Neues Spiel“) „null“ über den automatischen Stand geschrieben. | ✅ behoben: Ohne `S` schreibt `speicherJetzt` nichts. |
+| JK3 | Kleinigkeit: Bei einem unvollständigen Platz oder automatischen Stand sprach die Meldung von einer Datei. | ✅ behoben: Die Meldung richtet sich nach der Herkunft. |
+| JK4 | Kleinigkeit: Ein Zweig im Strg+S-Handler war tot. Dass Strg+S in „Speichern unter …“ bei vollem Verzeichnis nur den Hinweis zeigt, ist gewollt (JJ4). | ✅ vereinfacht |
+| JK5 | Kleinigkeit: `tests/spielstaende-seite.js` löschte vorhandene Plätze 1 und 2 und zeichnete nach dem Aufräumen nicht neu. In `tests/verhandlung-seite.js` war das Sichern der Verhandlung toter Code, und die Logzeile unterschied nicht, ob überhaupt verhandelt wurde. | ✅ behoben: Vorhandene Plätze kommen roh zurück, danach wird neu gezeichnet. Die Logzeile nennt den Grund. |
+
+Neue Prüfung in `tests/speichern-seite.js` zu JJ2, JK1 und JK2: Scheitert der Aufbau (`experimenteAnwenden` wirft), bleibt `S` leer, und es kommt eine Meldung. Ein Speichern ohne Stand ändert den automatischen Stand nicht. Scheitert nur das Zeichnen, bleibt der Stand.
 

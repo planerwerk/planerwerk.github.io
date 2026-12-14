@@ -47,5 +47,15 @@ module.exports=async(o={})=>{
     if(JSON.stringify(S)!==vorher)note(`Datei „${art}“: der bisherige Spielstand hat sich geändert`);L.push(`Datei „${art}“: „${m}“`);}
   {const k=REGELN.spielstand.schluessel,alt=speicherLesen(k);speicherSchreiben(k,'{kaputt');const t=document.getElementById('toast');if(t)t.hidden=true;S=null;loadLocal();await warte(10);const m=toastText();
     if(!m)note('Kaputter Speicher beim Start: keine Meldung');L.push(`Kaputter Speicher beim Start: „${m}“`);speicherSchreiben(k,alt);S=null;loadLocal();ruhig();if(JSON.stringify(S)!==vorher)note('Nach kaputtem Speicher: alter Stand kommt nicht zurück');}
+  // Prüfung JJ2, JK1, JK2: Scheitert bei „Weiterspielen“ der Aufbau, bleibt S leer und ein Speichern ohne Stand schreibt nichts.
+  // Scheitert erst das Zeichnen nach vollständigem Aufbau, bleibt der Stand.
+  {const k=REGELN.spielstand.schluessel,alt=speicherLesen(k),t=document.getElementById('toast'),ersatz=(n,f)=>{const o=window[n];window[n]=f;return()=>{window[n]=o;};};
+    let zurueck=ersatz('experimenteAnwenden',()=>{throw new Error('Probe');});if(t)t.hidden=true;S=null;try{loadLocal();}finally{zurueck();}await warte(10);
+    const leer=S===null,m1=toastText();if(!leer)note('Aufbau scheitert beim Weiterspielen: ein halber Stand bleibt in S (Prüfung JJ2)');if(!m1)note('Aufbau scheitert beim Weiterspielen: keine Meldung');
+    S=null;speicherJetzt();if(speicherLesen(k)!==alt)note('Ohne Spielstand hat das Speichern den automatischen Stand überschrieben (Prüfung JK2)');
+    zurueck=ersatz('render',()=>{throw new Error('Probe');});if(t)t.hidden=true;S=null;try{loadLocal();}finally{zurueck();}await warte(10);const m2=toastText();
+    if(!S||JSON.stringify(S)!==vorher)note('Zeichnen scheitert nach vollständigem Aufbau: der Stand ist weg (Prüfung JK1)');
+    L.push(`Aufbau scheitert: S ${leer?'leer':'nicht leer'}, „${m1}“; Zeichnen scheitert: Stand ${S?'bleibt':'weg'}, „${m2}“`);
+    if(!S){speicherSchreiben(k,alt);loadLocal();}ruhig();render();}
   tab('buero');L.push(`${runden} Rundreisen, ${((Date.now()-t0)/1000).toFixed(0)} s`);
   return{log:L,probleme:P};};

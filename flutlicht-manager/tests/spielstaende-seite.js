@@ -13,7 +13,7 @@ module.exports=async()=>{
   const toastT=()=>document.getElementById('toast').textContent,knoepfe=()=>[...ov.querySelectorAll('button')].map(b=>b.textContent.trim());
   const pruef=(ok,t)=>{if(!ok)note(t);};
   const drueck=id=>{const b=document.getElementById(id);if(b)b.click();else note(`Knopf #${id} fehlt in „${h2()}“`);}; // fehlt er, meldet der Test das und läuft weiter
-  const S_START=S,TAG0=S.tag; /* Prüfung JJ7: am Ende derselbe Stand wie vorher, auch im automatischen Speicher */
+  const S_START=S,TAG0=S.tag,roh0=[1,2].map(n=>platzRoh(platzSchluessel(n))); /* Prüfung JK5: vorhandene Plätze 1 und 2 kommen am Ende zurück */ /* Prüfung JJ7: am Ende derselbe Stand wie vorher, auch im automatischen Speicher */
   const altVz=speicherLesen(platzVerzeichnis());try{localStorage.removeItem(platzVerzeichnis());}catch(e){}const plAlt=S.platz;delete S.platz;PLATZ_J=null;
   try{
     menu();await w(20);pruef(h2()==='Spielstand','Diskette öffnet nicht „Spielstand“');
@@ -85,5 +85,5 @@ module.exports=async()=>{
         pruef(S!==S0&&S.v===V&&S.probeU2===7,`Vorversion mit Schritt als Datei nicht geladen (Version ${S.v}, Meldung „${toastT()}“)`);}
       finally{if(alt1)SPIELSTAND_SCHRITTE[V-1]=alt1;else delete SPIELSTAND_SCHRITTE[V-1];if(alt2)SPIELSTAND_SCHRITTE[V-2]=alt2;else delete SPIELSTAND_SCHRITTE[V-2];if(S&&S.probeU2!=null)delete S.probeU2;closeOv();}}
     L.push(`Plätze angelegt, mit Strg+S gespeichert, überschrieben gefragt, geladen und gelöscht; ${P.length} Probleme`);
-  }finally{closeOv();[1,2].forEach(n=>platzWeg(platzSchluessel(n)));try{if(altVz)platzSchreiben(platzVerzeichnis(),altVz);else localStorage.removeItem(platzVerzeichnis());}catch(e){}if(S!==S_START){S=S_START;STAB_IX=null;reindex();}S.tag=TAG0;delete S.probeU2;if(plAlt)S.platz=plAlt;else delete S.platz;PLATZ_J=null;save();}
+  }finally{closeOv();[1,2].forEach((n,i)=>{if(roh0[i]!=null&&roh0[i]!=='null')platzRohZurueck(platzSchluessel(n),roh0[i]);else platzWeg(platzSchluessel(n));});try{if(altVz)platzSchreiben(platzVerzeichnis(),altVz);else localStorage.removeItem(platzVerzeichnis());}catch(e){}if(S!==S_START){S=S_START;STAB_IX=null;reindex();}S.tag=TAG0;delete S.probeU2;if(plAlt)S.platz=plAlt;else delete S.platz;PLATZ_J=null;if(typeof TOUR_GUT!=='undefined')TOUR_GUT=null;save();try{render();}catch(e){}}
   return{log:L,probleme:P};};

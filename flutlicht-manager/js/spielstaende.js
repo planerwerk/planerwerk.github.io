@@ -98,6 +98,6 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   // Prüfung JI6: In „Speichern unter …“ speichert Strg+S mit dem eingetippten Namen (statt das Fenster neu zu zeichnen); aus „Speichern unter …“ und „Laden …“
   // bleibt das Ziel von ✕, wie es war.
   // Prüfung JJ4, JJ6: In „Speichern unter …“ immer wie Enter (neuer Platz mit dem Namen), „Laden …“ gehört zum Spielstand-Fenster wie dieses.
-  const q=s=>ovEl&&ovEl.querySelector&&ovEl.querySelector(s),aus=q('#sp-fenster, #sp-laden')?true:q('#sp-unter')?undefined:false;
+  const q=s=>ovEl&&ovEl.querySelector&&ovEl.querySelector(s),aus=!!q('#sp-fenster, #sp-laden');
   if(q('#sp-unter')){if(!e.shiftKey)spNeu();return;}
   if(e.shiftKey)spSpeichernUnter(aus);else spSpeichern(aus);});

@@ -351,7 +351,7 @@ let LADE_KANDIDAT=null;
 function spielstandFehler(d,quelle){const V=REGELN.spielstand.version;if(!d||typeof d!=='object'||!Array.isArray(d.teams)||!Array.isArray(d.pl))return quelle==='datei'?'Diese Datei ist kein Spielstand von Flutlicht Manager.':quelle==='platz'?'Dieser Platz ist beschädigt.':quelle==='auto'?'Der automatisch gespeicherte Spielstand ist beschädigt.':'Der Code ist ungültig.'; /* Meldung nach Herkunft (K35l W5l5) */
   if(d.v!==V)return typeof d.v==='number'&&d.v>V?'Dieser Spielstand stammt aus einer neueren Version des Spiels. '+(APP_SPEICHER()?'Installiere die neueste Version des Spiels.':'Lade die Seite neu, vielleicht gibt es ein Update.'):'Dieser Spielstand stammt aus einer älteren Version und passt nicht mehr.'; // GK5
   if(d.teams.length<20||d.pl.length<300||typeof d.my!=='number'||!Number.isInteger(d.season)||typeof d.tag!=='number'||!Array.isArray(d.news)||!d.teams.every(t=>t&&typeof t.name==='string'))
-    return'Die Datei enthält keinen vollständigen Spielstand.';
+    return quelle==='platz'?'Dieser Platz enthält keinen vollständigen Spielstand.':quelle==='auto'?'Der automatisch gespeicherte Spielstand ist unvollständig.':quelle==='datei'?'Die Datei enthält keinen vollständigen Spielstand.':'Der Code enthält keinen vollständigen Spielstand.'; /* Prüfung JK3 */
   return'';}
 const saisonText=s=>`${s}/${String((s+1)%100).padStart(2,'0')}`;
 function importSave(txt,quelle){let d=null;try{d=JSON.parse(txt!=null?txt:document.getElementById('imp').value);}catch(e){}
