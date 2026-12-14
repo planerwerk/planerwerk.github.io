@@ -4653,4 +4653,20 @@ Ohne Befund blieben:
 | JO6 | Kleinigkeit (nur die Hülle): `nodehuelle.pl` setzte `STAND_NR` je Welt auf 0 zurück, die Auswahl in `KF` und `TF` aber nicht. | ✅ behoben: `STAND_NR` steigt in der Hülle nur, wie im Spiel. |
 
 Neu ist dazu der Seitentest `tests/seed-seite.js`. Er prüft die Wiederholbarkeit in einer Seite ohne Neuladen: neues Spiel, `loadLocal` und `spielstandUebernehmen`, jeweils mit gleichem Verlauf. Er ist grün und auf `65b1d03` (vor der Stab-Korrektur) rot in den Läufen D und E.
+## JP. Prüfung von 464ac76 (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieb der zweite Versuch nach JO3. Vor dem `try` läuft nur `kartenAuto`, und das ist beim zweiten Aufruf wirkungslos. Ergebnisse trägt erst der Abschluss ein. Jeder Aufruf zieht frische Zufallsströme, also ergibt ein zweiter Versuch dasselbe.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| JP1 | Mittel: Seit JO3 blockierte ein Fehler, der jedes Mal kommt (etwa in einem Pokalspiel anderer Vereine), „Weiter“ für immer, auch nach dem Neuladen. Vorher fiel der Tag still aus und die Karriere lief weiter. | ✅ behoben (vorläufig): Beim ersten Fehler bleibt der Tag ungespielt. Beim zweiten Fehler am selben Tag fällt er aus wie früher, mit Meldung in der Post („… ließ sich nicht berechnen und fällt aus …“). Neue Prüfung in `tests/live.js`. |
+| JP2 | Niedrig: Scheiterte `kickoff`, ging es sofort mit `weiterUI()` in denselben Tag. Es kamen zwei Fehlermeldungen, und dein Spiel lief womöglich ohne Konferenz. | ✅ behoben: Bei einem Fehler bleibt der Vorbericht stehen. |
+| JP3 | Niedrig: `tests/seed-seite.js` beachtete die Schalter „Neue Regeln ausprobieren“ nicht. Mit einem Schalter an meldeten D und E falsch einen anderen Verlauf, und das Spiel der Seite lief danach ohne Schalter weiter. | ✅ behoben: `experimenteAnwenden()` nach jedem Aufbau und beim Zurückholen |
+| JP4 | Niedrig: Lief `seed-seite` vom Startbildschirm aus, blieb das Testspiel stehen. | ✅ behoben: Zurück zum Startbildschirm, ohne Spielstand |
+| JP5 | Kleinigkeit: Ein wartendes Speichern (gepackter Modus) schrieb nach dem Test die Testwelt. | ✅ behoben: Der Timer wird vorher gelöscht. |
+| JP6 | Kleinigkeit: Reiter und Platz-Merker kamen nach dem Test nicht zurück. | ✅ behoben (`TAB`, `PLATZ_J`). Letztes Spiel, Vergleich und Tour bleiben weg; die Seitentests stellen sie selbst ein. |
+| JP7 | Kleinigkeit: Beim zweiten Versuch eines Tages kommt die Meldung „Der Mannschaftsarzt spritzt … fit“ doppelt. | offen, bewusst: nur im Fehlerfall |
+| JP8 | Kleinigkeit: Ein Fehler beim Speichern im Rückweg hätte Zeichnen und Fortsetzen übersprungen. | ✅ behoben: eigenes `try` |
+
+**Fuzz-Lauf (14.12.):** `tests/fuzz-karrieren.js` lief zum ersten Mal, über einen Nachbau für Edge. Es waren 13 Vereine mit je zwei Saisons und zufälligen Aktionen, dazu die Datenprüfungen jedes Tages und Texte ohne `undefined`/`NaN`. Ergebnis: keine Fehler, keine Seitenfehler. Aufgefallen ist St. Pauli: Nach Verkäufen standen nur 7 Spieler im Kader, die Mannschaft trat 7 gegen 11 an, und keine Erinnerung warnte. Neu (vorläufig): Am Spieltag erinnert das Spiel, wenn weniger als elf Spieler einsatzfähig sind („Zum Transfermarkt“). Die Prüfung steht in `tests/erinnerungen.js`.
 

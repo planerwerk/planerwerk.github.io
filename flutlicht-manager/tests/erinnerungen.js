@@ -45,4 +45,10 @@ const SEED=4711;
   delete S.lpEr;sq.slice(0,n).forEach(p=>{p.ls={k:'test',f:0};});const voll=lp();sq.forEach(p=>{p.ls=null;});delete S.lpEr;F.erinnerungAus('lernplatz',true);const aus=lp();F.erinnerungAus('lernplatz',false);
   pruef(ja&&!nochmal&&!voll&&!aus,'Lernplatz frei: Erinnerung bei freiem Platz, einmal je Woche, nicht bei vollen Plätzen, abschaltbar',`frei ${ja}, gleich nochmal ${nochmal}, voll ${voll}, abgeschaltet ${aus} (${n} Plätze)`);}
 
+// Zu wenige Spieler für eine Elf (Fuzz-Lauf 14.12.): Am Spieltag kommt eine Erinnerung, mit voller Elf nicht
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;S.my=19;S.mgr='Test';F.setTarget();S.tag=ev('meineLigaspiele()')[0].tag;
+  const hat=()=>ev('erinnerungenAnsehen()').some(e=>/einsatzfähige Spieler/.test(e.text));const voll=hat();
+  ev('squad')(S.my).sort((a,b)=>b.str-a.str).slice(7).forEach(p=>{p.team=-1;});F.reindex();const klein=hat(),text=(ev('erinnerungenAnsehen()').find(e=>/einsatzfähige/.test(e.text))||{}).text||'';
+  pruef(!voll&&klein&&/nur 7 einsatzfähige/.test(text),'Zu wenige Spieler für eine Elf: Erinnerung am Spieltag, mit voller Elf nicht',`voller Kader ${voll}, 7 Spieler ${klein}: ${text}`);}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

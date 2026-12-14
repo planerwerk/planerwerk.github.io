@@ -7,9 +7,10 @@
 // Ein anderer Seed muss einen anderen Verlauf ergeben (Lauf C). Der bisherige Spielstand der Seite kommt am Ende zurück.
 module.exports=async(o={})=>{
   const P=[],L=[],note=t=>{if(!P.includes(t))P.push(t);},t0=Date.now(),BIS=o.bis||70,HALT=o.halt||33; /* wie tests/seed.js; in Edge etwa 75 s */
-  const k=REGELN.spielstand.schluessel,altS=S,altRoh=platzRoh(k); /* roh, auch gepackt */
+  const k=REGELN.spielstand.schluessel,altS=S,altRoh=platzRoh(k),altTab=TAB,altPlatz=PLATZ_J; /* roh, auch gepackt */
+  const exp=()=>{if(typeof experimenteAnwenden==='function')experimenteAnwenden();}; /* Schalter „Neue Regeln ausprobieren“ gehören zum Spielstand (Prüfung JP3) */
   // Feste Abfolge wie tests/seed.js
-  const LAUF=({seed,bis,von})=>{if(!von){buildWorld(seed);S.my=6;S.mgr='Seed';setTarget();sponsOffers();S.lineup=bestXI(6,myT().form);vertragNeu(6);S.__halt=0;}
+  const LAUF=({seed,bis,von})=>{if(!von){buildWorld(seed);S.my=6;S.mgr='Seed';exp();setTarget();sponsOffers();S.lineup=bestXI(6,myT().form);vertragNeu(6);S.__halt=0;}
     while(S.__halt<bis){const h=S.__halt++;
       if(h===2&&S.sponsOffers)pickSponsor(1);
       if(h===4){setForm('4-3-3');setTac('O');setVorlage('aufbau');loan(5);startBuild('cap');}
@@ -32,7 +33,9 @@ module.exports=async(o={})=>{
     LAUF({seed:777,bis:HALT});spielstandUebernehmen(JSON.parse(JSON.stringify(S)));closeOv();
     gleich(A,LAUF({seed:0,bis:BIS,von:1}),`Lauf E, spielstandUebernehmen nach Halt ${HALT}`);
   }catch(e){note('Fehler: '+e.message);}
-  finally{try{if(altRoh!=null&&altRoh!=='null')platzRohZurueck(k,altRoh);else platzWeg(k);}catch(e){}
-    try{if(altS){S=altS;if(typeof standGewechselt==='function')standGewechselt();STAB_IX=null;reindex();}closeOv();render();}catch(e){note('Der bisherige Spielstand kommt nicht zurück: '+e.message);}}
+  finally{try{clearTimeout(SPEICHER_TIMER);SPEICHER_TIMER=null;}catch(e){} /* Prüfung JP5: kein verspätetes Speichern der Testwelt */
+    try{if(altRoh!=null&&altRoh!=='null')platzRohZurueck(k,altRoh);else platzWeg(k);}catch(e){}
+    try{closeOv();if(altS){S=altS;if(typeof standGewechselt==='function')standGewechselt();STAB_IX=null;reindex();exp();TAB=altTab;PLATZ_J=altPlatz;render();}
+      else{S=null;if(typeof standGewechselt==='function')standGewechselt();PIX=new Map();renderStart();} /* Prüfung JP4: vom Startbildschirm aus kein Testspiel stehen lassen */}catch(e){note('Der bisherige Spielstand kommt nicht zurück: '+e.message);}}
   L.push(`${((Date.now()-t0)/1000).toFixed(0)} s`);
   return{log:L,probleme:P};};

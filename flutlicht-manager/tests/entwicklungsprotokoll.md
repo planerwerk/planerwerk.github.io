@@ -424,6 +424,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung JP, erster Fuzz-Lauf, Erinnerung bei zu kleinem Kader (14.12. abends):**
+    - JP1 (mittel), JP2, JP3, JP4, JP5, JP6 und JP8 sind behoben, JP7 bleibt bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
+    - JP1: Ein Spieltag, der zweimal scheitert, fällt mit Meldung aus, statt „Weiter“ zu blockieren.
+    - `tests/fuzz-karrieren.js` lief zum ersten Mal, über einen Nachbau für Edge (`flutlicht-tools`-Hülle, Skript `fuzz-bau.pl` im Arbeitsordner).
+      - 13 Vereine mit je zwei Saisons: keine Fehler, keine Seitenfehler, etwa 250 ms je Halt.
+      - Aufgefallen: Ein Kader von 7 Spielern trat ohne Warnung in Unterzahl an. Neu ist eine Erinnerung am Spieltag bei weniger als elf einsatzfähigen Spielern (vorläufig).
+    - Grün: `erinnerungen` (5) und `live` (15) in der Hülle, `seed`, `speichern`, `live` und `saison-weiter` als Seitentests.
   - **Prüfung JO und neuer Seitentest `seed-seite` (14.12. abends):**
     - JO1, JO2, JO3 und JO6 sind behoben, JO4 und JO5 bleiben bewusst offen (Tabelle in `konzepte/_konsistenzpruefung.md`).
     - JO3 war ein echter älterer Fehler: Scheiterte die Vorbereitung eines Spieltags, fiel er still aus. Die neue Prüfung in `tests/live.js` ist grün (14) und auf dem alten Stand rot.

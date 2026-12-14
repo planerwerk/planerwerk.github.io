@@ -91,7 +91,10 @@ const punkte=(G,s)=>{const d=G.sc[s]-G.sc[1-s];return d>0?3:d===0?1:0;};
 // Vorher blieb S.gespielt stehen, „Weiter“ übersprang den Spieltag still, samt deinem Spiel. Eigene Welt, damit die obigen Prüfungen unberührt bleiben.
 {const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);const S2=W2.S;S2.my=0;S2.mgr='Test';const d=W2.ev('meineLigaspiele()')[0].tag;S2.tag=d;const vor=S2.gespielt;
   W2.ev('trainerVorSpiel=function(){throw new Error("Probe JO3")}');let fehler='';try{W2.ev('tagesSpieleVorbereiten')(d,true);}catch(e){fehler=e.message;}
-  pruef(fehler==='Probe JO3'&&S2.gespielt===vor,'Scheitert die Vorbereitung des Spieltags, gilt er nicht als gespielt (Prüfung JO3)',`Fehler „${fehler}“, gespielt ${S2.gespielt} (vorher ${vor}, Spieltag ${d})`);}
+  pruef(fehler==='Probe JO3'&&S2.gespielt===vor,'Scheitert die Vorbereitung des Spieltags, gilt er nicht als gespielt (Prüfung JO3)',`Fehler „${fehler}“, gespielt ${S2.gespielt} (vorher ${vor}, Spieltag ${d})`);
+  // Prüfung JP1: Scheitert derselbe Tag ein zweites Mal, fällt er aus (sonst blockierte ein Fehler, der jedes Mal kommt, „Weiter“ für immer)
+  let fehler2='',v=null;try{v=W2.ev('tagesSpieleVorbereiten')(d,true);}catch(e){fehler2=e.message;}const post=S2.news.some(n=>/fällt aus/.test(n.t||n.text||JSON.stringify(n)));
+  pruef(!fehler2&&v&&!v.G&&v.out.list.length===0&&S2.gespielt===d&&post,'Zweiter Fehler am selben Spieltag: Er fällt aus, mit Meldung in der Post (Prüfung JP1)',`Fehler ${fehler2||'keiner'}, gespielt ${S2.gespielt}, Meldung ${post}`);}
 
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
