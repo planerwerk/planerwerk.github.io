@@ -97,7 +97,7 @@ function euTitelDeutsch(de,vor){if(!vor)return;const rang=w=>EU_WB.indexOf(w);
 function euOhneClAufLeicht(dt){if(typeof S==='undefined'||!S||!stufe().ohneCL||!dt.cl.includes(S.my))return;const e=dt.el.find(x=>x!==S.my);dt.cl=dt.cl.filter(x=>x!==S.my);
   if(e!=null){dt.el=dt.el.filter(x=>x!==e);dt.cl.push(e);}dt.el=[S.my,...dt.el.filter(x=>x!==S.my)];euOhneClMeldung(e);}
 // Meldung mit Grund (Prüfung GD4)
-function euOhneClMeldung(e){if(S.news)news(`Schwierigkeit „Leicht“: Die Champions League gibt es erst ab „Normal“. Dein Verein spielt diese Saison Europa League${e!=null?`, sein Platz in der Champions League geht an ${tn(e)}`:''}.`,'');}
+function euOhneClMeldung(e){if(S.news)news(`Schwierigkeit „Leicht“: Die Champions League gibt es erst ab „Normal“. Dein Verein spielt diese Saison Europa League${e!=null?`, sein Platz in der Champions League geht ${mitVerein('an',tn(e))}`:''}.`,'');}
 // Erste Saison (echte Starter 2026/27): Die Welt steht schon, bevor du einen Verein wählst. stufeAnwenden tauscht deshalb hier, solange noch nicht ausgelost ist.
 // Ebenso beim Jobwechsel zu einem Verein in der Champions League vor der Auslosung (takeJob, Prüfung GD2).
 function euOhneClStart(){if(!euAktiv()||!stufe().ohneCL||S.eu.cl.lp||S.eu.el.lp)return;const cl=S.eu.cl.t,el=S.eu.el.t;if(!cl.includes(S.my))return;

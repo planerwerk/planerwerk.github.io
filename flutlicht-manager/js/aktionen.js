@@ -102,7 +102,7 @@ function offer(id){if(transferSperre()||transferSperreNaechste()){toast(transfer
   if(t.cash<feeJetzt(fee)+o.hg+beraterProvision(p,o.sal,fee)){msg.textContent='Dafür reicht dein Kontostand nicht (mit Provision für den Berater).';return;}
   // Schritt 2: Vertrag mit dem Spieler (K21 §4.1)
   if(istLeihe(p)){msg.textContent=`${p.n} ist gerade ausgeliehen.`;return;}
-  const r2=vertragRunde(p,S.my,o,F);if(!r2.ok){msg.textContent=(fee?`Einigung mit ${from.name} über ${fmt(fee)} steht (bis ${datumKurz(verhandlung(p).einig.bis)}). `:'')+r2.text;save();return;}
+  const r2=vertragRunde(p,S.my,o,F);if(!r2.ok){msg.textContent=(fee?`Einigung ${mitVerein('mit',from.name)} über ${fmt(fee)} steht (bis ${datumKurz(verhandlung(p).einig.bis)}). `:'')+r2.text;save();return;}
   {const v=verhandlung(p);if(!v.mc){money('Medizincheck',-RLE.medizin.kosten);const b=medizinBefund(p);v.mc={b:b||''};if(b){const a=medizinAbschlag(p),ges=fee+bonusWert(bonus)+(tausch?tausch.w:0)+wvKaufWert(fee,wv);if(ges>0){fee=Math.max(0,Math.round((fee-a*ges)/RM.runden)*RM.runden);if(v.einig)v.einig.fee=fee;} // Medizincheck (K19 §5.5, U10d); Abschlag auf den ganzen angerechneten Wert, abgezogen von der festen Ablöse (Prüfung FH4)
     msg.textContent=`Medizincheck: Befund, ${b}.${ges>0?` Der Verein senkt seine Forderung um ${Math.round(a*100)} %, die feste Ablöse beträgt jetzt ${fmt(fee)}.`:''} Noch einmal „${vorv?'Vorvertrag anbieten':from?'Angebot abgeben':'Verpflichten'}“ zum Abschluss, sonst lass es.`;save();return;}}}
   if(fee&&from&&!aus)bezKaufFair(p,from.id,fee); // fairer Kauf verbessert die Beziehung (K17 §5.5, U12c), vor dem Löschen der Verhandlung

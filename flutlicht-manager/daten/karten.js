@@ -12,13 +12,13 @@ const KARTEN=[
       {text:'Ich stelle auf, nicht der Präsident',wirkung:[{art:'vertrauen',wert:-5},{art:'glaub',wert:3}],folge:'Der Präsident legt verärgert auf. Die Mannschaft rechnet dir das hoch an.'}],auto:1},
   // Jobangebot während der Saison (K28 §8, U12j). Neue Wirkung jobwechsel: du übernimmst den beteiligten Verein sofort, dein Verein bekommt eine Ablöse für deinen Vertrag.
   {id:'jobangebot',titel:'Jobangebot',bereich:'K28',art:'entscheidung',gross:true,stufe:'haeufig',ausloeser:'jobangebot',sperrTage:365,
-    texte:['Der Präsident von {verein} ruft persönlich an: Er will dich, sofort. Dein Verein bekäme eine Ablöse für deinen Vertrag.','Ein Berater lässt durchblicken: {verein} sucht einen neuen Trainer und hat nur einen Namen auf dem Zettel, deinen.'],
+    texte:['Der Präsident von {verein} ruft persönlich an: Er will dich, sofort. Dein Verein bekäme eine Ablöse für deinen Vertrag.','Ein Berater lässt durchblicken: {verein:Nom} sucht einen neuen Trainer und hat nur einen Namen auf dem Zettel, deinen.'],
     optionen:[{text:'Wechseln',wirkung:[{art:'jobwechsel',wert:1}],folge:''},
       {text:'Bleiben und es öffentlich sagen',wirkung:[{art:'vertrauen',wert:5},{art:'fans',wert:2}],folge:'Der Vorstand und die Fans hören es gern.'},
       {text:'Sich alles anhören und dann absagen',wirkung:[{art:'ruf',wert:1},{art:'vertrauen',wert:0,chance:0.5,schlecht:-8,gut:'Niemand hat etwas von dem Treffen mitbekommen.',schlechtText:'Das Treffen wird publik. Der Vorstand ist verstimmt.'}],folge:''}],auto:1},
   // U12n (K28 §5.13a, 23.11., popolupo): Rettungsangebot im Ultimatum, Wechsel wie beim Jobangebot (jobwechsel). Werte vorläufig.
   {id:'rettung',titel:'Ein Ausweg',bereich:'K28',art:'entscheidung',gross:true,stufe:'haeufig',chance:0.25,ausloeser:'rettung',sperrTage:365,
-    texte:['{verein} hat von deinem Ultimatum gehört. Der Präsident ruft an: Bei ihm hättest du Ruhe und einen neuen Anfang, bevor es hier zu spät ist.','Ein Berater meldet sich: {verein} sucht einen Trainer und würde dich sofort nehmen. Es wäre ein Schritt zurück, aber ohne Entlassung.'],
+    texte:['{verein:Nom} hat von deinem Ultimatum gehört. Der Präsident ruft an: Bei ihm hättest du Ruhe und einen neuen Anfang, bevor es hier zu spät ist.','Ein Berater meldet sich: {verein:Nom} sucht einen Trainer und würde dich sofort nehmen. Es wäre ein Schritt zurück, aber ohne Entlassung.'],
     optionen:[{text:'Wechseln',wirkung:[{art:'jobwechsel',wert:1}],folge:''},
       {text:'Bleiben und kämpfen',wirkung:[{art:'vertrauen',wert:3}],folge:'Du sagst ab. Der Vorstand rechnet dir an, dass du nicht davonläufst.'}],auto:1},
   {id:'rueckendeckung',titel:'Rückendeckung vom Vorstand',bereich:'K28',art:'info',stufe:'haeufig',ausloeser:'rueckendeckung',
@@ -66,7 +66,7 @@ const KARTEN=[
     optionen:[{text:'Kontakt aufnehmen',wirkung:[{art:'interesse',wert:15}],folge:'Er weiß jetzt, dass du an ihm interessiert bist.'},
       {text:'Kein Bedarf',wirkung:[],folge:'Du lässt die Sache laufen.'}],auto:1},
   {id:'englandRuft',titel:'England ruft',bereich:'K32',art:'entscheidung',gross:true,stufe:'selten',ausloeser:'englandRuft',sperrTage:730,
-    texte:['{verein} meldet sich: Man will {spieler} und würde deutlich über Marktwert zahlen.','Ein Anruf aus England: {verein} hat {spieler} lange beobachtet und bietet ernsthaft.'],
+    texte:['{verein:Nom} meldet sich: Man will {spieler} und würde deutlich über Marktwert zahlen.','Ein Anruf aus England: {verein:Nom} hat {spieler} lange beobachtet und bietet ernsthaft.'],
     optionen:[{text:'Gespräche zulassen',wirkung:[{art:'angebot',wert:1.3}],folge:'Das Angebot liegt in der Post. Annehmen, ablehnen oder mehr fordern kannst du wie bei jedem Angebot.'},
       {text:'Er ist unverkäuflich',wirkung:[{art:'fans',wert:2},{art:'stimmung',wert:-2}],folge:'Die Fans feiern das klare Wort. {spieler} hätte es sich wenigstens anhören wollen.'}],auto:1},
   // Finanzen (K23 §8, K23e). Neue Wirkung maezen: Der Präsident mischt sich bis Saisonende auch ohne Ehrgeiz ein (Auslöser praesidentSerie).
@@ -106,8 +106,8 @@ const KARTEN=[
       {text:'Laufen lassen, er ist jung',wirkung:[{art:'vertrauen',wert:-1},{art:'selbstvertrauen',wert:-1,chance:0.5,pech:true,schlecht:0,gut:'Die Schlagzeilen gehen an {spieler} nicht spurlos vorbei.',schlechtText:'{spieler} lässt die Schlagzeilen an sich abprallen.'}],folge:'Du sagst nichts dazu. Der Vorstand hätte sich eine klare Linie gewünscht.'}],auto:0},
   // K08c: Großer Verein lockt dein Talent. Neue Wirkungen jugendHoch (Profivertrag bei dir) und jugendWeg (Wechsel zum Verein, Ausbildungsentschädigung, Weiterverkaufsbeteiligung).
   {id:'talentGelockt',titel:'Großer Verein lockt dein Talent',bereich:'K08',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'talentGelockt',sperrTage:365,
-    texte:['{verein} hat ein Auge auf {spieler} aus deiner Jugend geworfen. Sein Berater lässt durchblicken: Ohne Profivertrag ist er weg.','Die Scouts von {verein} saßen bei jedem Jugendspiel von {spieler}. Jetzt liegt ein Angebot auf dem Tisch.'],
-    optionen:[{text:'Profivertrag anbieten',wirkung:[{art:'jugendHoch',wert:1},{art:'fans',wert:1}],folge:'{verein} geht leer aus.'},
+    texte:['{verein:Nom} hat ein Auge auf {spieler} aus deiner Jugend geworfen. Sein Berater lässt durchblicken: Ohne Profivertrag ist er weg.','Die Scouts von {verein} saßen bei jedem Jugendspiel von {spieler}. Jetzt liegt ein Angebot auf dem Tisch.'],
+    optionen:[{text:'Profivertrag anbieten',wirkung:[{art:'jugendHoch',wert:1},{art:'fans',wert:1}],folge:'{verein:Nom} geht leer aus.'},
       {text:'Ziehen lassen',wirkung:[{art:'jugendWeg',wert:1}],folge:''}],auto:0},
   // Form (K03 §8, K03b, 22.11.). Neue Wirkung selbstvertrauen: Selbstvertrauen des Spielers + wert.
   {id:'formkrise',titel:'Formkrise',bereich:'K03',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'formkrise',sperrTage:90,
@@ -126,14 +126,14 @@ const KARTEN=[
   {id:'hilfeInNot',titel:'Hilfe in der Not',bereich:'K17',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'hilfeInNot',sperrTage:120,
     texte:['Bei dir fallen so viele Spieler aus, dass man es bei {verein} mitbekommen hat. Sie bieten dir {spieler} bis zum Saisonende an.','Ein Anruf von {verein}: „Ihr habt doch gerade Personalnot. {spieler} könnte euch helfen, als Leihe.“'],
     optionen:[{text:'Leihe annehmen',wirkung:[{art:'leihe',wert:1,dann:[{art:'bezDu',wert:5}]}],folge:''},
-      {text:'Danke, wir kommen zurecht',wirkung:[],folge:'{verein} hat Verständnis.'}],auto:1},
+      {text:'Danke, wir kommen zurecht',wirkung:[],folge:'{verein:Nom} hat Verständnis.'}],auto:1},
   // Presse (K29 §8, K17 §8, K29k, 22.11.). Nur bekannte Wirkungen.
   {id:'leck',titel:'Wer war das Leck?',bereich:'K29',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'leck',sperrTage:120,
     texte:['Die Zeitung zitiert wörtlich aus deiner Kabinenansprache. Irgendjemand redet mit der Presse.','Interna aus dem Training stehen online, samt Aufstellung. Wer war das?'],
     optionen:[{text:'Das Leck suchen',wirkung:[{art:'zusammenhalt',wert:-2},{art:'glaub',wert:2}],folge:'Du stellst klar, dass so etwas nicht geht. In der Kabine wird jeder misstrauisch.'},
       {text:'Ignorieren',wirkung:[{art:'glaub',wert:-1}],folge:'Du lässt es laufen. Ob es aufhört?'}],auto:1},
   {id:'fehde',titel:'Fehde in der Presse',bereich:'K17',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'fehde',sperrTage:180,
-    texte:['Der Trainer von {verein} legt in einem Interview gegen dich nach. Die Reporter warten auf deine Antwort.','Aus {verein} kommen spitze Bemerkungen über deine Arbeit. Antwortest du?'],
+    texte:['Der Trainer von {verein} legt in einem Interview gegen dich nach. Die Reporter warten auf deine Antwort.','Von {verein} kommen spitze Bemerkungen über deine Arbeit. Antwortest du?'],
     optionen:[{text:'Zurückschießen',wirkung:[{art:'bezDu',wert:-5},{art:'fans',wert:1},{art:'glaub',wert:1}],folge:'Die Fans feiern deine Antwort, die Fehde geht weiter.'},
       {text:'Schweigen',wirkung:[{art:'bezDu',wert:3}],folge:'Du bleibst sachlich. Die Lage beruhigt sich ein wenig.'}],auto:1},
   // Sommer (K12a §8, K12c, 22.11.). Neue Wirkung sonderschicht: Kondition + wert, Frische − REGELN.karten.sommer.sonderFrische.
@@ -172,8 +172,8 @@ const KARTEN=[
       {text:'Schweigen',wirkung:[{art:'stimmung',wert:-3}],folge:'{spieler} fühlt sich allein gelassen.'}],auto:0},
   // K19f (K19 §8, 23.11., popolupo): Spieler will nur zu dir. Wirkung nachlass aus K30c senkt die Forderung seines Vereins. Werte vorläufig.
   {id:'nurZuDir',titel:'Spieler will nur zu dir',bereich:'K19',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.3,ausloeser:'nurZuDir',sperrTage:180,
-    texte:['{spieler} will weg von {verein}, und er sagt es offen: Er will nur zu dir. Sein Verein weiß, dass er kaum noch zu halten ist.','Der Berater von {spieler} meldet sich: Sein Mandant will {verein} verlassen, am liebsten Richtung deines Vereins. Andere Angebote interessieren ihn nicht.'],
-    optionen:[{text:'Gespräche aufnehmen',wirkung:[{art:'nachlass',wert:0.15}],folge:'{verein} kennt die Lage. Die Ablöse für {spieler} sinkt.'},
+    texte:['{spieler} will weg von {verein}, und er sagt es offen: Er will nur zu dir. Sein Verein weiß, dass er kaum noch zu halten ist.','Der Berater von {spieler} meldet sich: Sein Mandant will {verein:akk} verlassen, am liebsten Richtung deines Vereins. Andere Angebote interessieren ihn nicht.'],
+    optionen:[{text:'Gespräche aufnehmen',wirkung:[{art:'nachlass',wert:0.15}],folge:'{verein:Nom} kennt die Lage. Die Ablöse für {spieler} sinkt.'},
       {text:'Kein Bedarf',wirkung:[],folge:'{spieler} muss sich nach einem anderen Verein umsehen.'}],auto:1},
   // K27h (K27 §8, 23.11., popolupo): Fans wollen reden bei Fanstimmung unter RKT.fans.redenUnter. Neue Wirkung fanGespraech: das Fan-Gespräch aus dem Stadion (Lernstufe wie dort). Werte vorläufig.
   {id:'fansReden',titel:'Fans wollen reden',bereich:'K27',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.4,ausloeser:'fansReden',sperrTage:45,
@@ -182,13 +182,13 @@ const KARTEN=[
       {text:'Absagen',wirkung:[{art:'fans',wert:-2}],folge:'Die Fans fühlen sich übergangen. Beim nächsten Heimspiel hängt ein Banner gegen die Vereinsführung.'}],auto:0},
   // Stab (K16 §8, K16c, 22.11.). Neue Wirkungen stabWeg (Wechsel mit Ablöse) und stabHalten (Gehalt + wert), neuer Platzhalter {mitarbeiter}.
   {id:'stabAbgeworben',titel:'Mitarbeiter abgeworben',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'stabAbgeworben',sperrTage:365,
-    texte:['{verein} will {mitarbeiter} aus deinem Trainerstab holen und bietet ihm deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. Er fragt, ob du ihn ziehen lässt.'],
+    texte:['{verein:Nom} will {mitarbeiter} aus deinem Trainerstab holen und bietet ihm deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. Er fragt, ob du ihn ziehen lässt.'],
     optionen:[{text:'Ziehen lassen',wirkung:[{art:'stabWeg',wert:1}],folge:''},
       {text:'Mit mehr Gehalt halten',wirkung:[{art:'stabHalten',wert:0.2}],folge:''}],auto:1},
   // K16g (K16 §8, 23.11.): Co-Trainer wird Cheftrainer nach einem Trainerwechsel eines Computer-Vereins. Neue Wirkungen chefWeg (er übernimmt den Verein, Ablöse) und chefHalten (Gehalt + wert),
   // „Auf den Vertrag pochen“ nutzt stabStreit: Er bleibt, wirkt aber wert Tage schwächer wie im Streit (K16f).
   {id:'coChef',titel:'Co-Trainer wird Cheftrainer',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.3,ausloeser:'coChef',sperrTage:365,
-    texte:['{verein} hat gerade den Trainer gewechselt und will lieber {mitarbeiter}. Dein Co-Trainer soll dort Cheftrainer werden.','{mitarbeiter} kommt zu dir: {verein} bietet ihm den Posten als Cheftrainer. So eine Gelegenheit kommt vielleicht nicht wieder.'],
+    texte:['{verein:Nom} hat gerade den Trainer gewechselt und will lieber {mitarbeiter}. Dein Co-Trainer soll dort Cheftrainer werden.','{mitarbeiter} kommt zu dir: {verein:Nom} bietet ihm den Posten als Cheftrainer. So eine Gelegenheit kommt vielleicht nicht wieder.'],
     optionen:[{text:'Ziehen lassen',wirkung:[{art:'chefWeg',wert:1}],folge:''},
       {text:'Mit deutlich mehr Gehalt halten',wirkung:[{art:'chefHalten',wert:0.3}],folge:''},
       {text:'Auf den Vertrag pochen',wirkung:[{art:'stabStreit',wert:60}],folge:'{mitarbeiter} bleibt, aber mit dem Kopf ist er woanders.'}],auto:1},
@@ -234,13 +234,13 @@ const KARTEN=[
   // Den Ausgang rechnet dritterKauf, wenn der Spieler bei dir unterschreibt (Merker p.ld3 aus den Wirkungen dritter und nachlass). Werte vorläufig.
   {id:'dritterTipp',titel:'Der lachende Dritte',bereich:'K17',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'lachenderDritter',sperrTage:365,
     texte:['Über einen alten Bekannten kommst du an den Berater von {spieler} heran. Zwei Vereine verhandeln schon mit {verein} über ihn.','Ein entfernter Verwandter kennt den Berater von {spieler}. Um den Spieler von {verein} streiten sich gerade zwei andere Vereine.'],
-    optionen:[{text:'Treffen mit dem Berater',wirkung:[{art:'geld',wert:-5000},{art:'dritter',wert:0},{art:'bezDu',wert:0,chance:0.8,schlecht:-5,schlechtText:'Das Treffen spricht sich herum. {verein} ist verärgert.'}],kette:{karte:'dritterTreffen',tage:[3,7]},folge:'Du triffst dich mit dem Berater. Er will mit {spieler} reden und meldet sich wieder.'},
-      {text:'Offiziell beim Verein melden',wirkung:[{art:'dritter',wert:0},{art:'beraterBez',wert:3}],folge:'{verein} weiß jetzt, dass du an {spieler} interessiert bist. Ein Angebot machst du auf dem Transfermarkt.'},
+    optionen:[{text:'Treffen mit dem Berater',wirkung:[{art:'geld',wert:-5000},{art:'dritter',wert:0},{art:'bezDu',wert:0,chance:0.8,schlecht:-5,schlechtText:'Das Treffen spricht sich herum. {verein:Nom} ist verärgert.'}],kette:{karte:'dritterTreffen',tage:[3,7]},folge:'Du triffst dich mit dem Berater. Er will mit {spieler} reden und meldet sich wieder.'},
+      {text:'Offiziell beim Verein melden',wirkung:[{art:'dritter',wert:0},{art:'beraterBez',wert:3}],folge:'{verein:Nom} weiß jetzt, dass du an {spieler} interessiert bist. Ein Angebot machst du auf dem Transfermarkt.'},
       {text:'Nicht einmischen',wirkung:[],folge:'Du hältst dich heraus.'}],auto:2},
   {id:'dritterTreffen',titel:'Der lachende Dritte',bereich:'K17',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'dritterNoch',nurKette:true,
-    texte:['Der Berater meldet sich wieder: {spieler} würde gern zu dir wechseln. {verein} verhandelt aber noch mit den beiden anderen Vereinen.'],
+    texte:['Der Berater meldet sich wieder: {spieler} würde gern zu dir wechseln. {verein:Nom} verhandelt aber noch mit den beiden anderen Vereinen.'],
     optionen:[{text:'Schnell bieten',wirkung:[{art:'interesse',wert:10}],folge:'{spieler} weiß, dass du es ernst meinst. Ein Angebot machst du auf dem Transfermarkt.'},
-      {text:'Die Vereine gegeneinander ausspielen',wirkung:[{art:'nachlass',wert:0.1,chance:0.6,schlecht:-10,gut:'Es klappt: {verein} senkt die Forderung für {spieler}, und keiner ahnt, woher der Wind weht.',schlechtText:'Es fliegt auf. {verein} fühlt sich vorgeführt.'}]}],auto:0},
+      {text:'Die Vereine gegeneinander ausspielen',wirkung:[{art:'nachlass',wert:0.1,chance:0.6,schlecht:-10,gut:'Es klappt: {verein:Nom} senkt die Forderung für {spieler}, und keiner ahnt, woher der Wind weht.',schlechtText:'Es fliegt auf. {verein:Nom} fühlt sich vorgeführt.'}]}],auto:0},
   // Rangelei im Training (K07 §8, K07e) und Partynacht nach der Kabinenparty (K14 §8, K14d, Folgekarte nach K30c), 22.11., popolupo. Nur bekannte Wirkungen, Werte vorläufig.
   {id:'rangelei',titel:'Rangelei im Training',bereich:'K07',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'rangelei',sperrTage:180,
     texte:['Im Abschlussspiel gerät {spieler} mit seinem Konkurrenten um den Stammplatz aneinander. Die Mitspieler gehen dazwischen.','Ein hartes Foul, ein Wort gibt das andere: {spieler} und sein Rivale müssen getrennt werden.'],
@@ -270,7 +270,7 @@ const KARTEN=[
       {text:'Schweigen',wirkung:[],folge:'Du sagst nichts mehr dazu.'}],auto:2},
   // Testspiele (K11 §8, K30e, 22.11., popolupo): Info-Karten mit Wirkung, Anlasskarten (K30d). Werte vorläufig.
   {id:'dorfverein',titel:'Dorfverein im Ausnahmezustand',bereich:'K11',art:'info',stufe:'haeufig',chance:0.5,ausloeser:'dorfverein',sperrTage:60,
-    texte:['Beim Testspiel in {verein} war das ganze Dorf auf den Beinen. Die Fotos mit deinen Spielern gehen durch die Region.','{verein} hat für das Spiel gegen euch ein Festzelt aufgebaut. In der Region spricht man noch Tage davon.'],
+    texte:['Zum Testspiel bei {verein} war das ganze Dorf auf den Beinen. Die Fotos mit deinen Spielern gehen durch die Region.','{verein:Nom} hat für das Spiel gegen euch ein Festzelt aufgebaut. In der Region spricht man noch Tage davon.'],
     wirkung:[{art:'fans',wert:1}]},
   {id:'blamage',titel:'Blamage gegen Amateure',bereich:'K11',art:'info',stufe:'haeufig',chance:0.6,ausloeser:'blamage',sperrTage:60,
     texte:['Die Niederlage gegen {verein} ist das Thema der Woche. „Peinlich“, schreibt die Lokalzeitung.','Gegen {verein} verloren: Der Präsident fragt, ob man so in die Saison gehen will.'],
@@ -316,7 +316,7 @@ const KARTEN=[
       {text:'Ignorieren',wirkung:[{art:'glaub',wert:-1},{art:'zusammenhalt',wert:-1}],folge:'Die anderen haben genau hingesehen.'}],auto:1},
   // Deadline-Day-Krimi (K20 §8, K20f, 25.11., popolupo, vorläufig): Folgekarte aus deadlineKrimi am letzten Fenstertag, ein Angebot über dem Marktwert, das nur heute gilt.
   {id:'deadlineKrimi',titel:'Krimi am letzten Transfertag',bereich:'K20',art:'info',stufe:'haeufig',nurKette:true,ausSpiel:true,ausloeser:'deadlineKrimi',sperrTage:60,immer:true,
-    texte:['Am letzten Tag des Fensters klingelt das Telefon: {verein} will {spieler} und bietet deutlich über dem Marktwert. Das Angebot gilt nur bis heute Abend.','Letzter Transfertag: {verein} meldet sich in letzter Minute und will {spieler} unbedingt. Bis Mitternacht musst du dich entscheiden.'],
+    texte:['Am letzten Tag des Fensters klingelt das Telefon: {verein:Nom} will {spieler} und bietet deutlich über dem Marktwert. Das Angebot gilt nur bis heute Abend.','Letzter Transfertag: {verein:Nom} meldet sich in letzter Minute und will {spieler} unbedingt. Bis Mitternacht musst du dich entscheiden.'],
     wirkung:[{art:'angebot',wert:1.25,heute:1}]},
   // Freier Nachmittag im Lager (K11 §12 Nr. 11, K11j, 25.11., popolupo, vorläufig): am 3. Lagertag eines Lagers ab 7 Tagen (seit Prüfung FP7), einmal je Lager, Folgekarte aus dem Tageslauf.
   {id:'lagerFreizeit',titel:'Freier Nachmittag im Lager',bereich:'K11',art:'entscheidung',gross:false,stufe:'haeufig',nurKette:true,ausSpiel:true,ausloeser:'lagerFreizeit',sperrTage:30,
@@ -326,11 +326,11 @@ const KARTEN=[
       {text:'Ruhe',wirkung:[],folge:'Die Spieler legen die Beine hoch. Nichts Besonderes passiert.'}],auto:2},
   // Manipulation in der 3. Liga (K30 §8.4, K30g, 23.11., popolupo): Weltereignis, Sperre wie beim Wettskandal und Punktabzug für den Verein. Werte vorläufig.
   {id:'manipulation3',titel:'Manipulation in der 3. Liga',bereich:'K30',art:'info',stufe:'selten',ausloeser:'manipulation3',sperrTage:3650,immer:true, /* immer gemeldet, auch über der Info-Grenze (Prüfung ER3) */
-    texte:['Ermittler decken auf: {spieler} von {verein} hat Spiele gegen Geld beeinflusst. Er ist für viele Monate gesperrt, {verein} bekommt 3 Punkte abgezogen.','Wettskandal in der 3. Liga: {spieler} hat für eine Wettmafia Spiele von {verein} verschoben. Das Sportgericht sperrt ihn und zieht {verein} 3 Punkte ab.'],
+    texte:['Ermittler decken auf: {spieler} von {verein} hat Spiele gegen Geld beeinflusst. Er ist für viele Monate gesperrt, {verein:nom} bekommt 3 Punkte abgezogen.','Wettskandal in der 3. Liga: {spieler} hat für eine Wettmafia Spiele von {verein} verschoben. Das Sportgericht sperrt ihn und zieht {verein:dat} 3 Punkte ab.'],
     wirkung:[{art:'wettsperre',wert:1},{art:'punktabzug',wert:3}]},
   // Jubiläum (K27 §8 Fan-Choreo, K25 §8 Retro-Trikot, K27d, 23.11., popolupo): Anlasskarte im Jubiläumsjahr, einmal je Jubiläum. Werte vorläufig.
   {id:'jubilaeum',titel:'Rundes Jubiläum',bereich:'K27',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.25,ausloeser:'jubilaeum',sperrTage:400,
-    texte:['{verein} feiert in diesem Jahr ein rundes Jubiläum. Die Ultras planen eine Choreo über die ganze Kurve und fragen, ob der Verein sich beteiligt.','Ein rundes Jubiläum steht an. Der Fanshop schlägt ein Retro-Trikot vor, die Kurve plant eine Choreo.'],
+    texte:['{verein:Nom} feiert in diesem Jahr ein rundes Jubiläum. Die Ultras planen eine Choreo über die ganze Kurve und fragen, ob der Verein sich beteiligt.','Ein rundes Jubiläum steht an. Der Fanshop schlägt ein Retro-Trikot vor, die Kurve plant eine Choreo.'],
     optionen:[{text:'Die Choreo bezahlen',wirkung:[{art:'geld',wert:-15000},{art:'fans',wert:3}],folge:'Die Kurve zeigt die Vereinsgeschichte in Bildern. Gänsehaut im ganzen Stadion.'},
       {text:'Ein Retro-Trikot herausbringen',wirkung:[{art:'geld',wert:-30000},{art:'merch',wert:0.25},{art:'fans',wert:1}],folge:'Das Trikot im Stil der Gründerjahre verkauft sich bestens.'},
       {text:'Im kleinen Rahmen feiern',wirkung:[{art:'fans',wert:1}],folge:'Ein Empfang im Vereinsheim, ein paar Reden, Kuchen.'}],auto:2},

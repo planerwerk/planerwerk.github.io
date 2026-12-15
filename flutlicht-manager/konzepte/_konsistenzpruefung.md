@@ -4947,4 +4947,33 @@ Ohne Befund blieben:
 | KD4 | Kleinigkeit (Test): Die Lizenzfälle der Seitenprüfung fielen still weg, wenn die Welt mit Lernstufen unter der B-Lizenz startet. Die Lage der Hinweise war nicht geprüft. | ✅ behoben: Die Sperre wird je Fall geprüft. Die Prüfung verlangt die Kurzform unter der Akte und in der Titelzeile des Angebots. |
 | KD5 | Kleinigkeit: „Prämien und Klauseln“ war im neuen `div.vt-knopf` nur noch so breit wie sein Text. | ✅ behoben: Der Knopf ist wieder so breit wie die Spalte, das Schloss steht daneben. |
 | KD6 | Kleinigkeit (Test): Die Kommentarprüfung las auch den Spielstand im Textfeld. Das letzte Fenster blieb zwischen zwei Prüfungen stehen. | ✅ behoben: ohne `textarea`. Das Fenster wird vor jeder Prüfung geleert, ein leeres Fenster wird gemeldet. |
+## KE. Prüfung von ed4e3a0 (Prüfung KD) und Durchsicht der Textvorlagen auf Fall und Zahl (popolupo, Prüf-Agent nur lesend)
+
+Teil 1 ohne Befund:
+- Die Schloss-Sätze lesen sich an allen 28 Stellen.
+- `.vt-knopf` stört die Vertragskarte im Kader nicht.
+- Der verschobene Testblock ist richtig.
+
+Teil 2: Die Durchsicht der Textvorlagen fand vor allem Vereinsnamen ohne Artikel. Das Spiel hat dafür `mitVerein` (bei/zu/von/mit, nom/akk/dat), viele Texte nutzten es aber nicht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KE1 | Mittel: In `daten/karten.js` stand `{verein}` roh in etwa 25 Texten: „Der Präsident von FC Schalke 04“, „Sein Mandant will FC Bayern München verlassen“, „Beim Testspiel in TSV Rheinau“. | ✅ behoben: Neue Funktion `platzhalter` (`js/hilfen.js`). „bei/von/zu/mit {verein}“ bekommt den Artikel von selbst, Objekte stehen als `{verein:akk}`/`{verein:dat}`, Satzanfänge als `{verein:Nom}`. `mitVerein` kennt zusätzlich „an“ (Akkusativ) und „am“ (Dativ). |
+| KE2 | Mittel: Dasselbe in `daten/presse.js` (Fragen, Antworten, Schlagzeilen, Interviews, Gerüchte): „Was hat Sie an FC Schalke 04 gereizt?“, „Respekt vor FC Bayern München?“, „X darf TSG Hoffenheim verlassen“. | ✅ behoben: `pkText` und `gerText` laufen über `platzhalter`, die Texte haben die Fälle. Schlagzeilen-Anfänge und „gegen {gegner}“ bleiben ohne Artikel (vorläufig: so schreibt das Spiel überall). |
+| KE3 | Mittel: „Angebot von FC Schalke 04, TSG Hoffenheim“ auf der Karte „Interesse anderer Vereine“. | ✅ behoben: „Angebote vom FC Schalke 04 und von der TSG Hoffenheim“. |
+| KE4 | Mittel: „Mit FC Schalke 04 einig über …“ (Spielerfenster) und „Einigung mit TSG Hoffenheim über …“. | ✅ behoben: „Mit dem FC …“, „mit der TSG …“. |
+| KE5 | Niedrig: Rekordtransfer „von FC Bayern München zu TSG Hoffenheim“, auch dauerhaft unter Statistik → Rekorde, „Trainer von …“. | ✅ behoben („vom … zur …“). Schon gespeicherte Rekorde behalten ihren alten Text. |
+| KE6 | Niedrig: „Auswärtsspiel in FC Bayern München“ in der Stadion-Szene. | ✅ behoben: „Auswärtsspiel beim …“. |
+| KE7 | Niedrig: „an“ + Name: „Verliehen an FC Schalke 04“, automatische Leihen und Verkäufe, Boni, Europapokal-Platz, Partner. | ✅ behoben: „an den …“/„an die …“. |
+| KE8 | Niedrig: Bonus-Meldungen „mit SpVgg Greuther Fürth aufgestiegen“, „Der Bonus von FC …“, „hat FC … verlassen“. | ✅ behoben. |
+| KE9 | Niedrig: Verein als Objekt ohne Artikel: Rücktritt, Pokalsensation, Scout, Treffen verraten, Trainer-Ablöse, Gönner. | ✅ behoben. |
+| KE10 | Niedrig: „Bauverzögerung: 10 VIP-Logen wird … fertig“. | ✅ behoben: „werden“ bei Zahlen ab 2. |
+| KE11 | Niedrig: „aus der Rücken- oder Leistenprobleme mehr geworden“. | ✅ behoben: „X fällt länger aus als gedacht (…, vorher: …)“. |
+| KE12 | Kleinigkeit: „Form der letzten 1 Ligaspiele“ (Vorlesetext). | ✅ behoben: „Form im letzten Ligaspiel“. |
+| KE13 | Kleinigkeit: „1 eigene Wappen geladen“. | ✅ behoben: „1 eigenes Wappen“. |
+| KE14 | Kleinigkeit: „1 Paraden“ in der Statistik. | ✅ behoben mit `nWort`. |
+| KE15 | Kleinigkeit: Kachel Trainerstab: „Bis dahin erledigt das der Trainerstab.“ | ✅ behoben: Dort heißt es „der Verein“. |
+| KE16 | Kleinigkeit: „Vergleich mit FC Schalke 04“ in der Spielvorschau. | ✅ behoben: „Vergleich mit dem …“. |
+
+Neue Prüfung in `tests/presse.js`: Sie setzt alle Karten-, Presse- und Gerüchtetexte mit vier schwierigen Namen ein (FC Schalke 04, TSG Hoffenheim, Würzburger Kickers, Hallescher FC). Gesucht wird nach Präposition oder Verb plus Name ohne Artikel und nach übrig gebliebenen Platzhaltern, dazu vier feste Proben.
 

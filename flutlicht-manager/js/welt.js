@@ -52,7 +52,7 @@ function stufeMitwachsen(sm,titelAlt){const M=REGELN.schwierigkeit.mitwachsend;i
   S.mitw.e=Math.round(e*100)/100;S.mitw.s=Math.round(s*100)/100;S.mitw.verlauf=[...(S.mitw.verlauf||[]),{s:sm.season,w:Math.round(w*10)/10,e:S.mitw.e,a:S.mitw.s}].slice(-12);
   // Partner nur für den Verein, mit dem die Durststrecke war (nach einem Jobwechsel am Saisonende nicht für den neuen, Hinweis aus Prüfung GH)
   const P=W.partner;if(S.mitw.s<=P.ab&&m===S.my&&(S.mitw.partner==null||S.season-S.mitw.partner>=P.abstand)){const t=myT(),x=Math.round(sponsorBasis(t)*P.spiele/1000)*1000;S.mitw.partner=S.season;money('Ereignisse',x);
-    news(`Ein Unternehmer aus der Region glaubt an ${t.name} und steigt als Partner ein: ${fmt(x)} für den Neuanfang.`,'good');}}
+    news(`Ein Unternehmer aus der Region glaubt ${mitVerein('an',t.name)} und steigt als Partner ein: ${fmt(x)} für den Neuanfang.`,'good');}}
 // TV-Gelder (K23 §5.1, K23c): Säulenmodell, Saisonbetrag je Verein einmal je Saison und Ligazusammensetzung berechnet (S.tvS), ohne Zufall, ausgezahlt je Ligaspiel.
 // Fünfjahreswertung: t.tvw = Punkte der letzten Saisons (jüngste zuerst, saison.js), t.tv0 = Startpunkte nach Liga und Ansehen für fehlende Saisons.
 function tvPunkteStart(){const off={};let n=0;LIGEN.forEach(lg=>{off[lg]=n;n+=lgIds(lg).length;});

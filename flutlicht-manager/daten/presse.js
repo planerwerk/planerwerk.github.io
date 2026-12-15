@@ -19,14 +19,14 @@ const PRESSE={
     floskel:{name:'Floskel',ton:'○'},humor:{name:'Humor',ton:'○'},ausraster:{name:'Ausraster',ton:'!'}},
   anlaesse:{
     antritt:{name:'Antrittspressekonferenz',fragen:[
-      {t:'Was hat Sie an {verein} gereizt?',o:['ankuendigung','angriffMedien','floskel']},
+      {t:'Was hat Sie {verein:am} gereizt?',o:['ankuendigung','angriffMedien','floskel']},
       {t:'Ihr Vorgänger ist hier gescheitert. Warum sollte es bei Ihnen anders laufen?',o:['ankuendigung','angriffMedien','humor']},
       {t:'Wie lautet Ihr Ziel für diese Saison?',o:['ankuendigung','provokation','floskel']},
       {t:'Kennen Sie die Mannschaft überhaupt schon?',o:['rueckendeckung','kritikTeam','humor']},
       {t:'Die Fans erwarten viel. Halten Sie dem Druck stand?',o:['ankuendigung','angriffMedien','humor']}]},
     auftakt:{name:'Pressekonferenz zum Saisonauftakt',fragen:[
       {t:'Wie gut ist die Mannschaft nach der Vorbereitung?',o:['rueckendeckung','kritikTeam','floskel']},
-      {t:'Viele sehen {verein} eher im Mittelfeld. Ärgert Sie das?',o:['ankuendigung','angriffMedien','humor']},
+      {t:'Viele sehen {verein:akk} eher im Mittelfeld. Ärgert Sie das?',o:['ankuendigung','angriffMedien','humor']},
       {t:'Zum Auftakt geht es gegen {gegner}. Was erwarten Sie?',o:['ankuendigung','provokation','floskel']},
       {t:'Wo sehen Sie noch Lücken im Kader?',o:['rueckendeckung','kritikTeam','floskel']},
       {t:'Was ist am Ende der Saison ein Erfolg?',o:['ankuendigung','angriffMedien','floskel']}]},
@@ -35,11 +35,11 @@ const PRESSE={
       {t:'Die Fans von {gegner} lachen schon über Ihre Abwehr. Was sagen Sie dazu?',o:['rueckendeckung','provokation','humor']},
       {t:'Wer gewinnt das Derby?',o:['ankuendigung','provokation','humor']},
       {t:'Ihre Mannschaft wirkte zuletzt nervös. Hält sie diesem Druck stand?',o:['rueckendeckung','kritikTeam','floskel']},
-      {t:'Haben Sie Respekt vor {gegner}?',o:['floskel','provokation','humor']}]},
+      {t:'Haben Sie Respekt vor {gegner:dat}?',o:['floskel','provokation','humor']}]},
     spitze:{name:'Pressekonferenz vor dem Spitzenspiel',fragen:[
       {t:'Erster gegen Verfolger, oder umgekehrt: Wie wichtig ist das Spiel gegen {gegner}?',o:['ankuendigung','provokation','floskel']},
-      {t:'Ist {verein} schon ein Titelkandidat?',o:['ankuendigung','angriffMedien','humor']},
-      {t:'Was macht {gegner} so stark?',o:['floskel','provokation','humor']},
+      {t:'Ist {verein:nom} schon ein Titelkandidat?',o:['ankuendigung','angriffMedien','humor']},
+      {t:'Was macht {gegner:akk} so stark?',o:['floskel','provokation','humor']},
       {t:'Können Ihre Spieler mit diesem Druck umgehen?',o:['rueckendeckung','kritikTeam','floskel']}]},
     pokal:{name:'Pressekonferenz vor dem Pokalspiel',fragen:[
       {t:'Wie weit soll es im Pokal noch gehen?',o:['ankuendigung','angriffMedien','floskel']},
@@ -68,7 +68,7 @@ const PRESSE={
       {t:'Welcher Spieler hat Sie am meisten überrascht?',o:['rueckendeckung','kritikTeam','floskel']},
       {t:'Wie lange hält diese Serie noch?',o:['ankuendigung','angriffMedien','floskel']}]},
     fuehrung:{name:'Pressekonferenz als Tabellenführer',fragen:[
-      {t:'{verein} steht ganz oben. Ist das schon mehr als eine Momentaufnahme?',o:['ankuendigung','angriffMedien','floskel']},
+      {t:'{verein:Nom} steht ganz oben. Ist das schon mehr als eine Momentaufnahme?',o:['ankuendigung','angriffMedien','floskel']},
       {t:'Die Konkurrenz sagt, Sie hatten bisher Glück. Was sagen Sie dazu?',o:['rueckendeckung','provokation','humor']},
       {t:'Reden Sie in der Kabine über die Tabelle?',o:['rueckendeckung','kritikTeam','humor']},
       {t:'Wollen Sie oben bleiben?',o:['ankuendigung','provokation','floskel']}]},
@@ -99,12 +99,12 @@ const PRESSE={
       {t:'Ist so ein Vorgehen fair?',o:['floskel','angriffMedien','humor']}]}},
   antworten:{
     rueckendeckung:['Ich stehe voll hinter meiner Mannschaft. Wer gegen sie schießt, schießt gegen mich.','Die Jungs geben jeden Tag alles. Das sehe ich im Training, und das zählt.','{spieler} hat mein volles Vertrauen. Punkt.'],
-    ankuendigung:['Wir spielen nicht, um zu verlieren. Wir holen die drei Punkte.','Merken Sie sich das Datum. Am Ende reden alle über {verein}.','Wir haben einen Plan, und der heißt: gewinnen.'],
+    ankuendigung:['Wir spielen nicht, um zu verlieren. Wir holen die drei Punkte.','Merken Sie sich das Datum. Am Ende reden alle über {verein:akk}.','Wir haben einen Plan, und der heißt: gewinnen.'],
     kritikTeam:['So reicht das nicht. Einige müssen sich fragen, ob sie verstanden haben, wo sie spielen.','Das war zu wenig. Zu wenig Laufbereitschaft, zu wenig Mut, zu wenig von allem.','Ich erwarte mehr. Von jedem Einzelnen.'],
     kritikSpieler:['{spieler} weiß selbst, dass das nicht gut war. Er muss liefern, sonst spielt ein anderer.','Ich habe mit {spieler} gesprochen. Deutlich.','{spieler} ist im Moment nicht bei hundert Prozent. Mehr sage ich dazu nicht.'],
     kritikSchiri:['Wenn so etwas gepfiffen wird, brauchen wir uns über Fußball nicht mehr zu unterhalten.','Der Schiedsrichter hatte heute einen schwarzen Tag, und wir zahlen dafür.','Ich habe die Szene zehnmal gesehen. Das war nie im Leben ein Foul.'],
     angriffMedien:['Sie schreiben doch sowieso, was Sie wollen. Dann brauchen Sie mich auch nicht zu fragen.','Diese Frage ist eine Frechheit. Haben Sie das Spiel überhaupt gesehen?','Ich lese das nicht mehr. Meine Spieler auch nicht.'],
-    provokation:['{gegner} redet viel. Wir lassen den Ball sprechen.','Vor {gegner} habe ich so viel Respekt wie vor dem Wetter von gestern.','Die sollen sich mal warm anziehen. Wir kommen.'],
+    provokation:['{gegner:Nom} redet viel. Wir lassen den Ball sprechen.','Vor {gegner:dat} habe ich so viel Respekt wie vor dem Wetter von gestern.','Die sollen sich mal warm anziehen. Wir kommen.'],
     floskel:['Wir schauen von Spiel zu Spiel.','Die Mannschaft ist intakt, wir arbeiten weiter und dann sehen wir.','Am Ende zählt nur das Ergebnis. Und das Ergebnis zählt am Ende.'],
     humor:['Ich würde ja antworten, aber mein Pressesprecher schaut so streng.','Wenn ich das wüsste, hätte ich einen besseren Job.','Fragen Sie mich das nächste Woche noch einmal. Dann weiß ich es auch.'],
     ausraster:['Jetzt hören Sie mir mal zu! Seit Wochen derselbe Unsinn! Ich stelle mich hier nicht mehr hin und lasse mir das gefallen!','Wissen Sie was? Schreiben Sie doch, was Sie wollen! Aber nicht über meine Mannschaft! Ende!','Das ist doch alles Theater hier! Theater! Ich gehe jetzt trainieren!']},
@@ -115,22 +115,22 @@ const PRESSE={
     kritikSpieler:{m:'boulevard',t:['{trainer} kritisiert {spieler} scharf','Trainer gegen {spieler}: Zoff bei {verein}']},
     kritikSchiri:{m:'boulevard',t:['{trainer} tobt über den Schiedsrichter','Schiri-Ärger bei {verein}']},
     angriffMedien:{m:'portal',t:['{trainer} legt sich mit der Presse an','{trainer} schimpft über die Reporter']},
-    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner}']},
+    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner:akk}']},
     floskel:{m:'fach',t:['Viel gesagt, nichts verraten: {trainer} bleibt vage','Pressekonferenz bei {verein}: die üblichen Sätze']},
     humor:{m:'tv',t:['Lacher bei {verein}: {trainer} in Plauderlaune','{trainer} nimmt es mit Humor']},
     ausraster:{m:'boulevard',t:['WUTREDE! {trainer} explodiert','Ausraster bei {verein}: {trainer} verlässt das Podium']},
-    delegiert:{m:'fach',t:['Ohne den Chef: Co-Trainer spricht für {verein}','{trainer} schickt den Co-Trainer']}},
+    delegiert:{m:'fach',t:['Ohne den Chef: Co-Trainer spricht für {verein:akk}','{trainer} schickt den Co-Trainer']}},
   // Medienprofile der Computer-Trainer (K29 §7, K29e). Sticheleien vor Topspielen: Platzhalter {verein} dein Verein. Frage dazu: {gtrainer} Trainer des Gegners, {zitat} seine Stichelei.
   // Antworten auf die Frage: gelassen (Humor), kontern (Provokation), ignorieren (Floskel).
   profile:{diplomatisch:{name:'diplomatisch',text:'lobt jeden Gegner und sagt wenig'},floskel:{name:'Floskelkönig',text:'redet viel und sagt nichts'},
     laut:{name:'Lautsprecher',text:'große Worte vor großen Spielen'},psycho:{name:'Psychospieler',text:'stichelt gezielt gegen deine Spieler'}},
   sticheleien:{
-    laut:['Wir fahren da hin, um zu gewinnen. Alles andere interessiert uns nicht.','Bei allem Respekt: {verein} ist für uns kein Maßstab.','Die sollen erst einmal zeigen, dass sie mit uns mithalten können.'],
-    psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man morgen sehen.','Wenn {verein} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
+    laut:['Wir fahren da hin, um zu gewinnen. Alles andere interessiert uns nicht.','Bei allem Respekt: {verein:Nom} ist für uns kein Maßstab.','Die sollen erst einmal zeigen, dass sie mit uns mithalten können.'],
+    psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man morgen sehen.','Wenn {verein:nom} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
   // Sticheleien unter Computer-Trainern (K29m, Prüfung FB8): ohne „morgen“ und ohne „hinfahren“, weil das Spiel bis zu 7 Tage entfernt ist und der Heimtrainer zuerst spricht
   kiSticheleien:{
-    laut:['Gegen {verein} wollen wir gewinnen, alles andere interessiert uns nicht.','Bei allem Respekt: {verein} ist für uns kein Maßstab.','{verein} soll erst einmal zeigen, dass sie mit uns mithalten können.'],
-    psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man im Spiel sehen.','Wenn {verein} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
+    laut:['Gegen {verein} wollen wir gewinnen, alles andere interessiert uns nicht.','Bei allem Respekt: {verein:Nom} ist für uns kein Maßstab.','{verein:Nom} soll erst einmal zeigen, dass sie mit uns mithalten können.'],
+    psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man im Spiel sehen.','Wenn {verein:nom} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
   // Computer-Trainer schimpfen über den Schiedsrichter (K09j): Platzhalter {schiri}, {spieler} (der Vom-Platz-Gestellte)
   kiSchiriKritik:['Der Platzverweis gegen {spieler} war ein Witz. {schiri} hat das Spiel entschieden.','Ich sage nichts zum Schiedsrichter, sonst werde ich gesperrt. Aber jeder hat gesehen, was da passiert ist.',
     '{schiri} war heute der beste Spieler des Gegners.','Mit zehn Mann gegen elf und den Schiedsrichter, das gewinnt man nicht.'],
@@ -152,12 +152,12 @@ const PRESSE={
   // Gerüchteküche (K29 §4.3, §5.5, U17b). Platzhalter: {verein} betroffener Verein, {klub} zweiter Verein, {spieler}, {coach} Trainer des betroffenen Vereins.
   // m: Medien, die so etwas bringen (das erste ist am wahrscheinlichsten).
   geruechte:{
-    verhandlung:{m:['fach','lokal','tv'],t:['{klub} verhandelt mit {verein} über {spieler}','Gespräche zwischen {klub} und {verein}: Es geht um {spieler}']},
-    liste:{m:['fach','portal'],t:['{verein} würde {spieler} abgeben','{spieler} darf {verein} verlassen']},
+    verhandlung:{m:['fach','lokal','tv'],t:['{klub} verhandelt mit {verein} über {spieler}','Gespräche zwischen {klub:dat} und {verein:dat}: Es geht um {spieler}']},
+    liste:{m:['fach','portal'],t:['{verein} würde {spieler} abgeben','{spieler} darf {verein:akk} verlassen']},
     unzufrieden:{m:['lokal','boulevard'],t:['{spieler} ist bei {verein} unzufrieden','Frust bei {spieler}: Er fühlt sich bei {verein} nicht mehr wohl']},
     interesse:{m:['boulevard','portal','tv'],t:['Mehrere Vereine wollen {spieler} von {verein}','Wettrennen um {spieler}: Gleich drei Klubs sind dran']},
     trainer:{m:['tv','boulevard','fach'],t:['{coach} wackelt bei {verein}','Bei {verein} wird es eng für {coach}']},
-    aerger:{m:['boulevard','portal'],t:['Ärger zwischen {verein} und {klub}','Eiszeit: {verein} und {klub} reden nicht mehr miteinander']},
+    aerger:{m:['boulevard','portal'],t:['Ärger zwischen {verein:dat} und {klub:dat}','Eiszeit: {verein:Nom} und {klub:nom} reden nicht mehr miteinander']},
     thema:{m:['boulevard','portal','lokal'],t:['{spieler} soll bei {klub} ein Thema sein','Bei {klub} fällt immer öfter der Name {spieler}']}, /* Klatsch (K17 §5.3, K17d) */
-    absprung:{m:['boulevard','portal'],t:['{spieler} vor dem Absprung bei {verein}','Insider: {spieler} hat {verein} schon abgeschrieben']},
+    absprung:{m:['boulevard','portal'],t:['{spieler} vor dem Absprung bei {verein}','Insider: {spieler} hat {verein:akk} schon abgeschrieben']},
     trainerAus:{m:['boulevard','portal'],t:['{coach} vor dem Aus bei {verein}','Erste Kandidaten für die Nachfolge von {coach} gehandelt']}}};

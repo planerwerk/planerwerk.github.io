@@ -124,5 +124,5 @@ function auslandAbwanderung(vereine){if(!S.ausland)return[];const A=RW.ausland.a
   out.forEach(({p,von,preis,v})=>{const t=S.teams[von];if(von===S.my){money('Transfers',preis);vertragEnde(p);}else t.cash+=preis;
     kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);insAusland(p,v.id);statTransfer(p,preis,von,v.id);
     {const weg=new Set();kernKuerzen(v,avKader(v.id),weg);if(weg.size){S.ausland.pl=S.ausland.pl.filter(q=>!weg.has(q.id));weg.forEach(id=>PIX.delete(id));}} // Kern des Käufers auf Plan
-    news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} ${mitVerein('von',t.name)} ${mitVerein('zu',v.name)} (${gruppenName(avGruppe(v))}).`,'tr');if(von===S.my)stabMeldung(`Der Verein hat ${p.n} für ${fmt(preis)} an ${v.name} verkauft.`);});
+    news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} ${mitVerein('von',t.name)} ${mitVerein('zu',v.name)} (${gruppenName(avGruppe(v))}).`,'tr');if(von===S.my)stabMeldung(`Der Verein hat ${p.n} für ${fmt(preis)} ${mitVerein('an',v.name)} verkauft.`);});
   return out;}

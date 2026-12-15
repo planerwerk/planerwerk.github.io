@@ -424,6 +424,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KE: Vereinsnamen mit Artikel, Einzahl und Mehrzahl (15.12.):**
+    - Ereigniskarten, Pressekonferenzen, Schlagzeilen, Gerüchte und etwa 30 Meldungen setzen Vereinsnamen jetzt mit Artikel ein, zum Beispiel „vom FC Schalke 04“, „bei der TSG Hoffenheim“, „den Halleschen FC“.
+    - Dazu einige Zählfehler („1 Paraden“, „1 eigene Wappen“, „10 VIP-Logen wird“).
+    - Fuzz fz12 bis 2030 (Leverkusen, Köln, Fürth, Havelse) ohne Fehler.
+    - Die Läufe dauerten zuletzt etwa 60 % länger. Ein Vergleich mit dem alten Stand 5472b12 unter gleicher Last (574 s gegen 585 s) zeigt: Das liegt an der Maschine, nicht am Code.
+    - Grün (`testreihe.pl`):
+      - Node-Tests `karten` (74), `geruechte`, `transfers`, `statistik`, `stadion`, `medizin`, `leihe`, `spielwelt-karten`, `ansichten-rauch`.
+      - `presse` 21 grün, darunter die neue Prüfung. Rot bleibt nur „Medienklima“, der bekannte Mehr-Welten-Fehlalarm der Hülle, auch auf dem alten Stand.
+      - Seitenmodule `texte`, `spielerfenster`, `verhandlung`.
+    - Gegenprobe auf einer Kopie von ed4e3a0 mit dem neuen Test: `presse` bricht ab (`platzhalter` fehlt).
+    - Außerdem setzte ein Lauf in Edge alle 135 Texte mit fünf schwierigen Namen ein, ohne Auffälligkeiten.
   - **Prüfung KD: Nacharbeit zu KC (15.12.):**
     - Schlösser und gesperrte Kacheln sagen „frei ab der …“ statt „kommt mit der …“. Das passt auch zu Namen in der Mehrzahl, etwa „Transfers“.
     - Die Weiterverkaufsbeteiligung geht an den abgebenden Verein.

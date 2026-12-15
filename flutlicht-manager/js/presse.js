@@ -4,7 +4,7 @@
 // S.pk = offene Pressekonferenz {id, art, tag, s, gegner, pid, serie, i, fragen: [{t, o, sp, j}], antw: [{art, txt}]}. Chronik in S.stat.chronik (K34).
 // Zufall: Anlass und Fragen im Strom 'presse', deine Antworten im Grundstrom (deine Handlung).
 function presseS(){return S.presse||(S.presse={klima:RPK.klimaStart,n:{},letzte:-99,sperre:{},arten:[],aus:{},aussagen:[]});}
-const pkText=(s,c)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>c[k]!=null?c[k]:m);
+const pkText=(s,c)=>platzhalter(s,c); /* Vereinsnamen mit Artikel (Prüfung KE2) */
 const pkOffen=s=>/\{\w+\}/.test(s);
 function pkKontext(pk){const t=myT(),p=pk.pid!=null?PIX.get(pk.pid):null;return{verein:t.name,gegner:pk.gegner!=null?tn(pk.gegner):null,spieler:p?p.n:null,platz:rank(t.lg,S.my),serie:pk.serie!=null?pk.serie:null,trainer:S.mgr||'Der Trainer',liga:ligaName(t.lg),medium:pk.medium&&PRESSE.medien[pk.medium]?PRESSE.medien[pk.medium].name:null,
   gtrainer:pk.gegner!=null?trainerName(pk.gegner):null,zitat:pk.zitat?pkText(pk.zitat,{verein:t.name}):null};} /* gtrainer, zitat: Stichelei (K29e) */

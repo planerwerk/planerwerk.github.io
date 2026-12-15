@@ -174,7 +174,7 @@ function kiLeihKandidat(t,n,senk,plan,z){if(!n.g||!RCV.leihe.gruende.includes(n.
 function kiLeihe(p,b){const von=p.team;kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);
   p.leihe={von,anteil:b.id===S.my?1:zahlBereit(p,b.id),rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};p.team=b.id;p.list=0;p.ask=0;neuzugang(p,b.id);
   if(b.id===S.my){kabineInit(p);rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende ${mitVerein('von',tn(von))} ausgeliehen.`);}
-  else if(von===S.my){rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende an ${b.name} verliehen.`);}}
+  else if(von===S.my){rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende ${mitVerein('an',b.name)} verliehen.`);}}
 
 // ---------- Vorstand und Trainerwechsel (K28 §7, K31 §5.5, §5.10, U11d2) ----------
 // Präsident jedes Vereins (praesident) und die Formel des Vertrauens (vertrauenZiel) stehen seit U12a in js/vorstand.js, für dich und die Computer-Vereine.

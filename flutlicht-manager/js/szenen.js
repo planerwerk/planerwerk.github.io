@@ -107,7 +107,7 @@ function szeneAnpfiff(G,danach){if(!G||!S||(G.o&&G.o.test))return false;
   try{if(typeof jingle==='function'&&typeof ersterPflichttag==='function'&&S.tag===ersterPflichttag(S.my))jingle('saisonstart');}catch(e){} /* erstes Pflichtspiel der Saison (Klang-Paket) */
   const sa=szeneSpielArt({h:G.hid,a:G.aid}),wt=szeneWetter(),heim=G.hid===S.my&&!(G.o&&G.o.neutral);if(!(sa.derby||(heim&&(wt===2||wt===4))||(sa.wettbewerb&&!heim)))return false; /* nur besondere Spiele (W5g3): Derby, Flutlicht oder Schnee daheim, Auswärtsfahrt im Pokal oder Europapokal */
   const w=szeneWetter(),st=!(G.o&&G.o.neutral)?stadionSzene(G.hid,w):null; /* Paket 5: Stadion mit Wahrzeichen, daheim das eigene, auswärts das des Gegners */
-  if(st&&szeneZeigen(st[0],{pre:st[1],text:G.hid===S.my?'Heimspiel':`Auswärtsspiel in ${tn(G.hid)}`,danach,spiel:1}))return true;
+  if(st&&szeneZeigen(st[0],{pre:st[1],text:G.hid===S.my?'Heimspiel':`Auswärtsspiel ${mitVerein('bei',tn(G.hid))}`,danach,spiel:1}))return true;
   if(G.hid!==S.my||(G.o&&G.o.neutral)){const b=SZENEN.v.szene5_bus&&hash32(['bus',S.seed,S.tag].join('|'))%2?'szene5_bus':'szene_mannschaftsbus';return szeneZeigen(b,{text:G.hid===S.my?'Anpfiff':'Auswärtsspiel',danach,spiel:1});}
   /* Flutlicht: Stadion bei Nacht, Schnee: Stadion im Winter (passt dann zu Tor und Abpfiff) */
   return szeneZeigen(w===2?'szene_stadion_nacht':w===4?'szene_stadion_winter':w===1?'szene_stadion_tag':'szene_fans_choreo',{text:'Heimspiel',danach,spiel:1});} /* Regen, Dämmerung: Choreo im passenden Wetter (Prüfung IE4) */

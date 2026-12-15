@@ -48,7 +48,7 @@ function insolvenzPruefen(){const t=myT(),L=lzpS(),I=RFP.insolvenz;if(L.unter!=n
   const s=insolvenzSaison(t);L.ins=s;t.fins=s;t.fu=0;
   /* Schwierigkeit (K43, 26.11., vorläufig): Auf Leicht zahlt ein Gönner die Schulden, kein Punktabzug, kleinerer Vertrauensverlust */
   if(stufe().goenner){S.trust=clamp(S.trust+(stufe().goennerVertrauen||0),0,100);money('Schuldenschnitt',-t.cash);
-    news(`Ein Gönner rettet ${t.name}: Er übernimmt die Schulden, bevor es zur Insolvenz kommt. Kein Punktabzug, aber der Vorstand erwartet, dass das nicht wieder vorkommt.`,'bad');return;}
+    news(`Ein Gönner rettet ${mitVerein('akk',t.name)}: Er übernimmt die Schulden, bevor es zur Insolvenz kommt. Kein Punktabzug, aber der Vorstand erwartet, dass das nicht wieder vorkommt.`,'bad');return;}
   const A=S.abzug||(S.abzug={}),a=A[s]||(A[s]={});a[S.my]=(a[S.my]||0)+I.punkte;S.trust=clamp(S.trust+I.vertrauen,0,100);money('Schuldenschnitt',-t.cash);
   news(`Pleite: ${t.name} kann seine Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf, der Kredit bleibt. Der Vorstand ist entsetzt.`,'bad');}
 // Saison des Punktabzugs: die laufende, nach dem letzten Spieltag der eigenen Liga die nächste (ER1, ES1)

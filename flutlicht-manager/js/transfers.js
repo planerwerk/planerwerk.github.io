@@ -159,7 +159,7 @@ function interesseStufe(p){const I=RTR.interesse,B=bedarfAndere(p),lu=B.l.filter
 function interesseKarte(p){if(p.team!==S.my||p.leihe||p.wech)return'';const s=interesseStufe(p),[k,wort,satz]=INTERESSE[s],heute=absTag(S.tag);
   const sn=(gerS().l||[]).filter(g=>g.pid===p.id&&heute-g.tag<=RTR.interesse.tage).slice(-RTR.interesse.schnipsel).reverse();
   const ang=S.offers.filter(o=>o.pid===p.id).map(o=>o.tid>=AV0?(avVon(o.tid)||{}).name:S.teams[o.tid]&&S.teams[o.tid].name).filter(Boolean); /* wer ein Angebot abgegeben hat, ist bekannt (Test 5 N145) */
-  return`<div class="card band g-medien"><h3>Interesse anderer Vereine</h3>${ang.length?`<p class="ib-ang">Angebot von ${ang.map(esc).join(', ')}</p>`:''}<div class="ib" title="${esc(satz)}" aria-label="${esc(wort)}: ${esc(satz)}">${[1,2,3].map(i=>`<span class="ib-f${i<=s?' an':''}" aria-hidden="true"></span>`).join('')}<b class="ib-${k}">${esc(wort)}</b></div>
+  return`<div class="card band g-medien"><h3>Interesse anderer Vereine</h3>${ang.length?`<p class="ib-ang">${ang.length>1?'Angebote':'Angebot'} ${esc((l=>l.length>1?l.slice(0,-1).join(', ')+' und '+l[l.length-1]:l[0])(ang.map(n=>mitVerein('von',n))))}</p>`:''}<div class="ib" title="${esc(satz)}" aria-label="${esc(wort)}: ${esc(satz)}">${[1,2,3].map(i=>`<span class="ib-f${i<=s?' an':''}" aria-hidden="true"></span>`).join('')}<b class="ib-${k}">${esc(wort)}</b></div>
     ${sn.map(g=>`<p class="ib-zeitung"><span class="dim">${esc(PRESSE.medien[g.m]?PRESSE.medien[g.m].name:'Zeitung')}:</span> „${esc(g.text)}“</p>`).join('')}</div>`;}
 function bedarfAndereText(p){if(p.team!==S.my||p.leihe||p.wech)return'';const B=bedarfAndere(p),zeig=B.l.slice(0,RTR.bedarfAnzeige.max);
   return`<div class="card"><h3>Bedarf anderer Vereine</h3>${B.l.length?`<p>${zeig.map(x=>esc(x.t.name)+(x.luecke?' (Lücke, zahlt mehr)':'')).join(', ')}${B.l.length>zeig.length?` und ${B.l.length-zeig.length} weitere`:''}.</p>`:'<p>Kein deutscher Verein braucht im Moment einen Spieler wie ihn und kann ihn bezahlen.</p>'}${B.aus?`<p class="dim">Dazu ${B.aus} Vereine im Ausland, die ihn bezahlen könnten.</p>`:''}<p class="dim">Gerechnet mit ${p.list&&p.ask?'deiner Forderung':'dem Marktwert'} (${fmt(B.preis)}). Deutsche Vereine bieten nur mit Bedarf, Auslandsvereine nach Stärke und Budget. Führt der Trainerstab die Transfers, kommen keine Angebote an dich.</p></div>`;}
@@ -237,15 +237,15 @@ function bonusAusFormular(fee,aus){const d=typeof document!=='undefined'?documen
 // Bei dir: im Kader, in der Zweiten (Amateurkader oder, bei Hoffenheim und Stuttgart, die simulierte Zweite in der 3. Liga mit p.zwP, Prüfung FI1) oder von dir verliehen
 const bonusBeiDir=p=>{if(!p)return false;const z=zweiteSim();return p.team===S.my||istZweite(p)||(!!p.zwP&&!!z&&p.team===z.id)||(!!p.leihe&&p.leihe.von===S.my);};
 function bonusVereinbaren(p,tid,x){if(!x||!(x.b>0))return;(S.boni=S.boni||[]).push({pid:p.id,tid,art:x.art,b:x.b,s0:S.season,lg0:myT().lg,my:S.my,st:vereinsSpiele(p,S.my)});
-  news(`Bonus vereinbart: ${fmt(x.b)} an ${tn(tid)}, fällig ${RTR.boni.arten[x.art].name} (binnen ${RTR.boni.saisons} Saisons).`,'');}
+  news(`Bonus vereinbart: ${fmt(x.b)} ${mitVerein('an',tn(tid))}, fällig ${RTR.boni.arten[x.art].name} (binnen ${RTR.boni.saisons} Saisons).`,'');}
 const bonusText=x=>`${fmt(x.b)} ${RTR.boni.arten[x.art].name}`;
 function boniWoche(){const l=S.boni;if(!l||!l.length)return;const B=RTR.boni,t=myT();
   S.boni=l.filter(x=>{if(!x||x.my!==S.my)return false;const p=PIX.get(x.pid),n=p?p.n:'einen früheren Spieler',da=bonusBeiDir(p),unterwegs=!!p&&!!p.wech&&p.wech.nach===S.my;
     if(da){if(x.st==null)x.st=vereinsSpiele(p,S.my); /* Einträge vor FH2 */
       const ok=x.art==='spiele'?vereinsSpiele(p,S.my)-x.st>=B.arten.spiele.n:x.art==='aufstieg'?t.lg<x.lg0:false;
-      if(ok){money('Transfers: Boni',-x.b);const v=S.teams[x.tid];if(v)v.cash+=x.b;news(`Bonus fällig: ${p.n} ${B.arten[x.art].erfuellt}. ${fmt(x.b)} gehen an ${tn(x.tid)}.`,'');return false;}}
-    if(S.season-x.s0>=B.saisons){news(`Der Bonus für ${n} an ${tn(x.tid)} ist verfallen, die Bedingung trat nicht ein.`,'');return false;}
-    if(!da&&!unterwegs){if(p)news(`${p.n} hat deinen Verein verlassen, der Bonus an ${tn(x.tid)} entfällt.`,'');return false;}
+      if(ok){money('Transfers: Boni',-x.b);const v=S.teams[x.tid];if(v)v.cash+=x.b;news(`Bonus fällig: ${p.n} ${B.arten[x.art].erfuellt}. ${fmt(x.b)} gehen ${mitVerein('an',tn(x.tid))}.`,'');return false;}}
+    if(S.season-x.s0>=B.saisons){news(`Der Bonus für ${n} ${mitVerein('an',tn(x.tid))} ist verfallen, die Bedingung trat nicht ein.`,'');return false;}
+    if(!da&&!unterwegs){if(p)news(`${p.n} hat deinen Verein verlassen, der Bonus ${mitVerein('an',tn(x.tid))} entfällt.`,'');return false;}
     return true;});}
 // ---------- Boni in Angeboten der Computer-Vereine für deine Spieler (K19 §5.2, K19k) ----------
 // Ein deutscher Computer-Verein legt mit boni.ki.chance (fest aus dem Seed, ohne R()) ki.anteil seines Gebots als Bonus an: g.bo = {art, b}. Die feste Ablöse und sein
@@ -281,9 +281,9 @@ function boniEinWoche(){const l=S.boniEin;if(!l||!l.length)return;const B=RTR.bo
   S.boniEin=l.filter(x=>{if(!x||x.my!==S.my)return false;const p=PIX.get(x.pid),t=S.teams[x.tid],wer=tn(x.tid),n=p?p.n:'einen früheren Spieler';
     const da=!!p&&!!t&&(p.team===x.tid||(!!p.leihe&&p.leihe.von===x.tid)),unterwegs=!!p&&!!p.wech&&p.wech.nach===x.tid;
     if(da){const ok=x.art==='spiele'?vereinsSpiele(p,x.tid)-x.st>=B.arten.spiele.n:x.art==='aufstieg'?t.lg<x.lg0:false;
-      if(ok){t.cash-=x.b;money('Transfers: Boni',x.b);news(`Bonus fällig: ${p.n} ${x.art==='spiele'?`hat ${B.arten.spiele.n} Pflichtspiele für ${wer} bestritten`:`ist mit ${wer} aufgestiegen`}. ${wer} zahlt dir ${fmt(x.b)}.`,'good');return false;}}
-    if(S.season-x.s0>=B.saisons){news(`Der Bonus von ${wer} für ${n} ist verfallen, die Bedingung trat nicht ein.`,'');return false;}
-    if(!da&&!unterwegs){if(p)news(`${p.n} hat ${wer} verlassen, dein Bonus entfällt.`,'');return false;}
+      if(ok){t.cash-=x.b;money('Transfers: Boni',x.b);news(`Bonus fällig: ${p.n} ${x.art==='spiele'?`hat ${B.arten.spiele.n} Pflichtspiele für ${wer} bestritten`:`ist ${mitVerein('mit',wer)} aufgestiegen`}. ${mitVerein('Nom',wer)} zahlt dir ${fmt(x.b)}.`,'good');return false;}}
+    if(S.season-x.s0>=B.saisons){news(`Der Bonus ${mitVerein('von',wer)} für ${n} ist verfallen, die Bedingung trat nicht ein.`,'');return false;}
+    if(!da&&!unterwegs){if(p)news(`${p.n} hat ${mitVerein('akk',wer)} verlassen, dein Bonus entfällt.`,'');return false;}
     return true;});}
 // Betrag für das Ablösefeld in Mio €, auf 0,01 aufgerundet (Prüfung FH6: abgerundet lag der Vorschlag knapp unter der Forderung)
 const mioAuf=x=>(Math.ceil(Math.round(x)/1e4)/100).toFixed(2);

@@ -210,4 +210,13 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   p.wech={nach:S.my};S.news=[];F.fremdeInterviewsWoche();const vereinbart=S.news.length===0;delete p.wech;I.chance=ch;
   pruef(nullC&&ohne&&mit&&still&&ganz&&vereinbart,'Interviews anderer Vereine: Meldung über den Spieler mit Wechselwunsch, nie dein Verein, nicht nach vereinbartem Wechsel, ohne Zufall',`Chance 0 ${nullC}, ohne Kandidat ${ohne}, Meldung „${m||'keine'}“, unberührt ${still}/${ganz}, vereinbart ${vereinbart}`);}
 
+// Vereinsnamen in Texten (Prüfung KE1, KE2): Karten, Presse und Gerüchte setzen Vereine mit Artikel ein („vom FC …“, „bei der TSG …“, „den FC …“)
+{const {W,F}=welt(),namen=['FC Schalke 04','TSG Hoffenheim','Würzburger Kickers','Hallescher FC'],texte=[];
+  const sammle=o=>{if(typeof o==='string'){if(/\{(verein|gegner|klub)/.test(o))texte.push(o);}else if(o&&typeof o==='object')Object.values(o).forEach(sammle);};sammle(W.ev('KARTEN'));sammle(W.ev('PRESSE'));
+  const schlecht=/\b(von|bei|zu|mit|an|aus|in|über|vor|zwischen|hat|sehen|macht|provoziert|verlassen|zieht)\s+(FC|TSG|Hallescher|Würzburger)\b|\{(verein|gegner|klub)[:}]/,falsch=[];
+  for(const nm of namen)for(const s of texte){const x=F.platzhalter(s,{verein:nm,gegner:nm,klub:nm});if(schlecht.test(x))falsch.push(x.slice(0,90));}
+  const proben=[F.platzhalter('Der Präsident von {verein} ruft an.',{verein:'FC Schalke 04'}),F.platzhalter('{spieler} darf {verein:akk} verlassen',{spieler:'X',verein:'TSG Hoffenheim'}),F.platzhalter('Was hat Sie {verein:am} gereizt?',{verein:'Hallescher FC'}),F.platzhalter('{klub} verhandelt mit {verein}',{klub:'',verein:'Borussia Dortmund'})];
+  const soll=['Der Präsident vom FC Schalke 04 ruft an.','X darf die TSG Hoffenheim verlassen','Was hat Sie am Halleschen FC gereizt?',' verhandelt mit Borussia Dortmund'];
+  pruef(texte.length>50&&!falsch.length&&proben.every((x,i)=>x===soll[i]),'Vereinsnamen in Karten, Presse und Gerüchten mit Artikel',`${texte.length} Texte, ${falsch.length} falsch${falsch.length?': '+falsch.slice(0,3).join(' | '):''}${proben.every((x,i)=>x===soll[i])?'':', Proben: '+proben.join(' | ')}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;
