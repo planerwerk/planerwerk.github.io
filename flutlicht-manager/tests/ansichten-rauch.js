@@ -9,7 +9,7 @@ if(CI)process.on('uncaughtException',e=>{console.log(`::error title=Rauchtest Ob
 const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was}: ${text}`);if(CI)console.log(`::error title=Rauchtest Oberfläche::${was}: ${String(text).replace(/[\r\n]+/g,' ').slice(0,300)}`);};
 function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
     if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);
-    {const k=/[^\n]{0,40}\/\*[^\n]{0,60}/.exec(ohne.replace(/<(style|script)[^]*?<\/\1>/g,'').replace(/<[^>]*>/g,' ')); /* nur der sichtbare Text, ohne Tags und Attribute (accept="image/*") */if(k)melde(was,`Code-Kommentar als Text im HTML (steht in einer Vorlage statt im Code): …${k[0].replace(/\s+/g,' ')}…`);} /* Prüfung KC */
+    {const k=/[^\n]{0,40}\/\*[^\n]{0,60}/.exec(ohne.replace(/<(style|script|textarea)[^]*?<\/\1>/g,'').replace(/<[^>]*>/g,' ')); /* ohne den Spielstand als Text (Prüfung KD6) */ /* nur der sichtbare Text, ohne Tags und Attribute (accept="image/*") */if(k)melde(was,`Code-Kommentar als Text im HTML (steht in einer Vorlage statt im Code): …${k[0].replace(/\s+/g,' ')}…`);} /* Prüfung KC */
     // Kästen sauber geöffnet und geschlossen (der Browser repariert das still, das Layout verrutscht dann): div, section, table, tr, button, svg, g
     for(const tag of ['div','section','table','tr','button','svg','g']){const auf=(ohne.match(new RegExp(`<${tag}[\\s>]`,'g'))||[]).length,zu=(ohne.match(new RegExp(`</${tag}>`,'g'))||[]).length;
       if(auf!==zu)melde(was,`<${tag}> ${auf}× geöffnet, ${zu}× geschlossen`);}}
@@ -25,7 +25,7 @@ function rundgang(name,{W,F,ov}){
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));
   pruefe(`${name}: Büro als Szene`,()=>F.bueroSzene());pruefe(`${name}: Trainerkarte`,()=>F.trainerKarte());
-  for(const [wer,det] of [['fremder Spieler',0],['fremder Spieler, Prämien offen',1],['vereinsloser Spieler',0],['eigener Spieler',0]])pruefe(`${name}: Spielerfenster, ${wer}`,()=>{const id=W.ev(wer.startsWith('fremd')?'(S.pl.find(p=>p.team>=0&&p.team!==S.my&&!p.wech&&!p.leihe&&!stammGeschuetzt(p)&&!istAusland(p))||{}).id':wer.startsWith('verein')?'(S.pl.find(p=>p.team<0)||{}).id':'(S.pl.find(p=>p.team===S.my)||{}).id');if(id==null)return '';W.ev(`VT_DETAIL=${det}`);try{F.openP(id);const h=ov();if(wer.startsWith('fremd')&&W.ev("frei('transfers')")&&!/pk-angebot/.test(h))melde(`${name}: Spielerfenster, ${wer}`,'kein Angebot im Fenster');return h;}finally{W.ev('VT_DETAIL=0');}}); /* mit Lernstufen auch gesperrte Prämien (Prüfung KC) */
+  for(const [wer,det] of [['fremder Spieler',0],['fremder Spieler, Prämien offen',1],['vereinsloser Spieler',0],['eigener Spieler',0]])pruefe(`${name}: Spielerfenster, ${wer}`,()=>{const id=W.ev(wer.startsWith('fremd')?'(S.pl.find(p=>p.team>=0&&p.team!==S.my&&!p.wech&&!p.leihe&&!stammGeschuetzt(p)&&!istAusland(p))||{}).id':wer.startsWith('verein')?'(S.pl.find(p=>p.team<0)||{}).id':'(S.pl.find(p=>p.team===S.my)||{}).id');if(id==null)return '';W.ev(`VT_DETAIL=${det}`);try{F.ov('');F.openP(id);const h=ov();if(!h)melde(`${name}: Spielerfenster, ${wer}`,'Fenster leer');if(wer.startsWith('fremd')&&W.ev("frei('transfers')")&&!/pk-angebot/.test(h))melde(`${name}: Spielerfenster, ${wer}`,'kein Angebot im Fenster');return h;}finally{W.ev('VT_DETAIL=0');}}); /* mit Lernstufen auch gesperrte Prämien (Prüfung KC) */
   pruefe(`${name}: Spielstand`,()=>{F.menu();return ov();});pruefe(`${name}: Einstellungen`,()=>{F.menu('einst');return ov();});
   for(const k of W.ev('kwKacheln()'))pruefe(`${name}: Kachel ${k.id}`,()=>{F.kachelOeffnen(k.id);const tab=W.ev('TAB');if(!W.ev('V')[tab])throw new Error('führt zu unbekannter Ansicht '+tab);return W.ev(`V['${tab}']()`);});
   W.ev("TAB='buero'");}
@@ -75,6 +75,14 @@ const b=welt(true);tage(b,10);rundgang('Mit Lernstufen',b);
 // Schlösser: Mit Lernstufen am Anfang sind Transfers, Trainerstab und Nachwuchs gesperrt, Kader und Tabelle nie. Training ist seit Test 5 (N153) ab der ersten Stufe offen (Trainingsvorlage).
 {const {W}=b,K=W.ev('kwKacheln()'),zu=id=>W.ev('kwSperre')(K.find(k=>k.id===id));
   const soll={training:0,transfers:2,stab:3,nachwuchs:3,kader:0,tabelle:0};for(const [id,ab] of Object.entries(soll)){n++;if(zu(id)!==ab)melde('Schloss '+id,`erwartet ${ab}, ist ${zu(id)}`);}}
+{const c=welt(true),{W,F}=c,was='B-Lizenz mit Automatik: Spielerfenster'; /* die Kurzform des Automatik-Hinweises, „Ausleihen“ unter der Akte und das Schloss an den Prämien (Prüfung KD3; am Ende, weil sich die Welten in der Edge-Hülle den Zustand teilen) */
+  W.ev('S.lizenz.stufe=3;S.lizenz.auto.transfers=1;S.lizenz.auto.leihe=1');
+  pruefe(`${was} zum Ausleihen`,()=>{const id=W.ev("(S.pl.find(p=>p.team>=0&&p.team<S.teams.length&&p.team!==S.my&&!p.wech&&!p.leihe&&!stammGeschuetzt(p)&&!istAusland(p)&&leiheKarte(p).includes('<h3>Ausleihen</h3>'))||{}).id");
+    if(id==null){melde(was,'kein fremder Spieler zum Ausleihen');return '';}F.ov('');F.openP(id);const h=c.ov();
+    if(!/class="card pk-angebot"><h3>[^<]*<\/h3><p class="lz lz-kurz">/.test(h))melde(was,'Transfer-Automatik nicht kurz in der Titelzeile des Angebots');
+    if(!/class="pk-ausleihen">(?:(?!<\/div><\/div>)[^])*lz-kurz/.test(h))melde(was,'„Ausleihen“ unter der Akte ohne kurzen Automatik-Hinweis');
+    if(!/class="vt-knopf">(?:(?!<\/div>)[^])*lz-schloss[^>]*A-Lizenz/.test(h))melde(was,'gesperrte Prämien ohne Schloss mit „A-Lizenz“');
+    if(/kommt mit der/.test(h))melde(was,'Schloss-Satz mit „kommt mit der“ (Mehrzahl, Prüfung KD1)');return h;});}
 console.log(`\n${n} Prüfungen, PROBLEME (${probleme.length})\n${probleme.join('\n')||'keine'}`);
 if(CI)console.log(`::notice title=Rauchtest Oberfläche::${n} Prüfungen, ${probleme.length} Probleme`); // Zusammenfassung immer als Anmerkung, damit man sieht, dass er gelaufen ist
 process.exit(probleme.length?1:0);

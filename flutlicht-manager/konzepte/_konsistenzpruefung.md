@@ -4928,4 +4928,23 @@ Ohne Befund blieben:
 | KC3 | Niedrig: Stände von f562d4a können eine leere Sommerwahl `{}` enthalten. Die Vorbereitung hält den Punkt dann für erledigt. | ✅ behoben: `auftaktUmstellen` (beim Laden) löscht eine leere Sommerwahl. Neue Prüfung in `tests/sommer.js`, auch dass eine gewählte Sommerwahl bleibt. |
 | KC4 | Kleinigkeit (Test): Die Prüfung KB1 hatte nur eine Leihe zwischen zwei Computer-Vereinen. | ✅ behoben: auch ein von dir verliehener Spieler, mit „Im Winterfenster zurückholen“ in der Handlung. |
 | KC5 | Kleinigkeit (Test): Liegt die Testwelt im Januar, fällt der erste geschlossene Tag in die Vorvertragszeit. Die Prüfung KA1 hätte dann den Vorvertrag als Fehler gemeldet. | ✅ behoben: Die Prüfung erwartet dann den Vorvertrag. |
+## KD. Prüfung von c436641 (Prüfung KC) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- `lvI` ist bei jedem Aufruf da, auch in der Node-Hülle (`tests/sim.js` lädt `js/live.js`).
+- Es gibt keinen anderen Einstieg ohne `live.js`.
+- Kein Text wird doppelt maskiert.
+- Das `.replace` in `fenster.js` trifft immer und enthält kein `$`.
+- `.pk-angebot` gibt es nur einmal. Nur Titel, ⓘ und Automatik-Hinweis teilen sich die erste Zeile.
+- Kein Test, Rundgang und Hilfetext hängt an den alten Sätzen.
+- Alle drei Ladewege rufen `auftaktUmstellen` auf.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KD1 | Niedrig: Der neue Schloss-Satz an den Prämien lautete „Prämien und Klauseln in Verträgen kommt mit der A-Lizenz.“ (Mehrzahl mit „kommt“). | ✅ behoben: „…: frei ab der A-Lizenz.“, ohne Verb, für alle Schlösser ohne Automatik. Derselbe Satzbau stand an den Kacheln: „Transfers kommt mit der C-Lizenz“, ebenso bei jeder gesperrten Kachel mit einem Namen in der Mehrzahl (Finanzen, Sponsoren …). Meldung und Beschriftung sagen jetzt „Transfers: frei ab der C-Lizenz“. |
+| KD2 | Niedrig: „der Verein“ meinte in einer Karte zwei Vereine: „Automatik · Macht der Verein“ (dein Verein) und „15 % für den Verein“ (der Verkäufer). | ✅ behoben: „Weiterverkaufsbeteiligung: 15 % für den abgebenden Verein“. |
+| KD3 | Niedrig (Test): Kein Node-Test lief durch die neuen Wege (Kurzform, „Ausleihen“ unter der Akte, Schloss an den Prämien). Die Welt mit Lernstufen steht nach 10 Tagen noch auf der Kreisliga-Lizenz. | ✅ behoben: Der Rauchtest hat eine Welt mit B-Lizenz und Automatik für Transfers und Leihen. Er prüft die Kurzform in der Titelzeile, die Kurzform unter der Akte und das Schloss mit „A-Lizenz“. |
+| KD4 | Kleinigkeit (Test): Die Lizenzfälle der Seitenprüfung fielen still weg, wenn die Welt mit Lernstufen unter der B-Lizenz startet. Die Lage der Hinweise war nicht geprüft. | ✅ behoben: Die Sperre wird je Fall geprüft. Die Prüfung verlangt die Kurzform unter der Akte und in der Titelzeile des Angebots. |
+| KD5 | Kleinigkeit: „Prämien und Klauseln“ war im neuen `div.vt-knopf` nur noch so breit wie sein Text. | ✅ behoben: Der Knopf ist wieder so breit wie die Spalte, das Schloss steht daneben. |
+| KD6 | Kleinigkeit (Test): Die Kommentarprüfung las auch den Spielstand im Textfeld. Das letzte Fenster blieb zwischen zwei Prüfungen stehen. | ✅ behoben: ohne `textarea`. Das Fenster wird vor jeder Prüfung geleert, ein leeres Fenster wird gemeldet. |
 

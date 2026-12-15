@@ -94,12 +94,15 @@ module.exports=async()=>{
       const kand=S.pl.filter(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&/<h3>Ausleihen<\/h3>/.test(leiheKarte(x))),qs=[];
       for(const x of kand.sort((a,b)=>tn(b.team).length-tn(a.team).length||b.sal-a.sal))if(qs.length<3&&!qs.some(y=>y.team===x.team))qs.push(x); /* längste Vereinsnamen zuerst, je Verein einer (Prüfung KC2) */
       const q=qs[0];
-      if(!q)L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');else if(!frei('leihe'))L.push('Leihen gesperrt (Lernstufe), Prüfung „Ausleihen“ übersprungen');
+      if(!q)L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');
       else{const lz0=S.lizenz;
         for(const [nm,lz] of [['ohne Lizenz',lz0],['B-Lizenz, Leihen mit Automatik',{an:true,stufe:3,spiele:0,aufgaben:{},gel:{},auto:{leihe:1},s0:S.season,karte:null,verlauf:[]}],
             ['A-Lizenz, Leihen und Transfers mit Automatik',{an:true,stufe:4,spiele:0,aufgaben:{},gel:{},auto:{leihe:1,transfers:1},s0:S.season,karte:null,verlauf:[]}]]){if(lz===undefined)delete S.lizenz;else S.lizenz=lz; /* mit A-Lizenz sind die Prämien frei: drei Spalten, schmale Akte (Prüfung KC1) */
+          if(!frei('leihe')){L.push(`Leihen gesperrt (${nm}), dieser Fall übersprungen`);continue;} /* je Fall, die Lizenzfälle bringen ihre Lizenz mit (Prüfung KD4) */
           for(const q of qs)for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const ks=[...document.querySelectorAll('#ov button')].filter(b=>/^Ausleihen$/.test(b.textContent.trim()));
             pruef(ks.length===1&&!!ks[0].closest('.pk-akte'),`„Ausleihen“ nicht genau einmal links unter der Akte (${nm}): ${ks.length}`);
+            if(lz!==lz0){pruef(!!document.querySelector('#ov .pk-ausleihen .lz-kurz'),`„Ausleihen“ ohne kurzen Automatik-Hinweis (${nm})`);
+              if(lz.auto.transfers){const h3=document.querySelector('#ov .pk-angebot>h3'),hz=document.querySelector('#ov .pk-angebot>.lz-kurz');pruef(!!h3&&!!hz&&Math.abs(h3.getBoundingClientRect().top-hz.getBoundingClientRect().top)<14,`Transfer-Automatik nicht kurz in der Titelzeile des Angebots (${nm})`);}} /* Prüfung KD4 */
             if(breit&&ks.length){pruef(sicht(ks[0]),`„Ausleihen“ nicht sichtbar (${nm})`);let max=0,wo='';for(const k of ['ueber','profil','stimmung','scout','verein','stat']){if(kl(`#ov [data-f="pkov-${k}"]`)){await w(10);if(hoehe()>max){max=hoehe();wo=k;}}}
               L.push(`Mit „Ausleihen“ (${q.n}, ${tn(q.team)}, ${nm}), Prämien ${det&&frei('praemien')?'offen':'zu'}: höchstens ${max} px (${wo})`);pruef(max<=830,`Spielerfenster mit „Ausleihen“ (${nm}) ${max} px hoch beim Teil ${wo}, erlaubt 830`);}}}
         if(lz0===undefined)delete S.lizenz;else S.lizenz=lz0;}

@@ -424,6 +424,18 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KD: Nacharbeit zu KC (15.12.):**
+    - Schlösser und gesperrte Kacheln sagen „frei ab der …“ statt „kommt mit der …“. Das passt auch zu Namen in der Mehrzahl, etwa „Transfers“.
+    - Die Weiterverkaufsbeteiligung geht an den abgebenden Verein.
+    - „Prämien und Klauseln“ ist wieder breit.
+    - Der Rauchtest prüft die neuen Wege jetzt auch in Node (B-Lizenz mit Automatik).
+    - Fuzz fz11 bis 2030 (Frankfurt, Schalke, Darmstadt, Ingolstadt) ohne Fehler und ohne Seitenfehler.
+    - Grün (`testreihe.pl`):
+      - `ansichten-rauch` (201 Prüfungen), `spielerfenster-seite` mit Freiburg und Bayern, `texte`, `layout`, `verhandlung`.
+      - Node-Tests `vertraege`, `leihe`.
+    - Gegenprobe auf einer Kopie von c436641 mit den neuen Tests: `ansichten-rauch` rot (Schloss-Satz in der Mehrzahl).
+    - Der neue Block im Rauchtest steht am Ende: In der Edge-Hülle teilen sich die Welten den Zustand. Steht er davor, schlagen die Schloss-Prüfungen der Kreisliga-Welt an.
+    - Hier nicht gelaufen: `tests/lizenz.js` (Node mit `require`) und `tests/ui-lernstufen.js` (Playwright). Sie erwarten nur „C-Lizenz“ und „frei ab der …“, beides bleibt.
   - **Prüfung KC: Nacharbeit zu KB (15.12.):**
     - Das Spielerfenster rollt auch mit A-Lizenz und Automatik nicht mehr: höchstens 820 px statt bis 929 px.
     - Der Automatik-Hinweis hat an engen Stellen eine Kurzform mit ⓘ. Im Angebot steht er in der Titelzeile.
