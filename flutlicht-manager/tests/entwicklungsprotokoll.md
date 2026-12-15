@@ -432,7 +432,11 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
       - `tests/sommer.js` mit 19 Prüfungen.
       - Weitere Tests: `vertraege`, `training`, `ansichten-rauch`, `verhandlung`, `gesichter`, `layout`.
     - Gegenprobe auf 5bdc035: Die neuen Prüfungen in beiden Tests sind rot (Spielerfenster: 7 Funde, alter Stand 1118 px mit Prämien).
-    - Noch offen: `seed`, `saison-weiter`, `texte` und `wege`. Der Lauf wurde wegen Speichermangel auf dem Rechner abgebrochen, er ist hier nicht gelaufen.
+    - Nachgeholt (der erste Lauf war wegen Speichermangel abgebrochen worden): `seed`, `saison-weiter`, `texte`, `wege`, `speichern` und `spielstaende` grün, `ansichten-rauch` grün. `spielstand` hat eine rote Prüfung („Gepackt weiter speichern …“), auch mit dem echten localStorage, wie vorher.
+    - Ursache des Speichermangels: Tests, die viele Tage ohne Pause durchspielen und dabei jeden Tag speichern (rund 1,9 Mio. Zeichen), ließen den Renderer bis zum Ende der Schleife jeden alten Wert behalten. Bei `seed` waren das 6,9 GB, JavaScript selbst brauchte nur rund 170 MB. Im Spiel kommt das nicht vor: Jeder Klick ist ein eigener Schritt, und die Windows-App speichert in eine Datei.
+    - Abhilfe in den Werkzeugen (flutlicht-tools, nicht im Repo):
+      - `jslauf.pl` gibt der Testseite einen localStorage im Speicher der Seite. Er beginnt leer wie in Playwright und hat die gemessene Grenze von Edge (5 242 880 Zeichen). `seed` braucht jetzt höchstens 569 MB, kein Test mehr als 621 MB.
+      - `testreihe.pl` führt Tests einzeln aus und sichert jedes Ergebnis sofort. Nach einem Abbruch macht derselbe Aufruf weiter. Vor jedem Test prüft es den freien Speicher.
   - **Prüfung JY: Nacharbeit zu Spielerfenster und JX (15.12.):**
     - `openP(id, teil)`, Angebot in zwei Blöcken, feste Spalten in der Handlung. Die Sperre liest den Auftakt vor `darf()`. Tagestext und Trainingskopf zeigen den Laufplan.
     - Grün: `tests/spielerfenster-seite.js` mit Freiburg und Bayern (neu: Teil beim Öffnen, Rückweg aus dem Gespräch, Ablöse links, Vertrag rechts). `tests/sommer.js` mit 19 Prüfungen, die zu JY4 auf dem alten Stand rot.
