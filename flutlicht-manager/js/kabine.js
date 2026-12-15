@@ -7,7 +7,7 @@ const KR_NAME={schluessel:'Schlüsselspieler',stamm:'Stammspieler',rotation:'Rot
 const KR_LISTE=['schluessel','stamm','rotation','pokal','ergaenzung','talent'];
 const KR_AUS_STUFE=['','ergaenzung','rotation','stamm','schluessel'];
 const WW_NAME=['zufrieden','grummelt','will reden','will weg','will öffentlich weg'];
-const BAUSTEIN_NAME={einsatz:'Einsatzzeit',erfolg:'Erfolg',leistung:'Form',vertrag:'Gehalt und Vertrag',trainer:'Trainer (Rolle, Gespräche)',umfeld:'Umfeld (Kapitän, Urlaub)'};
+const BAUSTEIN_NAME={einsatz:'Einsatzzeit',erfolg:'Erfolg',leistung:'Form',vertrag:'Gehalt und Vertrag',get trainer(){return trainerIn('Trainer')+' (Rolle, Gespräche)';},umfeld:'Umfeld (Kapitän, Urlaub)'};
 const BAUSTEIN_GRUND={einsatz:'zu wenig Einsatzzeit',erfolg:'Misserfolg',leistung:'schwache Form',vertrag:'Gehalt und Vertrag',trainer:'Rolle oder Gespräche',umfeld:'Umfeld'};
 
 // Startwert ohne Zufall (aus der Spielernummer), damit das Anlegen keinen Zufallsstrom verschiebt (K02)
@@ -56,7 +56,7 @@ function erwartungEinsatz(p){const k=kaderRolle(p);if(k==='pokal')return RKA.rol
 const BANK_GRUND={weg:'wechselt bald, erwartet nichts mehr',rotation:'Rotation, geschont (zählt nicht)',joker:'Joker mit Wirkung (zählt als erfüllt)',rivale:'sein Konkurrent spielt',unerfahren:'unerfahren, erwartet noch nichts',
   tw2:'Nummer 2 im Tor, erwartet keine Einsätze',pokal:'spielt im Pokal, Liga zählt nicht',aufbau:'Aufbau nach Verletzung (zählt nicht)',form:'Formkrise, er sieht die Bank ein',
   tribuene:'nicht im Spieltagskader',frueh:'früh ausgewechselt',spaet:'erst in der Nachspielzeit eingewechselt',ww:'will weg, versteht die Bank',sperre:'erstes Spiel nach der Sperre (zählt nicht)',mentor:'betreut als Pate ein Talent, nimmt die Bank hin',bank:'Bank ohne besonderen Grund',
-  neu:'neuer Trainer, jeder bekommt seine Chance (zählt nicht)'};
+  get neu(){return(typeof S!=='undefined'&&S&&S.mgrW?'neue Trainerin':'neuer Trainer')+', jeder bekommt seine Chance (zählt nicht)';}}; /* je nach Geschlecht (Prüfung KG13) */
 // Neuer Trainer (K14 §12, K14f): Nach deinem Vereinswechsel zählt in den ersten RKA.bank.neuerTrainer.spiele Pflichtspielen kein Bankplatz deiner Spieler (seit FM5). S.neubeginn = {t Verein, rest Pflichtspiele; alt: bis absoluter Tag}.
 const neubeginn=tid=>{const N=S.neubeginn;if(!N||N.t!==tid||tid!==S.my)return false;return N.rest!=null?N.rest>0:absTag(S.tag)<=N.bis;}; /* seit FM5 rest Pflichtspiele, bis (Tage) nur in Spielständen von davor */
 function neubeginnStart(tid){const N=RKA.bank.neuerTrainer;S.neubeginn={t:tid,rest:N.spiele};squad(tid).forEach(p=>{kabineInit(p);if(!stammA(p))stimmungAendern(p,N.hoffen);});}

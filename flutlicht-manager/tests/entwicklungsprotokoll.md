@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KG: weibliche Formen und Nacharbeit zu KF (15.12.):**
+    - Wer als Frau spielt, liest jetzt „Danke, Trainerin“, „Trainerin der Saison“, „neue Trainerin“, „Ohne die Chefin“ und „Die Trainerin hat unser volles Vertrauen“.
+    - Neu ist der Platzhalter `{w:männlich|weiblich}` für Karten- und Pressetexte.
+    - Der Namenswürfel schlägt nach der Wahl „Frau“ Frauennamen vor.
+    - Die Schlagzeile zur Provokation ist ohne Gegner jetzt vollständig.
+    - Grün (`testreihe.pl`):
+      - Node-Tests `presse` (26), `karten`, `statistik`, `ansichten-rauch`, dazu `kabine` und `karriere`. Rot nur die bekannten Mehr-Welten-Fehlalarme („Medienklima“, „Konkurrent“, „Nebenquest“).
+      - Seitenmodule `texte`, `spielerfenster`.
+    - Gegenprobe auf einer Kopie von cfb83c3 mit dem neuen Test: `presse` rot („X stichelt gegen “, keine weiblichen Formen).
+    - Im Spiel geprüft: Der Namenswürfel gibt nach „Frau“ nur Frauennamen.
   - **Prüfung KF: Nacharbeit zu KE (15.12.):**
     - Fehler aus KE behoben: Bei Pressekonferenzen ohne Gegner konnte „{gegner:Nom} redet viel“ als Antwort erscheinen.
     - Die verlorenen Änderungen an der Statistik sind nachgeholt.

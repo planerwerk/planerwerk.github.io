@@ -85,7 +85,7 @@ function gespraechFuehren(pid,thema,haltung){const p=PIX.get(pid);if(!p||p.team!
 function antwortText(p,thema,w,streit,anlass,geloest,vs){const n=last(p.n);
   if(anlass)return`${anlass} Das Gespräch bringt nichts.`;
   if(streit)return`${n} wird laut und knallt die Tür zu. Ihr habt euch gestritten.${geloest===false?' Er will jetzt offiziell weg.':''}`;
-  let t=w>=6?`„Danke, Trainer. Das wollte ich hören.“`:w>=2?`„In Ordnung, ich verstehe.“`:w>0?`${n} nickt, wirkt aber nicht überzeugt.`:w>-3?`${n} zuckt mit den Schultern.`:`${n} ist sichtlich getroffen.`;
+  let t=w>=6?`„Danke, ${trainerIn('Trainer')}. Das wollte ich hören.“`:w>=2?`„In Ordnung, ich verstehe.“`:w>0?`${n} nickt, wirkt aber nicht überzeugt.`:w>-3?`${n} zuckt mit den Schultern.`:`${n} ist sichtlich getroffen.`;
   if(thema==='kritik'&&w>0)t=`„Sie haben recht. Ich zeige es Ihnen im nächsten Spiel.“`;
   if(vs){const vt=versprechenText(vs);t+=` Zusage: ${vt}${vt.endsWith('.')?'':'.'}`;} /* endet die Zusage auf ein Datum, kein zweiter Punkt */if(geloest===true)t+=' Der Gesprächswunsch ist erledigt.';else if(geloest===false)t+=' Er ist nicht zufrieden und will offiziell weg.';
   return t;}

@@ -13,7 +13,7 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
 // 1. Katalog: jede Antwortart gibt es, jede Frage hat drei Arten, keine unbekannten Platzhalter, jeder Anlass hat Fragen ohne Spieler
 {const {ev}=welt(false),P=ev('PRESSE'),bekannt=['verein','gegner','spieler','platz','serie','trainer','liga','medium'],fehler=[];
   Object.entries(P.anlaesse).forEach(([k,a])=>{if(!a.fragen.some(f=>!f.sp))fehler.push(k+': nur Fragen mit Spieler');a.fragen.forEach(f=>{if(f.o.length!==3||f.o.some(x=>!P.antworten[x]||!P.arten[x]))fehler.push(k+': '+f.t);
-    (f.t.match(/\{(\w+)\}/g)||[]).forEach(m=>{if(!bekannt.includes(m.slice(1,-1)))fehler.push(k+': '+m);});if(f.t.includes('{spieler}')&&!f.sp)fehler.push(k+': {spieler} ohne sp');});});
+    (f.t.match(/\{(\w+)(?::\w+)?\}/g)||[]).forEach(m=>{if(!bekannt.includes(m.slice(1,-1).split(':')[0]))fehler.push(k+': '+m);}); /* auch {gegnr:dat} (Prüfung KG4) */if(f.t.includes('{spieler}')&&!f.sp)fehler.push(k+': {spieler} ohne sp');});});
   Object.keys(P.arten).forEach(x=>{if(!P.antworten[x]||!P.schlagzeilen[x])fehler.push('Art ohne Texte: '+x);});
   pruef(!fehler.length,'Katalog: alle Anlässe, je Frage drei bekannte Antwortarten, keine unbekannten Platzhalter',fehler.slice(0,5).join(' | ')||`${Object.keys(P.anlaesse).length} Anlässe`);}
 
@@ -211,7 +211,7 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   pruef(nullC&&ohne&&mit&&still&&ganz&&vereinbart,'Interviews anderer Vereine: Meldung über den Spieler mit Wechselwunsch, nie dein Verein, nicht nach vereinbartem Wechsel, ohne Zufall',`Chance 0 ${nullC}, ohne Kandidat ${ohne}, Meldung „${m||'keine'}“, unberührt ${still}/${ganz}, vereinbart ${vereinbart}`);}
 
 // Vereinsnamen in Texten (Prüfung KE1, KE2): Karten, Presse und Gerüchte setzen Vereine mit Artikel ein („vom FC …“, „bei der TSG …“, „den FC …“)
-{const {W,F}=welt(),namen=['FC Schalke 04','TSG Hoffenheim','Würzburger Kickers','Hallescher FC'],texte=[];
+{const w=welt(),{W,F}=w,namen=['FC Schalke 04','TSG Hoffenheim','Würzburger Kickers','Hallescher FC'],texte=[];
   const sammle=o=>{if(typeof o==='string'){if(/\{(verein|gegner|klub)/.test(o))texte.push(o);}else if(o&&typeof o==='object')Object.values(o).forEach(sammle);};sammle(W.ev('KARTEN'));sammle(W.ev('PRESSE'));
   const schlecht=/(?:^|[\s„(])(von|bei|zu|mit|an|aus|in|über|vor|zwischen|hat|sehen|macht|provoziert|verlassen|zieht)\s+(FC|TSG|Hallescher|Würzburger)\b|\{(verein|gegner|klub)[:}]/,falsch=[]; /* Grenze ausdrücklich, \b kennt kein „ü“ (Prüfung KF7) */
   const formen=new Set();texte.forEach(s=>{for(const m of s.matchAll(/\{(?:verein|gegner|klub):(\w+)\}/g))formen.add(m[1]);});const fremd=[...formen].filter(x=>!['akk','dat','nom','Nom','am','an'].includes(x)); /* Tippfehler wie {verein:akkk} (Prüfung KF7) */
@@ -221,6 +221,20 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   const ohneGegner=[0,1,2].map(k=>F.pkWahl(['{gegner:Nom} redet viel.','Vor {gegner:dat} habe ich Respekt.','Die sollen sich warm anziehen.'],{verein:'FC Schalke 04'},k)); /* ohne Gegner fallen die Texte mit {gegner:…} weg (Prüfung KF1) */
   pruef(ohneGegner.every(x=>x==='Die sollen sich warm anziehen.')&&F.pkOffen('{gegner:Nom} x'),'Ohne Gegner keine Antwort mit offenem Platzhalter {gegner:…}',ohneGegner.join(' | '));
   pruef(!fremd.length,'Nur bekannte Fälle in den Vereinsplatzhaltern',[...formen].join(', '));
+  // Schlagzeilen ohne Gegner (Antritt, Tabellenführung): keine offene Stelle, kein „stichelt gegen “ (Prüfung KG1, KG4)
+  const P=W.ev('PRESSE'),Z=Object.assign({},P.schlagzeilen,{urteil:P.urteil.schlagzeile}),kurz=[];
+  for(const [art,z] of Object.entries(Z)){if(!z.t.some(s=>/\{gegner[:}]/.test(s)))continue;const c={};z.t.join(' ').replace(/\{(\w+)(?::\w+)?\}/g,(m,k)=>{c[k]='X';});c.gegner=null;c.gtrainer=null;c.verein='FC Schalke 04';
+    for(let k=0;k<4;k++){const x=F.pkWahl(z.t,c,k);if(/\{|\s$|gegen\s*$|\s\s/.test(x))kurz.push(`${art}: „${x}“`);}}
+  pruef(!kurz.length,'Schlagzeilen ohne Gegner ganz, ohne offene Stelle',kurz.slice(0,3).join(' | ')||'alle ganz');
+  // Fragen ohne Gegner: der Filter in presseAnlass kennt {gegner:dat} (Prüfung KF3, KG4)
+  const offen=[];for(const art of ['derby','spitze']){for(let n=0;n<6;n++){frei(w);w.S.tag+=1;if(F.presseAnlass(art,{})&&/\{gegner/.test(JSON.stringify(w.S.pk)))offen.push(art);}}frei(w);
+  pruef(!offen.length,'Pressekonferenz ohne Gegner ohne Fragen mit {gegner:…}',offen.join(', ')||'keine');
+  // Weibliche Formen (Prüfung KG5 bis KG17): {w:…|…} in Karten und Presse, Beschriftungen im Code
+  const mw=[];const sm=o=>{if(typeof o==='string'){if(o.includes('{w:'))mw.push(o);}else if(o&&typeof o==='object')Object.values(o).forEach(sm);};sm(W.ev('KARTEN'));sm(P);
+  const S=w.S,g=v=>{S.mgrW=v;return[F.platzhalter('Ohne {w:den Chef|die Chefin}: gut.',{}),W.ev('BANK_GRUND').neu,W.ev('KA_TITEL').trainer[1],W.ev('ST_KURZ').trainer,W.ev('BAUSTEIN_NAME').trainer,...mw.map(s=>F.platzhalter(s,{verein:'FC Schalke 04',spieler:'X',trainer:'Y'}))];};
+  const frau=g(1),mann=g(0);delete S.mgrW;const rest=[...frau,...mann].filter(x=>/\{w:/.test(x));
+  const fOk=frau[0]==='Ohne die Chefin: gut.'&&/^neue Trainerin,/.test(frau[1])&&frau[2]==='Trainerin der Saison'&&frau[3]==='Trainerin'&&/^Trainerin \(/.test(frau[4]),mOk=mann[0]==='Ohne den Chef: gut.'&&/^neuer Trainer,/.test(mann[1])&&mann[2]==='Trainer der Saison'&&mann[3]==='Trainer';
+  pruef(mw.length>=3&&!rest.length&&fOk&&mOk,'Weibliche Formen in Datentexten und Beschriftungen',`${mw.length} Texte mit {w:…}, offen ${rest.length}, Frau: ${frau.slice(0,5).join(' / ')}, Mann: ${mann.slice(0,4).join(' / ')}`);
   pruef(texte.length>50&&!falsch.length&&proben.every((x,i)=>x===soll[i]),'Vereinsnamen in Karten, Presse und Gerüchten mit Artikel',`${texte.length} Texte, ${falsch.length} falsch${falsch.length?': '+falsch.slice(0,3).join(' | '):''}${proben.every((x,i)=>x===soll[i])?'':', Proben: '+proben.join(' | ')}`);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

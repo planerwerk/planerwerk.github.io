@@ -111,15 +111,15 @@ const PRESSE={
   schlagzeilen:{
     rueckendeckung:{m:'lokal',t:['{trainer} stellt sich vor die Mannschaft','Rückendeckung für {spieler}']},
     ankuendigung:{m:'tv',t:['{trainer} kündigt den Sieg gegen {gegner} an','Große Worte bei {verein}']},
-    kritikTeam:{m:'boulevard',t:['{trainer} rechnet mit seiner Mannschaft ab','Klartext bei {verein}: „So reicht das nicht“']},
-    kritikSpieler:{m:'boulevard',t:['{trainer} kritisiert {spieler} scharf','Trainer gegen {spieler}: Zoff bei {verein}']},
+    kritikTeam:{m:'boulevard',t:['{trainer} rechnet mit der eigenen Mannschaft ab','Klartext bei {verein}: „So reicht das nicht“']},
+    kritikSpieler:{m:'boulevard',t:['{trainer} kritisiert {spieler} scharf','{w:Trainer|Trainerin} gegen {spieler}: Zoff bei {verein}']},
     kritikSchiri:{m:'boulevard',t:['{trainer} tobt über den Schiedsrichter','Schiri-Ärger bei {verein}']},
     angriffMedien:{m:'portal',t:['{trainer} legt sich mit der Presse an','{trainer} schimpft über die Reporter']},
-    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner:akk}']},
+    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner:akk}','{trainer} teilt aus: „Die sollen sich warm anziehen“']},
     floskel:{m:'fach',t:['Viel gesagt, nichts verraten: {trainer} bleibt vage','Pressekonferenz bei {verein}: die üblichen Sätze']},
     humor:{m:'tv',t:['Lacher bei {verein}: {trainer} in Plauderlaune','{trainer} nimmt es mit Humor']},
     ausraster:{m:'boulevard',t:['WUTREDE! {trainer} explodiert','Ausraster bei {verein}: {trainer} verlässt das Podium']},
-    delegiert:{m:'fach',t:['Ohne den Chef: Co-Trainer spricht für {verein:akk}','{trainer} schickt den Co-Trainer']}},
+    delegiert:{m:'fach',t:['Ohne {w:den Chef|die Chefin}: Co-Trainer spricht für {verein:akk}','{trainer} schickt den Co-Trainer']}},
   // Medienprofile der Computer-Trainer (K29 §7, K29e). Sticheleien vor Topspielen: Platzhalter {verein} dein Verein. Frage dazu: {gtrainer} Trainer des Gegners, {zitat} seine Stichelei.
   // Antworten auf die Frage: gelassen (Humor), kontern (Provokation), ignorieren (Floskel).
   profile:{diplomatisch:{name:'diplomatisch',text:'lobt jeden Gegner und sagt wenig'},floskel:{name:'Floskelkönig',text:'redet viel und sagt nichts'},

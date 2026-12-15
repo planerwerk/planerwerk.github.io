@@ -52,7 +52,7 @@ const NQ={
   einer:{von:'fans',titel:'Einer von uns',satz:'Stell einen aus der eigenen Jugend auf. Das wollen wir sehen!',ziel:1,tage:42,ber:'aufstellung',nein:'Keiner von uns auf dem Platz. Schade.',
     geht:()=>squad(S.my).some(p=>p.ej===S.my&&p.pos&&!(typeof istJugend==='function'&&istJugend(p))),start:q=>{q.st={};squad(S.my).forEach(p=>{if(p.ej===S.my)q.st[p.id]=p.ppk||0;});},
     spiel:q=>squad(S.my).some(p=>p.ej===S.my&&(p.ppk||0)>((q.st||{})[p.id]!=null?q.st[p.id]:0))?1:0}, /* auch später Hochgeholte (Prüfung IC5) */
-  cool:{von:'presse',titel:'Bleib cool',satz:'Drei Pressekonferenzen ohne Ausraster und ohne Angriff auf uns. Schaffen Sie das?',ziel:3,tage:56,ber:'presse',nein:'Das war nicht cool, Trainer.',
+  cool:{von:'presse',titel:'Bleib cool',satz:'Drei Pressekonferenzen ohne Ausraster und ohne Angriff auf uns. Schaffen Sie das?',ziel:3,tage:56,ber:'presse',nein:'Das war nicht cool, Coach.',
     geht:()=>typeof presseS==='function'&&RPK.budget-((presseS().n||{})[S.season]||0)>=3, /* genug Pressekonferenzen übrig (Prüfung IC6) */ereignis:(q,was,x)=>{if(was!=='pk')return 0;if(!x||!x.cool)return -1;q.n++;return q.n>=3?1:0;}},
   verkauf:{von:'praesident',titel:'Verkauf mit Gewinn',satz:'Verkauf einen Spieler über seinem Marktwert. Wir können das Geld brauchen.',ziel:1,tage:42,ber:'transfers',nein:'Kein guter Verkauf dabei.',
     geht:()=>typeof fensterOffen==='function'&&fensterOffen()&&squad(S.my).length>RKR.quests.verkaufMinKader,ereignis:(q,was,x)=>was==='verkauf'&&x&&x.amt>x.wert?1:0}};
@@ -120,7 +120,7 @@ function privatSaison(sm){if(!S||S.fired||!sm)return;const me=S.my,Pm=RKR.privat
 // ---------- Abschlussseite der Karriere (K35d-karriere §5 und §6 Nr. 4, Priorität 2; 3.12.2026, popolupo, vorläufig) ----------
 // „Karriere beenden …“ in den Einstellungen und nach einer Entlassung. Die Seite zeigt Saisons, Stationen mit Wappen, Titel, Vermögen und dein Zuhause.
 // S.karriereEnde ist nur ein Merker: Beim Laden kommt die Seite wieder, „Doch weitermachen“ nimmt ihn zurück. Nichts wird gelöscht, kein Spielzufall.
-const KA_TITEL={meister:['🏆','Meister'],pokal:['🥇','Pokalsieg'],supercup:['🎖️','Supercup'],aufstieg:['⬆️','Aufstieg'],trainer:['⭐','Trainer der Saison'],cl:['🌍','Champions League'],el:['🌍','Europa League'],ecl:['🌍','Conference League'],turnier:['🎗️','Sommerturnier']};
+const KA_TITEL={meister:['🏆','Meister'],pokal:['🥇','Pokalsieg'],supercup:['🎖️','Supercup'],aufstieg:['⬆️','Aufstieg'],get trainer(){return['⭐',trainerIn('Trainer')+' der Saison'];},cl:['🌍','Champions League'],el:['🌍','Europa League'],ecl:['🌍','Conference League'],turnier:['🎗️','Sommerturnier']};
 function karriereVermoegen(){const P=privatS(),R=RKR.privat,Z=R.zuhause,w=(Z.wohnen[P.wohnen||0]||{}).preis||0,a=zhAuto()>=0?((Z.auto[zhAuto()]||{}).preis||0):0,sachen=Math.round((w+a)*R.wiederverkauf);
   return{konto:P.konto,sachen,summe:P.konto+sachen};}
 function karriereAbschluss(ende){if(!S)return;const st=statS(),saisons=(S.hist||[]).length,v=karriereVermoegen(),zaehl={};(st.vit||[]).forEach(x=>{zaehl[x.k]=(zaehl[x.k]||0)+1;});

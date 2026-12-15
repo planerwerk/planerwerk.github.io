@@ -16,13 +16,14 @@ function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART
   if(/^[A-ZÄÖÜ][a-zäöüß]+er Kickers\b/.test(t)||/^(Young Boys|Go Ahead Eagles)\b/.test(t))return{art:'pl'};
   if(/^(FC|SV|SC|SCO|SCR|AC|SSC|RC|RSC|KRC|KAA|KV|KVC|OH|AZ|NEC|PEC|ADO|GD|AIK|LASK|CF|CFC|CD|CA|AFC|BFC|OSC|OGC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|AK|SpVgg)\b/.test(t)||/ (FC|SC|SV|AC|CF|SK|FK|IF|FF|GF|AIF)$/.test(t)||/\bClub\b/.test(t))return{art:'der'};
   return{art:''};}
-function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
+function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;if(a.art==='pl'&&/^nom$/i.test(p))return name; /* „Würzburger Kickers hat …“: die Texte haben das Verb in der Einzahl, Mehrzahl-Namen als Subjekt ohne Artikel (Prüfung KF4, KG2, vorläufig) */const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
   const pk=p.toLowerCase(),n=VEREIN_DATIV[pk]||((pk==='akk'||pk==='an')&&a.art==='der')?a.dat||name:pk==='nom'&&a.art==='der'?a.nom||name:name,w=L[i];if(!w)return n; /* „der Hallesche FC“, „den Halleschen FC“ (Prüfung IH4) */return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
 // Platzhalter in Texten (Karten, Presse, Gerüchte; Prüfung KE1, KE2): „bei/von/zu/mit {verein}“ bekommt den Artikel über mitVerein,
 // „{verein:akk}“, „{verein:Nom}“, „{verein:am}“ … ausdrücklich; {verein} allein bleibt der Name (Schlagzeilen, „gegen {verein}“). Vereinsplatzhalter: verein, gegner, klub.
 const VEREIN_PH=new Set(['verein','gegner','klub']);
-function platzhalter(s,c){return String(s).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{(\w+)\}/g,(m,v,p,k)=>VEREIN_PH.has(k)&&c[k]?v+mitVerein(p,c[k]):m)
-  .replace(/\{(\w+)(?::(\w+))?\}/g,(m,k,f)=>c[k]==null?m:f&&VEREIN_PH.has(k)&&c[k]?(/^nom$/i.test(f)&&vereinArtikel(c[k]).art==='pl'?c[k]:mitVerein(f,c[k])):String(c[k]));} /* „Würzburger Kickers steht …“: die Texte haben das Verb in der Einzahl, Mehrzahl-Namen als Subjekt ohne Artikel (Prüfung KF4, vorläufig) */
+// „{w:Der Trainer|Die Trainerin}“: Form für dich je nach Geschlecht (Prüfung KG6 bis KG10).
+function platzhalter(s,c){return String(s).replace(/\{w:([^|{}]*)\|([^{}]*)\}/g,(m,a,b)=>typeof S!=='undefined'&&S&&S.mgrW?b:a).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{(\w+)\}/g,(m,v,p,k)=>VEREIN_PH.has(k)&&c[k]?v+mitVerein(p,c[k]):m)
+  .replace(/\{(\w+)(?::(\w+))?\}/g,(m,k,f)=>c[k]==null?m:f&&VEREIN_PH.has(k)&&c[k]?mitVerein(f,c[k]):String(c[k]));}
 // Weibliche Form, wenn du eine Frau spielst (K35f W5f5, N104): „Trainerin“, „Teamleiterin“. Nur für Wörter, die dich meinen.
 const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
 // Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)

@@ -78,8 +78,9 @@ function kwSichtbar(){const l=kwKacheln().filter(k=>(!k.nurWenn||k.nurWenn())&&!
 // Offene Kacheln zuerst, gesperrte gesammelt dahinter, beide in der Reihenfolge der Farbgruppen (K35g W5g5, Lauf 40: gesperrte standen verstreut zwischen den offenen)
 const kwGeordnet=()=>{const l=kwSichtbar();return[...l.filter(k=>!kwSperre(k)),...l.filter(k=>kwSperre(k))];};
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
-const kwNurAnsehen=k=>!!(RLZ.kacheln&&RLZ.kacheln[k.id]);
-const kwWer=k=>{const B=(k.ber||[]).map(b=>bereich(b)).find(B=>B&&B.auto&&B.wer);return B?B.wer:null;}; /* wer den Bereich bis dahin übernimmt, sonst niemand (Prüfung KF5) */ // Sperre nur über die Kachel (K35e R10): nichts zu erledigen, also auch kein Trainerstab, der es macht
+const kwNurAnsehen=k=>!!(RLZ.kacheln&&RLZ.kacheln[k.id]); // Sperre nur über die Kachel (K35e R10): nichts zu erledigen, also auch kein Trainerstab, der es macht
+// wer die Bereiche der Kachel bis dahin übernimmt: nur wenn alle dieselbe Automatik haben, sonst niemand (Prüfung KF5, KG3: kein Co-Trainer, der das Trainingslager bucht)
+const kwWer=k=>{const L=(k.ber||[]).map(b=>bereich(b));return L.length&&L.every(B=>B&&B.auto&&B.wer&&B.wer===L[0].wer)?L[0].wer:null;};
 function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln&&RLZ.kacheln[k.id];if(a)return S.lizenz.stufe<a&&!(k.offen&&k.offen())?a:0;if(!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
 // Zahl am Rand der Kachel: etwas wartet auf dich
 function kwZahl(id){const sq=squad(S.my);

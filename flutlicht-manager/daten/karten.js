@@ -22,7 +22,7 @@ const KARTEN=[
     optionen:[{text:'Wechseln',wirkung:[{art:'jobwechsel',wert:1}],folge:''},
       {text:'Bleiben und kämpfen',wirkung:[{art:'vertrauen',wert:3}],folge:'Du sagst ab. Der Vorstand rechnet dir an, dass du nicht davonläufst.'}],auto:1},
   {id:'rueckendeckung',titel:'Rückendeckung vom Vorstand',bereich:'K28',art:'info',stufe:'haeufig',ausloeser:'rueckendeckung',
-    texte:['Der Vorstand stellt sich öffentlich hinter dich: Trotz der Tabelle glaubt man an deinen Weg.','„Der Trainer hat unser volles Vertrauen“, sagt der Präsident, und diesmal meint er es.'],wirkung:[{art:'vertrauenHalt',wert:30}]}, /* K30e: einen Monat stabil (K28 §8) */
+    texte:['Der Vorstand stellt sich öffentlich hinter dich: Trotz der Tabelle glaubt man an deinen Weg.','„{w:Der Trainer|Die Trainerin} hat unser volles Vertrauen“, sagt der Präsident, und diesmal meint er es.'],wirkung:[{art:'vertrauenHalt',wert:30}]}, /* K30e: einen Monat stabil (K28 §8) */
   {id:'versoehnung',titel:'Versöhnung',bereich:'K17',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'versoehnung',sperrTage:365,
     texte:['Der Sportdirektor von {verein} meldet sich. Die Funkstille der letzten Monate schadet beiden. Ein Treffen?'],
     optionen:[{text:'Treffen vorschlagen',wirkung:[{art:'bezDu',wert:20,chance:0.6,schlecht:-5,gut:'Das Treffen war gut. Mit {verein} kann man wieder reden.',schlechtText:'Das Treffen endet im Streit.'}]},
@@ -419,7 +419,7 @@ const KARTEN=[
   {id:'versprechenEinfordern',titel:'Spieler fordert Versprechen ein',bereich:'K15',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.6,ausloeser:'versprechenEinfordern',sperrTage:60,
     texte:['{spieler} steht in deinem Büro: Du hattest ihm etwas versprochen und es nicht gehalten. Er will wissen, woran er bei dir ist.','{spieler} stellt dich nach dem Training zur Rede. Das gebrochene Versprechen nimmt er persönlich.'],
     optionen:[{text:'Sich entschuldigen',wirkung:[{art:'stimmung',wert:5}],folge:'Du entschuldigst dich. {spieler} nimmt es an, ganz vergessen ist es nicht.'},
-      {text:'Hart bleiben, die Lage hat sich geändert',wirkung:[{art:'stimmung',wert:-3},{art:'glaub',wert:1}],folge:'Du erklärst, warum es anders kam. {spieler} ist bedient, die Kabine sieht einen klaren Trainer.'},
+      {text:'Hart bleiben, die Lage hat sich geändert',wirkung:[{art:'stimmung',wert:-3},{art:'glaub',wert:1}],folge:'Du erklärst, warum es anders kam. {spieler} ist bedient, die Kabine sieht eine klare Linie.'},
       {text:'Ihm einen Wechsel erlauben',wirkung:[{art:'transferliste',wert:1,dann:[{art:'stimmung',wert:3}],gut:'{spieler} darf sich einen neuen Verein suchen und steht auf der Transferliste.'}],folge:''}],auto:0},
   // Kabine glaubt dir nicht mehr (K15 §8, K15g, 25.11., popolupo, vorläufig): Anlasskarte während der Glaubwürdigkeitskrise (unter 25), zusätzlich zur Meldung. Nur bekannte Wirkungen.
   {id:'glaubKrise',titel:'Die Kabine glaubt dir nicht mehr',bereich:'K15',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.5,ausloeser:'glaubKrise',sperrTage:120,

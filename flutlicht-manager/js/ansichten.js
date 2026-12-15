@@ -239,7 +239,7 @@ function bankHinweis(p){const B=RKA.bank,l=[];
   return l.length?`<p class="dim">${l.map(esc).join(' ')}</p>`:'';}
 // Stimmung neu (K35c W5c11, N27, N29, N31): Gesicht in der Farbe der Stimmung mit Pfeil für die Richtung, bis zu drei Gründe als Marken mit Plus oder Minus,
 // die Sätze dazu nur beim Überfahren. Der Zielwert der Mechanik (zielStimmung) bleibt intern, der Pfeil zeigt, wohin es geht. Schlösser statt Lizenz-Sätzen.
-const ST_KURZ={einsatz:'Spielzeit',erfolg:'Erfolg',leistung:'Form',vertrag:'Vertrag',trainer:'Trainer',umfeld:'Umfeld'};
+const ST_KURZ={einsatz:'Spielzeit',erfolg:'Erfolg',leistung:'Form',vertrag:'Vertrag',get trainer(){return trainerIn('Trainer');},umfeld:'Umfeld'}; /* du, je nach Geschlecht (Prüfung KG15) */
 function stimmungGesicht(art){const c={gut:'#13703e',achtung:'#b07f00',kritisch:'#c22a2f'}[art],m=art==='gut'?'M13 23q7 6 14 0':art==='achtung'?'M13 24h14':'M13 27q7-6 14 0';
   return`<svg class="st-gs" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}"/><circle cx="14" cy="16" r="2.6" fill="#fff"/><circle cx="26" cy="16" r="2.6" fill="#fff"/><path d="${m}" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>`;}
 function stimmungKarte(p){const B=bausteine(p),z=zielStimmung(p),st=stimmung(p),e=erwartungEinsatz(p),f=freundeVon(p),r=rivalen(p),vs=(S.vs||[]).filter(v=>v.pid===p.id&&v.stand==='offen'),gFrei=gespraecheFrei(),W=RKA.wechsel;

@@ -37,7 +37,7 @@ const TIPPS=[
   'Vor einer Präsidentenwahl nennt der Vorstand (Kachel im Büro) den Gegenkandidaten und sein Programm. Du kannst einen der beiden öffentlich unterstützen. Liegst du richtig, gibt es einen Bonus beim Vertrauen, sonst einen Abzug. Ein neuer Präsident beginnt aber nahe 50.',
   'Einmal je Saison kannst du beim Vorstand ein Budgetgespräch führen: mehr Transferbudget oder ein größerer Gehaltsrahmen bis Saisonende.',
   'Mit einem Neuzugang dürfen die Gehälter höchstens 10 % über dem Rahmen des Vorstands liegen, sonst gibt er das Gehalt nicht frei. Die Kachel „Gehälter“ im Kader zeigt den Stand.',
-  'Ein bekannter Trainer bekommt in Pressekonferenzen eine Frage mehr, ab Ruf 70.',
+  'Ab Ruf 70 bekommst du in Pressekonferenzen eine Frage mehr.',
   'Was die Fans über deinen Verein schreiben, steht auf der Seite Fans unter „Aus dem Fanforum“.'
 ];
 // Fan-Stimmen im Netz (L5, K27 §5.4f): erfundene Namen im Fanforum und Beiträge je Thema. {n} Publikumsliebling, {g} Derbygegner. Ergänzen erwünscht, Reihenfolge egal.

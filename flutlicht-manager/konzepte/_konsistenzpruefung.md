@@ -5000,4 +5000,33 @@ Ohne Befund blieben:
 | KF7 | Niedrig (Test): `\büber` traf nie (ohne u-Flag ist „ü“ kein Wortzeichen). Ein Tippfehler wie `{verein:akkk}` fiel nicht auf. Es gab keine Probe ohne Gegner. | ✅ behoben: Grenze ausdrücklich, Prüfung auf bekannte Fälle, Probe ohne Gegner. |
 | KF8 | Kleinigkeit: „(Zerrung, …, vorher: Zerrung)“, wenn die Verletzung nicht wechselt. | ✅ behoben: „vorher“ nur bei neuer Art. |
 | KF9 | Kleinigkeit: Ohne Verein wurde aus jedem `{verein:…}` „ein Verein“, auch am Satzanfang und als Objekt. | ✅ behoben: „Ein Verein“, „einen Verein“, „von einem Verein“ … |
+## KG. Prüfung von cfb83c3 (Prüfung KF) und Suche nach fehlenden weiblichen Formen (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- `pkOffen`, `pkWahl` und der Filter in `presseAnlass` sind richtig.
+- Die Namen aus `kwWer` stehen alle in der Einzahl.
+- Der Ersatz „einem Verein“ in den Karten ist richtig.
+- Statistik, Finanzen, Medizin und die Wortgrenze im Test sind richtig.
+- Diese Stellen nutzen `trainerIn` oder `S.mgrW` schon richtig: Ruf, Disziplin, Trainerkarte, Karriere, Live-Spiel, Vorstand, Lizenznamen, „Cheftrainerin“ in der Zeitung zum Start.
+- Die Fragen und Antworten der Presse siezen oder stehen in der ersten Person und brauchen deshalb keine weibliche Form.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KG1 | Mittel: KF1 war nur halb behoben. Ohne Gegner war die Antwort richtig, die Schlagzeile im Zeitungsecho hieß aber „Anna Berger stichelt gegen “, weil beide Texte einen Gegner brauchen. | ✅ behoben: dritte Schlagzeile ohne Gegner („{trainer} teilt aus: …“). Neue Prüfung über alle Schlagzeilen mit Gegner. |
+| KG2 | Niedrig: Die Regel aus KF4 für Vereinsnamen in der Mehrzahl galt nur in `platzhalter`. Direkte Aufrufe ergaben „Die Würzburger Kickers hat ihn … ausgeliehen“. | ✅ vorläufig: Die Regel steht jetzt in `mitVerein` selbst. |
+| KG3 | Kleinigkeit: Die Kachel Testspiele sagte „Bis dahin erledigt das der Co-Trainer“, das Trainingslager bucht aber niemand. Ein Kommentar stand an der falschen Zeile. | ✅ behoben: `kwWer` nennt nur jemanden, wenn alle Bereiche der Kachel dieselbe Automatik haben. |
+| KG4 | Kleinigkeit (Test): Keine Prüfung für Schlagzeilen ohne Gegner und für den Fragenfilter. Die Katalogprüfung übersah `{gegnr:dat}`. | ✅ behoben. |
+| KG5 | Mittel: „Danke, Trainer. Das wollte ich hören.“ (Spielergespräch) | ✅ „Trainerin“ für Frauen. |
+| KG6 | Mittel: Schlagzeile „Ohne den Chef: Co-Trainer spricht für …“. Bis zur C-Lizenz geht der Co-Trainer zu jeder Pressekonferenz. | ✅ `{w:den Chef\|die Chefin}`: Neuer Platzhalter `{w:männlich\|weiblich}` in `platzhalter` für Karten und Presse. |
+| KG7 | Mittel: „{trainer} rechnet mit seiner Mannschaft ab“ | ✅ „mit der eigenen Mannschaft“ |
+| KG8 | Niedrig: „Trainer gegen {spieler}: Zoff bei …“ | ✅ `{w:Trainer\|Trainerin}` |
+| KG9 | Niedrig: Karte Rückendeckung: „Der Trainer hat unser volles Vertrauen“ | ✅ `{w:Der Trainer\|Die Trainerin}` |
+| KG10 | Niedrig: „die Kabine sieht einen klaren Trainer“ | ✅ „eine klare Linie“ |
+| KG11 | Niedrig: Medien: „Als bekannter Trainer bekommst du … eine Frage mehr“ | ✅ „Dein Ruf bringt dir … eine Frage mehr“ |
+| KG12 | Niedrig: „Trainer der Saison“ in der Meldung, der Vitrine und der Karriere | ✅ „Trainerin der Saison“ für Frauen. |
+| KG13 | Niedrig: Bankgrund „neuer Trainer, jeder bekommt seine Chance“ | ✅ „neue Trainerin“ für Frauen. |
+| KG14 | Niedrig: Nebenaufgabe „Bleib cool“: „Das war nicht cool, Trainer.“ | ✅ „Coach“ |
+| KG15 | Niedrig: Stimmungsbaustein „▲ Trainer“, „Trainer (Rolle, Gespräche) hebt seine Stimmung“ | ✅ „Trainerin“ für Frauen. |
+| KG16 | Kleinigkeit: Tipp „Ein bekannter Trainer bekommt …“ | ✅ „Ab Ruf 70 bekommst du …“ |
+| KG17 | Kleinigkeit: Der Würfel für den Namen schlug nur Männernamen vor, der Platzhalter hieß „etwa Jonas“. | ✅ Mit Frau gewählt: Frauennamen und „etwa Lena“. Die Wahl Mann oder Frau kommt erst nach dem Namen. Wer zurückgeht, bekommt passende Vorschläge. |
 
