@@ -4962,7 +4962,7 @@ Teil 2: Die Durchsicht der Textvorlagen fand vor allem Vereinsnamen ohne Artikel
 | KE2 | Mittel: Dasselbe in `daten/presse.js` (Fragen, Antworten, Schlagzeilen, Interviews, Gerüchte): „Was hat Sie an FC Schalke 04 gereizt?“, „Respekt vor FC Bayern München?“, „X darf TSG Hoffenheim verlassen“. | ✅ behoben: `pkText` und `gerText` laufen über `platzhalter`, die Texte haben die Fälle. Schlagzeilen-Anfänge und „gegen {gegner}“ bleiben ohne Artikel (vorläufig: so schreibt das Spiel überall). |
 | KE3 | Mittel: „Angebot von FC Schalke 04, TSG Hoffenheim“ auf der Karte „Interesse anderer Vereine“. | ✅ behoben: „Angebote vom FC Schalke 04 und von der TSG Hoffenheim“. |
 | KE4 | Mittel: „Mit FC Schalke 04 einig über …“ (Spielerfenster) und „Einigung mit TSG Hoffenheim über …“. | ✅ behoben: „Mit dem FC …“, „mit der TSG …“. |
-| KE5 | Niedrig: Rekordtransfer „von FC Bayern München zu TSG Hoffenheim“, auch dauerhaft unter Statistik → Rekorde, „Trainer von …“. | ✅ behoben („vom … zur …“). Schon gespeicherte Rekorde behalten ihren alten Text. |
+| KE5 | Niedrig: Rekordtransfer „von FC Bayern München zu TSG Hoffenheim“, auch dauerhaft unter Statistik → Rekorde, „Trainer von …“. | ✅ behoben („vom … zur …“), erst mit KF2: Die Änderung war im Commit von KE verloren gegangen. Schon gespeicherte Rekorde behalten ihren alten Text. |
 | KE6 | Niedrig: „Auswärtsspiel in FC Bayern München“ in der Stadion-Szene. | ✅ behoben: „Auswärtsspiel beim …“. |
 | KE7 | Niedrig: „an“ + Name: „Verliehen an FC Schalke 04“, automatische Leihen und Verkäufe, Boni, Europapokal-Platz, Partner. | ✅ behoben: „an den …“/„an die …“. |
 | KE8 | Niedrig: Bonus-Meldungen „mit SpVgg Greuther Fürth aufgestiegen“, „Der Bonus von FC …“, „hat FC … verlassen“. | ✅ behoben. |
@@ -4976,4 +4976,28 @@ Teil 2: Die Durchsicht der Textvorlagen fand vor allem Vereinsnamen ohne Artikel
 | KE16 | Kleinigkeit: „Vergleich mit FC Schalke 04“ in der Spielvorschau. | ✅ behoben: „Vergleich mit dem …“. |
 
 Neue Prüfung in `tests/presse.js`: Sie setzt alle Karten-, Presse- und Gerüchtetexte mit vier schwierigen Namen ein (FC Schalke 04, TSG Hoffenheim, Würzburger Kickers, Hallescher FC). Gesucht wird nach Präposition oder Verb plus Name ohne Artikel und nach übrig gebliebenen Platzhaltern, dazu vier feste Proben.
+## KF. Prüfung von a1094a0 (Prüfung KE) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Jeder Wert für verein/gegner/klub ist ein schlichter, nicht maskierter Vereinsname. Maskiert wird beim Anzeigen wie vorher.
+- Kein doppelter Artikel: In `daten/` steht kein „vom/beim/am {verein}“.
+- Alle Fälle in den Daten sind grammatisch richtig. `{x:Nom}` steht nur am Satzanfang oder nach einem Doppelpunkt.
+- In den Daten fehlt kein Objekt oder Präpositionalfall mehr.
+- Die Liste „Angebote vom …, von der … und vom …“ wird einmal maskiert.
+- Die Bonus-Meldungen betreffen nur deutsche Vereine.
+- Die Tabellen für „an“/„am“ stimmen.
+- In Node erreicht `F` die globalen Funktionen und `W.ev('KARTEN')` die Konstante.
+- Kein Test vergleicht einen geänderten Text wörtlich.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KF1 | Hoch: Fehler durch KE. Ohne Gegner (Antritts-Pressekonferenz, Tabellenführer) erkannte `pkOffen` die neue Form `{gegner:Nom}` nicht als offen. In zwei von drei Fällen stand als Antwort „{gegner:Nom} redet viel. Wir lassen den Ball sprechen.“ auf der Karte, die Schlagzeile hieß dann „… provoziert {gegner:akk}“. | ✅ behoben: `pkOffen`, der Rest in `pkWahl` und der Fragenfilter in `presseAnlass` (KF3) kennen `{x:Fall}`. Neue Prüfung: Ohne Gegner bleibt nur die Antwort ohne Platzhalter. |
+| KF2 | Mittel: KE5 war als behoben markiert, aber `js/statistik.js` war unverändert. Mein Skript las die Datei für eine spätere Ersetzung neu ein und verwarf so die ersten vier. | ✅ behoben: Rekordtransfer „vom … zum …“, Vereinsrekorde, „Trainer vom …“. Meine Skripte lesen jede Datei nur noch einmal ein. |
+| KF3 | Niedrig: Der Fragenfilter in `presseAnlass` suchte `{gegner}` wörtlich und übersah `{gegner:dat}`. | ✅ behoben (mit KF1). |
+| KF4 | Niedrig: Vereine mit Namen in der Mehrzahl (Würzburger Kickers, Stuttgarter Kickers): „Die Würzburger Kickers steht ganz oben“. Das war auch ohne Artikel falsch, mit Artikel fällt es auf. | ✅ vorläufig: Als Subjekt (`{x:Nom}`, `{x:nom}`) stehen solche Namen ohne Artikel, wie vorher. Die Verben der Texte stehen in der Einzahl. |
+| KF5 | Niedrig: KE15 war nur halb behoben. Andere Kacheln sagten „Bis dahin erledigt das der Trainerstab“, auch Stadion und Fans ohne jede Automatik. | ✅ behoben: `kwWer` nennt, wer den Bereich laut Regeln übernimmt. Ohne Automatik steht der Satz nicht da. |
+| KF6 | Niedrig: Übersehen: „FC X hat ihn … ausgeliehen“, „. FC X zahlt 50 %“ (Leihe-Karte), „X an FC …“ (Boni in den Finanzen), „FC X rechnet ihn zur Hälfte an“ (ⓘ). | ✅ behoben. |
+| KF7 | Niedrig (Test): `\büber` traf nie (ohne u-Flag ist „ü“ kein Wortzeichen). Ein Tippfehler wie `{verein:akkk}` fiel nicht auf. Es gab keine Probe ohne Gegner. | ✅ behoben: Grenze ausdrücklich, Prüfung auf bekannte Fälle, Probe ohne Gegner. |
+| KF8 | Kleinigkeit: „(Zerrung, …, vorher: Zerrung)“, wenn die Verletzung nicht wechselt. | ✅ behoben: „vorher“ nur bei neuer Art. |
+| KF9 | Kleinigkeit: Ohne Verein wurde aus jedem `{verein:…}` „ein Verein“, auch am Satzanfang und als Objekt. | ✅ behoben: „Ein Verein“, „einen Verein“, „von einem Verein“ … |
 

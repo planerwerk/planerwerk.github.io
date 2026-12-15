@@ -213,10 +213,14 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
 // Vereinsnamen in Texten (Prüfung KE1, KE2): Karten, Presse und Gerüchte setzen Vereine mit Artikel ein („vom FC …“, „bei der TSG …“, „den FC …“)
 {const {W,F}=welt(),namen=['FC Schalke 04','TSG Hoffenheim','Würzburger Kickers','Hallescher FC'],texte=[];
   const sammle=o=>{if(typeof o==='string'){if(/\{(verein|gegner|klub)/.test(o))texte.push(o);}else if(o&&typeof o==='object')Object.values(o).forEach(sammle);};sammle(W.ev('KARTEN'));sammle(W.ev('PRESSE'));
-  const schlecht=/\b(von|bei|zu|mit|an|aus|in|über|vor|zwischen|hat|sehen|macht|provoziert|verlassen|zieht)\s+(FC|TSG|Hallescher|Würzburger)\b|\{(verein|gegner|klub)[:}]/,falsch=[];
+  const schlecht=/(?:^|[\s„(])(von|bei|zu|mit|an|aus|in|über|vor|zwischen|hat|sehen|macht|provoziert|verlassen|zieht)\s+(FC|TSG|Hallescher|Würzburger)\b|\{(verein|gegner|klub)[:}]/,falsch=[]; /* Grenze ausdrücklich, \b kennt kein „ü“ (Prüfung KF7) */
+  const formen=new Set();texte.forEach(s=>{for(const m of s.matchAll(/\{(?:verein|gegner|klub):(\w+)\}/g))formen.add(m[1]);});const fremd=[...formen].filter(x=>!['akk','dat','nom','Nom','am','an'].includes(x)); /* Tippfehler wie {verein:akkk} (Prüfung KF7) */
   for(const nm of namen)for(const s of texte){const x=F.platzhalter(s,{verein:nm,gegner:nm,klub:nm});if(schlecht.test(x))falsch.push(x.slice(0,90));}
   const proben=[F.platzhalter('Der Präsident von {verein} ruft an.',{verein:'FC Schalke 04'}),F.platzhalter('{spieler} darf {verein:akk} verlassen',{spieler:'X',verein:'TSG Hoffenheim'}),F.platzhalter('Was hat Sie {verein:am} gereizt?',{verein:'Hallescher FC'}),F.platzhalter('{klub} verhandelt mit {verein}',{klub:'',verein:'Borussia Dortmund'})];
   const soll=['Der Präsident vom FC Schalke 04 ruft an.','X darf die TSG Hoffenheim verlassen','Was hat Sie am Halleschen FC gereizt?',' verhandelt mit Borussia Dortmund'];
+  const ohneGegner=[0,1,2].map(k=>F.pkWahl(['{gegner:Nom} redet viel.','Vor {gegner:dat} habe ich Respekt.','Die sollen sich warm anziehen.'],{verein:'FC Schalke 04'},k)); /* ohne Gegner fallen die Texte mit {gegner:…} weg (Prüfung KF1) */
+  pruef(ohneGegner.every(x=>x==='Die sollen sich warm anziehen.')&&F.pkOffen('{gegner:Nom} x'),'Ohne Gegner keine Antwort mit offenem Platzhalter {gegner:…}',ohneGegner.join(' | '));
+  pruef(!fremd.length,'Nur bekannte Fälle in den Vereinsplatzhaltern',[...formen].join(', '));
   pruef(texte.length>50&&!falsch.length&&proben.every((x,i)=>x===soll[i]),'Vereinsnamen in Karten, Presse und Gerüchten mit Artikel',`${texte.length} Texte, ${falsch.length} falsch${falsch.length?': '+falsch.slice(0,3).join(' | '):''}${proben.every((x,i)=>x===soll[i])?'':', Proben: '+proben.join(' | ')}`);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

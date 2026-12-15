@@ -321,7 +321,7 @@ function verfahrenTag(d){const l=S.verfK;if(!l||!l.length)return;const h=absTag(
   mitStrom(strom('verfahren',S.season,d),()=>f.forEach(v=>{if(v.s!==S.season||v.t!==S.my||S.fired||v.tag>h)return;const c={titel:v.titel};v.folge.forEach(w=>kartenWirkung(w,v.b,c));news(kartenText(v.text,v.b),'bad');}));} /* eigener Strom, falls eine Folgewirkung würfelt (Hinweis aus Prüfung FS) */
 // Text mit Platzhaltern, Varianten reihum
 function kartenText(t,b){const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
-  return platzhalter(t,{verein:v?v.name:null}).replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/\{verein(?::\w+)?\}/g,'ein Verein').replace(/\{praesident\}/g,'der Präsident')
+  return platzhalter(t,{verein:v?v.name:null}).replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{verein\}/g,'$1$2 einem Verein').replace(/\{verein(?::(\w+))?\}/g,(m,f)=>({Nom:'Ein Verein',akk:'einen Verein',dat:'einem Verein',am:'an einem Verein',an:'an einen Verein'})[f]||'ein Verein').replace(/\{praesident\}/g,'der Präsident')
     .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${stabRolle(x)})`:'ein Mitarbeiter';}) /* K16c */
     .replace(/\{geld:(-?\d+)\}/g,(m,x)=>fmt(Math.abs(kartenGeld(+x))))  // Betrag nach Liga (K23f)
     .replace(/\{anteil:(\d+)\}/g,(m,x)=>fmt(investorPreis(b,x/100)));} // Investor (L4): Preis für diesen Anteil aus der Bewertung b.wert

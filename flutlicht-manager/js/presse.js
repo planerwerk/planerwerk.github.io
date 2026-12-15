@@ -5,11 +5,11 @@
 // Zufall: Anlass und Fragen im Strom 'presse', deine Antworten im Grundstrom (deine Handlung).
 function presseS(){return S.presse||(S.presse={klima:RPK.klimaStart,n:{},letzte:-99,sperre:{},arten:[],aus:{},aussagen:[]});}
 const pkText=(s,c)=>platzhalter(s,c); /* Vereinsnamen mit Artikel (Prüfung KE2) */
-const pkOffen=s=>/\{\w+\}/.test(s);
+const pkOffen=s=>/\{\w+(?::\w+)?\}/.test(s); /* auch {gegner:Nom} (Prüfung KF1) */
 function pkKontext(pk){const t=myT(),p=pk.pid!=null?PIX.get(pk.pid):null;return{verein:t.name,gegner:pk.gegner!=null?tn(pk.gegner):null,spieler:p?p.n:null,platz:rank(t.lg,S.my),serie:pk.serie!=null?pk.serie:null,trainer:S.mgr||'Der Trainer',liga:ligaName(t.lg),medium:pk.medium&&PRESSE.medien[pk.medium]?PRESSE.medien[pk.medium].name:null,
   gtrainer:pk.gegner!=null?trainerName(pk.gegner):null,zitat:pk.zitat?pkText(pk.zitat,{verein:t.name}):null};} /* gtrainer, zitat: Stichelei (K29e) */
 // Text ohne offene Platzhalter, fest gewählt (k), sonst der erste passende
-function pkWahl(l,c,k){const ok=l.map(x=>pkText(x,c)).filter(x=>!pkOffen(x));return ok.length?ok[k%ok.length]:pkText(l[0],c).replace(/\{\w+\}/g,'');}
+function pkWahl(l,c,k){const ok=l.map(x=>pkText(x,c)).filter(x=>!pkOffen(x));return ok.length?ok[k%ok.length]:pkText(l[0],c).replace(/\{\w+(?::\w+)?\}/g,'');}
 const jMedium=n=>(PRESSE.journalisten.find(j=>j.n===n)||{m:'fach'}).m;
 // Journalist nach Medienklima (K29d): unter 50 kommen Boulevard und Portal öfter, darüber die übrigen. Ein Wurf x wie vorher, bei Klima 50 dieselbe Wahl wie vor K29d.
 function pkJournalist(x){const js=PRESSE.journalisten,K=RPK.klimaFragen,d=(50-presseS().klima)/50*K.gewicht,g=js.map(j=>Math.max(0,1+(K.scharf.includes(j.m)?d:-d))),s=g.reduce((a,b)=>a+b,0);
@@ -46,7 +46,7 @@ function stichelOffen(pk){if(!pk.profil||pk.i>0||S.fired||pk.s!==S.season||autoB
 // ---------- Anlass (K29 §4.1) ----------
 function presseAnlass(art,o={}){if(S.phase!=='play'||S.pk||S.fired)return false;const P=presseS(),Q=RPK,heute=absTag(S.tag),A=PRESSE.anlaesse[art];if(!A)return false;
   if((P.n[S.season]||0)>=Q.budget||heute-P.letzte<Q.abstand||(P.sperre[art]!=null&&heute-P.sperre[art]<Q.sperre))return false;
-  return mitStrom(strom('presse',S.season,S.tag,art),()=>{let l=A.fragen.filter(f=>(o.pid!=null||!f.sp)&&(o.gegner!=null||!f.t.includes('{gegner}'))&&(o.serie!=null||!f.t.includes('{serie}'))&&(o.medium!=null||!f.t.includes('{medium}'))&&(!f.trainer||o.trainer));if(!l.length)return false;
+  return mitStrom(strom('presse',S.season,S.tag,art),()=>{let l=A.fragen.filter(f=>(o.pid!=null||!f.sp)&&(o.gegner!=null||!/\{gegner[:}]/.test(f.t))&&(o.serie!=null||!f.t.includes('{serie}'))&&(o.medium!=null||!f.t.includes('{medium}'))&&(!f.trainer||o.trainer));if(!l.length)return false;
     const n=Math.min(l.length,Q.fragen[0]+Math.floor(R()*(Q.fragen[1]-Q.fragen[0]+1))+(P.klima<Q.klimaFragen.bohrenUnter?Q.klimaFragen.bohrenPlus:0)+(ruf()>=Q.ruf.mehrFragenAb?1:0)),fr=[]; /* schlechtes Klima: eine Frage mehr (K29d); bekannter Trainer: eine mehr (K28) */
     while(fr.length<n&&l.length)fr.push(l.splice(Math.floor(R()*l.length),1)[0]);
     const tg=S.tag+(o.morgen&&S.tag+1<S.plan.ende?1:0); /* morgen: nach dem Spiel am Tag danach, mit Halt (Prüfung DR1), nicht über das Saisonende (DS2) */

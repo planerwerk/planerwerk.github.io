@@ -76,7 +76,7 @@ const krankFaktor=(t,heute)=>{const K=RMD.krankheit;return(t.hygBis||0)>=heute?K
 const gespritzt=p=>p.spritze===S.tag&&p.inj>0&&p.vl&&RMD.arten[p.vl.art].spritzen;
 function nachSpritze(p){if(!gespritzt(p))return;p.spritze=null;const neu=RMD.verschlimmerung[p.vl.art],q0=p.vl.q;
   if(R()<RMD.spritzen.verschlimmerung){const alt=RMD.arten[p.vl.art].name;if(neu){const rest=p.inj;p.vl=null;verletzen(p,q0,{art:neu,still:true});p.inj=Math.max(p.inj,rest);}
-    else p.inj+=7;if(p.team===S.my)news(`Die Spritze hat nicht gehalten: ${p.n} fällt länger aus als gedacht (${verletzungText(p)||'länger verletzt'}, vorher: ${alt}).`,'bad');}}
+    else p.inj+=7;if(p.team===S.my)news(`Die Spritze hat nicht gehalten: ${p.n} fällt länger aus als gedacht (${verletzungText(p)||'länger verletzt'}${neu?`, vorher: ${alt}`:''}).`,'bad');}}
 // Computer-Vereine spritzen nur in wichtigen Spielen, und nur Stammspieler mit kurzer Verletzung (K10 §7)
 function kiSpritzen(tid){if(tid>=1000||!stabMacht(tid,'medizin'))return;const sq=squad(tid),elfter=(sq.map(p=>p.str).sort((a,b)=>b-a)[10])||0;
   sq.forEach(p=>{if(p.inj>0&&p.inj<=10&&p.vl&&RMD.arten[p.vl.art].spritzen&&p.str>=elfter){p.spritze=S.tag;p.spritzeAm=S.tag;if(tid===S.my)stabMeldung(`Der Mannschaftsarzt spritzt ${p.n} für das wichtige Spiel fit.`);}});}

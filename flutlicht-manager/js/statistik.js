@@ -94,9 +94,9 @@ function statZuschauer(m,att){vereinsRekord(S.my,'zus',att,{txt:`gegen ${tn(m.a)
 function statTransfer(p,fee,von,nach){if(p&&typeof wlMerken==='function')wlMerken(p,von,nach,fee); /* Wechselliste (Test 8) */if(!p||!(fee>0))return;weiterverkaufPruefen(p,fee,von,nach);fansAbgang(p,von); // Verkauf eines Publikumslieblings (K27, U16)
   const st=statS(),de0=id=>id!=null&&id>=0&&id<1000&&!!S.teams[id],wann=stSaison(S.season);
   if(de0(nach)){const a=rekWelt().transfer;if(!a||fee>a.n){st.rek.welt.transfer={n:fee,pid:p.id,txt:`${p.n}, ${stVerein(von)} → ${stVerein(nach)}`,wann};
-    if(a)news( /* seit K34d gibt es immer einen echten Startwert, also immer melden (Prüfung DY5) */`Rekordtransfer: ${p.n} wechselt für ${fmt(fee)} von ${stVerein(von)} zu ${stVerein(nach)}. Bisher: ${a.txt} (${fmt(a.n)}).`,'tr');}
-    vereinsRekord(nach,'zu',fee,{txt:`${p.n} von ${stVerein(von)}`,wann});}
-  if(de0(von))vereinsRekord(von,'ab',fee,{txt:`${p.n} zu ${stVerein(nach)}`,wann});}
+    if(a)news( /* seit K34d gibt es immer einen echten Startwert, also immer melden (Prüfung DY5) */`Rekordtransfer: ${p.n} wechselt für ${fmt(fee)} ${mitVerein('von',stVerein(von))} ${mitVerein('zu',stVerein(nach))}. Bisher: ${a.txt} (${fmt(a.n)}).`,'tr');}
+    vereinsRekord(nach,'zu',fee,{txt:`${p.n} ${mitVerein('von',stVerein(von))}`,wann});}
+  if(de0(von))vereinsRekord(von,'ab',fee,{txt:`${p.n} ${mitVerein('zu',stVerein(nach))}`,wann});}
 
 // ---------- Jubiläen (K34 §8) ----------
 function jubilaeumSpiele(p,tid){const n=vereinsSpiele(p,tid),J=RSTAT.jubilaeum;if(n>0&&n%J.spiele===0)news(`Jubiläum: ${p.n} bestreitet sein ${n}. Pflichtspiel für ${tn(tid)}.`,'good');}
@@ -206,7 +206,7 @@ function stAnsichtEhrungen(st){const lg=STLG||myT().lg,A=st.arch.slice().reverse
   if(!A.length)return`<div class="card"><p>Die ersten Ehrungen gibt es am Ende der Saison ${stSaison(st.ab)}.</p></div>`;
   return`<div class="card"><div class="row between"><h3>Ehrungen ${ligaName(lg)}</h3>${stLigaWahl(lg)}</div></div><div class="grid">${A.map(a=>{const x=a.ehr[lg];if(!x)return'';
     const elf=Object.keys(RSTAT.ehrung.elf).map(pos=>x.elf.filter(e=>e[3]===pos).map(e=>`${stLink(e)} ${stNote(e[4])}`).join(', ')).filter(Boolean);
-    const tr=x.tr?`${x.tr[1]?`${esc(x.tr[1])} (${esc(stVerein(x.tr[0]))})`:`Trainer von ${esc(stVerein(x.tr[0]))}`} <span class="dim">(${de(x.tr[2],1)} Punkte über der Erwartung)</span>`:'–';
+    const tr=x.tr?`${x.tr[1]?`${esc(x.tr[1])} (${esc(stVerein(x.tr[0]))})`:`Trainer ${esc(mitVerein('von',stVerein(x.tr[0])))}`} <span class="dim">(${de(x.tr[2],1)} Punkte über der Erwartung)</span>`:'–';
     return`<div class="card"><h3>${stSaison(a.s)}</h3><div class="facts">${fact('Meister',esc(stVerein(a.m[lg-1])))}${lg===1?fact('Pokalsieger',esc(stVerein(a.p)))+(a.sc!=null?fact('Supercup',esc(stVerein(a.sc))):''):''}</div>
       <p><b>Torschützenkönig:</b> ${x.ts.length?x.ts.map(e=>`${stLink(e)}, ${e[3]} Tore`).join(' und '):'–'}</p><p><b>Spieler der Saison:</b> ${stLink(x.sp)}</p><p><b>Talent der Saison:</b> ${stLink(x.ta)}</p>
       <p><b>Trainer der Saison:</b> ${tr}</p><p><b>Elf des Jahres (4-3-3):</b><br>${elf.join('<br>')||'–'}</p></div>`;}).join('')}</div>`;}

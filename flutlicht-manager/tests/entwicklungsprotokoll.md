@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KF: Nacharbeit zu KE (15.12.):**
+    - Fehler aus KE behoben: Bei Pressekonferenzen ohne Gegner konnte „{gegner:Nom} redet viel“ als Antwort erscheinen.
+    - Die verlorenen Änderungen an der Statistik sind nachgeholt.
+    - Kacheln nennen, wer bis zur Lizenz übernimmt.
+    - Weitere Vereinsnamen mit Artikel.
+    - Grün (`testreihe.pl`):
+      - Node-Tests `presse` (23, rot nur der bekannte Mehr-Welten-Fehlalarm „Medienklima“), `karten`, `statistik`, `leihe`, `medizin`, `finanzen`, `geruechte`, `ansichten-rauch`.
+      - Seitenmodule `texte`, `spielerfenster`.
+    - Gegenprobe auf einer Kopie von a1094a0 mit dem neuen Test: `presse` rot („{gegner:Nom} redet viel.“).
+    - Im Spiel geprüft: Die gesperrten Kacheln mit Lernstufen nennen den Verein oder den Co-Trainer, ohne Automatik niemanden.
   - **Prüfung KE: Vereinsnamen mit Artikel, Einzahl und Mehrzahl (15.12.):**
     - Ereigniskarten, Pressekonferenzen, Schlagzeilen, Gerüchte und etwa 30 Meldungen setzen Vereinsnamen jetzt mit Artikel ein, zum Beispiel „vom FC Schalke 04“, „bei der TSG Hoffenheim“, „den Halleschen FC“.
     - Dazu einige Zählfehler („1 Paraden“, „1 eigene Wappen“, „10 VIP-Logen wird“).
