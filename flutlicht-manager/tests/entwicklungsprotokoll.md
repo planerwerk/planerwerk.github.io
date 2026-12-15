@@ -424,6 +424,21 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KC: Nacharbeit zu KB (15.12.):**
+    - Das Spielerfenster rollt auch mit A-Lizenz und Automatik nicht mehr: höchstens 820 px statt bis 929 px.
+    - Der Automatik-Hinweis hat an engen Stellen eine Kurzform mit ⓘ. Im Angebot steht er in der Titelzeile.
+    - Lange Vereinsnamen machen das Angebot nicht mehr zu hoch, gesperrte Prämien zeigen ein Schloss statt einer Zeile.
+    - Eine leere Sommerwahl aus älteren Ständen wird beim Laden gelöscht.
+    - Der Rauchtest öffnet jetzt auch Spielerfenster (fremd, mit Prämien, vereinslos, eigen) und meldet Code-Kommentare, die als Text im HTML landen. Mir war das beim Umbau selbst passiert: ein `/* … */` hinter dem `}` einer Vorlage stand als leere Zeile im Fenster. Eine Suche über alle Reiter und Spielerfenster fand sonst keinen.
+    - Zwei Fuzz-Läufe bis 2030, je vier Vereine, ohne Fehler und ohne Seitenfehler: Vereine 3, 11, 22 und 40 mit Auftakt-Versatz 3 (fz9); Dortmund, Mainz, Bielefeld und Verl (fz10).
+    - Grün (`testreihe.pl`):
+      - `spielerfenster-seite` mit Freiburg und Bayern: drei Spieler mit langen Vereinsnamen, ohne Lizenz, B- und A-Lizenz, Prämien zu und offen, jeder Teil der Akte, höchstens 820 px.
+      - `verhandlung`, `layout`.
+      - Node-Tests `ansichten-rauch` (200 Prüfungen), `vertraege`, `sommer`, `leihe`, `transfers`, `vorbereitung`.
+    - Gegenproben:
+      - Stand 5472b12 mit den neuen Tests: Spielerfenster rot (bis 951 px), `sommer` rot (KC3).
+      - Eingebauter Kommentar in einer Vorlage: `ansichten-rauch` rot.
+    - Hier nicht gelaufen: `tests/lizenz.js` (braucht `require`, läuft nur in Node). Er liest die Bereiche aus `lzHinweis(...)`, die Kurzform ändert daran nichts.
   - **Prüfung KB: Nacharbeit zu KA (15.12.):**
     - Fremde Spieler in einer Leihe haben wieder ihre Handlung.
     - Die Karte „Ausleihen“ unter der Akte ist kompakter, mit Lizenzhinweis höchstens 829 px.

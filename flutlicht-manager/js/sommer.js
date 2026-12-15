@@ -25,7 +25,8 @@ function auftaktSperre(vorher,satz){const k=S.teams&&auftaktIst(myT())>vorher?au
 // Nur ohne Marke S.auftaktNeu (neue Spiele und umgestellte Stände haben sie), sonst träfe es auch die erste Saison eines neuen Spiels (Prüfung JV1).
 // Hing ein Verein fest (Urlaub fertig nach dem Termin, im Sommer ohne angesetzten Urlaub; JS1), kommt der Auftakt still; der Saisonend-Urlaub kann dann beginnen (JV3).
 // War der Auftakt schon, wird er eingetragen, vor einem später verlegten Termin auf Tag 0 (JV4). Ein offener Saisonend-Urlaub (urlaubAb ohne „fertig“) bleibt (JV2).
-function auftaktUmstellen(){if(!S||!S.teams||S.auftaktNeu)return;const p=S.phase==='play';
+function auftaktUmstellen(){if(S&&S.sommer&&typeof S.sommer==='object'&&!Object.keys(S.sommer).length)delete S.sommer; /* leere Sommerwahl aus Ständen von f562d4a: die Vorbereitung hielt den Punkt für erledigt (Prüfung KC3) */
+  if(!S||!S.teams||S.auftaktNeu)return;const p=S.phase==='play';
   S.teams.forEach(t=>{if(t.auftaktAm||!aktiv(t)||t.urlaub>0||(t.urlaubAb!=null&&!t.urlaubFertig))return;const a=auftaktTag(t);
     if(t.urlaubFertig){if(p?S.tag>=a:t.urlaubAb==null){sommerAuftakt(t,a);if(S.phase==='sommer')sommerTag(t,null,S.tag);}}else if(p)sommerAuftakt(t,S.tag>=a?a:0);}); /* Sommerpause: Urlaub gleich beginnen, am letzten Tag käme er sonst nicht mehr (Prüfung JW6) */
   S.auftaktNeu=1;}

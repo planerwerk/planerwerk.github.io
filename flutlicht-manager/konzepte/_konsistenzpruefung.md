@@ -4911,4 +4911,21 @@ Ohne Befund blieben:
 | KB4 | Niedrig (geschätzt): Die vereinbarte Ablöse mit Prämien war nicht gemessen. | ✅ gemessen und behoben: Gestapelt (Text quer darüber, aus KA7) waren es 826 px mit Freiburg und 834 px mit Bayern. Mit dem Text links über dem Vertrag waren es sogar 854 px. Mit Prämien gelten deshalb auch für Vorvertrag und vereinbarte Ablöse die drei Spalten wie sonst: 778 px, Vorvertrag 793 px. Ohne Prämien bleibt der kurze Text quer darüber (Vorvertrag 688 px). Neue Prüfungen für beide Fälle. |
 | KB5 | Niedrig (Test): Die Prüfung „Ausleihen“ meldete einen falschen Grund beim Überspringen, fand eine doppelte Karte nicht und hatte keinen Fall mit Leihe. | ✅ behoben: eigener Grund für gesperrte Leihen. „Ausleihen“ muss genau einmal vorkommen. Fall mit Leihe (KB1). |
 | KB6 | Kleinigkeit (Test): KA1 und KA7 prüften nicht, ob die Prämien frei sind. KA1 prüfte nicht, ob der Testspieler das geschlossene Fenster zeigt. | ✅ behoben: Meldung, wenn die Prämien gesperrt sind. KA1 prüft den Text. `S.lizenz` kommt im `finally` zurück. |
+## KC. Prüfung von 1b20239 und 5472b12 (Prüfung KB) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Jeder Leser von `S.sommer` prüft vorher, ob es da ist. Eine fehlende Sommerwahl ist der normale Zustand neuer Spiele, also klappt Speichern und Laden.
+- `sofort()` in `tests/spielstand.js` verhält sich in Node genau wie das alte `save()`: Dort gibt es kein `window.addEventListener`, also kein verzögertes Speichern.
+- Alle Zweige des Angebots haben ihr Raster.
+- `.pk-ausleihen` trifft keine andere Karte.
+- Kein Weg zeigt „Ausleihen“ doppelt oder gar nicht.
+- Das Zurücksetzen in den Tests ist vollständig.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KC1 | Mittel: Die Prüfung mit Lizenz nutzte die B-Lizenz, dort sind die Prämien gesperrt. Der schlimmste Fall war damit nie gemessen: A-Lizenz, Prämien offen, drei Spalten, schmale Akte (288 px) mit „Ausleihen“ und dem langen Automatik-Satz (fünf Zeilen). | ✅ gemessen und behoben: bis 929 px (Teil Verein). Mit Transfer-Automatik waren es auch ohne Prämien 848 px, weil der Hinweis als eigene Zeile unter dem Angebot stand. Jetzt hat `lzHinweis(b,kurz)` eine Kurzform „Automatik · Macht der Verein ⓘ [Selbst machen]“, der Satz steht im ⓘ. Der Transfer-Hinweis steht in der Titelzeile des Angebots. „Ausleihen“ hat Titel und Knopf in einer Zeile und einen kürzeren Text. Höchstens 820 px. Die Prüfung läuft jetzt auch mit A-Lizenz und beiden Automatiken. |
+| KC2 | Niedrig: Die Prüfung „Ausleihen“ lag nur 1 px unter der Grenze und prüfte nur den ersten Spieler. Ein anderer Verein mit längerem Namen könnte die Grenze reißen. | ✅ bestätigt und behoben. Die Prüfung nimmt jetzt bis zu drei Spieler aus verschiedenen Vereinen, die längsten Vereinsnamen zuerst. Damit zeigte sich ein alter Fehler: Bei langen Namen (Mönchengladbach, Sonnenhof Großaspach) war das Fenster auch ohne „Ausleihen“ bis 853 px hoch. Der Vereinsname stand zweimal in der schmalen Ablösespalte und brach um. Jetzt steht dort „Ablöseforderung: etwa …“ (wie „Forderung“ beim Vertrag) und „Weiterverkaufsbeteiligung: 15 % für den Verein …“, der Name steht ja groß oben rechts. Unter gesperrten Prämien steht statt einer eigenen Zeile ein Schloss mit dem Satz beim Überfahren, wie an den anderen gesperrten Stellen im Fenster. Das ⓘ hinter „Transferangebot“ steht in der Titelzeile. Ergebnis: Lange Namen ohne Lizenz 801 px, B-Lizenz 801 px, geschlossenes Fenster mit Prämien 811 px. |
+| KC3 | Niedrig: Stände von f562d4a können eine leere Sommerwahl `{}` enthalten. Die Vorbereitung hält den Punkt dann für erledigt. | ✅ behoben: `auftaktUmstellen` (beim Laden) löscht eine leere Sommerwahl. Neue Prüfung in `tests/sommer.js`, auch dass eine gewählte Sommerwahl bleibt. |
+| KC4 | Kleinigkeit (Test): Die Prüfung KB1 hatte nur eine Leihe zwischen zwei Computer-Vereinen. | ✅ behoben: auch ein von dir verliehener Spieler, mit „Im Winterfenster zurückholen“ in der Handlung. |
+| KC5 | Kleinigkeit (Test): Liegt die Testwelt im Januar, fällt der erste geschlossene Tag in die Vorvertragszeit. Die Prüfung KA1 hätte dann den Vorvertrag als Fehler gemeldet. | ✅ behoben: Die Prüfung erwartet dann den Vorvertrag. |
 

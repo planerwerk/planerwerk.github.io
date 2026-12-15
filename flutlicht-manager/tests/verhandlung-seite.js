@@ -89,7 +89,7 @@ module.exports=async()=>{
       else L.push('Kein Verein mit deutlich mehr Ansehen für die Probe JH3');
       const r=S.pl.find(x=>stammGeschuetzt(x)&&RLE.holenRollen.includes(kaderRolle(x))&&!x.wech&&!istLeihe(x));
       if(r){if(fensterOffen())pruef(/auch nicht leihweise/.test(ausleihenGrund(r)||''),`${r.n} (${kaderRolle(r)}) ist geschützt, aber ausleihbar: „${ausleihenGrund(r)}“`);
-        pruef(!/würde ihn bis zum Saisonende abgeben/.test(leiheKarte(r)),`Karte von ${r.n} bietet „Ausleihen“ an, obwohl er zu keinem Preis zu haben ist`);}
+        pruef(!/<h3>Ausleihen<\/h3>/.test(leiheKarte(r)),`Karte von ${r.n} bietet „Ausleihen“ an, obwohl er zu keinem Preis zu haben ist`);}
       else L.push('Kein geschützter Ergänzungs- oder Rotationsspieler für die Probe JI2');}
     // 9
     {const h=kandidat(schon());if(h){ /* kandidat nimmt nur Spieler ohne Verhandlung (Prüfung JK5) */trAngebot(h.id);await w(30);const Fh=forderung(h),st=RM.runden||25000;setz(Math.round(Fh*0.92/st)*st,0,0);trBieten();await w(20);

@@ -9,6 +9,7 @@ if(CI)process.on('uncaughtException',e=>{console.log(`::error title=Rauchtest Ob
 const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was}: ${text}`);if(CI)console.log(`::error title=Rauchtest Oberfläche::${was}: ${String(text).replace(/[\r\n]+/g,' ').slice(0,300)}`);};
 function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
     if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);
+    {const k=/[^\n]{0,40}\/\*[^\n]{0,60}/.exec(ohne.replace(/<(style|script)[^]*?<\/\1>/g,'').replace(/<[^>]*>/g,' ')); /* nur der sichtbare Text, ohne Tags und Attribute (accept="image/*") */if(k)melde(was,`Code-Kommentar als Text im HTML (steht in einer Vorlage statt im Code): …${k[0].replace(/\s+/g,' ')}…`);} /* Prüfung KC */
     // Kästen sauber geöffnet und geschlossen (der Browser repariert das still, das Layout verrutscht dann): div, section, table, tr, button, svg, g
     for(const tag of ['div','section','table','tr','button','svg','g']){const auf=(ohne.match(new RegExp(`<${tag}[\\s>]`,'g'))||[]).length,zu=(ohne.match(new RegExp(`</${tag}>`,'g'))||[]).length;
       if(auf!==zu)melde(was,`<${tag}> ${auf}× geöffnet, ${zu}× geschlossen`);}}
@@ -24,6 +25,7 @@ function rundgang(name,{W,F,ov}){
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));
   pruefe(`${name}: Büro als Szene`,()=>F.bueroSzene());pruefe(`${name}: Trainerkarte`,()=>F.trainerKarte());
+  for(const [wer,det] of [['fremder Spieler',0],['fremder Spieler, Prämien offen',1],['vereinsloser Spieler',0],['eigener Spieler',0]])pruefe(`${name}: Spielerfenster, ${wer}`,()=>{const id=W.ev(wer.startsWith('fremd')?'(S.pl.find(p=>p.team>=0&&p.team!==S.my&&!p.wech&&!p.leihe&&!stammGeschuetzt(p)&&!istAusland(p))||{}).id':wer.startsWith('verein')?'(S.pl.find(p=>p.team<0)||{}).id':'(S.pl.find(p=>p.team===S.my)||{}).id');if(id==null)return '';W.ev(`VT_DETAIL=${det}`);try{F.openP(id);const h=ov();if(wer.startsWith('fremd')&&W.ev("frei('transfers')")&&!/pk-angebot/.test(h))melde(`${name}: Spielerfenster, ${wer}`,'kein Angebot im Fenster');return h;}finally{W.ev('VT_DETAIL=0');}}); /* mit Lernstufen auch gesperrte Prämien (Prüfung KC) */
   pruefe(`${name}: Spielstand`,()=>{F.menu();return ov();});pruefe(`${name}: Einstellungen`,()=>{F.menu('einst');return ov();});
   for(const k of W.ev('kwKacheln()'))pruefe(`${name}: Kachel ${k.id}`,()=>{F.kachelOeffnen(k.id);const tab=W.ev('TAB');if(!W.ev('V')[tab])throw new Error('führt zu unbekannter Ansicht '+tab);return W.ev(`V['${tab}']()`);});
   W.ev("TAB='buero'");}

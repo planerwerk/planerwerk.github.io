@@ -135,7 +135,7 @@ const vertragsDruck=p=>{const B=RVT.bank;return (p.ct===1&&!p.wech?(hatEig(p,'so
 // ---------- Anzeige ----------
 // Vorschlag für die Laufzeit (K35e R4, 5.12.2026, popolupo, vorläufig): die Mitte (3 Jahre). Kürzer will kein Älterer, länger kein Junger (RVT.laufzeit), so gibt es keinen Abschlag.
 const vtLaufzeitVorschlag=p=>Math.min(RVT.laufzeit.mitte,p.age<18?RVT.laufzeit.maxU18:RVT.laufzeit.max);
-let VT_DETAIL=0; // Prämien und Klauseln im Formular zeigen (nur ab der A-Lizenz)
+let VT_DETAIL=0; // Prämien und Klauseln im Formular zeigen (nur ab der A-Lizenz); gesperrt: Schloss mit Satz beim Überfahren statt einer eigenen Zeile unter dem Knopf (Prüfung KC2)
 // Formular für ein Vertragsangebot (Verlängerung oder Wechsel). F: Forderung, tid: Verein, vereinslos: Handgeld vorschlagen
 function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT_DETAIL&&frei('praemien'),hg=vereinslos?Math.round(vtVorschlag(F)*RF.handgeld/1000)*1000:0,pr=p.vp?praemienErwartung(p,tid,p.vp):null;
   const feld=(id,label,wert,schritt='0.01',vs,sp)=>`<label>${label} <input id="${id}" type="number" step="${schritt}" min="0" value="${wert}"${vs!=null?` data-vorschlag="${vs}"`:''}${sp?` data-spanne="${sp}"`:''}></label>`; /* vs: Vorschlag (K35e R4), gestrichelt bis zur ersten Änderung, ↺ stellt ihn wieder her; sp: Spanne des Reglers darunter (T41.5) */
@@ -146,7 +146,7 @@ function vertragFormular(p,F,tid,vereinslos,laufzeitId){const z=vtZone(F),det=VT
       ${feld('vt_ak','Ausstiegsklausel (Mio €, leer = keine)','')}<label>Ligaklausel <select id="vt_lk">${RVT.ligaklausel.stufen.map(x=>`<option value="${x*100}">${x?`−${x*100} % Gehalt bei Abstieg`:'keine'}</option>`).join('')}</select></label>
       <label>Zielvorgabe <select id="vt_zv"><option value="">keine</option><option value="1"${p.zv&&p.team===S.my?' selected':''}>ab ${RVT.zielvorgabe.spiele} Pflichtspielen Gehalt +${Math.round(RVT.zielvorgabe.plus*100)} %</option></select></label>
       <p class="dim">Prämien sieht er mit seinem Erwartungswert, Vorsichtige mit Abschlag. Eine Ausstiegsklausel nimmt ihm Gehalt ab, eine Ligaklausel kostet extra.</p></div>` /* eigener Block: im Spielerfenster eine eigene Spalte (Prüfung JZ1) */
-      :`<button onclick="vertragDetails(${p.id})"${lzAus('praemien')}>Prämien und Klauseln</button>${lzHinweis('praemien')}`}
+      :`<div class="vt-knopf"><button onclick="vertragDetails(${p.id})"${lzAus('praemien')}>Prämien und Klauseln</button>${frei('praemien')?lzHinweis('praemien'):lzSchloss('praemien','Prämien und Klauseln')}</div>`}
     ${pr?`<p class="dim">Laufende Prämien: bei einer üblichen Saison etwa ${fmt(Math.round(pr.erw/1000)*1000)}, höchstens ${fmt(Math.round(pr.max/1000)*1000)}.</p>`:''}`;}
 // Zeile in der Spielerkarte: was im Vertrag steht
 function vertragText(p){const l=[],pr=[];if(p.vp){const v=p.vp;if(v.a)pr.push(`Auflauf ${fmt(v.a)}`);if(v.p)pr.push(`Punkt ${fmt(v.p)}`);if(v.t)pr.push(`Tor ${fmt(v.t)}`);if(v.z)pr.push(`Zu-Null ${fmt(v.z)}`);}

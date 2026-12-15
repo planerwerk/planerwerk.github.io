@@ -77,7 +77,7 @@ module.exports=async()=>{
       pruef(!ip||!/Transferfenster|Schlüsselspieler/.test(ip.getAttribute('data-tip')||''),'Hinweis zur Ablöse im ⓘ an „Vertrag mit ihm“: '+(ip&&ip.getAttribute('data-tip')||'').slice(0,80));
       // Prüfung KA1: geschlossenes Fenster und Prämien offen, der längste Fall der Ablösespalte, bleibt unter 830 px
       if(!frei('praemien'))L.push('Prämien gesperrt (Lernstufe): Prüfung KA1 ohne Prämien');VT_DETAIL=1;closeOv();openP(f.id);await w(30);L.push(`Fenster zu, mit Prämien: ${hoehe()} px`);
-      {const abz=document.querySelector('#ov .pk-ab');pruef(!!abz&&/ist zu\.\s*Einigungen gelten ab/.test(abz.textContent),'Prüfung KA1: Der Testspieler zeigt nicht das geschlossene Transferfenster');}if(breit)pruef(hoehe()<=830,`Spielerfenster bei geschlossenem Transferfenster mit Prämien ${hoehe()} px hoch, erlaubt 830`);VT_DETAIL=VD0;
+      {const abz=document.querySelector('#ov .pk-ab');const vv=f.ct===1&&vorvertragZeit();pruef(!!abz&&(vv?/Vorvertrag/:/ist zu\.\s*Einigungen gelten ab/).test(abz.textContent),`Prüfung KA1: Der Testspieler zeigt nicht ${vv?'den Vorvertrag':'das geschlossene Transferfenster'}`);}if(breit)pruef(hoehe()<=830,`Spielerfenster bei geschlossenem Transferfenster mit Prämien ${hoehe()} px hoch, erlaubt 830`);VT_DETAIL=VD0;
       S.tag=tag0;closeOv();}
     { /* Prüfung KA7, KB4: Vorvertrag (nur ein kurzer Text statt Ablöse): ohne Prämien steht der Text quer über Vertrag und Abschluss, die Akte bleibt breit;
          mit Prämien drei Spalten wie sonst (gestapelt waren es bis 854 px); beides höchstens 830 px */
@@ -91,20 +91,24 @@ module.exports=async()=>{
       else L.push('Kein Spieler mit auslaufendem Vertrag zur Vorvertragszeit, Prüfung KA7 übersprungen');
       VT_DETAIL=VD0;S.tag=tag0;closeOv();}
     { /* „Ausleihen“ beim fremden Ergänzungsspieler: genau einmal, links unter der Akte; das Fenster rollt bei keinem Teil der Akte, auch mit Lizenzhinweis (Prüfung KA7, KB3, KB5) */
-      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&/<h3>Ausleihen<\/h3>/.test(leiheKarte(x)));
+      const kand=S.pl.filter(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&/<h3>Ausleihen<\/h3>/.test(leiheKarte(x))),qs=[];
+      for(const x of kand.sort((a,b)=>tn(b.team).length-tn(a.team).length||b.sal-a.sal))if(qs.length<3&&!qs.some(y=>y.team===x.team))qs.push(x); /* längste Vereinsnamen zuerst, je Verein einer (Prüfung KC2) */
+      const q=qs[0];
       if(!q)L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');else if(!frei('leihe'))L.push('Leihen gesperrt (Lernstufe), Prüfung „Ausleihen“ übersprungen');
       else{const lz0=S.lizenz;
-        for(const [nm,lz] of [['ohne Lizenz',lz0],['B-Lizenz, Leihen mit Automatik',{an:true,stufe:3,spiele:0,aufgaben:{},gel:{},auto:{leihe:1},s0:S.season,karte:null,verlauf:[]}]]){if(lz===undefined)delete S.lizenz;else S.lizenz=lz;
-          for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const ks=[...document.querySelectorAll('#ov button')].filter(b=>/^Ausleihen$/.test(b.textContent.trim()));
+        for(const [nm,lz] of [['ohne Lizenz',lz0],['B-Lizenz, Leihen mit Automatik',{an:true,stufe:3,spiele:0,aufgaben:{},gel:{},auto:{leihe:1},s0:S.season,karte:null,verlauf:[]}],
+            ['A-Lizenz, Leihen und Transfers mit Automatik',{an:true,stufe:4,spiele:0,aufgaben:{},gel:{},auto:{leihe:1,transfers:1},s0:S.season,karte:null,verlauf:[]}]]){if(lz===undefined)delete S.lizenz;else S.lizenz=lz; /* mit A-Lizenz sind die Prämien frei: drei Spalten, schmale Akte (Prüfung KC1) */
+          for(const q of qs)for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const ks=[...document.querySelectorAll('#ov button')].filter(b=>/^Ausleihen$/.test(b.textContent.trim()));
             pruef(ks.length===1&&!!ks[0].closest('.pk-akte'),`„Ausleihen“ nicht genau einmal links unter der Akte (${nm}): ${ks.length}`);
             if(breit&&ks.length){pruef(sicht(ks[0]),`„Ausleihen“ nicht sichtbar (${nm})`);let max=0,wo='';for(const k of ['ueber','profil','stimmung','scout','verein','stat']){if(kl(`#ov [data-f="pkov-${k}"]`)){await w(10);if(hoehe()>max){max=hoehe();wo=k;}}}
-              L.push(`Mit „Ausleihen“ (${q.n}, ${nm}), Prämien ${det&&frei('praemien')?'offen':'zu'}: höchstens ${max} px (${wo})`);pruef(max<=830,`Spielerfenster mit „Ausleihen“ (${nm}) ${max} px hoch beim Teil ${wo}, erlaubt 830`);}}}
+              L.push(`Mit „Ausleihen“ (${q.n}, ${tn(q.team)}, ${nm}), Prämien ${det&&frei('praemien')?'offen':'zu'}: höchstens ${max} px (${wo})`);pruef(max<=830,`Spielerfenster mit „Ausleihen“ (${nm}) ${max} px hoch beim Teil ${wo}, erlaubt 830`);}}}
         if(lz0===undefined)delete S.lizenz;else S.lizenz=lz0;}
       VT_DETAIL=VD0;closeOv();}
-    { /* Prüfung KB1: fremder Spieler in einer Leihe: die Leihe bleibt rechts die Handlung, nichts wandert unter die Akte */
-      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!istAusland(x)),von=S.teams.find(x=>x.id!==S.my&&x.id!==q.team).id,alt=q.leihe;
-      q.leihe={von,anteil:1,rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};
-      try{closeOv();openP(q.id);await w(30);const hd=document.querySelector('#ov .pk-handlung');pruef(!!hd&&/Leihe/.test(hd.textContent)&&!document.querySelector('#ov .pk-ausleihen'),'Fremder Spieler in einer Leihe: Handlung leer oder die Leihe steht unter der Akte');}
+    { /* Prüfung KB1, KC4: Spieler in einer Leihe (zwischen zwei Computer-Vereinen oder von dir verliehen): die Leihe bleibt rechts die Handlung, nichts wandert unter die Akte */
+      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!istAusland(x)),fremd=S.teams.find(x=>x.id!==S.my&&x.id!==q.team).id,alt=q.leihe;
+      try{for(const [nm,von] of [['zwischen Computer-Vereinen',fremd],['von dir verliehen',S.my]]){q.leihe={von,anteil:1,rolle:'rotation',rueckruf:von===S.my,option:0,start:absTag(S.tag)};closeOv();openP(q.id);await w(30);const hd=document.querySelector('#ov .pk-handlung');
+        pruef(!!hd&&/Leihe/.test(hd.textContent)&&!document.querySelector('#ov .pk-ausleihen'),`Spieler in einer Leihe (${nm}): Handlung leer oder die Leihe steht unter der Akte`);
+        if(von===S.my)pruef(!!hd&&[...hd.querySelectorAll('button')].some(b=>/zurückholen/.test(b.textContent)),'Von dir verliehener Spieler: kein „Im Winterfenster zurückholen“ in der Handlung');}}
       finally{if(alt===undefined)delete q.leihe;else q.leihe=alt;closeOv();}}
     { /* Prüfung KB4: vereinbarte Ablöse (kurzer Text quer darüber) mit Prämien bleibt unter 830 px */
       const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&!istAusland(x)&&x.ct>1);S.verh=S.verh||{};const v0=S.verh[q.id];

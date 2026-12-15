@@ -98,9 +98,10 @@ function kreditAuto(){if(!autoB('kredit')||!(S.loan>0))return;const t=myT(),a=Ma
 
 // ---------- Oberfläche ----------
 // Hinweis an einer Funktion: gesperrt („Macht der Co-Trainer · frei ab der B-Lizenz“) oder in der Automatik. Leer, wenn du selbst entscheidest.
-function lzHinweis(b){if(!S.lizenz)return'';const B=bereich(b);
+// kurz: der Satz zur Automatik steht im ⓘ, für enge Stellen (Titelzeile des Angebots, „Ausleihen“ unter der Akte; Prüfung KC1)
+function lzHinweis(b,kurz){if(!S.lizenz)return'';const B=bereich(b);
   if(!frei(b))return`<p class="lz"><span class="tag">gesperrt</span> ${B.auto?`Macht ${esc(B.wer)}`:'Kommt später'} · frei ab der ${lizenzName(B.ab)}</p>`;
-  if(autoB(b))return`<p class="lz"><span class="tag offer">Automatik</span> Macht ${esc(B.wer)}: ${esc(B.tut)}. <button onclick="lizenzAuto('${b}',0)">Selbst machen</button></p>`;return'';}
+  if(autoB(b))return`<p class="lz${kurz?' lz-kurz':''}"><span class="tag offer">Automatik</span> Macht ${esc(B.wer)}${kurz?lvI(`Macht ${B.wer}: ${B.tut}.`):`: ${esc(B.tut)}.`} <button onclick="lizenzAuto('${b}',0)">Selbst machen</button></p>`;return'';}
 // Attribut für Bedienelemente gesperrter Bereiche
 const lzAus=b=>frei(b)?'':' disabled title="frei ab der '+lizenzName(bereich(b).ab)+'"';
 // Schloss mit Satz nur beim Überfahren (K35c W5c11, N29): wer den Bereich bis zu welcher Lizenz übernimmt, statt eines Satzes auf der Karte
