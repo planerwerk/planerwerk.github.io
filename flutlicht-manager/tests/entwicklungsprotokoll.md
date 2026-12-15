@@ -424,6 +424,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KA: Nacharbeit zu JZ (15.12.):**
+    - Kürzerer Hinweis bei geschlossenem Transferfenster: 811 statt 839 px mit Prämien.
+    - „Ausleihen“ beim fremden Spieler steht links unter der Akte: 792 statt bis zu 952 px.
+    - „Selbst machen“ und „Alles selbst“ lassen die alte Sommerwahl fallen.
+    - Vorvertrag mit kurzem Text quer über dem Angebot.
+    - Testzustand kommt auch nach einem Fehler zurück.
+    - Grün (`testreihe.pl`, je Test höchstens 686 MB Renderer):
+      - `spielerfenster-seite` mit Freiburg und Bayern, `verhandlung`, `gesichter`, `layout`, `wege`, `texte`, `seed`.
+      - Node-Tests `leihe`, `ansichten-rauch`, `sommer` (19), `vertraege`, `training`, `erinnerungen`.
+    - Gegenprobe auf einer Kopie von 7bcea47 mit den neuen Tests (KA4 dazu ohne `delete s.urlaub`): 8 Funde je Verein im Spielerfenster, `sommer` rot.
+    - `tests/lizenz.js` liest Dateien und läuft in der Edge-Hülle nicht, hier nicht gelaufen. `darf(` steht weiter in jeder Aktion.
   - **Prüfung JZ: Prämien als eigene Spalte, Sommerwahl nach der Automatik (15.12.):**
     - Angebot im Spielerfenster: Ablöse, Vertrag, Prämien und Abschluss sind eigene Blöcke. Mit Prämien hat der fremde Spieler drei Spalten (801 px statt rund 1080). Der vereinslose Spieler hat immer zwei.
     - Mit Automatik gilt beim ersten Klick, was die Sommerkarte zeigte. Hinweise zur Ablöse bleiben links.

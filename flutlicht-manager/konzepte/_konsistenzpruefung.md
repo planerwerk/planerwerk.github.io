@@ -4870,4 +4870,24 @@ Ohne Befund blieben:
 | JZ1 | Mittel: Mit „Prämien und Klauseln“ (bleibt für die Sitzung offen) wurde die Vertragsspalte etwa 810 px lang. Der vereinslose Spieler hatte nur noch eine Spalte, das Fenster rollte, „Verpflichten“ lag unter dem Rand. | ✅ behoben: Prämien und Klauseln sind ein eigener Block (`.vt-detail`), im Fenster eine eigene Spalte. Laufzeit und Knopf stehen im Abschluss-Block unter dem Vertrag. Beim fremden Spieler gibt es drei Spalten, die Akte rückt etwas zusammen, die Zahlenfelder im Angebot dürfen schrumpfen. Der vereinslose Spieler hat immer zwei Spalten. Gemessen bei 1280 × 860: fremder Spieler 801 px mit und ohne Prämien, vereinsloser Spieler 714 px. Neue Prüfungen in `tests/spielerfenster-seite.js`. |
 | JZ2 | Niedrig: Mit Automatik zeigt die Sommerkarte Standard, eine ältere Wahl („später“, andere Wochen) bleibt gespeichert. Der erste Klick (`darf()` schaltet die Automatik ab) ließ sie still wieder gelten: Der Auftakt rückte ohne Hinweis eine Woche nach hinten. Mit Testspiel dazwischen wurde sogar ein kürzerer Urlaub abgelehnt. | ✅ behoben: War die Automatik an, fallen ältere Wahlen weg (`sommerOhneAuto`). Es gilt, was die Karte zeigte. Die Prüfung in `tests/sommer.js` deckt beide Fälle ab und ist auf dem alten Stand rot. |
 | JZ3 | Niedrig, schon vorher da: Hinweise zur Ablöse landeten im ⓘ an „Vertrag mit ihm“ in der anderen Spalte. Betroffen waren „Das Transferfenster ist zu …“ und „Schlüsselspieler … unverkäuflich“. | ✅ behoben: Das geschlossene Transferfenster bleibt als Zeile sichtbar (`data-bleibt`). Andere Hinweise aus dem Ablöse-Block gehen an „Transferangebot“. Neue Prüfung mit einem Tag ohne offenes Fenster. |
+## KA. Prüfung von 7bcea47 (Prüfung JZ) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Das Herausschneiden von `.vt-detail` (im Block steht kein weiteres `div`). Beide Aufrufer von `vertragFormular` und alle Leser der Felder.
+- Die Rasterflächen in allen Zweigen (Verein oder vereinslos, Prämien offen oder zu). Die Reihenfolge unter 1001 px.
+- `sommerOhneAuto`: Die Automatik schreibt `S.sommer` nie, ein laufender Urlaub steht in `t.urlaub`.
+- `erklaerungenFalten` springt nur im Angebot zur Karte.
+- Das `:has()` trifft nur fremde Vereinsspieler mit offenen Prämien.
+- Die Prüfungen aus JZ sind auf 5bdc035 alle rot.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KA1 | Mittel: Bei geschlossenem Transferfenster blieb der lange Hinweis sichtbar, so war das Fenster mit Prämien 839 px hoch (gemessen, erlaubt 830). | ✅ behoben: Im Angebot an einen Vereinsspieler steht kurz „Das Transferfenster ist zu. Einigungen gelten ab …“. Der Satz zu Vereinslosen gehört nicht zu diesem Spieler. Neue Prüfung der Höhe an einem Tag ohne offenes Fenster. |
+| KA2 | Mittel (geschätzt): Die schmalere Akte bei drei Spalten könnte die Tabellen quer rollen lassen. | geprüft, kein Fehler: Alle Teile der Akte wurden bei 1280 × 860 mit Prämien gemessen. Keine Tabelle rollt quer. Das Einzige mit Überlauf (`wahl-wert` im Teil „Verein“) läuft ohne Prämien genauso über. |
+| KA3 | Niedrig: „Selbst machen“ auf der Sommerkarte (`lizenzAuto`) und „Alles selbst“ ließen die alte Sommerwahl wieder gelten, wie in JZ2. | ✅ behoben: Beide lassen `versatz` und `urlaub` fallen, wenn die Automatik an war. Bei einer Ablehnung kommt die alte Wahl zurück. Neue Prüfungen in `tests/sommer.js`. |
+| KA4 | Niedrig (Test): Die Hälfte von JZ2 mit `urlaub` war ungeprüft. | ✅ behoben: `setAuftakt` mit altem Urlaub wird geprüft. Rot, wenn `delete s.urlaub` fehlt. |
+| KA5 | Kleinigkeit: In der Kader-Karte dehnten sich gepaarte Prämienfelder mit unterschiedlich hoher Beschriftung. | ✅ behoben: `align-items:start` wie bei `.kd-karte .form`. |
+| KA6 | Kleinigkeit (Test): `VT_DETAIL` und `S.tag` kamen nach einem Fehler im Seitentest nicht zurück. | ✅ behoben: Beide werden im `finally` zurückgesetzt. |
+| KA7 | Kleinigkeit: Vorvertrag und vereinbarte Ablöse bekamen mit Prämien drei Spalten und eine schmale Akte, obwohl im Ablöse-Block nur ein kurzer Text steht. | ✅ behoben: Klasse `ab-kurz`. Der Text steht quer darüber, darunter Vertrag und Prämien in zwei Spalten, die Akte bleibt breit. Neue Prüfung mit einem Vorvertrag. |
+| KA8 | Mittel, gefunden mit der neuen Prüfung zu KA7, schon seit 5869bcc da: Bei fremden Ergänzungsspielern, die ihr Verein abgeben würde, stand die Karte „Ausleihen“ unter dem Angebot. Das Fenster war 835 bis 843 px hoch, mit Prämien 943 bis 952 px. Der Test hatte nur starke Spieler gemessen. | ✅ behoben: „Ausleihen“ steht links unter der Akte und bleibt bei jedem Teil sichtbar. Gemessen 792 px mit und ohne Prämien, Vorvertrag 797 px. Neue Prüfung in `tests/spielerfenster-seite.js`. |
 

@@ -7,6 +7,7 @@
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),pruef=(ok,t)=>{if(!ok)P.push(t);},sicht=e=>!!e&&e.offsetParent!==null&&!e.closest('[hidden]'),kl=s=>{const b=document.querySelector(s);if(b)b.click();return!!b;},zu=k=>{const x=document.querySelector(`#ov [data-pkov="${k}"]`);return!x||x.hidden;};
   const hoehe=()=>{const o=document.querySelector('#ov .ovb');return o?Math.round(o.getBoundingClientRect().height):0;},breit=innerWidth>=1001;
+  const VD0=VT_DETAIL,TAG0=S.tag; /* kommen im finally zurück (Prüfung KA6) */
   try{
     for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();
     // 1. fremder Spieler
@@ -74,6 +75,23 @@ module.exports=async()=>{
       const ab=document.querySelector('#ov .pk-ab'),sp2=document.querySelector('#ov h3.pk-spalte'),ip=sp2&&sp2.closest('.erkl-kopf')?sp2.closest('.erkl-kopf').querySelector('.erkl-i'):sp2&&sp2.nextElementSibling;
       L.push(`Hinweise zur Ablöse: ${u.n}${u!==f?' (unverkäuflich)':''}`);pruef(!!ab&&/Einigungen gelten ab/.test(ab.textContent),'Geschlossenes Transferfenster nicht sichtbar bei der Ablöse');
       pruef(!ip||!/Transferfenster|Schlüsselspieler/.test(ip.getAttribute('data-tip')||''),'Hinweis zur Ablöse im ⓘ an „Vertrag mit ihm“: '+(ip&&ip.getAttribute('data-tip')||'').slice(0,80));
+      // Prüfung KA1: geschlossenes Fenster und Prämien offen, der längste Fall der Ablösespalte, bleibt unter 830 px
+      VT_DETAIL=1;closeOv();openP(f.id);await w(30);L.push(`Fenster zu, mit Prämien: ${hoehe()} px`);if(breit)pruef(hoehe()<=830,`Spielerfenster bei geschlossenem Transferfenster mit Prämien ${hoehe()} px hoch, erlaubt 830`);VT_DETAIL=VD0;
       S.tag=tag0;closeOv();}
-  }finally{for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();}
+    { /* Prüfung KA7: Vorvertrag (nur ein kurzer Text statt Ablöse): der Text steht quer über Vertrag und Prämien, die Akte bleibt breit */
+      const tag0=S.tag;let d=S.tag;while(!vorvertragZeit(d)&&d<S.tag+400)d++;S.tag=d;VT_DETAIL=1;
+      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&x.ct===1&&!x.wech&&!x.leihe&&!istAusland(x));
+      if(q&&vorvertragZeit()){closeOv();openP(q.id);await w(30);const fo=document.querySelector('#ov .pk-angebot .form'),ab=document.querySelector('#ov .pk-ab'),vt=document.querySelector('#ov .pk-vt'),ak=document.querySelector('#ov .pk-akte'),pf=document.querySelector('#ov .pk-fenster');
+        L.push(`Vorvertrag ${q.n}: Fenster ${hoehe()} px`);pruef(!!fo&&fo.classList.contains('ab-kurz')&&/Vorvertrag/.test(ab?ab.textContent:''),'Vorvertrag ohne kurzen Ablöse-Block');
+        if(breit&&ab&&vt&&ak&&pf){pruef(ab.getBoundingClientRect().width>vt.getBoundingClientRect().width*1.6,'Vorvertrag: Text steht nicht quer über Vertrag und Prämien');pruef(ak.getBoundingClientRect().width>=pf.getBoundingClientRect().width*0.3,'Vorvertrag mit Prämien: Akte schmal wie bei drei Spalten');pruef(hoehe()<=830,`Vorvertrag mit Prämien ${hoehe()} px hoch`);}}
+      else L.push('Kein Spieler mit auslaufendem Vertrag zur Vorvertragszeit, Prüfung KA7 übersprungen');
+      VT_DETAIL=VD0;S.tag=tag0;closeOv();}
+    { /* „Ausleihen“ beim fremden Ergänzungsspieler: links unter der Akte, nicht unter dem Angebot; das Fenster rollt auch mit Prämien nicht (Prüfung KA7, Nachtrag) */
+      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&/<h3>Ausleihen<\/h3>/.test(leiheKarte(x)));
+      if(q&&frei('leihe')){for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const k=[...document.querySelectorAll('#ov button')].find(b=>/^Ausleihen$/.test(b.textContent.trim()));
+        L.push(`Mit „Ausleihen“ (${q.n}), Prämien ${det?'offen':'zu'}: Fenster ${hoehe()} px`);pruef(!!k&&!!k.closest('.pk-akte')&&!k.closest('.pk-handlung'),'„Ausleihen“ steht nicht links unter der Akte');
+        if(breit){pruef(sicht(k),'„Ausleihen“ nicht sichtbar');pruef(hoehe()<=830,`Spielerfenster mit „Ausleihen“, Prämien ${det?'offen':'zu'}: ${hoehe()} px hoch, erlaubt 830`);}}}
+      else L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');
+      VT_DETAIL=VD0;closeOv();}
+  }finally{VT_DETAIL=VD0;S.tag=TAG0;for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();} /* auch nach einem Fehler (Prüfung KA6) */
   return{log:L,probleme:P};};
