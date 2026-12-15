@@ -51,7 +51,7 @@ function vorbereitungKarte(){if(!vorbereitungAktiv())return'';const P=vorbereitu
   const ti=s=>s?` <span class="erkl-i" tabindex="0" role="note" data-tip="${esc(s)}" aria-label="${esc(s)}">ⓘ</span>`:'';
   const L=P.filter(x=>x.zust==='offen');if(!L.length)return''; /* nur was du tun kannst; was Verein oder Co-Trainer erledigen, steht nicht da (Test 5 N138) */
   return`<div class="card vb-offen"><h3>Vor dem Saisonstart ${ti(`Erstes Pflichtspiel ${datumMittel(d)} Nichts davon ist Pflicht, ohne deine Wahl gilt der Standard.`)}</h3>
-    <div class="vb-liste">${L.map(x=>{const[a]=teil(x.text);return`<button type="button" class="vb-punkt" onclick="tab('${x.tab}')"><b>${esc(x.name)}</b><span class="dim">${esc(a)}</span><span class="vb-pfeil" aria-hidden="true">▶</span></button>`;}).join('')}</div></div>`;}
+    <div class="vb-liste">${L.map(x=>{const[a]=teil(x.text);return`<button type="button" class="vb-punkt" onclick="${x.k==='testspiele'?"kachelOeffnen('testspiele')":`tab('${x.tab}')`}"><b>${esc(x.name)}</b><span class="dim">${esc(a)}</span><span class="vb-pfeil" aria-hidden="true">▶</span></button>`;}).join('')}</div></div>`;}
 // Erinnerung vor „Tag beenden“ (kalender.js erinnerungen): höchstens einmal je erinnerungTage, nur bei offenen Punkten
 function vorbereitungErinnerung(){if(!vorbereitungAktiv())return null;const P=vorbereitungPunkte().filter(x=>x.zust==='offen');if(!P.length)return null;
   const heute=absTag(S.tag),vb=S.vb||(S.vb={});if(vb.er!=null&&heute-vb.er<RVB.erinnerungTage)return null;vb.er=heute;

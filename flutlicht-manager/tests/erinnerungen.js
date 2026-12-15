@@ -53,7 +53,7 @@ const SEED=4711;
   // Prüfung JS8: Entscheidest du selbst über die Medizin, nennt die Erinnerung leicht Verletzte, die sich heute fit spritzen lassen
   const art=Object.keys(ev('RMD').arten).find(k=>ev('RMD').arten[k].spritzen),q=S.pl.find(p=>p.team===-1&&p.inj<=0);q.team=S.my;q.inj=4;q.vl={art,q:1};F.reindex();
   const t2=(ev('erinnerungenAnsehen()').find(e=>/einsatzfähige/.test(e.text))||{}).text||'',selbst=!ev("stabMacht(S.my,'medizin')");
-  pruef(selbst&&/nur 7 einsatzfähige Spieler, dazu 1 leicht verletzte, die du heute in der Medizin fit spritzen/.test(t2),'Zu wenige Spieler: leicht Verletzte, die sich fit spritzen lassen, stehen im Text, wenn du selbst entscheidest (Prüfung JS8)',`selbst ${selbst}: ${t2}`);}
+  pruef(selbst&&/nur 7 einsatzfähige Spieler, dazu einen leicht Verletzten, den du heute in der Medizin fit spritzen/.test(t2),'Zu wenige Spieler: leicht Verletzte, die sich fit spritzen lassen, stehen im Text, wenn du selbst entscheidest (Prüfung JS8)',`selbst ${selbst}: ${t2}`);}
 
 // Prüfung JR4: Ein alter Spielstand auf „Schwer“ (keine Erinnerungen) kannte „kader“ nicht. Beim Laden wird die neue Art ausgeschaltet;
 // was der Spieler selbst wieder eingeschaltet hatte, bleibt an. Auf „Normal“ ändert sich nichts.

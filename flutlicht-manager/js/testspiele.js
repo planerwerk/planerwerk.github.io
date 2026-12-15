@@ -156,7 +156,7 @@ function turnierText(){const T=RTS.turnier;if(S.turnier&&S.turnier.s===S.season)
 function spielfreiOhneTestspiel(d){const E=RTS.spielfrei;if(S.phase!=='play'||autoB('testspiele')||!frei('testspiele')||imUrlaub()||inVorbereitung(d))return null;
   const heute=absTag(d);if(S.tsEr!=null&&heute-S.tsEr<E.abstandTage)return null;const von=d+RTS.vorlaufTage,bis=von+E.tage-1;
   for(let x=von;x<=bis;x++)if(meinSpiel(x))return null;if(!naechstesSpiel(bis+1))return null; /* danach kein Pflichtspiel mehr: Saisonende, nicht erinnern (Prüfung DZ1) */if(testspielBelegt().some(x=>x>=von&&x<=bis))return null;if(!testspielTage().some(x=>x>=von&&x<=bis))return null;
-  S.tsEr=heute;return{art:'spielfrei',text:`Vom ${datumKurz(von)} bis ${datumKurz(bis)} hast du kein Pflichtspiel und kein Testspiel. Ein Testspiel hält die Spieler im Rhythmus.`,tab:'training',knopf:'Zu den Testspielen'};}
+  S.tsEr=heute;return{art:'spielfrei',text:`Vom ${datumKurz(von)} bis ${datumKurz(bis)} hast du kein Pflichtspiel und kein Testspiel. Ein Testspiel hält die Spieler im Rhythmus.`,tab:'training',kachel:'testspiele',knopf:'Zu den Testspielen'};} /* über die Kachel, sie öffnet den Reiter Testspiele (Prüfung KI9) */
 
 // ---------- Anfragen der Computer-Vereine (K11 §5, K11c) ----------
 // In der Vorbereitung ab Woche RTS.abWoche fragt montags mit kiAnfrage.chance ein Verein deines Niveaus nach einem Testspiel bei sich (eigener Strom je Saison und Tag).

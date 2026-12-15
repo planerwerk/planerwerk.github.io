@@ -108,7 +108,7 @@ const welt=(id=9)=>{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.e
 
 // 10. Zwei Saisons im Ablauf: Verträge, Prämien und Vorverträge ohne Fehler
 {const fehler=[];let vorv=0;
-  saisons({n:2,seed:SEED,verein:9,beiSaisonstart:(S,F)=>{const sq=F.squad?F.squad(S.my):[];},beiSaisonende:S=>{S.pl.forEach(p=>{if(p.vp&&Object.values(p.vp).some(x=>!(x>=0)))fehler.push('Prämie kaputt');if(p.wech&&!(S.wechsel||[]).includes(p.id))fehler.push('Wechsel ohne Eintrag');});
+  saisons({n:2,seed:SEED,verein:9,beiSaisonende:S=>{S.pl.forEach(p=>{if(p.vp&&Object.values(p.vp).some(x=>!(x>=0)))fehler.push('Prämie kaputt');if(p.wech&&!(S.wechsel||[]).includes(p.id))fehler.push('Wechsel ohne Eintrag');});
     vorv+=S.news.filter(n=>n.t.startsWith('Vorvertrag')).length;}});
   pruef(!fehler.length,'Zwei Saisons: keine kaputten Verträge oder Wechsel',fehler[0]||`${vorv} Meldungen zu Vorverträgen`);}
 

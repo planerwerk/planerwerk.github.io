@@ -5,6 +5,7 @@
 //    der Knopf autoXI). Ist er auf einem Platz seiner Gruppe besser als der schwächste dort, steht er in der Elf. So fiel N198 auf (Musiala blieb draußen).
 // Aufruf: node tests/beste-elf.js [Seeds=4242,5,11]. Nur Node.js, unter 2 Sekunden. Gegenprobe: Mit dem alten bestXI (erst genaue Positionen) meldet er Musiala und Kimmich wie in N198.
 const {neueWelt}=require('./sim');
+// squad und aktiv sind const und in Node nicht auf F, deshalb W.ev (Prüfung KI, wie KH1)
 const SEEDS=String(process.argv[2]||'4242,5,11').split(',').map(Number),SCHWELLE=5,probleme=[],t0=Date.now();
 const pruef=(ok,text,wert)=>{console.log(`${ok?'✓':'✗'} ${text}${wert!=null?': '+wert:''}`);if(!ok)probleme.push(text+(wert!=null?' ('+wert+')':''));};
 const r1=x=>Math.round(x*10)/10;
@@ -14,7 +15,7 @@ for(const seed of SEEDS){
   const gruppe=p=>posGruppe(p.fp||STD_POS[p.pos]),formen=Object.keys(RE.formationen);
   // 1. Eigenschaft für alle Vereine und Formationen
   let faelle=0,schlimmst=0,bsp='';const fehler=[];
-  S.teams.forEach((t,tid)=>{const kader=F.squad(tid).filter(avail);if(kader.length<11)return;
+  S.teams.forEach((t,tid)=>{const kader=W.ev('squad')(tid).filter(avail);if(kader.length<11)return;
     for(const f of formen){const sl=F.slotsVerein(t,f),xi=F.bestXI(tid,f),drin=new Set(xi.filter(x=>x!=null)),bank=kader.filter(p=>!drin.has(p.id));faelle++;
       sl.forEach((pos,i)=>{const c=PIX.get(xi[i]);if(!c)return;const g=posGruppe(pos),ec=F.eff(c,pos);
         for(const b of bank){if(gruppe(b)!==g)continue;const d=F.eff(b,pos)-ec;if(d>schlimmst){schlimmst=d;bsp=`${t.name} ${f} ${pos}: ${b.n} ${r1(F.eff(b,pos))} auf der Bank, ${c.n} ${r1(ec)} spielt`;}
@@ -23,7 +24,7 @@ for(const seed of SEEDS){
   // 2. Kauf nachgestellt: die fünf Stärksten von Bayern zu Freiburg, dann „Beste Elf“
   const ich=S.teams.findIndex(t=>t.sh==='SCF'),bay=S.teams.findIndex(t=>t.sh==='FCB');
   if(ich<0||bay<0){pruef(false,`Seed ${seed}: Freiburg oder Bayern fehlt in der Welt`);continue;}
-  S.my=ich;const stars=F.squad(bay).filter(avail).sort((a,b)=>b.str-a.str).slice(0,5),draussen=[];
+  S.my=ich;const stars=W.ev('squad')(bay).filter(avail).sort((a,b)=>b.str-a.str).slice(0,5),draussen=[];
   for(const p of stars){const alt=p.team;p.team=ich;p.trib=false;
     const form=S.teams[ich].form,sl=F.slotsVerein(S.teams[ich],form),xi=F.besteElfDu(),g=gruppe(p);
     const plaetze=sl.map((pos,i)=>[pos,i]).filter(([pos])=>posGruppe(pos)===g),

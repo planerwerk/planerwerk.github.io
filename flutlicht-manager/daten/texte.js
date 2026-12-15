@@ -26,7 +26,7 @@ const VORLAGE_TEXT={auto:'Der Co-Trainer wählt je nach Spielplan: Standardwoche
 const TIPPS=[
   'Kündige Rotation vor einer englischen Woche an. Wer dann draußen bleibt, nimmt dir die Bank weniger übel. Ohne englische Woche ärgert die Ankündigung die Stammspieler.',
   'In einer englischen Woche nimmt dir niemand einen Rotationsplatz übel.',
-  'Spieler mit sehr wenig Frische sind im Spiel deutlich geschwächt. Die Kachel „Frische“ im Training zeigt, wie viele gerade nicht frisch sind.',
+  'Spieler mit sehr wenig Frische sind im Spiel deutlich geschwächt. Im Training steht oben, wie viele gerade nicht frisch sind.',
   'Wer um ein Gespräch bittet und einige Wochen weder ein Gespräch noch Besserung erlebt, will offiziell weg.',
   'Einigst du dich außerhalb des Transferfensters, wechselt der Spieler zum Beginn des nächsten Fensters.',
   'Ein Klick auf deine Trainerkarte im Büro zeigt, welche Bereiche der Trainerstab für dich übernimmt (Lizenz und Lernstufen).',
@@ -36,7 +36,7 @@ const TIPPS=[
   // 29.11. (popolupo): Tipps zu den neuen Schritten, damit man sie findet
   'Vor einer Präsidentenwahl nennt der Vorstand (Kachel im Büro) den Gegenkandidaten und sein Programm. Du kannst einen der beiden öffentlich unterstützen. Liegst du richtig, gibt es einen Bonus beim Vertrauen, sonst einen Abzug. Ein neuer Präsident beginnt aber nahe 50.',
   'Einmal je Saison kannst du beim Vorstand ein Budgetgespräch führen: mehr Transferbudget oder ein größerer Gehaltsrahmen bis Saisonende.',
-  'Mit einem Neuzugang dürfen die Gehälter höchstens 10 % über dem Rahmen des Vorstands liegen, sonst gibt er das Gehalt nicht frei. Die Kachel „Gehälter“ im Kader zeigt den Stand.',
+  'Mit einem Neuzugang dürfen die Gehälter höchstens 10 % über dem Rahmen des Vorstands liegen, sonst gibt er das Gehalt nicht frei. Im Kader steht oben der Stand der Gehälter.',
   'Ab Ruf 70 bekommst du in Pressekonferenzen eine Frage mehr.',
   'Was die Fans über deinen Verein schreiben, steht auf der Seite Fans unter „Aus dem Fanforum“.'
 ];

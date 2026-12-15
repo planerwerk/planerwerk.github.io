@@ -424,6 +424,25 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KI: Hinweise und gesperrte Seiten (15.12.):**
+    - Erinnerungen, Post und Hinweise schicken nicht mehr auf Seiten, die mit Lernstufen gesperrt sind (Transfers, Sponsoren, Statistik). Wo der Verein übernimmt, sagen sie das.
+    - „Zu den Testspielen“ öffnet den richtigen Reiter.
+    - Die Karte „Neue Lizenz“ nennt die Seiten, die neu aufgehen.
+    - Zwei Tests vom 14.12. hätten in Node abgebrochen. Die Testhülle verhält sich jetzt wie Node.
+    - Alle 58 Node-Tests einmal in der strengeren Hülle gelaufen. Keine weitere Meldung „Testzugriff“.
+    - Rot wurden zwei Tests, die noch die alten Texte erwarteten:
+      - `erinnerungen`: „dazu 1 leicht verletzte“.
+      - `scouting`: Teilung an „Es fehlen“, bei einem Fehlenden heißt es jetzt „Es fehlt“.
+      - Beide sind angepasst und grün.
+    - `schwierigkeit` ist mit 13 roten Prüfungen auch auf 6dd3b68 und mit der alten Hülle rot. Das ist ein bekannter Fehlalarm bei mehreren Welten: Die Stufe einer früheren Welt bleibt in den gemeinsamen Regeln. Hier nicht in Node gelaufen.
+    - Grün:
+      - `presse`, `ansichten-rauch`, `karten`, `statistik`, `testspiele`, `vorbereitung`, `erinnerungen`, `scouting`, `beste-elf`, `transfers-plausibel`, `vertraege`, `texte`, `spielerfenster`.
+      - Rot nur die bekannten Fehlalarme in `presse` und `werbung`.
+    - Im Spiel mit der Teamleiter-Lizenz geprüft:
+      - Toasts der gesperrten Kacheln: „Bis dahin übernimmt der Verein: Werbeverträge, Marketing.“
+      - Kein „Vergleichen“.
+      - Post ohne Weg zur gesperrten Seite.
+      - Lizenzkarte mit „Neu offen: Statistik, Finanzen, Europapokal“.
   - **Prüfung KH: Einzahl und Mehrzahl (15.12.):**
     - Rund 20 Texte zählen jetzt richtig: „1 fällt aus“, „Fehlt: Müller – wird automatisch ersetzt“, „einen weiteren Platz“, „+1 Prozentpunkt“, „ein Neuer aus der Region“.
     - Gesperrte Kacheln nennen genau, was bis dahin automatisch läuft.

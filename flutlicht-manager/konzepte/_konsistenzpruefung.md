@@ -5065,4 +5065,39 @@ Ohne Befund blieben:
 | KH24 | Kleinigkeit: Nullen: „0 Verträge enden“, „Ligaschnitt 0 mit 0 Tagen“, „+0 Prozentpunkte“ | ✅ mit KH6, KH11, KH12 |
 
 Neu im Rauchtest: Er meldet auf allen Seiten und in allen Fenstern eine Mehrzahl nach „1“, etwa „1 fallen aus“ oder „1 Spiele“. Geprüft werden Text, Tooltips und Vorlesetexte.
+## KI. Prüfung von 4f6e2fb (Prüfung KH) und Suche nach Verweisen auf Seiten und Knöpfe (popolupo, Prüf-Agent nur lesend; dazu Testzugriff selbst)
+
+Ohne Befund blieben:
+- Die Texte aus KH stimmen für 0, 1 und mehr.
+- Variablen und `esc()` sind wie vorher.
+- `kwWer` kann nicht werfen.
+- Jede Ansicht in `tab:'…'`, `tab('…')` und den Lizenzbereichen existiert, ebenso jede Kachel, jedes Bild und jeder Dialog. Kein Knopf ist tot.
+- Richtig gesperrt sind schon: Gang zu den Transfers aus dem Spielerfenster, Sponsorfenster, Erinnerungen für Trainingsplan, Lernplatz, Vertrag, Gelbsperre und Sportgericht.
+- Seitennamen in Texten passen zur Oberfläche.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KI1 | Kleinigkeit: aus KH18: „dazu ein leicht Verletzter, den du …“ (Objekt, also Akkusativ) | ✅ „einen leicht Verletzten“ |
+| KI2 | Niedrig: Gesperrte Kachel Sponsoren: „Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname), Marketing (…) (der Verein)“. Zwei Klammern hintereinander, und Trikotbrust und Stadionname laufen gar nicht automatisch. | ✅ „Bis dahin übernimmt der Verein: Werbeverträge, Marketing.“ Namen ohne Klammerzusatz. |
+| KI3 | Kleinigkeit (Test): „1 Wappen“ ist richtig und wäre gemeldet worden. „<b>1</b> Spiele“ und „1&nbsp;Spiele“ fielen durch. | ✅ behoben. |
+| KI4 | Mittel: Erinnerung „Zu wenige Spieler“ führte mit „Zum Transfermarkt“ auf die Seite Transfers, auch wenn sie gesperrt ist. Dort war alles ausgegraut. | ✅ Mit gesperrten Transfers „Zum Kader“, sonst „Zu den Transfers“. Neue Hilfe `kachelZu(id)`. |
+| KI5 | Mittel: Erinnerung Sponsor: „Sonst nimmt der Vorstand das erste Angebot“ war mit Automatik falsch, da nimmt der Verein das höchste feste Angebot. Für Ausrüster und Ärmel erinnerte sie, obwohl du sie noch nicht wählen darfst. Der Knopf führte auf eine gesperrte Seite und ein leeres Fenster. Das kam bei Lernstufen wohl an jedem ersten Spieltag. | ✅ Text nach Automatik. Ohne Wahl keine Erinnerung für die Flächen. |
+| KI6 | Mittel: Meldung nach dem 25. Spieltag „Verlängern: im Kader auf den Spieler klicken“, auch wenn der Verein verlängert und der Knopf gesperrt ist. | ✅ Dann „Der Verein verlängert, wen er braucht.“ |
+| KI7 | Niedrig: Post-Karte Sponsor: „Die Angebote stehen auf der Seite Sponsoren“, auch ohne Lizenz dafür. | ✅ Ohne Lizenz zeigt die Post das Angebot selbst (Trikotbrust), sonst nichts. |
+| KI8 | Niedrig: „Vergleichen“ auf der Spielerkarte meldet „Der Vergleich steht in der Statistik“, die bei der Teamleiter-Lizenz gesperrt ist. | ✅ Knopf nur, wenn die Statistik offen ist. |
+| KI9 | Niedrig: „Zu den Testspielen“ (Erinnerung, Vorbereitung) öffnete das Training im zuletzt gewählten Reiter, etwa Trainingslager. | ✅ Über die Kachel, sie öffnet den Reiter Testspiele. Erinnerungen kennen dafür `kachel:`. |
+| KI10 | Niedrig: Büro, Feld Mannschaft: Der Link „Medizin“ kam auch, wenn nur Gesperrte oder Nationalspieler fehlen. Die Medizin sagte dann „Alle fit“. | ✅ „Medizin“ nur bei Verletzten. |
+| KI11 | Niedrig: Hinweise „verpflichte Verstärkung“ und „Kredit aufnehmen“ ohne Lizenz dafür. | ✅ Nur, was du schon darfst, sonst „der Verein holt Verstärkung“ oder „Spieler verkaufen“. |
+| KI12 | Niedrig: Tipps nannten die Kacheln „Frische“ und „Gehälter“, die es nicht gibt. | ✅ „Im Training steht oben …“, „Im Kader steht oben …“ |
+| KI13 | Niedrig: Die Karte „Neue Lizenz“ nannte die Seiten nicht, die mit der C-Lizenz zum Ansehen aufgehen (Finanzen, Statistik, Europapokal). | ✅ „Neu offen:“ mit einem Knopf je Seite. |
+| KI14 | Niedrig: Karte „England ruft“: Das Angebot kommt auch ohne Lizenz für Transfers. Die Knöpfe im Angebot sind dann gesperrt. Selten (Spieler ab Stärke 78). | ✅ Mit Transfer-Automatik kommt die Karte nicht. So halten es auch die normalen Angebote für deine Spieler (`ablauf.js`). |
+| KI15 | Kleinigkeit: Finanzen: „Einzelheiten bei den Sponsoren“, auch wenn die Seite noch zu ist. | ✅ |
+| KI16 | Kleinigkeit: Gemerkte Aufgabe, die nur im Spiel geht (live ansehen, wechseln, zurufen): „Hingehen“ führte ins Büro. | ✅ Kein „Hingehen“, der Satz sagt, wie es geht. |
+| KI17 | Kleinigkeit: „Hingehen“ auf der Lizenzkarte ließ das „Neu!“ an der Kachel stehen. | ✅ Über die Kachel (`lzTabHin`). |
+| KI18 | Kleinigkeit: Die Schubladen im Büro heißen FINANZEN, VERTRÄGE und SPONSOREN, öffnen aber nur Finanzen. | bleibt: Teil des Bildes. |
+
+Dazu selbst geprüft, weil KH1 durchgerutscht war:
+- `testzugriff.pl` und die Hülle: `tests/beste-elf.js` und `tests/transfers-plausibel.js` (beide vom 14.12., hier nie in Node gelaufen) riefen `F.squad` und `F.aktiv` auf. Das sind `const`, in Node `undefined`, beide Tests wären abgebrochen. ✅ `W.ev(…)`. In `tests/vertraege.js` stand ein toter, abgesicherter Aufruf. ✅ entfernt.
+- Die Testhülle in Edge (`nodehuelle.pl`) gibt für `F.<const>` jetzt wie Node `undefined` zurück und meldet „✗ Testzugriff“. Bisher fand sie die Konstante über `eval` und verdeckte so den Fehler.
+- Weitere Werkzeuge ohne neuen Fund: `codewaechter`, `doppeltdeklariert`, `global-doppelt`, `platzhalter`, `schluesselwort`, `testnamen`, `regelpfade`, `kartenpruefung`. Gemeldet wurden nur bekannte Fehlalarme.
 

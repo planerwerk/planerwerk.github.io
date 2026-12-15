@@ -93,7 +93,7 @@ const scout=(S,F,q,gebiet,ev=F.__ev)=>{let x;for(let i=0;i<50;i++){x=F.stabNeu('
   const f=ev('paarung')(l[i]),home=f[0]===S.my,o=home?f[1]:f[0],wb=ev('naechsterWb')(),sq=ev('squad')(o).filter(x=>!(x.inj>0)).sort((a,b)=>b.str-a.str),g=sq[0],n=sq[1];
   const sp0=g.sperre;g.sperre=Object.assign({},g.sperre||{},{[wb]:{rot:1,gelb:0}}); /* gesperrt nur im Wettbewerb des nächsten Spiels (p.sperre je Wettbewerb, disziplin.js) */
   const gesperrt=ev('gesperrt')(g,wb);let ok=true,txt='';
-  if(gesperrt){txt=F.scoutBericht(o,home);ok=!txt.split('Es fehlen')[0].includes(g.n)&&txt.includes(g.n+' (gesperrt)');}if(sp0===undefined)delete g.sperre;else g.sperre=sp0;
+  if(gesperrt){txt=F.scoutBericht(o,home);ok=!txt.split(/Es fehl(?:t|en)/)[0].includes(g.n)&&txt.includes(g.n+' (gesperrt)');}if(sp0===undefined)delete g.sperre;else g.sperre=sp0;
   const a=ev('absTag')(S.tag);n.lsp={von:a,bis:a+3,n:2,st:1};const txt2=F.scoutBericht(o,home);delete n.lsp;const nat=txt2.includes(n.n+' (Nationalmannschaft)');
   pruef(ok&&nat,'Scoutbericht: gesperrt im Wettbewerb des Spiels fehlt, nicht gefährlich; Nationalspieler fehlen',`gesperrt ${gesperrt?ok:'nicht prüfbar'}, Nationalmannschaft ${nat}`);}
 
@@ -102,9 +102,9 @@ const scout=(S,F,q,gebiet,ev=F.__ev)=>{let x;for(let i=0;i<50;i++){x=F.stabNeu('
 {const {F,S,ev}=welt(),l=ev('meineLigaspiele')(),f=ev('paarung')(l[3]),home=f[0]===S.my,o=home?f[1]:f[0],sq=ev('squad')(o),nw=F.naechsterWb;
   sq.forEach(x=>{x.inj=0;delete x.sperre;x.sus=0;delete x.lsp;});sq.sort((a,b)=>b.str-a.str);const g=sq[0],n=sq[1];g.sperre={pokal:{rot:1,gelb:0}};
   F.naechsterWb=()=>'pokal';const tp=F.scoutBericht(o,home);F.naechsterWb=()=>'liga';const tl=F.scoutBericht(o,home);F.naechsterWb=nw;delete g.sperre;
-  const pokal=tp.includes(g.n+' (gesperrt)')&&!tp.split('Es fehlen')[0].includes(g.n),liga=!tl.includes(g.n+' (gesperrt)');
+  const pokal=tp.includes(g.n+' (gesperrt)')&&!tp.split(/Es fehl(?:t|en)/)[0].includes(g.n),liga=!tl.includes(g.n+' (gesperrt)');
   const a=ev('absTag')(S.tag);n.lsp={von:a+2,bis:a+4,n:2,st:1};const mt=F.scoutBericht(o,home,S.tag+3),ot=F.scoutBericht(o,home);delete n.lsp;
-  const spieltag=mt.includes(n.n+' (Nationalmannschaft)')&&!mt.split('Es fehlen')[0].includes(n.n),heute=!ot.includes(n.n+' (Nationalmannschaft)');
+  const spieltag=mt.includes(n.n+' (Nationalmannschaft)')&&!mt.split(/Es fehl(?:t|en)/)[0].includes(n.n),heute=!ot.includes(n.n+' (Nationalmannschaft)');
   pruef(pokal&&liga&&spieltag&&heute,'Scoutbericht: eine Sperre im Pokal zählt nur vor dem Pokalspiel, die Nationalmannschaft am Spieltag statt heute',
     `Pokal ${pokal}, Liga ${liga}, mit Spieltag ${spieltag}, heute ${heute}`);}
 
