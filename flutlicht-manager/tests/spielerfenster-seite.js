@@ -7,7 +7,7 @@
 module.exports=async()=>{
   const P=[],L=[],w=ms=>new Promise(r=>setTimeout(r,ms)),pruef=(ok,t)=>{if(!ok)P.push(t);},sicht=e=>!!e&&e.offsetParent!==null&&!e.closest('[hidden]'),kl=s=>{const b=document.querySelector(s);if(b)b.click();return!!b;},zu=k=>{const x=document.querySelector(`#ov [data-pkov="${k}"]`);return!x||x.hidden;};
   const hoehe=()=>{const o=document.querySelector('#ov .ovb');return o?Math.round(o.getBoundingClientRect().height):0;},breit=innerWidth>=1001;
-  const VD0=VT_DETAIL,TAG0=S.tag; /* kommen im finally zurück (Prüfung KA6) */
+  const VD0=VT_DETAIL,TAG0=S.tag,LZ0=S.lizenz; /* kommen im finally zurück (Prüfung KA6) */
   try{
     for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();
     // 1. fremder Spieler
@@ -76,22 +76,41 @@ module.exports=async()=>{
       L.push(`Hinweise zur Ablöse: ${u.n}${u!==f?' (unverkäuflich)':''}`);pruef(!!ab&&/Einigungen gelten ab/.test(ab.textContent),'Geschlossenes Transferfenster nicht sichtbar bei der Ablöse');
       pruef(!ip||!/Transferfenster|Schlüsselspieler/.test(ip.getAttribute('data-tip')||''),'Hinweis zur Ablöse im ⓘ an „Vertrag mit ihm“: '+(ip&&ip.getAttribute('data-tip')||'').slice(0,80));
       // Prüfung KA1: geschlossenes Fenster und Prämien offen, der längste Fall der Ablösespalte, bleibt unter 830 px
-      VT_DETAIL=1;closeOv();openP(f.id);await w(30);L.push(`Fenster zu, mit Prämien: ${hoehe()} px`);if(breit)pruef(hoehe()<=830,`Spielerfenster bei geschlossenem Transferfenster mit Prämien ${hoehe()} px hoch, erlaubt 830`);VT_DETAIL=VD0;
+      if(!frei('praemien'))L.push('Prämien gesperrt (Lernstufe): Prüfung KA1 ohne Prämien');VT_DETAIL=1;closeOv();openP(f.id);await w(30);L.push(`Fenster zu, mit Prämien: ${hoehe()} px`);
+      {const abz=document.querySelector('#ov .pk-ab');pruef(!!abz&&/ist zu\.\s*Einigungen gelten ab/.test(abz.textContent),'Prüfung KA1: Der Testspieler zeigt nicht das geschlossene Transferfenster');}if(breit)pruef(hoehe()<=830,`Spielerfenster bei geschlossenem Transferfenster mit Prämien ${hoehe()} px hoch, erlaubt 830`);VT_DETAIL=VD0;
       S.tag=tag0;closeOv();}
-    { /* Prüfung KA7: Vorvertrag (nur ein kurzer Text statt Ablöse): der Text steht quer über Vertrag und Prämien, die Akte bleibt breit */
-      const tag0=S.tag;let d=S.tag;while(!vorvertragZeit(d)&&d<S.tag+400)d++;S.tag=d;VT_DETAIL=1;
+    { /* Prüfung KA7, KB4: Vorvertrag (nur ein kurzer Text statt Ablöse): ohne Prämien steht der Text quer über Vertrag und Abschluss, die Akte bleibt breit;
+         mit Prämien drei Spalten wie sonst (gestapelt waren es bis 854 px); beides höchstens 830 px */
+      const tag0=S.tag;let d=S.tag;while(!vorvertragZeit(d)&&d<S.tag+400)d++;S.tag=d;if(!frei('praemien'))L.push('Prämien gesperrt (Lernstufe): Prüfung KA7 nur ohne Prämien');
       const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&x.ct===1&&!x.wech&&!x.leihe&&!istAusland(x));
-      if(q&&vorvertragZeit()){closeOv();openP(q.id);await w(30);const fo=document.querySelector('#ov .pk-angebot .form'),ab=document.querySelector('#ov .pk-ab'),vt=document.querySelector('#ov .pk-vt'),ak=document.querySelector('#ov .pk-akte'),pf=document.querySelector('#ov .pk-fenster');
-        L.push(`Vorvertrag ${q.n}: Fenster ${hoehe()} px`);pruef(!!fo&&fo.classList.contains('ab-kurz')&&/Vorvertrag/.test(ab?ab.textContent:''),'Vorvertrag ohne kurzen Ablöse-Block');
-        if(breit&&ab&&vt&&ak&&pf){pruef(ab.getBoundingClientRect().width>vt.getBoundingClientRect().width*1.6,'Vorvertrag: Text steht nicht quer über Vertrag und Prämien');pruef(ak.getBoundingClientRect().width>=pf.getBoundingClientRect().width*0.3,'Vorvertrag mit Prämien: Akte schmal wie bei drei Spalten');pruef(hoehe()<=830,`Vorvertrag mit Prämien ${hoehe()} px hoch`);}}
+      if(q&&vorvertragZeit()){for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const fo=document.querySelector('#ov .pk-angebot .form'),r=s=>{const e=document.querySelector('#ov '+s);return e?e.getBoundingClientRect():null;},ab=r('.pk-ab'),vt=r('.pk-vt'),dt=r('.pk-det'),ak=r('.pk-akte'),pf=r('.pk-fenster');
+        L.push(`Vorvertrag ${q.n}, Prämien ${det&&frei('praemien')?'offen':'zu'}: Fenster ${hoehe()} px`);pruef(!!fo&&fo.classList.contains('ab-kurz')&&/Vorvertrag/.test((document.querySelector('#ov .pk-ab')||{}).textContent||''),'Vorvertrag ohne kurzen Ablöse-Block');
+        if(breit&&ab&&vt&&ak&&pf){pruef(hoehe()<=830,`Vorvertrag (Prämien ${det?'offen':'zu'}) ${hoehe()} px hoch, erlaubt 830`);
+          if(!dt){pruef(ab.width>vt.width*1.6&&ab.bottom<=vt.top+1,'Vorvertrag ohne Prämien: Text steht nicht quer über dem Vertrag');pruef(ak.width>=pf.width*0.3,'Vorvertrag ohne Prämien: Akte schmal');}
+          else pruef(vt.left>ab.right&&dt.left>vt.right&&Math.abs(vt.top-ab.top)<4&&Math.abs(dt.top-ab.top)<4,'Vorvertrag mit Prämien: nicht drei Spalten nebeneinander');}}}
       else L.push('Kein Spieler mit auslaufendem Vertrag zur Vorvertragszeit, Prüfung KA7 übersprungen');
       VT_DETAIL=VD0;S.tag=tag0;closeOv();}
-    { /* „Ausleihen“ beim fremden Ergänzungsspieler: links unter der Akte, nicht unter dem Angebot; das Fenster rollt auch mit Prämien nicht (Prüfung KA7, Nachtrag) */
+    { /* „Ausleihen“ beim fremden Ergänzungsspieler: genau einmal, links unter der Akte; das Fenster rollt bei keinem Teil der Akte, auch mit Lizenzhinweis (Prüfung KA7, KB3, KB5) */
       const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&/<h3>Ausleihen<\/h3>/.test(leiheKarte(x)));
-      if(q&&frei('leihe')){for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const k=[...document.querySelectorAll('#ov button')].find(b=>/^Ausleihen$/.test(b.textContent.trim()));
-        L.push(`Mit „Ausleihen“ (${q.n}), Prämien ${det?'offen':'zu'}: Fenster ${hoehe()} px`);pruef(!!k&&!!k.closest('.pk-akte')&&!k.closest('.pk-handlung'),'„Ausleihen“ steht nicht links unter der Akte');
-        if(breit){pruef(sicht(k),'„Ausleihen“ nicht sichtbar');pruef(hoehe()<=830,`Spielerfenster mit „Ausleihen“, Prämien ${det?'offen':'zu'}: ${hoehe()} px hoch, erlaubt 830`);}}}
-      else L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');
+      if(!q)L.push('Kein fremder Spieler zum Ausleihen, Prüfung übersprungen');else if(!frei('leihe'))L.push('Leihen gesperrt (Lernstufe), Prüfung „Ausleihen“ übersprungen');
+      else{const lz0=S.lizenz;
+        for(const [nm,lz] of [['ohne Lizenz',lz0],['B-Lizenz, Leihen mit Automatik',{an:true,stufe:3,spiele:0,aufgaben:{},gel:{},auto:{leihe:1},s0:S.season,karte:null,verlauf:[]}]]){if(lz===undefined)delete S.lizenz;else S.lizenz=lz;
+          for(const det of [0,1]){VT_DETAIL=det;closeOv();openP(q.id);await w(30);const ks=[...document.querySelectorAll('#ov button')].filter(b=>/^Ausleihen$/.test(b.textContent.trim()));
+            pruef(ks.length===1&&!!ks[0].closest('.pk-akte'),`„Ausleihen“ nicht genau einmal links unter der Akte (${nm}): ${ks.length}`);
+            if(breit&&ks.length){pruef(sicht(ks[0]),`„Ausleihen“ nicht sichtbar (${nm})`);let max=0,wo='';for(const k of ['ueber','profil','stimmung','scout','verein','stat']){if(kl(`#ov [data-f="pkov-${k}"]`)){await w(10);if(hoehe()>max){max=hoehe();wo=k;}}}
+              L.push(`Mit „Ausleihen“ (${q.n}, ${nm}), Prämien ${det&&frei('praemien')?'offen':'zu'}: höchstens ${max} px (${wo})`);pruef(max<=830,`Spielerfenster mit „Ausleihen“ (${nm}) ${max} px hoch beim Teil ${wo}, erlaubt 830`);}}}
+        if(lz0===undefined)delete S.lizenz;else S.lizenz=lz0;}
       VT_DETAIL=VD0;closeOv();}
-  }finally{VT_DETAIL=VD0;S.tag=TAG0;for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();} /* auch nach einem Fehler (Prüfung KA6) */
+    { /* Prüfung KB1: fremder Spieler in einer Leihe: die Leihe bleibt rechts die Handlung, nichts wandert unter die Akte */
+      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!istAusland(x)),von=S.teams.find(x=>x.id!==S.my&&x.id!==q.team).id,alt=q.leihe;
+      q.leihe={von,anteil:1,rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};
+      try{closeOv();openP(q.id);await w(30);const hd=document.querySelector('#ov .pk-handlung');pruef(!!hd&&/Leihe/.test(hd.textContent)&&!document.querySelector('#ov .pk-ausleihen'),'Fremder Spieler in einer Leihe: Handlung leer oder die Leihe steht unter der Akte');}
+      finally{if(alt===undefined)delete q.leihe;else q.leihe=alt;closeOv();}}
+    { /* Prüfung KB4: vereinbarte Ablöse (kurzer Text quer darüber) mit Prämien bleibt unter 830 px */
+      const q=S.pl.find(x=>x.team>=0&&x.team<S.teams.length&&x.team!==S.my&&!x.wech&&!x.leihe&&!stammGeschuetzt(x)&&!istAusland(x)&&x.ct>1);S.verh=S.verh||{};const v0=S.verh[q.id];
+      S.verh[q.id]={team:q.team,r:1,einig:{fee:askPrice(q),bis:S.tag+10,tausch:null,wv:true,raten:true,bonus:null}};VT_DETAIL=frei('praemien')?1:0;
+      try{closeOv();openP(q.id);await w(30);const fo=document.querySelector('#ov .pk-angebot .form');L.push(`Ablöse vereinbart (${q.n}), Prämien ${VT_DETAIL?'offen':'zu'}: ${hoehe()} px`);
+        pruef(!!fo&&fo.classList.contains('ab-kurz'),'Vereinbarte Ablöse ohne kurzen Ablöse-Block');if(breit)pruef(hoehe()<=830,`Vereinbarte Ablöse mit Prämien ${hoehe()} px hoch, erlaubt 830`);}
+      finally{if(v0===undefined)delete S.verh[q.id];else S.verh[q.id]=v0;VT_DETAIL=VD0;closeOv();}}
+  }finally{VT_DETAIL=VD0;S.tag=TAG0;if(LZ0===undefined)delete S.lizenz;else S.lizenz=LZ0;for(let i=0;i<4&&document.getElementById('ov').innerHTML;i++)closeOv();} /* auch nach einem Fehler (Prüfung KA6) */
   return{log:L,probleme:P};};

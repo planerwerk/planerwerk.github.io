@@ -4890,4 +4890,25 @@ Ohne Befund blieben:
 | KA6 | Kleinigkeit (Test): `VT_DETAIL` und `S.tag` kamen nach einem Fehler im Seitentest nicht zurück. | ✅ behoben: Beide werden im `finally` zurückgesetzt. |
 | KA7 | Kleinigkeit: Vorvertrag und vereinbarte Ablöse bekamen mit Prämien drei Spalten und eine schmale Akte, obwohl im Ablöse-Block nur ein kurzer Text steht. | ✅ behoben: Klasse `ab-kurz`. Der Text steht quer darüber, darunter Vertrag und Prämien in zwei Spalten, die Akte bleibt breit. Neue Prüfung mit einem Vorvertrag. |
 | KA8 | Mittel, gefunden mit der neuen Prüfung zu KA7, schon seit 5869bcc da: Bei fremden Ergänzungsspielern, die ihr Verein abgeben würde, stand die Karte „Ausleihen“ unter dem Angebot. Das Fenster war 835 bis 843 px hoch, mit Prämien 943 bis 952 px. Der Test hatte nur starke Spieler gemessen. | ✅ behoben: „Ausleihen“ steht links unter der Akte und bleibt bei jedem Teil sichtbar. Gemessen 792 px mit und ohne Prämien, Vorvertrag 797 px. Neue Prüfung in `tests/spielerfenster-seite.js`. |
+## KB. Prüfung von f562d4a (Prüfung KA) (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- `leiheKarte` ist bei jedem Aufruf gleich.
+- Die Karte „Ausleihen“ kann nicht allein in der Handlung stehen.
+- Eingebettete Karten erreichen den neuen Code nicht.
+- Kein Rundgang, keine Kachel und kein Playwright-Test hängt an `.pk-handlung`.
+- Die CSS-Reihenfolge und das `:has()` sind richtig.
+- `ab-kurz` gibt es nie ohne Verein.
+- `lizenzAuto` für andere Bereiche ist unverändert. `sommerOhneAuto` wird nur aus Klicks aufgerufen, nie beim Laden.
+- Kein anderer Weg schaltet die Sommer-Automatik ab.
+- `naechstesFenster` stimmt auch am Saisonende.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KB1 | Mittel: Bei jedem fremden Spieler in einer Leihe ist die Leihe-Karte die ganze Handlung. Sie wanderte unter die Akte, rechts blieb eine leere Spalte (gemessen 0 px). Gilt auch für eigene verliehene Spieler, deren Rückruf vereinbart ist. | ✅ behoben: Nur Spieler ohne Leihe, und nur wenn die Handlung danach nicht leer ist. Neue Prüfung mit einem ausgeliehenen fremden Spieler. |
+| KB2 | Niedrig: „Selbst machen“ und „Alles selbst“ legten ohne frühere Wahl eine leere Sommerwahl an. Die Vorbereitung hielt „Urlaub und Trainingsauftakt“ dann für erledigt und erinnerte nicht mehr. | ✅ behoben: `sommerAutoAus` löscht `S.sommer`, wenn nach dem Wegfall nichts bleibt. Neue Prüfungen in `tests/sommer.js`. |
+| KB3 | Mittel (geschätzt): Mit Lizenz steht in der Karte „Ausleihen“ der Hinweis zur Automatik. | ✅ gemessen und behoben: 820 bis 832 px, in jedem Teil der Akte. Die Karte unter der Akte ist jetzt kompakter (weniger Innenabstand, Hinweis kleiner): höchstens 829 px. Neue Prüfung mit B-Lizenz über alle Teile der Akte. |
+| KB4 | Niedrig (geschätzt): Die vereinbarte Ablöse mit Prämien war nicht gemessen. | ✅ gemessen und behoben: Gestapelt (Text quer darüber, aus KA7) waren es 826 px mit Freiburg und 834 px mit Bayern. Mit dem Text links über dem Vertrag waren es sogar 854 px. Mit Prämien gelten deshalb auch für Vorvertrag und vereinbarte Ablöse die drei Spalten wie sonst: 778 px, Vorvertrag 793 px. Ohne Prämien bleibt der kurze Text quer darüber (Vorvertrag 688 px). Neue Prüfungen für beide Fälle. |
+| KB5 | Niedrig (Test): Die Prüfung „Ausleihen“ meldete einen falschen Grund beim Überspringen, fand eine doppelte Karte nicht und hatte keinen Fall mit Leihe. | ✅ behoben: eigener Grund für gesperrte Leihen. „Ausleihen“ muss genau einmal vorkommen. Fall mit Leihe (KB1). |
+| KB6 | Kleinigkeit (Test): KA1 und KA7 prüften nicht, ob die Prämien frei sind. KA1 prüfte nicht, ob der Testspieler das geschlossene Fenster zeigt. | ✅ behoben: Meldung, wenn die Prämien gesperrt sind. KA1 prüft den Text. `S.lizenz` kommt im `finally` zurück. |
 

@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KB: Nacharbeit zu KA (15.12.):**
+    - Fremde Spieler in einer Leihe haben wieder ihre Handlung.
+    - Die Karte „Ausleihen“ unter der Akte ist kompakter, mit Lizenzhinweis höchstens 829 px.
+    - „Selbst machen“ ohne frühere Wahl lässt den Punkt in der Vorbereitung offen.
+    - `tests/spielstand.js`: Der wartende gepackte Speicherauftrag wird sofort ausgeführt (mit Fenster wartet `save()` 1,5 s). In der Edge-Hülle 18 von 18 grün, der alte Fehlalarm ist weg.
+    - Mit Prämien gelten auch für Vorvertrag und vereinbarte Ablöse drei Spalten: 793 und 778 px. Gestapelt waren es bis 854 px.
+    - Grün (`testreihe.pl`):
+      - `spielerfenster-seite` mit Freiburg und Bayern, `verhandlung`, `layout`, `gesichter`.
+      - Node-Tests `sommer` (19), `leihe`, `ansichten-rauch`, `vertraege`, `erinnerungen`, `spielstand` (18).
+    - Gegenprobe auf einer Kopie von 1b20239 mit den neuen Tests: Spielerfenster rot (Leihe ohne Handlung, Vorvertrag nicht nebeneinander, vereinbarte Ablöse 834 px), `sommer` rot (KB2).
   - **Prüfung KA: Nacharbeit zu JZ (15.12.):**
     - Kürzerer Hinweis bei geschlossenem Transferfenster: 811 statt 839 px mit Prämien.
     - „Ausleihen“ beim fremden Spieler steht links unter der Akte: 792 statt bis zu 952 px.

@@ -28,6 +28,8 @@ function setUrlaub(w){const vorA=auftaktIst(myT()),autoVor=autoB('sommer');if(!d
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}
 // Kopie der Sommerwahl. War die Automatik an, zeigte die Karte Standard: Eine ältere Wahl (später, andere Wochen) gilt dann nicht still wieder (Prüfung JZ2)
 const sommerOhneAuto=auto=>{const s=Object.assign({},S.sommer||{});if(auto){delete s.versatz;delete s.urlaub;}return s;};
+// Automatik aus („Selbst machen“, „Alles selbst“): ältere Wahl fällt weg; bleibt nichts, gibt es keine Wahl (die Vorbereitung zählt den Punkt dann nicht als erledigt, Prüfung KB2)
+const sommerAutoAus=()=>{if(!S.sommer)return;const s=sommerOhneAuto(true);if(Object.keys(s).length)S.sommer=s;else delete S.sommer;};
 function setAuftakt(v){const vorA=auftaktIst(myT()),autoVor=autoB('sommer');if(!darf('sommer','sommerplan'))return;if(!RSO.auftaktVersatz.includes(v))return;const vor=S.sommer;S.sommer=Object.assign(sommerOhneAuto(autoVor),{versatz:v});
   if(auftaktSperre(vorA,'Der Trainingsauftakt kann nicht dahinter liegen.')){S.sommer=vor;if(autoVor)S.lizenz.auto.sommer=1;return;} /* Prüfung JW3, JX1, JY4 */
   save();if(S.phase==='end'&&bilanzOffen())bilanzNeu();else render();}

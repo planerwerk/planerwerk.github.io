@@ -55,7 +55,9 @@ pruef(zweiB.auftakt>vierB.auftakt,'Urlaubswahl: kurzer Urlaub bringt mehr Kondit
       // Prüfung KA4: setAuftakt lässt einen alten Urlaub fallen; Prüfung KA3: „Selbst machen“ (lizenzAuto aus) und „Alles selbst“ lassen „später“ fallen
       S.lizenz.auto.sommer=1;S.sommer=Object.assign({},sv,{urlaub:4,versatz:7});W.ev('setAuftakt')(0);if(S.sommer.urlaub!=null)erg.push(`setAuftakt: alter Urlaub ${S.sommer.urlaub} Wochen gilt wieder`);delete S.lizenz.auto.sommer;
       for(const [nm,f] of [['Selbst machen',()=>W.ev('lizenzAuto')('sommer',0)],['Alles selbst',()=>W.ev('lizenzAllesSelbst')()]]){S.lizenz.auto.sommer=1;S.sommer=Object.assign({},sv,{versatz:7});const a0=W.ev('auftaktIst(myT())');f();const a1=W.ev('auftaktIst(myT())');
-        if(a1!==a0||S.sommer.versatz!=null)erg.push(`${nm}: Auftakt ${a0} → ${a1}, Versatz ${S.sommer.versatz}`);delete S.lizenz.auto.sommer;}
+        if(a1!==a0||(S.sommer||{}).versatz!=null)erg.push(`${nm}: Auftakt ${a0} → ${a1}, Versatz ${(S.sommer||{}).versatz}`);
+        if(S.sommer&&!Object.keys(S.sommer).length)erg.push(`${nm}: leere Sommerwahl bleibt stehen (Vorbereitung hält den Punkt für erledigt, Prüfung KB2)`);delete S.lizenz.auto.sommer;}
+      {S.lizenz.auto.sommer=1;delete S.sommer;W.ev('lizenzAuto')('sommer',0);if(S.sommer!==undefined)erg.push('Selbst machen ohne Wahl legt eine Sommerwahl an (Prüfung KB2)');delete S.lizenz.auto.sommer;}
       S.lizenz.auto=JSON.parse(autoAlt);S.lineup=luAlt;W.ev('toast=function(){}');ok=erg.length?erg.join('; '):'ja';}
     S.sommer=sv;if(!lz)delete S.lizenz;
     pruef(ok==='ja','Automatik an, „später“ von früher gespeichert: Urlaub wählen lässt den Auftakt beim Standard, den die Karte zeigte, ohne Ablehnung; ebenso nach „Selbst machen“, „Alles selbst“ und beim Auftakt mit altem Urlaub (Prüfung JY4, JZ2, KA3, KA4)',ok);}
