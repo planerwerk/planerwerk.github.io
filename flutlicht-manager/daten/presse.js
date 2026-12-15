@@ -115,7 +115,7 @@ const PRESSE={
     kritikSpieler:{m:'boulevard',t:['{trainer} kritisiert {spieler} scharf','{w:Trainer|Trainerin} gegen {spieler}: Zoff bei {verein}']},
     kritikSchiri:{m:'boulevard',t:['{trainer} tobt über den Schiedsrichter','Schiri-Ärger bei {verein}']},
     angriffMedien:{m:'portal',t:['{trainer} legt sich mit der Presse an','{trainer} schimpft über die Reporter']},
-    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner:akk}','{trainer} teilt aus: „Die sollen sich warm anziehen“']},
+    provokation:{m:'boulevard',t:['{trainer} stichelt gegen {gegner}','Kampfansage mit Spitze: {trainer} provoziert {gegner:akk}','{trainer} teilt aus: ‚Die sollen sich warm anziehen‘']},
     floskel:{m:'fach',t:['Viel gesagt, nichts verraten: {trainer} bleibt vage','Pressekonferenz bei {verein}: die üblichen Sätze']},
     humor:{m:'tv',t:['Lacher bei {verein}: {trainer} in Plauderlaune','{trainer} nimmt es mit Humor']},
     ausraster:{m:'boulevard',t:['WUTREDE! {trainer} explodiert','Ausraster bei {verein}: {trainer} verlässt das Podium']},

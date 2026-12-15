@@ -424,6 +424,17 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KH: Einzahl und Mehrzahl (15.12.):**
+    - Rund 20 Texte zählen jetzt richtig: „1 fällt aus“, „Fehlt: Müller – wird automatisch ersetzt“, „einen weiteren Platz“, „+1 Prozentpunkt“, „ein Neuer aus der Region“.
+    - Gesperrte Kacheln nennen genau, was bis dahin automatisch läuft.
+    - Der Rauchtest meldet künftig jede Mehrzahl nach „1“.
+    - Grün (`testreihe.pl`):
+      - Node-Tests `presse` (26, rot nur „Medienklima“), `ansichten-rauch`, `vertraege`, `zweite`, `fans`.
+      - Seitenmodule `texte`, `spielerfenster`.
+    - Gegenprobe im Spiel mit genau einem Verletzten:
+      - Auf einer Kopie von 6dd3b68 meldet die neue Prüfung im Rauchtest „1 fallen aus“.
+      - Auf dem neuen Stand steht „1 fällt aus“, und die Prüfung bleibt still.
+    - Die Testhülle in Edge findet `F.pkOffen` auch so. Den Abbruch in Node (KH1) kann sie nicht zeigen, er bleibt für die CI („hier nicht gelaufen“).
   - **Prüfung KG: weibliche Formen und Nacharbeit zu KF (15.12.):**
     - Wer als Frau spielt, liest jetzt „Danke, Trainerin“, „Trainerin der Saison“, „neue Trainerin“, „Ohne die Chefin“ und „Die Trainerin hat unser volles Vertrauen“.
     - Neu ist der Platzhalter `{w:männlich|weiblich}` für Karten- und Pressetexte.

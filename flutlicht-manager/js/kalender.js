@@ -138,10 +138,10 @@ function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
     const fit=m?squad(S.my).filter(p=>avail(p)).length:11;
     if(m&&fit<11&&erinnerungAn('kader')){const sq=squad(S.my),arzt=stabMacht(S.my,'medizin'),elfter=(sq.map(p=>p.str).sort((a,b)=>b-a)[10])||0;
       const spr=sq.filter(p=>!avail(p)&&p.inj>0&&p.vl&&RMD.arten[p.vl.art]&&RMD.arten[p.vl.art].spritzen&&!gesperrt(p)&&!beiNationalteam(p)&&(!arzt||(p.inj<=10&&p.str>=elfter))).length;
-      const hinweis=!spr?'':arzt?`, dazu ${spr} leicht verletzte Stammkräfte, die der Arzt vor wichtigen Spielen fit spritzen kann`:frei('medizin')?`, dazu ${spr} leicht verletzte, die du heute in der Medizin fit spritzen lassen kannst`:'';
+      const hinweis=!spr?'':arzt?(spr===1?', dazu eine leicht verletzte Stammkraft, die der Arzt vor wichtigen Spielen fit spritzen kann':`, dazu ${spr} leicht verletzte Stammkräfte, die der Arzt vor wichtigen Spielen fit spritzen kann`):frei('medizin')?(spr===1?', dazu ein leicht Verletzter, den du heute in der Medizin fit spritzen lassen kannst':`, dazu ${spr} leicht Verletzte, die du heute in der Medizin fit spritzen lassen kannst`):'';
       E.push({art:'kader',text:`Für das Spiel heute hast du nur ${fit} einsatzfähige Spieler${hinweis}. Fehlen Spieler für die Elf, spielt deine Mannschaft in Unterzahl.`,tab:'transfer',knopf:'Zum Transfermarkt'});}
    if(m&&erinnerungAn('aufstellung')){const aus=(S.lineup||[]).map(id=>PIX.get(id)).filter(p=>p&&p.team===S.my&&!avail(p));
-     if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf fehlen ${aus.map(p=>esc(p.n)).join(', ')}.${fit<11?'':' Ohne Änderung stellt das Spiel automatisch Ersatz auf.'}`,tab:'aufst',knopf:'Zur Aufstellung'});}
+     if(aus.length)E.push({art:'aufstellung',text:`In deiner Startelf ${aus.length===1?'fehlt':'fehlen'} ${aus.map(p=>esc(p.n)).join(', ')}.${fit<11?'':' Ohne Änderung stellt das Spiel automatisch Ersatz auf.'}`,tab:'aufst',knopf:'Zur Aufstellung'});}
   if(m&&m.art==='liga'&&erinnerungAn('gelbsperre')&&!autoB('aufstellung')){const g=gelbsperreDroht(S.tag);if(g)E.push(g);} /* Gelbsperre vor Derby oder Spitzenspiel (K09, K09b) */
   if(erinnerungAn('plan')&&S.phase==='play'){const pl=planPasstNicht(S.tag);if(pl)E.push(pl);} /* Plan passt nicht (K07, K07b), höchstens einmal je Woche */
   if(erinnerungAn('spielfrei')){const sf=spielfreiOhneTestspiel(S.tag);if(sf)E.push(sf);} /* spielfreie Woche ohne Testspiel (K01 H9, K11d), höchstens einmal je Woche */
@@ -149,6 +149,6 @@ function erinnerungen(){const E=[],d=S.tag,m=heuteMeinSpiel()?meinSpiel(d):null;
   if(m&&erinnerungAn('versprechen'))versprechenKippen().forEach(v=>{const p=PIX.get(v.pid);if(p&&!myXI().includes(p.id))E.push({art:'versprechen',text:`Du hast ${esc(p.n)} Einsatzzeit versprochen: ${versprechenText(v)}. Er steht aber nicht in der Startelf, das Versprechen droht zu kippen.`,tab:'aufst',knopf:'Zur Aufstellung'});});
   if(m&&erinnerungAn('sponsor')&&(S.sponsOffers||werbungAusstehend()))E.push({art:'sponsor',text:S.sponsOffers?'Du hast noch keinen Trikotsponsor gewählt. Sonst nimmt der Vorstand das erste Angebot.':'Für Ausrüster oder Ärmel ist noch kein Werbevertrag gewählt. Sonst nimmt der Vorstand das erste Angebot.',tab:'buero',ev:S.sponsOffers?'sponsor':'werbung',knopf:'Zu den Angeboten'});
   if(erinnerungAn('vertrag')&&!autoB('vertraege')&&tageDerSaison()-d<=RK.erinnerungVertragTage){const xi=new Set(myXI()),e=squad(S.my).filter(p=>p.ct<=1&&xi.has(p.id));
-    if(e.length)E.push({art:'vertrag',text:`Die Verträge von ${e.map(p=>esc(p.n)).join(', ')} enden am 30. Juni. Danach sind sie weg.`,tab:'kader',knopf:'Zum Kader'});}
+    if(e.length)E.push({art:'vertrag',text:e.length===1?`Der Vertrag von ${esc(e[0].n)} endet am 30. Juni. Danach ist er weg.`:`Die Verträge von ${e.map(p=>esc(p.n)).join(', ')} enden am 30. Juni. Danach sind sie weg.`,tab:'kader',knopf:'Zum Kader'});}
   if(erinnerungAn('vorbereitung')){const v=vorbereitungErinnerung();if(v)E.push(v);} // offene Punkte vor dem Saisonstart, höchstens einmal je Woche (K12b §5.1, U14)
   return E;}

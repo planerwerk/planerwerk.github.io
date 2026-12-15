@@ -55,7 +55,7 @@ function lizenzTag(d){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)r
 function lizenzSpiel(){if(S.lizenz&&S.lizenz.an)S.lizenz.spiele++;}
 // Lizenz-Rückblick am Saisonende (nur Posteingang, K36 §8)
 function lizenzRueckblick(){const L=S.lizenz;if(!L||!L.an)return;const st=aufstiegStand();
-  news(st?`Lizenz-Rückblick: Du hast die ${lizenzName(L.stufe)}. Für die ${lizenzName(st.naechste)} sind ${st.erledigt} von ${st.A.noetig} nötigen Aufgaben erledigt, spätestens kommt sie ${st.spaetText}.`:`Lizenz-Rückblick: Du hast die ${lizenzName(L.stufe)}, damit ist alles frei.`);}
+  news(st?`Lizenz-Rückblick: Du hast die ${lizenzName(L.stufe)}. Für die ${lizenzName(st.naechste)} ${st.erledigt===1?'ist':'sind'} ${st.erledigt} von ${st.A.noetig} nötigen Aufgaben erledigt, spätestens kommt sie ${st.spaetText}.`:`Lizenz-Rückblick: Du hast die ${lizenzName(L.stufe)}, damit ist alles frei.`);}
 
 // ---------- Deine Schalter (K36 §4 Nr. 5 und 6, §6) ----------
 function lizenzHolen(){const L=S.lizenz;if(!L||!L.an||L.stufe>=RLZ.namen.length)return;lizenzAufstieg('geholt');save();render();showLizenz();}

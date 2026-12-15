@@ -130,7 +130,7 @@ function zweiteSaison(){if(!hatZweite())return;const e=zweiteEintrag();
 function zweiteAuffuellen(){if(!hatZweite()||zweiteSim())return;const K=RZ.kader,l=zweiteKader(),neu=[];
   while(l.length<K.soll){const p=zweiteNeu(l);l.push(p);PIX.set(p.id,p);neu.push(p);}
   let raus=[];if(l.length>K.max){raus=l.filter(p=>!p.zwP).sort((a,b)=>a.str-b.str).slice(0,l.length-K.max);raus.forEach(zweiteWeg);S.zw=l.filter(p=>!raus.includes(p));}
-  if(neu.length||raus.length)news(`Zweite Mannschaft (${zweiteLigaName()}): ${neu.length?`${neu.length} Neue aus der Region (Stärke ${Math.min(...neu.map(p=>Math.round(p.str)))} bis ${Math.max(...neu.map(p=>Math.round(p.str)))})`:'keine Neuen'}${raus.length?`, ${raus.map(p=>p.n).join(', ')} ${raus.length>1?'müssen':'muss'} gehen, der Kader ist voll`:''}.`);}
+  if(neu.length||raus.length)news(`Zweite Mannschaft (${zweiteLigaName()}): ${neu.length?`${neu.length===1?`ein Neuer aus der Region (Stärke ${Math.round(neu[0].str)})`:`${neu.length} Neue aus der Region (Stärke ${Math.min(...neu.map(p=>Math.round(p.str)))} bis ${Math.max(...neu.map(p=>Math.round(p.str)))})`}`:'keine Neuen'}${raus.length?`, ${raus.map(p=>p.n).join(', ')} ${raus.length>1?'müssen':'muss'} gehen, der Kader ist voll`:''}.`);}
 
 // ---------- Geld ----------
 // Verkauf aus der Zweiten ab 18: Ein Profiverein (Ausland, niedrigere Liga) zahlt die Hälfte des Marktwerts, du bleibst am Weiterverkauf beteiligt.

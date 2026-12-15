@@ -109,8 +109,8 @@ function vertraegeSaison(){const heute=absTag(S.tag),gekuerzt=[],zurueck=[];
   S.pl.forEach(p=>{if(!p.lkAlt)return;if(!lkGueltig(p)){delete p.lkAlt;return;}const t=S.teams[p.team];if(t&&t.lg<=p.lkAlt.lg){p.sal=p.lkAlt.sal;delete p.lkAlt;if(p.team===S.my)zurueck.push(p);}});
   S.teams.forEach(t=>{if(!(t.lastLg&&t.lastLg<=3&&t.lg>t.lastLg))return; /* auch beim Abstieg in die Regionalliga, wie vorher bei deinem Verein */
     squad(t.id).forEach(p=>{const k=ligaklauselVon(p);if(p.lkAlt||p.seit===heute||!(k>0))return;const neu=Math.round(p.sal*(1-k)/1000)*1000;p.lkAlt={t:t.id,lg:t.lastLg,sal:p.sal,neu};p.sal=neu;if(t.id===S.my)gekuerzt.push(p);});});
-  if(gekuerzt.length)news(`Ligaklausel: Nach dem Abstieg verdienen ${gekuerzt.length} Spieler weniger, bis der Verein wieder aufsteigt: ${gekuerzt.map(p=>`${p.n} (−${Math.round(ligaklauselVon(p)*100)} %)`).join(', ')}.`);
-  if(zurueck.length)news(`Ligaklausel: Nach dem Aufstieg verdienen ${zurueck.map(p=>p.n).join(', ')} wieder ihr volles Gehalt.`);}
+  if(gekuerzt.length)news(`Ligaklausel: Nach dem Abstieg ${gekuerzt.length===1?'verdient 1 Spieler':`verdienen ${gekuerzt.length} Spieler`} weniger, bis der Verein wieder aufsteigt: ${gekuerzt.map(p=>`${p.n} (−${Math.round(ligaklauselVon(p)*100)} %)`).join(', ')}.`);
+  if(zurueck.length)news(`Ligaklausel: Nach dem Aufstieg ${zurueck.length===1?`verdient ${zurueck[0].n} wieder sein`:`verdienen ${zurueck.map(p=>p.n).join(', ')} wieder ihr`} volles Gehalt.`);}
 
 // ---------- Woche: Ausstiegsklausel und Vorvertrag (K21 §4.3, §4.5) ----------
 const vorvertragZeit=(tag=S.tag)=>{const k=mmtt(tag),V=RVT.vorvertrag;return S.phase==='play'&&k>=V.von&&k<=V.bis;};

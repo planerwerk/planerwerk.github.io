@@ -5029,4 +5029,40 @@ Ohne Befund blieben:
 | KG15 | Niedrig: Stimmungsbaustein „▲ Trainer“, „Trainer (Rolle, Gespräche) hebt seine Stimmung“ | ✅ „Trainerin“ für Frauen. |
 | KG16 | Kleinigkeit: Tipp „Ein bekannter Trainer bekommt …“ | ✅ „Ab Ruf 70 bekommst du …“ |
 | KG17 | Kleinigkeit: Der Würfel für den Namen schlug nur Männernamen vor, der Platzhalter hieß „etwa Jonas“. | ✅ Mit Frau gewählt: Frauennamen und „etwa Lena“. Die Wahl Mann oder Frau kommt erst nach dem Namen. Wer zurückgeht, bekommt passende Vorschläge. |
+## KH. Prüfung von 6dd3b68 (Prüfung KG) und Suche nach Zahl und Mehrzahl (popolupo, Prüf-Agent nur lesend)
+
+Ohne Befund blieben:
+- Alle drei `{w:…}` laufen über `platzhalter`. Ohne `S` gilt die männliche Form.
+- Die neuen Getter werden nirgends kopiert oder gespeichert und nur beim Zeichnen gelesen.
+- Der Namenswürfel funktioniert.
+- Diese Zählungen sind schon richtig oder immer mindestens 2: Fragen der Pressekonferenz, Urlaubswochen, Bauzeiten, Gelbsperren, Lizenzaufgaben, Serien, „1 fehlt“ auf der Kachel, „Angebot/Angebote“, „Pressekonferenz(en)“.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KH1 | Mittel (Test): Der Test aus KF rief `F.pkOffen` auf. `pkOffen` ist eine `const` und in Node nicht auf `F`. Die Testdatei wäre dort abgebrochen, und die neuen Prüfungen aus KG wären nie gelaufen. Die Testhülle in Edge merkt das nicht. | ✅ behoben: `W.ev('pkOffen')`. |
+| KH2 | Niedrig: Zeitung zum Start: „Würzburger Kickers haben eine neue Cheftrainerin“ ohne Artikel, seit `mitVerein` die Regel aus KG2 kennt. | ✅ behoben: Mit Verb in der Mehrzahl steht „Die … haben“. |
+| KH3 | Kleinigkeit: Die Kachel Transfers nannte seit KG3 niemanden mehr, obwohl der Verein die Transfers übernimmt. | ✅ behoben: Die Kachel nennt genau, was automatisch läuft: „Bis dahin automatisch: Transfers (der Verein).“, „Testspiele (der Co-Trainer)“. |
+| KH4 | Kleinigkeit (Test): Die männliche Form des Stimmungsbausteins wurde nicht geprüft. `{w:…}` in Kartentiteln oder Knöpfen, die das Spiel ohne `platzhalter` zeigt, wäre durchgerutscht. | ✅ behoben. |
+| KH5 | Kleinigkeit: Anführungszeichen doppelt: „X teilt aus: „Die sollen …““ | ✅ innen ‚…‘ |
+| KH6 | Mittel: Kader: „1 fallen aus“ | ✅ „1 fällt aus“; ohne auslaufende Verträge „kein Vertrag endet“ statt „0 Verträge enden“ (KH24). |
+| KH7 | Mittel: Vor dem Spiel: „Fehlen: Müller – werden automatisch ersetzt.“ | ✅ „Fehlt: Müller – wird automatisch ersetzt.“ |
+| KH8 | Mittel: Erinnerung: „In deiner Startelf fehlen Müller.“ | ✅ „fehlt“ |
+| KH9 | Niedrig: „Die Verträge von Müller enden … Danach sind sie weg.“ | ✅ „Der Vertrag von Müller endet … Danach ist er weg.“ |
+| KH10 | Niedrig: Co-Trainer: „und 1 weitere Platz anders besetzen“ | ✅ „einen weiteren Platz“ |
+| KH11 | Niedrig: Dauerkarten: „+1 Prozentpunkte“, „+0 Prozentpunkte“ | ✅ „+1 Prozentpunkt“, bei 0 entfällt der Satzteil. |
+| KH12 | Niedrig: Medizin: „Ligaschnitt 1 mit 1 Tagen“, „Ligaschnitt 0 mit 0 Tagen“ | ✅ „Ligaschnitt 1 Verletzung mit 10 Ausfalltagen“, am Anfang „noch keine“. |
+| KH13 | Niedrig: Vorbereitung: „Es fehlen 1 TW“ | ✅ „Es fehlt 1 TW“ |
+| KH14 | Niedrig: Gegnerbericht: „Es fehlen: Müller (verletzt).“ | ✅ „Es fehlt“ |
+| KH15 | Niedrig: Ligaklausel: „verdienen 1 Spieler weniger“, „verdienen Müller wieder ihr volles Gehalt“ | ✅ Einzahl |
+| KH16 | Niedrig: EM/WM: „Aus deinem Kader dabei: Müller. Sie kommen später …“ | ✅ „Er kommt“ |
+| KH17 | Niedrig: Zweite Mannschaft: „1 Neue aus der Region (Stärke 54 bis 54)“ | ✅ „ein Neuer aus der Region (Stärke 54)“ |
+| KH18 | Niedrig: Erinnerung „dazu 1 leicht verletzte Stammkräfte“ | ✅ „eine leicht verletzte Stammkraft“, „ein leicht Verletzter, den du …“ |
+| KH19 | Niedrig: Hinweise: „Verträge enden zum Saisonende: Müller.“ | ✅ „Vertrag endet“ |
+| KH20 | Kleinigkeit: Gespräch: „1 Minuten“ | ✅ |
+| KH21 | Kleinigkeit: Europa: „1 lokal Ausgebildete“ | ✅ |
+| KH22 | Kleinigkeit: Vorlesetext „Zeitstrahl: 1 Ereignisse“ | ✅ |
+| KH23 | Kleinigkeit: Lizenz-Rückblick „sind 1 von 3 nötigen Aufgaben erledigt“ | ✅ „ist“ |
+| KH24 | Kleinigkeit: Nullen: „0 Verträge enden“, „Ligaschnitt 0 mit 0 Tagen“, „+0 Prozentpunkte“ | ✅ mit KH6, KH11, KH12 |
+
+Neu im Rauchtest: Er meldet auf allen Seiten und in allen Fenstern eine Mehrzahl nach „1“, etwa „1 fallen aus“ oder „1 Spiele“. Geprüft werden Text, Tooltips und Vorlesetexte.
 

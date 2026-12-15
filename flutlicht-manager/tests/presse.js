@@ -219,7 +219,7 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   const proben=[F.platzhalter('Der Präsident von {verein} ruft an.',{verein:'FC Schalke 04'}),F.platzhalter('{spieler} darf {verein:akk} verlassen',{spieler:'X',verein:'TSG Hoffenheim'}),F.platzhalter('Was hat Sie {verein:am} gereizt?',{verein:'Hallescher FC'}),F.platzhalter('{klub} verhandelt mit {verein}',{klub:'',verein:'Borussia Dortmund'})];
   const soll=['Der Präsident vom FC Schalke 04 ruft an.','X darf die TSG Hoffenheim verlassen','Was hat Sie am Halleschen FC gereizt?',' verhandelt mit Borussia Dortmund'];
   const ohneGegner=[0,1,2].map(k=>F.pkWahl(['{gegner:Nom} redet viel.','Vor {gegner:dat} habe ich Respekt.','Die sollen sich warm anziehen.'],{verein:'FC Schalke 04'},k)); /* ohne Gegner fallen die Texte mit {gegner:…} weg (Prüfung KF1) */
-  pruef(ohneGegner.every(x=>x==='Die sollen sich warm anziehen.')&&F.pkOffen('{gegner:Nom} x'),'Ohne Gegner keine Antwort mit offenem Platzhalter {gegner:…}',ohneGegner.join(' | '));
+  pruef(ohneGegner.every(x=>x==='Die sollen sich warm anziehen.')&&W.ev('pkOffen')('{gegner:Nom} x') /* const, nicht auf F (Prüfung KH1) */,'Ohne Gegner keine Antwort mit offenem Platzhalter {gegner:…}',ohneGegner.join(' | '));
   pruef(!fremd.length,'Nur bekannte Fälle in den Vereinsplatzhaltern',[...formen].join(', '));
   // Schlagzeilen ohne Gegner (Antritt, Tabellenführung): keine offene Stelle, kein „stichelt gegen “ (Prüfung KG1, KG4)
   const P=W.ev('PRESSE'),Z=Object.assign({},P.schlagzeilen,{urteil:P.urteil.schlagzeile}),kurz=[];
@@ -233,8 +233,9 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   const mw=[];const sm=o=>{if(typeof o==='string'){if(o.includes('{w:'))mw.push(o);}else if(o&&typeof o==='object')Object.values(o).forEach(sm);};sm(W.ev('KARTEN'));sm(P);
   const S=w.S,g=v=>{S.mgrW=v;return[F.platzhalter('Ohne {w:den Chef|die Chefin}: gut.',{}),W.ev('BANK_GRUND').neu,W.ev('KA_TITEL').trainer[1],W.ev('ST_KURZ').trainer,W.ev('BAUSTEIN_NAME').trainer,...mw.map(s=>F.platzhalter(s,{verein:'FC Schalke 04',spieler:'X',trainer:'Y'}))];};
   const frau=g(1),mann=g(0);delete S.mgrW;const rest=[...frau,...mann].filter(x=>/\{w:/.test(x));
-  const fOk=frau[0]==='Ohne die Chefin: gut.'&&/^neue Trainerin,/.test(frau[1])&&frau[2]==='Trainerin der Saison'&&frau[3]==='Trainerin'&&/^Trainerin \(/.test(frau[4]),mOk=mann[0]==='Ohne den Chef: gut.'&&/^neuer Trainer,/.test(mann[1])&&mann[2]==='Trainer der Saison'&&mann[3]==='Trainer';
-  pruef(mw.length>=3&&!rest.length&&fOk&&mOk,'Weibliche Formen in Datentexten und Beschriftungen',`${mw.length} Texte mit {w:…}, offen ${rest.length}, Frau: ${frau.slice(0,5).join(' / ')}, Mann: ${mann.slice(0,4).join(' / ')}`);
+  const fOk=frau[0]==='Ohne die Chefin: gut.'&&/^neue Trainerin,/.test(frau[1])&&frau[2]==='Trainerin der Saison'&&frau[3]==='Trainerin'&&/^Trainerin \(/.test(frau[4]),mOk=mann[0]==='Ohne den Chef: gut.'&&/^neuer Trainer,/.test(mann[1])&&mann[2]==='Trainer der Saison'&&mann[3]==='Trainer'&&/^Trainer \(/.test(mann[4]);
+  const roh=[];Object.values(W.ev('KARTEN')).forEach(k=>{if(!k||typeof k!=='object')return;if(/\{w:/.test(k.titel||''))roh.push(k.titel);(k.optionen||[]).forEach(o=>{if(o&&/\{w:/.test(o.text||''))roh.push(o.text);});}); /* Titel und Knöpfe zeigt das Spiel ohne platzhalter (Prüfung KH4) */
+  pruef(mw.length>=3&&!rest.length&&fOk&&mOk&&!roh.length,'Weibliche Formen in Datentexten und Beschriftungen',`${mw.length} Texte mit {w:…}, offen ${rest.length}, Frau: ${frau.slice(0,5).join(' / ')}, Mann: ${mann.slice(0,5).join(' / ')}${roh.length?', {w:…} in Titel oder Knopf: '+roh[0]:''}`);
   pruef(texte.length>50&&!falsch.length&&proben.every((x,i)=>x===soll[i]),'Vereinsnamen in Karten, Presse und Gerüchten mit Artikel',`${texte.length} Texte, ${falsch.length} falsch${falsch.length?': '+falsch.slice(0,3).join(' | '):''}${proben.every((x,i)=>x===soll[i])?'':', Proben: '+proben.join(' | ')}`);}
 
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

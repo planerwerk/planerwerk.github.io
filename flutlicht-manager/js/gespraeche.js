@@ -98,7 +98,7 @@ function versprechenAnlegen(p,art){const V=RGS.versprechen,v={id:(S.vsId=(S.vsId
   if(art==='konkurrent'){v.bis=v.von+V.konkurrent.tage;v.str=Math.round(p.str);}
   S.vs=[...(S.vs||[]).filter(x=>x.stand==='offen'||x.ende>absTag(S.tag)-120),v];return v;}
 function versprechenText(v){const V=RGS.versprechen,bis=v.bis!=null?datumKurz(v.bis-absTag(0)):'';
-  if(v.art==='einsatz')return`mindestens ${Math.round(V.einsatz.anteil*100)} % der Minuten in ${v.n} Pflichtspielen (bisher ${nWort(v.spiele,'Spiel','Spiele')}, ${v.min} Minuten)`;
+  if(v.art==='einsatz')return`mindestens ${Math.round(V.einsatz.anteil*100)} % der Minuten in ${v.n} Pflichtspielen (bisher ${nWort(v.spiele,'Spiel','Spiele')}, ${nWort(v.min,'Minute','Minuten')})`;
   if(v.art==='geduld')return`ein Startelf-Einsatz bis ${bis}`;if(v.art==='wechsel')return`bei einem Angebot ab ${fmt(v.preis)} darf er gehen (bis ${bis})`;
   return`kein Neuzugang auf seiner Position ab Stärke ${v.str-V.konkurrent.staerke} (bis ${bis})`;}
 function versprechenEnde(v,stand){const V=RGS.versprechen,G=RGS.glaubwuerdigkeit,p=PIX.get(v.pid);v.stand=stand;v.ende=absTag(S.tag);if(!p)return;

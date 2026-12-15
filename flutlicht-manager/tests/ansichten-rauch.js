@@ -10,6 +10,8 @@ const melde=(was,text)=>{probleme.push(`${was}: ${text}`);console.log(`✗ ${was
 function pruefe(was,fn){n++;try{const h=fn();if(typeof h!=='string')return;const ohne=h.replace(/\son\w+="[^"]*"/g,''),m=/[^\n]{0,60}\b(undefined|NaN)\b[^\n]{0,40}/.exec(ohne);
     if(m)melde(was,`„${m[1]}“ im HTML: …${m[0].replace(/\s+/g,' ')}…`);
     {const k=/[^\n]{0,40}\/\*[^\n]{0,60}/.exec(ohne.replace(/<(style|script|textarea)[^]*?<\/\1>/g,'').replace(/<[^>]*>/g,' ')); /* ohne den Spielstand als Text (Prüfung KD6) */ /* nur der sichtbare Text, ohne Tags und Attribute (accept="image/*") */if(k)melde(was,`Code-Kommentar als Text im HTML (steht in einer Vorlage statt im Code): …${k[0].replace(/\s+/g,' ')}…`);} /* Prüfung KC */
+    {const sicht=ohne.replace(/<(style|script|textarea)[^]*?<\/\1>/g,'').replace(/<[^>]*>/g,t=>'  '+[...t.matchAll(/(?:title|aria-label)="([^"]*)"/g)].map(x=>x[1]).join('  ')+'  '); /* Text, Tooltips und Vorlesetexte */
+      const e=/(?:^|[^\d,.\w])1 (?:Spiele|Tage|Tagen|Wochen|Minuten|Ereignisse|Prozentpunkte|Tore|Punkte|Verträge|Neue|Jahre|Saisons|Monate|Paraden|Wappen|Aufgaben|Plätze|Fragen|Einsätze|Siege|Niederlagen|Partien|fallen|fehlen|enden|verdienen)\b[^\n]{0,30}/.exec(sicht);if(e)melde(was,`Mehrzahl nach „1“: …${e[0].trim().replace(/\s+/g,' ')}…`);} /* „1 fallen aus“, „1 Prozentpunkte“ (Prüfung KH) */
     // Kästen sauber geöffnet und geschlossen (der Browser repariert das still, das Layout verrutscht dann): div, section, table, tr, button, svg, g
     for(const tag of ['div','section','table','tr','button','svg','g']){const auf=(ohne.match(new RegExp(`<${tag}[\\s>]`,'g'))||[]).length,zu=(ohne.match(new RegExp(`</${tag}>`,'g'))||[]).length;
       if(auf!==zu)melde(was,`<${tag}> ${auf}× geöffnet, ${zu}× geschlossen`);}}

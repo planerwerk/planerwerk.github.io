@@ -221,4 +221,4 @@ function turnierSommer(){if(!lsAn())return;const T=RWB.laenderspiele.turnier,em=
   teil.forEach(n=>{const r=erg.get(n.k),spiele=3+Math.min(r,ko);(kader.get(n.k)||[]).forEach((p,i)=>{p.lspN=(p.lspN||0)+1;p.lspZ=a0;if(p.team>=AV0)return;
     const t=S.teams[p.team];p.lsp={von:a0,bis:absTag(t?auftaktTag(t):S.tag)+T.spaet,n:spiele,st:i<RWB.laenderspiele.stamm?1:0,turnier:1};p.sb=Math.min(100,Math.max(p.sb||0,RSO.belastung.ab)+T.belastung);
     if(p.team===S.my)mein.push(`${p.n} (${natName(p)}, ${stufen[Math.min(r,stufen.length-1)]})`);});});
-  news(`${name} ${S.season}: ${sieger?`Sieger ist ${sieger.name}.`:''}${mein.length?` Aus deinem Kader dabei: ${mein.join(', ')}. Sie kommen später zum Trainingsauftakt.`:''}`,'');}
+  news(`${name} ${S.season}: ${sieger?`Sieger ist ${sieger.name}.`:''}${mein.length?` Aus deinem Kader dabei: ${mein.join(', ')}. ${mein.length===1?'Er kommt':'Sie kommen'} später zum Trainingsauftakt.`:''}`,'');}
