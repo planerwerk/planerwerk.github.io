@@ -323,6 +323,7 @@ function verfahrenTag(d){const l=S.verfK;if(!l||!l.length)return;const h=absTag(
 function kartenText(t,b){const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
   return platzhalter(t,{verein:v?v.name:null}).replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{verein\}/g,'$1$2 einem Verein').replace(/\{verein(?::(\w+))?\}/g,(m,f)=>({Nom:'Ein Verein',akk:'einen Verein',dat:'einem Verein',am:'an einem Verein',an:'an einen Verein'})[f]||'ein Verein').replace(/\{praesident\}/g,'der Präsident')
     .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${stabRolle(x)})`:'ein Mitarbeiter';}) /* K16c */
+     .replace(/\{mw:([^|{}]*)\|([^{}]*)\}/g,(m,a,w)=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x&&x.w?w:a;}) /* Mitarbeiterin (Prüfung KL7) */
     .replace(/\{geld:(-?\d+)\}/g,(m,x)=>fmt(Math.abs(kartenGeld(+x))))  // Betrag nach Liga (K23f)
     .replace(/\{anteil:(\d+)\}/g,(m,x)=>fmt(investorPreis(b,x/100)));} // Investor (L4): Preis für diesen Anteil aus der Bewertung b.wert
 // Investor (L4): Preis eines Anteils a (0 bis 1) aus der Bewertung beim Auslösen, auf 100.000 € gerundet. Redet mit ab RF.investor.mitspracheAb der Anteile.

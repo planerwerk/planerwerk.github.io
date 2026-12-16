@@ -12,13 +12,13 @@ const KARTEN=[
       {text:'Ich stelle auf, nicht der Präsident',wirkung:[{art:'vertrauen',wert:-5},{art:'glaub',wert:3}],folge:'Der Präsident legt verärgert auf. Die Mannschaft rechnet dir das hoch an.'}],auto:1},
   // Jobangebot während der Saison (K28 §8, U12j). Neue Wirkung jobwechsel: du übernimmst den beteiligten Verein sofort, dein Verein bekommt eine Ablöse für deinen Vertrag.
   {id:'jobangebot',titel:'Jobangebot',bereich:'K28',art:'entscheidung',gross:true,stufe:'haeufig',ausloeser:'jobangebot',sperrTage:365,
-    texte:['Der Präsident von {verein} ruft persönlich an: Er will dich, sofort. Dein Verein bekäme eine Ablöse für deinen Vertrag.','Ein Berater lässt durchblicken: {verein:Nom} sucht einen neuen Trainer und hat nur einen Namen auf dem Zettel, deinen.'],
+    texte:['Der Präsident von {verein} ruft persönlich an: Er will dich, sofort. Dein Verein bekäme eine Ablöse für deinen Vertrag.','Ein Berater lässt durchblicken: {verein:Nom} sucht {w:einen neuen Trainer|eine neue Trainerin} und hat nur einen Namen auf dem Zettel, deinen.'],
     optionen:[{text:'Wechseln',wirkung:[{art:'jobwechsel',wert:1}],folge:''},
       {text:'Bleiben und es öffentlich sagen',wirkung:[{art:'vertrauen',wert:5},{art:'fans',wert:2}],folge:'Der Vorstand und die Fans hören es gern.'},
       {text:'Sich alles anhören und dann absagen',wirkung:[{art:'ruf',wert:1},{art:'vertrauen',wert:0,chance:0.5,schlecht:-8,gut:'Niemand hat etwas von dem Treffen mitbekommen.',schlechtText:'Das Treffen wird publik. Der Vorstand ist verstimmt.'}],folge:''}],auto:1},
   // U12n (K28 §5.13a, 23.11., popolupo): Rettungsangebot im Ultimatum, Wechsel wie beim Jobangebot (jobwechsel). Werte vorläufig.
   {id:'rettung',titel:'Ein Ausweg',bereich:'K28',art:'entscheidung',gross:true,stufe:'haeufig',chance:0.25,ausloeser:'rettung',sperrTage:365,
-    texte:['{verein:Nom} hat von deinem Ultimatum gehört. Der Präsident ruft an: Bei ihm hättest du Ruhe und einen neuen Anfang, bevor es hier zu spät ist.','Ein Berater meldet sich: {verein:Nom} sucht einen Trainer und würde dich sofort nehmen. Es wäre ein Schritt zurück, aber ohne Entlassung.'],
+    texte:['{verein:Nom} hat von deinem Ultimatum gehört. Der Präsident ruft an: Bei ihm hättest du Ruhe und einen neuen Anfang, bevor es hier zu spät ist.','Ein Berater meldet sich: {verein:Nom} sucht {w:einen Trainer|eine Trainerin} und würde dich sofort nehmen. Es wäre ein Schritt zurück, aber ohne Entlassung.'],
     optionen:[{text:'Wechseln',wirkung:[{art:'jobwechsel',wert:1}],folge:''},
       {text:'Bleiben und kämpfen',wirkung:[{art:'vertrauen',wert:3}],folge:'Du sagst ab. Der Vorstand rechnet dir an, dass du nicht davonläufst.'}],auto:1},
   {id:'rueckendeckung',titel:'Rückendeckung vom Vorstand',bereich:'K28',art:'info',stufe:'haeufig',ausloeser:'rueckendeckung',
@@ -180,18 +180,18 @@ const KARTEN=[
     texte:['Die Fanclubs bitten um ein Treffen. Die Stimmung in der Kurve ist auf dem Tiefpunkt, sie wollen wissen, wie es weitergeht.','Vor dem Trainingsgelände warten Vertreter der Kurve. Sie wollen mit dir reden, nicht mit der Pressestelle.'],
     optionen:[{text:'Zum Gespräch einladen',wirkung:[{art:'fanGespraech',wert:1}],folge:''},
       {text:'Absagen',wirkung:[{art:'fans',wert:-2}],folge:'Die Fans fühlen sich übergangen. Beim nächsten Heimspiel hängt ein Banner gegen die Vereinsführung.'}],auto:0},
-  // Stab (K16 §8, K16c, 22.11.). Neue Wirkungen stabWeg (Wechsel mit Ablöse) und stabHalten (Gehalt + wert), neuer Platzhalter {mitarbeiter}.
+  // Stab (K16 §8, K16c, 22.11.). Neue Wirkungen stabWeg (Wechsel mit Ablöse) und stabHalten (Gehalt + wert), neuer Platzhalter {mitarbeiter}, dazu {mw:er|sie} nach seinem Geschlecht (Prüfung KL7).
   {id:'stabAbgeworben',titel:'Mitarbeiter abgeworben',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'stabAbgeworben',sperrTage:365,
-    texte:['{verein:Nom} will {mitarbeiter} aus deinem Trainerstab holen und bietet ihm deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. Er fragt, ob du ihn ziehen lässt.'],
+    texte:['{verein:Nom} will {mitarbeiter} aus deinem Trainerstab holen und bietet {mw:ihm|ihr} deutlich mehr Verantwortung.','{mitarbeiter} hat ein Angebot von {verein} auf dem Tisch. {mw:Er|Sie} fragt, ob du {mw:ihn|sie} ziehen lässt.'],
     optionen:[{text:'Ziehen lassen',wirkung:[{art:'stabWeg',wert:1}],folge:''},
       {text:'Mit mehr Gehalt halten',wirkung:[{art:'stabHalten',wert:0.2}],folge:''}],auto:1},
   // K16g (K16 §8, 23.11.): Co-Trainer wird Cheftrainer nach einem Trainerwechsel eines Computer-Vereins. Neue Wirkungen chefWeg (er übernimmt den Verein, Ablöse) und chefHalten (Gehalt + wert),
   // „Auf den Vertrag pochen“ nutzt stabStreit: Er bleibt, wirkt aber wert Tage schwächer wie im Streit (K16f).
   {id:'coChef',titel:'Co-Trainer wird Cheftrainer',bereich:'K16',art:'entscheidung',gross:false,stufe:'haeufig',chance:0.3,ausloeser:'coChef',sperrTage:365,
-    texte:['{verein:Nom} hat gerade den Trainer gewechselt und will lieber {mitarbeiter}. Dein Co-Trainer soll dort Cheftrainer werden.','{mitarbeiter} kommt zu dir: {verein:Nom} bietet ihm den Posten als Cheftrainer. So eine Gelegenheit kommt vielleicht nicht wieder.'],
+    texte:['{verein:Nom} hat gerade den Trainer gewechselt und will lieber {mitarbeiter}. {mw:Dein Co-Trainer soll dort Cheftrainer|Deine Co-Trainerin soll dort Cheftrainerin} werden.','{mitarbeiter} kommt zu dir: {verein:Nom} bietet {mw:ihm den Posten als Cheftrainer|ihr den Posten als Cheftrainerin}. So eine Gelegenheit kommt vielleicht nicht wieder.'],
     optionen:[{text:'Ziehen lassen',wirkung:[{art:'chefWeg',wert:1}],folge:''},
       {text:'Mit deutlich mehr Gehalt halten',wirkung:[{art:'chefHalten',wert:0.3}],folge:''},
-      {text:'Auf den Vertrag pochen',wirkung:[{art:'stabStreit',wert:60}],folge:'{mitarbeiter} bleibt, aber mit dem Kopf ist er woanders.'}],auto:1},
+      {text:'Auf den Vertrag pochen',wirkung:[{art:'stabStreit',wert:60}],folge:'{mitarbeiter} bleibt, aber mit dem Kopf ist {mw:er|sie} woanders.'}],auto:1},
   // Training (K07 §8, K07c, 22.11.). Neue Wirkung pause: Frische des Spielers + wert, Spielpraxis − REGELN.karten.training.pauseSpielpraxis.
   {id:'pauseBitte',titel:'Spieler bittet um Pause',bereich:'K07',art:'entscheidung',gross:false,stufe:'haeufig',ausloeser:'pauseBitte',sperrTage:60,
     texte:['{spieler} kommt nach dem Training zu dir: Die Beine sind schwer, er bittet um zwei freie Tage.','Der Athletiktrainer meldet, {spieler} sei platt. Er selbst würde gern kurz durchschnaufen.'],

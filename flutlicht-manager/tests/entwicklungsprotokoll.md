@@ -424,6 +424,15 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KL: Frauen im Stab und als Trainerin (16.12.):**
+    - Stab-Karten nennen Mitarbeiterinnen mit „sie“ und „ihr“ (neuer Platzhalter `{mw:er|sie}`). Dazu Scoutin („ihr Ruf“), „Trainerin der Saison“ auf der Ehrungen-Seite, Jobkarten für eine Spielerin, Computer-Trainerinnen vor dem Spiel.
+    - Verhandlungstitel mit Artikel. `{g:für}` und `{verein:für}` funktionieren (Umlaut).
+    - Grün (`testreihe.pl`):
+      - `presse` (neu: Stab-Karten, „für“ als Fall), `karten`, `statistik`, `stab`, `scouting` (jetzt nach Geschlecht), `leihe`, `fans`, `ansichten-rauch`.
+      - Seitentests `texte`, `verhandlung`.
+      - Rot nur die bekannten Fehlalarme bei mehreren Welten (presse „Medienklima“, karriere „Nebenquest“).
+    - Gegenprobe auf a784c14: alle drei neuen Prüfungen rot.
+    - `artikelsweep.pl` meldet jetzt auch Textreste, kann mit Spielerin und Lernstufen spielen und nimmt nach einer Entlassung einen neuen Job. Fünf Vereine sauber.
   - **Prüfung KK: Vereinsnamen mit Artikel im ganzen Spiel (16.12.):**
     - Rund 60 Texte nennen Vereine jetzt mit Artikel: Spielplan und Kalender („beim FC Schalke 04“), Vorschau vor dem Spiel, Verhandlungen, Angebote, Leihe, Abwerben, Testspiele, KI-Vereine, Relegation, Fanstimmen. Neu: `mitVerein('für', …)` und `{g:Fall}` in den Fanstimmen.
     - Die Werbe-Erinnerung sagt bei einer Verlängerung des Stadionnamens, dass der Vorstand sie unterschreibt.

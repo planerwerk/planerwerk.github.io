@@ -23,7 +23,7 @@ function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=
 const VEREIN_PH=new Set(['verein','gegner','klub']);
 // „{w:Der Trainer|Die Trainerin}“: Form für dich je nach Geschlecht (Prüfung KG6 bis KG10).
 function platzhalter(s,c){return String(s).replace(/\{w:([^|{}]*)\|([^{}]*)\}/g,(m,a,b)=>typeof S!=='undefined'&&S&&S.mgrW?b:a).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{(\w+)\}/g,(m,v,p,k)=>VEREIN_PH.has(k)&&c[k]?v+mitVerein(p,c[k]):m)
-  .replace(/\{(\w+)(?::(\w+))?\}/g,(m,k,f)=>c[k]==null?m:f&&VEREIN_PH.has(k)&&c[k]?mitVerein(f,c[k]):String(c[k]));}
+  .replace(/\{(\w+)(?::([\wäöüÄÖÜß]+))?\}/g,(m,k,f)=>c[k]==null?m:f&&VEREIN_PH.has(k)&&c[k]?mitVerein(f,c[k]):String(c[k]));}
 // Weibliche Form, wenn du eine Frau spielst (K35f W5f5, N104): „Trainerin“, „Teamleiterin“. Nur für Wörter, die dich meinen.
 const trainerIn=w=>typeof S!=='undefined'&&S&&S.mgrW?w+'in':w;
 // Geldbeträge mit geschütztem Leerzeichen (K35e R3, W5e8): Zahl und Einheit werden nie getrennt („1,23 Mio €“ bricht nicht zwischen 1,23 und Mio um)

@@ -126,7 +126,7 @@ function ehrungenLiga(lg,M,tab){const E=RSTAT.ehrung,l=[...M.values()],maxT=l.re
   const tz=statS().tz;let tr=null,tw=-Infinity;tab.forEach(r=>{const z=tz[r.id];if(!z)return;const w=z[0]-z[1]/100;if(w>tw){tw=w;tr=r.id;}});
   const kurz=a=>[a.p.id,a.p.n,a.tid];
   return{ts:ts.map(a=>kurz(a).concat([a.t])),elf:elf.map(a=>kurz(a).concat([a.p.pos,Math.round(statSchnitt(a)*100)])),sp:sp?kurz(sp):null,ta:ta?kurz(ta):null,
-    tr:tr!=null?[tr,trainerName(tr),Math.round(tw*10)/10]:null};}
+    tr:tr!=null?[tr,trainerName(tr),Math.round(tw*10)/10,(tr===S.my?S.mgrW:(trainerVon(tr)||{}).w)?1:0]:null};} /* [3]: Trainerin (Prüfung KL4) */
 function statistikSaison(sm){const st=statS(),s=S.season,E=RSTAT.ehrung,L=saisonSammeln(s),me=myT();
   const auf={1:[...sm.up,...(sm.rw===sm.rel[1]?[sm.rw]:[])],2:[...sm.up3,...(sm.rw2===sm.rel2[1]?[sm.rw2]:[])],3:[...sm.up4]};
   const sc=S.supercup&&S.supercup.r?S.supercup.r.sieger:null,a={s,tab:{},m:[sm.champ,sm.champ2,sm.champ3],p:sm.cup,sc,auf,ehr:{},eg:Object.assign({},st.eg)};
@@ -206,10 +206,10 @@ function stAnsichtEhrungen(st){const lg=STLG||myT().lg,A=st.arch.slice().reverse
   if(!A.length)return`<div class="card"><p>Die ersten Ehrungen gibt es am Ende der Saison ${stSaison(st.ab)}.</p></div>`;
   return`<div class="card"><div class="row between"><h3>Ehrungen ${ligaName(lg)}</h3>${stLigaWahl(lg)}</div></div><div class="grid">${A.map(a=>{const x=a.ehr[lg];if(!x)return'';
     const elf=Object.keys(RSTAT.ehrung.elf).map(pos=>x.elf.filter(e=>e[3]===pos).map(e=>`${stLink(e)} ${stNote(e[4])}`).join(', ')).filter(Boolean);
-    const tr=x.tr?`${x.tr[1]?`${esc(x.tr[1])} (${esc(stVerein(x.tr[0]))})`:`Trainer ${esc(mitVerein('von',stVerein(x.tr[0])))}`} <span class="dim">(${de(x.tr[2],1)} Punkte über der Erwartung)</span>`:'–';
+    const tr=x.tr?`${x.tr[1]?`${esc(x.tr[1])} (${esc(stVerein(x.tr[0]))})`:`${x.tr[3]?'Trainerin':'Trainer'} ${esc(mitVerein('von',stVerein(x.tr[0])))}`} <span class="dim">(${de(x.tr[2],1)} Punkte über der Erwartung)</span>`:'–';
     return`<div class="card"><h3>${stSaison(a.s)}</h3><div class="facts">${fact('Meister',esc(stVerein(a.m[lg-1])))}${lg===1?fact('Pokalsieger',esc(stVerein(a.p)))+(a.sc!=null?fact('Supercup',esc(stVerein(a.sc))):''):''}</div>
       <p><b>Torschützenkönig:</b> ${x.ts.length?x.ts.map(e=>`${stLink(e)}, ${e[3]} Tore`).join(' und '):'–'}</p><p><b>Spieler der Saison:</b> ${stLink(x.sp)}</p><p><b>Talent der Saison:</b> ${stLink(x.ta)}</p>
-      <p><b>Trainer der Saison:</b> ${tr}</p><p><b>Elf des Jahres (4-3-3):</b><br>${elf.join('<br>')||'–'}</p></div>`;}).join('')}</div>`;}
+      <p><b>${x.tr&&x.tr[3]?'Trainerin':'Trainer'} der Saison:</b> ${tr}</p><p><b>Elf des Jahres (4-3-3):</b><br>${elf.join('<br>')||'–'}</p></div>`;}).join('')}</div>`;}
 function stAnsichtRekorde(st){const zeile=(k,r,f)=>`<tr><td>${k}</td><td>${r?f(r):'<span class="dim">noch keiner</span>'}</td></tr>`,wann=r=>` <span class="dim">${esc(r.wann||'')}${r.echt?' · echter Rekord':''}</span>`;
   const liga=lg=>{const R0=rekLiga(lg);return`<div class="card"><h3>${ligaName(lg)}</h3><table class="fliess"><tbody>${zeile('Höchster Sieg',R0.sieg,r=>`<b>${r.hg}:${r.ag}</b> ${esc(r.txt)}${wann(r)}`)}
     ${zeile('Meiste Tore einer Saison',R0.tore,r=>`<b>${r.n}</b> ${esc(r.txt)}${wann(r)}`)}${zeile('Längste Serie ohne Niederlage',R0.serie,r=>`<b>${r.n} Spiele</b> ${esc(r.txt)}${wann(r)}`)}</tbody></table>

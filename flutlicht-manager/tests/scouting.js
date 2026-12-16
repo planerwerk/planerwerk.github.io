@@ -121,7 +121,7 @@ const scout=(S,F,q,gebiet,ev=F.__ev)=>{let x;for(let i=0;i<50;i++){x=F.stabNeu('
 {const {S,F,ev}=welt(),RS=ev('RSC'),ruf=ev('scoutRuf'),x=S.stab.find(y=>y.r==='scout'),f=S.pl.find(p=>p.team>=0&&p.team<1000&&p.team!==S.my),sq=ev('squad')(S.my);
   const tm0=x.team;x.team=S.my;delete x.bil;sq.forEach(p=>{delete p.kaufSicht;});S.kenntnis=S.kenntnis||{};S.kenntnis[f.id]={k:50,s:[x.id,-5]};F.kaufSichtMerken(f);
   const ids=!!f.kaufSicht&&JSON.stringify(f.kaufSicht.ids)===JSON.stringify([x.id]);delete f.kaufSicht;
-  const [p,q,r]=sq,setze=(pl,m)=>{pl.kaufSicht={mitte:Math.round(pl.str)+m,str:Math.round(pl.str),scout:1,ids:[x.id]};},leidet=()=>S.news.filter(z=>String(z.t).includes('sein Ruf leidet')).length;
+  const [p,q,r]=sq,setze=(pl,m)=>{pl.kaufSicht={mitte:Math.round(pl.str)+m,str:Math.round(pl.str),scout:1,ids:[x.id]};},leidet=()=>S.news.filter(z=>String(z.t).includes((x.w?'ihr':'sein')+' Ruf leidet')).length; /* Scoutin: ihr Ruf (Prüfung KL8) */
   setze(p,0);F.scoutDanebenWoche();const eins=!!x.bil&&x.bil.n===1&&x.bil.d===0&&ruf(x)==='';
   setze(p,RS.daneben.ab);setze(q,0);F.scoutDanebenWoche();const drei=x.bil.n===3&&x.bil.d===1&&ruf(x)==='durchwachsen'&&ev('scoutBilanzText')(x).includes('3 Käufe')&&leidet()===0;
   setze(p,RS.daneben.ab+1);F.scoutDanebenWoche();const schlecht=x.bil.n===4&&x.bil.d===2&&ruf(x)==='unzuverlässig'&&leidet()===1;

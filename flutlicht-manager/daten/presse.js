@@ -129,12 +129,12 @@ const PRESSE={
     psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man morgen sehen.','Wenn {verein:nom} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
   // Sticheleien unter Computer-Trainern (K29m, Prüfung FB8): ohne „morgen“ und ohne „hinfahren“, weil das Spiel bis zu 7 Tage entfernt ist und der Heimtrainer zuerst spricht
   kiSticheleien:{
-    laut:['Gegen {verein} wollen wir gewinnen, alles andere interessiert uns nicht.','Bei allem Respekt: {verein:Nom} ist für uns kein Maßstab.','{verein:Nom} soll erst einmal zeigen, dass sie mit uns mithalten können.'],
+    laut:['Gegen {verein} wollen wir gewinnen, alles andere interessiert uns nicht.','Bei allem Respekt: {verein:Nom} ist für uns kein Maßstab.','{verein:Nom} soll erst einmal zeigen, dass die Mannschaft mit uns mithalten kann.'],
     psycho:['Ich höre, bei {verein} ist die Stimmung nicht die beste. Das wird man im Spiel sehen.','Wenn {verein:nom} früh hinten liegt, kippt das Spiel. Das wissen die auch.','Die Abwehr von {verein} wackelt, wenn man sie unter Druck setzt.']},
   // Computer-Trainer schimpfen über den Schiedsrichter (K09j): Platzhalter {schiri}, {spieler} (der Vom-Platz-Gestellte)
   kiSchiriKritik:['Der Platzverweis gegen {spieler} war ein Witz. {schiri} hat das Spiel entschieden.','Ich sage nichts zum Schiedsrichter, sonst werde ich gesperrt. Aber jeder hat gesehen, was da passiert ist.',
     '{schiri} war heute der beste Spieler des Gegners.','Mit zehn Mann gegen elf und den Schiedsrichter, das gewinnt man nicht.'],
-  stichelFrage:['{gtrainer} hat über Ihre Mannschaft gesagt: „{zitat}“ Was entgegnen Sie?','Ihr Kollege {gtrainer} meint: „{zitat}“ Ihre Antwort?'],
+  stichelFrage:['{gtrainer} hat über Ihre Mannschaft gesagt: „{zitat}“ Was entgegnen Sie?','Ihr Gegenüber {gtrainer} meint: „{zitat}“ Ihre Antwort?'],
   // Pressekonferenz nach dem Urteil (K29g, K29h): die Antwortart Schiedsrichterkritik heißt dort „Kritik am Urteil“, mit eigenen Texten und eigener Schlagzeile (Prüfung DR5)
   urteil:{name:'Kritik am Urteil',antworten:['Dieses Urteil ist ein Witz. {spieler} hat den Ball gespielt, das sieht jeder.','Wir akzeptieren das, aber verstehen tun wir es nicht. Das ist viel zu hart.','Andere bekommen für dasselbe ein Spiel. Bei uns sind es gleich mehrere. Das muss man sich fragen.'],
     schlagzeile:{m:'boulevard',t:['{trainer} schießt gegen das Sportgericht','Urteil gegen {spieler}: {trainer} tobt']}},

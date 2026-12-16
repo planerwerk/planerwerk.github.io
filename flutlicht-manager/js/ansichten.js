@@ -675,16 +675,16 @@ function trBieten(){const p=TG&&PIX.get(TG.pid);if(!p||typeof document==='undefi
   const bau=trBauLesen(p,fee);if(bau.fehler){toast(bau.fehler);return;}const{bonus,tausch,wv,bw}=bau,wert=fee+bw; /* Bonus zur Hälfte, Tausch mit seinem Wert, Weiterverkauf (K35l W5l8) */
   if(t.cash<feeJetzt(fee)+o.hg){toast('Dafür reicht dein Kontostand nicht.');return;}
   TG.letzt=fee;const r=kaufRunde(p,wert),v=verhandlung(p);aufgabe('gespraechOderTransfer'); /* erst ein echtes Gebot zählt (Prüfung HX7) */
-  if(!r.ok){if(v.pause>S.tag){TG.erg={art:'aus',titel:`${from.name} hat genug`,text:r.text};save();render();trGespraechZeigen();return;}
+  if(!r.ok){if(v.pause>S.tag){TG.erg={art:'aus',titel:`${mitVerein('Nom',from.name)} hat genug`,text:r.text};save();render();trGespraechZeigen();return;}
     if(!r.gegen){TG.erg={art:'aus',titel:'Kein Gespräch',text:r.text};save();render();trGespraechZeigen();return;}
     // Ausdruck und Satz mit Begründung (K35l W5l8): Spott und Stillstand ärgern ihn, ein anständiges Gebot stimmt ihn kaum milder
     const spott=wert<F0*RTR.spott,nah=wert>=F0*RTR.anstaendig;TG.laune=clamp(TG.laune-(spott?0.6:r.stur?0.45:nah?0.1:0.35),-1,1);
     TG.satz=konkurrenzOffen(v)?r.text:`${spott?'Das ist kein ernstes Angebot. ':r.stur?'Sie bewegen sich ja gar nicht. ':nah?'Wir kommen Ihnen entgegen: ':`${trZuWenig(p)} `}${fmt(r.gegen)}, und er gehört Ihnen.${bw?` Mit Ihren Bausteinen (${fmt(bw)}) heißt das ${fmt(Math.max(0,r.gegen-bw))} feste Ablöse.`:''}${v.g===1?' Meine Geduld ist bald am Ende.':''}`;save();render();trGespraechZeigen();return;}
   const k=aus?null:konkurrenzKauf(p,wert,{fee,bonus,tausch,wv:wv?1:0});
   if(k){const bis=datumKurz(verhandlung(p).konk.bis);news(`Bieterwettstreit: Für ${p.n} bietet ein anderer Verein ${fmt(k)}. Frist bis ${bis}`,'offer');
-    TG.erg={art:'konkurrenz',titel:`${from.name} sagt Ja, aber …`,text:`Ein anderer Verein bietet ${fmt(k)}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag.${bw?` Deine Bausteine zählen mit ${fmt(bw)}.`:''}`};save();render();trGespraechZeigen();return;}
+    TG.erg={art:'konkurrenz',titel:`${mitVerein('Nom',from.name)} sagt Ja, aber …`,text:`Ein anderer Verein bietet ${fmt(k)}. Bietest du bis ${bis} mindestens so viel, bekommst du den Zuschlag.${bw?` Deine Bausteine zählen mit ${fmt(bw)}.`:''}`};save();render();trGespraechZeigen();return;}
   verhandlung(p).einig={fee,bonus,tausch,wv:wv?1:0,bis:S.tag+14,raten:raten?1:0};
-  TG.erg={art:'einig',titel:`${from.name} sagt Ja`,text:`Jetzt fehlt nur noch der Vertrag mit ${p.n}.`,fee,raten,bonus,tausch,wv};save();render();trGespraechZeigen();}
+  TG.erg={art:'einig',titel:`${mitVerein('Nom',from.name)} sagt Ja`,text:`Jetzt fehlt nur noch der Vertrag mit ${p.n}.`,fee,raten,bonus,tausch,wv};save();render();trGespraechZeigen();}
 // Beobachten: auf die Beobachtungsliste (S.merk); ist ein Scout frei und der Bereich offen, sieht er ihn sich zwei Wochen an (K18). Noch einmal: von der Liste
 function trMerken(id){const p=PIX.get(id);if(!p||p.team===S.my)return;const l=S.merk||(S.merk=[]),i=l.indexOf(id);if(i>=0){l.splice(i,1);save();render();return;}
   l.push(id);let txt=`${p.n} steht auf deiner Beobachtungsliste.`;

@@ -5154,4 +5154,28 @@ Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/artikelsweep.pl`:
 - Verdächtig ist ein Vereinsname mit Artikel nach einer Präposition, oder am Satzanfang, wenn ein Verb folgt.
 - Hoffenheim (1. Liga, rund 7700 Texte) und Schalke (2. Liga): nur noch die Pokal-Schlagzeile (KK19).
 - Mit dem Code von 485d100: 47 verdächtige Muster (Kalender „bei 1. FC Köln“, Testspiel-Anfrage, Saisoneröffnung, Umbruch, Supercup, Relegation …).
+## KL. Prüfung von a784c14 (Prüfung KK), Fürwörter zu Vereinen und männliche Formen für Frauen (popolupo, Prüf-Agent nur lesend; dazu Sweep im Spiel)
+
+Ohne Befund blieben:
+- Alle rund 60 Stellen aus KK haben den richtigen Fall, keinen doppelten Artikel und die richtige `esc`-Reihenfolge.
+- Kein Verein als Subjekt hat mehr „sein/seine“ hinter sich.
+- Texte über die Spielerin selbst (Vorstand, Entlassung, Jobwechsel, Karriere, Presse mit `{w:…}`, Kabine, Statistik-Meldungen) stimmen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KL1 | Niedrig: Titel im Verhandlungsfenster „FC Schalke 04 sagt Ja“, „… hat genug“, darunter schon „Der FC Schalke 04 will …“. | ✅ Nom. |
+| KL2 | Kleinigkeit: In der Klammer mitten im Satz „(Der FC … zahlt …)“. | ✅ nom. |
+| KL3 | Kleinigkeit: `\w` kennt kein „ü“, `{g:für}` und `{verein:für}` blieben roh stehen. | ✅ Fall mit Umlaut in `fanText` und `platzhalter`. Test. |
+| KL4 | Niedrig: Ehrungen-Seite „Trainer der Saison“ auch für die Spielerin. | ✅ Ehrung merkt das Geschlecht, die Seite zeigt „Trainerin der Saison“. |
+| KL5 | Niedrig: Jobkarten „sucht einen neuen Trainer“ bei einer Spielerin. | ✅ `{w:einen neuen Trainer\|eine neue Trainerin}`. |
+| KL6 | Kleinigkeit: „Der FC … soll zeigen, dass sie mithalten können“. | ✅ „dass die Mannschaft mithalten kann“. |
+| KL7 | Mittel: Stab-Karten (Abwerben, Co-Trainer wird Cheftrainer) mit „ihm“, „er“, „Dein Co-Trainer“, auch für Mitarbeiterinnen (30 % des Stabs). | ✅ Neuer Platzhalter `{mw:er\|sie}` nach dem Mitarbeiter der Karte. Test in `tests/presse.js`. |
+| KL8 | Niedrig: „sein Ruf leidet“ auch bei einer Scoutin. | ✅ „ihr Ruf“. Test in `tests/scouting.js` (die Scoutin dort ist eine Frau). |
+| KL9 | Kleinigkeit: Computer-Trainerinnen (befördert aus dem Stab) als „Trainer …“ vor dem Spiel, „Ihr Kollege“ in der Presse. | ✅ „Trainerin“ nach `c.w`, „Ihr Gegenüber“. |
+| KL10 | Mittel, offen: Der Co-Trainer heißt an rund 60 Stellen „der Co-Trainer … er“, auch wenn es eine Frau ist. | Vorläufig entschieden: wird in KM umgestellt. |
+
+Sweep im Spiel (`flutlicht-tools/artikelsweep.pl`, erweitert):
+- Neu: Textreste („undefined“, „NaN“, „null“, offene Platzhalter, „[object“, doppelter Artikel, Leerzeichen vor Satzzeichen).
+- Neu: `ARTIKEL_FRAU=1` (Spielerin; Sätze mit ihrem Namen und „er/sein/der Trainer“), `ARTIKEL_LERN=1` (Lernstufen), Jobwechsel nach einer Entlassung.
+- Hoffenheim, Schalke, Würzburger Kickers (mit Entlassung und Jobwechsel), Bochum und Freiburg (Spielerin, Lernstufen): keine Textreste, keine männliche Form neben ihrem Namen.
 

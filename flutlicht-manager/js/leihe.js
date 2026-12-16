@@ -25,7 +25,7 @@ function verleihen(p,o){if(!p||p.team!==S.my||p.wech||istLeihe(p))return'Er kann
   if(!t||!leihVereine(p).includes(t))return`${t?mitVerein('Nom',t.name):'Der Verein'} hat keinen Bedarf.`;if(o.anteil>zahlBereit(p,t.id))return`${mitVerein('Nom',t.name)} übernimmt höchstens ${Math.round(zahlBereit(p,t.id)*100)} % seines Gehalts.`;
   p.um=null;delete p.umE; /* Prüfung FB6: verliehen ohne Umschulung */
   kabineAbgang(p,S.my);S.offers=S.offers.filter(x=>x.pid!==p.id);p.leihe={von:S.my,anteil:o.anteil,rolle:o.rolle==='stamm'?'stamm':'rotation',rueckruf:!!o.rueckruf,option:o.option>0?o.option:0,start:absTag(S.tag)};
-  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende ${mitVerein('bei',t.name)} (${mitVerein('Nom',t.name)} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
+  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende ${mitVerein('bei',t.name)} (${mitVerein('nom',t.name)} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
 // Zurückholen: im Winterfenster, wenn ein Rückruf vereinbart ist
 function zurueckholen(p){if(!istLeihe(p)||p.leihe.von!==S.my)return'Er ist nicht von dir verliehen.';if(!p.leihe.rueckruf)return'Ein Rückruf ist nicht vereinbart.';if(!fensterOffen())return'Zurückholen geht nur im Transferfenster.';
   const von=p.team,l=p.leihe;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=S.my;kabineInit(p);rollenBerechnen(S.my);news(`${p.n} kommt vorzeitig ${mitVerein('von',tn(von))} zurück.`);return null;}
