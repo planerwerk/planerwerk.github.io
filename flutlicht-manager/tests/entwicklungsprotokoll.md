@@ -424,6 +424,10 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **KM: Co-Trainerin (16.12., vorläufig entschieden):**
+    - „Der Co-Trainer“ bleibt als Rolle (AUTO, Halbzeitansprache, Tipps). Ein Verein kann zwei haben.
+    - Wo eine bestimmte Person gemeint ist, zählt ihr Geschlecht: „wird Cheftrainerin“, „Nachfolgerin“.
+    - Grün: `karten` (neu: Co-Trainerin wird Cheftrainerin), `trainerpool` (rot nur der bekannte Fehlalarm „Gleicher Seed“). Gegenprobe auf 105f3b4: rot.
   - **Prüfung KL: Frauen im Stab und als Trainerin (16.12.):**
     - Stab-Karten nennen Mitarbeiterinnen mit „sie“ und „ihr“ (neuer Platzhalter `{mw:er|sie}`). Dazu Scoutin („ihr Ruf“), „Trainerin der Saison“ auf der Ehrungen-Seite, Jobkarten für eine Spielerin, Computer-Trainerinnen vor dem Spiel.
     - Verhandlungstitel mit Artikel. `{g:für}` und `{verein:für}` funktionieren (Umlaut).

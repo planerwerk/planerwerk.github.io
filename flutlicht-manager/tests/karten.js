@@ -621,8 +621,9 @@ function welt(){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=VEREI
   const v=S.teams.find(t=>t.id!==S.my&&ev('aktiv')(t)&&t.lg<=3);S.trainerWechsel=[];const ohneWechsel=A.coChef();F.kiTrainerWechsel(v,0);const nachfolger=tv(v.id);
   const b=A.coChef(),passt=!!b&&b.stab===x1.id&&b.verein===v.id;S.tag+=C.tage+1;const zuSpaet=A.coChef();S.tag-=C.tage+1;
   x2.team=-1;sg();const einer=A.coChef();x2.team=S.my;sg();
-  const f0=S.fin['Stab: Ablöse']||0,c0=v.cash,a=Math.min(Math.round(x1.sal*K.abloese/1000)*1000,Math.max(0,c0));wirk({art:'chefWeg',wert:1},b,{titel:'Test'});const chef=tv(v.id);
+  x1.w=1; /* als Co-Trainerin (Prüfung KM) */const f0=S.fin['Stab: Ablöse']||0,c0=v.cash,a=Math.min(Math.round(x1.sal*K.abloese/1000)*1000,Math.max(0,c0));wirk({art:'chefWeg',wert:1},b,{titel:'Test'});const chef=tv(v.id);
   const weg=!S.stab.includes(x1)&&!!chef&&chef.n===x1.n&&chef.tid===v.id&&v.stil===chef.stil&&!!nachfolger&&nachfolger.tid==null&&(S.fin['Stab: Ablöse']||0)-f0===a&&c0-v.cash===a;
+  {const m=S.news.find(z=>/wird Cheftrainer/.test(z.t));pruef(!!m&&/wird Cheftrainerin /.test(m.t)&&!!chef&&chef.w===1,'Co-Trainerin wird Cheftrainerin: Meldung und Trainer im Pool als Frau (Prüfung KM)',m?m.t:'keine Meldung');}
   /* Prüfung EZ2: Dort sitzt jetzt dein früherer Co-Trainer, also kein zweites Angebot für denselben Wechsel, auch mit einem neuen ehrgeizigen Co-Trainer */
   const x4=neu(true),zweites=A.coChef();if(x4){x4.team=-1;sg();}
   /* EZ6: Gehaltsrahmen in beide Richtungen erzwungen (sperreAb), dazu ein dritter Co-Trainer, damit „nicht freigegeben“ wirklich gehen lässt; „Auf den Vertrag pochen“ */

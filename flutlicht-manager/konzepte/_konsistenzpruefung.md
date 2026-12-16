@@ -5172,10 +5172,22 @@ Ohne Befund blieben:
 | KL7 | Mittel: Stab-Karten (Abwerben, Co-Trainer wird Cheftrainer) mit „ihm“, „er“, „Dein Co-Trainer“, auch für Mitarbeiterinnen (30 % des Stabs). | ✅ Neuer Platzhalter `{mw:er\|sie}` nach dem Mitarbeiter der Karte. Test in `tests/presse.js`. |
 | KL8 | Niedrig: „sein Ruf leidet“ auch bei einer Scoutin. | ✅ „ihr Ruf“. Test in `tests/scouting.js` (die Scoutin dort ist eine Frau). |
 | KL9 | Kleinigkeit: Computer-Trainerinnen (befördert aus dem Stab) als „Trainer …“ vor dem Spiel, „Ihr Kollege“ in der Presse. | ✅ „Trainerin“ nach `c.w`, „Ihr Gegenüber“. |
-| KL10 | Mittel, offen: Der Co-Trainer heißt an rund 60 Stellen „der Co-Trainer … er“, auch wenn es eine Frau ist. | Vorläufig entschieden: wird in KM umgestellt. |
+| KL10 | Mittel: Der Co-Trainer heißt an rund 60 Stellen „der Co-Trainer … er“, auch wenn es eine Frau ist. | Vorläufig entschieden in KM: „der Co-Trainer“ bleibt als Rolle. Umgestellt sind die Stellen, die eine bestimmte Person meinen. |
 
 Sweep im Spiel (`flutlicht-tools/artikelsweep.pl`, erweitert):
 - Neu: Textreste („undefined“, „NaN“, „null“, offene Platzhalter, „[object“, doppelter Artikel, Leerzeichen vor Satzzeichen).
 - Neu: `ARTIKEL_FRAU=1` (Spielerin; Sätze mit ihrem Namen und „er/sein/der Trainer“), `ARTIKEL_LERN=1` (Lernstufen), Jobwechsel nach einer Entlassung.
 - Hoffenheim, Schalke, Würzburger Kickers (mit Entlassung und Jobwechsel), Bochum und Freiburg (Spielerin, Lernstufen): keine Textreste, keine männliche Form neben ihrem Namen.
+## KM. Co-Trainer und Co-Trainerin (popolupo, aus KL10)
+
+Vorläufige Entscheidung:
+- Fast alle der rund 200 Stellen meinen die Rolle, die für dich entscheidet: „AUTO: der Co-Trainer übernimmt“, „Co-Trainer stellt auf“, „Die Halbzeitansprache hält der Co-Trainer“, „Tipp vom Co-Trainer“. Das ist wie „der Vorstand“ oder „der Verein“.
+- Ein Verein kann zwei Co-Trainer haben (`RST.rollen.co.plaetze` 2). Für die Rolle gibt es also kein eindeutiges Geschlecht.
+- Deshalb bleibt die Rolle „der Co-Trainer“.
+- Nach dem Geschlecht richten sich alle Stellen, die eine bestimmte Person mit Namen meinen:
+  - Stab-Seite und Meldungen über `stabRolle` (schon vorher);
+  - Stab-Karten über `{mw:…}` (KL7);
+  - Scoutin (KL8);
+  - neu: „X wird Cheftrainerin beim …“ (Beförderung aus dem Stab) und „Nachfolgerin X setzt auf …“ (Trainerwechsel eines Computer-Vereins).
+- Test in `tests/karten.js`: Die Co-Trainerin wird Cheftrainerin, Meldung und Trainer im Pool als Frau. Gegenprobe auf 105f3b4: rot.
 

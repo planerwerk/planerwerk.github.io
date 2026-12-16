@@ -468,7 +468,7 @@ function karteChef(x,v,weg,wert){const K=RKT.stab,C=K.chef,rolle=stabRolle(x);
   if(!v||v.id===S.my||!aktiv(v)||v.id===KARTEN_ZIEL){news(`${x.n} bleibt, das Angebot gilt nicht mehr.`,'');return;} /* EZ3: du wechselst selbst zu diesem Verein */
   trainerS();const alt=trainerGeht(v,0),c=mitStrom(strom('trainerpool',S.season,S.tag,'co',x.id),()=>trainerNeu(v.rep-C.rufAbschlag,v.id));c.n=x.n;c.co=1;if(x.w)c.w=1;if(x.age!=null)c.alter=x.age;v.chef=c.id;v.stil=c.stil; /* EZ5: sein Alter */
   const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));if(a){money('Stab: Ablöse',a);v.cash-=a;}S.stab=S.stab.filter(y=>y!==x);stabGeaendert();
-  news(`${x.n} wird Cheftrainer ${mitVerein('bei',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
+  news(`${x.n} wird ${x.w?'Cheftrainerin':'Cheftrainer'} ${mitVerein('bei',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.${alt?` ${alt.n} war dort nur wenige Tage im Amt.`:''}`,'tr');}
 function kartenLog(c,tag,wahl,auto,stumm){const K=karten();K.log.push({id:c.id,s:S.season,tag,wahl,auto});if(K.log.length>RKT.log)K.log.splice(0,K.log.length-RKT.log);if(!stumm)sammlungMerken(c);} /* FM7: stumme Karten sieht niemand, sie zählen nicht zur Sammlung */
 // ---------- Sammlung über alle Karrieren (K30 §5.4, K30h) ----------
 // Welche Karten du schon erlebt hast, im Browser unter RKT.sammlung.schluessel, getrennt vom Spielstand und über alle Karrieren: {id: Zahl}. Gezählt wird jede Karte,
