@@ -52,6 +52,18 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 52, 16.12.2026: Lieferung popolupo (Test 8: W5l10, W5l5 bis W5l8, Prüfungen JK bis KN) zusammengeführt (Claude)
+
+- **Stand:** `mitarbeit/popolupo-alpha` c9d3011 (103 Commits seit 373d2ac, schnell vorgespult) plus Testkorrekturen in diesem Commit. popolupo konnte Node und Playwright nicht laufen lassen; hier zum ersten Mal echt gelaufen.
+- **Ergebnis Node (je 4 parallel):** 45 Suiten, darunter die neuen `beste-elf`, `transfers-plausibel`, `lizenz-ehrlich`, grün nach den Korrekturen unten. Ausgelassen: `kalibrierung`, Sweeps, `fuzz-karrieren`, `schwierigkeit-langlauf`, `akzeptanz`.
+- **Ergebnis Browser (einzeln):** neu `ui-wege`, `ui-gesichter` (9 Gesprächsfenster), `ui-mehrfach` (387 Knöpfe), `ui-live-reiter`, `ui-layout` (4 Fenstergrößen), `ui-speichern`, `ui-post`, `ui-texte`, `ui-axe` (109 Zustände, 0 Regeln verletzt, axe-core 4.10.2 nur im Notizordner), `ui-saison-weiter`, `ui-positionsfilter`, `ui-verhandlung`, `ui-spielstaende`; dazu `ui-bedienung`, `ui-lernstufen`, `live-neuladen`. Alle ohne Problem.
+- **Fund T52.1 (Test, behoben):** `code` meldete zwei ganze Kommentarzeilen (js/sommer.js, js/spielstaende.js) als „Kommentar am Zeilenende vor Code“. Geprüft werden jetzt nur Kommentare hinter Code.
+- **Fund T52.2 (Test, behoben):** `lizenz` K36d erwartete „Hingehen“ ins Büro auf der Merkkarte; seit Prüfung KI16 gibt es den Knopf bei Aufgaben im Spiel absichtlich nicht.
+- **Fund T52.3 (Test, behoben):** `ui-verhandlung` bot „zweimal gleich“, ohne den Regler zurückzustellen; der steht nach einem Gebot eine Stufe höher, also war es ein höheres Gebot. Mit gleichem Gebot kommt „Sie bewegen sich ja gar nicht“.
+- **Fund T52.4 (Test, behoben):** `ui-axe` meldete fünf Konsolenfehler: axe lud unter file:// die CSS-Dateien per XHR (CORS). Jetzt `preload:false`.
+
+---
+
 ## Lauf 51, 13.12.2026: Test 8, Post, eine Seite eine Sache, Neueste Wechsel (Claude)
 
 - **Stand:** 5fc5635 bis zum Commit dieses Eintrags (K35l W5l9, W5l11, W5l12, W5l13).

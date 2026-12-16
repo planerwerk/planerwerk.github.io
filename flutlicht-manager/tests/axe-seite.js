@@ -16,7 +16,7 @@ module.exports=async(o={})=>{
   const frei=b=>!b.disabled&&b.offsetParent!==null&&!TABU.test(name(b))&&!TABU_FN.test(b.getAttribute('onclick')||'');
   const kopfFrei=b=>frei(b)||(!b.disabled&&/^menu\(/.test(b.getAttribute('onclick')||'')); // das Menü „Spielstand: speichern, laden …“ öffnet nur ein Fenster
   const regeln=new Map();let zustaende=0;
-  const lauf=async ort=>{zustaende++;let r;try{r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},resultTypes:['violations']});}
+  const lauf=async ort=>{zustaende++;let r;try{r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},resultTypes:['violations'],preload:false});}
     catch(e){P.push(`${ort}: axe bricht ab: ${e.message}`);return;}
     for(const v of r.violations){const k=v.id;if(!regeln.has(k))regeln.set(k,{impact:v.impact,help:v.help,n:0,orte:[],bsp:''});const x=regeln.get(k);x.n+=v.nodes.length;
       if(x.orte.length<4&&!x.orte.includes(ort))x.orte.push(ort);if(!x.bsp&&v.nodes[0])x.bsp=String(v.nodes[0].target&&v.nodes[0].target.join(' ')||'').slice(0,80);}};

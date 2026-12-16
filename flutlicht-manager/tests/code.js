@@ -10,7 +10,7 @@ function kommentarStart(z){let q=null;for(let i=0;i<z.length;i++){const c=z[i];i
 const codeNachKommentar=/[;})]\s*(if\(|else\b|const |let |return\b|for\(|[A-Za-z_$][\w$.]*\s*\(|[A-Za-z_$][\w$.\[\]]*\s*=[^=>])/;
 dateien.forEach(f=>{const zeilen=fs.readFileSync(path.join(ROOT,f),'utf8').split('\n');let inTemplate=false;
   zeilen.forEach((z,n)=>{const anz=(z.match(/`/g)||[]).length;const war=inTemplate;if(anz%2)inTemplate=!inTemplate;if(war)return; // mehrzeilige Templates (HTML) überspringen
-    const i=kommentarStart(z);if(i<0)return;const rest=z.slice(i+2);if(codeNachKommentar.test(rest))probleme.push(`${f}:${n+1}: ${z.trim().slice(0,140)}`);});});
+    const i=kommentarStart(z);if(i<0||!z.slice(0,i).trim())return; /* nur Kommentare hinter Code (ganze Kommentarzeilen verschlucken nichts) */const rest=z.slice(i+2);if(codeNachKommentar.test(rest))probleme.push(`${f}:${n+1}: ${z.trim().slice(0,140)}`);});});
 // Spielversion im Menü gleich der Version des Installers (desktop/package.json), seit der Alpha (29.11.)
 {const rg=fs.readFileSync(path.join(ROOT,'daten/regeln.js'),'utf8').match(/spielversion:'([^']*)'/),pk=JSON.parse(fs.readFileSync(path.join(ROOT,'desktop/package.json'),'utf8')).version;
   if(!rg||(rg[1]!==pk&&!rg[1].startsWith(pk+' ')))probleme.push(`Spielversion ${rg?rg[1]:'fehlt'} passt nicht zu desktop/package.json ${pk}`);}
