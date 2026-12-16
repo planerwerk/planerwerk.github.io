@@ -21,7 +21,7 @@ function trainerKommt(t,ausser){const W=RTP.wechsel,l=trainerFrei().filter(x=>x!
 // Trainerwechsel eines Computer-Vereins (computer.js kiTrainerWechsel): {alt, neu}
 function trainerWechseln(t){trainerS();const alt=trainerGeht(t,RTP.wechsel.entlassen),neu=trainerKommt(t,alt);return{alt,neu};}
 // Dein Jobwechsel (saison.js takeJob): Der Trainer des neuen Vereins geht, dein alter Verein holt einen aus dem Pool
-function trainerJobwechsel(alt,neuId){trainerS();const t=S.teams[neuId];if(t)trainerGeht(t,0);if(alt&&aktiv(alt)&&alt.id!==neuId)trainerKommt(alt);}
+function trainerJobwechsel(alt,neuId){trainerS();const t=S.teams[neuId];if(t)trainerGeht(t,0);if(alt&&aktiv(alt)&&alt.id!==neuId){const c=trainerKommt(alt);if(c&&c.stil)alt.stil=c.stil;const r=alt.lg<=3?table(alt.lg).find(x=>x.id===alt.id):null;alt.vor={v:RCV.vorstand.start,u:null,n:0,ab:r?r.sp:0};}} /* wie kiTrainerWechsel: kein altes Ultimatum (Prüfung KN6) */
 // Saisonende (saison.js seasonEndLauf, nach der Statistik): Ruf nach Platz gegen Erwartung, Titel, Abstieg; freie vergessen; Alter
 function trainerSaison(sm){const Q=RTP.saison;trainerS().forEach(x=>{const t=x.tid!=null?S.teams[x.tid]:null;
   if(t&&t.lastPos){let d=clamp((t.expPos||t.lastPos)-t.lastPos,-Q.platzMax/Q.jePlatz,Q.platzMax/Q.jePlatz)*Q.jePlatz;if([sm.champ,sm.champ2,sm.champ3].includes(t.id))d+=Q.meister;

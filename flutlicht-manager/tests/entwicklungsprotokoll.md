@@ -424,6 +424,13 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KN: Jobwechsel (16.12.):**
+    - Beim Vereinswechsel bleibt beim alten Verein, was ihm gehört: Profis aus der Zweiten gehen zurück statt zu verschwinden, die Transfersperre bleibt dort. Weiterverkaufsanteile der Jugend und offene Presse-Aussagen verfallen.
+    - Leihen an den neuen Verein werden zu normalen Leihen: keine stille Kaufoption, volles Gehalt.
+    - Die Transfersperre des neuen Vereins gilt für dich. Der alte Verein bekommt einen frischen Vorstand. Fangespräch, Sponsorentag und Verlegung sind frei.
+    - Neu: `tests/jobwechsel.js` (8, grün; Gegenprobe auf 0c77ddf: 8 rot).
+    - Grün: `vorstand`, `finanzen`, `leihe`, `zweite`, `transfers`, `jugend`, `fans`. Rot nur die bekannten Fehlalarme (trainerpool „Gleicher Seed“, presse „Medienklima“).
+    - Probe im Spiel (Wechsel an Tag 120, 60 Tage weiter): keine Fehler.
   - **KM: Co-Trainerin (16.12., vorläufig entschieden):**
     - „Der Co-Trainer“ bleibt als Rolle (AUTO, Halbzeitansprache, Tipps). Ein Verein kann zwei haben.
     - Wo eine bestimmte Person gemeint ist, zählt ihr Geschlecht: „wird Cheftrainerin“, „Nachfolgerin“.

@@ -5190,4 +5190,23 @@ Vorläufige Entscheidung:
   - Scoutin (KL8);
   - neu: „X wird Cheftrainerin beim …“ (Beförderung aus dem Stab) und „Nachfolgerin X setzt auf …“ (Trainerwechsel eines Computer-Vereins).
 - Test in `tests/karten.js`: Die Co-Trainerin wird Cheftrainerin, Meldung und Trainer im Pool als Frau. Gegenprobe auf 105f3b4: rot.
+## KN. Prüfung von 0c77ddf (KM) und Jobwechsel: was am alten Verein hängt (popolupo, Prüf-Agent nur lesend; dazu Probe im Spiel)
+
+`takeJob` wird von `showFired` (nach der Entlassung) und von `karteJobwechsel` (Karten „jobangebot“ und „rettung“) aufgerufen. Viele Felder waren schon richtig zurückgesetzt oder tragen Verein und Saison als Stempel, darunter Angebote, Verhandlungen, Aufträge, Boni, Kredite, Testspiele, Trainingslager, Presse-Termine, Werbung, Bau, Zielgespräch, Standards, Liga-Elf und Abwerben. Die Lernstufen bleiben bei dir, so ist es gewollt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KN1 | Hoch: Weiterverkaufsanteile der eigenen Jugend (`S.jgAb`, ohne Verein gespeichert) zahlten nach dem Wechsel bis zu fünf Jahre an den neuen Verein. | ✅ Verfallen beim Wechsel, sie gehören dem alten Verein. |
+| KN2 | Hoch: Spieler, die du an deinen künftigen Verein verliehen hattest: Am Saisonende zog „dein“ Verein still die Kaufoption, ohne Buchung und ohne dich. Dazu zahlte er das volle Gehalt, obwohl der Anteil vereinbart war. | ✅ Beim Wechsel wird daraus eine normale Leihe zu dir: volles Gehalt, keine Kaufoption. `leiheEnde` zieht für deinen Verein nie still eine Option. |
+| KN3 | Hoch: Profis, die du in die Zweite geschickt hattest, verschwanden beim nächsten Neuaufbau der Zweiten aus der Welt (Amateur-Zweite). Bei Hoffenheim II oder Stuttgart II blieben sie für immer dort. | ✅ Sie gehen beim Wechsel an den alten Verein zurück. |
+| KN4 | Mittel: Offene Presse-Aussagen (Rückendeckung, Kampfansage) wurden beim neuen Verein abgerechnet: „Jetzt ist er weg“, Glaubwürdigkeit, Fans. | ✅ Offene Aussagen verfallen, erledigte bleiben. |
+| KN5 | Mittel: Die Lizenz-Transfersperre des neuen Vereins galt für dich nicht, die des alten fiel weg. | ✅ Die alte Sperre bleibt beim alten Verein (`finanzenJobwechsel`), die des neuen gilt für dich. |
+| KN6 | Niedrig: Der alte Verein behielt den Vorstandsstand von vor deiner Zeit, mit Ultimatum, und deinen Stil. Der neue Computer-Trainer konnte sofort wieder fliegen. | ✅ Frischer Vorstand und der Stil des neuen Trainers wie bei `kiTrainerWechsel`. |
+| KN7 | Niedrig: Fangespräch, Sponsorentag und Spielverlegungen waren beim neuen Verein gesperrt, weil sie ohne Verein gezählt wurden. | ✅ Beim Wechsel frei. |
+
+Alles läuft in der neuen Hilfe `vereinsDatenJobwechsel(alt,neuId)` (js/saison.js), aufgerufen vor `S.my=id`.
+
+Tests und Gegenproben:
+- Neuer Test `tests/jobwechsel.js`, 8 Prüfungen: Amateur-Zweite und simulierte Zweite. Gegenprobe auf 0c77ddf: alle 8 rot.
+- Probe im Spiel: Hoffenheim mit Lernstufen, an Tag 120 Wechsel zu einem Drittligisten. Danach alle Seiten und 60 Tage weiterspielen: keine Fehler.
 
