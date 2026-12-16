@@ -79,9 +79,9 @@ function kwSichtbar(){const l=kwKacheln().filter(k=>(!k.nurWenn||k.nurWenn())&&!
 const kwGeordnet=()=>{const l=kwSichtbar();return[...l.filter(k=>!kwSperre(k)),...l.filter(k=>kwSperre(k))];};
 // gesperrt: Lernstufen an und keiner der Bereiche frei; Rückgabe der niedrigsten Stufe, ab der etwas frei wird (für „ab C-Lizenz“), sonst 0
 const kwNurAnsehen=k=>!!(RLZ.kacheln&&RLZ.kacheln[k.id]); // Sperre nur über die Kachel (K35e R10): nichts zu erledigen, also auch kein Trainerstab, der es macht
-// wer bis dahin was übernimmt, etwa „der Co-Trainer: Testspiele“; leer ohne Automatik (KI2: ohne Klammern aus dem Namen) (Prüfung KF5, KG3, KH3: genau benannt, kein Trainingslager, das keiner bucht)
 // Kachel mit Lernstufen gesperrt? Für Knöpfe und Hinweise, die dorthin schicken (Prüfung KI4, KI8, KI15)
 const kachelZu=id=>{const k=typeof kwKacheln==='function'?kwKacheln().find(x=>x.id===id):null;return!!k&&!!kwSperre(k);};
+// wer bis dahin was übernimmt, etwa „der Co-Trainer: Testspiele“; leer ohne Automatik (KI2: ohne Klammern aus dem Namen) (Prüfung KF5, KG3, KH3: genau benannt, kein Trainingslager, das keiner bucht)
 const kwWer=k=>{const g=new Map();(k.ber||[]).map(b=>bereich(b)).filter(B=>B.auto&&B.wer).forEach(B=>{if(!g.has(B.wer))g.set(B.wer,[]);g.get(B.wer).push(B.name.replace(/\s*\(.*\)$/,''));});return[...g].map(([w,n])=>`${w}: ${n.join(', ')}`).join('; ');};
 function kwSperre(k){if(!S||!S.lizenz||!S.lizenz.an)return 0;const a=RLZ.kacheln&&RLZ.kacheln[k.id];if(a)return S.lizenz.stufe<a&&!(k.offen&&k.offen())?a:0;if(!k.ber||!k.ber.length)return 0;if(k.ber.some(b=>frei(b)))return 0;return Math.min(...k.ber.map(b=>bereich(b).ab));}
 // Zahl am Rand der Kachel: etwas wartet auf dich

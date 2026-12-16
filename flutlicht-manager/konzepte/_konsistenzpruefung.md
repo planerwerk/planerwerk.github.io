@@ -5078,7 +5078,7 @@ Ohne Befund blieben:
 | Nr. | Fund | Stand |
 |---|---|---|
 | KI1 | Kleinigkeit: aus KH18: „dazu ein leicht Verletzter, den du …“ (Objekt, also Akkusativ) | ✅ „einen leicht Verletzten“ |
-| KI2 | Niedrig: Gesperrte Kachel Sponsoren: „Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname), Marketing (…) (der Verein)“. Zwei Klammern hintereinander, und Trikotbrust und Stadionname laufen gar nicht automatisch. | ✅ „Bis dahin übernimmt der Verein: Werbeverträge, Marketing.“ Namen ohne Klammerzusatz. |
+| KI2 | Niedrig: Gesperrte Kachel Sponsoren: „Werbeverträge (Trikotbrust, Ausrüster, Ärmel, Stadionname), Marketing (…) (der Verein)“. Zwei Klammern hintereinander, und den Stadionnamen verkauft der Verein gar nicht. (Die Trikotbrust unterschreibt er sehr wohl, `sponsorAuto`; berichtigt mit KJ2.) | ✅ „Bis dahin übernimmt der Verein: Werbeverträge, Marketing.“ Namen ohne Klammerzusatz. |
 | KI3 | Kleinigkeit (Test): „1 Wappen“ ist richtig und wäre gemeldet worden. „<b>1</b> Spiele“ und „1&nbsp;Spiele“ fielen durch. | ✅ behoben. |
 | KI4 | Mittel: Erinnerung „Zu wenige Spieler“ führte mit „Zum Transfermarkt“ auf die Seite Transfers, auch wenn sie gesperrt ist. Dort war alles ausgegraut. | ✅ Mit gesperrten Transfers „Zum Kader“, sonst „Zu den Transfers“. Neue Hilfe `kachelZu(id)`. |
 | KI5 | Mittel: Erinnerung Sponsor: „Sonst nimmt der Vorstand das erste Angebot“ war mit Automatik falsch, da nimmt der Verein das höchste feste Angebot. Für Ausrüster und Ärmel erinnerte sie, obwohl du sie noch nicht wählen darfst. Der Knopf führte auf eine gesperrte Seite und ein leeres Fenster. Das kam bei Lernstufen wohl an jedem ersten Spieltag. | ✅ Text nach Automatik. Ohne Wahl keine Erinnerung für die Flächen. |
@@ -5100,4 +5100,26 @@ Dazu selbst geprüft, weil KH1 durchgerutscht war:
 - `testzugriff.pl` und die Hülle: `tests/beste-elf.js` und `tests/transfers-plausibel.js` (beide vom 14.12., hier nie in Node gelaufen) riefen `F.squad` und `F.aktiv` auf. Das sind `const`, in Node `undefined`, beide Tests wären abgebrochen. ✅ `W.ev(…)`. In `tests/vertraege.js` stand ein toter, abgesicherter Aufruf. ✅ entfernt.
 - Die Testhülle in Edge (`nodehuelle.pl`) gibt für `F.<const>` jetzt wie Node `undefined` zurück und meldet „✗ Testzugriff“. Bisher fand sie die Konstante über `eval` und verdeckte so den Fehler.
 - Weitere Werkzeuge ohne neuen Fund: `codewaechter`, `doppeltdeklariert`, `global-doppelt`, `platzhalter`, `schluesselwort`, `testnamen`, `regelpfade`, `kartenpruefung`. Gemeldet wurden nur bekannte Fehlalarme.
+## KJ. Prüfung von d262c8a (Prüfung KI) und alte Spielstände (popolupo, Prüf-Agent nur lesend; dazu Gegenprobe im Spiel)
+
+Ohne Befund blieben:
+- Alle Bedingungen aus KI stimmen ohne Lernstufen, bei gesperrter Stufe und bei freier Stufe mit Automatik.
+- `kachelZu` geht in Node und vor `S.lizenz`.
+- Die Teständerungen stimmen.
+
+Alte Spielstände:
+- Die Version ist seit dem 8.11. 4. Es gibt keine Hebeschritte.
+- Verträglich bleiben alte Stände durch Vorgaben beim Lesen (`||`, `&&`, `presseS`, `privatS`, `nqS` …) und durch die Kette nach jedem Laden (`reindex`, `verhUmstellen` … `auftaktUmstellen`).
+- Der Prüf-Agent hat jedes Feld nachverfolgt, das seit dem 24.11. in S, in Spielern, Vereinen, Angeboten, Lizenz, Zielgespräch und Live-Spiel dazukam. Jedes ist abgesichert, kein Absturz beim Laden, auf den häufigen Seiten oder am nächsten Tag.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KJ1 | Niedrig (schon vor KI): Erinnerung Werbung: Ist nur der Stadionname offen, hieß es „Für Ausrüster oder Ärmel ist noch kein Werbevertrag gewählt. Sonst nimmt der Vorstand das erste Angebot.“ Den Stadionnamen verkauft aber niemand automatisch. | ✅ `werbungErinnerText` nennt die offenen Flächen. Beim Stadionnamen steht „Ohne Wahl bleibt der Traditionsname“. Test in `tests/erinnerungen.js`. |
+| KJ2 | Niedrig (Doku): KI2 behauptete, die Trikotbrust laufe nicht automatisch. `sponsorAuto` unterschreibt sie. | ✅ Satz berichtigt. |
+| KJ3 | Kleinigkeit: Der Kommentar zu `kwWer` stand über `kachelZu`. | ✅ verschoben. |
+
+Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/altstand.pl`:
+- Mit dem Code vom 26.11. (71d9702), 5.12. (63c8fff) und 10.12. (6e4372a) jeweils ein neues Spiel angelegt (Schalke, Lernstufen) und bis Tag 72 gespielt.
+- Jeden Stand im heutigen Code geladen und alle 22 Seiten und zwei Spielerfenster geöffnet. Dann über das Saisonende (`sommerpause` wie im Fuzz-Lauf) bis Tag 30 der nächsten Saison gespielt und alle Seiten noch einmal geöffnet.
+- Ergebnis: dreimal „keine Fehler“ (kein Skriptfehler, kein `console.error`, keine Ausnahme).
 

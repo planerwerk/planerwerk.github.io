@@ -32,6 +32,9 @@ function werbungOffen(){S.werbung=S.werbung||{};S.werbOffers=S.werbOffers||{};we
 function werbVerlaengerung(f,l){const a=(S.werbAlt||{})[f];if(!a||!l)return;const Z=RF.werbung.zufriedenheit,r=v=>Math.round(v*(1+Z.plus)/1000)*1000;
   l.push({name:a.name,base:r(a.base),win:a.win?r(a.win):0,yrs:Z.jahre,info:`Verlängerung: ${a.name} ist zufrieden und bietet 10 % mehr, ${Z.jahre} Jahre`,ver:1,im:a.im});delete S.werbAlt[f];}
 function werbungAusstehend(){return !!S.werbOffers&&Object.keys(S.werbOffers).length>0;}
+// Erinnerung für offene Flächen: welche, und was ohne Wahl passiert. Den Stadionnamen verkauft niemand automatisch (Prüfung KJ1)
+function werbungErinnerText(){const f=Object.keys(S.werbOffers||{}),T=RF.werbung.titel,n=f.filter(x=>x!=='stadion').map(x=>T[x]||x);
+  return(n.length?`Für ${n.join(' und ')} ist noch kein Werbevertrag gewählt. Sonst nimmt der Vorstand das erste Angebot.`:'')+(f.includes('stadion')?`${n.length?' ':''}Für den Stadionnamen liegt ein Angebot vor. Ohne Wahl bleibt der Traditionsname.`:'');}
 function werbungWaehlen(f,i){const l=(S.werbOffers||{})[f];if(!l||!l[i])return;S.werbung=S.werbung||{};S.werbung[f]={...l[i]};delete S.werbOffers[f];
   news(`Werbevertrag (${werbTitel(f)}) unterschrieben: ${S.werbung[f].name}.`,'good');werbUnterschrieben(f);}
 // Nach jeder Unterschrift (auch der Brust, welt.js): Ein umstrittener Geldgeber kostet Fanstimmung (K27 Baustein Entscheidungen)

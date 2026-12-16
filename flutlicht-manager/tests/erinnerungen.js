@@ -64,4 +64,9 @@ const SEED=4711;
   const {W:W2,F:F2}=neueWelt();F2.buildWorld(SEED);W2.S.my=19;W2.S.mgr='T';F2.setTarget();F2.stufeAnwenden('normal');W2.ev('erinnerungenUmstellen()');const normal=W2.ev("erinnerungAn('kader')")&&!(W2.S.einst&&W2.S.einst.bekannt); /* Normal: Stand bleibt unberührt */
   pruef(neuAus&&fristAn&&bekannt&&zweitesMal&&normal,'Alter Spielstand auf Schwer: neue Erinnerungsart beim Laden aus, selbst Eingeschaltetes bleibt an, auf Normal bleibt sie an (Prüfung JR4, JS6)',`kader aus ${neuAus}, frist an ${fristAn}, gemerkt ${bekannt}, danach wieder einschaltbar ${zweitesMal}, Normal ${normal}`);}
 
+// Offene Werbeflächen (Prüfung KJ1): Nur der Stadionname offen, dann kein „Ausrüster oder Ärmel“, sondern „bleibt der Traditionsname“
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=19;S.mgr='T';
+  S.werbOffers={stadion:[{name:'X'}]};const nurStadion=F.werbungErinnerText();S.werbOffers={ausruester:[{}],aermel:[{}]};const flaechen=F.werbungErinnerText();S.werbOffers={ausruester:[{}],stadion:[{}]};const beides=F.werbungErinnerText();
+  pruef(/Stadionnamen.*Traditionsname/.test(nurStadion)&&!/Ausrüster|Vorstand/.test(nurStadion)&&/Ausrüster und Ärmel.*Vorstand/.test(flaechen)&&!/Stadion/.test(flaechen)&&/Ausrüster ist.*Traditionsname/.test(beides),'Erinnerung Werbung nennt die offenen Flächen, der Stadionname bleibt ohne Wahl beim Traditionsnamen (Prüfung KJ1)',`${nurStadion} | ${flaechen} | ${beides}`);}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

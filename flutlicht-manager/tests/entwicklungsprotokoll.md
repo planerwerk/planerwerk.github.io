@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KJ: alte Spielstände (16.12.):**
+    - Spielstände vom 26.11., 5.12. und 10.12. laden im heutigen Code ohne Fehler und laufen über den Saisonwechsel. Geprüft im Spiel mit dem neuen Werkzeug `altstand.pl` und im Code durch den Prüf-Agenten.
+    - Die Werbe-Erinnerung nennt jetzt die offenen Flächen und sagt beim Stadionnamen, dass ohne Wahl der Traditionsname bleibt.
+    - Grün (`testreihe.pl`):
+      - `erinnerungen` (8, neu: Werbeflächen), `werbung` (rot nur die zwei bekannten Fehlalarme bei mehreren Welten), `ansichten-rauch`, `texte`.
+    - Gegenprobe auf einer Kopie von d262c8a: `erinnerungen` bricht ab („F.werbungErinnerText is not a function“).
   - **Prüfung KI: Hinweise und gesperrte Seiten (15.12.):**
     - Erinnerungen, Post und Hinweise schicken nicht mehr auf Seiten, die mit Lernstufen gesperrt sind (Transfers, Sponsoren, Statistik). Wo der Verein übernimmt, sagen sie das.
     - „Zu den Testspielen“ öffnet den richtigen Reiter.
