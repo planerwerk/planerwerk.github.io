@@ -119,7 +119,7 @@ function kontrolleTag(d){const k=S.kontrolle;if(!k||!k.f.length)return;const K=R
     mitStrom(strom('kontrolleUrteil',S.season,c.urteil,vor),()=>{
       if(!vor&&R()<K.verwarnung){news(`Kontrollausschuss: Für ${was} gibt es eine Verwarnung. Beim nächsten Mal wird es teuer.`,'');return;}
       const t=S.teams[c.tid],L=K.strafe[t?t.lg:3]||K.strafe[3],f=Math.min(K.wiederholungMax,1+K.wiederholung*vor),b=Math.round((L[0]+R()*(L[1]-L[0]))*f/1000)*1000,mein=c.tid===S.my;
-      if(mein)money('Strafen',-b);else if(t)t.cash-=b;news(`Kontrollausschuss: Das Sportgericht bestraft ${was} mit ${fmt(b)}${vor?` (${vor+1}. Fall in zwölf Monaten)`:''}.${mein?'':` Zahlen muss ${tn(c.tid)}.`}`,'bad');
+      if(mein)money('Strafen',-b);else if(t)t.cash-=b;news(`Kontrollausschuss: Das Sportgericht bestraft ${was} mit ${fmt(b)}${vor?` (${vor+1}. Fall in zwölf Monaten)`:''}.${mein?'':` Zahlen muss ${mitVerein('nom',tn(c.tid))}.`}`,'bad');
       chronikEintrag(c.txt,c.kopf,c.tid);const IV=RD.trainer.innenraum;if(vor>=IV.ab)trainerSperre(Math.min(IV.max,vor-IV.ab+1),'Innenraumverbot des Kontrollausschusses');});});}
 
 // ---------- Trainer-Karten und Tribüne (K09 §5.4, K09g) ----------

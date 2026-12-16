@@ -19,7 +19,7 @@ function abwTreffen(id,ort){if(!darf('abwerben'))return;const p=PIX.get(id),O=RA
   const L=S.abw||(S.abw={}),a=abwVon(p)||(L[p.id]={b:0,n:0,s:S.season});money('Abwerben',-O.kosten);
   const risiko=abwRisiko(p,ort,a.n);a.n++;a.w=abwWoche();const petzt=hatEig(p,'vereinstreu')&&R()<RAW.risiko.petzen;
   if(petzt||R()<risiko)abwAufgeflogen(p,a,petzt);
-  else{a.b=Math.min(100,a.b+abwPlus(p));if(a.b>=RAW.bereitschaft.ab){a.ok=1;wwStufe3(p);news(`${p.n} bittet ${mitVerein('bei',tn(p.team))} offiziell um den Wechsel. ${tn(p.team)} setzt ihn auf die Transferliste.`,'good');}
+  else{a.b=Math.min(100,a.b+abwPlus(p));if(a.b>=RAW.bereitschaft.ab){a.ok=1;wwStufe3(p);news(`${p.n} bittet ${mitVerein('bei',tn(p.team))} offiziell um den Wechsel. ${mitVerein('Nom',tn(p.team))} setzt ihn auf die Transferliste.`,'good');}
     else news(`Treffen mit ${p.n} (${O.name}): Er hört zu. Wechselbereitschaft jetzt ${Math.round(a.b)} von 100.`);}
   save();render();openP(id);}
 // Aufgeflogen (K20 §5.3): Beziehung, Ablöse bis zum Saisonende, Stimmung des Spielers, Vertrauen deines Vorstands. Keine Strafe.
@@ -31,7 +31,7 @@ const abwFaktor=p=>p.abwF&&p.abwF.s===S.season&&p.abwF.tid===p.team?RAW.folgen.f
 // Karte auf der Spielerkarte (fenster.js openP)
 function abwKarte(p){if(!abwerbbar(p))return'';const a=abwVon(p),g=abwGrund(p),b=beraterVon(p),n=a?a.n:0;
   const opts=Object.entries(RAW.ort).filter(([k])=>k!=='berater'||b).map(([k,o])=>`<option value="${k}">${esc(o.name)} (${fmt(o.kosten)}, ${abwRisikoWort(abwRisiko(p,k,n))})</option>`).join('');
-  return`<div class="card"><h3>Heimlich treffen</h3>${lzHinweis('abwerben')}<p class="dim">Am Verein vorbei mit ihm${b?' und seinem Berater':''} reden, höchstens einmal je Woche. Ab ${RAW.bereitschaft.ab} Wechselbereitschaft bittet er offiziell um den Wechsel. Fliegt es auf, ärgert sich ${esc(tn(p.team))}, die Ablöse steigt und dein Vorstand ist verstimmt. Strafen gibt es keine.</p>
+  return`<div class="card"><h3>Heimlich treffen</h3>${lzHinweis('abwerben')}<p class="dim">Am Verein vorbei mit ihm${b?' und seinem Berater':''} reden, höchstens einmal je Woche. Ab ${RAW.bereitschaft.ab} Wechselbereitschaft bittet er offiziell um den Wechsel. Fliegt es auf, ärgert sich ${esc(mitVerein('nom',tn(p.team)))}, die Ablöse steigt und dein Vorstand ist verstimmt. Strafen gibt es keine.</p>
     ${a?`<p>Wechselbereitschaft <b>${Math.round(a.b)}</b> von 100 nach ${a.n} Treffen.</p>`:''}${g?`<p class="dim">${esc(g.charAt(0).toUpperCase()+g.slice(1))}.</p>`:`<div class="row"><select id="abwort" aria-label="Ort des Treffens">${opts}</select><button onclick="abwTreffen(${p.id},document.getElementById('abwort').value)"${lzAus('abwerben')}>Treffen</button></div>`}</div>`;}
 
 // ---------- Deadline Day (K20 §4.3) ----------
@@ -73,7 +73,7 @@ function kiAbwerbenKandidaten(){const K=RAW.ki,t=myT(),lvl=teamLevel(S.my);
 function kiAbwerbenWoche(d){const K=RAW.ki;if(S.phase!=='play'||S.fired||autoB('transfers')||R()>=K.chance*(1+REGELN.schwierigkeit.mitwachsend.wirkung.abwerben*Math.max(0,mitwachsWert())))return; /* Mitwachsend: nach Erfolg öfter (K43 §5) */const {sp,vs}=kiAbwerbenKandidaten();
   const paare=[];sp.forEach(p=>vs.forEach(b=>{if(b.cash>value(p)&&hatBedarf(b,p))paare.push([p,b]);}));if(!paare.length)return;
   const [p,b]=paare[Math.floor(R()*paare.length)];kiAbwUnruhig(p);
-  if(R()<K.aufflieg&&!kiAbwOffen()){S.kiAbw={pid:p.id,tid:b.id,bis:d+K.frist,s:S.season};news(`Aufgeflogen: ${b.name} hat heimlich mit ${p.n} gesprochen. Deine Entscheidung steht in der Post.`,'bad');}}
+  if(R()<K.aufflieg&&!kiAbwOffen()){S.kiAbw={pid:p.id,tid:b.id,bis:d+K.frist,s:S.season};news(`Aufgeflogen: ${mitVerein('Nom',b.name)} hat heimlich mit ${p.n} gesprochen. Deine Entscheidung steht in der Post.`,'bad');}}
 const kiAbwOffen=()=>{const a=S.kiAbw,p=a&&PIX.get(a.pid);return a&&a.s===S.season&&a.bis>=S.tag&&p&&p.team===S.my&&S.teams[a.tid]?a:null;};
 // Wechselwunsch eine Stufe höher wie wwHoeher, aber bei Stufe 2 wie im Wochenlauf (kabine.js): Gesprächswunsch nur ohne Automatik der Gespräche, sonst spricht der
 // Co-Trainer (Prüfung EB1). Stufe 3 erreicht ein Abwerbeversuch nie (Kandidaten nur bis Stufe 1).
@@ -84,8 +84,8 @@ const kiAbwFrist=d=>!autoB('transfers')&&!!kiAbwOffen()&&S.kiAbw.bis===d;
 // art: 'rede' (Spieler zur Rede stellen), 'oeffentlich' (Presse, Beziehung), 'preis' (unverkäuflich, K19c)
 function kiAbwerbenAntwort(art){if(!darf('transfers'))return;const a=kiAbwOffen();if(!a)return;const K=RAW.ki,p=PIX.get(a.pid),b=S.teams[a.tid];S.kiAbw=null;
   if(art==='rede'){stimmungAendern(p,K.stimmung);glaubAendern(K.glaub);news(`Du stellst ${p.n} zur Rede. Er verspricht, sich auf den Verein zu konzentrieren.`,'');}
-  else if(art==='oeffentlich'){bezDuAendern(b.id,K.beziehung,`Abwerbeversuch bei ${p.n}`);fanAnlass(myT(),'fanU',K.fans);news(`Du machst den Abwerbeversuch ${mitVerein('von',b.name)} öffentlich. Die Fans stehen hinter dir, ${b.name} ist verärgert.`,'');}
+  else if(art==='oeffentlich'){bezDuAendern(b.id,K.beziehung,`Abwerbeversuch bei ${p.n}`);fanAnlass(myT(),'fanU',K.fans);news(`Du machst den Abwerbeversuch ${mitVerein('von',b.name)} öffentlich. Die Fans stehen hinter dir, ${mitVerein('nom',b.name)} ist verärgert.`,'');}
   else{S.unv=S.unv||{};S.unv[p.id]=1;p.list=0;S.offers=S.offers.filter(o=>o.pid!==p.id);versprechenAngebot(p.id,null);news(`${p.n} ist ab sofort unverkäuflich. Wer ihn will, muss den Höchstpreis zahlen.`,'');}
   save();render();}
 function kiAbwerbenKarte(){const a=kiAbwOffen();if(!a)return'';const p=PIX.get(a.pid),b=S.teams[a.tid];
-  return`<div class="card"><h3>Abwerbeversuch</h3><p>${esc(b.name)} hat heimlich mit ${esc(p.n)} gesprochen. Wie reagierst du? Antwort bis ${datumKurz(a.bis)}</p><div class="row"><button onclick="kiAbwerbenAntwort('rede')"${lzAus('transfers')}>Spieler zur Rede stellen</button><button onclick="kiAbwerbenAntwort('oeffentlich')"${lzAus('transfers')}>Öffentlich machen</button><button onclick="kiAbwerbenAntwort('preis')"${lzAus('transfers')}>Unverkäuflich machen</button></div></div>`;}
+  return`<div class="card"><h3>Abwerbeversuch</h3><p>${esc(mitVerein('Nom',b.name))} hat heimlich mit ${esc(p.n)} gesprochen. Wie reagierst du? Antwort bis ${datumKurz(a.bis)}</p><div class="row"><button onclick="kiAbwerbenAntwort('rede')"${lzAus('transfers')}>Spieler zur Rede stellen</button><button onclick="kiAbwerbenAntwort('oeffentlich')"${lzAus('transfers')}>Öffentlich machen</button><button onclick="kiAbwerbenAntwort('preis')"${lzAus('transfers')}>Unverkäuflich machen</button></div></div>`;}

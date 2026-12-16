@@ -238,4 +238,10 @@ const gegner=w=>w.S.teams.find(x=>x.lg===w.t.lg&&x.id!==VEREIN).id;
   pruef(mw.length>=3&&!rest.length&&fOk&&mOk&&!roh.length,'Weibliche Formen in Datentexten und Beschriftungen',`${mw.length} Texte mit {w:…}, offen ${rest.length}, Frau: ${frau.slice(0,5).join(' / ')}, Mann: ${mann.slice(0,5).join(' / ')}${roh.length?', {w:…} in Titel oder Knopf: '+roh[0]:''}`);
   pruef(texte.length>50&&!falsch.length&&proben.every((x,i)=>x===soll[i]),'Vereinsnamen in Karten, Presse und Gerüchten mit Artikel',`${texte.length} Texte, ${falsch.length} falsch${falsch.length?': '+falsch.slice(0,3).join(' | '):''}${proben.every((x,i)=>x===soll[i])?'':', Proben: '+proben.join(' | ')}`);}
 
+// Fanstimmen und „für“ (Prüfung KK7, KK9): {g:Fall} in den Fanstimmen über mitVerein, „für den/die“ wie „an“ im Akkusativ
+{const {W,F}=welt();const ft=W.ev('fanText'),gs=[];Object.values(W.ev('FANSTIMMEN')).forEach(l=>(Array.isArray(l)?l:[]).forEach(s=>{for(const m of String(s).matchAll(/\{g:(\w+)\}/g))gs.push(m[1]);}));
+  const fan=[ft(['Grüße an die Fans {g:von}, {e}.'],0,{g:'FC Schalke 04',e:'2:0'}),ft(['Erst mal {g:akk} raus.'],0,{g:'Hallescher FC'}),ft(['{g:Nom} soll sich warm anziehen.'],0,{g:'TSG Hoffenheim'}),ft(['Fans {g:von}.'],0,{})];
+  const fuer=[F.mitVerein('für','Hallescher FC'),F.mitVerein('für','TSG Hoffenheim'),F.mitVerein('für','Borussia Dortmund'),F.mitVerein('Für','FC Schalke 04')];
+  pruef(gs.length>=3&&gs.every(x=>W.ev('VEREIN_PRAEP')[x.toLowerCase()])&&fan.join('|')==='Grüße an die Fans vom FC Schalke 04, 2:0.|Erst mal den Halleschen FC raus.|Die TSG Hoffenheim soll sich warm anziehen.|Fans .'&&fuer.join('|')==='für den Halleschen FC|für die TSG Hoffenheim|für Borussia Dortmund|Für den FC Schalke 04','Fanstimmen und „für“ setzen Vereine mit Artikel ein (Prüfung KK7, KK9)',`${fan.join(' | ')} · ${fuer.join(' | ')} · ${gs.join(',')}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

@@ -86,12 +86,12 @@ function zweiteSaisonEnde(sm){if(!hatZweite()||zweiteSim())return'';const l=zwei
 // Vor dem Altern der Ligaspieler (newSeason): Ist deine simulierte Zweite aus der 3. Liga abgestiegen, kommen ihre Spieler bis 23 Jahre in den Amateurkader, die übrigen werden vereinslos.
 function zweiteAbstiegSim(){const e=zweiteEintrag();if(!e||aktiv(e))return;const l=squad(e.id);if(!l.length)return;const jung=l.filter(p=>p.age<RZ.kader.bisAlter),zw=zweiteLeer(); // bis 22, sie werden gleich ein Jahr älter
   jung.forEach(p=>{p.team=ZWEITE_TEAM;p.list=0;p.sal=0;p.ct=1;delete p.kr;if(S.bz)S.bz=S.bz.filter(b=>b[0]!==p.id&&b[1]!==p.id);zw.push(p);});const ids=new Set(jung.map(p=>p.id));S.pl=S.pl.filter(p=>!ids.has(p.id));S.zwL=zweiteLigaStart();
-  news(`${e.name} spielt nicht mehr in der 3. Liga. ${jung.length} Spieler bis ${RZ.kader.bisAlter} Jahre bleiben in der Zweiten (jetzt ${zweiteLigaName()}), die übrigen verlassen den Verein.`,'bad');}
+  news(`${mitVerein('Nom',e.name)} spielt nicht mehr in der 3. Liga. ${jung.length} Spieler bis ${RZ.kader.bisAlter} Jahre bleiben in der Zweiten (jetzt ${zweiteLigaName()}), die übrigen verlassen den Verein.`,'bad');}
 // Wird der Kader deiner Zweiten gleich in die 3. Liga übernommen? Dann bekommt sie keinen erfundenen Kader (K32a §4.5).
 const zweiteWirdVerein=id=>{const t=S.teams[id];return !!t&&t.zweite===S.my&&!!S.zw&&S.zwV===S.my&&S.zw.length>0;};
 // Aufstieg aus dem Regionalliga-Pool: Der Amateurkader wird zum Kader des Vereins in der 3. Liga
 function zweiteInDieDritte(e){const N=RZ.aufruecken;S.zw.forEach(p=>{p.age++;eigenschaftenNeu(p);p.team=e.id;p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;delete p.trf;delete p.ent;kabineInit(p);S.pl.push(p);PIX.set(p.id,p);});
-  const n=S.zw.length;S.zw=[];S.zwSt=[0,0];rollenBerechnen(e.id);news(`${e.name} steigt in die 3. Liga auf. Die ${n} Spieler der Zweiten spielen dort als eigener Verein weiter.`,'good');}
+  const n=S.zw.length;S.zw=[];S.zwSt=[0,0];rollenBerechnen(e.id);news(`${mitVerein('Nom',e.name)} steigt in die 3. Liga auf. Die ${n} Spieler der Zweiten spielen dort als eigener Verein weiter.`,'good');}
 // In den Profikader: aus dem Amateurkader mit Profivertrag (drei Jahre, halbes Gehalt), aus der simulierten Zweiten mit dem bestehenden Vertrag
 function zweiteHoch(p){const N=RZ.aufruecken,sim=zweiteSim();
   if(istZweite(p)){S.zw=S.zw.filter(x=>x!==p);if(!p.zwP){p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;}p.ppk=p.ppk||0;S.pl.push(p);} // abgestellte Profis behalten ihren Vertrag (U10d)
@@ -141,7 +141,7 @@ function zweiteVerkauf(p){const preis=zweitePreis(p);if(!preis||!istZweite(p))re
   news(`Verkauf aus der Zweiten: ${p.n} (${p.pos}, ${p.age}) wechselt für ${fmt(preis)}. Bei einem Weiterverkauf bist du mit ${Math.round(RJ.verkauf.anteil*100)} % beteiligt.`,'tr');return preis;}
 
 // ---------- Anzeige ----------
-function zweiteKarte(){if(!hatZweite())return`<div class="card"><h2>Zweite Mannschaft</h2><p class="dim">${esc(myT().name)} hat keine zweite Mannschaft, die im Spiel vorkommt (wie Leverkusen, Leipzig oder Union, oder sie spielt unterhalb der Oberliga). Wer aus der Jugend mit ${RJ.aufruecken.spaetestens} nicht aufrückt, verlässt den Verein.</p></div>`;
+function zweiteKarte(){if(!hatZweite())return`<div class="card"><h2>Zweite Mannschaft</h2><p class="dim">${esc(mitVerein('Nom',myT().name))} hat keine zweite Mannschaft, die im Spiel vorkommt (wie Leverkusen, Leipzig oder Union, oder sie spielt unterhalb der Oberliga). Wer aus der Jugend mit ${RJ.aufruecken.spaetestens} nicht aufrückt, verlässt den Verein.</p></div>`;
   const sim=zweiteSim(),A=RZ.aufruecken;
   if(sim){const l=squad(sim.id).slice().sort((a,b)=>a.age-b.age||b.str-a.str);
     return`<div class="card"><h2>Zweite Mannschaft: ${esc(sim.name)}</h2><p>Sie spielt in der 3. Liga (Platz ${rank(3,sim.id)}) als eigener Verein mit eigenem Kader und eigenen Finanzen. Stärke ${de(teamLevel(sim.id),1)}. Du kannst Spieler zu den Profis holen und Jugendspieler ab ${A.ausJugendAb} hinschicken.</p>

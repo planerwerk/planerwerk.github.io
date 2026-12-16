@@ -66,7 +66,7 @@ const SEED=4711;
 
 // Offene Werbeflächen (Prüfung KJ1): Nur der Stadionname offen, dann kein „Ausrüster oder Ärmel“, sondern „bleibt der Traditionsname“
 {const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;S.my=19;S.mgr='T';
-  S.werbOffers={stadion:[{name:'X'}]};const nurStadion=F.werbungErinnerText();S.werbOffers={ausruester:[{}],aermel:[{}]};const flaechen=F.werbungErinnerText();S.werbOffers={ausruester:[{}],stadion:[{}]};const beides=F.werbungErinnerText();
-  pruef(/Stadionnamen.*Traditionsname/.test(nurStadion)&&!/Ausrüster|Vorstand/.test(nurStadion)&&/Ausrüster und Ärmel.*Vorstand/.test(flaechen)&&!/Stadion/.test(flaechen)&&/Ausrüster ist.*Traditionsname/.test(beides),'Erinnerung Werbung nennt die offenen Flächen, der Stadionname bleibt ohne Wahl beim Traditionsnamen (Prüfung KJ1)',`${nurStadion} | ${flaechen} | ${beides}`);}
+  S.werbOffers={stadion:[{name:'X'}]};const nurStadion=F.werbungErinnerText();S.werbOffers={ausruester:[{}],aermel:[{}]};const flaechen=F.werbungErinnerText();S.werbOffers={ausruester:[{}],stadion:[{}]};const beides=F.werbungErinnerText();S.werbOffers={stadion:[{},{ver:1}]};const verl=F.werbungErinnerText();S.werbOffers={stadion:[{},{ver:1,im:'umstritten'}]};const umstr=F.werbungErinnerText();
+  pruef(/Stadionnamen.*Traditionsname/.test(nurStadion)&&!/Ausrüster|Vorstand/.test(nurStadion)&&/Ausrüster und Ärmel.*Vorstand/.test(flaechen)&&!/Stadion/.test(flaechen)&&/Ausrüster ist.*Traditionsname/.test(beides)&&/verlängert der Vorstand/.test(verl)&&!/Traditionsname/.test(verl)&&/Traditionsname/.test(umstr),'Erinnerung Werbung nennt die offenen Flächen, der Stadionname bleibt ohne Wahl beim Traditionsnamen, eine Verlängerung unterschreibt der Vorstand (Prüfung KJ1, KK1)',`${nurStadion} | ${flaechen} | ${beides} | ${verl} | ${umstr}`);}
 
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

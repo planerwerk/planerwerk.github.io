@@ -89,7 +89,7 @@ function kiListe(P){const klein=P.alle.length<=RM.verkaeufer.kaderMin;
 function kiNotverkauf(t,P){const N=RCV.notverkauf;if(!N||!N.an||!t||P.alle.length<=RM.verkaeufer.kaderMin||gehaltsSumme(t)<=gehaltsRahmen(t)*N.ueberRahmen)return null;
   const p=P.alle.filter(x=>!x.wech&&!x.leihe&&!x.zwP&&kaderRolle(x)!=='schluessel').sort((a,b)=>b.sal-a.sal||a.id-b.id)[0];if(!p)return null;
   p.list=1;p.ask=Math.max(RP.marktwert.minimum,rundeAb(kiPreis(p)*N.preis));p.nv=S.season;
-  if(t.nvS!==S.season){t.nvS=S.season;news(`Notverkauf: ${t.name} muss Gehalt sparen. ${p.n} steht für ${fmt(p.ask)} auf der Transferliste.`,'tr');}return p;}
+  if(t.nvS!==S.season){t.nvS=S.season;news(`Notverkauf: ${mitVerein('Nom',t.name)} muss Gehalt sparen. ${p.n} steht für ${fmt(p.ask)} auf der Transferliste.`,'tr');}return p;}
 
 // ---------- Kauf (K31 §5.3) ----------
 // Bester Kandidat für eine Lücke: Vereinslose und Spieler der Transferliste anderer Vereine. Er passt in die Gruppe, hat die gesuchte Stärke, will zu diesem Verein,
@@ -148,7 +148,7 @@ function kiWechsel(p,b,preis,art){const av=istAusland(p)?avVon(p.team):null,von=
   if(von){if(b.id===S.my)money('Transfers',-preis);else b.cash-=preis;
     if(von.id===S.my){money('Transfers',preis);vertragEnde(p);}else von.cash+=preis;
     kabineAbgang(p,von.id);S.offers=S.offers.filter(o=>o.pid!==p.id);news(`Wechsel perfekt: ${p.n} geht für ${fmt(preis)} ${mitVerein('von',von.name)} ${mitVerein('zu',b.name)}.`,'tr');
-    if(art==='stern'&&b.id!==S.my&&von.id!==S.my&&S.teams[S.my]&&b.lg===myT().lg)news(`Konkurrent rüstet auf: ${b.name} holt mit ${p.n} einen Star für ${fmt(preis)}. Die Zeitungen fragen, was du dagegenhältst.`,'tr'); /* K31 §8, K31c: nur Meldung, deine Liga */
+    if(art==='stern'&&b.id!==S.my&&von.id!==S.my&&S.teams[S.my]&&b.lg===myT().lg)news(`Konkurrent rüstet auf: ${mitVerein('Nom',b.name)} holt mit ${p.n} einen Star für ${fmt(preis)}. Die Zeitungen fragen, was du dagegenhältst.`,'tr'); /* K31 §8, K31c: nur Meldung, deine Liga */
     bezAendern(von.id,b.id,RBZ.anlass.kiWechsel,`Transfer ${p.n}`);} // zum Listenpreis, also fair (K17 §12 Nr. 8, U12c)
   else if(b.id===S.my)stabMeldung(`Der Verein hat den vereinslosen ${p.n} verpflichtet.`);
   p.team=b.id;p.list=0;p.ask=0;p.ct=riA(RM.neuerVertrag);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=preis;neuzugang(p,b.id);
@@ -199,7 +199,7 @@ function kiVorstandWoche(){if(S.phase!=='play')return;const V=RCV.vorstand,tab={
 function kiTrainerWechsel(t,sp){const V=RCV.vorstand,w=trainerWechseln(t);t.stil=w.neu.stil; // Nachfolger aus dem Trainerpool mit seinem Lieblingsstil (K32 §3.3b, U18a)
   squad(t.id).forEach(p=>stimmungAendern(p,V.schub));t.vor={v:V.start,u:null,n:0,ab:sp};
   const l=S.trainerWechsel||(S.trainerWechsel=[]);l.push({s:S.season,tag:S.tag,a:absTag(S.tag),t:t.id,lg:t.lg}); /* a: absoluter Tag, auch über den Saisonwechsel vergleichbar (K16g) */if(l.length>V.protokoll)l.splice(0,l.length-V.protokoll);
-  if(t.lg===myT().lg)news(`Großer Umbruch: ${t.name} trennt sich von ${w.alt?w.alt.n:'seinem Trainer'}. Nachfolger ${w.neu.n} setzt auf ${STIL_NAME[t.stil]||t.stil}.`,'tr');}
+  if(t.lg===myT().lg)news(`Großer Umbruch: ${mitVerein('Nom',t.name)} trennt sich von ${w.alt?w.alt.n:'dem bisherigen Trainer'}. Nachfolger ${w.neu.n} setzt auf ${STIL_NAME[t.stil]||t.stil}.`,'tr');}
 // Saisonwechsel (eigener Strom, vor Auf- und Abstieg): erwarteten Platz deutlich verfehlt und wenig Vertrauen, dann Wechsel im Sommer.
 // Danach für alle: Vertrauen halb zurück zum Start, kein Ultimatum, Schonfrist neu (die Tabelle beginnt bei null).
 function kiVorstandSaison(){const V=RCV.vorstand;S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t)||t.lg>3)return;

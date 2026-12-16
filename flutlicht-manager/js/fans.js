@@ -69,7 +69,7 @@ function fanStimmen(t){const St=RFS.stimmen;if(!St||!St.an||!t)return[];const T=
     fk=vorSaison?'sommer':v>=Z[1]?'gut':v<Z[0]?'mies':'ruhig',f0=h(fk);
   for(let i=0;l.length<St.anzahl&&i<T[fk].length;i++)l.push({text:fanText(T[fk],f0+i,{})});
   const n0=h('name'),N=T.namen;return l.map((x,i)=>({name:N[(n0+i)%N.length]+(x.gast?` (Fan von ${x.gast})`:''),text:x.text}));} // Namen der Reihe nach, verschieden, solange anzahl ≤ Zahl der Namen (GR5)
-const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g\}/g,ph.g||'').replace(/\{e\}/g,ph.e||'');
+const fanText=(l,x,ph)=>l[x%l.length].replace(/\{n\}/g,ph.n||'').replace(/\{g:(\w+)\}/g,(m,f)=>ph.g?mitVerein(f,ph.g):'').replace(/\{g\}/g,ph.g||'').replace(/\{e\}/g,ph.e||'');
 // Letztes Pflichtspiel des Vereins in der Liga oder im Pokal, höchstens tage Tage her (L5b): Gegner g, Tore tf:tg aus Sicht des Vereins, Ergebnis e als Text.
 // Nach Elfmeterschießen zählt der Sieger, e nennt beides. Nur gelesen, keine Zufallszahl.
 function fanLetztesSpiel(t,tage){if(!t||!S.plan||S.phase!=='play'||!tage)return null;const heute=S.tag,lg=t.lg,Z=S.plan.zeit[lg]||[],F=S.fx[lg]||[];let b=null;

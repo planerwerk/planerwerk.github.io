@@ -50,7 +50,7 @@ function insolvenzPruefen(){const t=myT(),L=lzpS(),I=RFP.insolvenz;if(L.unter!=n
   if(stufe().goenner){S.trust=clamp(S.trust+(stufe().goennerVertrauen||0),0,100);money('Schuldenschnitt',-t.cash);
     news(`Ein Gönner rettet ${mitVerein('akk',t.name)}: Er übernimmt die Schulden, bevor es zur Insolvenz kommt. Kein Punktabzug, aber der Vorstand erwartet, dass das nicht wieder vorkommt.`,'bad');return;}
   const A=S.abzug||(S.abzug={}),a=A[s]||(A[s]={});a[S.my]=(a[S.my]||0)+I.punkte;S.trust=clamp(S.trust+I.vertrauen,0,100);money('Schuldenschnitt',-t.cash);
-  news(`Pleite: ${t.name} kann seine Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf, der Kredit bleibt. Der Vorstand ist entsetzt.`,'bad');}
+  news(`Pleite: ${mitVerein('Nom',t.name)} kann die Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf, der Kredit bleibt. Der Vorstand ist entsetzt.`,'bad');}
 // Saison des Punktabzugs: die laufende, nach dem letzten Spieltag der eigenen Liga die nächste (ER1, ES1)
 const insolvenzSaison=t=>ligaFertig(t.lg)?S.season+1:S.season;
 // Lizenzprüfung (1. März): Liquidität am Ende der nächsten Saison nach der Prognose. Liquidität = Kontostand + nicht genutzter Kreditrahmen.
@@ -106,7 +106,7 @@ function kiPokalSpiel(r,runde){[r.h,r.a].forEach(id=>{if(id===S.my||id>=1000)ret
 function kiInsolvenzPruefen(){if(S.phase!=='play')return;const I=RFP.insolvenz;
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;if(t.cash+tvHeute(t)>=-kreditRahmen(t)){if(t.fu)t.fu=0;return;}t.fu=(t.fu||0)+1;if(t.fu<I.monate||t.fins===S.season)return;
     const s=insolvenzSaison(t);t.fu=0;t.fins=s;const A=S.abzug||(S.abzug={}),a=A[s]||(A[s]={});a[t.id]=(a[t.id]||0)+I.punkte;t.cash=0; /* nach dem letzten Spieltag Abzug in der neuen Saison (ER1, ES1) */
-    news(`Pleite: ${t.name} kann seine Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf.`,'');});}
+    news(`Pleite: ${mitVerein('Nom',t.name)} kann die Rechnungen nicht mehr bezahlen. ${I.punkte} Punkte Abzug${s>S.season?' in der neuen Saison':''}. Wer dem Verein Geld geliehen hat, verzichtet darauf.`,'');});}
 // Jahresabschluss der Computer-Vereine (K31 §3.3, Lauf 26, vorläufig): Was nach dem Bauen im Sommer über der Rücklage liegt (ueberschuss.ruecklage × erwartete Jahreseinnahmen),
 // steckt der Vorstand zum Anteil ueberschuss.anteil in Dinge außerhalb des Kaders: Schulden, Gelände, Nachwuchszentrum, andere Abteilungen. Das Geld verlässt die Ligen.
 // Grund: Verkäufe ins Ausland, Europapokal und Pokal bringen Geld, das kein Bedarf ausgibt. Auch mit den Käufen im Ausland (K32 §7) wuchsen die Konten in zehn Saisons
@@ -139,7 +139,7 @@ function kiLiquiditaet(t,tab){const n=(S.fx[t.lg]||[]).length||34,r=(tab&&tab[t.
 // Ohne Gespräch und ohne Zufall. Gilt nicht für deinen Verein, der hat seine eigene Prüfung (lizenzPruefung).
 function kiLizenzPruefen(nachweis){const tab={},me=S.teams[S.my];LIGEN.forEach(lg=>tab[lg]=table(lg));
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const neg=kiLiquiditaet(t,tab)<0;if(!nachweis){t.lzA=neg?S.season:null;return;}
-    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${t.name} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
+    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${mitVerein('Nom',t.name)} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
 // Gesperrt in dieser Saison: kein Kauf, keine Leihe, keine Angebote für deine Spieler, kein Mitbieter (computer.js kiMarkt, ablauf.js market, transfers.js konkurrenzKauf)
 const kiTransferSperre=t=>!!t&&t.id!==S.my&&t.lzSperre!=null&&t.lzSperre>=S.season; // schon ab dem 31. Mai (Prüfung DF2), sonst kamen im Juni noch Angebote
 

@@ -126,7 +126,7 @@ function relegationSieger(sp,paar){const a=sp[0],b=sp[1];if(!a||!b)return null;c
 // Zweitmannschaften (K13 §3.7): nie in der Liga der ersten Mannschaft. Muss eine runter, bleibt der beste Absteiger dieser Liga drin.
 function zweiteRegeln(){const out=[];S.teams.forEach(t=>{if(t.zweite<0)return;const erste=S.teams[t.zweite];if(!erste||erste.lg!==t.lg||t.lg>3)return;
   const lg=t.lg;t.lg=lg+1;out.push(t.id);const ret=S.teams.filter(x=>x.lg===lg+1&&x.lastLg===lg&&x.id!==t.id&&x.zweite<0).sort((a,b)=>(a.lastPos||99)-(b.lastPos||99))[0];
-  if(ret){ret.lg=lg;if(ret.id===S.my)news(`${t.name} muss wegen der ersten Mannschaft absteigen. Dein Verein bleibt deshalb in der ${ligaName(lg)}!`,'good');}
+  if(ret){ret.lg=lg;if(ret.id===S.my)news(`${mitVerein('Nom',t.name)} muss wegen der ersten Mannschaft absteigen. Dein Verein bleibt deshalb in der ${ligaName(lg)}!`,'good');}
   if(t.id===S.my)news(`Deine Mannschaft muss absteigen, weil die erste Mannschaft (${erste.name}) jetzt in derselben Liga spielt.`,'bad');});return out;}
 // Ligen der nächsten Saison zum Saisonende, ohne etwas zu ändern: Auf- und Abstieg wie in newSeasonLauf (saison.js), dann zweiteRegeln.
 // Für Entlassung und Jobangebote (Prüfung JW2). Muss zu beiden passen; tests/sommer.js vergleicht mit dem echten Saisonwechsel.
@@ -151,7 +151,7 @@ function supercupPraemie(r,w){const P=RWB.supercup.praemie;[r.h,r.a].forEach(id=
 // Pokalmeldungen (K13 §8, K13c), nur Meldungen, ohne Würfel. Pokalsensation: ein Erstligist (nicht dein Verein) scheidet gegen einen Amateurverein oder einen Verein ab der 3. Liga aus.
 // Los des Jahres: bei der Auslosung ein Erstligist mit Ansehen ab RWB.pokal.losTopAb gegen einen Amateurverein.
 function pokalSensationen(list){(list||[]).forEach(r=>{const w=winner(r),l=w===r.h?r.a:r.h;if(l==null||l>=1000||l===S.my||!S.teams[l]||S.teams[l].lg!==1||!amateur(w))return;
-  news(`Pokalsensation: ${tn(w)} wirft ${mitVerein('akk',tn(l))} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, ${r.pen[0]}:${r.pen[1]} i.E.`:''}).`,'');});}
+  news(`Pokalsensation: ${mitVerein('Nom',tn(w))} wirft ${mitVerein('akk',tn(l))} aus dem DFB-Pokal (${r.hg}:${r.ag}${r.pen?`, ${r.pen[0]}:${r.pen[1]} i.E.`:''}).`,'');});}
 // Prüfung EE4: nicht in der 1. Runde (dort ziehen alle Profis Amateure), höchstens einmal je Saison (S.cup ist je Saison neu)
 function pokalLosDesJahres(paare,r){if(r===0||(S.cup&&S.cup.losJahr))return null;const p=(paare||[]).find(x=>x.some(id=>id!=null&&id<1000&&S.teams[id]&&S.teams[id].lg===1&&S.teams[id].rep>=RWB.pokal.losTopAb)&&x.some(id=>id>=1000));
   if(p){if(S.cup)S.cup.losJahr=1;news(`Pokal-Los des Jahres: ${tn(p[0])} gegen ${tn(p[1])}.`,'');}return p||null;}

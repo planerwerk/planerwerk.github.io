@@ -68,4 +68,4 @@ function kiBauen(t){const B=RB.computer,T=RB.tribuene,n=kiNachfrage(t),res=Math.
   t.cash-=kosten;if(k==='shop')t.shop=(t.shop||0)+1;else{t.anl=t.anl||{};t.anl[k]=anlage(t,k)+1;}t.bausumme=(t.bausumme||0)+kosten;return k;}
 // Alle Computer-Vereine der drei Ligen, Meldung für Tribünen in deiner Liga
 function kiBauenSaison(){const lg=S.teams[S.my]?S.teams[S.my].lg:0;S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const b=kiBauen(t);
-  if(b==='cap'&&t.lg===lg)news(`${t.name} hat in der Sommerpause die Tribüne ausgebaut: jetzt ${t.cap.toLocaleString('de-DE')} Plätze.`);});}
+  if(b==='cap'&&t.lg===lg)news(`${mitVerein('Nom',t.name)} hat in der Sommerpause die Tribüne ausgebaut: jetzt ${t.cap.toLocaleString('de-DE')} Plätze.`);});}

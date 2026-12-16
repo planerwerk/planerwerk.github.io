@@ -424,6 +424,16 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KK: Vereinsnamen mit Artikel im ganzen Spiel (16.12.):**
+    - Rund 60 Texte nennen Vereine jetzt mit Artikel: Spielplan und Kalender („beim FC Schalke 04“), Vorschau vor dem Spiel, Verhandlungen, Angebote, Leihe, Abwerben, Testspiele, KI-Vereine, Relegation, Fanstimmen. Neu: `mitVerein('für', …)` und `{g:Fall}` in den Fanstimmen.
+    - Die Werbe-Erinnerung sagt bei einer Verlängerung des Stadionnamens, dass der Vorstand sie unterschreibt.
+    - Neues Werkzeug `artikelsweep.pl`: spielt eine Saison, sammelt alle Texte und meldet Vereinsnamen ohne Artikel. Neuer Code: nur die Pokal-Schlagzeile, alter Code: 47 Muster.
+    - Grün (`testreihe.pl`):
+      - `presse` (neu: Fanstimmen und „für“), `erinnerungen` (neu: Verlängerung), `transfers`, `leihe`, `abwerben`, `testspiele`, `fans`, `zweite`, `taktik`, `scouting`, `stadion`, `finanzen`, `wettbewerbe`, `karten`, `ansichten-rauch`.
+      - Seitentests `texte`, `verhandlung`, `spielerfenster`, `post`.
+      - Rot nur die bekannten Fehlalarme bei mehreren Welten (presse „Medienklima“, werbung zwei).
+    - Gegenprobe auf einer Kopie von 485d100: beide neuen Prüfungen rot.
+    - `ui-verhandlung` braucht Playwright: hier nicht gelaufen.
   - **Prüfung KJ: alte Spielstände (16.12.):**
     - Spielstände vom 26.11., 5.12. und 10.12. laden im heutigen Code ohne Fehler und laufen über den Saisonwechsel. Geprüft im Spiel mit dem neuen Werkzeug `altstand.pl` und im Code durch den Prüf-Agenten.
     - Die Werbe-Erinnerung nennt jetzt die offenen Flächen und sagt beim Stadionnamen, dass ohne Wahl der Traditionsname bleibt.

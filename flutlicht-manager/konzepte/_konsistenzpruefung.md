@@ -5122,4 +5122,36 @@ Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/altstand.pl`:
 - Mit dem Code vom 26.11. (71d9702), 5.12. (63c8fff) und 10.12. (6e4372a) jeweils ein neues Spiel angelegt (Schalke, Lernstufen) und bis Tag 72 gespielt.
 - Jeden Stand im heutigen Code geladen und alle 22 Seiten und zwei Spielerfenster geöffnet. Dann über das Saisonende (`sommerpause` wie im Fuzz-Lauf) bis Tag 30 der nächsten Saison gespielt und alle Seiten noch einmal geöffnet.
 - Ergebnis: dreimal „keine Fehler“ (kein Skriptfehler, kein `console.error`, keine Ausnahme).
+## KK. Prüfung von 485d100 (Prüfung KJ) und Vereinsnamen ohne Artikel im übrigen Code (popolupo, Prüf-Agent nur lesend; dazu Sweep im Spiel)
+
+KE hatte Karten, Presse, Gerüchte und rund 30 Meldungen umgestellt. KK hat den übrigen Code durchsucht: Name nach „bei“, „von“, „für“ …, als Satzsubjekt oder als Objekt.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KK1 | Niedrig (aus KJ): Die Werbe-Erinnerung sagte „Ohne Wahl bleibt der Traditionsname“. Liegt eine Verlängerung des bisherigen Namensgebers vor, unterschreibt der Vorstand sie aber. | ✅ Text unterscheidet beide Fälle. Test in `tests/erinnerungen.js`. |
+| KK2 | Kleinigkeit: „liegt ein Angebot vor“, es sind immer mehrere. | ✅ „liegen Angebote vor“. |
+| KK3 | Mittel: Spielplan, Kalender, Termine, Europapokal, Testspiele: „bei FC Schalke 04“. | ✅ `mitVerein('bei', …)`: „beim FC Schalke 04“, „bei der TSG Hoffenheim“. |
+| KK4 | Mittel: Vor jedem Spiel: „FC Schalke 04 (Trainer …) spielte zuletzt“. | ✅ „Der FC Schalke 04 …“. |
+| KK5 | Mittel: Kaufverhandlung: „FC Schalke 04 bricht die Verhandlung ab“, „verkauft FC Schalke 04 keinen Stammspieler“, Notiz des Scouts, „X sagt Ja, aber …“. | ✅ Nom/nom. |
+| KK6 | Mittel: Angebote für eigene Spieler: „Angebot: FC Schalke 04 bietet …“, Karte im Büro, „zieht zurück“, „erhöht auf“. | ✅ Nom. |
+| KK7 | Niedrig: „für FC Schalke 04“ (Bonus nach Pflichtspielen, Jubiläum, Weiterverkauf). | ✅ Neue Form `mitVerein('für', …)`: „für den Halleschen FC“, „für die TSG“. |
+| KK8 | Niedrig: „übernimmt FC Schalke 04“ beim Jobwechsel. | ✅ akk. |
+| KK9 | Niedrig: Fanstimmen ersetzten `{g}` roh: „Erst mal FC Schalke 04 raus“, „Fans von FC Schalke 04“. | ✅ `fanText` kennt `{g:Fall}`: `{g:Nom}`, `{g:akk}`, `{g:von}`. Test in `tests/presse.js`. |
+| KK10 | Niedrig: Testspiele (Zusage, Absage, Anfrage, Turnier „mit FC …“). | ✅ Nom, dat. |
+| KK11 | Niedrig: Abwerben (Transferliste, „ärgert sich“, „Aufgeflogen“, „ist verärgert“). | ✅ Nom/nom. |
+| KK12 | Niedrig: Leihe („hat keinen Bedarf“, „gibt nicht ab“, „hält die Absprache nicht“). | ✅ Nom. |
+| KK13 | Niedrig: KI-Vereine (Notverkauf, „Konkurrent rüstet auf“, „Großer Umbruch … von seinem Trainer“). | ✅ Nom, „von dem bisherigen Trainer“ ohne Geschlecht des Vereins. |
+| KK14 | Niedrig: weitere Transfertexte (Weiterverkauf, Transfersperre, kein Platz im Kader, Ausstiegsklausel, Vorvertrag). | ✅ Nom/nom. |
+| KK15 | Niedrig: „Pleite: FC … kann seine Rechnungen …“ (seine falsch bei die/pl), Lizenz-Transfersperre. | ✅ Nom, „die Rechnungen“. |
+| KK16 | Niedrig: Supercup, Relegation (Meldung und Saisonbilanz), Pokalsensation (Subjekt), Serien-Rekord („länger als …“). | ✅ Nom/nom. |
+| KK17 | Niedrig: eigener Verein und zweite Mannschaft als Subjekt (Entlassung, Abstieg, Saisoneröffnung, keine zweite Mannschaft, Ab- und Aufstieg der Zweiten). | ✅ Nom. |
+| KK18 | Niedrig: Taktik („durchschaut“), Scoutbericht („Von seinen Stammkräften“), Tribünenausbau, Schuldzuweisung, Disziplinarstrafe („Zahlen muss …“). | ✅ Nom/nom, „Von den Stammkräften“. |
+| KK19 | Kleinigkeit: Schlagzeilen „X gewinnt den DFB-Pokal!“, „X ist Deutscher Meister!“. | Bleibt wie in KE2 entschieden: Schlagzeile ohne Artikel. |
+
+Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/artikelsweep.pl`:
+- Neues Spiel ohne Lernstufen. Gespielt wird bis Tag 60 der nächsten Saison.
+- Gesammelt werden alle Meldungen, Toasts, Seitentexte aller Reiter alle 25 Tage, `title` und `aria-label`.
+- Verdächtig ist ein Vereinsname mit Artikel nach einer Präposition, oder am Satzanfang, wenn ein Verb folgt.
+- Hoffenheim (1. Liga, rund 7700 Texte) und Schalke (2. Liga): nur noch die Pokal-Schlagzeile (KK19).
+- Mit dem Code von 485d100: 47 verdächtige Muster (Kalender „bei 1. FC Köln“, Testspiel-Anfrage, Saisoneröffnung, Umbruch, Supercup, Relegation …).
 

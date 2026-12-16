@@ -18,7 +18,7 @@ function eroeffnung(t,d){const E=RVB.eroeffnung,regen=R()<E.regen.chance,betrag=
   fanAnlass(t,'fanU',RFS.umfeld.eroeffnung); // Fanstimmung +3 (K27 §5.4b, U16)
   if(t.id!==S.my){t.cash+=betrag;return;}
   money('Saisoneröffnung',betrag);mannschaftsfoto(t,d);
-  news(`Saisoneröffnung: ${t.name} stellt die Mannschaft vor${regen?', im Regen, aber die Fans bleiben bis zum Schluss':''}. Einnahmen ${fmt(betrag)}. Das Mannschaftsfoto ist gemacht.`,'good');}
+  news(`Saisoneröffnung: ${mitVerein('Nom',t.name)} stellt die Mannschaft vor${regen?', im Regen, aber die Fans bleiben bis zum Schluss':''}. Einnahmen ${fmt(betrag)}. Das Mannschaftsfoto ist gemacht.`,'good');}
 const POS_FOLGE={TW:0,AB:1,MF:2,ST:3};
 function mannschaftsfoto(t,d){const st=statS(),l=st.foto||(st.foto=[]),sq=squad(t.id).sort((a,b)=>POS_FOLGE[a.pos]-POS_FOLGE[b.pos]||b.str-a.str);
   l.push({s:S.season,tid:t.id,tag:d,ids:sq.map(p=>p.id),n:sq.map(p=>p.n)});if(l.length>RVB.fotos)l.splice(0,l.length-RVB.fotos);}

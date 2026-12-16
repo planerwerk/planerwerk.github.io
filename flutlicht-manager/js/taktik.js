@@ -133,4 +133,4 @@ function profilStil(){return waehleGewichtet(Object.assign({},RTA.ki.profil));}
 // deinen gespielten schlägt: eine Meldung. Nur wenn du den Stil selbst wählst (sonst kontert niemand). Ohne Würfel.
 function durchschautMeldung(m){if(!m||!m.taktik||autoB('stil'))return;const s=m.h===S.my?0:1,mein=m.taktik[s],geg=m.taktik[1-s],gf=s?m.ag:m.hg,ga=s?m.hg:m.ag,oid=s?m.h:m.a;
   if(!mein||!geg||!geg.konter||gf>=ga||oid>=1000||RTA.kreislauf[geg.stil]!==mein.stil)return;
-  news(`Der Gegner hat dich durchschaut: ${tn(oid)} stellte sich mit ${STIL_NAME[geg.stil]||geg.stil} auf dein ${STIL_NAME[mein.stil]||mein.stil} ein. Wer immer gleich spielt, wird gekontert.`,'');}
+  news(`Der Gegner hat dich durchschaut: ${mitVerein('Nom',tn(oid))} stellte sich mit ${STIL_NAME[geg.stil]||geg.stil} auf dein ${STIL_NAME[mein.stil]||mein.stil} ein. Wer immer gleich spielt, wird gekontert.`,'');}

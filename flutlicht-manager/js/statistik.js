@@ -82,7 +82,7 @@ function toreRekord(p,tid,lg,n){const R0=rekLiga(lg),a=R0.tore;if(a&&n<=a.n)retu
 // l[2]: Beginn der laufenden Serie (Saison × 1000 + Tag). Dieselbe Serie nur bei gleichem Beginn, sonst ist es eine neue mit Meldung (Prüfung DP4; alte Spielstände ohne Beginn wie bisher)
 function serieStat(tid,lg,verloren){const st=statS(),l=st.lauf[tid]&&st.lauf[tid][1]===lg?st.lauf[tid]:[0,lg];l[0]=verloren?0:l[0]+1;if(l[0]===1)l[2]=S.season*1000+S.tag;st.lauf[tid]=l;if(verloren)return;
   const R0=rekLiga(lg),a=R0.serie;if(a&&l[0]<=a.n)return;const gleich=a&&a.tid===tid&&!a.echt&&a.n===l[0]-1&&a.ab===l[2]; /* dieselbe Serie läuft weiter: still verlängern */
-  R0.serie={n:l[0],tid,txt:tn(tid),wann:stSaison(S.season),ab:l[2]};if(!gleich)rekNeu(lg,'serie',`${tn(tid)} ist seit ${l[0]} Ligaspielen ungeschlagen${a?`, länger als ${a.txt} (${a.n})`:''}.`);}
+  R0.serie={n:l[0],tid,txt:tn(tid),wann:stSaison(S.season),ab:l[2]};if(!gleich)rekNeu(lg,'serie',`${mitVerein('Nom',tn(tid))} ist seit ${l[0]} Ligaspielen ungeschlagen${a?`, länger als ${mitVerein('nom',a.txt)} (${a.n})`:''}.`);}
 // Vereinsrekorde nur für Vereine, die du trainierst. besser(neu, alt). Meldung nur, wenn ein alter Wert übertroffen wird.
 function vereinsRekord(tid,k,n,o,besser){if(tid!==S.my)return;const v=statS().rek.v,r=v[tid]||(v[tid]={}),neu=Object.assign({n},o),alt=r[k];
   if(alt&&!(besser?besser(neu,alt):neu.n>alt.n))return;r[k]=neu;if(!alt)return;
@@ -99,7 +99,7 @@ function statTransfer(p,fee,von,nach){if(p&&typeof wlMerken==='function')wlMerke
   if(de0(von))vereinsRekord(von,'ab',fee,{txt:`${p.n} ${mitVerein('zu',stVerein(nach))}`,wann});}
 
 // ---------- Jubiläen (K34 §8) ----------
-function jubilaeumSpiele(p,tid){const n=vereinsSpiele(p,tid),J=RSTAT.jubilaeum;if(n>0&&n%J.spiele===0)news(`Jubiläum: ${p.n} bestreitet sein ${n}. Pflichtspiel für ${tn(tid)}.`,'good');}
+function jubilaeumSpiele(p,tid){const n=vereinsSpiele(p,tid),J=RSTAT.jubilaeum;if(n>0&&n%J.spiele===0)news(`Jubiläum: ${p.n} bestreitet sein ${n}. Pflichtspiel ${mitVerein('für',tn(tid))}.`,'good');}
 function jubilaeumJahre(){const J=RSTAT.jubilaeum,heute=absTag(S.tag);squad(S.my).forEach(p=>{if(p.seit==null||p.j10)return;if(heute-p.seit>=J.jahre*365){p.j10=1;news(`Jubiläum: ${p.n} ist seit ${J.jahre} Jahren im Verein.`,'good');}});}
 
 // ---------- Verlauf je Monat (woechentlich, erster Montag) ----------

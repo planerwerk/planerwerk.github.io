@@ -41,8 +41,8 @@ function seasonEndLauf(){
     cup:S.cup.alive.length===1?S.cup.alive[0]:null,ts:ts?`${ts.n} (${tn(ts.team)}), ${ts.g} Tore`:'–',ok:pos<=S.target,fin:finErgebnis()}; /* ohne Einlage des Investors (GR2) */
   S.trust=clamp(S.trust+(sm.ok?B.saisonErreicht:pos>S.target+B.saisonWeitAb?B.saisonWeit:B.saisonVerfehlt),0,100);
   news(`${tn(sm.champ)} ist Deutscher Meister ${S.season}/${(S.season+1)%100}!`,'good');
-  news(`Relegation: ${sm.relRes}. ${tn(sm.rw)} spielt nächste Saison in der 1. Liga.`);
-  news(`Relegation 2./3. Liga: ${sm.rel2Res}. ${tn(sm.rw2)} spielt nächste Saison in der 2. Liga.`);
+  news(`Relegation: ${sm.relRes}. ${mitVerein('Nom',tn(sm.rw))} spielt nächste Saison in der 1. Liga.`);
+  news(`Relegation 2./3. Liga: ${sm.rel2Res}. ${mitVerein('Nom',tn(sm.rw2))} spielt nächste Saison in der 2. Liga.`);
   news(`Aus der Regionalliga steigen auf: ${sm.up4.map(tn).join(', ')}.`);
   S.hist.push({s:S.season,team:me.name,lg:me.lg,pos,ok:sm.ok});
   sm.zw=mitStrom(strom('zweiteErgebnis',S.season),()=>zweiteSaisonEnde(sm)); // zweite Mannschaft (K08 §5.6)
@@ -51,7 +51,7 @@ function seasonEndLauf(){
   nebenzieleSaison(); // Nebenziele des Vorstands (K28 §5.7, U12b), vor der Prüfung auf Entlassung
   rufSaison(sm);privatSaison(sm); // Prämien aufs Privatkonto (K35d-karriere §4); Ruf als Trainer (K28 §5.4, U12a), vor einer Entlassung, damit die Jobangebote schon den neuen Ruf sehen
   statistikSaison(sm);trainerSaison(sm);finanzenSaisonende();marketingSaisonende(sm);werbungSaisonende(sm);sicherungErinnern(); // Ruf der Computer-Trainer (K32 §3.3b, U18a); Ehrungen, Saisonarchiv, Vitrine, Karrierezeilen (K34, U13), nach dem Ruf (Trainer der Saison +5) und vor einer Entlassung
-  if(sm.naechste>3)entlassen(sm.down3.includes(S.my)?`${me.name} steigt in die Regionalliga ab. Der Verein trennt sich von dir.`:`${me.name} muss in die Regionalliga, weil die erste Mannschaft (${tn(me.zweite)}) in die 3. Liga kommt. Der Verein trennt sich von dir.`); /* auch eine Zweitmannschaft, die wegen der ersten runter muss; wer dafür als Absteiger drin bleibt, bleibt auch (Prüfung JW2) */
+  if(sm.naechste>3)entlassen(sm.down3.includes(S.my)?`${mitVerein('Nom',me.name)} steigt in die Regionalliga ab. Der Verein trennt sich von dir.`:`${mitVerein('Nom',me.name)} muss in die Regionalliga, weil die erste Mannschaft (${tn(me.zweite)}) in die 3. Liga kommt. Der Verein trennt sich von dir.`); /* auch eine Zweitmannschaft, die wegen der ersten runter muss; wer dafür als Absteiger drin bleibt, bleibt auch (Prüfung JW2) */
   if(S.trust<B.entlassenSaisonUnter)entlassen();questSaisonEnde(); /* nach der Prüfung, eine verpasste Quest ist nicht der letzte Tropfen (Prüfung IC7) */vertragSaisonende();lizenzRueckblick();kreditAuto();save();} /* Trainervertrag (K28 §5.5, U12g): Gehalt der Saison, Verlängerung */
 // Regionalliga (K32a): je Staffel wird ein Meister gelost, gewichtet nach Ansehen. West und Südwest steigen direkt auf,
 // von Nord, Nordost und Bayern eine Staffel im Wechsel, die beiden anderen Meister spielen Aufstiegsspiele.
@@ -133,4 +133,4 @@ function takeJob(id){TF.sel=null;KF.sel=null; /* keine Auswahl aus dem alten Ver
 versprechenJobwechsel();bauAbgeben();finanzenJobwechsel();marketingJobwechsel();verhJobwechsel(); /* Einigungen über Ablösen verfallen (Prüfung FC3) */S.kenntnis={};S.auftraege=[];S.my=id;euOhneClStart(); /* Leicht: Champions League tauschen, solange nicht ausgelost (K43, Prüfung GD2) */finanzenStart();vertragNeu(id);myT().glaub=glaubNeu();stabMitnehmen(alt.id);neubeginnStart(id); /* neuer Trainer: Reservisten hoffen, in den ersten 5 Pflichtspielen zählt keine Bank (K14f, FM5) */
   altenVereinAuffuellen(alt); // dein alter Verein ist jetzt ein Computer-Verein und füllt seinen Kader sofort auf
   S.kapFrei={s:S.season,bis:S.tag+14};S.fired=0;S.ult=null;S.ruecktritt=0;S.trust=RV.neuerJob;S.offers=[];S.constr=null;S.loan=0;S.fin={};S.att=[0,0];setTarget();werbungNeuerVerein();if(!S.spons||S.sponsOffers===null){S.spons=null;sponsOffers();}werbungOffen();S.lineup=bestXI(id,myT().form);
-  news(`Neuer Job: ${S.mgr} übernimmt ${myT().name} (vorher ${old}). ${zielPlatz(S.target)}, mehr beim Vorstand.`,'good');save();closeOv();TAB='buero';if(typeof szeneZeigen==='function')szeneZeigen('szene_vorstand_vertrag',{immer:true,text:'Neuer Vertrag'});render();if(S.phase==='end')showSummary();} /* Szene zum neuen Job vor dem Zeichnen, das Zielgespräch geht danach auf (W5d15, ID9, W5g3) */
+  news(`Neuer Job: ${S.mgr} übernimmt ${mitVerein('akk',myT().name)} (vorher ${old}). ${zielPlatz(S.target)}, mehr beim Vorstand.`,'good');save();closeOv();TAB='buero';if(typeof szeneZeigen==='function')szeneZeigen('szene_vorstand_vertrag',{immer:true,text:'Neuer Vertrag'});render();if(S.phase==='end')showSummary();} /* Szene zum neuen Job vor dem Zeichnen, das Zielgespräch geht danach auf (W5d15, ID9, W5g3) */

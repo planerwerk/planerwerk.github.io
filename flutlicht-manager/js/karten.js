@@ -429,7 +429,7 @@ const standardGegnerFaktor=t=>t&&t.id===S.my&&S.stdGegen&&S.stdGegen.tid===S.my&
 // anderen Vereinen um RKT.dritter.zwischen, deine zu ihnen um RKT.dritter.du, nach geschicktem Vorgehen (leise) gar nicht. Nur in derselben Saison, vom selben Verein, für deinen Verein.
 function dritterKauf(p,von){const m=p&&p.ld3;if(!m)return;delete p.ld3;if(m.s!==S.season||m.t!==S.my||m.v!==von||!m.mit||m.mit.length<2)return;const L=RKT.dritter,[a,b]=m.mit,g=`lachender Dritter: ${p.n}`;
   bezAendern(a,b,L.zwischen,g);if(!m.leise){bezDuAendern(a,L.du,g);bezDuAendern(b,L.du,g);}
-  news(`Der lachende Dritte: ${p.n} unterschreibt bei dir. ${tn(a)} und ${tn(b)} geben sich gegenseitig die Schuld.${m.leise?' Von deiner Rolle ahnt keiner etwas.':' Auf dich sind beide nicht gut zu sprechen.'}`,'');}
+  news(`Der lachende Dritte: ${p.n} unterschreibt bei dir. ${mitVerein('Nom',tn(a))} und ${mitVerein('nom',tn(b))} geben sich gegenseitig die Schuld.${m.leise?' Von deiner Rolle ahnt keiner etwas.':' Auf dich sind beide nicht gut zu sprechen.'}`,'');}
 // Höchstes Ansehen eines Vereins, der dir einen Job anbietet: dieselbe Mitte wie die Jobangebote nach einer Entlassung (saison.js mkJobs) plus jobangebot.rufSpanne
 const jobangebotGrenze=()=>{const J=RV.jobs;return myT().rep-J.ansehenAbschlag+(ruf()-RV.ruf.start)*RV.ruf.jobsJePunkt+RV.jobangebot.rufSpanne;};
 // Vereinswechsel (saison.js takeJob, vor dem Wechsel): offene Karten entscheidet der Co-Trainer noch für den alten Verein, sie wandern nicht mit (Prüfung DQ3)
@@ -454,7 +454,7 @@ function karteJugendWeg(p,v){const N=RS.nachwuchs,preis=Math.min(jugendPreis(p),
 function karteStab(x,v,weg,wert){const K=RKT.stab,R0=RST.rollen[x.r],rolle=stabRolle(x);
   if(weg){if(R0.pflicht&&stabVon(S.my,x.r).length<=1){news(`${x.n} bleibt, ohne ${x.w?'sie':'ihn'} hättest du keinen ${R0.name} mehr.`,'');return;} /* Pflichtrolle erst beim Entscheiden prüfen (Prüfung ED4) */
     if(v&&v.id===KARTEN_ZIEL){news(`${x.n} bleibt, du wechselst selbst ${mitVerein('zu',v.name)}.`,'');return;} /* Prüfung FA3 wie EZ3 */
-    if(!v||!aktiv(v)||stabVon(v.id,x.r).length>=R0.plaetze){news(`${x.n} bleibt doch, ${v?v.name:'der Verein'} hat keinen Platz mehr.`,'');return;}
+    if(!v||!aktiv(v)||stabVon(v.id,x.r).length>=R0.plaetze){news(`${x.n} bleibt doch, ${v?mitVerein('nom',v.name):'der Verein'} hat keinen Platz mehr.`,'');return;}
     const a=Math.min(Math.round(x.sal*K.abloese/1000)*1000,Math.max(0,v.cash));x.team=v.id;x.wiv=0;if(a){money('Stab: Ablöse',a);v.cash-=a;}stabGeaendert();news(`${x.n} (${rolle}) wechselt ${mitVerein('zu',v.name)}${a?`, Ablöse ${fmt(a)}`:''}.`,'tr');return;}
   const neu=Math.round(x.sal*(1+wert)/1000)*1000;if(!rahmenErlaubt(myT(),neu-x.sal)){news(`Der Vorstand gibt die Gehaltserhöhung für ${x.n} nicht frei (Gehaltsrahmen).`,'');karteStab(x,v,true,0);return;} /* ED4 */
   x.sal=neu;news(`${x.n} (${rolle}) bleibt, für ${fmt(x.sal)} im Jahr.`,'');}

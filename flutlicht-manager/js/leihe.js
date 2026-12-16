@@ -22,10 +22,10 @@ function leihVereine(p){const z=leihZaehler();return S.teams.filter(t=>t.id!==S.
 // Verleihen (nur im Fenster). o = {tid, anteil, rolle, rueckruf, option}. Rückgabe Text (Fehler) oder null
 function verleihen(p,o){if(!p||p.team!==S.my||p.wech||istLeihe(p))return'Er kann nicht verliehen werden.';if(!fensterOffen())return'Leihen geht nur im Transferfenster.';
   const t=S.teams[o.tid];if(t&&!leihErlaubt(p,S.my,t.id))return leihKontingentText();
-  if(!t||!leihVereine(p).includes(t))return`${t?t.name:'Der Verein'} hat keinen Bedarf.`;if(o.anteil>zahlBereit(p,t.id))return`${t.name} übernimmt höchstens ${Math.round(zahlBereit(p,t.id)*100)} % seines Gehalts.`;
+  if(!t||!leihVereine(p).includes(t))return`${t?mitVerein('Nom',t.name):'Der Verein'} hat keinen Bedarf.`;if(o.anteil>zahlBereit(p,t.id))return`${mitVerein('Nom',t.name)} übernimmt höchstens ${Math.round(zahlBereit(p,t.id)*100)} % seines Gehalts.`;
   p.um=null;delete p.umE; /* Prüfung FB6: verliehen ohne Umschulung */
   kabineAbgang(p,S.my);S.offers=S.offers.filter(x=>x.pid!==p.id);p.leihe={von:S.my,anteil:o.anteil,rolle:o.rolle==='stamm'?'stamm':'rotation',rueckruf:!!o.rueckruf,option:o.option>0?o.option:0,start:absTag(S.tag)};
-  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende ${mitVerein('bei',t.name)} (${t.name} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
+  p.team=t.id;p.list=0;neuzugang(p,t.id);news(`Leihe: ${p.n} spielt bis zum Saisonende ${mitVerein('bei',t.name)} (${mitVerein('Nom',t.name)} zahlt ${Math.round(o.anteil*100)} % seines Gehalts${o.option?`, Kaufoption ${fmt(o.option)}`:''}).`,'tr');return null;}
 // Zurückholen: im Winterfenster, wenn ein Rückruf vereinbart ist
 function zurueckholen(p){if(!istLeihe(p)||p.leihe.von!==S.my)return'Er ist nicht von dir verliehen.';if(!p.leihe.rueckruf)return'Ein Rückruf ist nicht vereinbart.';if(!fensterOffen())return'Zurückholen geht nur im Transferfenster.';
   const von=p.team,l=p.leihe;kabineAbgang(p,von);delete p.leihe;leiheIntegrationZurueck(p,l);p.team=S.my;kabineInit(p);rollenBerechnen(S.my);news(`${p.n} kommt vorzeitig ${mitVerein('von',tn(von))} zurück.`);return null;}
@@ -34,8 +34,8 @@ function zurueckholen(p){if(!istLeihe(p)||p.leihe.von!==S.my)return'Er ist nicht
 // Ein Verein gibt nur Spieler ab, die bei ihm nicht Stamm- oder Schlüsselspieler sind. Der Spieler will Einsatzzeit: bei dir mindestens Rotation.
 // ausleihenGrund: alle Prüfungen ohne Wirkung (Grund oder null), auch für die Karte „Hilfe in der Not“ (K17b, Prüfung EE2)
 function ausleihenGrund(p){if(transferSperre())return'Transfersperre wegen der Lizenzauflagen: In dieser Saison darfst du nicht ausleihen.';if(!p||p.team<0||p.team===S.my||istAusland(p)||p.wech||istLeihe(p))return'Diesen Spieler kannst du nicht ausleihen.';if(!fensterOffen())return'Leihen geht nur im Transferfenster.';
-  if(!RLE.holenRollen.includes(kaderRolle(p)))return`${tn(p.team)} gibt ${p.n} nicht ab, er ist dort gesetzt.`;
-  if(typeof stammGeschuetzt==='function'&&stammGeschuetzt(p))return`${tn(p.team)} gibt ${p.n} nicht ab, auch nicht leihweise: Er ist dort Stammspieler.`; /* Prüfung JH6: wie beim Kauf (K35l W5l7) */
+  if(!RLE.holenRollen.includes(kaderRolle(p)))return`${mitVerein('Nom',tn(p.team))} gibt ${p.n} nicht ab, er ist dort gesetzt.`;
+  if(typeof stammGeschuetzt==='function'&&stammGeschuetzt(p))return`${mitVerein('Nom',tn(p.team))} gibt ${p.n} nicht ab, auch nicht leihweise: Er ist dort Stammspieler.`; /* Prüfung JH6: wie beim Kauf (K35l W5l7) */
   if(einsatzSchaetzung(p,S.my)<RVT.einsatz.rotation)return`${p.n} will Spielzeit. Bei dir sähe er die Bank.`;if(squad(S.my).length>=RM.kaderMax)return`Dein Kader ist voll (höchstens ${RM.kaderMax} Spieler).`;
   if(!leihErlaubt(p,p.team,S.my))return leihKontingentText(); // U11d1
   return null;}
@@ -49,7 +49,7 @@ function leiheGehaelter(){let s=0;S.pl.forEach(p=>{if(!p.leihe)return;if(p.leihe
   (S.zw||[]).forEach(p=>{if(p.zwP&&S.zwV===S.my)s+=p.sal;});const sim=hatZweite()?zweiteSim():null;if(sim)squad(sim.id).forEach(p=>{if(p.zwP)s+=p.sal;});return s;}
 // Woche: Einsatzgarantie verliehener Spieler prüfen (ab der achten Woche, eine Meldung je Leihe)
 function leiheWoche(d){const L=RLE;S.pl.forEach(p=>{if(!p.leihe||p.leihe.von!==S.my||p.team===S.my||p.leihe.gemeldet)return;if(absTag(d)-p.leihe.start<L.pruefAbWochen*7)return;
-  const soll=L.garantie[p.leihe.rolle]||0;if((p.ea||0)<soll){p.leihe.gemeldet=1;news(`Leihe: ${tn(p.team)} hält die Absprache nicht. ${p.n} kommt auf ${Math.round((p.ea||0)*100)} % der Minuten, vereinbart waren ${Math.round(soll*100)} %.${p.leihe.rueckruf?' Im Winterfenster kannst du ihn zurückholen.':''}`,'bad');}});}
+  const soll=L.garantie[p.leihe.rolle]||0;if((p.ea||0)<soll){p.leihe.gemeldet=1;news(`Leihe: ${mitVerein('Nom',tn(p.team))} hält die Absprache nicht. ${p.n} kommt auf ${Math.round((p.ea||0)*100)} % der Minuten, vereinbart waren ${Math.round(soll*100)} %.${p.leihe.rueckruf?' Im Winterfenster kannst du ihn zurückholen.':''}`,'bad');}});}
 // Saisonende (newSeason, vor den Verträgen): Rückkehr oder Kaufoption
 function leiheEnde(){S.pl.forEach(p=>{if(!p.leihe)return;const l=p.leihe,bei=S.teams[p.team],heim=S.teams[l.von];
     if(l.von===S.my&&bei&&bei.id!==S.my)bezDuAendern(bei.id,l.gemeldet?RBZ.anlass.leiheSchlecht:RBZ.anlass.leiheGut,`Leihe von ${p.n}: Absprache ${l.gemeldet?'nicht ':''}gehalten`); // K17, U12c

@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // Artikel je Verein (K35f W5f5, N105, 5.12.2026, popolupo, vorläufig): „beim VfL Wolfsburg“, „bei der TSG Hoffenheim“, „bei den Stuttgarter Kickers“, „bei Hertha BSC“.
 // daten/vereine.js hat art je Verein (der, die, pl oder leer) und dat für einen Namen, der sich im Dativ ändert. Vereine aus dem Ausland und Zweite Mannschaften
 // nach einer Faustregel: FC, SV, AC und Co. vorn (oder „Hamburger SV“) mit Artikel der, TSG, SG und SpVgg mit die, „… Kickers“ mit -er davor in der Mehrzahl.
-const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu den','zu'],von:['vom','von der','von den','von'],mit:['mit dem','mit der','mit den','mit'],an:['an den','an die','an die','an'],am:['am','an der','an den','an'],
+const VEREIN_PRAEP={bei:['beim','bei der','bei den','bei'],zu:['zum','zur','zu den','zu'],von:['vom','von der','von den','von'],mit:['mit dem','mit der','mit den','mit'],an:['an den','an die','an die','an'],für:['für den','für die','für die','für'],am:['am','an der','an den','an'],
   nom:['der','die','die',''],akk:['den','die','die',''],dat:['dem','der','den','']}; /* nom, akk, dat: nur der Artikel („Der VfL Wolfsburg hat …“, „soll den VfL … führen“) */
 const VEREIN_DATIV={bei:1,zu:1,von:1,mit:1,dat:1,am:1}; /* an: Akkusativ („an den FC“), am: Dativ („am FC“) (Prüfung KE) */
 let VEREIN_ART=null;
@@ -17,7 +17,7 @@ function vereinArtikel(name){const n=String(name||'');if(!VEREIN_ART){VEREIN_ART
   if(/^(FC|SV|SC|SCO|SCR|AC|SSC|RC|RSC|KRC|KAA|KV|KVC|OH|AZ|NEC|PEC|ADO|GD|AIK|LASK|CF|CFC|CD|CA|AFC|BFC|OSC|OGC|SL|SK|VfL|VfB|VfR|TSV|FSV|SSV|MSV|KSV|BSV|FV|TuS|KFC|SpVg|HSV|BSC|BK|IF|IK|GNK|NK|HNK|FK)\b/.test(t)||/^[A-ZÄÖÜ][a-zäöüß]+(er|sch(er)?) (SV|SC|FC|FV|BC|TV|AK|SpVgg)\b/.test(t)||/ (FC|SC|SV|AC|CF|SK|FK|IF|FF|GF|AIF)$/.test(t)||/\bClub\b/.test(t))return{art:'der'};
   return{art:''};}
 function mitVerein(p,name){const a=vereinArtikel(name),gross=/^[A-Z]/.test(p),L=VEREIN_PRAEP[p.toLowerCase()];if(!L)return`${p} ${name}`;if(a.art==='pl'&&/^nom$/i.test(p))return name; /* „Würzburger Kickers hat …“: die Texte haben das Verb in der Einzahl, Mehrzahl-Namen als Subjekt ohne Artikel (Prüfung KF4, KG2, vorläufig) */const i=a.art==='der'?0:a.art==='die'?1:a.art==='pl'?2:3;
-  const pk=p.toLowerCase(),n=VEREIN_DATIV[pk]||((pk==='akk'||pk==='an')&&a.art==='der')?a.dat||name:pk==='nom'&&a.art==='der'?a.nom||name:name,w=L[i];if(!w)return n; /* „der Hallesche FC“, „den Halleschen FC“ (Prüfung IH4) */return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
+  const pk=p.toLowerCase(),n=VEREIN_DATIV[pk]||((pk==='akk'||pk==='an'||pk==='für')&&a.art==='der')?a.dat||name:pk==='nom'&&a.art==='der'?a.nom||name:name,w=L[i];if(!w)return n; /* „der Hallesche FC“, „den Halleschen FC“ (Prüfung IH4) */return`${gross?w[0].toUpperCase()+w.slice(1):w} ${n}`;}
 // Platzhalter in Texten (Karten, Presse, Gerüchte; Prüfung KE1, KE2): „bei/von/zu/mit {verein}“ bekommt den Artikel über mitVerein,
 // „{verein:akk}“, „{verein:Nom}“, „{verein:am}“ … ausdrücklich; {verein} allein bleibt der Name (Schlagzeilen, „gegen {verein}“). Vereinsplatzhalter: verein, gegner, klub.
 const VEREIN_PH=new Set(['verein','gegner','klub']);

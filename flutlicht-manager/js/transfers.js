@@ -74,7 +74,7 @@ function stammElf(tid){if(STAMM_MERK&&STAMM_MERK.has(tid))return STAMM_MERK.get(
 function stammGeschuetzt(p){const A=RTR.stammSchutz;if(!A||!A.an||!p||p.wech||p.team<0||p.team>=AV0||p.team===S.my||p.list||istLeihe(p))return false;const t=S.teams[p.team],me=myT(),vh=verhandlungVon(p);
   if(vh&&vh.einig&&vh.einig.bis>=S.tag)return false;
   if(!t||!me||!aktiv(t)||t.rep-me.rep<A.abstand)return false;return p.krA==='stamm'||p.krA==='schluessel'||stammElf(p.team).has(p.id);}
-const stammText=p=>`${vereinName(p)} gibt ${p.n} nicht ab. Er ist dort Stammspieler, und an einen Verein mit weniger Ansehen verkauft ${vereinName(p)} keinen Stammspieler, zu keinem Preis.`;
+const stammText=p=>`${mitVerein('Nom',vereinName(p))} gibt ${p.n} nicht ab. Er ist dort Stammspieler, und an einen Verein mit weniger Ansehen verkauft ${mitVerein('nom',vereinName(p))} keinen Stammspieler, zu keinem Preis.`;
 // Er will nicht (gehaltMitInteresse null): beim Verein mit mehr Ansehen als deinem „nicht zu einem kleineren Verein“ (K35l W5l7)
 const willNichtText=p=>{const v=istAusland(p)?avVon(p.team):p.team>=0?S.teams[p.team]:null;return v&&v.rep>myT().rep?`${p.n} will nicht zu einem kleineren Verein.`:`${p.n} hat kein Interesse an einem Wechsel ${mitVerein('zu',myT().name)}.`;};
 const forderungDu=p=>(unverkaeuflichKI(p)?value(p)*RTR.maxFaktor:forderungBasis(p))*(p.team>=0&&p.team<AV0&&S.teams[p.team]?bezAbloese(p.team):1)*abwFaktor(p)*gerFaktor(p)*deadlinePreis(p)*konkurrenzTischFaktor(p); // aufgeflogenes Abwerben +15 % (K20 §5.4, U15), bekanntes Interesse aus der Gerüchteküche (K29 §5.5, U17b)
@@ -116,23 +116,23 @@ function konkurrenzTag(d){if(!S.verh)return;Object.keys(S.verh).forEach(id=>{con
   if(!p||p.team!==v.team||p.team===S.my||k.tid===S.my||p.wech||p.leihe||!fensterOffen(d)||squad(p.team).length<=RM.verkaeufer.kaderMin)return;
   const deins=k.dein!=null&&(k.my==null||k.my===S.my),T=k.teile,zusage=txt=>{v.f=k.dein;v.fMy=S.my;v.fNl=0;delete v.fAlt;
     v.einig=T?{fee:T.fee,bonus:T.bonus||null,tausch:T.tausch||null,wv:T.wv?1:0,bis:d+RAW.konkurrenz.zusageTage}:{fee:k.dein,bis:d+RAW.konkurrenz.zusageTage};news(txt,'good');}; /* mit Bonus und Tausch (Prüfung FH1) */
-  if(!b||!aktiv(b)||b.cash<k.amt||squad(b.id).length>=RM.kaeufer.kaderMax){if(deins)zusage(`Der andere Verein zieht sein Angebot für ${p.n} zurück. ${vereinName(p)} bleibt bei ${T?'deinem Angebot':`deinen ${fmt(k.dein)}`}.`);return;}
-  if(deins&&spielerLehntAb(p,b)){zusage(`${p.n} lehnt das Angebot ${mitVerein('von',b.name)} ab, er will ${mitVerein('zu',myT().name)}. ${vereinName(p)} nimmt jetzt ${T?'dein Angebot':`deine ${fmt(k.dein)}`}.`);return;}
+  if(!b||!aktiv(b)||b.cash<k.amt||squad(b.id).length>=RM.kaeufer.kaderMax){if(deins)zusage(`Der andere Verein zieht sein Angebot für ${p.n} zurück. ${mitVerein('Nom',vereinName(p))} bleibt bei ${T?'deinem Angebot':`deinen ${fmt(k.dein)}`}.`);return;}
+  if(deins&&spielerLehntAb(p,b)){zusage(`${p.n} lehnt das Angebot ${mitVerein('von',b.name)} ab, er will ${mitVerein('zu',myT().name)}. ${mitVerein('Nom',vereinName(p))} nimmt jetzt ${T?'dein Angebot':`deine ${fmt(k.dein)}`}.`);return;}
   delete S.verh[id];kiWechsel(p,b,k.amt);news(`Bieterwettstreit verloren: ${p.n} wechselt für ${fmt(k.amt)} ${mitVerein('zu',b.name)}.`,'bad');});}
 const schmerzgrenze=p=>unverkaeuflichKI(p)?rundeAb(forderungDu(p)):rundeAb(forderungDu(p)/RTR.forderung*RTR.schmerzgrenze); /* unverkäuflich: nicht unter den Höchstpreis (Prüfung DU2) */
 // Eine Runde: dein Angebot an den Verein. Rückgabe {ok,preis} oder {text,gegen}
 function kaufRunde(p,fee){const T=RTR,v=verhandlung(p),F=forderung(p),sch=schmerzgrenze(p),wer=vereinName(p);
   // Bieterwettstreit (K20c): Solange das Gegenangebot gilt, zählt nur, ob du mitgehst (vor Pause und Beziehung, Prüfung DD2: der Verkäufer hat schon Ja gesagt). Gehst du mit, zieht der andere zurück.
-  if(konkurrenzOffen(v)){if(fee>=v.konk.amt){v.konk=null;delete v.letzt;return{ok:true,preis:fee};}return{text:`${wer} hat ein höheres Angebot eines anderen Vereins vorliegen: ${fmt(v.konk.amt)}. Bis ${datumKurz(v.konk.bis)} kannst du mitgehen.${v.konk.dein!=null?` Will ${p.n} unbedingt zu dir, lehnt er das andere Angebot vielleicht ab.`:''}`,gegen:v.konk.amt};}
-  if(v.pause>S.tag)return{text:`${wer} will bis ${datumKurz(v.pause)} nicht mehr über ${p.n} reden.`};
+  if(konkurrenzOffen(v)){if(fee>=v.konk.amt){v.konk=null;delete v.letzt;return{ok:true,preis:fee};}return{text:`${mitVerein('Nom',wer)} hat ein höheres Angebot eines anderen Vereins vorliegen: ${fmt(v.konk.amt)}. Bis ${datumKurz(v.konk.bis)} kannst du mitgehen.${v.konk.dein!=null?` Will ${p.n} unbedingt zu dir, lehnt er das andere Angebot vielleicht ab.`:''}`,gegen:v.konk.amt};}
+  if(v.pause>S.tag)return{text:`${mitVerein('Nom',wer)} will bis ${datumKurz(v.pause)} nicht mehr über ${p.n} reden.`};
   // Schlechte Beziehung (K17 §5.2, U12c): Zu Beginn einer Verhandlung lehnt der Verein womöglich jedes Gespräch ab
   if(stammGeschuetzt(p)){v.pause=S.tag+T.pause;v.r=0;v.g=T.geduld;delete v.letzt;return{text:stammText(p)};} /* K35l W5l7: zu keinem Preis, die Verhandlung endet sofort */
-  if(v.r===0&&bezLehntAb(p.team)){v.pause=S.tag+T.pause;return{text:`${wer} will mit dir nicht über ${p.n} reden (Beziehung ${bezZahl(bezWirk(p.team))}). Frühestens am ${datumKurz(v.pause)} wieder.`};}
+  if(v.r===0&&bezLehntAb(p.team)){v.pause=S.tag+T.pause;return{text:`${mitVerein('Nom',wer)} will mit dir nicht über ${p.n} reden (Beziehung ${bezZahl(bezWirk(p.team))}). Frühestens am ${datumKurz(v.pause)} wieder.`};}
   if(fee>=F){delete v.letzt;return{ok:true,preis:fee};}
-  v.r++;let txt='',stur=0;if(fee<F*T.spott){v.g--;txt=`${wer} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}
+  v.r++;let txt='',stur=0;if(fee<F*T.spott){v.g--;txt=`${mitVerein('Nom',wer)} nimmt das als Spottangebot. `;bezDuAendern(p.team,RBZ.anlass.spott,`Spottangebot für ${p.n}`);}
   else if(v.letzt!=null&&fee<=v.letzt){v.g--;stur=1;txt='Sie bieten nicht mehr als beim letzten Mal. ';} /* wer sich nicht bewegt, kostet Geduld (K35l W5l8) */
   v.letzt=fee;
-  if(v.g<=0||v.r>=T.runden.kauf){v.pause=S.tag+T.pause;v.f=null;delete v.fAlt;v.r=0;v.g=T.geduld;delete v.letzt;return{text:txt+`${wer} bricht die Verhandlung ab. Frühestens am ${datumKurz(v.pause)} wieder.`};}
+  if(v.g<=0||v.r>=T.runden.kauf){v.pause=S.tag+T.pause;v.f=null;delete v.fAlt;v.r=0;v.g=T.geduld;delete v.letzt;return{text:txt+`${mitVerein('Nom',wer)} bricht die Verhandlung ab. Frühestens am ${datumKurz(v.pause)} wieder.`};}
   let f=Math.max(sch,rundeAb((F+fee)/2));
   if(fee>=F*T.anstaendig&&S.tag-v.druck>=T.preisdruck.tage){f=Math.max(sch,rundeAb(f*(1-T.preisdruck.prozent)));v.druck=S.tag;}
   const nl=nachlassFaktor(v)<1;if(!nl)delete v.fAlt;else if(!v.fNl&&gegenGilt(v))v.fAlt={f:v.f,my:v.fMy}; /* Prüfung FC5: das ältere Gegenangebot ohne Nachlass merken */
@@ -165,8 +165,8 @@ function bedarfAndereText(p){if(p.team!==S.my||p.leihe||p.wech)return'';const B=
   return`<div class="card"><h3>Bedarf anderer Vereine</h3>${B.l.length?`<p>${zeig.map(x=>esc(x.t.name)+(x.luecke?' (Lücke, zahlt mehr)':'')).join(', ')}${B.l.length>zeig.length?` und ${B.l.length-zeig.length} weitere`:''}.</p>`:'<p>Kein deutscher Verein braucht im Moment einen Spieler wie ihn und kann ihn bezahlen.</p>'}${B.aus?`<p class="dim">Dazu ${B.aus} Vereine im Ausland, die ihn bezahlen könnten.</p>`:''}<p class="dim">Gerechnet mit ${p.list&&p.ask?'deiner Forderung':'dem Marktwert'} (${fmt(B.preis)}). Deutsche Vereine bieten nur mit Bedarf, Auslandsvereine nach Stärke und Budget. Führt der Trainerstab die Transfers, kommen keine Angebote an dich.</p></div>`;}
 // Deine Gegenforderung: Liegt sie im Rahmen des Bieters, nimmt er an. Sonst erhöht er in die Mitte, nach drei Runden zieht er zurück.
 function gegenRunde(o,betrag){const T=RTR,max=o.max||o.amt;o.r=(o.r||0)+1;if(betrag<=max){o.amt=Math.max(o.amt,betrag);return{ok:true};}
-  if(o.r>=T.runden.verkauf){S.offers=S.offers.filter(x=>x!==o);return{text:`${tn(o.tid)} zieht das Angebot zurück.`};}
-  o.amt=Math.min(max,rundeAb((o.amt+betrag)/2));return{text:`${tn(o.tid)} erhöht auf ${fmt(o.amt)} (Runde ${o.r} von ${T.runden.verkauf}).`};}
+  if(o.r>=T.runden.verkauf){S.offers=S.offers.filter(x=>x!==o);return{text:`${mitVerein('Nom',tn(o.tid))} zieht das Angebot zurück.`};}
+  o.amt=Math.min(max,rundeAb((o.amt+betrag)/2));return{text:`${mitVerein('Nom',tn(o.tid))} erhöht auf ${fmt(o.amt)} (Runde ${o.r} von ${T.runden.verkauf}).`};}
 
 // Verkauf eines deiner Spieler nach einem Angebot: im Fenster sofort, sonst Einigung mit Geld jetzt und Wechsel zum nächsten Fensterbeginn
 // Weiterverkaufsbeteiligung (K19 §5.2, K19d): p.wvb = {tid: begünstigter Verein, anteil, von: der Verein, der sie schuldet}. Zahlung anteil × Ablöse nur, wenn genau
@@ -188,15 +188,15 @@ const wvKaufMoeglich=(p,aus)=>!aus&&!!p&&!p.wvb;
 const wvKaufWert=(fee,wv)=>wv?Math.round(fee*RTR.weiterverkauf.bewertung*RTR.weiterverkauf.anteil/RM.runden)*RM.runden:0;
 function wvAusFormular(p,aus){const e=typeof document!=='undefined'&&document.getElementById&&document.getElementById('wv');return !!(e&&e.checked)&&wvKaufMoeglich(p,aus);}
 function wvKaufVereinbaren(p,tid){if(!p||p.wvb)return;p.wvb={tid,anteil:RTR.weiterverkauf.anteil,von:S.my};
-  news(`Weiterverkaufsbeteiligung: ${tn(tid)} bekommt ${Math.round(RTR.weiterverkauf.anteil*100)} % der Ablöse, wenn du ${p.n} verkaufst.`,'');}
+  news(`Weiterverkaufsbeteiligung: ${mitVerein('Nom',tn(tid))} bekommt ${Math.round(RTR.weiterverkauf.anteil*100)} % der Ablöse, wenn du ${p.n} verkaufst.`,'');}
 // wv: mit Weiterverkaufsbeteiligung (nur an deutsche Vereine). Der Käufer zahlt dafür bewertung × anteil weniger (K19 §5.2).
 function verkaufAbschluss(o,wv){const p=o&&PIX.get(o.pid);if(!p||p.team!==S.my||p.wech)return;if((p.ww||0)>=3)beraterBeziehung(p,RBE.beziehung.wunschVerkauf); // einen wechselwilligen Mandanten ziehen lassen (K22)
-  if(o.tid<AV0&&kiTransferSperre(S.teams[o.tid])){S.offers=S.offers.filter(x=>x!==o);news(`${S.teams[o.tid].name} hat eine Transfersperre und zieht das Angebot zurück.`,'bad');return;} // Lizenzsperre (K23g, Prüfung DF2)
+  if(o.tid<AV0&&kiTransferSperre(S.teams[o.tid])){S.offers=S.offers.filter(x=>x!==o);news(`${mitVerein('Nom',S.teams[o.tid].name)} hat eine Transfersperre und zieht das Angebot zurück.`,'bad');return;} // Lizenzsperre (K23g, Prüfung DF2)
   const offen=fensterOffen(),weg=()=>{S.offers=S.offers.filter(x=>x.pid!==o.pid);};
   if(o.tid>=AV0){const v=avVon(o.tid);if(!v){S.offers=S.offers.filter(x=>x!==o);return;}if(typeof questEreignis==='function')questEreignis('verkauf',{amt:o.amt,wert:value(p)});money('Transfers',o.amt);weg();const land=gruppenName(avGruppe(v));
     if(!offen){wechselVormerken(p,o.tid,{preis:o.amt});news(`Einigung: ${p.n} wechselt für ${fmt(o.amt)} ${mitVerein('zu',v.name)} (${land}), mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');return;}
     kabineAbgang(p,S.my);vertragEnde(p);insAusland(p,v.id);statTransfer(p,o.amt,S.my,v.id);news(`Verkauft: ${p.n} wechselt für ${fmt(o.amt)} ${mitVerein('zu',v.name)} (${land}).`,'good');return;} // Verkauf ins Ausland (K32): Der Spieler zieht in den Pool um
-  const b=S.teams[o.tid];if(!b||!aktiv(b)){S.offers=S.offers.filter(x=>x!==o);toast(`${b?b.name:'Der Verein'} spielt nicht mehr in den Profiligen, das Angebot ist hinfällig.`);return;}
+  const b=S.teams[o.tid];if(!b||!aktiv(b)){S.offers=S.offers.filter(x=>x!==o);toast(`${b?mitVerein('Nom',b.name):'Der Verein'} spielt nicht mehr in den Profiligen, das Angebot ist hinfällig.`);return;}
   if(wv&&!wvbBindet(p)){const W=RTR.weiterverkauf;o.amt=Math.round(o.amt*(1-W.bewertung*W.anteil)/1000)*1000;p.wvb={tid:S.my,anteil:W.anteil,von:b.id};} /* erst nach allen Abbrüchen (K19d) */
   if(typeof questEreignis==='function')questEreignis('verkauf',{amt:o.amt,wert:value(p)}); /* Nebenquest „Verkauf mit Gewinn“ */money('Transfers',o.amt);b.cash-=o.amt;weg();if(o.bo)bonusEinVereinbaren(p,b.id,o.bo); /* Bonus im Angebot (K19k) */if(o.ta)tauschKIAnnehmen(o,b); /* Tausch im Angebot (K19l) */ if((o.r||0)<=RBZ.fairRunden)bezDuAendern(b.id,RBZ.anlass.fair,`fairer Transfer: ${p.n}`); // Angebot ohne Gegenforderung angenommen (K17, U12c)
   if(!offen){wechselVormerken(p,b.id,{ct:riA(RM.neuerVertrag),preis:o.amt});news(`Einigung: ${p.n} wechselt für ${angebotBetrag(o)} ${mitVerein('zu',b.name)}, mit dem Transferfenster am ${datumKurz(p.wech.ab)}`,'good');return;}
@@ -258,7 +258,7 @@ function bonusKI(b,p,g){const K=RTR.boni.ki,h=k=>hash32([k,S.seed,p.id,b?b.id:-1
   const x=rundeAb(g.amt*K.anteil),ab=rundeAb(x*RTR.boni.wert);if(!(x>0)||ab>=g.amt)return;
   const auf=b.lg>1&&!ligaFertig(b.lg)&&h('bonusKIArt')<K.aufstieg*1000;
   g.amt-=ab;g.max=Math.max(g.amt,(g.max||g.amt+ab)-ab);g.bo={art:auf?'aufstieg':'spiele',b:x};}
-const bonusKIBedingung=(x,tid)=>x.art==='aufstieg'?`bei einem Aufstieg ${mitVerein('von',tn(tid))}`:`nach ${RTR.boni.arten.spiele.n} Pflichtspielen für ${tn(tid)}`;
+const bonusKIBedingung=(x,tid)=>x.art==='aufstieg'?`bei einem Aufstieg ${mitVerein('von',tn(tid))}`:`nach ${RTR.boni.arten.spiele.n} Pflichtspielen ${mitVerein('für',tn(tid))}`;
 const angebotBetrag=o=>{const r=o.ta&&PIX.get(o.ta.pid);return`${fmt(o.amt)}${o.bo&&o.bo.b>0?` + ${fmt(o.bo.b)} Bonus ${bonusKIBedingung(o.bo,o.tid)}`:''}${r?` + ${r.n} (${r.pos}, ${r.age} Jahre, angerechnet ${fmt(o.ta.w)})`:''}`;};
 // ---------- Tausch in Angeboten der Computer-Vereine (K19 §4.3, K19l) ----------
 // Ein deutscher Computer-Verein, dessen Angebot keinen Bonus hat, legt mit tausch.ki.chance (fest aus dem Seed, ohne R()) einen Spieler seiner Transferliste dazu: den
@@ -273,7 +273,7 @@ function tauschKI(b,p,g){const K=RTR.tausch.ki;if(!b||b.id>=AV0||g.bo||!(g.amt>0
 // der Lizenz oder über dem Gehaltsrahmen gibt es Geld statt Tausch (FO3). Bei Geld steht der Betrag in der Ablöse (o.amt), die Meldung nennt den Spieler nicht mehr (FO4).
 function tauschKIAnnehmen(o,b){const r=PIX.get(o.ta.pid),w=o.ta.w,offen=fensterOffen(),sommer=!offen&&(naechstesFenster()==null||naechstesFenster()>=S.plan.ende);
   const grund=!tauschKIMoeglich(r,b)?'ist nicht mehr zu haben':(sommer&&r.ct<=1)?'hat dann keinen Vertrag mehr':(offen?transferSperre():(sommer?transferSperreNaechste():transferSperre()))?'darf wegen der Transfersperre nicht kommen':!rahmenErlaubt(myT(),r.sal)?'passt nicht mehr in den Gehaltsrahmen':'';
-  if(grund){b.cash-=w;money('Transfers',w);o.amt+=w;delete o.ta;news(`${r?r.n:'Der Tauschspieler'} ${grund}, ${b.name} zahlt stattdessen ${fmt(w)}.`,'');return;}
+  if(grund){b.cash-=w;money('Transfers',w);o.amt+=w;delete o.ta;news(`${r?r.n:'Der Tauschspieler'} ${grund}, ${mitVerein('nom',b.name)} zahlt stattdessen ${fmt(w)}.`,'');return;}
   if(!offen){wechselVormerken(r,S.my,{ct:sommer?r.ct-1:r.ct,sal:r.sal,preis:0});news(`Tausch: ${r.n} kommt im Gegenzug ${mitVerein('von',b.name)}, mit dem Transferfenster am ${datumKurz(r.wech.ab)}`,'tr');return;}
   kabineAbgang(r,b.id);r.team=S.my;r.list=0;r.ask=0;r.seit=absTag(S.tag);r.abl=0;neuzugang(r,S.my);kabineInit(r);versprechenKauf(r);statTransfer(r,0,b.id,S.my);news(`Tausch: ${r.n} kommt im Gegenzug ${mitVerein('von',b.name)}.`,'good');}
 function bonusEinVereinbaren(p,tid,x){if(!x||!(x.b>0)||!S.teams[tid])return;(S.boniEin=S.boniEin||[]).push({pid:p.id,tid,art:x.art,b:x.b,s0:S.season,lg0:S.teams[tid].lg,my:S.my,st:vereinsSpiele(p,tid)});}
@@ -281,7 +281,7 @@ function boniEinWoche(){const l=S.boniEin;if(!l||!l.length)return;const B=RTR.bo
   S.boniEin=l.filter(x=>{if(!x||x.my!==S.my)return false;const p=PIX.get(x.pid),t=S.teams[x.tid],wer=tn(x.tid),n=p?p.n:'einen früheren Spieler';
     const da=!!p&&!!t&&(p.team===x.tid||(!!p.leihe&&p.leihe.von===x.tid)),unterwegs=!!p&&!!p.wech&&p.wech.nach===x.tid;
     if(da){const ok=x.art==='spiele'?vereinsSpiele(p,x.tid)-x.st>=B.arten.spiele.n:x.art==='aufstieg'?t.lg<x.lg0:false;
-      if(ok){t.cash-=x.b;money('Transfers: Boni',x.b);news(`Bonus fällig: ${p.n} ${x.art==='spiele'?`hat ${B.arten.spiele.n} Pflichtspiele für ${wer} bestritten`:`ist ${mitVerein('mit',wer)} aufgestiegen`}. ${mitVerein('Nom',wer)} zahlt dir ${fmt(x.b)}.`,'good');return false;}}
+      if(ok){t.cash-=x.b;money('Transfers: Boni',x.b);news(`Bonus fällig: ${p.n} ${x.art==='spiele'?`hat ${B.arten.spiele.n} Pflichtspiele ${mitVerein('für',wer)} bestritten`:`ist ${mitVerein('mit',wer)} aufgestiegen`}. ${mitVerein('Nom',wer)} zahlt dir ${fmt(x.b)}.`,'good');return false;}}
     if(S.season-x.s0>=B.saisons){news(`Der Bonus ${mitVerein('von',wer)} für ${n} ist verfallen, die Bedingung trat nicht ein.`,'');return false;}
     if(!da&&!unterwegs){if(p)news(`${p.n} hat ${mitVerein('akk',wer)} verlassen, dein Bonus entfällt.`,'');return false;}
     return true;});}
@@ -298,8 +298,8 @@ const tauschMoeglich=q=>!!q&&q.team===S.my&&!q.wech&&!q.leihe&&!istLeihe(q);
 // Prüft den gewählten Tauschspieler: null ohne Tausch, {fehler} oder {pid, w Wert beim Verkäufer}
 function tauschPruefen(id,from,aus){if(id==null||id==='')return null;const q=PIX.get(+id),T=RTR.tausch;if(!tauschMoeglich(q))return{fehler:'Diesen Spieler kannst du nicht tauschen.'};
   if(aus||!from||from.id>=AV0)return{fehler:'Einen Tausch gibt es nur mit deutschen Vereinen.'};
-  if(squad(from.id).length>=RM.kaeufer.kaderMax)return{fehler:`${from.name} hat keinen Platz mehr im Kader.`};
-  if(kiTransferSperre(from))return{fehler:`${from.name} hat eine Transfersperre und darf keinen Spieler holen.`}; /* Prüfung FH5 */
+  if(squad(from.id).length>=RM.kaeufer.kaderMax)return{fehler:`${mitVerein('Nom',from.name)} hat keinen Platz mehr im Kader.`};
+  if(kiTransferSperre(from))return{fehler:`${mitVerein('Nom',from.name)} hat eine Transfersperre und darf keinen Spieler holen.`}; /* Prüfung FH5 */
   if((q.ww||0)<1&&from.rep<myT().rep-T.ansehenMinus)return{fehler:`${q.n} will nicht ${mitVerein('zu',from.name)}.`};return{pid:q.id,w:tauschWert(q,from.id)};}
 const tauschAusFormular=(from,aus)=>{const e=typeof document!=='undefined'&&document.getElementById('tausch');return tauschPruefen(e?e.value:null,from,aus);};
 // Abschluss (aktionen.js offer): dein Spieler q geht zum Verkäufer b
