@@ -58,6 +58,7 @@ Der Nutzer wünscht: **popolupo hilft mit**, vor allem bei den Tests. Alles, was
     - Neu: Beim Auffüllen am Ende des Sommerfensters holt ein Computer-Verein mit der Chance je Liga (1. Liga 80 %, 2. Liga 60 %, 3. Liga 40 %, `computer.fuellen.ausland`) zuerst einen gleich starken Spieler aus dem Ausland, zum Auslandspreis aus dem Restbudget (`auslandFuell` in js/computer.js). Er steht mit Ablöse in der Wechselliste, das Geld verlässt die Ligen. Dein Verein ist ausgenommen.
     - Gemessen (Seed 11, drei Saisons): Zugänge der Bundesligisten 28, 20 und 37 je Saison statt 18. Alle Ligen zusammen 100 bis 130 Wechsel je Saison. `kalibrierung`, `welt`, `finanzen`, `ausland`, `transfers`, `wechselliste` grün.
     - Bleibt für die Kalibrierung: Die Menge ist noch weit unter der echten. Der Hebel ist das Angebot: Computer-Vereine setzen nur Überhang, zu Schwache und Spieler mit Wechselwunsch auf die Liste. Mehr Umschlag ändert Kader, Kassen und Ligastärken über viele Saisons und braucht Langläufe.
+    - Versucht und zurückgenommen (Lauf 60): Sternejagd auch für nicht ehrgeizige Vereine (15 % je Marktwoche, einer je Saison). Nur 32, 36 und 38 Zugänge statt 28, 20 und 37, dafür kalibrierung gelb (Auswärtssiege 29 %, Ziel ab 30 %). Kandidaten scheitern meist an Ansehen und Budget.
 
 ## 3. W5l10 Tests, die popolupo schreibt (N202)
 
