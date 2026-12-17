@@ -207,4 +207,11 @@ const tagMit=(ev,mmtt)=>{for(let d=0;d<400;d++)if(ev('mmtt')(d)===mmtt)return d;
   S.tag=d;delete S.tvRT;const aus=th(t)===0;R0.an=true;const heute=th(t)===Math.round(bt(t)/R0.tage.length);F.tvRatenTag(d);const gezahlt=th(t)===0;S.tag=d+1;delete S.tvRT;const morgen=th(t)===0;R0.an=false;
   pruef(reihe&&aus&&heute&&gezahlt&&morgen,'TV-Raten: Buchung nach dem Monatsbericht, die Insolvenzprüfung zählt die heute fällige Rate mit',`Reihenfolge ${reihe}, aus ${aus}, heute ${heute}, gezahlt ${gezahlt}, anderer Tag ${morgen}`);}
 
+// Saisonwechsel (Prüfung KO1, KO4): Was am 1. Juli bucht (Kaufoption, Ausbildungsentschädigung, Weiterverkauf), steht in der neuen Saison.
+// Der Juni-Bericht kommt vorher, der Juli-Stand rechnet es heraus (Monatsstart plus Buchungen gleich Kontostand), die Monatsliste beginnt neu.
+{const {S,F,ev}=(()=>{const w=welt();return{S:w.S,F:w.F,ev:w.W?w.W.ev:w.ev};})();const t=ev('myT()');S.finV=[{mo:'06'}];S.fin={Transfers:5e5};t.cash+=5e5;
+  F.finanzenSaisonstart();const sum=Object.values(S.fin).reduce((a,b)=>a+b,0),quelle=String(ev('newSeasonLauf'));
+  pruef(Math.abs(S.finM.cash+sum-t.cash)<1&&S.fin.Transfers===5e5&&(S.finV||[]).length===0&&/^function newSeasonLauf\(\)\{finanzenMonat\(tageDerSaison\(\),true\)/.test(quelle)&&/S\.fin=d;/.test(quelle)&&!/S\.fin=\{\};/.test(quelle),
+    'Saisonwechsel: Buchungen vom 1. Juli in der neuen Saison, Juli-Stand passt, Monatsliste neu (Prüfung KO1, KO4)',`Start ${S.finM.cash}, Buchungen ${sum}, Konto ${t.cash}, Monate ${(S.finV||[]).length}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

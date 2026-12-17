@@ -5209,4 +5209,20 @@ Alles läuft in der neuen Hilfe `vereinsDatenJobwechsel(alt,neuId)` (js/saison.j
 Tests und Gegenproben:
 - Neuer Test `tests/jobwechsel.js`, 8 Prüfungen: Amateur-Zweite und simulierte Zweite. Gegenprobe auf 0c77ddf: alle 8 rot.
 - Probe im Spiel: Hoffenheim mit Lernstufen, an Tag 120 Wechsel zu einem Drittligisten. Danach alle Seiten und 60 Tage weiterspielen: keine Fehler.
+## KO. Prüfung von c9d3011 (KN) und Geld des eigenen Vereins an den Büchern vorbei (popolupo, Prüf-Agent nur lesend; dazu Kassenprobe im Spiel)
+
+Alle 31 direkten Änderungen von `.cash` im Code sind abgesichert: Schleifen über alle Vereine lassen dich aus, Käufer und Verkäufer sind geprüft, Kredite stehen bewusst außerhalb von `S.fin`. Kein `money()` hat ein falsches Vorzeichen.
+
+Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/kasse.pl`:
+- Nach jedem Schritt wird die Änderung der Kasse mit der Änderung aller Buchungen verglichen. Beim Saisonwechsel zählen die alten Buchungen weiter.
+- Hoffenheim, Würzburger Kickers (mit Jobwechsel) und HSV (mit Lernstufen), je 1,3 Saisons: keine Abweichung.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KO1 | Mittel: Was am 1. Juli bucht, fiel zwischen zwei Saisons: gezogene Kaufoptionen, Ausbildungsentschädigung und Weiterverkaufsanteile der Jugend. Es wurde in die alte Saison gebucht, nach deren Abschluss, und gleich danach mit `S.fin={}` gelöscht. Es fehlte in Finanzübersicht, Saisonbilanz, Archiv und Nebenziel. | ✅ Der Juni-Bericht kommt jetzt zuerst. Was danach am 1. Juli bucht, steht in der neuen Saison, und der Juli-Stand rechnet es heraus (BY6 gilt weiter). Probe im Spiel: Kaufoption 6,76 Mio € steht in der neuen Saison, auf c9d3011 fehlte sie. Test in `tests/finanzen.js`. |
+| KO2 | Mittel: Jobwechsel zwischen 1. März und 31. Mai: Offene Lizenzauflagen gingen verloren, beim alten wie beim neuen Verein. | ✅ Die Auflage des alten Vereins bleibt dort, die des neuen gilt für dich, mit Meldung. Test in `tests/jobwechsel.js`. |
+| KO3 | Niedrig: In alten Spielständen konnte die Zweite noch einem früheren Verein gehören. Dann gingen ihre Profis an den falschen Verein. | ✅ An den Verein, dem die Zweite gehört (`S.zwV`). |
+| KO4 | Niedrig: Die Monatsliste der Finanzen wurde nie neu begonnen und zeigte alle Monate seit Spielbeginn. | ✅ Neu ab Juli. |
+| KO5 | Kleinigkeit: Die Sponsorentag-Belohnung buchte in die eigene Kategorie „Sponsoren“ neben „Sponsor“. | ✅ „Ereignisse“. |
+| KO6 | Kleinigkeit: In `tests/README.md` fehlte bei der Zeile zu `jobwechsel.js` eine Spalte. | ✅ |
 

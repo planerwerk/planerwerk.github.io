@@ -15,7 +15,7 @@ const SEED=4711;
     S.jgAb=[{n:'Jugend X',w:1e6,s:S.season}];
     q.team=B.id;q.leihe={von:A.id,anteil:0.5,rolle:'rotation',rueckruf:false,option:3e6,start:0};
     const P=F.presseS();P.aussagen=[{s:S.season,tag:1,art:'rueckendeckung',pid:q.id,ok:0},{s:S.season,tag:1,art:'ankuendigung',gegner:B.id,ok:0},{s:S.season,tag:1,art:'ankuendigung',gegner:3,ok:1}];
-    S.lzp={sperre:S.season};B.lzSperre=S.season;A.vor={v:10,u:3,n:2,ab:0};
+    S.lzp={sperre:S.season,s:S.season,fehlt:5e5,geprueft:0};B.lzSperre=S.season;B.lzA=S.season;A.vor={v:10,u:3,n:2,ab:0};
     S.fanG=ev('absTag')(S.tag);S.sponsorTag=S.season;S.verlegt={[S.season]:2};
     S.fired=1;F.takeJob(B.id);
     const zurueck=p.team===A.id&&!p.zwP&&S.pl.includes(p)&&!(S.zw||[]).includes(p);
@@ -25,6 +25,7 @@ const SEED=4711;
     pruef(leihe&&optionFrei,'Jobwechsel: Leihe an den neuen Verein ohne stille Kaufoption, volles Gehalt (Prüfung KN2)',`Leihe ${leihe}, Kasse ${c0} → ${B.cash}, Spieler bei ${q.team}`);
     const au=F.presseS().aussagen;pruef(au.length===1&&au[0].ok===1,'Jobwechsel: offene Presse-Aussagen verfallen, erledigte bleiben (Prüfung KN4)',JSON.stringify(au));
     pruef(A.lzSperre>=S.season&&ev('transferSperre')()&&ev('kiTransferSperre')(A),'Jobwechsel: Transfersperre bleibt beim alten Verein, die des neuen gilt für dich (Prüfung KN5)',`alt ${A.lzSperre}, du ${JSON.stringify(S.lzp)}`);
+    pruef(A.lzA===S.season&&S.lzp.s===S.season&&S.lzp.fehlt>0&&!S.lzp.geprueft&&B.lzA==null&&S.news.some(x=>/Auflage gemacht/.test(x.t)),'Jobwechsel: offene Lizenzauflage bleibt beim alten Verein, die des neuen gilt für dich (Prüfung KO2)',`alt lzA ${A.lzA}, du ${JSON.stringify(S.lzp)}`);
     pruef(A.vor&&A.vor.n===0&&A.vor.u==null,'Jobwechsel: alter Verein ohne altes Ultimatum (Prüfung KN6)',JSON.stringify(A.vor));
     pruef(S.fanG==null&&S.sponsorTag==null&&!(S.verlegt||{})[S.season],'Jobwechsel: Fangespräch, Sponsorentag und Verlegung beim neuen Verein frei (Prüfung KN7)',`${S.fanG} ${S.sponsorTag} ${JSON.stringify(S.verlegt)}`);}}
 

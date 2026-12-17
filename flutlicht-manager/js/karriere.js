@@ -66,7 +66,7 @@ function nqWirkung(w,titel){const t=myT();if(!w)return'';const teile=[];
   if(w.ruf){rufAendern(w.ruf);if(w.ruf>0)teile.push('⭐ Ruf');}
   if(w.fans){fanAnlass(t,'fanU',w.fans);if(w.fans>0)teile.push('📣 Fans');}
   if(w.zh){zusammenhaltAendern(t,w.zh);if(w.zh>0)teile.push('💪 Zusammenhalt');}
-  if(w.verein){money('Sponsoren',w.verein);teile.push(`🏦 ${fmt(w.verein)} für den Verein`);}
+  if(w.verein){money('Ereignisse',w.verein); /* einmalig, eigene Kategorie „Sponsoren“ neben „Sponsor“ verwirrte (Prüfung KO5) */teile.push(`🏦 ${fmt(w.verein)} für den Verein`);}
   if(w.medien&&typeof presseS==='function'){const P=presseS();P.klima=clamp((P.klima!=null?P.klima:50)+w.medien,0,100);if(w.medien>0)teile.push('📰 Medienklima');}
   return teile.join(' · ');}
 // Ende einer Quest

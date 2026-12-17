@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KO: Geld an den Büchern vorbei (17.12.):**
+    - Was am 1. Juli bucht (Kaufoption, Ausbildungsentschädigung, Weiterverkauf), steht jetzt in der neuen Saison, statt zu verschwinden. Die Monatsliste der Finanzen beginnt jede Saison neu.
+    - Offene Lizenzauflagen wandern beim Jobwechsel richtig mit.
+    - Neues Werkzeug `kasse.pl`: Kasse gegen Buchungen nach jedem Schritt. Drei Vereine über 1,3 Saisons: keine Abweichung.
+    - Grün: `finanzen` (neu: Saisonwechsel), `jobwechsel` (neu: Lizenzauflage), `leihe`, `jugend`, `zweite`, `sommer`, `vertraege`, `transfers`, Seitentests `seed` und `speichern`. Rot nur der bekannte Fehlalarm (karriere „Nebenquest“).
+    - Gegenprobe auf c9d3011: beide neuen Prüfungen rot. Probe im Spiel: die Kaufoption steht jetzt in der neuen Saison.
   - **Prüfung KN: Jobwechsel (16.12.):**
     - Beim Vereinswechsel bleibt beim alten Verein, was ihm gehört: Profis aus der Zweiten gehen zurück statt zu verschwinden, die Transfersperre bleibt dort. Weiterverkaufsanteile der Jugend und offene Presse-Aussagen verfallen.
     - Leihen an den neuen Verein werden zu normalen Leihen: keine stille Kaufoption, volles Gehalt.
