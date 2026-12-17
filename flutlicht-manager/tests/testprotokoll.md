@@ -52,6 +52,13 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 66, 17.12.2026 (Claude): Gesamtlauf Browser
+
+- **Umfang:** alle `tests/ui-*.js` einzeln nacheinander (ohne ui-zwei-saisons, grün in Lauf 59), dazu live-neuladen, offline, seed. Stand a71e880 (Zuhause mit Heute Abend, Besuch, Fest; Testspiele live ab Werk; Auffüllen aus dem Ausland).
+- **Ergebnis:** 22 von 22 grün: ui-axe, ui-bedienung, ui-gesichter, ui-layout, ui-lernstufen, ui-live-reiter, ui-mehrfach, ui-positionsfilter, ui-post, ui-saison-weiter, ui-sicherung, ui-speichern, ui-spielerfenster, ui-spielstaende, ui-testspiel-live, ui-texte, ui-verhandlung, ui-wege, ui-zugang, live-neuladen, offline, seed. Nicht gelaufen: desktop (braucht xvfb).
+
+---
+
 ## Lauf 65, 17.12.2026 (Claude): Wechselmenge, zwei Versuche zurückgenommen; „Gegner im Fernsehen“; Akzeptanz
 
 - **Wechselmenge:** Zwei weitere Hebel gemessen (Seed 11, drei Saisons, Zugänge der Bundesligisten), beide ohne Wirkung und zurückgenommen: Auslandssuche der 1. Liga 50 statt 35 % (30, 35, 40 statt 28, 20, 37) und seltener verlängerte Verträge (28, 21, 39). Befund in K35l-test8 W5l13: Im Spiel wechselt je Saison nur rund 7 % eines Kaders, die Lücken füllen vor allem die zwei Jugendspieler je Computer-Verein. Gehört in die Kalibrierung.
