@@ -1275,7 +1275,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .nq-liste .qs-k>.ba-balken{justify-self:stretch;width:100%} /* Fortschritt sichtbar, vorher 0 px breit (Prüfung IX6) */
 .lz-gehalt{font-size:16px}
 .zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.zh-abend{margin-top:14px}.zh-abend-wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.zh-abend-wahl small{opacity:.7;font-weight:600}.zh-abend-satz{margin:6px 0 0} /* Zuhause (K35d-karriere §5) */
+.zh-besuch{margin-top:14px;padding:10px 12px;border:2px solid var(--kante);border-radius:12px;background:#fff8e1;color:var(--chalk)}.zh-besuch-zeile{display:flex;gap:10px;align-items:center;margin-top:6px}.zh-besuch-zeile p{margin:0}.zh-abend{margin-top:14px}.zh-abend-wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.zh-abend-wahl small{opacity:.7;font-weight:600}.zh-abend-satz{margin:6px 0 0} /* Zuhause (K35d-karriere §5) */
 /* Halbzeit als Kabinen-Szene (K35d N78, Lauf 37): Bild der Kabine, darüber Co-Trainer und Spieler auf der Bank */
 .lv-kab-raum{position:relative;margin:4px 0 10px}
 .lv-kab-svg{width:100%;height:auto;display:block;border:2px solid var(--kante);border-radius:12px}
@@ -1599,6 +1599,7 @@ b.st.st-tief{background:#d5dbe3;color:#23314a}
 
 /* Zuhause lebendiger (Test 7 N185, 17.12.2026) */
 .zh-szene{position:relative}
+.zh-klingel{position:absolute;left:53%;top:65%;display:flex;align-items:flex-start;gap:2px;pointer-events:none}.zh-klingel span{font-size:18px;animation:zh-wackel 1.2s ease-in-out infinite}@keyframes zh-wackel{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}@media (prefers-reduced-motion:reduce){.zh-klingel span{animation:none}}
 .zh-ich{position:absolute;left:36%;top:52%;display:flex;align-items:flex-start;gap:4px;pointer-events:none}
 .zh-sagt{background:#fff;border:2px solid var(--kante);border-radius:12px;padding:3px 8px;font-size:12px;color:var(--chalk);max-width:200px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .zh-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}

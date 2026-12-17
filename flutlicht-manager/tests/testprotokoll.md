@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 62, 17.12.2026 (Claude): Zuhause „Besuch“ (N185)
+
+- **Neu:** Je Block von 14 Tagen klingelt mit 60 % jemand (`RKR.privat.zuhause.besuch`, fest aus Spielstand, Verein und Block): der Kapitän („Auf einen Kaffee rein“: Zusammenhalt ▲), das Nachbarskind im Vereinstrikot (Autogramm: Fans ▲) oder ein Reporter vom Lokalblatt (fünf Minuten: Ruf ▲). Nur in Zuhause sichtbar, ohne Meldung und ohne Halt, weil die Post nicht voller werden soll (N204). Der Besucher steht im Bild an der Tür, die Klingel wackelt (ohne Bewegung bei reduzierter Bewegung).
+- **Probe (Browser, Freiburg, Seed 4242):** in 22 Blöcken 13 Besuche, erster Kapitän am 23.9. (Zusammenhalt 50 → 51), Kind am 15.7., Reporter am 29.7. (Ruf 30 → 30,5); nach der Antwort ist die Karte weg.
+- **Ergebnis:** code, ansichten-rauch grün; ui-layout, ui-axe, ui-bedienung, ui-texte grün (einzeln).
+
+---
+
 ## Lauf 61, 17.12.2026 (Claude): Zuhause „Heute Abend“ (N185)
 
 - **Neu:** In Zuhause steht rechts „🌙 Heute Abend“: einmal je Woche Gegner im Fernsehen (Knopf zum Gegnerbericht), Fan-Stammtisch (Fans ▲), Essen mit dem Präsidenten (250 € vom Privatkonto, Vorstand ▲) oder Couch und Familie (Glaubwürdigkeit ▲). Die Wirkung gilt je Art höchstens einmal im Monat (`RKR.privat.zuhause.abend`, js/zuhause.js `zhAbend`). Der Satz des Abends steht danach in der Sprechblase an der Tür.

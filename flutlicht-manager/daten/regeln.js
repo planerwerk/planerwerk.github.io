@@ -1486,6 +1486,8 @@ const REGELN={
         hobby:[{n:'Angeln',k:'angeln',s:'🎣',preis:2000},{n:'Kochkurs',k:'kochen',s:'🍳',preis:3000},{n:'Golf',k:'golf',s:'⛳',preis:15000},{n:'Oldtimer schrauben',k:'oldtimer',s:'🔧',preis:60000}],
         spende:{betrag:10000,fans:2,ruf:0.5},
         // Heute Abend (N185, 17.12.2026, Claude, vorläufig): einmal je Woche ein Abend zuhause. Die Wirkung (Fans, Vertrauen des Vorstands, Glaubwürdigkeit) gilt je Art höchstens einmal im Monat.
+        // Besuch (N185, 17.12.2026, Claude, vorläufig): je Block von tage Tagen mit dieser chance klingelt jemand, nur in Zuhause sichtbar (keine Meldung, kein Halt). Wirkung beim Ja.
+        besuch:{tage:14,chance:0.6,arten:{kapitaen:{zh:1},kind:{fans:1},reporter:{ruf:0.5}}},
         abend:[{k:'tv',s:'📺',n:'Gegner im Fernsehen'},{k:'stammtisch',s:'🍻',n:'Fan-Stammtisch',fans:1},{k:'praesident',s:'🍷',n:'Essen mit dem Präsidenten',preis:250,vertrauen:1},{k:'couch',s:'🛋️',n:'Couch und Familie',glaub:1}],
         geschichten:{serie:3,fans:-1}, // Villa oder Sportwagen: Geschichte in der Zeitung ab so vielen Ligapleiten in Folge, je einmal je Saison
         wirkung:{hausFans:2,eAutoFans:1,urlaubGlaub:2,hobby:{golf:{vertrauen:2},kochen:{zh:2},angeln:{glaub:1},oldtimer:{fans:1}}}}}
