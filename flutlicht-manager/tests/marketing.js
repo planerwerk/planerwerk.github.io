@@ -70,4 +70,9 @@ function welt(lernstufen){const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S;
   const plan=ev('REGELN').finanzplan.laufend.includes('Fanartikel online'); /* Prüfung FT3 zu FS2: geht in die Prognose ein */
   pruef(ohne&&auf&&einmal&&woche&&sonst&&montag&&plan,'Online-Shop: einmal kaufen, danach montags Fanartikel online nach Fans, auch im Sommer, im Finanzplan',`ohne Shop ${ohne}, eröffnet ${auf} (${k}), nur einmal ${einmal}, Woche ${woche} (${g}), anderer Tag ${sonst}, Montag im Sommer ${montag}, Finanzplan ${plan}`);}
 
+// Kampagnen zum Saisonwechsel (Prüfung KP4): nicht über 1,4 Anhänger je Platz; Rückkehrer nicht still unverkäuflich (KP5)
+{const w=welt(),S=w.S||w.W.S,F=w.F,ev=(w.W||w).ev;const t=ev('myT()'),cap=ev('kapOhneBau')(t)*ev('RS').fans.maxJePlatz;t.fans=Math.round(cap);S.mk={s:S.season,fans:0.1};F.marketingNeueSaison();const fans=t.fans;
+  const p=ev('squad')(S.my)[0];S.unv={[p.id]:1};const andere=S.teams.find(x=>x.id!==S.my&&x.lg===1);p.team=andere.id;F.neuzugang(p,andere.id);p.team=S.my;F.neuzugang(p,S.my);
+  pruef(fans<=Math.round(cap)+1&&!S.unv[p.id],'Kampagnen heben die Anhänger nicht über die Plätze (KP4), ein Rückkehrer ist nicht mehr unverkäuflich (KP5)',`Anhänger ${fans} bei Deckel ${Math.round(cap)}, Merker ${JSON.stringify(S.unv)}`);}
+
 console.log(probleme.length?`\n${probleme.length} Problem(e).`:'\nAlles in Ordnung.');process.exitCode=probleme.length?1:0;

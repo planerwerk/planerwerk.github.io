@@ -5209,4 +5209,142 @@ Alles läuft in der neuen Hilfe `vereinsDatenJobwechsel(alt,neuId)` (js/saison.j
 Tests und Gegenproben:
 - Neuer Test `tests/jobwechsel.js`, 8 Prüfungen: Amateur-Zweite und simulierte Zweite. Gegenprobe auf 0c77ddf: alle 8 rot.
 - Probe im Spiel: Hoffenheim mit Lernstufen, an Tag 120 Wechsel zu einem Drittligisten. Danach alle Seiten und 60 Tage weiterspielen: keine Fehler.
+## KO. Prüfung von c9d3011 (KN) und Geld des eigenen Vereins an den Büchern vorbei (popolupo, Prüf-Agent nur lesend; dazu Kassenprobe im Spiel)
+
+Alle 31 direkten Änderungen von `.cash` im Code sind abgesichert: Schleifen über alle Vereine lassen dich aus, Käufer und Verkäufer sind geprüft, Kredite stehen bewusst außerhalb von `S.fin`. Kein `money()` hat ein falsches Vorzeichen.
+
+Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/kasse.pl`:
+- Nach jedem Schritt wird die Änderung der Kasse mit der Änderung aller Buchungen verglichen. Beim Saisonwechsel zählen die alten Buchungen weiter.
+- Hoffenheim, Würzburger Kickers (mit Jobwechsel) und HSV (mit Lernstufen), je 1,3 Saisons: keine Abweichung.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KO1 | Mittel: Was am 1. Juli bucht, fiel zwischen zwei Saisons: gezogene Kaufoptionen, Ausbildungsentschädigung und Weiterverkaufsanteile der Jugend. Es wurde in die alte Saison gebucht, nach deren Abschluss, und gleich danach mit `S.fin={}` gelöscht. Es fehlte in Finanzübersicht, Saisonbilanz, Archiv und Nebenziel. | ✅ Der Juni-Bericht kommt jetzt zuerst. Was danach am 1. Juli bucht, steht in der neuen Saison, und der Juli-Stand rechnet es heraus (BY6 gilt weiter). Probe im Spiel: Kaufoption 6,76 Mio € steht in der neuen Saison, auf c9d3011 fehlte sie. Test in `tests/finanzen.js`. |
+| KO2 | Mittel: Jobwechsel zwischen 1. März und 31. Mai: Offene Lizenzauflagen gingen verloren, beim alten wie beim neuen Verein. | ✅ Die Auflage des alten Vereins bleibt dort, die des neuen gilt für dich, mit Meldung. Test in `tests/jobwechsel.js`. |
+| KO3 | Niedrig: In alten Spielständen konnte die Zweite noch einem früheren Verein gehören. Dann gingen ihre Profis an den falschen Verein. | ✅ An den Verein, dem die Zweite gehört (`S.zwV`). |
+| KO4 | Niedrig: Die Monatsliste der Finanzen wurde nie neu begonnen und zeigte alle Monate seit Spielbeginn. | ✅ Neu ab Juli. |
+| KO5 | Kleinigkeit: Die Sponsorentag-Belohnung buchte in die eigene Kategorie „Sponsoren“ neben „Sponsor“. | ✅ „Ereignisse“. |
+| KO6 | Kleinigkeit: In `tests/README.md` fehlte bei der Zeile zu `jobwechsel.js` eine Spalte. | ✅ |
+## KP. Prüfung von 2af3078 (KO) und Saisonwechsel: was je Saison gilt (popolupo, Prüf-Agent nur lesend; dazu Messung des Spielstands)
+
+Ohne Befund blieben:
+- Die Übernahme der Buchungen vom 1. Juli; Saisonbilanz und Archiv entstehen schon am Saisonende.
+- Fast alle Felder je Saison tragen die Saison als Stempel oder werden in `newSeasonLauf` zurückgesetzt.
+- Die Reihenfolge im Saisonwechsel: Altern vor dem Aufrücken, Europapokal und Supercup aus der Bilanz.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KP1 | Mittel (Fehler aus KO2): Der Nachweis am 31. Mai löschte die Auflage eines Computer-Vereins nicht. Ein Jobwechsel im Juni brachte eine längst erledigte Auflage mit, schlimmstenfalls mit einer Transfersperre für einen Verein, der bestanden hatte. | ✅ `kiLizenzPruefen(true)` erledigt die Auflage. Übergabe in beide Richtungen nur, solange gespielt wird. Test in `tests/jobwechsel.js`. |
+| KP2 | Niedrig: Der Insolvenzzähler am 1. Juli zählt jetzt vor den Buchungen des 1. Juli. | Bleibt (vorläufig entschieden): Was am 1. Juli bucht, gehört zum Juli, wie in KO1. |
+| KP3 | Niedrig: Der KO-Test in `tests/finanzen.js` ruft den Übertrag nicht selbst auf. | Bleibt: Den Übertrag prüft die Probe im Spiel aus KO1 (Kaufoption über den 1. Juli). |
+| KP4 | Niedrig: Kampagnen hoben die Anhänger zum Saisonwechsel über 1,4 je Platz, den Deckel im Saisonwechsel. | ✅ Gleicher Deckel. Test in `tests/marketing.js`. |
+| KP5 | Niedrig: Ein als unverkäuflich markierter Spieler, der ging und später zurückkam, war wieder still unverkäuflich. | ✅ Merker fällt bei der Rückkehr. Test in `tests/marketing.js`. |
+| KP6 | Niedrig (Spielstand): Einige Felder wachsen je Saison ohne Deckel (Kartensperren, Trainingslager, Presse-Zähler …), zusammen 2–4 KB je Saison. | Bleibt: Messung im Spiel, siehe unten. |
+
+Messung im Spiel (Hoffenheim, vier Saisons, Länge des Spielstands in Zeichen):
+
+| Zeitpunkt | Spielstand |
+|---|---|
+| Start 2026 | 1,94 Mio |
+| 2027 | 2,90 Mio |
+| 2028 | 3,17 Mio |
+| 2029 | 3,22 Mio |
+| 2030 | 3,23 Mio |
+
+- Der Sprung im ersten Jahr kommt von den Spielerakten (`pl`). Danach wächst der Spielstand kaum noch.
+- Die Transferliste `wl` ist auf 600 Einträge gedeckelt.
+
+Dazu:
+- Alte Spielstände von 485d100 und 63c8fff laden im heutigen Code und laufen ohne Fehler über den Saisonwechsel.
+- Fuzz-Lauf mit Leverkusen, Wolfsburg, Fürth und Ingolstadt bis 2032 mit 21 Jobwechseln: keine Fehler.
+## KQ. Prüfung von 81d8c96 (KP) und Spieler, die verloren gehen, doppelt sind oder an zwei Orten stehen (popolupo, Prüf-Agent nur lesend; dazu Probe im Spiel)
+
+Ohne Befund blieben:
+- `PIX`: keine Kopien von Spielerobjekten, `reindex` nach jedem Entfernen.
+- Keine doppelte Mitgliedschaft zwischen Liga, Jugend, Zweiter und Ausland.
+- Aufstellung, Bank, Standards und Kapitän werden bei jeder Verwendung gegen den Kader geprüft.
+- Alle Wege, auf denen ein Spieler geht (Verkauf, Klausel, Tausch, Freigabe, Vertragsende, Karriereende, Ausland, Jobwechsel).
+- Leihen: `leiheEnde` vor Auf- und Abstieg.
+- Ob `neuzugang` den Merker „unverkäuflich“ auf jedem Rückweg löscht (aus KP5).
+
+Probe im Spiel (neu, nach jedem Schritt):
+- Jeder Spieler steht an genau einem Ort, `PIX` zeigt auf dasselbe Objekt.
+- `p.team` ist gültig, keine Leihe an sich selbst, keine fremden Spieler in der Aufstellung.
+- Hoffenheim (dazu mit zwei abgestellten Profis), Würzburger Kickers (mit Jobwechsel) und Schalke, je zwei Saisons: keine Auffälligkeit.
+
+Die Funde betreffen fast alle die abgestellten Profis in der Zweiten (`zwP`). Den Weg in die Zweite und zurück gab es, aber Auf- und Abstieg der Zweiten, Verkauf und Vertragsende kannten sie nicht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KQ1 | Mittel (zu KP1): Die Saison endet wegen der Wochenverschiebung manchmal schon am 30. Mai. Ein Jobwechsel dann verlor offene Lizenzauflagen, weil die Übergabe an die Phase „Spiel“ gebunden war. | ✅ Übergabe nach Datum, vor dem 31. Mai (`lizenzVorNachweis`). Test in `tests/jobwechsel.js`. |
+| KQ2 | Hoch: Stieg die simulierte Zweite (Hoffenheim II, Stuttgart II) ab, bekamen abgestellte Profis bis 22 einen Amateurvertrag mit einem Jahr und verschwanden am 1. Juli aus dem Spiel. Ältere wurden still vereinslos. | ✅ Vor dem Abstieg kehren alle abgestellten Profis mit Vertrag in den Profikader zurück, mit Meldung. Test in `tests/zweite.js`. |
+| KQ3 | Mittel: In der simulierten Zweiten entschied beim Saisonwechsel deren Computer-Verein über ihren Vertrag, still. Mit 24 kehrten sie nie zurück. | ✅ Endet der Vertrag oder werden sie zu alt, kehren sie vor dem Saisonwechsel zurück. Dann gilt für sie, was für alle deine Spieler gilt. Test in `tests/zweite.js`. |
+| KQ4 | Mittel: Stieg die Amateur-Zweite in die 3. Liga auf, bekamen abgestellte Profis einen neuen Vertrag über drei Jahre zum halben Gehalt beim neuen Verein. | ✅ Sie bleiben deine Spieler, mit ihrem Vertrag. Test in `tests/zweite.js`. |
+| KQ5 | Mittel: „In die Zweite“ bei voller Zweiter änderte den Spieler trotzdem: Abschied in der Kabine, Versprechen hinfällig, Merker `zwP`. | ✅ „Voll“ wird vorher geprüft. Test in `tests/zweite.js`. |
+| KQ6 | Mittel: Abgestellte Profis ließen sich auf der Karte der Zweiten als Amateure verkaufen, zum halben Wert, ohne Weiterverkaufsanteil des früheren Vereins. Die Karte versprach beim Aufrücken einen neuen Vertrag. | ✅ Kein Verkauf, die Karte nennt den bestehenden Vertrag. Test in `tests/zweite.js` (auf 81d8c96: Verkauf für 1,5 Mio €). |
+| KQ7 | Mittel: Aufrücken eines Spielers, den die simulierte Zweite nur geliehen hat. Die Leih-Automatik konnte Spieler an die eigene Zweite verleihen. | ✅ Leihspieler rücken nicht auf (Hinweis). Keine Leihen zwischen einem Verein und seiner Zweiten. |
+| KQ8 | Niedrig: Tribüne und feste Bank blieben über den Weg in die Zweite und zurück gesetzt. | ✅ Fallen weg. Test in `tests/zweite.js`. |
+
+Gegenprobe auf 81d8c96: alle neuen Prüfungen rot.
+
+Messung des Spielstands (zu KP6), Hoffenheim:
+- Die Spielerakten wachsen im ersten Jahr von 680 auf 1.300 Zeichen je Spieler. Dazu kommen Verletzungsverlauf, Saisonzeile, Karriere, Rückfallrisiko und Trainingswerte.
+- Danach wächst kaum noch etwas. Der Verletzungsverlauf ist auf `RMD.verlaufTage` begrenzt.
+- Die Windows-App schreibt in eine Datei, der Browser packt bei Bedarf. Keine Änderung.
+
+Kassenprobe nach KO1 (Werkzeug angepasst: Übertrag am 1. Juli nicht doppelt zählen): drei Vereine, keine Abweichung.
+
+Breite Testreihe auf 81d8c96 (33 Tests): grün bis auf den bekannten Fehlalarm in `kabine` („Konkurrent“). `lizenz`, `code`, `gegnerinfo`, `pruefungen` und `vor-tag-ende` laufen in der Hülle nicht (sie brauchen `fs`), unter Node hier nicht gelaufen.
+## KR. Prüfung von 034b37f (KQ) (popolupo, Prüf-Agent nur lesend; dazu Proben im Spiel)
+
+Ohne Befund blieben:
+- Altern und Vertragslauf der zurückgekehrten Profis: je einmal.
+- Die übrigen Aufrufer von `zweiteHoch`, `kabineInit`.
+- `lizenzVorNachweis` in allen Phasen; die Texte.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KR1 | Mittel: Die Leih-Sperre aus KQ7 stand im Sternkauf `kiStern` statt in der Leihsuche `kiLeihKandidat` (der Suchausdruck traf die erste gleiche Zeile). | ✅ An der richtigen Stelle, der Sternkauf wie vorher. Test in `tests/zweite.js`. |
+| KR2 | Mittel: Stieg Hoffenheim II ab, kürzte die Ligaklausel vorher das Gehalt der abgestellten Profis, dauerhaft. Die Meldung sagte „Vertrag und Gehalt bleiben“. | ✅ Die Ligaklausel gilt nicht für abgestellte Profis. Test in `tests/zweite.js`. |
+| KR3 | Mittel: Die Rückkehr vor dem Vertragsende kam am 1. Juli, im selben Schritt lief der Vertrag aus. Keine Erinnerung, keine Verlängerung. | ✅ Rückkehr zu Beginn des letzten Vertragsjahres. Test in `tests/zweite.js`. |
+| KR4 | Niedrig: In der Amateur-Zweiten verschwanden Profis mit auslaufendem Vertrag aus dem Spiel. Die Karte versprach 23-Jährigen die Rückkehr. | ✅ Im letzten Vertragsjahr zurück zu dir. Läuft der Vertrag doch aus, wird der Profi vereinslos wie jeder andere. Probe im Spiel (Gladbach): Der Profi wurde vereinslos und vom FC St. Pauli verpflichtet. Test in `tests/zweite.js`. |
+| KR5 | Niedrig: Die Automatik der Zweiten meldete das Aufrücken eines Leihspielers, der nicht aufrücken darf, und verbrauchte damit ihren Platz. | ✅ Leihspieler sind ausgenommen. |
+| KR6 | Niedrig: Profis, die nach der Saisonschleife zurückkehren, behielten Tore, Einsätze und Gelbe Karten der alten Saison. | ✅ Saisonwerte werden zurückgesetzt (`zweiteSaisonWerte`). |
+| KR7 | Niedrig: Ein zurückkehrender eigener Profi galt als Neuer, seine Eigenschaften waren wieder unbekannt. | ✅ Nur echte Neue fangen bei null an. |
+| KR8 | Niedrig: Die Liste der Zweiten zeigte für abgestellte Profis einen Verkaufswert. | ✅ „–“. |
+| KR9 | Test: Die neuen Blöcke legten den Vertrag nicht fest und prüften das Ergebnis von `inDieZweite` nicht. | ✅ |
+
+Gegenprobe auf 034b37f: beide geänderten Prüfungen rot.
+
+Dazu:
+- Fuzz-Lauf mit Stuttgart, Hoffenheim, Freiburg und Mainz (beide Vereine mit Zweiter in der 3. Liga) bis 2031, 15 Jobwechsel: keine Fehler.
+- Spielerprobe mit zwei abgestellten Profis (Hoffenheim, Gladbach), je zwei Saisons: keine Auffälligkeit.
+## KS. Prüfung von ba60ad5 (KR) (popolupo, Prüf-Agent nur lesend, kurz)
+
+Ohne Befund blieben:
+- Kein doppeltes Altern und kein doppelter Vertragslauf.
+- Vereinslose aus der Zweiten sind gültige Vereinslose.
+- `disziplinSaison` lässt sich mehrfach aufrufen, ohne Schaden.
+- Der KR4-Test läuft unter Node und prüft das Richtige.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KS1 | Mittel: Neue Vereinslose aus der Zweiten behielten den Trainingstag der Zweiten (`p.ent`), den Trainingsplan und die Saisonwerte, auch Gelbe Karten. | ✅ Alles wie bei jedem Vereinslosen. Test in `tests/zweite.js`. |
+| KS2 | Niedrig: Spieler der Amateur-Zweiten, die später aufrücken (Automatik am 1. Juli, von Hand im Herbst), brachten Saisonwerte der alten Saison mit. | ✅ Am 1. Juli werden die Saisonwerte aller Spieler der Zweiten zurückgesetzt, wie in der Saisonschleife. |
+| KS3 | Mittel: Ein Profi im letzten Vertragsjahr ging in der Amateur-Zweiten am 1. Juli ohne die Verlängerung, die jeder andere eigene Spieler bekommen kann. | ✅ In die Zweite nur mit mehr als einem Jahr Vertrag („Verlängere erst“). Test in `tests/zweite.js`. |
+| KS4 | Niedrig: Die Karte versprach 23-Jährigen die Rückkehr auch bei auslaufendem Vertrag und sagte nicht, wann ein Profi zurückkommt. | ✅ Die Karte nennt, was im Sommer geschieht: zurück zu Beginn des letzten Vertragsjahres oder vereinslos. |
+
+Gegenprobe auf ba60ad5: die erweiterte Prüfung rot. Spielerprobe mit Gladbach über zwei Saisons: keine Auffälligkeit. Tests, die einen Spieler mit beliebigem Vertrag in die Zweite schicken (`jobwechsel`, `leihe`, `zweite`), legen den Vertrag jetzt fest.
+## KT. Prüfung von cd536a1 (KS) und Textprüfung mit Trainerin (popolupo, Prüf-Agent nur lesend, kurz)
+
+Ohne Befund blieben:
+- „In die Zweite“: Die Absage zeigt einen Hinweis, keine Automatik versucht es wieder.
+- Die Statistik der Zweiten entsteht vor dem Zurücksetzen der Saisonwerte.
+- Die Karte der Zweiten in allen Fällen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KT1 | Kleinigkeit (Textprüfung `artikelsweep`, Gladbach mit Trainerin): Die Schlagzeilen zu Meister und Pokalsieger standen ohne Artikel („SC Freiburg ist Deutscher Meister“). Für Vereine im Plural stimmte das Verb nicht. | ✅ „Der SC Freiburg ist Deutscher Meister“, „Würzburger Kickers gewinnen den DFB-Pokal“. Probe im Spiel mit beiden Vereinsarten. Die Erkennung der Meister-Meldung (`hilfen.js`) kennt beide Formen. |
+
+Grün: `wettbewerbe`, `statistik`, Seitentest `texte`. Danach meldet die Textprüfung für Gladbach 0 verdächtige Muster und 0 Textreste, mit Trainerin keine männlichen Formen.
 

@@ -159,10 +159,10 @@ function kiWechsel(p,b,preis,art){const av=istAusland(p)?avVon(p.team):null,von=
 // Der Verleiher behält mehr als markt.verkaeufer.kaderMin Spieler. Regel B gilt von selbst: Überhang und Talente liegen über den Planstellen.
 function kiLeihbar(p,P){const L=RCV.leihe;return p.age<=L.alterMax&&!(p.inj>0)&&!p.wech&&!p.leihe&&!p.zwP&&P.alle.length>RM.verkaeufer.kaderMin&&profilWert(P.t,'leihRaenge',L.leihRaenge).includes(P.rang.get(p.id));}
 // Bester Leihspieler für eine Lücke (nur Gründe aus leihe.gruende): passt in die Gruppe, hat die gesuchte Stärke und bekäme beim Leihverein mindestens einen Platz als Herausforderer
-// (er will spielen). Der Verleiher ist ein Verein, dessen Leihen nicht du führst (dein Verein verleiht nie von selbst), und das Kontingent lässt die Leihe zu. Keine Ansehensgrenze.
+// (er will spielen). Der Verleiher ist ein Verein, dessen Leihen nicht du führst (dein Verein verleiht nie von selbst), und das Kontingent lässt die Leihe zu. Keine Ansehensgrenze. Nie zwischen einem Verein und seiner Zweiten (Prüfung KQ7).
 function kiLeihKandidat(t,n,senk,plan,z){if(!n.g||!RCV.leihe.gruende.includes(n.grund))return null;const min=n.min-senk,G=plan(t).gr[n.g],platz=Math.min(G.soll,2*G.stamm);let best=null,bv=-Infinity;
   for(const p of S.pl){if(p.team<0||p.team===t.id||p.leihe||planGruppe(p)!==n.g||p.str<min||(n.statt&&p.str<=n.statt.str))continue;
-    const von=S.teams[p.team];if(!von||!aktiv(von)||!stabMacht(von.id,'leihe')||bez(t.id,von.id)<RBZ.wirkung.gespraechUnter)continue; // kein Gespräch unter −50 (K17 §7, U12c)
+    const von=S.teams[p.team];if(!von||!aktiv(von)||t.zweite===von.id||von.zweite===t.id||!stabMacht(von.id,'leihe')||bez(t.id,von.id)<RBZ.wirkung.gespraechUnter)continue; // kein Gespräch unter −50 (K17 §7, U12c)
     if(G.l.filter(x=>x.str>p.str).length>=platz)continue; // beim Leihverein säße er nur auf der Bank
     if(!kiLeihbar(p,plan(von))||!leihErlaubt(p,von.id,t.id,z))continue;
     const v=p.str+(R()-0.5)*2*RCV.schaetzFehler;if(v>bv){bv=v;best={p,von:von.id};}}

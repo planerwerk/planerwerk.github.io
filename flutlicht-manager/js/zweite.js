@@ -84,19 +84,31 @@ function zweiteSaisonEnde(sm){if(!hatZweite()||zweiteSim())return'';const l=zwei
 
 // ---------- 1. Juli ----------
 // Vor dem Altern der Ligaspieler (newSeason): Ist deine simulierte Zweite aus der 3. Liga abgestiegen, kommen ihre Spieler bis 23 Jahre in den Amateurkader, die übrigen werden vereinslos.
-function zweiteAbstiegSim(){const e=zweiteEintrag();if(!e||aktiv(e))return;const l=squad(e.id);if(!l.length)return;const jung=l.filter(p=>p.age<RZ.kader.bisAlter),zw=zweiteLeer(); // bis 22, sie werden gleich ein Jahr älter
+function zweiteAbstiegSim(){const e=zweiteEintrag();if(!e||aktiv(e))return;zweiteProfisZurueck(squad(e.id).filter(p=>p.zwP)); /* sonst verschwanden sie mit dem Abstieg (Prüfung KQ2) */const l=squad(e.id);if(!l.length)return;const jung=l.filter(p=>p.age<RZ.kader.bisAlter),zw=zweiteLeer(); // bis 22, sie werden gleich ein Jahr älter
   jung.forEach(p=>{p.team=ZWEITE_TEAM;p.list=0;p.sal=0;p.ct=1;delete p.kr;if(S.bz)S.bz=S.bz.filter(b=>b[0]!==p.id&&b[1]!==p.id);zw.push(p);});const ids=new Set(jung.map(p=>p.id));S.pl=S.pl.filter(p=>!ids.has(p.id));S.zwL=zweiteLigaStart();
   news(`${mitVerein('Nom',e.name)} spielt nicht mehr in der 3. Liga. ${jung.length} Spieler bis ${RZ.kader.bisAlter} Jahre bleiben in der Zweiten (jetzt ${zweiteLigaName()}), die übrigen verlassen den Verein.`,'bad');}
 // Wird der Kader deiner Zweiten gleich in die 3. Liga übernommen? Dann bekommt sie keinen erfundenen Kader (K32a §4.5).
 const zweiteWirdVerein=id=>{const t=S.teams[id];return !!t&&t.zweite===S.my&&!!S.zw&&S.zwV===S.my&&S.zw.length>0;};
 // Aufstieg aus dem Regionalliga-Pool: Der Amateurkader wird zum Kader des Vereins in der 3. Liga
-function zweiteInDieDritte(e){const N=RZ.aufruecken;S.zw.forEach(p=>{p.age++;eigenschaftenNeu(p);p.team=e.id;p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;delete p.trf;delete p.ent;kabineInit(p);S.pl.push(p);PIX.set(p.id,p);});
+function zweiteInDieDritte(e){const N=RZ.aufruecken,pro=S.zw.filter(p=>p.zwP); /* abgestellte Profis behalten Vertrag und Verein (Prüfung KQ4) */
+  pro.forEach(p=>{p.age++;eigenschaftenNeu(p);zweiteSaisonWerte(p);});const ende=pro.filter(p=>--p.ct<=0);ende.forEach(zweiteProfiFrei);
+  if(ende.length)news(`Vertrag ausgelaufen: ${ende.map(p=>p.n).join(', ')} ${ende.length>1?'verlassen':'verlässt'} den Verein.`,'bad');zweiteProfisZurueck(pro.filter(p=>p.ct>0));
+  S.zw.forEach(p=>{p.age++;eigenschaftenNeu(p);p.team=e.id;p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;delete p.trf;delete p.ent;kabineInit(p);S.pl.push(p);PIX.set(p.id,p);});
   const n=S.zw.length;S.zw=[];S.zwSt=[0,0];rollenBerechnen(e.id);news(`${mitVerein('Nom',e.name)} steigt in die 3. Liga auf. Die ${n} Spieler der Zweiten spielen dort als eigener Verein weiter.`,'good');}
 // In den Profikader: aus dem Amateurkader mit Profivertrag (drei Jahre, halbes Gehalt), aus der simulierten Zweiten mit dem bestehenden Vertrag
-function zweiteHoch(p){const N=RZ.aufruecken,sim=zweiteSim();
+function zweiteHoch(p){const N=RZ.aufruecken,sim=zweiteSim(),e=zweiteEintrag();if(!p||p.leihe)return null;const pro=!!p.zwP; /* deine Profis kennst du schon (Prüfung KR7) */ /* Leihspieler der Zweiten bleiben dort (Prüfung KQ7) */
   if(istZweite(p)){S.zw=S.zw.filter(x=>x!==p);if(!p.zwP){p.ct=N.vertrag;p.sal=Math.round(salaryFor(p.str)*N.gehalt/1000)*1000;}p.ppk=p.ppk||0;S.pl.push(p);} // abgestellte Profis behalten ihren Vertrag (U10d)
-  else if(sim&&p.team===sim.id){delete p.kr;}else return null;delete p.zwP;
-  p.team=S.my;p.list=0;p.wiv=0;delete p.trf;delete p.ent;PIX.set(p.id,p);kabineInit(p);rollenBerechnen(S.my);if(sim)rollenBerechnen(sim.id);p.ea=erwartungEinsatz(p);return p;}
+  else if((sim&&p.team===sim.id)||(p.zwP&&e&&p.team===e.id)){delete p.kr;}else return null;delete p.zwP;delete p.trib;delete p.bankF; /* Tribüne und feste Bank gelten nicht weiter (Prüfung KQ8) */
+  p.team=S.my;p.list=0;if(!pro)p.wiv=0;delete p.trf;delete p.ent;PIX.set(p.id,p);kabineInit(p);rollenBerechnen(S.my);if(sim)rollenBerechnen(sim.id);p.ea=erwartungEinsatz(p);return p;}
+// Vertrag eines abgestellten Profis endet in der Amateur-Zweiten: vereinslos wie jeder Profi (Prüfung KR4)
+function zweiteProfiFrei(p){S.zw=(S.zw||[]).filter(x=>x!==p);delete p.zwP;p.team=-1;p.list=0;delete p.lk;delete p.ent;delete p.trf;zweiteSaisonWerte(p); /* Training und Saisonwerte wie bei jedem Vereinslosen (Prüfung KS1) */if(!S.pl.includes(p))S.pl.push(p);PIX.set(p.id,p);}
+// Nach der Saisonschleife zurückgekehrt: die Saisonwerte, die die Schleife allen anderen zurücksetzt (Prüfung KR6)
+function zweiteSaisonWerte(p){p.g=0;p.pg=0;if(p.eg)p.eg=0;p.apps=0;disziplinSaison(p);p.form=RS.neuForm;p.sv=0;}
+// Abgestellte Profis zurück in den Profikader, mit Meldung (Prüfung KQ2, KQ3, KQ4)
+function zweiteProfisZurueck(l){const da=l.filter(p=>zweiteHoch(p));if(da.length)news(`Aus der Zweiten: ${da.map(p=>p.n).join(', ')} ${da.length>1?'kehren':'kehrt'} in den Profikader zurück, Vertrag und Gehalt bleiben.`);return da;}
+// Abgestellte Profis in der simulierten Zweiten (Prüfung KQ3, KR3): Beginnt ihr letztes Vertragsjahr oder werden sie zu alt für die U23, kehren sie vor dem Altern zurück.
+// Im Profikader entscheidet der Saisonwechsel über den Vertrag wie bei allen deinen Spielern, statt still der Computer-Verein der Zweiten.
+function zweiteSimProfis(){const sim=zweiteSim();if(!sim)return;zweiteProfisZurueck(squad(sim.id).filter(p=>p.zwP&&(p.ct<=2||p.age>=RZ.kader.bisAlter)));} /* ct 2 wird gleich 1: das letzte Jahr bei dir, mit Erinnerung und Verlängerung (Prüfung KR3) */
 // Aus der Jugend in die Zweite (ab 17): in den Amateurkader oder mit kleinem Vertrag zur simulierten Zweiten in der 3. Liga
 function zweiteAufnehmen(p){if(!istJugend(p)||!hatZweite())return null;const sim=zweiteSim(),J=RZ.ausJugend;S.jg=S.jg.filter(x=>x!==p);p.zwJ=1;p.ej=S.my;delete p.trf;
   if(sim){p.team=sim.id;p.ct=J.vertrag;p.sal=Math.round(salaryFor(p.str)*J.gehalt/1000)*1000;p.sp=RP.startSpielpraxis;p.wiv=0;p.ppk=0;delete p.ent;S.pl.push(p);kabineInit(p);rollenBerechnen(sim.id);p.ea=erwartungEinsatz(p);}
@@ -104,7 +116,7 @@ function zweiteAufnehmen(p){if(!istJugend(p)||!hatZweite())return null;const sim
   PIX.set(p.id,p);return p;}
 // Automatik (K36): höchstens einer je Sommer, der fast so gut ist wie die Profis
 function zweiteAutoHoch(l){const A=RZ.aufruecken;if(squad(S.my).length>=RM.kaderMax)return;const lvl=teamLevel(S.my);
-  l.filter(p=>p.age<=RZ.kader.bisAlter&&p.str>=lvl-A.autoAbstand).sort((a,b)=>b.str-a.str).slice(0,A.auto).forEach(p=>{zweiteHoch(p);stabMeldung(`Aus der Zweiten: Der Verein hat ${p.n} (${p.pos}, ${p.age}) in den Profikader geholt. Talent ${stars(p)}.`,'good');});}
+  l.filter(p=>!p.leihe&&p.age<=RZ.kader.bisAlter&&p.str>=lvl-A.autoAbstand).sort((a,b)=>b.str-a.str).slice(0,A.auto).forEach(p=>{zweiteHoch(p);stabMeldung(`Aus der Zweiten: Der Verein hat ${p.n} (${p.pos}, ${p.age}) in den Profikader geholt. Talent ${stars(p)}.`,'good');});}
 // Automatik (K36) in jugendSaison: 19-Jährige, die für die Zweite taugen, gehen dorthin statt zu den Amateuren
 function zweiteAusJugend(l){if(!hatZweite()||!autoB('zweitekader'))return[];const sim=zweiteSim(),ref=sim?teamLevel(sim.id):zweiteStaerke(),A=RZ.ausJugend;
   const neu=l.filter(p=>p.age>=RJ.aufruecken.spaetestens&&p.str>=ref-A.autoAbstand);neu.forEach(zweiteAufnehmen);
@@ -118,11 +130,11 @@ function zweiteSaison(){if(!hatZweite())return;const e=zweiteEintrag();
   else if(E&&alt===4&&E.platz===1)txt.push('Der Verein verzichtet auf den Aufstieg in die 3. Liga, die Zweite bleibt in der Regionalliga.');
   if(dritt&&neu<5){neu=5;txt.push(`Die Zweite eines Drittligisten darf nicht in der Regionalliga spielen: Sie muss in die ${zweiteLigaName(5)}.`);}
   S.zwL=neu;S.zwSt=[0,0];
-  l.forEach(p=>{p.age++;eigenschaftenNeu(p);});
+  l.forEach(p=>{p.age++;eigenschaftenNeu(p);zweiteSaisonWerte(p);}); /* Saisonwerte wie in der Saisonschleife, auch für spätere Aufrücker (Prüfung KS2) */
   // Abgestellte Profis (U10d): Ihr Vertrag läuft weiter. Endet er, gehen sie. Mit 24 kehren sie in den Profikader zurück.
-  const ende=l.filter(p=>p.zwP&&--p.ct<=0);ende.forEach(zweiteWeg);if(ende.length)txt.push(`Vertrag ausgelaufen: ${ende.map(p=>p.n).join(', ')} ${ende.length>1?'verlassen':'verlässt'} den Verein.`);
-  const zurueck=l.filter(p=>p.zwP&&p.ct>0&&p.age>RZ.kader.bisAlter);
-  const weg=l.filter(p=>!p.zwP&&p.age>RZ.kader.bisAlter);weg.forEach(zweiteWeg);S.zw=l.filter(p=>!ende.includes(p)&&!weg.includes(p));zurueck.forEach(p=>{zweiteHoch(p);txt.push(`${p.n} ist zu alt für die U23 und kehrt in den Profikader zurück.`);});
+  const ende=l.filter(p=>p.zwP&&--p.ct<=0);ende.forEach(zweiteProfiFrei); /* vereinslos wie jeder Profi, statt aus dem Spiel zu verschwinden (Prüfung KR4) */if(ende.length)txt.push(`Vertrag ausgelaufen: ${ende.map(p=>p.n).join(', ')} ${ende.length>1?'verlassen':'verlässt'} den Verein.`);
+  const zurueck=l.filter(p=>p.zwP&&p.ct>0&&(p.age>RZ.kader.bisAlter||p.ct===1)); /* auch im letzten Vertragsjahr (Prüfung KR4) */
+  const weg=l.filter(p=>!p.zwP&&p.age>RZ.kader.bisAlter);weg.forEach(zweiteWeg);S.zw=l.filter(p=>!ende.includes(p)&&!weg.includes(p));zurueck.forEach(p=>{zweiteHoch(p);txt.push(p.age>RZ.kader.bisAlter?`${p.n} ist zu alt für die U23 und kehrt in den Profikader zurück.`:`${p.n} geht ins letzte Vertragsjahr und kehrt in den Profikader zurück.`);});
   if(weg.length)txt.push(`${weg.map(p=>p.n).join(', ')} ${weg.length>1?'sind':'ist'} zu alt für die U23 und ${weg.length>1?'gehen':'geht'} zu den Amateuren.`);
   if(autoB('zweitekader'))zweiteAutoHoch(S.zw);
   if(txt.length)news(txt.join(' '),neu<alt?'good':neu>alt?'bad':'');}
@@ -136,7 +148,7 @@ function zweiteAuffuellen(){if(!hatZweite()||zweiteSim())return;const K=RZ.kader
 // Verkauf aus der Zweiten ab 18: Ein Profiverein (Ausland, niedrigere Liga) zahlt die Hälfte des Marktwerts, du bleibst am Weiterverkauf beteiligt.
 // Profivereine interessieren sich nur für Spieler ab der Stärke eines Drittliga-Kaderspielers, die übrigen gehen zu den Amateuren (kein Geld).
 const zweitePreis=p=>{const V=RZ.verkauf,v=value(p)*V.faktor;return p.str>=V.abStaerke&&v>=RJ.verkauf.minWert?Math.round(v/RJ.verkauf.runden)*RJ.verkauf.runden:0;};
-function zweiteVerkauf(p){const preis=zweitePreis(p);if(!preis||!istZweite(p))return 0;S.zw=S.zw.filter(x=>x!==p);zweiteWeg(p);money('Zweite: Abgänge',preis);
+function zweiteVerkauf(p){const preis=zweitePreis(p);if(!preis||!istZweite(p)||p.zwP)return 0; /* Profis nicht als Amateure verkaufen (Prüfung KQ6) */S.zw=S.zw.filter(x=>x!==p);zweiteWeg(p);money('Zweite: Abgänge',preis);
   S.jgAb=[...(S.jgAb||[]),{n:p.n,w:value(p),s:S.season}].slice(-RJ.verkauf.merken);
   news(`Verkauf aus der Zweiten: ${p.n} (${p.pos}, ${p.age}) wechselt für ${fmt(preis)}. Bei einem Weiterverkauf bist du mit ${Math.round(RJ.verkauf.anteil*100)} % beteiligt.`,'tr');return preis;}
 
@@ -149,7 +161,7 @@ function zweiteKarte(){if(!hatZweite())return`<div class="card"><h2>Zweite Manns
       <p class="dim">Steigt sie in die Regionalliga ab, bleiben die Spieler bis ${RZ.kader.bisAlter} Jahre als Amateurkader, mit Budget wie bei jeder Zweiten.</p></div>`;}
   const t=myT(),l=zweiteKader().slice().sort((a,b)=>b.str-a.str),L=zweiteL(),st=zweiteStaerke(),dk=zweiteDeckel(),stufe=zweiteStufe(),E=S.zwErg&&S.zwErg.v===S.my?S.zwErg:null;
   const zeile=p=>`<tr class="click" onclick="openP(${p.id})"><td>${esc(p.n)}${p.zwJ?' <span class="dim" title="aus deiner Jugend">(J)</span>':''}</td><td><span class="pos ${p.pos}">${p.fp||p.pos}</span></td><td class="num">${p.age}</td><td class="num">${Math.round(p.str)}</td><td>${sterneHtml(p)}</td>
-    <td><button onclick="event.stopPropagation();zweiteAufruecken(${p.id})"${lzAus('zweitekader')}>Aufrücken</button></td><td class="num">${zweitePreis(p)?fmt(zweitePreis(p)):'<span class="dim">–</span>'}</td></tr>`;
+    <td><button onclick="event.stopPropagation();zweiteAufruecken(${p.id})"${lzAus('zweitekader')}>Aufrücken</button></td><td class="num">${!p.zwP&&zweitePreis(p)?fmt(zweitePreis(p)):'<span class="dim">–</span>'}</td></tr>`;
   return`<div class="card"><h2>Zweite Mannschaft</h2><p><b>${esc(zweiteLigaName())}</b>${E?` · letzte Saison Platz ${E.platz} (${esc(E.name)})`:''} · ${l.length} Spieler</p><p class="dim">Spieler bis ${RZ.kader.bisAlter} Jahre, keine eigenen Spiele im Spiel: Am Saisonende zählt ihre Stärke über die Saison.</p>
     <div class="pk-teile wahlreihe" role="group" aria-label="Teil der Zweiten">${[['budget','Budget'],['staerke','Stärke'],['kader',`Kader (${l.length})`]].map(([k,n])=>`<button type="button" aria-pressed="${ZW_TEIL.t===k}" data-f="zw-${k}" onclick="zwTeil('${k}')">${n}</button>`).join('')}</div>
     ${ZW_TEIL.t==='staerke'?`<div class="rgs">${rgAnzeige({label:'Stärke der Zweiten',sub:`Schnitt der besten ${RP.niveauSpieler}. Ligaschnitt ${L.schnitt}, gewertet wird höchstens bis zum Deckel`,min:40,max:80,wert:Math.round(st*10)/10,dez:1,marker:[{v:Math.round(dk*10)/10,t:'Deckel'},{v:Math.round(teamLevel(S.my)),t:'Profis'}]})}</div>
@@ -167,6 +179,6 @@ function openZ(p){const A=RZ.aufruecken,eig=eigenschaften(p).filter(k=>RP.eigens
   <div class="card rgs">${rgAnzeige({label:'Stärke',sub:'1–99, Schraffur: Talent',min:1,max:99,wert:Math.round(p.str),talent:talentBand(p),marker:[{v:teamLevel(S.my),t:'Ø Profis '+Math.round(teamLevel(S.my))}]})}</div>
   <div class="grid"><div class="card"><h3>Profil</h3><p><b>Eigenschaften:</b> ${eig.length?eig.map(k=>`<span title="${esc(RPe[k].text||'')}">${esc(RPe[k].name)}</span>`).join(', '):'nichts Auffälliges'}</p>
     <p class="dim">${p.zwJ?'Aus deiner Jugend. ':''}${zweiteKader().slice().sort((a,b)=>b.str-a.str).indexOf(p)<RZ.kader.stamm?'Spielt regelmäßig in der Zweiten.':'Kommt in der Zweiten selten zum Einsatz.'}</p></div>
-  <div class="card"><h3>Aufrücken</h3><p>Profivertrag über ${A.vertrag} Jahre, Gehalt ${fmt(Math.round(salaryFor(p.str)*A.gehalt/1000)*1000)} pro Jahr.</p><button class="go" onclick="zweiteAufruecken(${p.id})"${lzAus('zweitekader')}>In den Profikader holen</button>${lzHinweis('zweitekader')}
-    ${p.age>=RZ.kader.bisAlter?`<p class="dim">Er wird im Sommer ${RZ.kader.bisAlter+1} und verlässt dann die Zweite.</p>`:''}</div>
-  <div class="card"><h3>Verkaufen</h3>${p.age<RZ.verkauf.ab?`<p class="dim">Verkaufen geht ab ${RZ.verkauf.ab} Jahren.</p>`:preis?`<p>Ein Profiverein zahlt ${fmt(preis)}. Bei einem späteren Weiterverkauf bist du mit ${Math.round(RJ.verkauf.anteil*100)} % beteiligt.</p><button onclick="zweiteVerkaufen(${p.id})"${lzAus('zweitekader')}>Verkaufen</button>`:`<p class="dim">Kein Profiverein zahlt für ihn${p.str<RZ.verkauf.abStaerke?` (Profivereine interessieren sich ab Stärke ${RZ.verkauf.abStaerke})`:''}.</p>`}</div></div>`);}
+  <div class="card"><h3>Aufrücken</h3><p>${p.zwP?`Er hat schon einen Profivertrag (noch ${nWort(p.ct,'Jahr','Jahre')}, ${fmt(p.sal)} pro Jahr) und behält ihn.`:`Profivertrag über ${A.vertrag} Jahre, Gehalt ${fmt(Math.round(salaryFor(p.str)*A.gehalt/1000)*1000)} pro Jahr.`}</p><button class="go" onclick="zweiteAufruecken(${p.id})"${lzAus('zweitekader')}>In den Profikader holen</button>${lzHinweis('zweitekader')}
+    ${p.zwP?(p.ct<=1?`<p class="dim">Sein Vertrag läuft im Sommer aus, dann ist er vereinslos.</p>`:p.ct===2||p.age>=RZ.kader.bisAlter?`<p class="dim">Im Sommer kehrt er in den Profikader zurück${p.ct===2?', dann beginnt sein letztes Vertragsjahr':''}.</p>`:''):p.age>=RZ.kader.bisAlter?`<p class="dim">Er wird im Sommer ${RZ.kader.bisAlter+1} und verlässt dann die Zweite.</p>`:''}</div>
+  <div class="card"><h3>Verkaufen</h3>${p.zwP?`<p class="dim">Er gehört zu deinen Profis. Verkaufen kannst du ihn wie alle Profis auf dem Transfermarkt, wenn er wieder im Profikader ist.</p>`:p.age<RZ.verkauf.ab?`<p class="dim">Verkaufen geht ab ${RZ.verkauf.ab} Jahren.</p>`:preis?`<p>Ein Profiverein zahlt ${fmt(preis)}. Bei einem späteren Weiterverkauf bist du mit ${Math.round(RJ.verkauf.anteil*100)} % beteiligt.</p><button onclick="zweiteVerkaufen(${p.id})"${lzAus('zweitekader')}>Verkaufen</button>`:`<p class="dim">Kein Profiverein zahlt für ihn${p.str<RZ.verkauf.abStaerke?` (Profivereine interessieren sich ab Stärke ${RZ.verkauf.abStaerke})`:''}.</p>`}</div></div>`);}

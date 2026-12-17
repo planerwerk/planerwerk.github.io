@@ -39,8 +39,8 @@ function finanzenMonat(d,ohneZahlungen){const t=myT();let M=S.finM||{s:S.season,
     const warn=bald<R0?` Achtung: Voraussichtlich fällt der Kontostand in den nächsten drei Monaten unter den Kreditrahmen (${fmt(R0)}). Dann droht die Pleite.`:'';
     news(`Monatsbericht ${monatName(M.mo)}: Einnahmen ${fmt(ein)}, Ausgaben ${fmt(-aus)}, Bilanz ${ein+aus<0?'▼':'▲'} ${fmt(ein+aus)}.${k?` Kredit ${k>0?'aufgenommen':'getilgt'}: ${fmt(Math.abs(k))}.`:''}${inv?` Einlage des Investors: ${fmt(inv)}.`:''} Kontostand ${fmt(t.cash)}, Prognose zum Saisonende ${fmt(prog)}.${warn}`,warn||ein+aus<0?'bad':'');}
   S.finM={s:S.season,mo,fin:Object.assign({},fin),cash:t.cash,k:kreditNetto()};if(!ohneZahlungen){monatsRaten();instandhaltung();}} // Instandhaltung der Bauten (K26 §5.1)
-// Saisonwechsel (saison.js newSeasonLauf, nach S.fin={}): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
-function finanzenSaisonstart(){S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash,k:0};monatsRaten();instandhaltung();if(typeof privatMonat==='function')privatMonat();} /* Juli-Gehalt: taeglich ruft finanzenTag am 1. Juli nicht auf (Prüfung IB1, JS2) */
+// Saisonwechsel (saison.js newSeasonLauf, S.fin enthält nur noch das am 1. Juli Gebuchte): Stand für den Juli, dann Tilgung, Raten und Instandhaltung des 1. Juli in der neuen Saison
+function finanzenSaisonstart(){S.finV=[];S.finM={s:S.season,mo:'07',fin:{},cash:myT().cash-Object.values(S.fin||{}).reduce((a,b)=>a+b,0),k:0}; /* Monate der Saison neu (KO4); Stand ohne das am 1. Juli Gebuchte, das im Juli-Bericht steht (KO1) */monatsRaten();instandhaltung();if(typeof privatMonat==='function')privatMonat();} /* Juli-Gehalt: taeglich ruft finanzenTag am 1. Juli nicht auf (Prüfung IB1, JS2) */
 // Insolvenz (K23 §5.4): an zwei Monatsersten nacheinander unter dem negativen Kreditrahmen. Punktabzug, Vertrauen, Schuldenschnitt, höchstens einmal je Saison.
 function insolvenzPruefen(){const t=myT(),L=lzpS(),I=RFP.insolvenz;if(L.unter!=null){t.fu=L.unter;delete L.unter;} /* alter Spielstand: Zähler einmal übernehmen (Prüfung EV1) */if(t.cash+tvHeute(t)<-kreditRahmen(t))t.fu=(t.fu||0)+1;else t.fu=0; /* Zähler am Verein wie bei den Computer-Vereinen, überlebt einen Jobwechsel (Prüfung EU2, vorher S.lzp.unter) */
   if((t.fu||0)<I.monate||L.ins===S.season||t.fins===S.season||S.phase!=='play')return; /* t.fins: Sperre am Verein, überlebt einen Jobwechsel (Prüfung ET1) */
@@ -139,7 +139,7 @@ function kiLiquiditaet(t,tab){const n=(S.fx[t.lg]||[]).length||34,r=(tab&&tab[t.
 // Ohne Gespräch und ohne Zufall. Gilt nicht für deinen Verein, der hat seine eigene Prüfung (lizenzPruefung).
 function kiLizenzPruefen(nachweis){const tab={},me=S.teams[S.my];LIGEN.forEach(lg=>tab[lg]=table(lg));
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const neg=kiLiquiditaet(t,tab)<0;if(!nachweis){t.lzA=neg?S.season:null;return;}
-    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${mitVerein('Nom',t.name)} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
+    const auflage=t.lzA===S.season;t.lzA=null; /* am 31. Mai erledigt, bestanden oder nicht (Prüfung KP1) */if(auflage&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${mitVerein('Nom',t.name)} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
 // Gesperrt in dieser Saison: kein Kauf, keine Leihe, keine Angebote für deine Spieler, kein Mitbieter (computer.js kiMarkt, ablauf.js market, transfers.js konkurrenzKauf)
 const kiTransferSperre=t=>!!t&&t.id!==S.my&&t.lzSperre!=null&&t.lzSperre>=S.season; // schon ab dem 31. Mai (Prüfung DF2), sonst kamen im Juni noch Angebote
 
@@ -172,7 +172,9 @@ function monatsRaten(){const t=myT();kreditAltUebernehmen();let tilg=0;S.kredite
   if(tilg){S.loan=Math.max(0,(S.loan||0)-tilg);t.cash-=tilg;kreditFluss(-tilg);}
   (S.raten||[]).forEach(r=>{const x=Math.min(r.rest,r.rate);r.rest-=x;money('Transfers: Raten',-x);});S.raten=(S.raten||[]).filter(r=>r.rest>0);}
 // Vereinswechsel (saison.js takeJob): Kredite, Raten, Verzicht, Monatsberichte, Lizenzprüfung, Schnitt und Mäzen gehören dem alten Verein (wie bisher S.loan)
-function finanzenJobwechsel(){const a=myT();if(a&&S.lzp&&S.lzp.sperre!=null&&S.lzp.sperre>=S.season)a.lzSperre=Math.max(a.lzSperre||0,S.lzp.sperre); /* Transfersperre bleibt beim alten Verein (Prüfung KN5) */S.kredite=[];S.raten=[];S.boni=[];S.boniEin=[];S.verzicht=null; /* Boni aus Ablösen (K19i) gehören dem alten Verein */S.finK=null;S.finM=null;S.finV=[];S.finSchnitt=null;S.lzp=null;S.maezen=null;}
+// Vor dem Nachweistag (31. Mai) dieser Saison? Nach Datum, nicht nach Phase: Das Saisonende verschiebt sich mit den Wochen um bis zu drei Tage (Prüfung KQ1).
+function lizenzVorNachweis(){const o=k=>((+k.slice(0,2))+5)%12*100+(+k.slice(3));return o(mmtt(S.tag))<o(RFP.nachweisTag);}
+function finanzenJobwechsel(){const a=myT();if(a&&S.lzp&&S.lzp.s===S.season&&S.lzp.fehlt>0&&!S.lzp.geprueft&&lizenzVorNachweis())a.lzA=S.season; /* offene Auflage: der alte Verein muss am 31. Mai nachweisen (Prüfung KO2) */if(a&&S.lzp&&S.lzp.sperre!=null&&S.lzp.sperre>=S.season)a.lzSperre=Math.max(a.lzSperre||0,S.lzp.sperre); /* Transfersperre bleibt beim alten Verein (Prüfung KN5) */S.kredite=[];S.raten=[];S.boni=[];S.boniEin=[];S.verzicht=null; /* Boni aus Ablösen (K19i) gehören dem alten Verein */S.finK=null;S.finM=null;S.finV=[];S.finSchnitt=null;S.lzp=null;S.maezen=null;}
 // Feste Zahlungen der nächsten m Monate (Tilgung und Raten), für die Prognose
 function festeZahlungen(m){let s=0;(S.kredite||[]).forEach(k=>s+=Math.min(k.rest,k.rate*m));(S.raten||[]).forEach(r=>s+=Math.min(r.rest,r.rate*m));return s;}
 // Ablöse in Raten (Kauf, aktionen.js offer): Hälfte sofort, Rest mit Aufschlag in Monatsraten. Der Verkäufer bekommt alles sofort.

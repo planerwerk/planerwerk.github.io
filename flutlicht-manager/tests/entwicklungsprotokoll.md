@@ -424,6 +424,35 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KT (17.12.):** Meister und Pokalsieger mit Artikel und richtiger Verbform („Würzburger Kickers gewinnen den DFB-Pokal“). Die Prüfung von cd536a1 ergab nichts. Grün: `wettbewerbe`, `statistik`, `texte`.
+  - **Prüfung KS: letzte Lücken bei abgestellten Profis (17.12.):**
+    - In die Zweite nur mit mehr als einem Jahr Vertrag. Die Karte sagt, wann der Profi zurückkommt.
+    - Neue Vereinslose und spätere Aufrücker aus der Zweiten starten mit frischen Saisonwerten.
+    - Grün: `zweite` (33), `leihe`, `jobwechsel`, `jugend`, `vertraege`. Gegenprobe auf ba60ad5 rot.
+  - **Prüfung KR: Nachprüfung der abgestellten Profis (17.12.):**
+    - Die Leih-Sperre steht jetzt in der Leihsuche (sie war im Sternkauf gelandet).
+    - Die Ligaklausel kürzt abgestellten Profis nicht mehr das Gehalt.
+    - Abgestellte Profis kommen zu Beginn ihres letzten Vertragsjahres zurück, damit du verlängern kannst. Läuft der Vertrag aus, werden sie vereinslos statt zu verschwinden.
+    - Kleinigkeiten: Automatik ohne Leihspieler, Saisonwerte, Eigenschaften bleiben bekannt, kein Verkaufswert.
+    - Grün: `zweite` (33), `leihe`, `vertraege`, `jugend`, `transfers`. Gegenprobe auf 034b37f rot. Fuzz-Lauf mit vier Vereinen bis 2031 und Spielerproben: keine Fehler.
+  - **Prüfung KQ: Spieler an genau einem Ort (17.12.):**
+    - Abgestellte Profis in der Zweiten verschwinden nicht mehr, wenn die Zweite absteigt. Sie bekommen beim Aufstieg keinen fremden Vertrag und lassen sich nicht als Amateure verkaufen.
+    - Endet ihr Vertrag oder werden sie zu alt, kommen sie vorher zurück. „Voll“ wird vor allem anderen geprüft. Tribüne und feste Bank fallen weg.
+    - Lizenzauflage beim Jobwechsel nach Datum statt Phase. Keine Leihen an die eigene Zweite.
+    - Neue Probe im Spiel: jeder Spieler an genau einem Ort, PIX stimmt. Drei Vereine über zwei Saisons ohne Befund.
+    - Grün: `zweite` (32), `jobwechsel` (11), `leihe`, `jugend`, `finanzen`, `sommer`, `transfers`, `transfers-plausibel`, dazu 33 weitere Tests. Gegenprobe auf 81d8c96: alle neuen Prüfungen rot.
+  - **Prüfung KP: Saisonwechsel (17.12.):**
+    - Eine Lizenzauflage ist nach dem 31. Mai erledigt und wandert bei einem Jobwechsel im Juni nicht mehr mit (Fehler aus KO2).
+    - Kampagnen heben die Anhänger nicht über 1,4 je Platz. Ein Rückkehrer ist nicht mehr still unverkäuflich.
+    - Spielstand über vier Saisons gemessen: 1,9 Mio → 3,2 Mio Zeichen, ab der dritten Saison fast kein Zuwachs.
+    - Grün: `jobwechsel` (10), `marketing` (12), `finanzen`, `taktik`, `transfers`, `leihe`, `abwerben`. Gegenprobe auf 2af3078: beide neuen Prüfungen rot.
+    - Alte Spielstände (485d100, 63c8fff) laden ohne Fehler. Fuzz-Lauf mit vier Vereinen bis 2032: keine Fehler.
+  - **Prüfung KO: Geld an den Büchern vorbei (17.12.):**
+    - Was am 1. Juli bucht (Kaufoption, Ausbildungsentschädigung, Weiterverkauf), steht jetzt in der neuen Saison, statt zu verschwinden. Die Monatsliste der Finanzen beginnt jede Saison neu.
+    - Offene Lizenzauflagen wandern beim Jobwechsel richtig mit.
+    - Neues Werkzeug `kasse.pl`: Kasse gegen Buchungen nach jedem Schritt. Drei Vereine über 1,3 Saisons: keine Abweichung.
+    - Grün: `finanzen` (neu: Saisonwechsel), `jobwechsel` (neu: Lizenzauflage), `leihe`, `jugend`, `zweite`, `sommer`, `vertraege`, `transfers`, Seitentests `seed` und `speichern`. Rot nur der bekannte Fehlalarm (karriere „Nebenquest“).
+    - Gegenprobe auf c9d3011: beide neuen Prüfungen rot. Probe im Spiel: die Kaufoption steht jetzt in der neuen Saison.
   - **Prüfung KN: Jobwechsel (16.12.):**
     - Beim Vereinswechsel bleibt beim alten Verein, was ihm gehört: Profis aus der Zweiten gehen zurück statt zu verschwinden, die Transfersperre bleibt dort. Weiterverkaufsanteile der Jugend und offene Presse-Aussagen verfallen.
     - Leihen an den neuen Verein werden zu normalen Leihen: keine stille Kaufoption, volles Gehalt.

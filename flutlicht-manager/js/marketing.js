@@ -57,7 +57,7 @@ const fanarbeitFaktor=()=>mkAktiv('fanarbeit')?RMK.kampagnen.fanarbeit.pfiffe:1;
 const fanarbeitVergehen=()=>mkAktiv('fanarbeit')?RMK.kampagnen.fanarbeit.vergehen:1;
 // Saisonende (saison.js seasonEndLauf): Titel heben den Werbewert. Saisonwechsel (newSeasonLauf, vor S.season++): Fans-Bonus der Kampagnen
 function marketingSaisonende(sm){const M=mkS(),W=RMK.werbewert;const titel=[sm.champ,sm.champ2,sm.champ3,sm.cup].includes(S.my)||[...sm.up,...sm.up3,...sm.up4].includes(S.my);if(titel)M.ww=clamp(Math.round(M.ww+W.titel),0,100);}
-function marketingNeueSaison(){const M=S.mk,t=myT();if(!M||M.s!==S.season||!M.fans)return;t.fans=Math.round(t.fans*(1+M.fans));news(`Die Kampagnen der Saison bringen ${Math.round(M.fans*100)} % mehr Anhänger.`,'good');}
+function marketingNeueSaison(){const M=S.mk,t=myT();if(!M||M.s!==S.season||!M.fans)return;t.fans=Math.round(Math.min(t.fans*(1+M.fans),Math.max(t.fans,kapOhneBau(t)*RS.fans.maxJePlatz))); /* Deckel wie im Saisonwechsel (Prüfung KP4) */news(`Die Kampagnen der Saison bringen ${Math.round(M.fans*100)} % mehr Anhänger.`,'good');}
 // Vereinswechsel (saison.js takeJob): Trikot, Kampagnen und Werbewert gehören dem alten Verein, beim neuen beginnt alles mit seinem Ansehen
 function marketingJobwechsel(){S.mk=null;}
 // Die Karte stand bis K35c W5c13 im Stadion; seitdem zeigt der Bildschirm Sponsoren (V.sponsoren in js/ansichten.js) Werbewert, Trikot, Shop und Kampagnen.
