@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 64, 17.12.2026 (Claude): Gesamtlauf Node nach den Läufen 52 bis 63
+
+- **Umfang:** alle 55 Node-Suiten in `tests/` (je 3 parallel), ohne Browser-Tests, `akzeptanz`, `kalibrierung` (eigener Lauf in 59), Sweeps, `schwierigkeit-langlauf` (Lauf 59), `finanzmodell`, `gesichter-bild`.
+- **Ergebnis:** 55 von 55 grün. Die Suiten luden den Stand während der Läufe 61 bis 63, die späteren also mit Besuch und Fest.
+- **Installer:** Bau auf GitHub für 4068bde, 66a2a5e und 1216c9d grün.
+
+---
+
 ## Lauf 63, 17.12.2026 (Claude): Zuhause „Fest“ (N185)
 
 - **Neu:** Einmal je Saison in einer Pause (Sommer, Urlaub oder zehn Tage ohne Spiel, wie beim Urlaub) „🎉 Fest“: Die Mannschaft feiert bei dir. Ort nach Wohnung (Kneipe um die Ecke, Garten, Pool der Villa, im Winter Weihnachtsfeier), 4 bis 9 Tsd € vom Privatkonto, Zusammenhalt +2 (`RKR.privat.zuhause.fest`), Konfetti in Vereinsfarbe, der Kapitän hält eine Rede.
