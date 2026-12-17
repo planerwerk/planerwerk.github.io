@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 57, 17.12.2026: popolupo Prüfungen KO bis KT zusammengeführt (Claude)
+
+- **Stand:** `mitarbeit/popolupo-alpha` dbb38a1 (6 Commits: Buchungen vom 1. Juli, Lizenzauflage, abgestellte Profis in der Zweiten, Leih-Sperre, Meister im Plural), Merge 452f80b ohne Konflikt.
+- **Ergebnis Node:** `code`, `zweite`, `leihe`, `finanzen`, `jobwechsel`, `lizenz`, `jugend`, `ansichten-rauch`, `transfers`, `statistik`, `spielstand`, `welt`, `marketing`, `vertraege`, `live`, `karten` grün.
+- **Ergebnis Browser:** `ui-bedienung`, `ui-spielerfenster` ohne Problem.
+
+---
+
 ## Lauf 56, 17.12.2026: Zuhause lebendiger (Claude, Test 7 N185)
 
 - **Stand:** a2a4953 bis zum Commit dieses Eintrags.
