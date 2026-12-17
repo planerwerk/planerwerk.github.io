@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 55, 17.12.2026: Stärke als farbiges Schild in der Aufstellung (Claude, K35l W5l3)
+
+- **Stand:** b7f9e6a bis zum Commit dieses Eintrags.
+- **Ergebnis:** `code`, `ansichten-rauch` grün; Browser `ui-layout` (4 Fenstergrößen), `ui-axe` (Kontrast der Schilder), `ui-bedienung` ohne Problem.
+- **Beobachtung:** Bei Freiburg (Seed 4242) sind alle elf Schilder gelb (Stärke 72 bis 79); grün gibt es erst ab 80. Der Ring für die fremde Position war auf Gelb kaum zu sehen und hat jetzt einen weißen Abstand.
+
+---
+
 ## Lauf 54, 17.12.2026: Gesicht in der Spielerverhandlung (Claude, K35l W5l4)
 
 - **Stand:** 0599397 bis zum Commit dieses Eintrags.

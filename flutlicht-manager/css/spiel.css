@@ -1585,3 +1585,13 @@ h3.vt-mit>.gs,h3.vt-mit>img{margin:-8px 0;flex:none}
 .vt-sagt{display:flex;align-items:center;gap:8px;font-style:normal}
 .vt-blase{background:#fff;border:2px solid var(--kante);border-radius:12px;padding:4px 10px;color:var(--chalk)}
 .msg .vt-sagt{margin-top:-2px}
+
+/* Stärke als Schild, nicht wie eine Rückennummer (K35l W5l3, Test 8 N199) */
+.tok b.st{border-radius:8px;width:38px;height:28px;border:2px solid rgba(0,0,0,.25)}
+b.st.st-hoch{background:#2e9e57;color:#fff}
+b.st.st-mittel{background:#ffe27a;color:#2b2410}
+b.st.st-tief{background:#d5dbe3;color:#23314a}
+.as-liste b.st{border-radius:6px;padding:0 3px;min-width:24px;text-align:center;font-size:13px;line-height:20px}
+.tok.fit-gelb b.st{box-shadow:0 0 0 2px #fff,0 0 0 5px #e8890c}.tok.fit-rot b.st{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--bad)} /* Ring mit weißem Abstand, sichtbar auch auf gelbem Schild */
+.pitch-legende{position:absolute;left:8px;top:6px;font-size:11px;color:#cfe3d6;display:inline-flex;gap:4px;align-items:center}
+.pitch-legende .erkl-i{color:#cfe3d6}
