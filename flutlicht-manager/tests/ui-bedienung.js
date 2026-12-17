@@ -50,12 +50,22 @@ if(!(await pg.$('#kick')))note('Kein Spiel erreicht (80 Tage)');else{
   await pg.evaluate(()=>{LIVE.G.Ss[LIVE.s].tac='B';LIVE.tab='taktik';liveRender();});
   for(let i=0;i<3;i++)await pg.click('.lv-taktik button:text-is("Offensiv")');
   const pl=await pg.evaluate(()=>LIVE.G.plan[LIVE.s].filter(x=>x.art==='tac').length);if(pl!==1)note(`Live: dreimal Offensiv plant ${pl} Umstellungen statt einer`);
+  // Zuruf am Spielfeld (K35l W5l2): im Reiter Spiel unter dem Zeitstrahl, wirkt und zeigt sich als aktiv
+  await pg.evaluate(()=>{LIVE.ereignis=null;LIVE.tab='spiel';liveRender();});const r0=await pg.evaluate(()=>LIVE.G.rufe[LIVE.s].length);
+  const fr=await pg.$('.lv-feldrufe button[onclick^="liveZuruf"]:not([disabled])');if(!fr)note('Live: keine Zurufe am Spielfeld im Reiter Spiel');
+  else{await fr.click();if(await pg.evaluate(()=>LIVE.G.rufe[LIVE.s].length)!==r0+1)note('Live: Zuruf am Spielfeld wirkt nicht');else if(!(await pg.$('.lv-feldrufe button.on')))note('Live: Zuruf am Spielfeld nicht als aktiv markiert');}
   // im Reiter Wechsel bis zur Halbzeit
   await pg.evaluate(()=>{while(LIVE.G.m<44)LIVE.G.minute();LIVE.ereignis=null;LIVE.tab='elf';liveRender();});
   for(let i=0;i<12&&!(await pg.evaluate(()=>LIVE.hz));i++)await pg.evaluate(()=>liveTick());
   const hz=await pg.evaluate(()=>({tab:LIVE.tab,kabine:!!document.querySelector('.lv-hz')}));
   if(hz.tab!=='spiel'||!hz.kabine)note(`Live: Halbzeit aus dem Reiter Wechsel zeigt keine Kabine (Reiter ${hz.tab})`);
   const ansp=await pg.$('.lv-ansp-k:not([disabled])');if(!ansp)note('Live: in der Halbzeit keine Ansprache möglich');else{await ansp.click();if(!(await pg.evaluate(()=>!!LIVE.ansprache)))note('Live: Ansprache wirkt nicht');}
+  // Halbzeit prägnant (K35l W5l2): Stand im Titel, Wechsel in der Kabine mit Rückfrage, Wege zu allen Wechseln und zur Taktik
+  if(!(await pg.$('.lv-hz .lv-hz-stand')))note('Live: Halbzeit ohne Spielstand im Titel');
+  if(!(await pg.$('.lv-hz-wechsel button[onclick="liveTab(\'elf\')"]'))||!(await pg.$('.lv-hz-wechsel button[onclick="liveTab(\'taktik\')"]')))note('Live: Halbzeit ohne Weg zu Wechseln und Taktik');
+  const hzv=await pg.$('.lv-hz-wechsel button[onclick^="liveHzWechseln"]');
+  if(hzv){const k0=await pg.evaluate(()=>LIVE.G.wz[LIVE.s]);await hzv.click();if(await pg.evaluate(()=>LIVE.G.wz[LIVE.s])!==k0)note('Live: Wechsel in der Kabine ohne Rückfrage');
+    if(!(await pg.$('.lv-hz .lv-sicher #lv-ja')))note('Live: Wechsel in der Kabine ohne „Sicher?“');else{await pg.click('#lv-ja');if(await pg.evaluate(()=>LIVE.G.wz[LIVE.s])!==k0+1)note('Live: Wechsel in der Kabine wirkt nicht');}}
   // Wechsel nur nach Rückfrage
   await pg.click('#lv-tab-elf');const w0=await pg.evaluate(()=>LIVE.G.wz[LIVE.s]);
   await (await pg.$$('.lv-wechsel2 > div:first-child button.lv-sp2:not([disabled])'))[5].click();await (await pg.$$('.lv-wechsel2 > div:last-child button.lv-sp2:not([disabled])'))[0].click();
@@ -64,7 +74,7 @@ if(!(await pg.$('#kick')))note('Kein Spiel erreicht (80 Tage)');else{
   // bis zum Abpfiff
   await pg.click('#lv-tab-spiel');await pg.evaluate(()=>liveSpulen('ende'));await pg.waitForTimeout(300);
   for(let i=0;i<6&&(await pg.$('#ov .lv, #lv-inhalt'));i++){const w=await pg.$('#lv-weiter, #ov button.go:text-matches("Weiter|Zum Büro|Schließen")');if(!w)break;await w.click();await pg.waitForTimeout(100);}
-  if(await pg.evaluate(()=>!!LIVE))note('Live: nach dem Abpfiff hängt das Spiel');log.push(`Live-Spiel geprüft: Taktik ${pl}×, Halbzeit im Reiter ${hz.tab}, Wechsel mit Rückfrage`);}
+  if(await pg.evaluate(()=>!!LIVE))note('Live: nach dem Abpfiff hängt das Spiel');log.push(`Live-Spiel geprüft: Taktik ${pl}×, Halbzeit im Reiter ${hz.tab}, Zuruf am Spielfeld, Wechsel in der Kabine ${hzv?'mit Rückfrage':'ohne Vorschlag (niemand platt)'}, Wechsel mit Rückfrage`);}
 // 5b. „◀ Büro“ bei offenem Fenster (Test 8 N197): Klick auf den abgedunkelten Knopf schließt das Fenster und führt ins Büro
 ort='Büro durch ein Fenster';await ruhe();await pg.evaluate(()=>{tab('kader');gespraechDialog(squad(S.my)[3].id);});
 const bz=await pg.evaluate(()=>{const z=document.querySelector('.akopf .zurueck').getBoundingClientRect();return[z.x+z.width/2,z.y+z.height/2];});await pg.mouse.click(bz[0],bz[1]);

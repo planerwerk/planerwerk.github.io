@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 53, 17.12.2026: Zurufe und Halbzeit am Spielfeld (Claude, K35l W5l2)
+
+- **Stand:** 96d605e bis zum Commit dieses Eintrags.
+- **Ergebnis Node:** `code`, `ansichten-rauch`, `live`, `spielstand`, `transfers` grün.
+- **Ergebnis Browser (einzeln):** `ui-bedienung` (neu: Zuruf am Spielfeld wirkt und ist markiert, Halbzeit mit Stand im Titel, Wege zu Wechseln und Taktik, Kabinen-Wechsel nur mit „Sicher?“), `ui-live-reiter`, `ui-layout` (Halbzeit ohne Rollen auch bei 1280 × 720), `ui-mehrfach`, `ui-texte`, `live-neuladen` ohne Problem. Probe 1280 × 720: Kabine mit Vorschlag „Osterhage für Yamamoto“, Fenster rollt nicht.
+- **Fund T53.1 (Test, behoben):** `live` war schon auf 96d605e rot (Prüfung JQ1: `window.scrollTo is not a function`); in Lauf 52 nicht mitgelaufen. Die Node-Hülle (tests/sim.js) hat jetzt `scrollTo`.
+
+---
+
 ## Lauf 52, 16.12.2026: Lieferung popolupo (Test 8: W5l10, W5l5 bis W5l8, Prüfungen JK bis KN) zusammengeführt (Claude)
 
 - **Stand:** `mitarbeit/popolupo-alpha` c9d3011 (103 Commits seit 373d2ac, schnell vorgespult) plus Testkorrekturen in diesem Commit. popolupo konnte Node und Playwright nicht laufen lassen; hier zum ersten Mal echt gelaufen.
