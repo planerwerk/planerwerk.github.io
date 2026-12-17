@@ -1274,7 +1274,8 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .nq-liste .qs-k small{color:var(--mist)}
 .nq-liste .qs-k>.ba-balken{justify-self:stretch;width:100%} /* Fortschritt sichtbar, vorher 0 px breit (Prüfung IX6) */
 .lz-gehalt{font-size:16px}
-.zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px} /* Zuhause (K35d-karriere §5) */
+.zh-spende{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.zh-abend{margin-top:14px}.zh-abend-wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.zh-abend-wahl small{opacity:.7;font-weight:600}.zh-abend-satz{margin:6px 0 0} /* Zuhause (K35d-karriere §5) */
 /* Halbzeit als Kabinen-Szene (K35d N78, Lauf 37): Bild der Kabine, darüber Co-Trainer und Spieler auf der Bank */
 .lv-kab-raum{position:relative;margin:4px 0 10px}
 .lv-kab-svg{width:100%;height:auto;display:block;border:2px solid var(--kante);border-radius:12px}

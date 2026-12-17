@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 61, 17.12.2026 (Claude): Zuhause „Heute Abend“ (N185)
+
+- **Neu:** In Zuhause steht rechts „🌙 Heute Abend“: einmal je Woche Gegner im Fernsehen (Knopf zum Gegnerbericht), Fan-Stammtisch (Fans ▲), Essen mit dem Präsidenten (250 € vom Privatkonto, Vorstand ▲) oder Couch und Familie (Glaubwürdigkeit ▲). Die Wirkung gilt je Art höchstens einmal im Monat (`RKR.privat.zuhause.abend`, js/zuhause.js `zhAbend`). Der Satz des Abends steht danach in der Sprechblase an der Tür.
+- **Gefunden und behoben:** Ohne letztes Spiel hätte die Zeitung vor der Tür „undefined:undefined“ gezeigt, sobald ein Abend gewählt war. Die Zeitung steht jetzt nur mit Ergebnis.
+- **Probe (Browser, Freiburg, 30.8.):** Vorstand 60 → 61, Privatkonto −250 €; in derselben Woche keine Knöpfe mehr; eine Woche später (neuer Monat) wieder 61 → 62.
+- **Ergebnis:** code, ansichten-rauch (201 Prüfungen), karriere grün; ui-bedienung, ui-texte, ui-layout, ui-axe grün (einzeln).
+
+---
+
 ## Lauf 59, 17.12.2026 (Claude): Testspiele live ab Werk (N184), Auffüllen aus dem Ausland (N205), Zwei-Saisons-Test nach Stammspielerschutz
 
 - **Testspiele live (Test 7 N184 „Es fangen keine Freundschaftsspiele an“).** Kein Fehler im Ablauf: Mit Lernstufen plant der Co-Trainer zwei Testspiele, sie liefen aber im Hintergrund, weil „Eigene Testspiele live ansehen“ aus war. Ein neues Spiel hat den Schalter jetzt an (js/start.js). Ohne Lernstufen vereinbarst du Testspiele selbst (Training › Testspiele).
