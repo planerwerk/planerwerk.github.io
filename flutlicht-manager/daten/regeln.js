@@ -1487,6 +1487,8 @@ const REGELN={
         spende:{betrag:10000,fans:2,ruf:0.5},
         // Heute Abend (N185, 17.12.2026, Claude, vorläufig): einmal je Woche ein Abend zuhause. Die Wirkung (Fans, Vertrauen des Vorstands, Glaubwürdigkeit) gilt je Art höchstens einmal im Monat.
         // Besuch (N185, 17.12.2026, Claude, vorläufig): je Block von tage Tagen mit dieser chance klingelt jemand, nur in Zuhause sichtbar (keine Meldung, kein Halt). Wirkung beim Ja.
+        // Fest (N185, 17.12.2026, Claude, vorläufig): einmal je Saison in einer Pause (wie der Urlaub) lädst du die Mannschaft ein. preis nach Wohnung (Kneipe, Garten, Garten, Villa).
+        fest:{preis:[4000,5000,6000,9000],zh:2},
         besuch:{tage:14,chance:0.6,arten:{kapitaen:{zh:1},kind:{fans:1},reporter:{ruf:0.5}}},
         abend:[{k:'tv',s:'📺',n:'Gegner im Fernsehen'},{k:'stammtisch',s:'🍻',n:'Fan-Stammtisch',fans:1},{k:'praesident',s:'🍷',n:'Essen mit dem Präsidenten',preis:250,vertrauen:1},{k:'couch',s:'🛋️',n:'Couch und Familie',glaub:1}],
         geschichten:{serie:3,fans:-1}, // Villa oder Sportwagen: Geschichte in der Zeitung ab so vielen Ligapleiten in Folge, je einmal je Saison

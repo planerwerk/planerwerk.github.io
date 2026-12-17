@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 63, 17.12.2026 (Claude): Zuhause „Fest“ (N185)
+
+- **Neu:** Einmal je Saison in einer Pause (Sommer, Urlaub oder zehn Tage ohne Spiel, wie beim Urlaub) „🎉 Fest“: Die Mannschaft feiert bei dir. Ort nach Wohnung (Kneipe um die Ecke, Garten, Pool der Villa, im Winter Weihnachtsfeier), 4 bis 9 Tsd € vom Privatkonto, Zusammenhalt +2 (`RKR.privat.zuhause.fest`), Konfetti in Vereinsfarbe, der Kapitän hält eine Rede.
+- **Probe (Browser, Freiburg, 1.7., Haus mit Garten):** Zusammenhalt 50 → 52, Privatkonto 50 → 44 Tsd €, danach „schon gefeiert“; am 30.8. (Spiel in zehn Tagen) keine Karte.
+- **Ergebnis:** code, ansichten-rauch grün; ui-layout, ui-axe, ui-bedienung grün (einzeln).
+
+---
+
 ## Lauf 62, 17.12.2026 (Claude): Zuhause „Besuch“ (N185)
 
 - **Neu:** Je Block von 14 Tagen klingelt mit 60 % jemand (`RKR.privat.zuhause.besuch`, fest aus Spielstand, Verein und Block): der Kapitän („Auf einen Kaffee rein“: Zusammenhalt ▲), das Nachbarskind im Vereinstrikot (Autogramm: Fans ▲) oder ein Reporter vom Lokalblatt (fünf Minuten: Ruf ▲). Nur in Zuhause sichtbar, ohne Meldung und ohne Halt, weil die Post nicht voller werden soll (N204). Der Besucher steht im Bild an der Tür, die Klingel wackelt (ohne Bewegung bei reduzierter Bewegung).
