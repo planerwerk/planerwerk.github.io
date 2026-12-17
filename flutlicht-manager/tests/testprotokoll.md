@@ -52,6 +52,12 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 67, 17.12.2026 (Claude): Wechselmenge, dritter Versuch zurückgenommen
+
+- **Versuch:** ein statt zwei Jugendspieler je Computer-Verein und Sommer. Zugänge der Bundesligisten 28, 24, 48 (statt 28, 20, 37). welt, jugend, transfers-plausibel grün, **kalibrierung gelb**: Punkte des Meisters im Median 68, 64, 72, 69 (Ziel 70 bis 85), Top 3 gegen Letzte 3 64 % (Ziel ab 65 %). Zurückgenommen, Befund in K35l-test8 W5l13.
+
+---
+
 ## Lauf 66, 17.12.2026 (Claude): Gesamtlauf Browser
 
 - **Umfang:** alle `tests/ui-*.js` einzeln nacheinander (ohne ui-zwei-saisons, grün in Lauf 59), dazu live-neuladen, offline, seed. Stand a71e880 (Zuhause mit Heute Abend, Besuch, Fest; Testspiele live ab Werk; Auffüllen aus dem Ausland).
