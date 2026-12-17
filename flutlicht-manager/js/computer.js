@@ -133,7 +133,7 @@ function kiKandidat(t,n,rest,senk,kader,plan){const K=RCV.kauf,min=n.min-senk,al
 // und bekäme dort einen Stammplatz. Sein Verein nimmt das außergewöhnliche Angebot an, auch wenn ihm danach eine Planstelle fehlt (die Ersatzsuche folgt aus dem Bedarf).
 function kiStern(t,P,rest,kader){const J=RCV.sterneJagd;let best=null,bv=-Infinity;
   for(const p of S.pl){if(p.team<0||p.team===t.id||p.wech||p.leihe||p.zwP||p.age>J.alterMax)continue;const sicht=kiSichtStr(t,p);if(sicht<P.niveau-investorNiveau(t)+J.ueberNiveau)continue; /* K18i; der Anspruch des Investors (L4b) erschwert die Sternsuche nicht (Prüfung GU4) */
-    const von=S.teams[p.team];if(!von||!aktiv(von)||!stabMacht(von.id,'transfers')||t.rep-von.rep<J.ansehenPlus||kader.get(von.id).length<=RM.verkaeufer.kaderMin)continue;
+    const von=S.teams[p.team];if(!von||!aktiv(von)||t.zweite===von.id||von.zweite===t.id||!stabMacht(von.id,'transfers')||t.rep-von.rep<J.ansehenPlus||kader.get(von.id).length<=RM.verkaeufer.kaderMin)continue;
     if(bez(t.id,von.id)<RBZ.wirkung.gespraechUnter)continue; // kein Gespräch unter −50 (K17 §7, U12c)
     const G=P.gr[planGruppe(p)],letzter=G.stamm?G.l[G.stamm-1]:null;if(!G.stamm||(letzter&&sicht<=letzter.str))continue;
     const preis=kiSternPreis(p);if(preis>rest)continue;
@@ -159,7 +159,7 @@ function kiWechsel(p,b,preis,art){const av=istAusland(p)?avVon(p.team):null,von=
 // Der Verleiher behält mehr als markt.verkaeufer.kaderMin Spieler. Regel B gilt von selbst: Überhang und Talente liegen über den Planstellen.
 function kiLeihbar(p,P){const L=RCV.leihe;return p.age<=L.alterMax&&!(p.inj>0)&&!p.wech&&!p.leihe&&!p.zwP&&P.alle.length>RM.verkaeufer.kaderMin&&profilWert(P.t,'leihRaenge',L.leihRaenge).includes(P.rang.get(p.id));}
 // Bester Leihspieler für eine Lücke (nur Gründe aus leihe.gruende): passt in die Gruppe, hat die gesuchte Stärke und bekäme beim Leihverein mindestens einen Platz als Herausforderer
-// (er will spielen). Der Verleiher ist ein Verein, dessen Leihen nicht du führst (dein Verein verleiht nie von selbst), und das Kontingent lässt die Leihe zu. Keine Ansehensgrenze.
+// (er will spielen). Der Verleiher ist ein Verein, dessen Leihen nicht du führst (dein Verein verleiht nie von selbst), und das Kontingent lässt die Leihe zu. Keine Ansehensgrenze. Nie zwischen einem Verein und seiner Zweiten (Prüfung KQ7).
 function kiLeihKandidat(t,n,senk,plan,z){if(!n.g||!RCV.leihe.gruende.includes(n.grund))return null;const min=n.min-senk,G=plan(t).gr[n.g],platz=Math.min(G.soll,2*G.stamm);let best=null,bv=-Infinity;
   for(const p of S.pl){if(p.team<0||p.team===t.id||p.leihe||planGruppe(p)!==n.g||p.str<min||(n.statt&&p.str<=n.statt.str))continue;
     const von=S.teams[p.team];if(!von||!aktiv(von)||!stabMacht(von.id,'leihe')||bez(t.id,von.id)<RBZ.wirkung.gespraechUnter)continue; // kein Gespräch unter −50 (K17 §7, U12c)

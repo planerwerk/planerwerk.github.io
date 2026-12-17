@@ -60,8 +60,8 @@ function leiheEnde(){S.pl.forEach(p=>{if(!p.leihe)return;const l=p.leihe,bei=S.t
 // ---------- Profis in die Zweite (K08 §12 Nr. 29) ----------
 // Bis 23 Jahre: Er behält Vertrag und Gehalt, spielt in der Zweiten und sammelt Spielpraxis. Zurück mit „Aufrücken“ (Vertrag bleibt) oder automatisch mit 24.
 function inDieZweite(p){if(!p||p.team!==S.my||p.wech||istLeihe(p))return'Er kann nicht in die Zweite.';if(!hatZweite())return'Dein Verein hat keine zweite Mannschaft.';if(p.age>RLE.zweiteBis)return`Nur Spieler bis ${RLE.zweiteBis} Jahre.`;
-  const sim=zweiteSim();kabineAbgang(p,S.my);S.offers=S.offers.filter(x=>x.pid!==p.id);(S.vs||[]).forEach(v=>{if(v.pid===p.id&&v.stand==='offen')v.stand='hinfaellig';});p.list=0;p.zwP=1;delete p.ls;delete p.um;
-  if(sim){p.team=sim.id;neuzugang(p,sim.id);}else{const l=zweiteKader();if(l.length>=RZ.kader.max)return`Die Zweite ist voll (höchstens ${RZ.kader.max} Spieler).`;S.pl=S.pl.filter(x=>x!==p);p.team=ZWEITE_TEAM;l.push(p);}
+  const sim=zweiteSim();if(!sim&&zweiteKader().length>=RZ.kader.max)return`Die Zweite ist voll (höchstens ${RZ.kader.max} Spieler).`; /* vor allen Folgen (Prüfung KQ5) */kabineAbgang(p,S.my);delete p.trib;delete p.bankF;S.offers=S.offers.filter(x=>x.pid!==p.id);(S.vs||[]).forEach(v=>{if(v.pid===p.id&&v.stand==='offen')v.stand='hinfaellig';});p.list=0;p.zwP=1;delete p.ls;delete p.um;
+  if(sim){p.team=sim.id;neuzugang(p,sim.id);}else{const l=zweiteKader();S.pl=S.pl.filter(x=>x!==p);p.team=ZWEITE_TEAM;l.push(p);}
   PIX.set(p.id,p);rollenBerechnen(S.my);news(`${p.n} spielt vorerst in der Zweiten. Er behält Vertrag und Gehalt.`);return null;}
 
 // ---------- Medizincheck (K19 §5.5) ----------

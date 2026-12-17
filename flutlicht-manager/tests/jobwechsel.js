@@ -41,7 +41,13 @@ const SEED=4711;
 // 3. Lizenzauflage nach dem 31. Mai (Prüfung KP1): Der Nachweis erledigt die Auflage des Computer-Vereins, ein Wechsel im Juni bringt keine alte Auflage mit
 {const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;const A=S.teams.find(t=>t.lg===1),B=S.teams.find(t=>t.lg===1&&t.id!==A.id);
   S.my=A.id;S.mgr='T';F.setTarget();F.stufeAnwenden('normal');B.lzA=S.season;F.kiLizenzPruefen(true);const erledigt=B.lzA==null;
-  B.lzA=S.season;S.phase='sommer';S.fired=1;F.takeJob(B.id);const L=S.lzp||{};
+  B.lzA=S.season;S.phase='sommer';{let d=0;while(ev('mmtt')(d)!=='06-15')d++;S.tag=d;}S.fired=1;F.takeJob(B.id);const L=S.lzp||{};
   pruef(erledigt&&!(L.s===S.season&&L.fehlt>0&&!L.geprueft)&&!S.news.some(x=>/Auflage gemacht/.test(x.t)),'Jobwechsel nach dem 31. Mai: keine erledigte Auflage für dich (Prüfung KP1)',`erledigt ${erledigt}, du ${JSON.stringify(S.lzp)}`);}
+
+// 4. Saison endet vor dem 31. Mai (Wochenverschiebung, Prüfung KQ1): Ein Jobwechsel am 30. Mai übergibt offene Auflagen trotzdem
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;const A=S.teams.find(t=>t.lg===1),B=S.teams.find(t=>t.lg===1&&t.id!==A.id);
+  S.my=A.id;S.mgr='T';F.setTarget();F.stufeAnwenden('normal');let d=0;while(ev('mmtt')(d)!=='05-30')d++;S.tag=d;S.phase='end';
+  S.lzp={s:S.season,fehlt:5e5,geprueft:0};B.lzA=S.season;S.fired=1;F.takeJob(B.id);
+  pruef(A.lzA===S.season&&S.lzp&&S.lzp.s===S.season&&S.lzp.fehlt>0&&!S.lzp.geprueft,'Jobwechsel am 30. Mai nach Saisonende: offene Auflagen wandern trotzdem (Prüfung KQ1)',`alt ${A.lzA}, du ${JSON.stringify(S.lzp)}`);}
 
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

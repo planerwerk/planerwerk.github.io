@@ -5257,4 +5257,42 @@ Messung im Spiel (Hoffenheim, vier Saisons, Länge des Spielstands in Zeichen):
 Dazu:
 - Alte Spielstände von 485d100 und 63c8fff laden im heutigen Code und laufen ohne Fehler über den Saisonwechsel.
 - Fuzz-Lauf mit Leverkusen, Wolfsburg, Fürth und Ingolstadt bis 2032 mit 21 Jobwechseln: keine Fehler.
+## KQ. Prüfung von 81d8c96 (KP) und Spieler, die verloren gehen, doppelt sind oder an zwei Orten stehen (popolupo, Prüf-Agent nur lesend; dazu Probe im Spiel)
+
+Ohne Befund blieben:
+- `PIX`: keine Kopien von Spielerobjekten, `reindex` nach jedem Entfernen.
+- Keine doppelte Mitgliedschaft zwischen Liga, Jugend, Zweiter und Ausland.
+- Aufstellung, Bank, Standards und Kapitän werden bei jeder Verwendung gegen den Kader geprüft.
+- Alle Wege, auf denen ein Spieler geht (Verkauf, Klausel, Tausch, Freigabe, Vertragsende, Karriereende, Ausland, Jobwechsel).
+- Leihen: `leiheEnde` vor Auf- und Abstieg.
+- Ob `neuzugang` den Merker „unverkäuflich“ auf jedem Rückweg löscht (aus KP5).
+
+Probe im Spiel (neu, nach jedem Schritt):
+- Jeder Spieler steht an genau einem Ort, `PIX` zeigt auf dasselbe Objekt.
+- `p.team` ist gültig, keine Leihe an sich selbst, keine fremden Spieler in der Aufstellung.
+- Hoffenheim (dazu mit zwei abgestellten Profis), Würzburger Kickers (mit Jobwechsel) und Schalke, je zwei Saisons: keine Auffälligkeit.
+
+Die Funde betreffen fast alle die abgestellten Profis in der Zweiten (`zwP`). Den Weg in die Zweite und zurück gab es, aber Auf- und Abstieg der Zweiten, Verkauf und Vertragsende kannten sie nicht.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KQ1 | Mittel (zu KP1): Die Saison endet wegen der Wochenverschiebung manchmal schon am 30. Mai. Ein Jobwechsel dann verlor offene Lizenzauflagen, weil die Übergabe an die Phase „Spiel“ gebunden war. | ✅ Übergabe nach Datum, vor dem 31. Mai (`lizenzVorNachweis`). Test in `tests/jobwechsel.js`. |
+| KQ2 | Hoch: Stieg die simulierte Zweite (Hoffenheim II, Stuttgart II) ab, bekamen abgestellte Profis bis 22 einen Amateurvertrag mit einem Jahr und verschwanden am 1. Juli aus dem Spiel. Ältere wurden still vereinslos. | ✅ Vor dem Abstieg kehren alle abgestellten Profis mit Vertrag in den Profikader zurück, mit Meldung. Test in `tests/zweite.js`. |
+| KQ3 | Mittel: In der simulierten Zweiten entschied beim Saisonwechsel deren Computer-Verein über ihren Vertrag, still. Mit 24 kehrten sie nie zurück. | ✅ Endet der Vertrag oder werden sie zu alt, kehren sie vor dem Saisonwechsel zurück. Dann gilt für sie, was für alle deine Spieler gilt. Test in `tests/zweite.js`. |
+| KQ4 | Mittel: Stieg die Amateur-Zweite in die 3. Liga auf, bekamen abgestellte Profis einen neuen Vertrag über drei Jahre zum halben Gehalt beim neuen Verein. | ✅ Sie bleiben deine Spieler, mit ihrem Vertrag. Test in `tests/zweite.js`. |
+| KQ5 | Mittel: „In die Zweite“ bei voller Zweiter änderte den Spieler trotzdem: Abschied in der Kabine, Versprechen hinfällig, Merker `zwP`. | ✅ „Voll“ wird vorher geprüft. Test in `tests/zweite.js`. |
+| KQ6 | Mittel: Abgestellte Profis ließen sich auf der Karte der Zweiten als Amateure verkaufen, zum halben Wert, ohne Weiterverkaufsanteil des früheren Vereins. Die Karte versprach beim Aufrücken einen neuen Vertrag. | ✅ Kein Verkauf, die Karte nennt den bestehenden Vertrag. Test in `tests/zweite.js` (auf 81d8c96: Verkauf für 1,5 Mio €). |
+| KQ7 | Mittel: Aufrücken eines Spielers, den die simulierte Zweite nur geliehen hat. Die Leih-Automatik konnte Spieler an die eigene Zweite verleihen. | ✅ Leihspieler rücken nicht auf (Hinweis). Keine Leihen zwischen einem Verein und seiner Zweiten. |
+| KQ8 | Niedrig: Tribüne und feste Bank blieben über den Weg in die Zweite und zurück gesetzt. | ✅ Fallen weg. Test in `tests/zweite.js`. |
+
+Gegenprobe auf 81d8c96: alle neuen Prüfungen rot.
+
+Messung des Spielstands (zu KP6), Hoffenheim:
+- Die Spielerakten wachsen im ersten Jahr von 680 auf 1.300 Zeichen je Spieler. Dazu kommen Verletzungsverlauf, Saisonzeile, Karriere, Rückfallrisiko und Trainingswerte.
+- Danach wächst kaum noch etwas. Der Verletzungsverlauf ist auf `RMD.verlaufTage` begrenzt.
+- Die Windows-App schreibt in eine Datei, der Browser packt bei Bedarf. Keine Änderung.
+
+Kassenprobe nach KO1 (Werkzeug angepasst: Übertrag am 1. Juli nicht doppelt zählen): drei Vereine, keine Abweichung.
+
+Breite Testreihe auf 81d8c96 (33 Tests): grün bis auf den bekannten Fehlalarm in `kabine` („Konkurrent“). `lizenz`, `code`, `gegnerinfo`, `pruefungen` und `vor-tag-ende` laufen in der Hülle nicht (sie brauchen `fs`), unter Node hier nicht gelaufen.
 

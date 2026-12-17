@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KQ: Spieler an genau einem Ort (17.12.):**
+    - Abgestellte Profis in der Zweiten verschwinden nicht mehr, wenn die Zweite absteigt. Sie bekommen beim Aufstieg keinen fremden Vertrag und lassen sich nicht als Amateure verkaufen.
+    - Endet ihr Vertrag oder werden sie zu alt, kommen sie vorher zurück. „Voll“ wird vor allem anderen geprüft. Tribüne und feste Bank fallen weg.
+    - Lizenzauflage beim Jobwechsel nach Datum statt Phase. Keine Leihen an die eigene Zweite.
+    - Neue Probe im Spiel: jeder Spieler an genau einem Ort, PIX stimmt. Drei Vereine über zwei Saisons ohne Befund.
+    - Grün: `zweite` (32), `jobwechsel` (11), `leihe`, `jugend`, `finanzen`, `sommer`, `transfers`, `transfers-plausibel`, dazu 33 weitere Tests. Gegenprobe auf 81d8c96: alle neuen Prüfungen rot.
   - **Prüfung KP: Saisonwechsel (17.12.):**
     - Eine Lizenzauflage ist nach dem 31. Mai erledigt und wandert bei einem Jobwechsel im Juni nicht mehr mit (Fehler aus KO2).
     - Kampagnen heben die Anhänger nicht über 1,4 je Platz. Ein Rückkehrer ist nicht mehr still unverkäuflich.
