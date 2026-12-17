@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 54, 17.12.2026: Gesicht in der Spielerverhandlung (Claude, K35l W5l4)
+
+- **Stand:** 0599397 bis zum Commit dieses Eintrags.
+- **Ergebnis Node:** `code`, `vertraege`, `transfers`, `berater`, `ausland`, `leihe`, `ansichten-rauch`, `abwerben` grün.
+- **Ergebnis Browser (einzeln):** neu `ui-spielerfenster` (Startskript für popolupos `spielerfenster-seite.js`, Fenster wie vorher 801 px, eigener Spieler 835 px wie vorher), `ui-gesichter` (9 Gesprächsfenster), `ui-texte`, `ui-verhandlung` ohne Problem.
+- **Fund T54.1 (behoben vor dem Commit):** Die erste Fassung (Kopf zweizeilig mit Beratername) machte das Spielerfenster 834 bis 860 px hoch (erlaubt 830); jetzt einzeilig. Die Sprechblase hatte weiße Schrift (`--ink` ist hier die helle Farbe), jetzt `--chalk`.
+
+---
+
 ## Lauf 53, 17.12.2026: Zurufe und Halbzeit am Spielfeld (Claude, K35l W5l2)
 
 - **Stand:** 96d605e bis zum Commit dieses Eintrags.

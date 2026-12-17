@@ -1574,3 +1574,14 @@ header .hinweise .zahl{position:absolute;top:-3px;right:-5px;min-width:18px;heig
 .lv-rahmen .lv-hz.lv-kabine>.lv-hz-wechsel.lv-hz-wechsel{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border-top:1px solid var(--rule);padding-top:6px;margin-top:4px}
 .lv-hz-wechsel .lv-sicher{margin:0}
 .lv-hz-mehr{margin-left:auto;display:flex;gap:6px}
+
+/* Gesicht in der Spielerverhandlung (K35l W5l4, Test 8 N196) */
+h3.vt-mit{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;flex:0 1 auto}
+.erkl-kopf:has(>h3.vt-mit){flex-wrap:nowrap}
+.vt-mit-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+h3.vt-mit>.gs,h3.vt-mit>img{margin:-8px 0;flex:none}
+.vt-ber{font-size:12px;font-weight:400;color:var(--mist);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.vt-ber .gs,.vt-ber img{margin:-6px 0}
+.vt-sagt{display:flex;align-items:center;gap:8px;font-style:normal}
+.vt-blase{background:#fff;border:2px solid var(--kante);border-radius:12px;padding:4px 10px;color:var(--chalk)}
+.msg .vt-sagt{margin-top:-2px}

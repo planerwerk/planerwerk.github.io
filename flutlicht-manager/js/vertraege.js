@@ -154,3 +154,11 @@ function vertragText(p){const l=[],pr=[];if(p.vp){const v=p.vp;if(v.a)pr.push(`A
   if(lkGueltig(p))l.push(`nach dem Abstieg gekürzt, bis zum Wiederaufstieg (vorher ${fmt(p.lkAlt.sal)})`);
   if(p.zv)l.push(`Zielvorgabe: Gehalt +${Math.round(p.zv.plus*100)} % nach ${p.zv.n} Pflichtspielen (noch ${Math.max(0,p.zv.n-(vereinsSpiele(p,S.my)-(p.zv.st||0)))})`);
   return`<ul class="vt-liste">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+
+// Gesicht in der Spielerverhandlung (K35l W5l4, Test 8 N196: „unklar, dass man mit dem Spieler verhandelt, weil kein Bild von ihm da ist“).
+// Kopf der Vertragsspalte mit seinem Gesicht und, wenn er einen hat, seinem Berater; Antworten als Satz mit Bild (Spieler: Gesicht, Verein: Wappen).
+const beraterPerson=b=>b?{n:b.n,nat:'GER',age:38+hash32('ba|'+b.n)%25,team:-1,anzug:1,laune:0}:null;
+function vtKopf(p,txt){const b=beraterVon(p);return`${gesicht(p,40)}<span class="vt-mit-t">${txt||`Vertrag mit ${esc(last(p.n))}`}</span>${b?`<small class="vt-ber" title="Sein Berater ${esc(b.n)} sitzt mit am Tisch" aria-label="mit seinem Berater ${esc(b.n)}">${gesicht(beraterPerson(b),26)}mit Berater</small>`:''}`;}
+function vtSagtHtml(wer,text){const bild=!wer?'':wer.verein!=null?wappen(wer.verein,30):gesicht(wer,32);return bild?`<span class="vt-sagt">${bild}<span class="vt-blase">${esc(text)}</span></span>`:esc(text);}
+function vtSagen(el,wer,text){if(!el)return;if(wer&&typeof el.insertAdjacentHTML==='function')el.innerHTML=vtSagtHtml(wer,text);else el.textContent=text;} /* in der Node-Hülle nur Text */
+let VT_SAGT=null; /* letzte Antwort bei der Verlängerung: {id,tag,text}, steht in der Vertragskarte, bis du etwas anderes tust */
