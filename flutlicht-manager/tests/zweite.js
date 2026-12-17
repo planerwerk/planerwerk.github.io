@@ -112,15 +112,21 @@ const saisonZweite=(w,y,ohneAuf)=>{const {F,S,ev,im}=w;S.phase='play';for(let k=
 console.log(`\nin ${((Date.now()-t0)/1000).toFixed(1)} s`);
 // Abgestellte Profis (Prüfung KQ2, KQ3, KQ8): Endet der Vertrag in der simulierten Zweiten, kommen sie vorher zurück; steigt Hoffenheim II ab, kommen alle zurück, mit Vertrag
 {const {S,F,ev}=welt('TSG');const sim=ev('zweiteSim()'),sq=ev('squad');const [a,b,c]=sq(S.my).filter(p=>p.age<=21&&!p.leihe).slice(0,3);
-  [a,b,c].forEach(p=>{p.ct=3;F.inDieZweite(p);});c.ct=1;F.zweiteSimProfis();const c1=c.team===S.my&&!c.zwP;
-  b.trib=1;const salA=a.sal;sim.lg=4;F.zweiteAbstiegSim();
+  const rz=[a,b,c].map(p=>{p.ct=3;return F.inDieZweite(p);});c.ct=2;F.zweiteSimProfis();const c1=rz.every(x=>x==null)&&c.team===S.my&&!c.zwP&&c.ct===2;
+  b.trib=1;a.seit=-999;const salA=a.sal;sim.lastLg=3;sim.lg=4;F.vertraegeSaison();F.zweiteAbstiegSim(); // Ligaklausel vor dem Abstieg (Prüfung KR2)
   pruef(c1&&[a,b].every(p=>p.team===S.my&&!p.zwP&&S.pl.includes(p)&&!(S.zw||[]).includes(p))&&a.sal===salA&&a.ct===3&&b.trib==null&&S.news.some(x=>/kehr(t|en) in den Profikader zurück/.test(x.t)),
-    'Abgestellte Profis: zurück vor dem Vertragsende und beim Abstieg von Hoffenheim II, mit Vertrag, ohne Tribüne (Prüfung KQ2, KQ3, KQ8)',`a ${a.team}, b ${b.team}, c ${c.team}, ich ${S.my}`);}
+    'Abgestellte Profis: zurück vor dem letzten Vertragsjahr und beim Abstieg von Hoffenheim II, mit Vertrag und Gehalt, ohne Tribüne (Prüfung KQ2, KQ3, KQ8, KR2, KR3)',`a ${a.team}, b ${b.team}, c ${c.team}, ich ${S.my}`);}
 // Amateur-Zweite (Prüfung KQ4, KQ5, KQ6): voll ändert nichts, Profis nicht als Amateure verkaufen, Aufstieg in die 3. Liga lässt sie bei dir
 {const {S,F,ev}=welt('BMG');const RZ=ev('RZ'),l=ev('zweiteKader()'),sq=ev('squad');const p=sq(S.my).filter(x=>x.age<=21&&!x.leihe).sort((x,y)=>y.str-x.str)[0];
   const fake=[];while(l.length<RZ.kader.max){const q=Object.assign({},l[0],{id:900000+fake.length});fake.push(q);l.push(q);}
   const msg=F.inDieZweite(p);const voll=typeof msg==='string'&&/voll/.test(msg)&&!p.zwP&&p.team===S.my;S.zw=S.zw.filter(x=>!fake.includes(x));
-  F.inDieZweite(p);const sal=p.sal,ct=p.ct;p.age=Math.max(p.age,RZ.verkauf.ab);const v=F.zweiteVerkauf(p);const e=ev('zweiteEintrag()')||S.teams.find(x=>x.lg===3);F.zweiteInDieDritte(e);
+  p.ct=3;F.inDieZweite(p);const sal=p.sal,ct=p.ct;p.age=Math.max(p.age,RZ.verkauf.ab);const v=F.zweiteVerkauf(p);const e=ev('zweiteEintrag()')||S.teams.find(x=>x.lg===3);F.zweiteInDieDritte(e);
   pruef(voll&&v===0&&p.team===S.my&&!p.zwP&&p.sal===sal&&p.ct===ct-1&&S.pl.includes(p),'Amateur-Zweite: „voll“ ändert nichts, kein Verkauf als Amateur, beim Aufstieg bleibt der Profi bei dir (Prüfung KQ4, KQ5, KQ6)',`voll ${voll}, Verkauf ${v}, ${p.n} team ${p.team}, Vertrag ${ct}→${p.ct}`);}
+
+// Amateur-Zweite am 1. Juli (Prüfung KR4): Vertragsende macht vereinslos, das letzte Vertragsjahr spielt er bei dir; Leihsuche nicht bei der eigenen Zweiten (KR1)
+{const {S,F,ev,im}=welt('BMG');const sq=ev('squad');ev('zweiteKader()');const [x,y]=sq(S.my).filter(p=>p.age<=20&&!p.leihe).slice(0,2);[x,y].forEach(p=>{p.ct=3;F.inDieZweite(p);});x.ct=1;y.ct=2;
+  S.zwErg=null;im('kr4',()=>F.zweiteSaison());const leih=String(ev('kiLeihKandidat')),stern=String(ev('kiStern'));
+  pruef(x.team===-1&&S.pl.includes(x)&&!x.zwP&&ev('PIX').get(x.id)===x&&y.team===S.my&&y.ct===1&&!y.zwP&&/t\.zweite===von\.id/.test(leih)&&!/t\.zweite===von\.id/.test(stern),
+    'Amateur-Zweite am 1. Juli: Vertragsende macht vereinslos, im letzten Vertragsjahr zurück zu dir; keine Leihe von der eigenen Zweiten (Prüfung KR1, KR4)',`${x.n} team ${x.team}, ${y.n} team ${y.team} Vertrag ${y.ct}`);}
 
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);

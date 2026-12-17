@@ -5295,4 +5295,28 @@ Messung des Spielstands (zu KP6), Hoffenheim:
 Kassenprobe nach KO1 (Werkzeug angepasst: Übertrag am 1. Juli nicht doppelt zählen): drei Vereine, keine Abweichung.
 
 Breite Testreihe auf 81d8c96 (33 Tests): grün bis auf den bekannten Fehlalarm in `kabine` („Konkurrent“). `lizenz`, `code`, `gegnerinfo`, `pruefungen` und `vor-tag-ende` laufen in der Hülle nicht (sie brauchen `fs`), unter Node hier nicht gelaufen.
+## KR. Prüfung von 034b37f (KQ) (popolupo, Prüf-Agent nur lesend; dazu Proben im Spiel)
+
+Ohne Befund blieben:
+- Altern und Vertragslauf der zurückgekehrten Profis: je einmal.
+- Die übrigen Aufrufer von `zweiteHoch`, `kabineInit`.
+- `lizenzVorNachweis` in allen Phasen; die Texte.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KR1 | Mittel: Die Leih-Sperre aus KQ7 stand im Sternkauf `kiStern` statt in der Leihsuche `kiLeihKandidat` (der Suchausdruck traf die erste gleiche Zeile). | ✅ An der richtigen Stelle, der Sternkauf wie vorher. Test in `tests/zweite.js`. |
+| KR2 | Mittel: Stieg Hoffenheim II ab, kürzte die Ligaklausel vorher das Gehalt der abgestellten Profis, dauerhaft. Die Meldung sagte „Vertrag und Gehalt bleiben“. | ✅ Die Ligaklausel gilt nicht für abgestellte Profis. Test in `tests/zweite.js`. |
+| KR3 | Mittel: Die Rückkehr vor dem Vertragsende kam am 1. Juli, im selben Schritt lief der Vertrag aus. Keine Erinnerung, keine Verlängerung. | ✅ Rückkehr zu Beginn des letzten Vertragsjahres. Test in `tests/zweite.js`. |
+| KR4 | Niedrig: In der Amateur-Zweiten verschwanden Profis mit auslaufendem Vertrag aus dem Spiel. Die Karte versprach 23-Jährigen die Rückkehr. | ✅ Im letzten Vertragsjahr zurück zu dir. Läuft der Vertrag doch aus, wird der Profi vereinslos wie jeder andere. Probe im Spiel (Gladbach): Der Profi wurde vereinslos und vom FC St. Pauli verpflichtet. Test in `tests/zweite.js`. |
+| KR5 | Niedrig: Die Automatik der Zweiten meldete das Aufrücken eines Leihspielers, der nicht aufrücken darf, und verbrauchte damit ihren Platz. | ✅ Leihspieler sind ausgenommen. |
+| KR6 | Niedrig: Profis, die nach der Saisonschleife zurückkehren, behielten Tore, Einsätze und Gelbe Karten der alten Saison. | ✅ Saisonwerte werden zurückgesetzt (`zweiteSaisonWerte`). |
+| KR7 | Niedrig: Ein zurückkehrender eigener Profi galt als Neuer, seine Eigenschaften waren wieder unbekannt. | ✅ Nur echte Neue fangen bei null an. |
+| KR8 | Niedrig: Die Liste der Zweiten zeigte für abgestellte Profis einen Verkaufswert. | ✅ „–“. |
+| KR9 | Test: Die neuen Blöcke legten den Vertrag nicht fest und prüften das Ergebnis von `inDieZweite` nicht. | ✅ |
+
+Gegenprobe auf 034b37f: beide geänderten Prüfungen rot.
+
+Dazu:
+- Fuzz-Lauf mit Stuttgart, Hoffenheim, Freiburg und Mainz (beide Vereine mit Zweiter in der 3. Liga) bis 2031, 15 Jobwechsel: keine Fehler.
+- Spielerprobe mit zwei abgestellten Profis (Hoffenheim, Gladbach), je zwei Saisons: keine Auffälligkeit.
 

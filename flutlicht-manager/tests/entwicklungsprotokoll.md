@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KR: Nachprüfung der abgestellten Profis (17.12.):**
+    - Die Leih-Sperre steht jetzt in der Leihsuche (sie war im Sternkauf gelandet).
+    - Die Ligaklausel kürzt abgestellten Profis nicht mehr das Gehalt.
+    - Abgestellte Profis kommen zu Beginn ihres letzten Vertragsjahres zurück, damit du verlängern kannst. Läuft der Vertrag aus, werden sie vereinslos statt zu verschwinden.
+    - Kleinigkeiten: Automatik ohne Leihspieler, Saisonwerte, Eigenschaften bleiben bekannt, kein Verkaufswert.
+    - Grün: `zweite` (33), `leihe`, `vertraege`, `jugend`, `transfers`. Gegenprobe auf 034b37f rot. Fuzz-Lauf mit vier Vereinen bis 2031 und Spielerproben: keine Fehler.
   - **Prüfung KQ: Spieler an genau einem Ort (17.12.):**
     - Abgestellte Profis in der Zweiten verschwinden nicht mehr, wenn die Zweite absteigt. Sie bekommen beim Aufstieg keinen fremden Vertrag und lassen sich nicht als Amateure verkaufen.
     - Endet ihr Vertrag oder werden sie zu alt, kommen sie vorher zurück. „Voll“ wird vor allem anderen geprüft. Tribüne und feste Bank fallen weg.
