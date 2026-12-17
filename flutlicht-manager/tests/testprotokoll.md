@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 65, 17.12.2026 (Claude): Wechselmenge, zwei Versuche zurückgenommen; „Gegner im Fernsehen“; Akzeptanz
+
+- **Wechselmenge:** Zwei weitere Hebel gemessen (Seed 11, drei Saisons, Zugänge der Bundesligisten), beide ohne Wirkung und zurückgenommen: Auslandssuche der 1. Liga 50 statt 35 % (30, 35, 40 statt 28, 20, 37) und seltener verlängerte Verträge (28, 21, 39). Befund in K35l-test8 W5l13: Im Spiel wechselt je Saison nur rund 7 % eines Kaders, die Lücken füllen vor allem die zwei Jugendspieler je Computer-Verein. Gehört in die Kalibrierung.
+- **Fehler gefunden und behoben:** „📺 Gegner im Fernsehen“ (Lauf 61) nannte nie den Gegner, weil `naechstesSpiel` keine Vereine liefert. Jetzt `naechsterGegner()` wie der Gegnerbericht (Simulator, Tag 200: „Du schaust dir Borussia Mönchengladbach im Fernsehen an“).
+- **akzeptanz** (allein, 200 Durchgänge, Seed 5): PROBLEME 0, 5 min. code, ansichten-rauch grün.
+
+---
+
 ## Lauf 64, 17.12.2026 (Claude): Gesamtlauf Node nach den Läufen 52 bis 63
 
 - **Umfang:** alle 55 Node-Suiten in `tests/` (je 3 parallel), ohne Browser-Tests, `akzeptanz`, `kalibrierung` (eigener Lauf in 59), Sweeps, `schwierigkeit-langlauf` (Lauf 59), `finanzmodell`, `gesichter-bild`.
