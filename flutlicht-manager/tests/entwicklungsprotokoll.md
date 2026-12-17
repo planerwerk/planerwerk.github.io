@@ -424,6 +424,12 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KP: Saisonwechsel (17.12.):**
+    - Eine Lizenzauflage ist nach dem 31. Mai erledigt und wandert bei einem Jobwechsel im Juni nicht mehr mit (Fehler aus KO2).
+    - Kampagnen heben die Anhänger nicht über 1,4 je Platz. Ein Rückkehrer ist nicht mehr still unverkäuflich.
+    - Spielstand über vier Saisons gemessen: 1,9 Mio → 3,2 Mio Zeichen, ab der dritten Saison fast kein Zuwachs.
+    - Grün: `jobwechsel` (10), `marketing` (12), `finanzen`, `taktik`, `transfers`, `leihe`, `abwerben`. Gegenprobe auf 2af3078: beide neuen Prüfungen rot.
+    - Alte Spielstände (485d100, 63c8fff) laden ohne Fehler. Fuzz-Lauf mit vier Vereinen bis 2032: keine Fehler.
   - **Prüfung KO: Geld an den Büchern vorbei (17.12.):**
     - Was am 1. Juli bucht (Kaufoption, Ausbildungsentschädigung, Weiterverkauf), steht jetzt in der neuen Saison, statt zu verschwinden. Die Monatsliste der Finanzen beginnt jede Saison neu.
     - Offene Lizenzauflagen wandern beim Jobwechsel richtig mit.

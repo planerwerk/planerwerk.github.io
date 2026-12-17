@@ -5225,4 +5225,36 @@ Gegenprobe im Spiel mit dem neuen Werkzeug `flutlicht-tools/kasse.pl`:
 | KO4 | Niedrig: Die Monatsliste der Finanzen wurde nie neu begonnen und zeigte alle Monate seit Spielbeginn. | ✅ Neu ab Juli. |
 | KO5 | Kleinigkeit: Die Sponsorentag-Belohnung buchte in die eigene Kategorie „Sponsoren“ neben „Sponsor“. | ✅ „Ereignisse“. |
 | KO6 | Kleinigkeit: In `tests/README.md` fehlte bei der Zeile zu `jobwechsel.js` eine Spalte. | ✅ |
+## KP. Prüfung von 2af3078 (KO) und Saisonwechsel: was je Saison gilt (popolupo, Prüf-Agent nur lesend; dazu Messung des Spielstands)
+
+Ohne Befund blieben:
+- Die Übernahme der Buchungen vom 1. Juli; Saisonbilanz und Archiv entstehen schon am Saisonende.
+- Fast alle Felder je Saison tragen die Saison als Stempel oder werden in `newSeasonLauf` zurückgesetzt.
+- Die Reihenfolge im Saisonwechsel: Altern vor dem Aufrücken, Europapokal und Supercup aus der Bilanz.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KP1 | Mittel (Fehler aus KO2): Der Nachweis am 31. Mai löschte die Auflage eines Computer-Vereins nicht. Ein Jobwechsel im Juni brachte eine längst erledigte Auflage mit, schlimmstenfalls mit einer Transfersperre für einen Verein, der bestanden hatte. | ✅ `kiLizenzPruefen(true)` erledigt die Auflage. Übergabe in beide Richtungen nur, solange gespielt wird. Test in `tests/jobwechsel.js`. |
+| KP2 | Niedrig: Der Insolvenzzähler am 1. Juli zählt jetzt vor den Buchungen des 1. Juli. | Bleibt (vorläufig entschieden): Was am 1. Juli bucht, gehört zum Juli, wie in KO1. |
+| KP3 | Niedrig: Der KO-Test in `tests/finanzen.js` ruft den Übertrag nicht selbst auf. | Bleibt: Den Übertrag prüft die Probe im Spiel aus KO1 (Kaufoption über den 1. Juli). |
+| KP4 | Niedrig: Kampagnen hoben die Anhänger zum Saisonwechsel über 1,4 je Platz, den Deckel im Saisonwechsel. | ✅ Gleicher Deckel. Test in `tests/marketing.js`. |
+| KP5 | Niedrig: Ein als unverkäuflich markierter Spieler, der ging und später zurückkam, war wieder still unverkäuflich. | ✅ Merker fällt bei der Rückkehr. Test in `tests/marketing.js`. |
+| KP6 | Niedrig (Spielstand): Einige Felder wachsen je Saison ohne Deckel (Kartensperren, Trainingslager, Presse-Zähler …), zusammen 2–4 KB je Saison. | Bleibt: Messung im Spiel, siehe unten. |
+
+Messung im Spiel (Hoffenheim, vier Saisons, Länge des Spielstands in Zeichen):
+
+| Zeitpunkt | Spielstand |
+|---|---|
+| Start 2026 | 1,94 Mio |
+| 2027 | 2,90 Mio |
+| 2028 | 3,17 Mio |
+| 2029 | 3,22 Mio |
+| 2030 | 3,23 Mio |
+
+- Der Sprung im ersten Jahr kommt von den Spielerakten (`pl`). Danach wächst der Spielstand kaum noch.
+- Die Transferliste `wl` ist auf 600 Einträge gedeckelt.
+
+Dazu:
+- Alte Spielstände von 485d100 und 63c8fff laden im heutigen Code und laufen ohne Fehler über den Saisonwechsel.
+- Fuzz-Lauf mit Leverkusen, Wolfsburg, Fürth und Ingolstadt bis 2032 mit 21 Jobwechseln: keine Fehler.
 

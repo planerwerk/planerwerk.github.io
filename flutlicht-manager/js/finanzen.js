@@ -139,7 +139,7 @@ function kiLiquiditaet(t,tab){const n=(S.fx[t.lg]||[]).length||34,r=(tab&&tab[t.
 // Ohne Gespräch und ohne Zufall. Gilt nicht für deinen Verein, der hat seine eigene Prüfung (lizenzPruefung).
 function kiLizenzPruefen(nachweis){const tab={},me=S.teams[S.my];LIGEN.forEach(lg=>tab[lg]=table(lg));
   S.teams.forEach(t=>{if(t.id===S.my||!aktiv(t))return;const neg=kiLiquiditaet(t,tab)<0;if(!nachweis){t.lzA=neg?S.season:null;return;}
-    if(t.lzA===S.season&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${mitVerein('Nom',t.name)} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
+    const auflage=t.lzA===S.season;t.lzA=null; /* am 31. Mai erledigt, bestanden oder nicht (Prüfung KP1) */if(auflage&&neg){t.lzSperre=S.season+1;if(me&&t.lg===me.lg)news(`Lizenz: ${mitVerein('Nom',t.name)} bekommt eine Transfersperre für die nächste Saison, weil der Verein nicht zeigen konnte, dass genug Geld da ist.`,'');}});}
 // Gesperrt in dieser Saison: kein Kauf, keine Leihe, keine Angebote für deine Spieler, kein Mitbieter (computer.js kiMarkt, ablauf.js market, transfers.js konkurrenzKauf)
 const kiTransferSperre=t=>!!t&&t.id!==S.my&&t.lzSperre!=null&&t.lzSperre>=S.season; // schon ab dem 31. Mai (Prüfung DF2), sonst kamen im Juni noch Angebote
 
@@ -172,7 +172,7 @@ function monatsRaten(){const t=myT();kreditAltUebernehmen();let tilg=0;S.kredite
   if(tilg){S.loan=Math.max(0,(S.loan||0)-tilg);t.cash-=tilg;kreditFluss(-tilg);}
   (S.raten||[]).forEach(r=>{const x=Math.min(r.rest,r.rate);r.rest-=x;money('Transfers: Raten',-x);});S.raten=(S.raten||[]).filter(r=>r.rest>0);}
 // Vereinswechsel (saison.js takeJob): Kredite, Raten, Verzicht, Monatsberichte, Lizenzprüfung, Schnitt und Mäzen gehören dem alten Verein (wie bisher S.loan)
-function finanzenJobwechsel(){const a=myT();if(a&&S.lzp&&S.lzp.s===S.season&&S.lzp.fehlt>0&&!S.lzp.geprueft)a.lzA=S.season; /* offene Auflage: der alte Verein muss am 31. Mai nachweisen (Prüfung KO2) */if(a&&S.lzp&&S.lzp.sperre!=null&&S.lzp.sperre>=S.season)a.lzSperre=Math.max(a.lzSperre||0,S.lzp.sperre); /* Transfersperre bleibt beim alten Verein (Prüfung KN5) */S.kredite=[];S.raten=[];S.boni=[];S.boniEin=[];S.verzicht=null; /* Boni aus Ablösen (K19i) gehören dem alten Verein */S.finK=null;S.finM=null;S.finV=[];S.finSchnitt=null;S.lzp=null;S.maezen=null;}
+function finanzenJobwechsel(){const a=myT();if(a&&S.lzp&&S.lzp.s===S.season&&S.lzp.fehlt>0&&!S.lzp.geprueft&&S.phase==='play')a.lzA=S.season; /* offene Auflage: der alte Verein muss am 31. Mai nachweisen (Prüfung KO2) */if(a&&S.lzp&&S.lzp.sperre!=null&&S.lzp.sperre>=S.season)a.lzSperre=Math.max(a.lzSperre||0,S.lzp.sperre); /* Transfersperre bleibt beim alten Verein (Prüfung KN5) */S.kredite=[];S.raten=[];S.boni=[];S.boniEin=[];S.verzicht=null; /* Boni aus Ablösen (K19i) gehören dem alten Verein */S.finK=null;S.finM=null;S.finV=[];S.finSchnitt=null;S.lzp=null;S.maezen=null;}
 // Feste Zahlungen der nächsten m Monate (Tilgung und Raten), für die Prognose
 function festeZahlungen(m){let s=0;(S.kredite||[]).forEach(k=>s+=Math.min(k.rest,k.rate*m));(S.raten||[]).forEach(r=>s+=Math.min(r.rest,r.rate*m));return s;}
 // Ablöse in Raten (Kauf, aktionen.js offer): Hälfte sofort, Rest mit Aufschlag in Monatsraten. Der Verkäufer bekommt alles sofort.

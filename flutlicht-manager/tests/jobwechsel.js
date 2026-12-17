@@ -38,4 +38,10 @@ const SEED=4711;
     S.fired=1;F.takeJob(B.id);
     pruef(dort&&p.team===A.id&&!p.zwP,'Jobwechsel: Profi aus der simulierten Zweiten gehört wieder dem alten Verein (Prüfung KN3)',`vorher bei ${sim.name} ${dort} (${zw}), danach team ${p.team}, zwP ${p.zwP}`);}}
 
+// 3. Lizenzauflage nach dem 31. Mai (Prüfung KP1): Der Nachweis erledigt die Auflage des Computer-Vereins, ein Wechsel im Juni bringt keine alte Auflage mit
+{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.ev;const A=S.teams.find(t=>t.lg===1),B=S.teams.find(t=>t.lg===1&&t.id!==A.id);
+  S.my=A.id;S.mgr='T';F.setTarget();F.stufeAnwenden('normal');B.lzA=S.season;F.kiLizenzPruefen(true);const erledigt=B.lzA==null;
+  B.lzA=S.season;S.phase='sommer';S.fired=1;F.takeJob(B.id);const L=S.lzp||{};
+  pruef(erledigt&&!(L.s===S.season&&L.fehlt>0&&!L.geprueft)&&!S.news.some(x=>/Auflage gemacht/.test(x.t)),'Jobwechsel nach dem 31. Mai: keine erledigte Auflage für dich (Prüfung KP1)',`erledigt ${erledigt}, du ${JSON.stringify(S.lzp)}`);}
+
 console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));process.exit(probleme.length?1:0);
