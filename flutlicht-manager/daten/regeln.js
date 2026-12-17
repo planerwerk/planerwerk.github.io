@@ -549,7 +549,7 @@ const REGELN={
     // belastungRotation (K10 §7, K14 §12, K10f, 25.11., popolupo, vorläufig, Schalter aus): im Ligaspiel schont ein Verein unter dem Trainerstab Feldspieler ab Saisonbelastung ab mit chance
     // je Spiel (fest aus dem Seed), höchstens max, solange minKader Einsatzfähige mit Torwart bleiben
     belastungRotation:{an:false,ab:70,chance:0.35,max:2,minKader:14},
-    fuellen:{fenster:0,vereinslosBis:4,vereinslosChance:0.6}}, // fenster: Nummer des Fensters in transfers.fenster, an dessen Ende aufgefüllt wird (0 = Sommer)
+    fuellen:{fenster:0,vereinslosBis:4,vereinslosChance:0.6,ausland:{chance:{1:0.8,2:0.6,3:0.4}}}}, // ausland: Auffüllen zuerst aus dem Ausland (computer.js auslandFuell, Test 8 N205, vorläufig) // fenster: Nummer des Fensters in transfers.fenster, an dessen Ende aufgefüllt wird (0 = Sommer)
 
   // Beziehungsnetz (K17 §5.5, §11, U12c): Werte −100 bis +100. grund: Grundwert für Derby und Rivalität (Paare in daten/vereine.js, DERBYS).
   // vergessen: Anteil zurück zum Grundwert am ersten Montag jedes Monats, loeschenUnter: so nah am Grundwert fällt ein Eintrag weg. verlauf: so viele Gründe je Beziehung.

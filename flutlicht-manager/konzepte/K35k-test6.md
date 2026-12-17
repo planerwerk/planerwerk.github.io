@@ -26,7 +26,7 @@ Der Nutzer hat den Windows-Installer vom 10.12. (d1cf5c0) gespielt, mit Lernstuf
 | N181 | In der Post stehen wieder Verhandlungen. Warum? | W5k9 |
 | N182 | Der Jubel beim Spiel klingt wie ein kaputter Düsenjet. | W5k10 |
 | N183 | Beim Wechsel fehlt ein „Sicher?“. | W5k11 |
-| N184 | Es fangen keine Freundschaftsspiele an. Bug? | offen (Antwort) |
+| N184 | Es fangen keine Freundschaftsspiele an. Bug? | erledigt 17.12. (Claude, Lauf 59): kein Fehler, Testspiele liefen bisher nur mit dem Schalter „Eigene Testspiele live ansehen“ live, sonst im Hintergrund. Ein neues Spiel hat den Schalter jetzt an (js/start.js), ausschaltbar unter Training › Testspiele. |
 | N185 | Zuhause sieht schlimm aus, die Menüs sind mäh, da muss noch viel passieren. | erster Schritt 17.12. (Claude, Lauf 56): Szene mit Himmel, Sonne, Wolken, Winter mit Schnee, Vereinsfahne, du an der Tür mit Laune und Satz zum letzten Spiel, Zeitung mit Ergebnis, gezeichnete Autos und Hobbys, Titel im Fenster; Bereiche als große Kacheln mit Stand; Konfetti beim Kauf; letzte Buchungen des Privatkontos. Offen: eigene Bilder aus ComfyUI, mehr zu tun (z. B. Besuch, Feste). |
 | N186 | Ausrichtung Offensiv mehrmals angeklickt: derselbe Hinweis kommt mehrmals. | W5k12 |
 | N187 | In der Halbzeit konnte man nichts machen. Die Halbzeit kommt nicht nach vorn, wenn man im Reiter Wechsel ist. | W5k13 |

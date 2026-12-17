@@ -52,6 +52,18 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 59, 17.12.2026 (Claude): Testspiele live ab Werk (N184), Auffüllen aus dem Ausland (N205), Zwei-Saisons-Test nach Stammspielerschutz
+
+- **Testspiele live (Test 7 N184 „Es fangen keine Freundschaftsspiele an“).** Kein Fehler im Ablauf: Mit Lernstufen plant der Co-Trainer zwei Testspiele, sie liefen aber im Hintergrund, weil „Eigene Testspiele live ansehen“ aus war. Ein neues Spiel hat den Schalter jetzt an (js/start.js). Ohne Lernstufen vereinbarst du Testspiele selbst (Training › Testspiele).
+  - Neuer Test `tests/ui-testspiel-live.js`: grün (Testspiel Fr 10.7. hält, „⚽ Zum Anpfiff“, Live-Testspiel läuft, ausgeschaltet kein Halt).
+- **Auffüllen aus dem Ausland (Test 8 N205, Menge der Wechsel).** Laut 90min kamen im Sommer 2024 225 Neuzugänge in die Bundesliga, im Spiel waren es 18 je Saison. Die übrigen Lücken füllte am Fensterende ein erzeugter Spieler ohne Eintrag in der Wechselliste. Jetzt holt ein Computer-Verein dort mit 80/60/40 % (1./2./3. Liga) zuerst einen gleich starken Auslandsspieler zum Auslandspreis (`auslandFuell`, js/computer.js, `computer.fuellen.ausland`).
+  - Gemessen (Seed 11, drei Saisons): 28, 20 und 37 Zugänge der Bundesligisten je Saison. Weiter weit unter der echten Menge, der Rest gehört in die Kalibrierung (K35l-test8 W5l13).
+- **ui-zwei-saisons:** war rot (4× `page.fill('#fee')` ohne Feld), weil der Bayern-Star seit dem Stammspielerschutz (W5l7) gar kein Angebotsfeld mehr hat. Der Test prüft jetzt, dass die Karte das sagt, und bietet nur ohne Schutz.
+- **Ergebnis Node:** kalibrierung (PROBLEME 0), transfers, wechselliste, finanzen, welt, ausland, code, statistik grün. schwierigkeit-langlauf (vor beiden Änderungen gestartet) PROBLEME 0, 1284 s.
+- **Ergebnis Browser (einzeln):** ui-bedienung, ui-saison-weiter, ui-lernstufen, ui-wege, ui-post, ui-zwei-saisons, fuzz-karrieren, ui-testspiel-live grün.
+
+---
+
 ## Lauf 58, 17.12.2026: Leihen in „Neueste Wechsel“, Wechselmenge neu gemessen, Kalibrierung (Claude)
 
 - **Stand:** d308007 bis zum Commit dieses Eintrags.

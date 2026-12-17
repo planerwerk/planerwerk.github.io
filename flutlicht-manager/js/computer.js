@@ -207,9 +207,19 @@ function kiVorstandSaison(){const V=RCV.vorstand;S.teams.forEach(t=>{if(t.id===S
   const o=kiVor(t);o.v=Math.round((o.v+(V.start-o.v)*V.saisonZurueck)*10)/10;o.u=null;o.n=0;o.ab=0;});}
 
 // ---------- Sicherheitsnetz: offene Planstellen am Ende des Sommerfensters ----------
+// Auffüllen aus dem Ausland (Test 8 N205, 17.12.2026, vorläufig): Statt eines erzeugten Spielers holt der Verein mit der Chance je Liga (fuellen.ausland) einen Poolspieler
+// seiner Gruppe, so stark wie ein erzeugter (Grundstärke − auffuellAbschlag + auffuellStreuung, oben höchstens bis vereinslosBis), zum Auslandspreis aus dem Restbudget des Fensters.
+// Grund: In der Wirklichkeit kommen rund 225 Zugänge je Sommer in die Bundesliga (90min, 2024/25), im Spiel waren es 18 je Saison; die übrigen Lücken füllten unsichtbar erzeugte Spieler.
+// Das Geld verlässt die Ligen wie beim Auslandskauf (K32 §7).
+function auslandFuell(t,g,base,tb){const A=RCV.fuellen.ausland,Z=RS;if(!A||!S.ausland||t.id===S.my||!(R()<(A.chance[t.lg]||0)))return null;
+  const lo=base-Z.auffuellAbschlag+Z.auffuellStreuung[0],hi=Math.min(base+RCV.fuellen.vereinslosBis,base-Z.auffuellAbschlag+Z.auffuellStreuung[1]),rest=tb.b-tb.a;
+  const c=S.ausland.pl.filter(p=>planGruppe(p)===g&&!p.wech&&!p.leihe&&p.ausWeg!==S.season&&p.age<=RCV.kauf.alterMax&&p.str>=lo&&p.str<=hi&&avVon(p.team)&&auslandPreis(p)<=rest);
+  if(!c.length)return null;const p=c[Math.floor(R()*c.length)],preis=auslandPreis(p);if(!rahmenErlaubt(t,salaryFor(p.str)))return null;
+  kiWechsel(p,t,preis);tb.a+=preis;tb.n++;return p;}
 // Was der Markt nicht besetzt hat, füllt der Verein auf: zuerst der beste Vereinslose der Gruppe, sonst ein erzeugter Spieler der Gruppe (Stärke und Alter wie kaderAuffuellen am 1. Juli).
-function planAuffuellen(t,P,liste){const Z=RS,F=RCV.fuellen,base=grundStaerke(t.rep),neu=[];
+function planAuffuellen(t,P,liste,tb){const Z=RS,F=RCV.fuellen,base=grundStaerke(t.rep),neu=[];
   RCV.gruppen.forEach(g=>{const G=P.gr[g];for(let have=G.l.length;have<G.soll&&liste.length<RM.kaeufer.kaderMax;have++){
+      const ap=tb?auslandFuell(t,g,base,tb):null;if(ap){liste.push(ap);neu.push(ap);continue;} /* Test 8 N205: zuerst ein Spieler aus dem Ausland, sichtbar in der Wechselliste */
       const fa=S.pl.filter(p=>p.team===-1&&planGruppe(p)===g&&p.str<=base+F.vereinslosBis).sort((a,b)=>b.str-a.str||a.id-b.id)[0];let p;
       if(fa&&R()<F.vereinslosChance){p=fa;p.team=t.id;p.list=0;p.ask=0;p.ct=riA(Z.vertrag.jahre);p.sal=marktGehalt(p);p.seit=absTag(S.tag);p.abl=0;if(typeof wlMerken==='function')wlMerken(p,-1,t.id,0);} /* in die Wechselliste (tests/wechselliste.js) */
       else{const grob=RCV.grob[g],w={};Object.keys(RP.positionen[grob]).forEach(k=>{if(RCV.gruppeVon[k]===g)w[k]=RP.positionen[grob][k];});
@@ -263,4 +273,4 @@ function kiMarkt(){const nr=fensterNr(),vereine=S.teams.filter(t=>aktiv(t)&&stab
   // Abwanderung ins Ausland einmal je Sommer in der letzten Woche des Fensters (K32 §8, T1.3, js/ausland.js): Die Sternejagd hat davor das ganze Fenster,
   // die Lücken schließt gleich danach das Auffüllen.
   if(nr===0&&ende!=null&&ende-S.tag<7&&S.abwanderung!==S.season){S.abwanderung=S.season;auslandAbwanderung(vereine).forEach(({p,von})=>{const l=kader.get(von),i=l?l.indexOf(p):-1;if(i>=0)l.splice(i,1);plaene.delete(von);});}
-  if(nr===RCV.fuellen.fenster&&ende!=null&&ende-S.tag<7)vereine.forEach(t=>{const tb=kiBudget(t,nr);if(tb.f)return;tb.f=1;const l=kader.get(t.id);planAuffuellen(t,kaderplan(t,l),l);});}
+  if(nr===RCV.fuellen.fenster&&ende!=null&&ende-S.tag<7)vereine.forEach(t=>{const tb=kiBudget(t,nr);if(tb.f)return;tb.f=1;const l=kader.get(t.id);planAuffuellen(t,kaderplan(t,l),l,tb);});}
