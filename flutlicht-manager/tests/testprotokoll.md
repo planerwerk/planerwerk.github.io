@@ -52,6 +52,14 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 56, 17.12.2026: Zuhause lebendiger (Claude, Test 7 N185)
+
+- **Stand:** a2a4953 bis zum Commit dieses Eintrags.
+- **Ergebnis:** `code`, `ansichten-rauch`, `karriere` grün; Browser `ui-layout`, `ui-axe`, `ui-texte`, `ui-bedienung` ohne Problem. Proben leer, Sommer mit Haus, Sportwagen, drei Hobbys und Mallorca, Winter mit Villa und Schnee: keine Fehler in der Konsole.
+- **Beobachtung:** In einer Probe ohne `vertragNeu` zeigt „Gehalt im Monat“ 0 €; im echten Spiel setzt der Einstieg den Vertrag, kein Fehler.
+
+---
+
 ## Lauf 55, 17.12.2026: Stärke als farbiges Schild in der Aufstellung (Claude, K35l W5l3)
 
 - **Stand:** b7f9e6a bis zum Commit dieses Eintrags.
