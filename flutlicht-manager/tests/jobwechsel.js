@@ -11,7 +11,7 @@ const SEED=4711;
   if(!A||!B)pruef(false,'Jobwechsel: Verein mit Amateur-Zweiter gefunden',`${A&&A.name} / ${B&&B.name}`);
   else{S.my=A.id;S.mgr='T';F.setTarget();F.stufeAnwenden('normal');
     const jung=squad(A.id).filter(p=>!p.leihe&&p.age<=ev('RLE').zweiteBis).sort((a,b)=>a.age-b.age),p=jung[0],q=jung[1];
-    const zw=F.inDieZweite(p);const inZweiter=zw===null&&!!p.zwP&&(S.zw||[]).includes(p);
+    p.ct=Math.max(p.ct,2);const zw=F.inDieZweite(p);const inZweiter=zw===null&&!!p.zwP&&(S.zw||[]).includes(p);
     S.jgAb=[{n:'Jugend X',w:1e6,s:S.season}];
     q.team=B.id;q.leihe={von:A.id,anteil:0.5,rolle:'rotation',rueckruf:false,option:3e6,start:0};
     const P=F.presseS();P.aussagen=[{s:S.season,tag:1,art:'rueckendeckung',pid:q.id,ok:0},{s:S.season,tag:1,art:'ankuendigung',gegner:B.id,ok:0},{s:S.season,tag:1,art:'ankuendigung',gegner:3,ok:1}];
@@ -34,7 +34,7 @@ const SEED=4711;
   const A=S.teams.find(t=>{const z=zweiteEintrag(t.id);return z&&ev('aktiv')(z);}),B=S.teams.find(t=>t.lg===2);
   if(!A)pruef(false,'Jobwechsel: Verein mit simulierter Zweiter gefunden');
   else{S.my=A.id;S.mgr='T';F.setTarget();F.stufeAnwenden('normal');const sim=zweiteEintrag(A.id);
-    const p=squad(A.id).filter(x=>!x.leihe&&x.age<=ev('RLE').zweiteBis).sort((a,b)=>a.age-b.age)[0];const zw=F.inDieZweite(p);const dort=zw===null&&p.team===sim.id&&!!p.zwP;
+    const p=squad(A.id).filter(x=>!x.leihe&&x.age<=ev('RLE').zweiteBis).sort((a,b)=>a.age-b.age)[0];p.ct=Math.max(p.ct,2);const zw=F.inDieZweite(p);const dort=zw===null&&p.team===sim.id&&!!p.zwP;
     S.fired=1;F.takeJob(B.id);
     pruef(dort&&p.team===A.id&&!p.zwP,'Jobwechsel: Profi aus der simulierten Zweiten gehört wieder dem alten Verein (Prüfung KN3)',`vorher bei ${sim.name} ${dort} (${zw}), danach team ${p.team}, zwP ${p.zwP}`);}}
 

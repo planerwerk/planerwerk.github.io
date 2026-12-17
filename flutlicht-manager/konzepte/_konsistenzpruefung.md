@@ -5319,4 +5319,20 @@ Gegenprobe auf 034b37f: beide geänderten Prüfungen rot.
 Dazu:
 - Fuzz-Lauf mit Stuttgart, Hoffenheim, Freiburg und Mainz (beide Vereine mit Zweiter in der 3. Liga) bis 2031, 15 Jobwechsel: keine Fehler.
 - Spielerprobe mit zwei abgestellten Profis (Hoffenheim, Gladbach), je zwei Saisons: keine Auffälligkeit.
+## KS. Prüfung von ba60ad5 (KR) (popolupo, Prüf-Agent nur lesend, kurz)
+
+Ohne Befund blieben:
+- Kein doppeltes Altern und kein doppelter Vertragslauf.
+- Vereinslose aus der Zweiten sind gültige Vereinslose.
+- `disziplinSaison` lässt sich mehrfach aufrufen, ohne Schaden.
+- Der KR4-Test läuft unter Node und prüft das Richtige.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KS1 | Mittel: Neue Vereinslose aus der Zweiten behielten den Trainingstag der Zweiten (`p.ent`), den Trainingsplan und die Saisonwerte, auch Gelbe Karten. | ✅ Alles wie bei jedem Vereinslosen. Test in `tests/zweite.js`. |
+| KS2 | Niedrig: Spieler der Amateur-Zweiten, die später aufrücken (Automatik am 1. Juli, von Hand im Herbst), brachten Saisonwerte der alten Saison mit. | ✅ Am 1. Juli werden die Saisonwerte aller Spieler der Zweiten zurückgesetzt, wie in der Saisonschleife. |
+| KS3 | Mittel: Ein Profi im letzten Vertragsjahr ging in der Amateur-Zweiten am 1. Juli ohne die Verlängerung, die jeder andere eigene Spieler bekommen kann. | ✅ In die Zweite nur mit mehr als einem Jahr Vertrag („Verlängere erst“). Test in `tests/zweite.js`. |
+| KS4 | Niedrig: Die Karte versprach 23-Jährigen die Rückkehr auch bei auslaufendem Vertrag und sagte nicht, wann ein Profi zurückkommt. | ✅ Die Karte nennt, was im Sommer geschieht: zurück zu Beginn des letzten Vertragsjahres oder vereinslos. |
+
+Gegenprobe auf ba60ad5: die erweiterte Prüfung rot. Spielerprobe mit Gladbach über zwei Saisons: keine Auffälligkeit. Tests, die einen Spieler mit beliebigem Vertrag in die Zweite schicken (`jobwechsel`, `leihe`, `zweite`), legen den Vertrag jetzt fest.
 

@@ -32,7 +32,7 @@ const welt=(id=9)=>{const {W,F}=neueWelt();F.buildWorld(SEED);const S=W.S,ev=W.e
 
 // 4. Profis in die Zweite: bis 23, Vertrag und Gehalt bleiben, Spielpraxis, zurück mit Vertrag, mit 24 automatisch zurück
 {const {S,F,ev,L}=welt();const sq=ev('squad')(S.my),jung=sq.find(q=>q.age<=L.zweiteBis),alt=sq.find(q=>q.age>L.zweiteBis);const ct=jung.ct,sal=jung.sal,g0=ev('leiheGehaelter()');
-  const fa=ev('inDieZweite')(alt),fj=ev('inDieZweite')(jung);
+  jung.ct=Math.max(jung.ct,2);const fa=ev('inDieZweite')(alt),fj=ev('inDieZweite')(jung);
   pruef(fa&&!fj&&jung.team===-4&&jung.zwP===1&&!S.pl.includes(jung)&&ev('zweiteKader()').includes(jung)&&ev('leiheGehaelter()')===g0+sal,'In die Zweite: nur bis 23, er behält Vertrag und Gehalt (zahlst du weiter)',jung.n);
   ev('mitStrom')(ev('strom')('zw',1),()=>F.zweiteWoche(S.tag));pruef(jung.sp>=60||jung.sp===ev('RZ').praxis.rest,'In der Zweiten sammelt er Spielpraxis',`Spielpraxis ${jung.sp}`);
   F.zweiteAufruecken(jung.id);pruef(jung.team===S.my&&jung.ct===ct&&jung.sal===sal&&!jung.zwP,'Zurück zu den Profis: mit seinem alten Vertrag');
