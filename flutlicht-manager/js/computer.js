@@ -172,7 +172,7 @@ function kiLeihKandidat(t,n,senk,plan,z){if(!n.g||!RCV.leihe.gruende.includes(n.
 // Seit T1.1 (vorläufig) leiht auch dein Verein in der Automatik (Bereich leihe mit Automatik, K36 Grundsatz 1): Holt er einen Spieler, zahlst du das Gehalt voll
 // wie beim Ausleihen von Hand (U10d), verleiht er einen, zahlt der andere Verein seinen Anteil. Beides meldet der Verein im Posteingang.
 function kiLeihe(p,b){const von=p.team;kabineAbgang(p,von);S.offers=S.offers.filter(o=>o.pid!==p.id);
-  p.leihe={von,anteil:b.id===S.my?1:zahlBereit(p,b.id),rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};p.team=b.id;p.list=0;p.ask=0;neuzugang(p,b.id);
+  p.leihe={von,anteil:b.id===S.my?1:zahlBereit(p,b.id),rolle:'rotation',rueckruf:false,option:0,start:absTag(S.tag)};p.team=b.id;p.list=0;p.ask=0;neuzugang(p,b.id);if(typeof wlMerken==='function')wlMerken(p,von,b.id,0,'leihe');
   if(b.id===S.my){kabineInit(p);rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende ${mitVerein('von',tn(von))} ausgeliehen.`);}
   else if(von===S.my){rollenBerechnen(S.my);stabMeldung(`Der Verein hat ${p.n} bis zum Saisonende ${mitVerein('an',b.name)} verliehen.`);}}
 

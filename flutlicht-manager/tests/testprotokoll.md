@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 58, 17.12.2026: Leihen in „Neueste Wechsel“, Wechselmenge neu gemessen, Kalibrierung (Claude)
+
+- **Stand:** d308007 bis zum Commit dieses Eintrags.
+- **Änderung:** Leihen (Computer-Vereine, dein Verleihen und Ausleihen) stehen jetzt in der Wechselliste mit „Leihe“ statt der Ablöse; die Post-Karte zählt sie mit. Echte Listen (transfermarkt.de) führen Leihen ebenfalls.
+- **Messung** (Seed 11, eine Saison): 99 Wechsel insgesamt, 53 mit Bundesligisten (37 Käufe, 4 ablösefrei, 12 Leihen; 45 im Sommer, 8 im Winter). Echt rund 110 je Sommer mit Bundesligisten, also etwa die Hälfte; bleibt für die Kalibrierung (Priorität 2).
+- **Ergebnis:** `code`, `wechselliste`, `leihe`, `transfers` grün; `kalibrierung` (4 Saisons, Seed 5) PROBLEME 0.
+
+---
+
 ## Lauf 57, 17.12.2026: popolupo Prüfungen KO bis KT zusammengeführt (Claude)
 
 - **Stand:** `mitarbeit/popolupo-alpha` dbb38a1 (6 Commits: Buchungen vom 1. Juli, Lizenzauflage, abgestellte Profis in der Zweiten, Leih-Sperre, Meister im Plural), Merge 452f80b ohne Konflikt.

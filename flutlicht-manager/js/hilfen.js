@@ -74,7 +74,7 @@ function newsKappen(){const M=REGELN.spielstand.nachrichtenMax;if(S.news.length<
 const WL_MAX=600;
 const wlLiga=id=>id==null||id<0?'f':id>=AV0?'a':S.teams[id]?String(S.teams[id].lg):'?';
 const wlVerein=id=>id==null||id<0?'vereinslos':id>=AV0?((typeof avVon==='function'&&avVon(id))||{}).name||'Ausland':(S.teams[id]||{}).name||'?';
-function wlMerken(p,von,nach,fee){if(!S||!p)return;const L=S.wl||(S.wl=[]);L.unshift({d:absTag(S.tag),w:datumKurz(S.tag),id:p.id,n:p.n,pos:p.pos,a:p.age,v:von,z:nach,f:fee||0});if(L.length>WL_MAX)L.length=WL_MAX;
+function wlMerken(p,von,nach,fee,art){if(!S||!p)return;const L=S.wl||(S.wl=[]);L.unshift(Object.assign({d:absTag(S.tag),w:datumKurz(S.tag),id:p.id,n:p.n,pos:p.pos,a:p.age,v:von,z:nach,f:fee||0},art==='leihe'?{l:1}:{})); /* l: Leihe bis Saisonende (17.12.2026: Leihen fehlten in der Liste, echte Listen führen sie mit) */if(L.length>WL_MAX)L.length=WL_MAX;
   if(von===S.my||nach===S.my||!S.teams[S.my])return;const lg=String(myT().lg);if(wlLiga(von)!==lg&&wlLiga(nach)!==lg)return;
   const b=S.news.find(n=>!n.weg&&n.wl&&(n.z||0)>(S.postGesehen||0)),k=b?b.k+1:1,t=`Wechsel in der ${ligaName(+lg)}: ${k} neu`;
   if(b){b.k=k;b.t=t;b.w=datumKurz(S.tag);S.news.splice(S.news.indexOf(b),1);S.news.unshift(b);return;}
