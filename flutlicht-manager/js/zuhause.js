@@ -92,7 +92,7 @@ function zhSpende(){const P=privatS(),Sp=RKR.privat.zuhause.spende,t=myT();if(P.
 // Heute Abend (N185, 17.12.2026, Claude): einmal je Woche ein Abend zuhause, mit einem Satz zum Stand und einer kleinen Wirkung (je Art höchstens einmal im Monat).
 const zhWoche=()=>S.season+':'+Math.floor(S.tag/7),zhMonat=()=>{try{return S.season+':'+datumVon(S.tag).getUTCMonth();}catch(e){return S.season+':0';}};
 const zhAbendHeute=()=>{const a=privatS().abend;return a&&a.w===zhWoche()?a:null;};
-function zhAbendSatz(k){const l=zhLetztes(),n=typeof naechstesSpiel==='function'?naechstesSpiel(S.tag+1):null,geg=n?(n.h===S.my?n.a:n.h):null,v=Math.floor(S.tag/7)%2,pn=typeof praesidentName==='function'?praesidentName(myT()):'';
+function zhAbendSatz(k){const l=zhLetztes(),n=typeof naechsterGegner==='function'?naechsterGegner():null,geg=n?n.o:null,v=Math.floor(S.tag/7)%2,pn=typeof praesidentName==='function'?praesidentName(myT()):'';
   if(k==='tv')return geg!=null&&geg<1000?`Du schaust dir ${tn(geg)} im Fernsehen an und machst dir Notizen.`:'Du schaust Fußball im Fernsehen, die anderen Ligen. Ganz entspannt.';
   if(k==='stammtisch')return l&&l.ich<l.du?'Am Stammtisch reden dir die Fans ins Gewissen. Du hörst zu, das kommt an.':v?'In der Vereinskneipe gibt es Schulterklopfer und eine Runde aufs Haus.':'Die Fans wollen ein Selfie und wissen, wer am Samstag spielt. Du verrätst nichts.';
   if(k==='praesident')return`${pn?'Präsident '+pn:'Der Präsident'} erzählt beim Essen von früher. Ihr lacht viel.`;
@@ -103,7 +103,7 @@ function zhAbend(k){const A=(RKR.privat.zuhause.abend||[]).find(x=>x.k===k),P=pr
   if(A.preis&&P.konto<A.preis){toast('Dafür reicht dein Privatkonto nicht.');return;}if(A.preis)privatBuchen(-A.preis,A.n);
   P.abendM=P.abendM||{};const wirkt=P.abendM[k]!==zhMonat();P.abend={w:zhWoche(),k};const f=[];
   if(wirkt){P.abendM[k]=zhMonat();if(A.fans){fanAnlass(t,'fanU',A.fans);f.push(fact('Fans','▲'));}if(A.vertrauen){S.trust=clamp(S.trust+A.vertrauen,0,100);f.push(fact('Vorstand','▲'));}if(A.glaub){glaubAendern(A.glaub);f.push(fact('Glaubwürdigkeit','▲'));}}
-  const satz=zhAbendSatz(k),n=typeof naechstesSpiel==='function'?naechstesSpiel(S.tag+1):null,tv=k==='tv'&&n&&typeof gegnerBericht==='function';save();render();
+  const satz=zhAbendSatz(k),n=typeof naechsterGegner==='function'?naechsterGegner():null,tv=k==='tv'&&n&&typeof gegnerBericht==='function';save();render();
   ov(`<div class="phead"><h2>Heute Abend</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div><div class="card zg-erg"><span class="zg-hand" aria-hidden="true">${A.s}</span><p class="zg-ziel">${esc(A.n)}</p><p>${esc(satz)}</p>${f.length?`<div class="facts">${f.join('')}</div>`:wirkt||!(A.fans||A.vertrauen||A.glaub)?'':'<p class="dim">Diesen Monat warst du schon da, die Wirkung kommt im nächsten Monat wieder.</p>'}<div class="zg-knoepfe">${tv?'<button onclick="closeOv();gegnerBericht()">Gegnerbericht ›</button>':''}<button class="go" onclick="closeOv()">Schönen Abend</button></div></div>`);}
 // Besuch (N185, 17.12.2026, Claude): je Block von besuch.tage Tagen klingelt mit besuch.chance jemand. Nur hier sichtbar, ohne Meldung und ohne Halt; fest aus dem Spielstand.
 function zhBesuch(){const B=RKR.privat.zuhause.besuch;if(!B||!S||S.phase!=='play')return null;const blk=Math.floor(S.tag/B.tage),key=S.season+':'+blk,P=privatS();
