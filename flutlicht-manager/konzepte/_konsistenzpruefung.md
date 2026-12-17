@@ -5335,4 +5335,16 @@ Ohne Befund blieben:
 | KS4 | Niedrig: Die Karte versprach 23-Jährigen die Rückkehr auch bei auslaufendem Vertrag und sagte nicht, wann ein Profi zurückkommt. | ✅ Die Karte nennt, was im Sommer geschieht: zurück zu Beginn des letzten Vertragsjahres oder vereinslos. |
 
 Gegenprobe auf ba60ad5: die erweiterte Prüfung rot. Spielerprobe mit Gladbach über zwei Saisons: keine Auffälligkeit. Tests, die einen Spieler mit beliebigem Vertrag in die Zweite schicken (`jobwechsel`, `leihe`, `zweite`), legen den Vertrag jetzt fest.
+## KT. Prüfung von cd536a1 (KS) und Textprüfung mit Trainerin (popolupo, Prüf-Agent nur lesend, kurz)
+
+Ohne Befund blieben:
+- „In die Zweite“: Die Absage zeigt einen Hinweis, keine Automatik versucht es wieder.
+- Die Statistik der Zweiten entsteht vor dem Zurücksetzen der Saisonwerte.
+- Die Karte der Zweiten in allen Fällen.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KT1 | Kleinigkeit (Textprüfung `artikelsweep`, Gladbach mit Trainerin): Die Schlagzeilen zu Meister und Pokalsieger standen ohne Artikel („SC Freiburg ist Deutscher Meister“). Für Vereine im Plural stimmte das Verb nicht. | ✅ „Der SC Freiburg ist Deutscher Meister“, „Würzburger Kickers gewinnen den DFB-Pokal“. Probe im Spiel mit beiden Vereinsarten. Die Erkennung der Meister-Meldung (`hilfen.js`) kennt beide Formen. |
+
+Grün: `wettbewerbe`, `statistik`, Seitentest `texte`. Danach meldet die Textprüfung für Gladbach 0 verdächtige Muster und 0 Textreste, mit Trainerin keine männlichen Formen.
 

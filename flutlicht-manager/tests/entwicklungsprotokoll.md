@@ -424,6 +424,7 @@ Stand 22.11. Alles bis eb3efbe ist in Lauf 5 getestet und im Claude-Zweig. Neue 
   - **Tab bleibt im Fenster:** Offene Fenster sind `aria-modal`, aber Tab lief bisher auf die Seite dahinter. Jetzt geht es vom letzten Element zum ersten und mit Umschalt zurück. Die Blase der Tour gehört dazu.
     - Gezählt wird nur, was wirklich Fokus nimmt: nichts in zugeklappten `details`, keine SVG-Bilder, kein `tabindex=-1`.
     - Gemessen in Spielerkarte, Menü und Einstellungen. Ohne Fenster bleibt Tab unberührt.
+  - **Prüfung KT (17.12.):** Meister und Pokalsieger mit Artikel und richtiger Verbform („Würzburger Kickers gewinnen den DFB-Pokal“). Die Prüfung von cd536a1 ergab nichts. Grün: `wettbewerbe`, `statistik`, `texte`.
   - **Prüfung KS: letzte Lücken bei abgestellten Profis (17.12.):**
     - In die Zweite nur mit mehr als einem Jahr Vertrag. Die Karte sagt, wann der Profi zurückkommt.
     - Neue Vereinslose und spätere Aufrücker aus der Zweiten starten mit frischen Saisonwerten.

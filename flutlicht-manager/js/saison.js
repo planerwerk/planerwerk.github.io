@@ -40,7 +40,7 @@ function seasonEndLauf(){
     gap:T[me.lg]&&T[me.lg][1]?T[me.lg][0].p-T[me.lg][1].p:0, // Vorsprung des Meisters deiner Liga (Mitwachsend, K43 §5)
     cup:S.cup.alive.length===1?S.cup.alive[0]:null,ts:ts?`${ts.n} (${tn(ts.team)}), ${ts.g} Tore`:'–',ok:pos<=S.target,fin:finErgebnis()}; /* ohne Einlage des Investors (GR2) */
   S.trust=clamp(S.trust+(sm.ok?B.saisonErreicht:pos>S.target+B.saisonWeitAb?B.saisonWeit:B.saisonVerfehlt),0,100);
-  news(`${tn(sm.champ)} ist Deutscher Meister ${S.season}/${(S.season+1)%100}!`,'good');
+  news(`${mitVerein('Nom',tn(sm.champ))} ${vereinArtikel(tn(sm.champ)).art==='pl'?'sind':'ist'} Deutscher Meister ${S.season}/${(S.season+1)%100}!`,'good');
   news(`Relegation: ${sm.relRes}. ${mitVerein('Nom',tn(sm.rw))} spielt nächste Saison in der 1. Liga.`);
   news(`Relegation 2./3. Liga: ${sm.rel2Res}. ${mitVerein('Nom',tn(sm.rw2))} spielt nächste Saison in der 2. Liga.`);
   news(`Aus der Regionalliga steigen auf: ${sm.up4.map(tn).join(', ')}.`);
