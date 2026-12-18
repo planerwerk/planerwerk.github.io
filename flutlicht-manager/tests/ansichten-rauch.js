@@ -30,6 +30,11 @@ function rundgang(name,{W,F,ov}){
       if(k==='nachwuchs'&&t!=='jugend'&&/<h[23]>Jugendkader/.test(h))melde(`${name}: Unterreiter ${k}`,`Teil ${t} zeigt auch den Jugendkader`);
       if(k==='post'&&t==='nachrichten'&&/Zu erledigen<\/h2>/.test(h))melde(`${name}: Unterreiter ${k}`,'Nachrichten zeigen auch das Offene');return h;});
     ST[k]=alt;}
+  // Status nie nur als Farbe (UX3, 18.12.2026): Vorstand im Kopf mit Wort, Tabellenlegende mit Zeichen, Ergebnisse mit S/U/N, Gehaltsrahmen mit Zeichen
+  pruefe(`${name}: Status mit Zeichen`,()=>{const nur=t=>melde(`${name}: Status nur als Farbe`,t),h=F.hdr();if(!/Vorstand: (zufrieden|unzufrieden|sehr unzufrieden|abwartend)</.test(h))nur('Vorstand im Kopf ohne Wort');
+    W.ev("TAB='tabelle'");const t=W.ev("V['tabelle']()");if(/Grün: |Rot: /.test(t)||!/▲ /.test(t))nur('Tabellenlegende nennt Farben statt Zeichen');
+    W.ev("TAB='spielplan'");const s=W.ev("V['spielplan']()");(s.match(/<span class="res (win|draw|loss)"[^>]*>[^<]*(<small>[SUN]<\/small>)?/g)||[]).forEach(x=>{if(!/<small>[SUN]<\/small>/.test(x))nur('Ergebnis ohne S, U oder N: '+x);});
+    W.ev("TAB='kader'");const k=W.ev("V['kader']()");if(!/[✓!✕] \d+ % des Rahmens/.test(k))nur('Gehaltsrahmen ohne Zeichen');return h+t+s+k;});
   {const GLEICH_OK={testspiele:'Testspiele, Sommerpause und Lager sind eigene Termine auf der Trainingsseite',europa:'eigener Wettbewerb, nur sichtbar mit Europapokal, auf der Pokalseite unter dem DFB-Pokal'},K=W.ev('kwKacheln()'),seite={}; /* doppelte Kacheln (Test 5 N141): zwei Kacheln für dieselbe Seite nur mit Grund */
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));

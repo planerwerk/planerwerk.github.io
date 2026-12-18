@@ -49,3 +49,36 @@ Test: `tests/ansichten-rauch.js` zeichnet jeden Teil und prüft die Leiste (222 
 
 Der Seitentest `axe` läuft hier nicht, weil axe-core nicht installiert ist.
 
+## UX3, Abgleich mit dem Design-Konzept (18.12.2026, popolupo)
+
+Geprüft wurde der Code gegen K35b §14 (mit §13), K35e und K35. Grundlage war ein Lese-Audit ohne Änderungen.
+
+**Ohne Fund:**
+- Vereinsfarbe nur für Identität (Wappen, Gesichter, Sitze, Wimpel, Torjubel).
+- Jede Ansicht hat den gemeinsamen Kopf mit „◀ Büro“ und Schnellwahl.
+- Keine eingebetteten Schriftgrößen unter 12 px.
+
+**Umgesetzt (Status nie nur als Farbe):**
+- **Tabelle:** Die Zonen haben immer Zeichen (▲ Champions League oder Aufstieg, △ Europa League, ◆ Relegation, ▼ Abstieg). Vorher gab es die Zeichen nur im Kontrastmodus. Die Legende nennt Zeichen statt Farben.
+- **Spielplan und Kalender:** Ergebnisse mit S, U oder N wie in der Formzeile, dazu ein Hinweis mit dem Wort.
+- **Aufstellung:** Eine falsche Position hat auch auf dem Feld ein Zeichen, „!“ bei Gelb und „✕“ bei Rot, wie die Kachel-Zeichen. Vorher gab es nur einen farbigen Ring und in der Liste für beide Stufen ⚠.
+- **Kader:** Der Gehaltsrahmen hat ✓, ! oder ✕, über 110 % mit „keine Käufe“.
+- **Kopf:** Die Vorstandsleiste nennt den Zustand („Vorstand: zufrieden“) und nutzt dieselben Grenzen wie die Büro-Kachel. Vorher war die Leiste ab 30 rot, während die Kachel „unzufrieden“ sagte.
+
+**Umgesetzt (Einheitlichkeit):**
+- Umschalter in Statistik (Liga, Seiten) und beim Dauerkarten-Rabatt als Segmentleiste mit `aria-pressed` statt gelbem Hauptknopf. Vorher hatte die Seite zwei gelbe Knöpfe.
+- Live-Wechsel: „Abbrechen“ links, „Wechseln“ rechts (K35e §8).
+- Reglerwerte in Nunito statt VT323 (K35b §14.2), die Schieber in den hellen Farben.
+- Links in der Akzentfarbe. Rote Zähler, Kapitänsabzeichen und Warntöne nehmen die Farbvariablen.
+- Kaderliste: Ein langer Ausfalltext schob die Spalte „bis“ aus der Karte. Jetzt kürzt er mit „…“, der volle Text steht im Hinweis.
+
+**Bewusst offen:**
+- Etwa 60 feste Farbwerte für helle Tönungen, Papier-Tabellen und Positionsfarben. Sie sehen richtig aus und ändern nichts Sichtbares.
+- Die Büroszene mit fest eingestellten Schriften: eine Zeichnung.
+- Kleine Beschriftungen (Tabellenköpfe 11 px, Transfermarkt 10 px). Das Konzept nennt keine Mindestgröße, und die Ansichten passen auf einen Bildschirm. Wer mehr braucht, stellt am Zahnrad 115 % oder 130 % ein.
+- Die Zeitung bleibt als Ausnahme in Georgia und Times New Roman, im Konzept vermerkt.
+
+**Test:** `tests/ansichten-rauch.js` prüft den Vorstand im Kopf, die Tabellenlegende, S/U/N im Spielplan und das Zeichen am Gehaltsrahmen. Ergebnis: 225 Prüfungen grün, auf 7c0496b 22 rot. Ebenfalls grün:
+- Seitentests `layout`, `wege` und `texte`;
+- `statistik`, `fans`, `live` und `taktik`.
+

@@ -1,5 +1,5 @@
 /* Regler-Bausteine (K35a), übernommen aus muster/regler.html. Alle Klassen beginnen mit rg-, damit sie nicht mit dem Spiel kollidieren. */
-:root{--f-led:"VT323","Courier New",ui-monospace,monospace} /* --led und --you stehen seit W5b mit den Themen in spiel.css */
+:root{--f-led:var(--f-body)} /* Nunito wie alles außer der Anzeigetafel (K35b §14.2, 18.12.2026; vorher VT323) */ /* --led und --you stehen seit W5b mit den Themen in spiel.css */
 .rgs{display:grid;gap:12px;container-type:inline-size}
 /* Anzeige-Regler */
 .rg{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) auto;gap:4px 12px;align-items:center}
@@ -7,8 +7,8 @@
 .kb-rgs .rg.rg-ohne{grid-template-columns:1fr}.kb-rgs .rg.rg-ohne>*{grid-column:1}
 .rg-lbl{font-size:14px;color:var(--chalk)}
 .rg-lbl small{display:block;color:var(--mist);font-size:12px}
-.rg-val{font-family:var(--f-led);font-size:26px;line-height:1;color:var(--led);font-variant-numeric:tabular-nums;text-align:right;min-width:3.2ch;text-shadow:0 0 10px var(--glow-led)}
-.rg-val small{font-size:16px;color:var(--mist);text-shadow:none}
+.rg-val{font-family:var(--f-led);font-size:21px;font-weight:800;line-height:1;color:var(--led);font-variant-numeric:tabular-nums;text-align:right;min-width:3.2ch;text-shadow:0 0 10px var(--glow-led)}
+.rg-val small{font-size:13px;font-weight:700;color:var(--mist);text-shadow:none}
 .rg-val.rg-klein{font-size:22px}
 .rg-track{position:relative;height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--spur) 0 6px,var(--spur2) 6px 7px);border:1px solid var(--rule)}
 .rg-fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px 0 0 2px;background:repeating-linear-gradient(90deg,var(--led) 0 6px,color-mix(in srgb,var(--led) 78%,#000) 6px 7px);box-shadow:0 0 8px var(--glow-led)}
@@ -25,11 +25,11 @@
 .rg-note{grid-column:2;font-size:12px;color:var(--mist)}
 .rg-spark{grid-column:2;height:22px;width:min(160px,100%)}
 .rg-band{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--mist) 55%,transparent) 0 6px,color-mix(in srgb,var(--mist) 25%,transparent) 6px 7px);border:1px solid var(--mist);border-radius:2px}
-.rg-unknown{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;color:var(--mist);font-family:var(--f-led);font-size:16px;letter-spacing:.2em}
+.rg-unknown{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;color:var(--mist);font-family:var(--f-led);font-size:14px;font-weight:800;letter-spacing:.2em}
 /* Mini-Regler in Tabellen */
 .rg-mini{display:flex;align-items:center;gap:8px}
 .rg-mini .rg-track{width:70px;height:10px}
-.rg-n{font-family:var(--f-led);font-size:19px;line-height:1;color:var(--led);min-width:2.4ch;text-align:right;font-variant-numeric:tabular-nums}
+.rg-n{font-family:var(--f-led);font-size:15px;font-weight:800;line-height:1;color:var(--led);min-width:2.4ch;text-align:right;font-variant-numeric:tabular-nums}
 /* Fader (Stell-Regler) */
 .rg-fader{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .rg-fwrap{position:relative;height:34px;display:flex;align-items:center}
@@ -38,8 +38,8 @@
 .rg-fader input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;position:relative;margin:0;padding:0;border:0}
 .rg-fader input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--spur),var(--rule));border:1px solid var(--rule)}
 .rg-fader input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--spur),var(--rule));border:1px solid var(--rule)}
-.rg-fader input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:32px;margin-top:-14px;border-radius:4px;background:linear-gradient(180deg,#e9eee9 0 44%,#1d1400 44% 56%,#c9d1ca 56%);border:1px solid #0a1612;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:grab}
-.rg-fader input[type=range]::-moz-range-thumb{width:22px;height:32px;border-radius:4px;background:linear-gradient(180deg,#e9eee9 0 44%,#1d1400 44% 56%,#c9d1ca 56%);border:1px solid #0a1612;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:grab}
+.rg-fader input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:32px;margin-top:-14px;border-radius:4px;background:linear-gradient(180deg,var(--turf) 0 44%,var(--kante) 44% 56%,var(--turf2) 56%);border:2px solid var(--kante);box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:grab}
+.rg-fader input[type=range]::-moz-range-thumb{width:22px;height:32px;border-radius:4px;background:linear-gradient(180deg,var(--turf) 0 44%,var(--kante) 44% 56%,var(--turf2) 56%);border:2px solid var(--kante);box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:grab}
 .rg-fends{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--mist)}
 .rg-verdict{font-size:14px;padding:6px 10px;border-radius:6px;background:var(--night);border:1px solid var(--rule);margin:0}
 .rg-verdict b{font-family:var(--f-disp);font-size:16px;letter-spacing:.02em}
