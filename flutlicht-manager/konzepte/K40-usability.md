@@ -65,11 +65,13 @@ Für die Runde nach Welle 5 (PLAN §4). Durchführen kann sie jede und jeder, oh
 
 ### 11.3 Aufgaben
 
+Vorläufig seit 18.12.2026: Aufgabe 1 verlangt „ohne Lernstufen“. Mit den Lernstufen (Voreinstellung) sind Finanzen, Transfers und die Halbzeitansprache anfangs gesperrt, dann gehen die Aufgaben 2, 4 und 5 nicht. Die Lernstufen selbst wären eine eigene Runde wert.
+
 Jede Aufgabe vorlesen und als Zettel hinlegen. Die Leitung hilft erst, wenn die Person drei Minuten nicht weiterkommt, und dann nur mit einem Hinweis, wo sie schauen könnte.
 
 | Nr. | Aufgabe (so vorlesen) | Geschafft, wenn |
 |---|---|---|
-| 1 | Starte ein neues Spiel mit einem Verein deiner Wahl auf der Stufe „Normal“. | Das Büro des Vereins ist zu sehen. |
+| 1 | Starte ein neues Spiel mit einem Verein deiner Wahl auf der Stufe „Normal“, ohne Lernstufen („Alles frei“). | Das Büro des Vereins ist zu sehen. |
 | 2 | Finde heraus, wie viel Geld dein Verein gerade hat und ob er in dieser Saison eher Gewinn oder Verlust macht. | Sie nennt Kontostand und Tendenz. |
 | 3 | Setz einen Spieler, der nicht in der Startelf steht, für das nächste Spiel in die Startelf. | Die Aufstellung ist geändert. |
 | 4 | Spiel bis zum nächsten Ligaspiel weiter und schau es live an. Sag in der Halbzeit etwas zur Mannschaft. | Eine Halbzeitansprache ist gewählt. |

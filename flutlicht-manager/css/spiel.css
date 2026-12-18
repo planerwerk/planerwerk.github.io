@@ -759,6 +759,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ag-antw button{text-align:left}
 .ag-werte{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
+.stats .kasse{display:block;background:none;border:none;box-shadow:none;padding:2px 6px;margin:-2px -6px;border-radius:8px;text-align:left;font-weight:inherit;min-height:24px}.stats .kasse:hover{background:var(--turf2)}.stats .kasse .lbl{display:block} /* Kontostand führt zu den Finanzen (UX5, 18.12.2026) */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}

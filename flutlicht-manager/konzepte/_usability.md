@@ -105,3 +105,34 @@ Gemessen mit `seitenkontext.js` und danach im Seitentest `layout` über jede Ans
 
 Daraus sieht man, ob die Unterreiter aus UX2 gefunden werden.
 
+## UX5, Durchgang ohne Menschen (18.12.2026, popolupo)
+
+**Methode:** Ein Prüfer ohne Vorwissen ging die Aufgaben aus K40 §11.3 im Kopf durch. Er bekam Bildschirmfotos von zwölf Ansichten und den Code, und er prüfte gegen die zehn Heuristiken von Nielsen. Es gab 14 Funde. Jeder wurde vor einer Änderung im Code nachgeprüft.
+
+**Umgesetzt:**
+- **Post:**
+  - Der Zähler am Briefumschlag sinkt schon beim Öffnen der Post. Vorher wurde der Kopf vor der Ansicht gezeichnet.
+  - „Gelesene löschen“ lässt sich mit „↩ Zurückholen“ rückgängig machen.
+- **Finanzen:** Die Prognose heißt jetzt „Kontostand zum Saisonende“. Vorher las sie sich wie ein Gewinn.
+- **Kopf:** Der Kontostand führt zu den Finanzen, wie der Kalender daneben zum Kalender. Sind die Finanzen gesperrt, kommt die übliche Meldung.
+- **Transfers:** „bezahlbar“ zeigt keine Spieler mehr, die ihr Verein nicht abgibt.
+- **Aufstellung:**
+  - Der Hinweis sagt „Namen in der Startelf anklicken“.
+  - Nach einem Tausch meldet ein Hinweis „X spielt für Y“ oder „X und Y tauschen die Plätze“.
+- **Mannschaft:** Der Schalter heißt „AUTO: Kaderrollen“. In der Aufstellung bleibt „AUTO: Rollen“ für die Rollen am Platz.
+- **Unterlagen:**
+  - K40 Aufgabe 1 verlangt vorläufig „ohne Lernstufen“. Mit Lernstufen sind die Aufgaben 2, 4 und 5 gesperrt.
+  - K35b vermerkt, dass gesperrte Kacheln seit N7 nicht mehr öffnen.
+
+**Bewusst nicht geändert:**
+- Weiter nur im Büro (N39).
+- „Mitwachsend“ als voreingestellte Schwierigkeit.
+- Der Büro-Kachelname „Mannschaft“: Die Kachel zeigt Ausfälle und Stimmung.
+- Positionskürzel in zwei Stufen (Gruppe TW/AB/MF/ST, Platz IV/ZM/MS).
+
+**Für eine Menschen-Runde vorgemerkt:**
+- AUTO „Co-Trainer plant“ neben dem Plan „Co-Trainer entscheidet“ im Training.
+- Die Bauplan-Karten im Stadion als Knöpfe.
+- „Zurücktreten …“ im Kopf der Vorstandskarte.
+- Gehalt gegen den Rahmen in der Transfer-Akte.
+
