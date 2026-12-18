@@ -52,6 +52,16 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 69, 18.12.2026 (Claude): popolupo-alpha gemergt (UX2 bis UX5, Prüfung KU/KU8)
+
+- **Neu von popolupo (6 Commits, 7a7397d):** Unterreiter für Post (Nachrichten | Zu erledigen), Nachwuchs (Jugend | Zweite | Talente) und Pokal; Status nie nur als Farbe (S/U/N, Zonen, ✕/! statt ⚠); Klickflächen ab 24 px, geprüft in layout-seite; Post-Zähler stimmt beim Öffnen, „Gelesene löschen“ lässt sich zurückholen; Spielplan und Statistik rollen nicht mehr als ganze Seite.
+- **Merge:** ein Konflikt in der Aufstellung (js/ansichten.js): beide Seiten übernommen, unsere Stärke-Farbbänder (`stBand`) und popolupos Symbole und Hinweistext.
+- **Testfehler, nicht vom Merge:** ansichten-rauch UX5 meldete „kein Post-Knopf im Kopf“ dreimal, auch auf popolupo-alpha allein. Ursache: `#app` hält im Test-VM kein HTML. Die Prüfung liest den Kopf jetzt über `hdr()`.
+- **Testfehler durch die Unterreiter:** ui-zwei-saisons fand den Jugendkader nicht, weil Nachwuchs noch auf „Zweite“ stand. Der Test klickt jetzt „Jugend“.
+- **Tests:** code, ansichten-rauch (228), statistik, finanzen, finanzmodell, live, europapokal, fans, karriere, erinnerungen grün. Browser: ui-layout (mit 24-px-Prüfung, auch Zuhause), ui-bedienung, ui-texte, ui-post, ui-testspiel-live, ui-lernstufen, ui-axe grün; ui-zwei-saisons nach der Korrektur grün (486 s).
+
+---
+
 ## Lauf 68, 18.12.2026 (Claude): Zuhause mit Bildern aus ComfyUI-Paket 6
 
 - **Lieferung:** 62 Bilder (zuhause6.jsonl), alle angesehen. Qualität gut. Nicht übernommen wegen Schrift im Bild: `abend_stammtisch_a` (Wimpel), `hobby_oldtimer_a` (Wimpel), `besuch_reporter_a` (Zeitung); dort nimmt das Spiel immer `_b`. Auf `besuch_kapitaen_a/b` waren Markenlogos auf der Jacke: mit der Jackenfarbe übermalt, danach im Ausschnitt geprüft. Das „Magenta“ kam als Weinrot an, Umfärben per Maske geht damit nicht; die Bilder bleiben wie geliefert.
