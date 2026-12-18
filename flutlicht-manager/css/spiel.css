@@ -100,7 +100,7 @@ table.fliess td{white-space:normal}
 .news small{color:var(--mist);margin-right:6px}
 .news .nw-z{display:flex;align-items:flex-start;gap:8px}
 .news .nw-z>span{flex:1;min-width:0}
-.nw-weg{flex:none;border:none;background:transparent;box-shadow:none;padding:0 4px;min-height:24px;font-size:15px;opacity:.65}
+.nw-weg{flex:none;border:none;background:transparent;box-shadow:none;padding:0 4px;min-height:28px;min-width:28px;font-size:15px;opacity:.65} /* Klickfläche mindestens 24 px (WCAG 2.5.8, 18.12.2026) */
 .nw-weg:hover,.nw-weg:focus-visible{opacity:1}
 .nw-alle{font-size:13px;padding:3px 10px}
 .nw-klein{opacity:.72} /* Kleinigkeiten in der Post, nur auf Wunsch sichtbar (Test 8) */
@@ -203,7 +203,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
 .kh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);text-align:center;padding:2px 0}
 .kt{min-height:58px}
 .kt.leer{border:0;background:transparent}
-.pick{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mist)}
+.pick{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mist);min-height:24px} /* das ganze Label ist die Klickfläche, mindestens 24 px hoch (18.12.2026) */
 .pick input{width:auto}
 @media (max-width:560px){.kt{min-height:50px;padding:4px 2px}.wt i,.kt i{font-size:10px}}
 /* Live-Spiel (K05) */
@@ -501,7 +501,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
    sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
 .as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.pk-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
 .as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px}
+.as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px;min-height:26px} /* Klickfläche mindestens 24 px (18.12.2026) */
 .as-spalte h3 .schalter i{width:26px;height:15px}
 .as-spalte h3 .schalter i::after{width:7px;height:7px}
 .as-spalte h3 .schalter.an i::after{left:13px}
@@ -942,7 +942,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .tm-aktion{display:grid;grid-template-columns:1fr auto;gap:8px;align-content:end}
 .tm-gross{font-size:16px;padding:8px}
 .tm-beob[aria-pressed="true"]{background:var(--signal)}
-.tm-mehr{grid-column:1/-1;justify-self:start;background:none;border:none;box-shadow:none;text-decoration:underline;font-weight:800;color:var(--chalk);padding:0}
+.tm-mehr{grid-column:1/-1;justify-self:start;background:none;border:none;box-shadow:none;text-decoration:underline;font-weight:800;color:var(--chalk);padding:0;min-height:24px}
 @media (max-width:1000px){.tm-seite{height:auto}.tm-schirm{grid-template-columns:1fr}.tm-raster{max-height:70vh}}
 .tr-tab table{font-size:13px}
 .tr-tab tr.me td{background:color-mix(in srgb,var(--signal) 40%,var(--papier))}

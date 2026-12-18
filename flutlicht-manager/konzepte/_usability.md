@@ -82,3 +82,26 @@ Geprüft wurde der Code gegen K35b §14 (mit §13), K35e und K35. Grundlage war 
 - Seitentests `layout`, `wege` und `texte`;
 - `statistik`, `fans`, `live` und `taktik`.
 
+## UX4, Klickflächen (18.12.2026, popolupo)
+
+Gemessen mit `seitenkontext.js` und danach im Seitentest `layout` über jede Ansicht und jeden Unterreiter: Klickflächen unter 24 × 24 px (WCAG 2.2, 2.5.8).
+
+**Funde:**
+- Papierkorb in der Post, 21-mal.
+- Die vier AUTO-Schalter der Aufstellung.
+- „ganze Spielerkarte ›“ in den Transfers.
+- Häkchen mit Text (Testspiele live ansehen, Rückruf im Winter): Das Label war niedriger als 24 px.
+
+**Behoben:**
+- Papierkorb mindestens 28 × 28 px.
+- AUTO-Schalter mindestens 26 px hoch.
+- Link-Knopf und Häkchen-Labels mindestens 24 px hoch.
+
+**Test:** `tests/layout-seite.js` prüft jetzt auch die Klickflächen im Kopf und in der Ansicht. Ausgenommen sind Links im Fließtext, und bei Häkchen zählt das Label. Ergebnis grün, auf 6e2b244 34 Funde.
+
+**Vorschlag für Menschen-Runden (K40):**
+- Die Aufgaben aus K40 bleiben.
+- Neu wäre je Runde eine Frage: Wo hast du etwas gesucht und es unter einem Unterreiter gefunden?
+
+Daraus sieht man, ob die Unterreiter aus UX2 gefunden werden.
+
