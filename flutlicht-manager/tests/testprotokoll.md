@@ -52,6 +52,15 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 68, 18.12.2026 (Claude): Zuhause mit Bildern aus ComfyUI-Paket 6
+
+- **Lieferung:** 62 Bilder (zuhause6.jsonl), alle angesehen. Qualität gut. Nicht übernommen wegen Schrift im Bild: `abend_stammtisch_a` (Wimpel), `hobby_oldtimer_a` (Wimpel), `besuch_reporter_a` (Zeitung); dort nimmt das Spiel immer `_b`. Auf `besuch_kapitaen_a/b` waren Markenlogos auf der Jacke: mit der Jackenfarbe übermalt, danach im Ausschnitt geprüft. Das „Magenta“ kam als Weinrot an, Umfärben per Maske geht damit nicht; die Bilder bleiben wie geliefert.
+- **Einbau:** 59 Bilder in `bilder/zuhause/` (3,3 MB). Szene: Hausbild je Wohnstufe und Sommer/Winter statt SVG-Haus, darüber weiter Auto, Koffer, Hobby, Zeitung, Besuch und du an der Tür. Karten für Wohnen, Auto, Urlaub, Hobby mit Bild; Bild auch bei Heute Abend, Besuch, Fest und im Ergebnisfenster. Variante a/b je Saison fest aus dem Spielstand.
+- **Tests:** code, ansichten-rauch (201) grün; ui-bedienung, ui-texte, ui-layout, ui-zwei-saisons (502 s, kauft das Auto im Zuhause), ui-axe grün. Kein Bild fehlt (Browser-Prüfung: alle `img` geladen, Szene `haus_garten_sommer_b`).
+- **bei_claude.txt:** 62 Aufträge zh6_* eingetragen (CRLF).
+
+---
+
 ## Lauf 67, 17.12.2026 (Claude): Wechselmenge, dritter Versuch zurückgenommen
 
 - **Versuch:** ein statt zwei Jugendspieler je Computer-Verein und Sommer. Zugänge der Bundesligisten 28, 24, 48 (statt 28, 20, 37). welt, jugend, transfers-plausibel grün, **kalibrierung gelb**: Punkte des Meisters im Median 68, 64, 72, 69 (Ziel 70 bis 85), Top 3 gegen Letzte 3 64 % (Ziel ab 65 %). Zurückgenommen, Befund in K35l-test8 W5l13.
