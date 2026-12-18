@@ -23,6 +23,30 @@ function welt(lernstufen){const {W,F}=neueWelt();let ovHtml='';F.ov=h=>{ovHtml=h
 function rundgang(name,{W,F,ov}){
   pruefe(`${name}: Vereinsschild`,()=>F.hdr());
   for(const k of Object.keys(W.ev('V')))pruefe(`${name}: Ansicht ${k}`,()=>{W.ev(`TAB='${k}'`);return W.ev(`V['${k}']()`)+(k==='buero'?'':F.ansichtKopf());});
+  // Unterreiter (18.12.2026): jeder Teil von Post, Nachwuchs und Pokal einmal, dazu: ein Thema je Teil, die Leiste nennt alle Teile
+  for(const [k,teile] of [['post',['nachrichten','offen']],['nachwuchs',['jugend','zweite','talente']],['pokal',['pokal','europa']]]){const ST=W.ev('SEITE_TEIL'),alt=ST[k];
+    for(const t of teile)pruefe(`${name}: Ansicht ${k}, Teil ${t}`,()=>{ST[k]=t;W.ev(`TAB='${k}'`);const h=W.ev(`V['${k}']()`);const leiste=(h.match(new RegExp(`data-f="st-${k}-`,'g'))||[]).length;
+      if(leiste>1&&!new RegExp(`aria-pressed="true" data-f="st-${k}-${t}"`).test(h))melde(`${name}: Unterreiter ${k}`,`Teil ${t} gewählt, aber nicht als gedrückt markiert`);
+      if(k==='nachwuchs'&&t!=='jugend'&&/<h[23]>Jugendkader/.test(h))melde(`${name}: Unterreiter ${k}`,`Teil ${t} zeigt auch den Jugendkader`);
+      if(k==='post'&&t==='nachrichten'&&/Zu erledigen<\/h2>/.test(h))melde(`${name}: Unterreiter ${k}`,'Nachrichten zeigen auch das Offene');return h;});
+    ST[k]=alt;}
+  // Status nie nur als Farbe (UX3, 18.12.2026): Vorstand im Kopf mit Wort, Tabellenlegende mit Zeichen, Ergebnisse mit S/U/N, Gehaltsrahmen mit Zeichen
+  pruefe(`${name}: Status mit Zeichen`,()=>{const nur=t=>melde(`${name}: Status nur als Farbe`,t),h=F.hdr();if(!/Vorstand: (zufrieden|unzufrieden|sehr unzufrieden|abwartend)</.test(h))nur('Vorstand im Kopf ohne Wort');
+    W.ev("TAB='tabelle'");const t=W.ev("V['tabelle']()");if(/Grün: |Rot: /.test(t)||!/▲ /.test(t))nur('Tabellenlegende nennt Farben statt Zeichen');
+    W.ev("TAB='spielplan'");const s=W.ev("V['spielplan']()");(s.match(/<span class="res (win|draw|loss)"[^>]*>[^<]*(<small>[SUN]<\/small>)?/g)||[]).forEach(x=>{if(!/<small>[SUN]<\/small>/.test(x))nur('Ergebnis ohne S, U oder N: '+x);});
+    W.ev("TAB='kader'");const k=W.ev("V['kader']()");if(!/[✓!✕] \d+ % des Rahmens/.test(k))nur('Gehaltsrahmen ohne Zeichen');return h+t+s+k;});
+  // UX5 (18.12.2026): Zähler im Kopf passt zur offenen Post, „Gelesene löschen“ lässt sich zurückholen, ein Tausch in der Aufstellung meldet sich,
+  // „bezahlbar“ zeigt keine Spieler, die ihr Verein nicht abgibt
+  pruefe(`${name}: UX5`,()=>{const mel=t=>melde(`${name}: UX5`,t),S=W.S,alteMeldung=F.toast;let gemeldet='';
+    F.news('Rauchtest: eine neue Nachricht');W.ev("SEITE_TEIL.post='nachrichten'");F.kachelOeffnen('post');const html=F.hdr() /* der Kopf, wie render() ihn nach der Ansicht zeichnet: #app hält im Test-VM kein HTML (18.12.2026, Claude) */,z=W.ev("kwZahl('post')"),m=/class="rund postk"[^]*?<\/button>/.exec(html),b=m&&/class="neu"[^>]*>(\d+)</.exec(m[0]);
+    if(!m)mel('kein Post-Knopf im Kopf');else if((b?+b[1]:0)!==z)mel(`Post offen: Kopf zeigt ${b?b[1]:0}, es sind aber ${z}`);
+    const da=()=>S.news.filter(n=>!n.weg).length,vorher=da();F.postAlleLoeschen();if(da())mel('Gelesene löschen ließ Nachrichten stehen');
+    if(!/Zurückholen/.test(W.ev("V['post']()")))mel('nach dem Löschen kein „Zurückholen“');F.postZurueckholen();if(da()!==vorher)mel(`Zurückholen: ${da()} statt ${vorher} Nachrichten`);
+    F.toast=t=>{gemeldet=t;};try{const xi=W.ev('myXI()').slice(),bank=W.ev('squad')(S.my).find(p=>!xi.includes(p.id)&&!(p.inj>0));
+      if(bank){F.setSlot(1,bank.id);if(W.ev('myXI()')[1]===bank.id&&!/spielt für|tauschen die Plätze/.test(gemeldet))mel('Tausch in der Aufstellung ohne Rückmeldung');S.lineup=xi;}}finally{F.toast=alteMeldung;}
+    const bez=W.ev('TF.bez');W.ev('TF.bez=1');try{const L=W.ev('trTreffer()').L,g=L.filter(p=>p.team>=0&&F.stammGeschuetzt(p)&&!(p.ct===1&&W.ev('vorvertragZeit()')));if(g.length)mel(`„bezahlbar“ zeigt ${g.length} Spieler, die ihr Verein nicht abgibt (${g[0].n})`);}finally{W.ev(`TF.bez=${JSON.stringify(bez)}`);}
+    {const zu=W.ev("!!kwSperre(kwKacheln().find(x=>x.id==='finanzen'))"),knopf=/<button type="button" class="kasse"/.test(F.hdr());if(zu===knopf)mel(`Kontostand ${knopf?'ist ein Knopf, obwohl die Finanzen gesperrt sind':'ist kein Knopf, obwohl die Finanzen frei sind'} (Prüfung KU5)`);}
+    W.ev("TAB='buero'");return html;});
   {const GLEICH_OK={testspiele:'Testspiele, Sommerpause und Lager sind eigene Termine auf der Trainingsseite',europa:'eigener Wettbewerb, nur sichtbar mit Europapokal, auf der Pokalseite unter dem DFB-Pokal'},K=W.ev('kwKacheln()'),seite={}; /* doppelte Kacheln (Test 5 N141): zwei Kacheln für dieselbe Seite nur mit Grund */
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));

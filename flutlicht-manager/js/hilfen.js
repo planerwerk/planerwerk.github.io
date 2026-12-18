@@ -136,7 +136,7 @@ function save(){if(SPEICHER_GEPACKT&&!APP_SPEICHER()&&typeof window!=='undefined
 // Aufstellung, Merker für gescheitertes Speichern (Prüfung JM1, JM2, JM3, JM8). Die Kartensammlung gilt fürs Gerät und bleibt.
 let STAND_NR=0;
 function standGewechselt(){const alt={LAST,TDAY,TLG,SPEICHER_FEHLER,PACK_FEHL_TAG,LETZT_GESCHRIEBEN,SPEICHER_ZEIT};let vgl=null,asw=null;try{vgl=VGL;asw=AS_WAHL;}catch(e){}
-  STAND_NR++;LAST=null;TDAY=null;TLG=0;SPEICHER_FEHLER=false;PACK_FEHL_TAG=null;LETZT_GESCHRIEBEN=null;SPEICHER_ZEIT=null;try{VGL=[];AS_WAHL=null;}catch(e){}
+  STAND_NR++;LAST=null;TDAY=null;TLG=0;SPEICHER_FEHLER=false;PACK_FEHL_TAG=null;LETZT_GESCHRIEBEN=null;SPEICHER_ZEIT=null;try{VGL=[];AS_WAHL=null;}catch(e){}try{Object.keys(SEITE_TEIL).forEach(k=>delete SEITE_TEIL[k]);POST_ZURUECK=null;}catch(e){}
   // Rückweg für den Fall, dass das Installieren scheitert und der bisherige Stand bleibt (Prüfung JN3)
   return()=>{STAND_NR++;({LAST,TDAY,TLG,SPEICHER_FEHLER,PACK_FEHL_TAG,LETZT_GESCHRIEBEN,SPEICHER_ZEIT}=alt);try{VGL=vgl;AS_WAHL=asw;}catch(e){}};}
 function speicherJetzt(){if(SPEICHER_TIMER){clearTimeout(SPEICHER_TIMER);SPEICHER_TIMER=null;}if(!S)return; /* Prüfung JK2 */const j=JSON.stringify(S),app=!!APP_SPEICHER(),gepackt=SPEICHER_GEPACKT&&!app;
