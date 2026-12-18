@@ -40,3 +40,13 @@ Die ersten vier entstanden noch ohne den Zusatz „plain clothing without brand 
 ## Noch offen
 
 Die übrigen 13 Kacheln (Stand 1.12.), danach der Startbildschirm und Bilder für die Seiten (Kopf der Ansichten). Bis alle Kacheln ein Bild haben, steht die Einstellung „Kacheln“ auf „Zeichnungen“ (vorläufig).
+
+## Zuhause (bilder/zuhause/)
+
+59 Bilder aus ComfyUI-Paket 6 (18.12.2026), Aufträge und Seeds in `konzepte/comfy/zuhause6.jsonl` (`paket6_bauen.py`). Je Motiv zwei Varianten `_a`/`_b`; das Spiel wählt je Saison fest aus dem Spielstand (`zhBild` in js/zuhause.js).
+
+- `haus_{wohnung,reihenhaus,garten,villa}_{sommer,winter}`: Szene im Zuhause (1280 × 800)
+- `auto_*`, `urlaub_*`, `hobby_*`: Karten zum Kaufen (1024 × 640)
+- `abend_*`, `besuch_*`, `fest_*`: Heute Abend, Besuch, Fest (1024 × 640)
+
+Nicht übernommen, weil Schrift im Bild: `abend_stammtisch_a`, `hobby_oldtimer_a`, `besuch_reporter_a`. Bei `besuch_kapitaen_a/b` waren Markenlogos auf der Jacke, die sind wegretuschiert (mit Jackenfarbe übermalt).
