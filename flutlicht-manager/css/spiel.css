@@ -778,6 +778,15 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
   .grid:has(>.ifr-karte)>.card:not(.ifr-karte),.grid:has(>.ifr-karte)>.zt-seite{max-height:calc(100vh - 299px - var(--kopf-h,101px));overflow:auto;min-height:200px}} /* mit Interview-Karte rollen alle Karten darunter in sich, nicht die Seite (Randnotiz IY, 10.12.2026) */
 @media (max-width:1000px){.pk-schirm{grid-auto-flow:row;height:auto}.pk-schirm>.card{overflow:visible}}
 /* Nachwuchs auf einem Bildschirm (K35c W5c13 Teil 11): drei Spalten aus Karten, jede scrollt für sich */
+/* Unterreiter (18.12.2026): eine Leiste über dem Inhalt, ein Thema je Ansicht. Die Leiste ist rund 52 px hoch, der Bildschirm darunter entsprechend kürzer. */
+.seiten-teile{margin:0 0 10px}
+.zwei-schirm.ein-teil{grid-template-columns:minmax(0,1fr)}
+.zwei-schirm.mit-teilen,.nw-schirm.mit-teilen{height:calc(100vh - 151px - var(--kopf-h,101px))}
+.pk-schirm.mit-teilen{height:calc(100vh - 317px - var(--kopf-h,101px))}
+.pk-schirm.pk-voll{height:calc(100vh - 151px - var(--kopf-h,101px));margin-top:0}
+.nw-schirm.nw-teil-zweite,.nw-schirm.nw-teil-talente{grid-template-columns:minmax(0,1fr)}
+.nw-schirm.nw-teil-jugend{grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr)}
+@media (max-width:1000px){.zwei-schirm.mit-teilen,.nw-schirm.mit-teilen,.pk-schirm.mit-teilen,.pk-schirm.pk-voll{height:auto}}
 .nw-schirm{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.45fr) minmax(0,0.9fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}
 .nw-sp{overflow:auto;min-height:0;display:grid;gap:10px;align-content:start}
 .nw-sp>.card{margin:0}
