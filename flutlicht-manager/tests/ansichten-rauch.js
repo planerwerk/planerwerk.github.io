@@ -45,6 +45,7 @@ function rundgang(name,{W,F,ov}){
     F.toast=t=>{gemeldet=t;};try{const xi=W.ev('myXI()').slice(),bank=W.ev('squad')(S.my).find(p=>!xi.includes(p.id)&&!(p.inj>0));
       if(bank){F.setSlot(1,bank.id);if(W.ev('myXI()')[1]===bank.id&&!/spielt für|tauschen die Plätze/.test(gemeldet))mel('Tausch in der Aufstellung ohne Rückmeldung');S.lineup=xi;}}finally{F.toast=alteMeldung;}
     const bez=W.ev('TF.bez');W.ev('TF.bez=1');try{const L=W.ev('trTreffer()').L,g=L.filter(p=>p.team>=0&&F.stammGeschuetzt(p)&&!(p.ct===1&&W.ev('vorvertragZeit()')));if(g.length)mel(`„bezahlbar“ zeigt ${g.length} Spieler, die ihr Verein nicht abgibt (${g[0].n})`);}finally{W.ev(`TF.bez=${JSON.stringify(bez)}`);}
+    {const zu=W.ev("!!kwSperre(kwKacheln().find(x=>x.id==='finanzen'))"),knopf=/<button type="button" class="kasse"/.test(F.hdr());if(zu===knopf)mel(`Kontostand ${knopf?'ist ein Knopf, obwohl die Finanzen gesperrt sind':'ist kein Knopf, obwohl die Finanzen frei sind'} (Prüfung KU5)`);}
     W.ev("TAB='buero'");return html;});
   {const GLEICH_OK={testspiele:'Testspiele, Sommerpause und Lager sind eigene Termine auf der Trainingsseite',europa:'eigener Wettbewerb, nur sichtbar mit Europapokal, auf der Pokalseite unter dem DFB-Pokal'},K=W.ev('kwKacheln()'),seite={}; /* doppelte Kacheln (Test 5 N141): zwei Kacheln für dieselbe Seite nur mit Grund */
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}

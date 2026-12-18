@@ -5347,4 +5347,19 @@ Ohne Befund blieben:
 | KT1 | Kleinigkeit (Textprüfung `artikelsweep`, Gladbach mit Trainerin): Die Schlagzeilen zu Meister und Pokalsieger standen ohne Artikel („SC Freiburg ist Deutscher Meister“). Für Vereine im Plural stimmte das Verb nicht. | ✅ „Der SC Freiburg ist Deutscher Meister“, „Würzburger Kickers gewinnen den DFB-Pokal“. Probe im Spiel mit beiden Vereinsarten. Die Erkennung der Meister-Meldung (`hilfen.js`) kennt beide Formen. |
 
 Grün: `wettbewerbe`, `statistik`, Seitentest `texte`. Danach meldet die Textprüfung für Gladbach 0 verdächtige Muster und 0 Textreste, mit Trainerin keine männlichen Formen.
+## KU. Prüfung der UX-Arbeit UX2 bis UX5 (18.12.2026, popolupo)
+
+Geprüft wurde der Unterschied dbb38a1..061ffb8 auf Fehler: Unterreiter, Statuszeichen, Umschalter, Klickflächen, Zeichenreihenfolge, Zurückholen, Kontostand-Knopf, „bezahlbar“ und die Rückmeldung beim Tausch. Ohne Fund blieben die Zeichenreihenfolge, das Zurücksetzen beim Laden, `setSlot` (mit `darf(` in der ersten Zeile), der Filter „bezahlbar“, `RES_WORT`, `vorstandZone` und die aria-Angaben.
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KU1 | Ein anderer Unterreiter übernahm die Rollstelle des vorigen Teils, weil die Spalten gleich hießen. Beispiel: Jugendkader weit unten, dann „Zweite Mannschaft“, die schon unten begann. | behoben: `seiteTeil` zeichnet wie eine neue Ansicht. Der Seitentest `layout` prüft jeden Unterreiter auf den Anfang oben (auf 061ffb8 rot) |
+| KU2 | Bei 1001–1100 px (115 % auf 1280) rollte der Pokal wieder, weil die Leiste zwischen Kacheln und Bildschirm steht und `:has(+ .pk-schirm)` nicht mehr griff. | behoben: `:has(~ .pk-schirm)`. Layout bei 1100 px ohne Fund im Pokal |
+| KU3 | Zwei Browser-Tests kannten die Unterreiter nicht: `ui-zwei-saisons` (Zweite und Jugendkader) und `ui-bedienung` (Offenes in der Post). | behoben: Sie klicken den Unterreiter. Unter Node mit Playwright hier nicht gelaufen |
+| KU4 | Pokal- und Europapokal-Ergebnisse im Kalender hatten nur Farbe. | behoben: S, U oder N wie in der Liga |
+| KU5 | Der Kontostand war auch bei gesperrten Finanzen (Lernstufen) ein Knopf und meldete nur „frei ab …“. | behoben: bei Sperre kein Knopf. Der Rauchtest prüft es mit Lernstufen (auf 061ffb8 rot) |
+| KU6 | Ein gekürzter Sperrtext im Kader hatte keinen Hinweis mit dem ganzen Text. | behoben |
+| KU7 | Der Lizenz-Knopf im Kopf war etwa 21 px hoch. | behoben: mindestens 24 px. Layout mit Lernstufen ohne Fund |
+
+Nebenbei: Bei 1100 px rollen Spielplan und Statistik (Rekorde, Karriere). Den Spielplan gab es schon vorher so, die Statistik-Umschalter prüft der Layout-Test erst seit UX3. Der Spielplan rollt ab dem ersten Spiel auch bei 1280 px. Beides folgt als eigener Schritt.
 

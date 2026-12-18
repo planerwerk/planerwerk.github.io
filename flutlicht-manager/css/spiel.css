@@ -236,7 +236,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 /* Lernstufen (K36): Hinweis an gesperrten oder automatischen Bereichen, Lizenz-Knopf in der Kopfzeile, Aufstiegskarte */
 .lz{margin:8px 0;padding:6px 10px;border-left:3px solid var(--amber);background:var(--turf2);font-size:14px}
 .lz button{margin-left:6px;padding:2px 8px;font-size:13px}
-.lzchip{margin-top:4px;padding:1px 8px;font-size:12px;border-radius:10px;border:1px solid var(--amber);color:var(--amber);background:transparent}
+.lzchip{margin-top:4px;padding:1px 8px;min-height:24px;font-size:12px;border-radius:10px;border:1px solid var(--amber);color:var(--amber);background:transparent}
 .lzkarte{border:2px solid var(--amber);grid-column:1/-1}
 .tag.good{color:var(--good,#7bd88f)}
 /* Kacheln (K35b §13.2, W5c): Büro als Kachelfläche. 4 Spalten ab 1.100 px, 2 ab 600 px, darunter 1. Marken mit 10 % Farbton halten 4,5 : 1 in beiden Themen. */
@@ -759,13 +759,13 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ag-antw button{text-align:left}
 .ag-werte{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
-.stats .kasse{display:block;background:none;border:none;box-shadow:none;padding:2px 6px;margin:-2px -6px;border-radius:8px;text-align:left;font-weight:inherit;min-height:24px}.stats .kasse:hover{background:var(--turf2)}.stats .kasse .lbl{display:block} /* Kontostand führt zu den Finanzen (UX5, 18.12.2026) */
+.stats .kasse{display:block;background:none;border:none;box-shadow:none;padding:2px 6px;margin:-2px -6px;border-radius:8px;text-align:left;font-weight:inherit;min-height:24px}.stats button.kasse:hover{background:var(--turf2)}.stats .kasse .lbl{display:block} /* Kontostand führt zu den Finanzen (UX5, 18.12.2026) */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}
 .zwei-schirm>.card{overflow:auto;min-height:0;margin:0}
 /* 1001 bis 1100 px (auch 1280 px bei 115 %): Pokal-Kacheln in einer Reihe, Medien in drei Spalten; sonst rollten beide Seiten (10.12.2026) */
-@media (min-width:1001px) and (max-width:1100px){main>.kacheln:has(+ .pk-schirm){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1001px) and (max-width:1100px){main>.kacheln:has(~ .pk-schirm){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1001px){.grid:has(> .zt-seite){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1001px){.med-schirm>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}.fans-schirm>.card{max-height:calc(100vh - 113px - var(--kopf-h,101px) - clamp(120px,calc(100vh - 459px - var(--kopf-h,101px)),170px));overflow:auto}.grid:has(> .zt-seite):not(:has(> .ifr-karte))>.card{max-height:calc(100vh - 99px - var(--kopf-h,101px));overflow:auto}} /* Medien: lange Gerüchte rollen in der Karte (10.12.2026) */
 .zwei-schirm>.vs-spalte{overflow:auto;min-height:0;display:grid;gap:12px;align-content:start;padding:0 4px 6px 0}.vs-spalte>.card{margin:0}

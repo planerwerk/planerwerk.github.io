@@ -70,7 +70,7 @@ ort='Büro durch ein Fenster';await ruhe();await pg.evaluate(()=>{tab('kader');g
 const bz=await pg.evaluate(()=>{const z=document.querySelector('.akopf .zurueck').getBoundingClientRect();return[z.x+z.width/2,z.y+z.height/2];});await pg.mouse.click(bz[0],bz[1]);
 if(await pg.evaluate(()=>TAB!=='buero'||!!document.querySelector('#ov .ov')))note('„◀ Büro“ bei offenem Fenster führt nicht ins Büro');
 // 6. Post und Lizenz
-ort='Post';await ruhe();await pg.evaluate(()=>tab('post'));if(await pg.$('main .nw-sp button:text-is("Verhandeln")')||await pg.$('main .nw-sp .card button:not(.ev-zeile)'))note('Post: Verhandlungen oder Entscheidungen direkt in der Post (gehören auf ihre Seite)');
+ort='Post';await ruhe();await pg.evaluate(()=>{tab('post');seiteTeil('post','offen');}); /* das Offene steht seit UX2 unter „Zu erledigen“ (Prüfung KU3) */if(await pg.$('main .nw-sp button:text-is("Verhandeln")')||await pg.$('main .nw-sp .card button:not(.ev-zeile)'))note('Post: Verhandlungen oder Entscheidungen direkt in der Post (gehören auf ihre Seite)');await pg.evaluate(()=>seiteTeil('post','nachrichten'));
 const pz=await pg.evaluate(()=>({sichtbar:document.querySelectorAll('#nachrichten .nw-z').length,medien:S.news.filter(n=>n.m).length,alle:S.news.length}));log.push(`Post: ${pz.sichtbar} Nachrichten sichtbar, ${pz.medien} nur unter Medien, ${pz.alle} gesamt`);
 ort='Lizenz';await pg.evaluate(()=>showLizenz());if(!(await pg.$(AUSWEG)))note('Lizenzfenster ohne Knopf zum Schließen');await pg.evaluate(()=>closeOv());
 const e=await pg.evaluate(()=>__check());if(e.length)note('Daten: '+e.slice(0,3).join(' | '));
