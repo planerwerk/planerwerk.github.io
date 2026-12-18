@@ -55,6 +55,7 @@ def pillow_holen():
     return pillow_da()
 
 def stapel(server,wf,jsonl,*extra):
+    if not offen(jsonl):sag(f'\n=== {jsonl} === nichts offen');return True  # leeres --nur hieße sonst „alle“ (18.12.)
     befehl=[sys.executable,'-u',os.path.join(HIER,'comfy_stapel.py'),wf,os.path.join(HIER,jsonl),'--server',server,'--ziel',EXPORT,'--fehlende','--nur',','.join(offen(jsonl)),*extra]
     sag(f'\n=== {jsonl} ===')
     p=subprocess.Popen(befehl,cwd=HIER,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
@@ -86,7 +87,8 @@ NUR={a.lower() for a in sys.argv[1:] if not a.startswith('http')}
 # Ein Klick für alles (9.12.2026): bei_claude.txt nennt alle Aufträge, deren Ergebnis Claude schon hat. START.bat macht nur den Rest und packt nur das Neue ein,
 # egal in welchem Ordner das Paket liegt. SCHRITTE: welche Auftragslisten zu welchem Schritt gehören.
 SCHRITTE={'gesichter':['verhandlung.jsonl'],'song':['song.jsonl'],'klang':['klang.jsonl'],'intro':['intro4_bilder.jsonl','intro4_video.jsonl'],
-          'extra':['stadien5.jsonl','szenen5.jsonl','stadien5_video.jsonl','szenen5_video.jsonl']} # extra: Paket 5 vom 10.12. (paket5_bauen.py)
+          'extra':['stadien5.jsonl','szenen5.jsonl','stadien5_video.jsonl','szenen5_video.jsonl'], # extra: Paket 5 vom 10.12. (paket5_bauen.py)
+          'zuhause':['zuhause6.jsonl']} # zuhause: Paket 6 vom 18.12. (paket6_bauen.py), nur Bilder
 def _bei_claude():
     try:return {z.strip() for z in open(os.path.join(HIER,'bei_claude.txt'),encoding='utf-8') if z.strip() and not z.startswith('#')}
     except OSError:return set()
@@ -149,6 +151,10 @@ def main():
         if (not knoten or 'MiniMaxH3ImageToVideo' in knoten) and hat(unets,MINIMAX):
             erg['Szenen-Videos']=stapel(server,'videobild','szenen5_video.jsonl','--dauer','5');erg['Stadion-Videos']=stapel(server,'videobild','stadien5_video.jsonl','--dauer','5')
         else:sag('MiniMax H3 (Bild zu Video) fehlt, die Videos fallen aus.');erg['Videos']=False
+    # 4c. Paket 6: Bilder für Zuhause (nur Z-Image)
+    if mache('zuhause'):
+        if hat(unets,ZIMAGE):erg['Zuhause']=stapel(server,'bild','zuhause6.jsonl')
+        else:sag(f'Z-Image ({ZIMAGE}) fehlt, die Bilder für Zuhause fallen aus.');erg['Zuhause']=False
     # 5. Umwandeln
     sag('\n=== Gesichter umwandeln ===')
     if not mache('gesichter'):sag('übersprungen')
@@ -169,7 +175,7 @@ def main():
     extra=os.path.join(FERTIG,'extra');os.makedirs(extra,exist_ok=True);webp=pillow_da()
     if os.path.isdir(EXPORT):
         for n in os.listdir(EXPORT):
-            if not n.startswith(('stadion5_','szene5_')) or os.path.splitext(n)[0] in BEI:continue
+            if not n.startswith(('stadion5_','szene5_','zh6_')) or os.path.splitext(n)[0] in BEI:continue
             q=os.path.join(EXPORT,n)
             if webp and n.endswith('.png'):
                 r=subprocess.run([sys.executable,'-c','import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],"WEBP",quality=90)',q,os.path.join(extra,n[:-4]+'.webp')],capture_output=True)

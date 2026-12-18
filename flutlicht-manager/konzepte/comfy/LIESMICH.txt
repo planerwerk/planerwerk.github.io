@@ -15,7 +15,7 @@ klicken, fertige Teile werden übersprungen.
 Wenn etwas schiefgeht, steht es in paket_log.txt. Das Log ist immer in der
 ZIP dabei.
 
-Stand 10.12.2026: Neu sind 24 Stadien mit Wahrzeichen (Tag und Nacht, je zwei
-Fassungen), 10 neue Szenen (Tor, Rote Karte, Verletzung, Elfmeter, Zeitung,
-Videoanalyse, Scout, Arzt, Mannschaftsbus, Trainingslager) und 68 Videos daraus.
-Das dauert einige Stunden. Alles andere hat Claude schon.
+Stand 18.12.2026 (Paket 6): Neu sind 62 Bilder für Zuhause: vier Wohnungen
+und Häuser im Sommer und Winter, Autos, Urlaubsziele, Hobbys, Abende,
+Besuch an der Tür und Feste. Nur Bilder, keine Videos, das geht schnell.
+Alles andere hat Claude schon.
