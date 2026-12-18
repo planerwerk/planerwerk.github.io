@@ -499,7 +499,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-spalte{background:var(--turf);border:3px solid var(--kante);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0;box-shadow:0 4px 0 var(--kante)}
 /* Scrollende Spalten halten versteckte, absolut gesetzte Teile (Auswahl hinter einem Regler .wahl-quelle, Text für Vorleser .sr) bei sich. Sonst ragen
    sie aus der Spalte heraus und die ganze Seite bekommt einen Scrollbalken: Kader +2059 px, Training +256, Kabine +37 bei 1280 × 720 (6.12.2026, popolupo) */
-.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.pk-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw{position:relative}
+.as-spalte,.bs-links,.bs-rechts,.zwei-schirm>.card,.pk-schirm>.card,.nw-sp,.tm-liste,.tm-raster,.news,.tick,.ps-tw,.vs-spalte,.st-rest{position:relative} /* .vs-spalte: die versteckte Auswahlliste „Spieltag ansehen“ verlängerte sonst die Seite (18.12.2026) */
 .as-spalte h3{margin:10px 0 6px;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .as-spalte h3 .schalter{margin-left:auto;font-size:12px;padding:2px 8px;gap:6px;min-height:26px} /* Klickfläche mindestens 24 px (18.12.2026) */
 .as-spalte h3 .schalter i{width:26px;height:15px}
@@ -1154,6 +1154,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 /* Stadion als Bild mit Bauplan und Bauantrag (K35d W5d10) */
 .st-seite{display:flex;flex-direction:column;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:350px}
 .st-seite>.as-kopf{flex:none}
+.st-weitere>.card:first-child{flex:none;margin:0 0 12px}.st-rest{flex:1;min-height:0;overflow:auto;padding:0 4px 6px 0} /* Ehrungen, Rekorde, Archiv, Karriere und Sammlung rollen unter der Kopfkarte, die Seite nicht (18.12.2026) */
 .st-seite .st-schirm{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0;height:auto}
 .st-links{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;align-content:start}
 .st-links .st-bild{width:100%;height:100%;max-height:100%;min-height:0}
@@ -1198,7 +1199,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .ba-fakten small{font-size:11px}
 .ba-block{font-weight:800;color:var(--warn)}
 .ba-ergbild .st-bild{width:100%;max-height:240px}
-@media (max-width:1000px){.st-seite{height:auto}.st-seite .st-schirm{grid-template-columns:1fr}.ba-vn{grid-template-columns:1fr}}
+@media (max-width:1000px){.st-seite{height:auto}.st-rest{overflow:visible}.st-seite .st-schirm{grid-template-columns:1fr}.ba-vn{grid-template-columns:1fr}}
 .kneu{position:absolute;top:-8px;left:-6px;background:var(--bad);color:#fff;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:2px solid var(--kante);transform:rotate(-8deg);box-shadow:0 2px 0 var(--kante)} /* Kachel neu auf der Wand (K35d N69) */
 /* Einstieg (K35d W5d2): zwei Namensfelder mit Würfel, Aussehen mit Merkmalen, Bildkarten, Anpfiff mit Pfeife */
 .ein-namen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center}

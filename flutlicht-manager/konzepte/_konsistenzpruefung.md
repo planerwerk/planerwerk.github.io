@@ -5360,6 +5360,5 @@ Geprüft wurde der Unterschied dbb38a1..061ffb8 auf Fehler: Unterreiter, Statusz
 | KU5 | Der Kontostand war auch bei gesperrten Finanzen (Lernstufen) ein Knopf und meldete nur „frei ab …“. | behoben: bei Sperre kein Knopf. Der Rauchtest prüft es mit Lernstufen (auf 061ffb8 rot) |
 | KU6 | Ein gekürzter Sperrtext im Kader hatte keinen Hinweis mit dem ganzen Text. | behoben |
 | KU7 | Der Lizenz-Knopf im Kopf war etwa 21 px hoch. | behoben: mindestens 24 px. Layout mit Lernstufen ohne Fund |
-
-Nebenbei: Bei 1100 px rollen Spielplan und Statistik (Rekorde, Karriere). Den Spielplan gab es schon vorher so, die Statistik-Umschalter prüft der Layout-Test erst seit UX3. Der Spielplan rollt ab dem ersten Spiel auch bei 1280 px. Beides folgt als eigener Schritt.
+| KU8 | Nebenfund: Ab dem ersten Spiel rollte der Spielplan als ganze Seite (bei 1280 px um 58 px, bei 1100 px um 80 px). Ursache war die versteckte Auswahlliste „Spieltag ansehen“, die außerhalb der rollenden Spalte lag. Die Statistik-Seiten Rekorde und Karriere waren höher als der Bildschirm (+112 px). Den Layout-Test am Tag 26 traf beides nicht. | behoben: Die Spalte ist Bezugsrahmen der Liste. Ehrungen, Rekorde, Archiv, Karriere und Sammlung rollen unter der Kopfkarte. Layout am Tag 70 bei 1280 und 1100 px ohne Fund (vorher 2 und 3 Funde) |
 
