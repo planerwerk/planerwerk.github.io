@@ -5375,5 +5375,7 @@ Geprüft wurde 061ffb8..7a7397d (die Behebungen KU1 bis KU8) und die Konfliktlö
 
 Tests: ansichten-rauch (231 Prüfungen, 0 Probleme), europapokal, statistik, Seitentest layout TSG am Tag 70 grün. Die Gegenprobe auf einer Kopie von 7a7397d meldet 9 Probleme (KV1 und KV2 in drei Welten).
 
-Weitere Läufe am 21.12. auf dem Stand mit Lauf 69: Ein Spielstand der Alpha vom 14.12. (ab6cfdd) lädt fehlerfrei und spielt bis in die nächste Saison (altstand.pl). Vier Karrieren (Leipzig, Köln, Bochum, Regensburg) laufen bis 2031 ohne Fehler, mit 12 Jobwechseln, Auf- und Abstiegen. Der Artikelsweep mit Würzburger Kickers (Plural) findet nichts, mit Trainerin nur KV4.
+Weitere Läufe am 21.12. auf dem Stand mit Lauf 69: Ein Spielstand der Alpha vom 14.12. (ab6cfdd) lädt fehlerfrei und spielt bis in die nächste Saison (altstand.pl). Vier Karrieren (Leipzig, Köln, Bochum, Regensburg) laufen bis 2031 ohne Fehler, mit 12 Jobwechseln, Auf- und Abstiegen. Der Artikelsweep mit Würzburger Kickers (Plural) findet nichts, mit Trainerin nur KV4. Vier weitere Karrieren mit Trainerin und Lernstufen (Frankfurt, Hertha, Cottbus, Verl) laufen bis 2030 ohne Fehler, mit 15 Jobwechseln.
+
+**KW (21.12.2026, popolupo):** KV1 bis KV4 nachgeprüft, ohne Fund. Das Elfmeterschießen zählt aus Sicht des Heimvereins des jeweiligen Spiels, im Finale wie im Rückspiel; `data-roll` ist maskiert; `trainerIn` und der Artikel folgen `S.mgrW`.
 
