@@ -5371,6 +5371,9 @@ Geprüft wurde 061ffb8..7a7397d (die Behebungen KU1 bis KU8) und die Konfliktlö
 | KV1 | Ein Europapokalspiel mit Elfmeterschießen (Finale oder Rückspiel) stand im Kalender als U, im DFB-Pokal aber als S oder N. Grund: `euKalTermin` verglich nur die Tore. | behoben: Das Elfmeterschießen entscheidet wie im DFB-Pokal. Der Rauchtest prüft ein verlorenes Finale (auf 7a7397d rot) |
 | KV2 | Die Statistik-Seiten rollen seit KU8 in einem eigenen Bereich. Er hieß auf jeder Seite gleich, darum begann zum Beispiel „Rekorde“ an der Stelle, bis zu der man im „Archiv“ gerollt hatte. | behoben: `data-roll` mit der gewählten Statistik, eine andere Seite beginnt oben. Der Rauchtest prüft es (auf 7a7397d rot) |
 | KV3 | Die Erklärung am Spielfeld (aus dem Merge) sprach nur von einem farbigen Ring. Seit UX3 steht dort ! oder ✕. | behoben: Die Erklärung nennt beide Zeichen |
+| KV4 | Nebenfund im Artikelsweep mit Trainerin und Lernstufen (Werder Bremen): Der Besuch im Zuhause (N185, aus Lauf 62) fragte „wie wohnt der Trainer?“, der Kapitän sagte „Trainer, haben Sie kurz Zeit?“. | behoben: weibliche Form über `trainerIn`. Sweep danach 0 Sätze mit männlicher Form (vorher 1) |
 
 Tests: ansichten-rauch (231 Prüfungen, 0 Probleme), europapokal, statistik, Seitentest layout TSG am Tag 70 grün. Die Gegenprobe auf einer Kopie von 7a7397d meldet 9 Probleme (KV1 und KV2 in drei Welten).
+
+Weitere Läufe am 21.12. auf dem Stand mit Lauf 69: Ein Spielstand der Alpha vom 14.12. (ab6cfdd) lädt fehlerfrei und spielt bis in die nächste Saison (altstand.pl). Vier Karrieren (Leipzig, Köln, Bochum, Regensburg) laufen bis 2031 ohne Fehler, mit 12 Jobwechseln, Auf- und Abstiegen. Der Artikelsweep mit Würzburger Kickers (Plural) findet nichts, mit Trainerin nur KV4.
 
