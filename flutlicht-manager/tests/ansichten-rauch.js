@@ -47,6 +47,12 @@ function rundgang(name,{W,F,ov}){
     const bez=W.ev('TF.bez');W.ev('TF.bez=1');try{const L=W.ev('trTreffer()').L,g=L.filter(p=>p.team>=0&&F.stammGeschuetzt(p)&&!(p.ct===1&&W.ev('vorvertragZeit()')));if(g.length)mel(`„bezahlbar“ zeigt ${g.length} Spieler, die ihr Verein nicht abgibt (${g[0].n})`);}finally{W.ev(`TF.bez=${JSON.stringify(bez)}`);}
     {const zu=W.ev("!!kwSperre(kwKacheln().find(x=>x.id==='finanzen'))"),knopf=/<button type="button" class="kasse"/.test(F.hdr());if(zu===knopf)mel(`Kontostand ${knopf?'ist ein Knopf, obwohl die Finanzen gesperrt sind':'ist kein Knopf, obwohl die Finanzen frei sind'} (Prüfung KU5)`);}
     W.ev("TAB='buero'");return html;});
+  // Prüfung KV (21.12.2026): Europapokal im Elfmeterschießen verloren heißt N, nicht U; jede weitere Statistik hat ihren eigenen Rollschlüssel (beginnt oben)
+  pruefe(`${name}: KV`,()=>{const mel=t=>melde(`${name}: KV`,t);
+    const k=W.ev("(()=>{const alt=euMeineSpiele,o=S.my?0:1;euMeineSpiele=()=>[{wb:'el',runde:'fin',leg:0,tag:S.tag,min:0,h:S.my,a:o,hg:1,ag:1,pen:[4,5]}];try{return euKalTermin(S.tag);}finally{euMeineSpiele=alt;}})()");
+    if(!k||!k.wort||k.wort[0]!=='N')mel(`Europapokal-Finale im Elfmeterschießen verloren steht im Kalender als ${k&&k.wort?k.wort[0]:'ohne Zeichen'} statt N`);
+    const alt=W.ev('STV');let h='';try{for(const s of ['rekorde','archiv']){W.ev(`STV='${s}'`);const x=W.ev('statistikAnsicht()');h+=x;if(!new RegExp(`class="st-rest" data-roll="${s}"`).test(x))mel(`Statistik ${s}: Bereich ohne eigenen Rollschlüssel, er übernimmt die Rollstelle der vorigen Statistik`);}}finally{W.ev(`STV=${JSON.stringify(alt)}`);}
+    return h;});
   {const GLEICH_OK={testspiele:'Testspiele, Sommerpause und Lager sind eigene Termine auf der Trainingsseite',europa:'eigener Wettbewerb, nur sichtbar mit Europapokal, auf der Pokalseite unter dem DFB-Pokal'},K=W.ev('kwKacheln()'),seite={}; /* doppelte Kacheln (Test 5 N141): zwei Kacheln für dieselbe Seite nur mit Grund */
     K.forEach(k=>{if(GLEICH_OK[k.id])return;if(seite[k.tab])melde(`${name}: doppelte Kachel`,`${k.id} und ${seite[k.tab]} öffnen dieselbe Seite ${k.tab}`);else seite[k.tab]=k.id;});}
   pruefe(`${name}: Kachelwand`,()=>F.kachelwand());pruefe(`${name}: Kachelwand klein`,()=>F.kachelwand(true));

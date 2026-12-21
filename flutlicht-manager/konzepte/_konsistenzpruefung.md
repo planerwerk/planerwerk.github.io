@@ -5362,3 +5362,15 @@ Geprüft wurde der Unterschied dbb38a1..061ffb8 auf Fehler: Unterreiter, Statusz
 | KU7 | Der Lizenz-Knopf im Kopf war etwa 21 px hoch. | behoben: mindestens 24 px. Layout mit Lernstufen ohne Fund |
 | KU8 | Nebenfund: Ab dem ersten Spiel rollte der Spielplan als ganze Seite (bei 1280 px um 58 px, bei 1100 px um 80 px). Ursache war die versteckte Auswahlliste „Spieltag ansehen“, die außerhalb der rollenden Spalte lag. Die Statistik-Seiten Rekorde und Karriere waren höher als der Bildschirm (+112 px). Den Layout-Test am Tag 26 traf beides nicht. | behoben: Die Spalte ist Bezugsrahmen der Liste. Ehrungen, Rekorde, Archiv, Karriere und Sammlung rollen unter der Kopfkarte. Layout am Tag 70 bei 1280 und 1100 px ohne Fund (vorher 2 und 3 Funde) |
 
+## KV. Prüfung der Funde aus KU und des Merges von Lauf 69 (21.12.2026, popolupo)
+
+Geprüft wurde 061ffb8..7a7397d (die Behebungen KU1 bis KU8) und die Konfliktlösung in der Aufstellung aus dem Merge 88b0f370 (Lauf 69). Ohne Fund blieben `seiteTeil` mit `render.tab=null`, der Kontostand-Knopf mit `kwSperre`, der Sperrtext-Hinweis, `:has(~ .pk-schirm)`, die Spalte des Spielplans als Bezugsrahmen und die Konfliktlösung (Stärke-Farbbänder und Zeichen ✕/! stehen beide da, der Hinweistext ist der neue).
+
+| Nr. | Fund | Stand |
+|---|---|---|
+| KV1 | Ein Europapokalspiel mit Elfmeterschießen (Finale oder Rückspiel) stand im Kalender als U, im DFB-Pokal aber als S oder N. Grund: `euKalTermin` verglich nur die Tore. | behoben: Das Elfmeterschießen entscheidet wie im DFB-Pokal. Der Rauchtest prüft ein verlorenes Finale (auf 7a7397d rot) |
+| KV2 | Die Statistik-Seiten rollen seit KU8 in einem eigenen Bereich. Er hieß auf jeder Seite gleich, darum begann zum Beispiel „Rekorde“ an der Stelle, bis zu der man im „Archiv“ gerollt hatte. | behoben: `data-roll` mit der gewählten Statistik, eine andere Seite beginnt oben. Der Rauchtest prüft es (auf 7a7397d rot) |
+| KV3 | Die Erklärung am Spielfeld (aus dem Merge) sprach nur von einem farbigen Ring. Seit UX3 steht dort ! oder ✕. | behoben: Die Erklärung nennt beide Zeichen |
+
+Tests: ansichten-rauch (231 Prüfungen, 0 Probleme), europapokal, statistik, Seitentest layout TSG am Tag 70 grün. Die Gegenprobe auf einer Kopie von 7a7397d meldet 9 Probleme (KV1 und KV2 in drei Welten).
+
