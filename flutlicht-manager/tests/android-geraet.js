@@ -24,6 +24,11 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   const info=await pg.evaluate(()=>({art:typeof appArt==='function'&&appArt(),app:document.documentElement.getAttribute('data-app'),ua:navigator.userAgent.match(/Chrome\/[\d.]+/)?.[0],w:innerWidth,h:innerHeight,dpr:devicePixelRatio,bild:[...document.images].filter(i=>i.complete&&i.naturalWidth>0).length}));
   pruef(info.art==='android'&&info.app==='android','Spiel lädt aus der APK und erkennt die App',`${info.ua}, ${info.w}×${info.h} CSS-Pixel, Faktor ${info.dpr}`);
   await foto('1-start');
+  // Intro-Video beim Start (im Browsertest aus, weil dort navigator.webdriver gilt): Zurück-Taste überspringt es, sobald Überspringen erlaubt ist
+  const introDa=()=>pg.evaluate(()=>{const i=document.getElementById('intro');return !!(i&&!i.hidden&&i.innerHTML);});
+  if(await introDa()){const ab=await pg.evaluate(()=>typeof RIN==='function'?RIN().ueberspringenAb||0:3000);await warte(ab+800);await vorne('Intro');await sh('input keyevent 4');await warte(1200);
+    const noch=await introDa();pruef(!noch,'Zurück-Taste überspringt das Intro');if(noch)await pg.evaluate(()=>{const i=document.getElementById('intro');i.hidden=true;i.innerHTML='';});}
+  else log.push('Intro beim Start schon vorbei');
   // Lage der WebView auf dem Bildschirm: Ränder frei
   const top=await sh('dumpsys activity top'),m=top.match(/android\.webkit\.WebView\{[^}]*?\s(-?\d+),(-?\d+)-(-?\d+),(-?\d+)/),gr=(await sh('wm size')).match(/(\d+)x(\d+)/);
   const L=m?{x1:+m[1],y1:+m[2],x2:+m[3],y2:+m[4]}:null,BW=+gr[1],BH=+gr[2];
@@ -34,7 +39,8 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   await foto('2-buero');
   // Langes Drücken auf einen Knopf mit Hinweis
   const kn=await pg.evaluate(()=>{const b=[...document.querySelectorAll('header button[title]')].find(b=>b.offsetParent&&b.title.trim()&&b.title.trim()!==b.textContent.trim());if(!b)return null;b.setAttribute('data-test-lang','1');return b.title;});
-  if(kn){const p=await punkt('[data-test-lang]');log.push(`Knopf „${kn}“ bei ${p.x},${p.y}`);pruef(await vorne('langes Drücken'),'App ist vorne (kein Dialog davor)');
+  if(kn){const p=await punkt('[data-test-lang]');const drauf=await pg.evaluate(()=>{const b=document.querySelector('[data-test-lang]'),r=b.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return b.contains(e)?'Knopf':(e?e.tagName+'#'+e.id+'.'+e.className:'nichts');});
+    pruef(drauf==='Knopf','Unter dem Finger liegt der Knopf (nichts darüber)',drauf);log.push(`Knopf „${kn}“ bei ${p.x},${p.y}`);pruef(await vorne('langes Drücken'),'App ist vorne (kein Dialog davor)');
     await pg.evaluate(()=>{window.__ev=[];const t0=performance.now();const oH=window.langHinweis,oZ=window.langZeigen;window.langHinweis=z=>{const r=oH(z);window.__ev.push('hinweis('+(z?z.tagName+'.'+String(z.className&&z.className.baseVal!==undefined?z.className.baseVal:z.className).slice(0,20):'-')+')='+(r?'ja':'nein'));return r;};
       window.langZeigen=h=>{window.__ev.push('zeigen');try{return oZ(h);}catch(e){window.__ev.push('fehler zeigen:'+e.message);}};window.addEventListener('error',e=>window.__ev.push('fehler:'+e.message));
       ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','touchcancel','contextmenu','click','selectstart','dragstart'].forEach(k=>document.addEventListener(k,e=>{if(window.__ev.length<40&&!(k==='pointermove'&&window.__ev.some(x=>x.startsWith('pointermove'))))window.__ev.push(k+(e.pointerType?'/'+e.pointerType:'')+(k==='pointerdown'?'('+e.target.tagName+')':'')+'@'+Math.round(performance.now()-t0));},true));});await sh(`input swipe ${p.x} ${p.y} ${p.x} ${p.y} 1200`);await warte(700);
