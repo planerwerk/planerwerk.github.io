@@ -17,6 +17,7 @@ on:
       - 'flutlicht-manager/daten/**'
       - 'flutlicht-manager/schrift/**'
       - 'flutlicht-manager/bilder/**'
+      - 'flutlicht-manager/tests/android-geraet.*'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
@@ -46,6 +47,50 @@ jobs:
           name: Flutlicht-Manager-Android
           path: flutlicht-manager/android/dist/Flutlicht-Manager.apk
           if-no-files-found: error
+          retention-days: 7
+  # Gerätetest (K46, 24.12.): Testfassung (Debug, mit WebView-Fehlersuche) im Android-Emulator API 35, gesteuert mit adb und Playwright (tests/android-geraet.js).
+  # Bildschirmfotos und Ergebnis als Artefakt „Android-Geraetetest“. Hält die Veröffentlichung nicht auf.
+  geraetetest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testfassung bauen
+        working-directory: flutlicht-manager/android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Playwright (nur Kern, ohne Browser)
+        run: npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright-core@1.63.0
+      - name: KVM freischalten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator und Test
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash flutlicht-manager/tests/android-geraet.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-Geraetetest
+          path: geraet
           retention-days: 7
   # Eigener Job mit Schreibrecht (wie beim Windows-Installer, Prüfung GL11): Der Bau oben darf nur lesen.
   veroeffentlichen:

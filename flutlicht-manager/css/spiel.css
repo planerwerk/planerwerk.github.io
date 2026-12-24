@@ -685,6 +685,11 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 .erkl-kopf>:is(h2,h3,h4){display:block}
 .ev-dlg .zg-titel{display:none}
 #tip{position:fixed;z-index:90;display:none;max-width:320px;background:#23314a;color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none}
+/* K46: Hinweis bei langem Drücken (js/handy.js), über allen Fenstern; in der Android-App keine Textauswahl außer in Feldern und kein grauer Schimmer beim Tippen */
+#tip-lang{position:fixed;z-index:10000;max-width:min(320px,calc(100vw - 16px));background:#23314a;color:#fff;font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none}
+#tip-lang[hidden]{display:none}
+html[data-app] body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html[data-app] input,html[data-app] textarea,html[data-app] select,html[data-app] [contenteditable]{-webkit-user-select:text;user-select:text}
 /* Zielgespräch am Tisch (K35d N58): Gesicht, Satz, Geduld, drei Antworten mit Symbolen, Ergebnis mit Handschlag */
 .zg-tisch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
 .zg-sagt{font-size:17px;font-style:italic;margin:4px 0 8px}

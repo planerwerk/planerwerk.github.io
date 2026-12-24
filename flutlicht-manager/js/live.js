@@ -26,7 +26,7 @@ function liveFortsetzen(){if(!S.live||LIVE)return;if(S.live.tag!==S.tag||S.phase
   G.auto[s]=false;anwenden();liveAufbauen(v,'Fortgesetzt: Das Spiel steht wieder da, wo du aufgehört hast.');if(G.ende)liveAbpfiff();}
   // Prüfung JM7, JN1: Scheitert das Fortsetzen, kein halbes Live-Fenster und kein Versuch bei jedem „Weiter“. Das Spiel wird neu angepfiffen;
   // was im abgebrochenen Spiel schon wirkte (etwa eine Trainersperre nach Protest, JN2), bleibt (vorläufig, besser als ein Tag, der sich nicht beenden lässt).
-  catch(e){console.error(e);if(LIVE){clearInterval(LIVE.timer);LIVE=null;if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}
+  catch(e){console.error(e);if(LIVE){clearInterval(LIVE.timer);LIVE=null;appWach(false);if(typeof atmoStop==='function')atmoStop(true);if(typeof fansStop==='function')fansStop();}
     try{closeOv();}catch(e2){}S.live=null;if(typeof toast==='function')toast('Das unterbrochene Spiel ließ sich nicht fortsetzen. Es wird neu angepfiffen.');}}
 function liveEingriffAnwenden(G,s,e,spulen){const x=e.x||[];
   if(e.a==='zuruf')G.zuruf(s,x[0]);else if(e.a==='spieler')G.spielerZuruf(s,x[0],x[1]);else if(e.a==='taktik')G.taktik(s,x[0]);
@@ -53,8 +53,8 @@ function liveTitel(){const g=LIVE.v.platz.g;return g.titel;}
 function liveTab(k){if(!LIVE)return;liveHalten();LIVE.tab=k;LIVE.ereignis=null;liveRender();}
 // Wer eingreift (Reiter wechseln, Spieler zum Auswechseln wählen), hält das allein Weiterlaufen nach einem Ereignis an (Prüfung HV4)
 function liveHalten(){const L=LIVE;if(!L||!L.weiterT)return;clearTimeout(L.weiterT);L.weiterT=null;liveSteuer();}
-function liveStart(){const L=LIVE;if(!L||L.lauf||L.ende)return;L.lauf=true;L.ereignis=null;L.timer=setInterval(liveTick,RL.tempo[liveEinst().tempo]||1000);liveSteuer();}
-function liveStop(){const L=LIVE;if(!L)return;L.lauf=false;clearInterval(L.timer);L.timer=null;if(L.weiterT){clearTimeout(L.weiterT);L.weiterT=null;}liveSichern();liveSteuer();}
+function liveStart(){const L=LIVE;if(!L||L.lauf||L.ende)return;L.lauf=true;L.ereignis=null;L.timer=setInterval(liveTick,RL.tempo[liveEinst().tempo]||1000);appWach(true);liveSteuer();}
+function liveStop(){const L=LIVE;if(!L)return;L.lauf=false;clearInterval(L.timer);L.timer=null;appWach(false);if(L.weiterT){clearTimeout(L.weiterT);L.weiterT=null;}liveSichern();liveSteuer();}
 // Eine Minute weiter, danach prüfen, ob angehalten wird
 // Halbzeit, Verlängerung und Elfmeterschießen holen den Reiter Spiel nach vorn, sonst stand man im Reiter Wechsel ohne Kabine (Test 7 N188)
 function liveTick(){const L=LIVE;if(!L)return;const G=L.G;if(G.ende){liveAbpfiff();return;}

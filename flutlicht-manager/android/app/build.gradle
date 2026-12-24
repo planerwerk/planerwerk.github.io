@@ -25,7 +25,7 @@ android {
     lint { checkReleaseBuilds false; abortOnError false }
     androidResources { noCompress += ['webp', 'webm', 'mp4', 'mp3', 'ogg', 'woff2'] }
 }
-dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1'; implementation 'androidx.activity:activity:1.9.3' }
 def spielKopieren = tasks.register('spielKopieren', Sync) {
     from(rootProject.file('..')) {
         include 'index.html', 'css/**', 'js/**', 'daten/**', 'schrift/**', 'bilder/**'

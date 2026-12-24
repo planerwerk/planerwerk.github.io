@@ -3,9 +3,14 @@ package de.flutlicht.manager;
 // Flutlicht Manager als Android-App (24.12.2026, Claude): eine WebView zeigt das Spiel aus den Assets unter https://appassets.androidplatform.net/assets/www/.
 // Wie in der Windows-App (desktop/preload.js) stellt window.flutlichtApp das Speichern als Datei bereit (lesen, schreiben, ort), ohne die Größengrenze
 // des Browser-Speichers. Dazu datei(): Spielstand als Datei in „Downloads/Flutlicht Manager“ sichern, und art() = "android" für die Texte im Spiel.
+// K46 (Handy, 24.12.): Zurück-Taste fragt appZurueck() im Spiel (js/handy.js), sonst geht die App in den Hintergrund. Ränder: Ab Android 11 zeichnet die App
+// bis an den Rand (ab Android 15 Pflicht bei targetSdk 35); Status-, Navigationsleiste, Kamera-Aussparung und Tastatur bleiben frei, dahinter die Farbe der Seite
+// (farbe()). Im Hintergrund stehen die Zeitgeber still (Live-Spiel hält an), wach() hält den Bildschirm an, solange ein Live-Spiel läuft.
 
-import android.app.Activity;
 import android.content.ContentValues;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
+import android.graphics.Insets;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -13,15 +18,22 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONTokener;
@@ -31,20 +43,27 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class MainActivity extends Activity {
+public class MainActivity extends ComponentActivity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/www/index.html";
     private static final int DATEI_WAHL = 1;
     private WebView web;
+    private FrameLayout rahmen;
     private ValueCallback<Uri[]> dateiWahl;
 
     @Override
     protected void onCreate(Bundle zustand) {
         super.onCreate(zustand);
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true); // nur Testfassung (Gerätetest)
+        rahmen = new FrameLayout(this);
+        rahmen.setBackgroundColor(Color.rgb(0xe8, 0xef, 0xf6));
         web = new WebView(this);
-        setContentView(web);
+        rahmen.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(rahmen);
+        raender();
         final WebViewAssetLoader lader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         WebSettings s = web.getSettings();
@@ -64,6 +83,12 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                recreate(); // Seite abgestürzt (zum Beispiel Speicher knapp): neu aufbauen statt die App zu beenden; der Spielstand liegt als Datei
+                return true;
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if (HOST.equals(u.getHost())) return false;
@@ -80,7 +105,49 @@ public class MainActivity extends Activity {
                 return true; // Spielstand laden und eigene Wappen: Dateiauswahl von Android
             }
         });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Zurück: erst das Spiel fragen (Hinweis, Fenster, eine Ebene zurück, ins Büro), sonst in den Hintergrund. Gespeichert ist ohnehin.
+                web.evaluateJavascript("(function(){try{return typeof appZurueck==='function'?appZurueck():0;}catch(e){return 0;}})()", r -> {
+                    if (!"1".equals(r)) moveTaskToBack(true);
+                });
+            }
+        });
         if (zustand != null) web.restoreState(zustand); else web.loadUrl(START);
+    }
+
+    // Ab Android 11 bis an den Rand zeichnen und die Ränder selbst freihalten (Statusleiste, Navigationsleiste, Kamera-Aussparung, Tastatur).
+    // Darunter (Android 7 bis 10) legt das System die App ohnehin unter die Statusleiste, nur deren Farbe kommt von farbe().
+    private void raender() {
+        if (Build.VERSION.SDK_INT < 30) return;
+        getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        rahmen.setOnApplyWindowInsetsListener((v, ins) -> {
+            Insets s = ins.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            Insets t = ins.getInsets(WindowInsets.Type.ime());
+            v.setPadding(s.left, s.top, s.right, Math.max(s.bottom, t.bottom));
+            return WindowInsets.CONSUMED;
+        });
+    }
+
+    private void leisten(int farbe) {
+        rahmen.setBackgroundColor(farbe);
+        boolean hell = (Color.red(farbe) * 299 + Color.green(farbe) * 587 + Color.blue(farbe) * 114) / 1000 > 140;
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(hell ? m : 0, m);
+            }
+        } else {
+            getWindow().setStatusBarColor(farbe);
+            getWindow().setNavigationBarColor(farbe);
+            int f = getWindow().getDecorView().getSystemUiVisibility();
+            int m = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+            getWindow().getDecorView().setSystemUiVisibility(hell ? (f | m) : (f & ~m));
+        }
     }
 
     @Override
@@ -97,19 +164,11 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle aus) { super.onSaveInstanceState(aus); web.saveState(aus); }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); } // Seite unsichtbar (das Spiel speichert dabei), Zeitgeber stehen
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); }
 
-    @Override
-    public void onBackPressed() {
-        // Zurück schließt zuerst ein offenes Fenster im Spiel (wie Escape), sonst geht die App in den Hintergrund. Gespeichert ist ohnehin nach jedem Spieltag.
-        web.evaluateJavascript("(function(){try{var x=document.querySelector('#ov .ovb .x');if(x){x.click();return 1;}"
-                + "var z=document.querySelector('.akopf .zurueck');if(z){z.click();return 1;}}catch(e){}return 0;})()", r -> {
-            if (!"1".equals(r)) moveTaskToBack(true);
-        });
-    }
 
     private final class Bruecke {
         private final Pattern NAME = Pattern.compile("^[a-z0-9-]{1,64}$");
@@ -153,6 +212,21 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String art() { return "android"; }
+
+        // Bildschirm an lassen (Live-Spiel läuft) oder wieder freigeben
+        @JavascriptInterface
+        public void wach(boolean an) {
+            runOnUiThread(() -> { if (an) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });
+        }
+
+        // Hintergrund der Seite als „rgb(r, g, b)“: Farbe hinter den Leisten, helle oder dunkle Symbole
+        @JavascriptInterface
+        public void farbe(String css) {
+            Matcher m = Pattern.compile("rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)").matcher(String.valueOf(css));
+            if (!m.find()) return;
+            int f = Color.rgb(Math.min(255, Integer.parseInt(m.group(1))), Math.min(255, Integer.parseInt(m.group(2))), Math.min(255, Integer.parseInt(m.group(3))));
+            runOnUiThread(() -> leisten(f));
+        }
 
         // Spielstand als Datei sichern: Android 10 und neuer in Downloads/Flutlicht Manager, älter im Ordner der App. Rückgabe: wo sie liegt, oder "" bei Fehler.
         @JavascriptInterface
