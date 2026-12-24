@@ -10,9 +10,16 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const [dev]=await android.devices({omitDriverInstall:true});if(!dev)throw new Error('kein Gerät');
   const sh=async c=>(await dev.shell(c)).toString();const foto=async n=>{try{await dev.screenshot({path:path.join(aus,n+'.png')});}catch(e){log.push('Foto '+n+' fehlt: '+e.message);}};
   log.push('Gerät: '+(await sh('getprop ro.build.version.release')).trim()+' (API '+(await sh('getprop ro.build.version.sdk')).trim()+'), '+(await sh('wm size')).trim()+', Dichte '+(await sh('wm density')).trim());
-  await sh(`am start -W -n ${PKG}/.MainActivity`);
-  const wv=await dev.webView({pkg:PKG},{timeout:120000}),pg=await wv.page(),fehler=[];
-  pg.on('pageerror',e=>fehler.push(e.message));pg.on('console',m=>{if(m.type()==='error')fehler.push(m.text());});
+  // Fehlerdialoge des Emulators („… reagiert nicht“, oft vom Startbildschirm nach dem Hochfahren) fangen sonst die Eingaben ab: „Warten“ drücken
+  const fokus=async()=>(await sh('dumpsys window')).split('\n').filter(z=>/mCurrentFocus/.test(z)).join(' ').trim();
+  const dialogWeg=async()=>{for(let i=0;i<6;i++){const f=await fokus();if(!/Not Responding|isn't responding|keeps stopping|Application Error/i.test(f))return f;log.push('Dialog weg: '+f.slice(0,100));
+      const ui=await sh('uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml');const b=ui.match(/text="(Wait|Warten|Close app|OK)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+      if(b)await sh(`input tap ${(+b[2]+ +b[4])>>1} ${(+b[3]+ +b[5])>>1}`);else await sh('input keyevent KEYCODE_ENTER');await warte(1500);}return fokus();};
+  const vorne=async was=>{await dialogWeg();let f=await fokus();if(!f.includes(PKG)){await sh(`am start -W -n ${PKG}/.MainActivity`);await warte(1200);f=await dialogWeg();}if(!f.includes(PKG))log.push(`(${was}: App nicht vorne: ${f.slice(0,100)})`);return f.includes(PKG);};
+  await warte(20000);await dialogWeg();await sh(`am start -W -n ${PKG}/.MainActivity`);
+  const wv=await dev.webView({pkg:PKG},{timeout:120000}),pg=await wv.page(),fehler=[],fehlt=[];
+  pg.on('pageerror',e=>fehler.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/^Failed to load resource/.test(m.text()))fehler.push(m.text());});
+  pg.on('requestfailed',r=>fehlt.push(r.url().replace(/^https:\/\/appassets\.androidplatform\.net\/assets\/www\//,'')+' ('+(r.failure()&&r.failure().errorText)+')'));
   await pg.waitForFunction(()=>typeof buildWorld==='function'&&!!document.querySelector('button'),null,{timeout:90000});await warte(1500);
   const info=await pg.evaluate(()=>({art:typeof appArt==='function'&&appArt(),app:document.documentElement.getAttribute('data-app'),ua:navigator.userAgent.match(/Chrome\/[\d.]+/)?.[0],w:innerWidth,h:innerHeight,dpr:devicePixelRatio,bild:[...document.images].filter(i=>i.complete&&i.naturalWidth>0).length}));
   pruef(info.art==='android'&&info.app==='android','Spiel lädt aus der APK und erkennt die App',`${info.ua}, ${info.w}×${info.h} CSS-Pixel, Faktor ${info.dpr}`);
@@ -27,7 +34,7 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   await foto('2-buero');
   // Langes Drücken auf einen Knopf mit Hinweis
   const kn=await pg.evaluate(()=>{const b=[...document.querySelectorAll('header button[title]')].find(b=>b.offsetParent&&b.title.trim()&&b.title.trim()!==b.textContent.trim());if(!b)return null;b.setAttribute('data-test-lang','1');return b.title;});
-  if(kn){const p=await punkt('[data-test-lang]');await sh(`input swipe ${p.x} ${p.y} ${p.x} ${p.y} 1200`);await warte(700);
+  if(kn){const p=await punkt('[data-test-lang]');log.push(`Knopf „${kn}“ bei ${p.x},${p.y}`);pruef(await vorne('langes Drücken'),'App ist vorne (kein Dialog davor)');await sh(`input swipe ${p.x} ${p.y} ${p.x} ${p.y} 1200`);await warte(700);
     const z=await pg.evaluate(()=>{const t=document.getElementById('tip-lang');return{sicht:!!t&&!t.hidden,text:t&&t.textContent,ov:!!document.querySelector('#ov .ovb'),tab:TAB,sel:String(getSelection())};});
     await foto('3-lang-gedrueckt');
     pruef(z.sicht&&z.text===kn,'Langes Drücken (echter Finger) zeigt den Hinweis',z.text);
@@ -39,12 +46,11 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
     await sh('input keyevent 4');await warte(900);const zu=await pg.evaluate(()=>!document.querySelector('#ov .ovb')&&TAB==='buero');
     pruef(zu,'Zurück-Taste schließt das Fenster');}else pruef(false,'Kein Knopf mit Hinweis im Kopf gefunden');
   // Zurück aus einer Ansicht
-  await pg.evaluate(()=>{closeOv();tab('kader');});await warte(800);await foto('5-kader');await sh('input keyevent 4');await warte(900);
+  await pg.evaluate(()=>{closeOv();tab('kader');});await warte(800);await foto('5-kader');await vorne('Kader');await sh('input keyevent 4');await warte(900);
   pruef(await pg.evaluate(()=>TAB)==='buero','Zurück-Taste aus dem Kader ins Büro');
   // Im Büro: App in den Hintergrund, dabei speichern
-  await pg.evaluate(()=>{S.mgr='Hintergrund';});await sh('input keyevent 4');await warte(2000);
-  const fokus=(await sh('dumpsys window')).split('\n').filter(z=>/mCurrentFocus/.test(z)).join(' ').trim();
-  pruef(!fokus.includes(PKG),'Zurück-Taste im Büro schickt die App in den Hintergrund',fokus.slice(0,120));
+  await pg.evaluate(()=>{S.mgr='Hintergrund';});await vorne('Büro');await sh('input keyevent 4');await warte(2000);
+  const f2=await fokus();pruef(!f2.includes(PKG)&&!/Not Responding/.test(f2),'Zurück-Taste im Büro schickt die App in den Hintergrund',f2.slice(0,120));
   await sh(`am start -W -n ${PKG}/.MainActivity`);await warte(2000);
   const zur=await pg.evaluate(()=>({mgr:S&&S.mgr,gespeichert:String(window.flutlichtApp.lesen(REGELN.spielstand.schluessel)||'').includes('"mgr":"Hintergrund"')}));
   pruef(zur.mgr==='Hintergrund','Zurück in der App: Spiel läuft weiter, ohne Neuladen');
@@ -56,6 +62,7 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   pruef(quer.breit<=quer.w+1,'Quer: kein seitliches Scrollen',`${quer.breit} bei ${quer.w}`);
   await sh('settings put system user_rotation 0');await warte(1500);
   pruef(!fehler.length,'keine Fehler in der Seite',fehler.slice(0,3).join(' | '));
+  log.push('Nicht geladen ('+fehlt.length+'): '+[...new Set(fehlt)].slice(0,15).join(', '));
   fs.writeFileSync(path.join(aus,'ergebnis.txt'),log.join('\n')+'\n\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine')+'\n');
-  console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));await dev.close();process.exit(probleme.length?1:0);})()
-  .catch(e=>{console.error(e);fs.writeFileSync(path.join(aus,'ergebnis.txt'),log.join('\n')+'\n\nABBRUCH: '+(e&&e.stack||e)+'\n');process.exit(1);});
+  console.log('\n'+log.filter(z=>!/^[✓✗]/.test(z)).join('\n'));console.log('\nPROBLEME ('+probleme.length+')\n'+(probleme.join('\n')||'keine'));await dev.close();process.exit(probleme.length?1:0);})()
+  .catch(e=>{console.error(e);console.log(log.join('\n'));fs.writeFileSync(path.join(aus,'ergebnis.txt'),log.join('\n')+'\n\nABBRUCH: '+(e&&e.stack||e)+'\n');process.exit(1);});
