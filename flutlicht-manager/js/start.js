@@ -180,7 +180,7 @@ function newGame(){const id=EIN.club!=null?EIN.club:Math.max(0,VEREINE.findIndex
   news(`Präsident ${pn} begrüßt dich und bespricht mit dir das Saisonziel.`,'good');
   // Co-Trainer und Trainerstab stehen in den Meldungen, die Tour startet über ❓ oben rechts (W5g2): im Einstieg nur noch der Präsident
   news(`${coR}${co?' '+co:''}: Schön, dass du da bist, Boss! Ich hab mich schon um die Trainingspläne für die Vorbereitung gekümmert. Soll ich dir alles zeigen? Klick oben rechts auf ❓.`);
-  S.einst=S.einst||{aus:{}};S.einst.testLive=1; /* Testspiele live ab Werk (Test 7 N184: „Es fangen keine Freundschaftsspiele an?“); ausschaltbar unter Training › Testspiele */
+  S.einst=S.einst||{aus:{}};S.einst.testLive=1;S.leben={tote:[],start:S.season}; /* Lebensgeschichte ab Spielstart (K45) */ /* Testspiele live ab Werk (Test 7 N184: „Es fangen keine Freundschaftsspiele an?“); ausschaltbar unter Training › Testspiele */
   experimenteAnwenden();save();EIN.s=0;TAB='buero';geschichteZeigen();window.scrollTo(0,0);} /* neue Regeln nach dem Spielstand (K02a): ein neues Spiel beginnt ohne; erst die Zeitung (K35c W5c1), dann das Büro, oben anfangen (Alpha-Check AC4) */
 
 // Neue Regeln ausprobieren (K02a): experimenteAnwenden und Co. stehen seit Prüfung FN1 in js/fenster.js, weil der Test-Simulator start.js nicht lädt.

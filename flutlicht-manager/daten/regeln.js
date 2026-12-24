@@ -1479,6 +1479,11 @@ const REGELN={
       lohn:{derby:{geld:0.5,vertrauen:3},plus:{vertrauen:2},jung:{ruf:1},null:{ruf:1},neu:{ruf:1},ruhe:{zh:4,geld:0.25},feiern:{zh:3},heim:{fans:3},pokal:{fans:2},huette:{geld:0.5},hoch:{ruf:1},sponsortag:{verein:250000},einer:{fans:2},cool:{medien:5},verkauf:{geld:1}},
       aus:{derby:{vertrauen:-1},plus:{vertrauen:-1},ruhe:{zh:-2},feiern:{zh:-1}}},
     // zuhause (§5): Stufen je Bereich mit Preis und laufenden Kosten je Monat, Spende, kleine Wirkungen; wiederverkauf: Anteil beim Wechsel, pauseTage: Urlaub nur ohne eigenes Spiel in so vielen Tagen
+    // Lebensgeschichte (K45, 24.12.2026, Claude, vorläufig): abstandTage zwischen zwei Lebenskarten (außer dem Abschied vom Haustier, der kommt, wenn es so weit ist).
+    // tier: je Art Preis im Tierheim, laufend je Monat, Alter beim Einzug und noch zu lebende Jahre (je von bis, fest aus dem Spielstand). ruhig: Anteil der Proteste,
+    // bei denen du mit Tier ruhig bleibst (Ermahnung statt Karte). trauerTage, trauerProtest: so lange ist die Karten-Chance beim Protest so viel höher. neuNachTagen: frühestens dann fragt das Tierheim.
+    leben:{abstandTage:300,tier:{arten:{hund:{n:'Hund',s:'🐕',preis:300,monat:60,alter:[1,5],jahre:[8,13]},katze:{n:'Katze',s:'🐈',preis:150,monat:30,alter:[1,4],jahre:[11,16]}},
+      ruhig:0.3,trauerTage:42,trauerProtest:1.3,neuNachTagen:300},biografie:{ehrlich:40000,leise:15000}},
     privat:{start:50000,netto:0.55,lizenzPlus:0.1,buchMax:30,wiederverkauf:0.5,pauseTage:10,praemien:{ziel:2,aufstieg:3,titel:4},
       zuhause:{wohnen:[{n:'Wohnung',preis:0,monat:1500},{n:'Reihenhaus',preis:350000,monat:1200},{n:'Haus mit Garten',preis:750000,monat:2000},{n:'Villa',preis:2500000,monat:5000}],
         auto:[{n:'Kleinwagen',preis:18000,monat:300},{n:'Kombi',preis:35000,monat:450},{n:'Elektroauto',k:'e',preis:55000,monat:400},{n:'Sportwagen',preis:180000,monat:1500}],

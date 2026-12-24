@@ -52,6 +52,18 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 70, 24.12.2026 (Claude): K45 Lebensgeschichte und Haustier
+
+- **Gebaut:** Lebenslauf aus dem Seed, Haustier (Tierheim, Ruhepol beim Protest, Abschied, Trauer, Tierheim fragt wieder), 10 Lebenskarten im Bereich K45 (selten, je Karriere einmal, 300 Tage Abstand). Konzept in konzepte/K45-lebensgeschichte.md.
+- **Gefunden und behoben:**
+  - „1 Jahre“ im Text (Abschied und Alter), jetzt `lbJahre`.
+  - Der Beginn der Lebensgeschichte wurde erst beim Öffnen von Zuhause gesetzt, ohne Zuhause wären nie Lebenskarten gekommen. Jetzt beim neuen Spiel und in jeder Kartenwoche.
+  - Kalibrierung zuerst gelb (Meisterpunkte 67, 66, 69, 65), weil die neuen Karten Würfel und Reihenfolge der übrigen Karten verschoben. Lebenskarten würfeln jetzt im eigenen Strom `leben`, danach bitgleich wie vorher (68, 70, 66, 72), grün.
+  - ui-layout: „Über dich“ unter der Szene machte die Szene bei 1280×720 so klein, dass Auto, Urlaub und Hobby unter 24 px fielen. Die Karte steht jetzt rechts.
+- **Tests:** leben (neu, 21 Prüfungen), karten (104 Karten), code, ansichten-rauch, karriere, schwierigkeit, presse, kalibrierung grün. Browser: ui-bedienung, ui-texte, ui-live-reiter, ui-zwei-saisons (554 s), ui-axe grün; ui-layout nach der Korrektur grün.
+
+---
+
 ## Lauf 69, 18.12.2026 (Claude): popolupo-alpha gemergt (UX2 bis UX5, Prüfung KU/KU8)
 
 - **Neu von popolupo (6 Commits, 7a7397d):** Unterreiter für Post (Nachrichten | Zu erledigen), Nachwuchs (Jugend | Zweite | Talente) und Pokal; Status nie nur als Farbe (S/U/N, Zonen, ✕/! statt ⚠); Klickflächen ab 24 px, geprüft in layout-seite; Post-Zähler stimmt beim Öffnen, „Gelesene löschen“ lässt sich zurückholen; Spielplan und Statistik rollen nicht mehr als ganze Seite.
