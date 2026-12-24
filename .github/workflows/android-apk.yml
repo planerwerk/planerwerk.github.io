@@ -1,0 +1,73 @@
+# Android-App für den Flutlicht Manager (WebView, Ordner flutlicht-manager/android, 24.12.2026).
+# Läuft auf einem Linux-Rechner von GitHub (dort ist das Android-SDK schon installiert), sobald sich das Spiel oder die App-Hülle ändert, oder von Hand.
+# Ergebnis: Flutlicht-Manager.apk als Artefakt des Laufs und in der Veröffentlichung „android“ mit immer gleichem Link, ohne Anmeldung:
+# https://github.com/planerwerk/planerwerk.github.io/releases/download/android/Flutlicht-Manager.apk
+# Die Veröffentlichung ist nicht „latest“, damit releases/latest weiter auf den Windows-Installer zeigt.
+# Signiert mit dem Testschlüssel android/flutlicht-test.keystore: Jede neue APK installiert sich über die alte, Spielstände bleiben.
+name: Android-APK
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/eager-tesla-glelt2']
+    paths:
+      - 'flutlicht-manager/android/**'
+      - 'flutlicht-manager/index.html'
+      - 'flutlicht-manager/js/**'
+      - 'flutlicht-manager/css/**'
+      - 'flutlicht-manager/daten/**'
+      - 'flutlicht-manager/schrift/**'
+      - 'flutlicht-manager/bilder/**'
+      - '.github/workflows/android-apk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: flutlicht-manager/android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: APK bauen
+        run: ./gradlew --no-daemon --stacktrace assembleRelease -PversionCode=${{ github.run_number }} -PversionName=0.2.${{ github.run_number }}
+      - run: mkdir -p dist && cp app/build/outputs/apk/release/app-release.apk dist/Flutlicht-Manager.apk && ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flutlicht-Manager-Android
+          path: flutlicht-manager/android/dist/Flutlicht-Manager.apk
+          if-no-files-found: error
+          retention-days: 7
+  # Eigener Job mit Schreibrecht (wie beim Windows-Installer, Prüfung GL11): Der Bau oben darf nur lesen.
+  veroeffentlichen:
+    needs: apk
+    if: github.ref == 'refs/heads/claude/eager-tesla-glelt2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Flutlicht-Manager-Android
+          path: dist
+      - name: Veröffentlichung „android“ aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: 0.2.${{ github.run_number }}
+        run: |
+          NOTES="Android-App (APK), Fassung $VERSION, Stand ${GITHUB_SHA::7}. Auf dem Handy öffnen: https://github.com/$GITHUB_REPOSITORY/releases/download/android/Flutlicht-Manager.apk – beim ersten Mal fragt Android, ob der Browser Apps installieren darf („Unbekannte Apps installieren“ erlauben). Neue Fassungen installieren sich über die alte, Spielstände bleiben."
+          if ! gh release view android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create android --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Flutlicht Manager für Android" --latest=false --notes "$NOTES"
+          fi
+          gh release upload android dist/Flutlicht-Manager.apk --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit android --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --latest=false

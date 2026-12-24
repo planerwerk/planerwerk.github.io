@@ -86,7 +86,8 @@ let SPEICHER_FEHLER=false;
 // Speicherort (Desktop-App, 26.11.): In der Windows-App (Ordner desktop/) liegt der Spielstand als Datei im Benutzerordner, ohne die Größengrenze des Browsers
 // und ohne das Löschen nach sieben Tagen (konzepte/_luecken.md L1). Die App stellt dafür window.flutlichtApp bereit (desktop/preload.js). Im Browser wie bisher localStorage.
 const APP_SPEICHER=()=>(typeof window!=='undefined'&&window.flutlichtApp)||null;
-const speicherOrt=()=>APP_SPEICHER()?'auf diesem Rechner':'in diesem Browser'; // in der Windows-App nicht „Browser“ (Textprüfung 10.12.2026)
+const appArt=()=>{const A=APP_SPEICHER();try{return A&&typeof A.art==='function'?String(A.art()):A?'windows':'';}catch(e){return A?'windows':'';}}; // Android-App (android/) meldet sich mit art()
+const speicherOrt=()=>APP_SPEICHER()?(appArt()==='android'?'auf diesem Gerät':'auf diesem Rechner'):'in diesem Browser'; // in der Windows-App nicht „Browser“ (Textprüfung 10.12.2026)
 // Gepackt im Browser-Speicher (Lücke L1, Prüfung GK6, 26.11., vorläufig): Safari nimmt je Seite nach bekannten Messungen nur etwa 2,5 Mio. Zeichen, der Spielstand hat
 // nach einer Saison rund 2,85 Mio. Lehnt der Browser das Speichern ab, legt das Spiel den Spielstand gepackt ab, ab dann bis zum Neuladen immer. Verfahren: LZW über die
 // UTF-8-Bytes, jeder Code 16 Bit, verteilt auf Zeichen mit 15 Bit ab 32 (keine Steuer- und keine Ersatzzeichen). Wörterbuch bis 65.536 Einträge; ist es voll, beginnt es

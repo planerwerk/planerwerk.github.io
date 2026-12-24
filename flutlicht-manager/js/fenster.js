@@ -353,7 +353,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
 // Fehlermeldung für die Alpha (29.11., popolupo): kurze Angaben zum Kopieren, damit sich ein Fehler nachstellen lässt. Der Spielstand selbst kommt über „Exportieren …“.
 function fehlerberichtText(){const t=S&&S.teams?S.teams[S.my]:null,lz=S&&S.lizenz&&S.lizenz.an?`, Lizenz ${lizenzName(S.lizenz.stufe)}`:'';
   return[`Flutlicht Manager ${REGELN.spielversion||''}`,`Seed ${S.seed}, Spielstand-Version ${S.v}`,`Saison ${S.season}/${(S.season+1)%100}, ${datumLang(S.tag)}, Phase ${S.phase}${S.fired?', entlassen':''}`,
-    t?`Verein ${t.name} (${t.lg}. Liga)`:'ohne Verein',`Ansicht ${TAB}, Schwierigkeit ${stufe().name}${lz}`,`${APP_SPEICHER()?'Windows-App':'Browser'}`,'Was ist passiert? (bitte ergänzen)'].join('\n');}
+    t?`Verein ${t.name} (${t.lg}. Liga)`:'ohne Verein',`Ansicht ${TAB}, Schwierigkeit ${stufe().name}${lz}`,`${APP_SPEICHER()?(appArt()==='android'?'Android-App':'Windows-App'):'Browser'}`,'Was ist passiert? (bitte ergänzen)'].join('\n');}
 function fehlerberichtKopieren(){const ta=document.getElementById('fehlerbericht'),text=ta?ta.value:fehlerberichtText(),fertig=()=>toast('Angaben kopiert. Bitte mit einer kurzen Beschreibung weitergeben, dazu wenn möglich den Spielstand als Datei.');
   const markieren=()=>{if(ta){ta.hidden=false;ta.select();}toast('Text ist markiert – bitte manuell kopieren.');};
   try{navigator.clipboard.writeText(text).then(fertig,markieren);}catch(e){markieren();}}
@@ -389,6 +389,7 @@ function dateiWaehlen(){const f=document.getElementById('datei-laden');if(f)f.cl
 function saveDatei(){if(!S)return;let j;try{j=JSON.stringify(S);}catch(e){toast('Der Spielstand ließ sich nicht schreiben.');return;}
   let tag='';try{tag=datumVon(S.tag).toISOString().slice(0,10);}catch(e){tag=S.season+'-'+S.tag;}
   const name=`${REGELN.spielstand.dateiName}-${String((myT()||{}).sh||'spiel').toLowerCase()}-${tag}.json`;
+  const A=APP_SPEICHER();if(A&&typeof A.datei==='function'){let wo='';try{wo=A.datei(name,j);}catch(e){}if(wo){sicherungMerken();toast('Spielstand gesichert: '+wo);}else toast('Das Sichern als Datei hat nicht geklappt. Nimm den Text-Code.');return;} /* Android-App: Downloads statt Blob-Adresse (die WebView lädt keine Blob-Adressen herunter) */
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();
     /* Adresse erst nach einer Minute freigeben: Mobile Browser holen die Datei teils später ab (Prüfung GK3). Ob die Datei ankam, sieht das Spiel nicht, deshalb der Hinweis im Text. */
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);sicherungMerken();toast('Spielstand als Datei bereitgestellt: '+name+'. Prüfe, ob sie bei deinen Downloads liegt.');}catch(e){toast('Der Browser hat das Sichern als Datei abgelehnt. Nimm den Text-Code.');}}

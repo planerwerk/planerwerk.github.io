@@ -1,0 +1,36 @@
+// Das Spiel wird vor jedem Bau aus den Ordnern darüber kopiert (wie desktop/kopieren.js), ohne Rohdaten (.md, .csv, .pl). Nichts davon liegt doppelt im Repository.
+// Signiert mit dem Testschlüssel ../flutlicht-test.keystore: gleiche Signatur bei jedem Bau, damit eine neue APK über die alte installiert werden kann (Spielstände bleiben).
+// Der Schlüssel ist nur für Testfassungen zum Seitenladen gedacht, das Passwort steht offen hier. Für einen Store bräuchte es einen geheimen Schlüssel.
+plugins { id 'com.android.application' }
+def spielOrdner = layout.buildDirectory.dir('spiel')
+android {
+    namespace 'de.flutlicht.manager'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.flutlicht.manager'
+        minSdk 24
+        targetSdk 35
+        versionCode((project.findProperty('versionCode') ?: '1') as int)
+        versionName(project.findProperty('versionName') ?: '0.2.0')
+    }
+    signingConfigs {
+        test { storeFile file('../flutlicht-test.keystore'); storePassword 'flutlicht'; keyAlias 'flutlicht'; keyPassword 'flutlicht' }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.test }
+        debug { signingConfig signingConfigs.test }
+    }
+    sourceSets { main { assets.srcDirs += [spielOrdner.get().asFile] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+    androidResources { noCompress += ['webp', 'webm', 'mp4', 'mp3', 'ogg', 'woff2'] }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+def spielKopieren = tasks.register('spielKopieren', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'css/**', 'js/**', 'daten/**', 'schrift/**', 'bilder/**'
+        exclude '**/*.md', '**/*.csv', '**/*.pl'
+    }
+    into spielOrdner.map { it.dir('www') }
+}
+tasks.named('preBuild') { dependsOn spielKopieren }

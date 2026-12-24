@@ -1,0 +1,5 @@
+// Flutlicht Manager als Android-App (24.12.2026, Claude): eine WebView mit dem Spiel aus den Ordnern darüber (index.html, css, js, daten, schrift, bilder).
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+rootProject.name = 'flutlicht-manager-android'
+include ':app'

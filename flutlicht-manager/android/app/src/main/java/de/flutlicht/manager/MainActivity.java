@@ -1,0 +1,182 @@
+package de.flutlicht.manager;
+
+// Flutlicht Manager als Android-App (24.12.2026, Claude): eine WebView zeigt das Spiel aus den Assets unter https://appassets.androidplatform.net/assets/www/.
+// Wie in der Windows-App (desktop/preload.js) stellt window.flutlichtApp das Speichern als Datei bereit (lesen, schreiben, ort), ohne die Größengrenze
+// des Browser-Speichers. Dazu datei(): Spielstand als Datei in „Downloads/Flutlicht Manager“ sichern, und art() = "android" für die Texte im Spiel.
+
+import android.app.Activity;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import androidx.webkit.WebViewAssetLoader;
+
+import org.json.JSONTokener;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+
+public class MainActivity extends Activity {
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String START = "https://" + HOST + "/assets/www/index.html";
+    private static final int DATEI_WAHL = 1;
+    private WebView web;
+    private ValueCallback<Uri[]> dateiWahl;
+
+    @Override
+    protected void onCreate(Bundle zustand) {
+        super.onCreate(zustand);
+        web = new WebView(this);
+        setContentView(web);
+        final WebViewAssetLoader lader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.addJavascriptInterface(new Bruecke(), "flutlichtApp");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                return lader.shouldInterceptRequest(r.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost())) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* kein Browser */ }
+                return true; // Links nach draußen im Browser, nicht in der App
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> rueckruf, FileChooserParams p) {
+                if (dateiWahl != null) dateiWahl.onReceiveValue(null);
+                dateiWahl = rueckruf;
+                try { startActivityForResult(p.createIntent(), DATEI_WAHL); } catch (Exception e) { dateiWahl = null; return false; }
+                return true; // Spielstand laden und eigene Wappen: Dateiauswahl von Android
+            }
+        });
+        if (zustand != null) web.restoreState(zustand); else web.loadUrl(START);
+    }
+
+    @Override
+    protected void onActivityResult(int code, int ergebnis, Intent daten) {
+        if (code == DATEI_WAHL && dateiWahl != null) {
+            dateiWahl.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(ergebnis, daten));
+            dateiWahl = null;
+            return;
+        }
+        super.onActivityResult(code, ergebnis, daten);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle aus) { super.onSaveInstanceState(aus); web.saveState(aus); }
+
+    @Override
+    protected void onPause() { super.onPause(); web.onPause(); }
+
+    @Override
+    protected void onResume() { super.onResume(); web.onResume(); }
+
+    @Override
+    public void onBackPressed() {
+        // Zurück schließt zuerst ein offenes Fenster im Spiel (wie Escape), sonst geht die App in den Hintergrund. Gespeichert ist ohnehin nach jedem Spieltag.
+        web.evaluateJavascript("(function(){try{var x=document.querySelector('#ov .ovb .x');if(x){x.click();return 1;}"
+                + "var z=document.querySelector('.akopf .zurueck');if(z){z.click();return 1;}}catch(e){}return 0;})()", r -> {
+            if (!"1".equals(r)) moveTaskToBack(true);
+        });
+    }
+
+    private final class Bruecke {
+        private final Pattern NAME = Pattern.compile("^[a-z0-9-]{1,64}$");
+
+        private File ordner() { File d = new File(getFilesDir(), "spielstaende"); d.mkdirs(); return d; }
+
+        private File datei(String k) {
+            if (k == null || !NAME.matcher(k).matches()) throw new IllegalArgumentException("ungültiger Name");
+            return new File(ordner(), k + ".json");
+        }
+
+        // Lesen: Datei oder null. Ist sie kaputt, gilt die Sicherungskopie vom vorigen Speichern (wie desktop/main.js).
+        @JavascriptInterface
+        public String lesen(String k) {
+            try {
+                File f = datei(k);
+                for (File x : new File[]{f, new File(f.getPath() + ".vorher")}) {
+                    if (!x.exists()) continue;
+                    byte[] b = new byte[(int) x.length()];
+                    try (FileInputStream in = new FileInputStream(x)) { int n = 0; while (n < b.length) { int r = in.read(b, n, b.length - n); if (r < 0) break; n += r; } }
+                    String t = new String(b, StandardCharsets.UTF_8);
+                    try { new JSONTokener(t).nextValue(); return t; } catch (Exception e) { /* nächste */ }
+                }
+            } catch (Exception e) { /* null */ }
+            return null;
+        }
+
+        // Schreiben: erst die neue Datei vollständig (sync), dann die bisherige zu .vorher, dann die neue an ihren Platz.
+        @JavascriptInterface
+        public boolean schreiben(String k, String v) {
+            try {
+                File f = datei(k), neu = new File(f.getPath() + ".neu"), vorher = new File(f.getPath() + ".vorher");
+                try (FileOutputStream out = new FileOutputStream(neu)) { out.write(String.valueOf(v).getBytes(StandardCharsets.UTF_8)); out.getFD().sync(); }
+                if (f.exists() && f.length() > 0) { vorher.delete(); f.renameTo(vorher); }
+                return neu.renameTo(f);
+            } catch (Exception e) { return false; }
+        }
+
+        @JavascriptInterface
+        public String ort() { try { return ordner().getPath(); } catch (Exception e) { return ""; } }
+
+        @JavascriptInterface
+        public String art() { return "android"; }
+
+        // Spielstand als Datei sichern: Android 10 und neuer in Downloads/Flutlicht Manager, älter im Ordner der App. Rückgabe: wo sie liegt, oder "" bei Fehler.
+        @JavascriptInterface
+        public String datei(String name, String inhalt) {
+            String n = String.valueOf(name).replaceAll("[^A-Za-z0-9._-]", "_");
+            byte[] b = String.valueOf(inhalt).getBytes(StandardCharsets.UTF_8);
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues w = new ContentValues();
+                    w.put(MediaStore.MediaColumns.DISPLAY_NAME, n);
+                    w.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    w.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Flutlicht Manager");
+                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, w);
+                    if (u == null) return "";
+                    try (OutputStream out = getContentResolver().openOutputStream(u)) { if (out == null) return ""; out.write(b); }
+                    return "Downloads/Flutlicht Manager/" + n;
+                }
+                File d = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                if (d == null) return "";
+                d.mkdirs();
+                File f = new File(d, n);
+                try (FileOutputStream out = new FileOutputStream(f)) { out.write(b); }
+                return f.getPath();
+            } catch (Exception e) { return ""; }
+        }
+    }
+}
