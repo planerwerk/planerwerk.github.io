@@ -52,6 +52,20 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 72, 24.12.2026 (Claude): K46 Handy, Gesten und Gerätetest
+
+**Gegenstand:** `js/handy.js` (langes Drücken zeigt `title`/`data-tip`, `appZurueck`, `appSichtbar`, `appWach`, `appFarbe`), Android-Hülle (OnBackPressedCallback, Ränder ab Android 11, Hintergrund, Bildschirm wach, Neuaufbau nach Absturz), Gerätetest im Emulator (`tests/android-geraet.js`, Job `geraetetest`). Konzept `konzepte/K46-handy.md`.
+
+**Ergebnisse**
+- Gerätetest Android 15 (API 35, WebView Chrome 124), Lauf 51680424103 auf 8d115fa: 19 von 19 grün. APK 0.2.8 veröffentlicht.
+- Vier Funde nur auf dem Gerät, alle behoben (Einzelheiten in K46 §3): kein `visibilitychange` in der WebView, Klicksperre nach langem Drücken schluckte das nächste Tippen, `contextmenu` als Signal für langes Drücken, Intro über dem Spiel.
+- Fünf Läufe davor scheiterten an: doppelten Kotlin-Klassen (BOM), Fehlerdialog des Emulator-Startbildschirms (Test klickt „Warten“), falscher Annahme im Test zum Speichern, Intro unter dem Finger, einmal „429 Too Many Requests“ bei Maven Central (jetzt Gradle-Zwischenspeicher).
+- `tests/ui-handy.js` (neu, 18 Prüfungen, darunter der Fund mit der Klicksperre; scheitert mit dem alten Code), `ui-app-bruecke`, `ui-bedienung`, `ui-layout`, `ui-texte`, `ui-live-reiter`, `ui-sicherung`, `ui-zwei-saisons`: grün. Node: `code`, `ansichten-rauch`, `live`, `karten`, `leben`: grün.
+
+**Nicht geprüft:** echte Geräte anderer Hersteller und ältere Android-Fassungen (7 bis 10), Tastatur über Eingabefeldern, Ton auf dem Gerät (Emulator ohne Ton).
+
+---
+
 ## Lauf 71, 24.12.2026 (Claude): Android-App
 
 **Gegenstand:** Neuer Ordner `android/` (WebView mit dem Spiel, Brücke `window.flutlichtApp` wie in der Windows-App) und Workflow `.github/workflows/android-apk.yml`. Im Spiel: `saveDatei` nutzt in der App `datei()` (die WebView lädt keine Blob-Adressen herunter), `appArt()` und „auf diesem Gerät“.

@@ -20,7 +20,7 @@ Stand 24.12.2026, Claude. Anlass: Der Nutzer will die Android-App (Ordner `andro
 | Zurück-Taste | `appZurueck()`: 1. Hinweis zu, 2. alles, was Escape schließt (Szene, Auswahlliste, Fenster mit ✕), 3. Fenster ohne ✕ (Entscheidung nötig) bleibt offen mit „Erst entscheiden, dann geht es weiter.“, 4. „◀ Zurück“ der Ansicht (zum Beispiel im Einstieg), 5. ins Büro. Im Büro geht die App in den Hintergrund (nicht beenden). Android fragt das Spiel über `OnBackPressedCallback`: Ab targetSdk 36 ruft Android `onBackPressed` nicht mehr auf ([Android 16](https://developer.android.com/about/versions/16/behavior-changes-16)). | `js/handy.js`, `MainActivity.java` |
 | Kontextmenü, Textauswahl | In der App kein Menü des Systems und keine Textauswahl beim langen Drücken, außer in Eingabefeldern. Kein grauer Schimmer beim Tippen. Im Browser bleibt alles wie bisher. | `css/spiel.css` (`html[data-app]`) |
 | Ränder | Ab Android 11 zeichnet die App bis an den Rand und hält Statusleiste, Navigationsleiste, Kamera-Aussparung und Tastatur selbst frei. Dahinter die Farbe der Seite, Symbole hell oder dunkel passend (`appFarbe()` nach jedem Wechsel der Darstellung). | `MainActivity.java`, `js/handy.js` |
-| Hintergrund | Zeitgeber stehen still (`pauseTimers`): Das Live-Spiel hält an, solange die App nicht zu sehen ist. Gespeichert wird wie bisher beim Verstecken. | `MainActivity.java` |
+| Hintergrund | Die WebView meldet der Seite den Wechsel in den Hintergrund nicht (Fund im Gerätetest). Darum ruft die App `appSichtbar(false/true)`: Die Seite gilt dann als versteckt, Ton aus und Speichern laufen wie im Browser. Danach stehen die Zeitgeber still (`pauseTimers`): Das Live-Spiel hält an, solange die App nicht zu sehen ist. | `MainActivity.java`, `js/handy.js` |
 | Bildschirm wach | Solange ein Live-Spiel läuft, geht der Bildschirm nicht aus (`appWach`, `FLAG_KEEP_SCREEN_ON`). Angehalten oder vorbei: wieder normal. | `js/live.js`, `js/handy.js` |
 | Absturz der Seite | Stürzt die WebView ab (zum Beispiel Speicher knapp), baut die App sie neu auf, statt zu schließen. Der Spielstand liegt als Datei. | `MainActivity.java` |
 | Drehen | Drehen lädt die Seite nicht neu (`configChanges`). Hoch und quer erlaubt. | `AndroidManifest.xml` |
@@ -28,7 +28,13 @@ Stand 24.12.2026, Claude. Anlass: Der Nutzer will die Android-App (Ordner `andro
 ## 3. Geprüft
 
 - `tests/ui-handy.js` (Browser auf 412 × 915 mit echten Touch-Ereignissen): langes Drücken, Tippen, Zurück in allen Stufen, Kontextmenü, Textauswahl, Bildschirm wach.
-- `tests/android-geraet.js` (echte App im Emulator API 35, GitHub Actions, Job `geraetetest`): echte Eingaben über adb (langes Drücken, Tippen, Zurück-Taste, Drehen), Ränder, Speichern beim Wechsel in den Hintergrund. Bildschirmfotos als Artefakt „Android-Geraetetest“.
+- `tests/android-geraet.js` (echte App im Emulator Android 15, API 35, WebView Chrome 124, 1080 × 2400; GitHub Actions, Job `geraetetest`): echte Eingaben über adb (langes Drücken, Tippen, Zurück-Taste, Drehen), Intro überspringen, Ränder, Hintergrund (Sichtbarkeit, stehende Zeitgeber). Bildschirmfotos als Artefakt „Android-Geraetetest“. Stand 8d115fa: 19 von 19 grün.
+- **Funde nur auf dem Gerät** (im Browsertest unsichtbar):
+  1. Die WebView meldet `visibilitychange` nicht: Musik wäre im Hintergrund weitergelaufen. Behoben mit `appSichtbar`.
+  2. Nach einem langen Drücken schickt Android keinen Klick. Die Klicksperre blieb stehen und schluckte das nächste Tippen. Behoben, `ui-handy.js` prüft das jetzt.
+  3. Android meldet langes Drücken nach 0,5 bis 1,1 s als `contextmenu` (Zeigerart touch), ohne Abbruch der Zeiger-Ereignisse. Das Spiel nimmt beides als Auslöser, was zuerst kommt.
+  4. Beim Start läuft das Intro-Video (im Browsertest aus wegen `navigator.webdriver`). Die Zurück-Taste überspringt es.
+- Die Messwerte: Statusleiste 128 px, Navigationsleiste 63 px, das Spiel liegt dazwischen. Quer 866 × 364 CSS-Pixel ohne seitliches Scrollen.
 
 ## 4. Noch offen (nicht gebaut)
 
