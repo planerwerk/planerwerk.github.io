@@ -7,6 +7,13 @@ const HANDY={lang:500,weg:10,sperre:700};
 const appFarbe=()=>{const A=typeof APP_SPEICHER==='function'&&APP_SPEICHER();if(!A||typeof A.farbe!=='function'||typeof getComputedStyle!=='function')return;
   try{const leer=c=>!c||c==='transparent'||/rgba\(.*,\s*0\)$/.test(c);let c=getComputedStyle(document.body).backgroundColor;if(leer(c))c=getComputedStyle(document.documentElement).backgroundColor;if(!leer(c))A.farbe(c);}catch(e){}};
 const appWach=an=>{const A=typeof APP_SPEICHER==='function'&&APP_SPEICHER();if(A&&typeof A.wach==='function'){try{A.wach(!!an);}catch(e){}}};
+// Hintergrund (Android): Die WebView meldet der Seite den Wechsel in den Hintergrund nicht (Gerätetest 24.12., API 35). MainActivity ruft appSichtbar(false)
+// und appSichtbar(true); dann gilt document.hidden wie im Browser, und die vorhandenen Stellen laufen (Ton aus in klang.js, Speichern in hilfen.js).
+let SICHT_GESETZT=false;
+function appSichtbar(an){if(typeof document==='undefined'||typeof Event!=='function')return;
+  if(!an){if(document.visibilityState==='hidden')return;const d={configurable:true};Object.defineProperty(document,'visibilityState',{...d,get:()=>'hidden'});Object.defineProperty(document,'hidden',{...d,get:()=>true});SICHT_GESETZT=true;}
+  else{if(!SICHT_GESETZT)return;delete document.visibilityState;delete document.hidden;SICHT_GESETZT=false;if(document.visibilityState!=='visible')return;}
+  document.dispatchEvent(new Event('visibilitychange'));}
 // Hinweistext eines Elements: das nächste mit title oder data-tip (ⓘ), sonst nichts. Leere und reine Wiederholungen der Beschriftung zählen nicht.
 function langHinweis(el){let e=el;for(let i=0;e&&i<8;i++,e=e.parentElement){if(!e.getAttribute)continue;const t=(e.getAttribute('data-tip')||e.getAttribute('title')||'').trim();
     if(t&&t!==(e.textContent||'').trim())return{el:e,text:t};}return null;}

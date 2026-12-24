@@ -52,6 +52,7 @@ public class MainActivity extends ComponentActivity {
     private static final int DATEI_WAHL = 1;
     private WebView web;
     private FrameLayout rahmen;
+    private boolean weg; // App im Hintergrund
     private ValueCallback<Uri[]> dateiWahl;
 
     @Override
@@ -164,10 +165,22 @@ public class MainActivity extends ComponentActivity {
     protected void onSaveInstanceState(Bundle aus) { super.onSaveInstanceState(aus); web.saveState(aus); }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); } // Seite unsichtbar (das Spiel speichert dabei), Zeitgeber stehen
+    protected void onPause() {
+        // Erst dem Spiel sagen, dass es nicht mehr zu sehen ist (Ton aus, speichern; die WebView meldet das nicht selbst), dann die Zeitgeber anhalten (Live-Spiel steht)
+        super.onPause();
+        weg = true;
+        web.evaluateJavascript("(function(){try{if(typeof appSichtbar==='function')appSichtbar(false);}catch(e){}})()", r -> { if (weg) web.pauseTimers(); });
+        web.onPause();
+    }
 
     @Override
-    protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); }
+    protected void onResume() {
+        super.onResume();
+        weg = false;
+        web.resumeTimers();
+        web.onResume();
+        web.evaluateJavascript("(function(){try{if(typeof appSichtbar==='function')appSichtbar(true);}catch(e){}})()", null);
+    }
 
 
     private final class Bruecke {

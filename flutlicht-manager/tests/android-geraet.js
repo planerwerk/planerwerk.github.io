@@ -35,9 +35,11 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   // Langes Drücken auf einen Knopf mit Hinweis
   const kn=await pg.evaluate(()=>{const b=[...document.querySelectorAll('header button[title]')].find(b=>b.offsetParent&&b.title.trim()&&b.title.trim()!==b.textContent.trim());if(!b)return null;b.setAttribute('data-test-lang','1');return b.title;});
   if(kn){const p=await punkt('[data-test-lang]');log.push(`Knopf „${kn}“ bei ${p.x},${p.y}`);pruef(await vorne('langes Drücken'),'App ist vorne (kein Dialog davor)');
-    await pg.evaluate(()=>{window.__ev=[];const t0=performance.now();['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','touchcancel','contextmenu','click','selectstart','dragstart'].forEach(k=>document.addEventListener(k,e=>{if(window.__ev.length<40&&!(k==='pointermove'&&window.__ev.some(x=>x.startsWith('pointermove'))))window.__ev.push(k+(e.pointerType?'/'+e.pointerType:'')+'@'+Math.round(performance.now()-t0));},true));});await sh(`input swipe ${p.x} ${p.y} ${p.x} ${p.y} 1200`);await warte(700);
+    await pg.evaluate(()=>{window.__ev=[];const t0=performance.now();const oH=window.langHinweis,oZ=window.langZeigen;window.langHinweis=z=>{const r=oH(z);window.__ev.push('hinweis('+(z?z.tagName+'.'+String(z.className&&z.className.baseVal!==undefined?z.className.baseVal:z.className).slice(0,20):'-')+')='+(r?'ja':'nein'));return r;};
+      window.langZeigen=h=>{window.__ev.push('zeigen');try{return oZ(h);}catch(e){window.__ev.push('fehler zeigen:'+e.message);}};window.addEventListener('error',e=>window.__ev.push('fehler:'+e.message));
+      ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','touchcancel','contextmenu','click','selectstart','dragstart'].forEach(k=>document.addEventListener(k,e=>{if(window.__ev.length<40&&!(k==='pointermove'&&window.__ev.some(x=>x.startsWith('pointermove'))))window.__ev.push(k+(e.pointerType?'/'+e.pointerType:'')+(k==='pointerdown'?'('+e.target.tagName+')':'')+'@'+Math.round(performance.now()-t0));},true));});await sh(`input swipe ${p.x} ${p.y} ${p.x} ${p.y} 1200`);await warte(700);
     const z=await pg.evaluate(()=>{const t=document.getElementById('tip-lang');return{sicht:!!t&&!t.hidden,text:t&&t.textContent,ov:!!document.querySelector('#ov .ovb'),tab:TAB,sel:String(getSelection())};});
-    await foto('3-lang-gedrueckt');log.push('Ereignisse beim langen Drücken: '+(await pg.evaluate(()=>window.__ev.join(' '))));
+    await foto('3-lang-gedrueckt');log.push('Ereignisse beim langen Drücken: '+(await pg.evaluate(()=>window.__ev.join(' ')+' | tip-lang: '+(document.getElementById('tip-lang')?'da':'fehlt'))));
     pruef(z.sicht&&z.text===kn,'Langes Drücken (echter Finger) zeigt den Hinweis',z.text);
     pruef(!z.ov&&z.tab==='buero','Langes Drücken löst den Knopf nicht aus');
     pruef(!z.sel,'Langes Drücken markiert keinen Text',z.sel);
@@ -51,7 +53,7 @@ const warte=ms=>new Promise(r=>setTimeout(r,ms));
   pruef(await pg.evaluate(()=>TAB)==='buero','Zurück-Taste aus dem Kader ins Büro');
   // Im Büro: App in den Hintergrund, dabei speichern
   await pg.evaluate(()=>{S.mgr='Hintergrund';window.__sicht=[];document.addEventListener('visibilitychange',()=>window.__sicht.push(document.visibilityState));window.__tick=0;window.__ti=setInterval(()=>window.__tick++,100);});
-  await vorne('Büro');const t1=await pg.evaluate(()=>window.__tick);await sh('input keyevent 4');await warte(3000);const t2=await pg.evaluate(()=>window.__tick);
+  await vorne('Büro');const t1=await pg.evaluate(()=>window.__tick);await sh('input keyevent 4');await warte(3000);const t2=await pg.evaluate(()=>window.__tick);log.push('Im Hintergrund: visibilityState='+(await pg.evaluate(()=>document.visibilityState))+', Ereignisse '+(await pg.evaluate(()=>window.__sicht.join(','))));
   const f2=await fokus();pruef(!f2.includes(PKG)&&!/Not Responding/.test(f2),'Zurück-Taste im Büro schickt die App in den Hintergrund',f2.slice(0,120));
   await sh(`am start -W -n ${PKG}/.MainActivity`);await warte(2000);
   const zur=await pg.evaluate(()=>{clearInterval(window.__ti);return{mgr:S&&S.mgr,sicht:window.__sicht.join(',')};});

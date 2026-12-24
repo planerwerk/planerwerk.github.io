@@ -54,6 +54,9 @@ const BRUECKE=()=>{window.__wach=[];window.flutlichtApp={lesen:()=>null,schreibe
   const w=await pg.evaluate(()=>{const alt=window.liveSteuer;window.liveSteuer=()=>{};LIVE={lauf:false,ende:false};try{liveStart();}catch(e){}try{liveStop();}catch(e){}clearInterval(LIVE&&LIVE.timer);LIVE=null;window.liveSteuer=alt;return window.__wach.join(',');});
   pruef(w==='true,false','Live-Spiel: Bildschirm wach beim Start, frei beim Anhalten',w);
 
+  // Hintergrund: appSichtbar meldet je einmal hidden und visible, danach gilt wieder der echte Zustand
+  const sv=await pg.evaluate(()=>{const r=[];document.addEventListener('visibilitychange',()=>r.push(document.visibilityState));appSichtbar(false);appSichtbar(false);const mitte=document.hidden;appSichtbar(true);appSichtbar(true);return{r:r.join(','),mitte,ende:document.visibilityState};});
+  pruef(sv.r==='hidden,visible'&&sv.mitte===true&&sv.ende==='visible','App: Wechsel in den Hintergrund kommt als visibilitychange an (je einmal)',sv.r);
   // Browser ohne App: Kontextmenü bleibt, kein Kennzeichen
   const B=await seite(false);
   const kb=await B.pg.evaluate(()=>{const e=new MouseEvent('contextmenu',{bubbles:true,cancelable:true});document.body.dispatchEvent(e);return{p:e.defaultPrevented,a:document.documentElement.hasAttribute('data-app')};});
