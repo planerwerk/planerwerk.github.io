@@ -24,19 +24,20 @@ function langZeigen(h){if(typeof document==='undefined')return;let t=document.ge
   t.style.left=Math.round(Math.min(Math.max(8,r.left+r.width/2-tw/2),W-tw-8))+'px';t.style.top=Math.round(y)+'px';}
 const langWeg=()=>{const t=typeof document!=='undefined'&&document.getElementById('tip-lang');if(t&&!t.hidden){t.hidden=true;return true;}return false;};
 (function(){if(typeof document==='undefined'||!document.addEventListener||typeof window==='undefined')return;
-  let timer=null,x0=0,y0=0,bisKlick=0,ziel0=null,tDown=0;
+  let timer=null,x0=0,y0=0,bisKlick=0,ziel0=null,tDown=0,gezeigt=false; /* gezeigt: in diesem Drücken kam der Hinweis */
   const ab=()=>{if(timer){clearTimeout(timer);timer=null;}};
-  const zeigeFuer=z=>{const h=z&&langHinweis(z);if(!h)return false;langZeigen(h);bisKlick=Date.now()+HANDY.sperre;if(navigator.vibrate){try{navigator.vibrate(15);}catch(x){}}return true;};
-  document.addEventListener('pointerdown',e=>{langWeg();ab();if(e.pointerType!=='touch'||!e.isPrimary)return;x0=e.clientX;y0=e.clientY;ziel0=e.target;tDown=Date.now();
+  const zeigeFuer=z=>{const h=z&&langHinweis(z);if(!h)return false;langZeigen(h);gezeigt=true;bisKlick=Date.now()+HANDY.sperre;if(navigator.vibrate){try{navigator.vibrate(15);}catch(x){}}return true;};
+  // Jedes neue Drücken beginnt ohne Sperre: Android schickt nach langem Drücken keinen Klick, eine alte Sperre schluckte sonst das nächste Tippen (Gerätetest 24.12.)
+  document.addEventListener('pointerdown',e=>{langWeg();ab();bisKlick=0;gezeigt=false;if(e.pointerType!=='touch'||!e.isPrimary)return;x0=e.clientX;y0=e.clientY;ziel0=e.target;tDown=Date.now();
     timer=setTimeout(()=>{timer=null;zeigeFuer(ziel0);},HANDY.lang);},true);
   document.addEventListener('pointermove',e=>{if(timer&&Math.hypot(e.clientX-x0,e.clientY-y0)>HANDY.weg)ab();},true);
-  document.addEventListener('pointerup',e=>{ab();if(bisKlick)bisKlick=Date.now()+HANDY.sperre;},true); /* Sperre ab dem Loslassen, auch nach langem Halten */
+  document.addEventListener('pointerup',e=>{ab();if(gezeigt)bisKlick=Date.now()+HANDY.sperre;gezeigt=false;},true); /* Sperre ab dem Loslassen, nur nach einem Hinweis */
   document.addEventListener('pointercancel',ab,true);document.addEventListener('scroll',ab,true);
   // Nach dem Hinweis kein Klick und kein eigenes Menü des Systems
   document.addEventListener('click',e=>{if(bisKlick&&Date.now()<bisKlick){e.preventDefault();e.stopPropagation();}bisKlick=0;},true);
   // Android meldet langes Drücken teils selbst als contextmenu (und bricht dann die Zeiger-Ereignisse ab): dann gleich den Hinweis zeigen
   document.addEventListener('contextmenu',e=>{const finger=e.pointerType==='touch'||(!!ziel0&&Date.now()-tDown<2000);
-    if(finger&&!(bisKlick&&Date.now()<bisKlick)){ab();zeigeFuer(ziel0||e.target);}ziel0=finger?null:ziel0;
+    if(finger&&!gezeigt&&!(bisKlick&&Date.now()<bisKlick)){ab();zeigeFuer(ziel0||e.target);}ziel0=finger?null:ziel0;
     if((bisKlick&&Date.now()<bisKlick)||finger||document.documentElement.hasAttribute('data-app'))e.preventDefault();},true);
   // In der Android-App: Kennzeichen fürs CSS (keine Textauswahl außer in Feldern, kein grauer Schimmer beim Tippen)
   try{const A=typeof APP_SPEICHER==='function'&&APP_SPEICHER();if(A&&typeof appArt==='function'&&appArt()==='android')document.documentElement.setAttribute('data-app','android');}catch(e){}})();

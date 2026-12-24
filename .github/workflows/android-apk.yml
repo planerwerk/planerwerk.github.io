@@ -39,6 +39,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle   # Abhängigkeiten zwischenspeichern: weniger Abrufe bei Maven Central (dort gab es „429 Too Many Requests“)
       - name: APK bauen
         run: ./gradlew --no-daemon --stacktrace assembleRelease -PversionCode=${{ github.run_number }} -PversionName=0.2.${{ github.run_number }}
       - run: mkdir -p dist && cp app/build/outputs/apk/release/app-release.apk dist/Flutlicht-Manager.apk && ls -la dist
@@ -61,6 +62,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle   # Abhängigkeiten zwischenspeichern: weniger Abrufe bei Maven Central (dort gab es „429 Too Many Requests“)
       - uses: actions/setup-node@v4
         with:
           node-version: 22

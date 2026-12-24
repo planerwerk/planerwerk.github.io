@@ -31,6 +31,12 @@ const BRUECKE=()=>{window.__wach=[];window.flutlichtApp={lesen:()=>null,schreibe
     pruef(z.sicht&&z.text===kn.title,'Langes Drücken zeigt den Hinweis',z.text);
     pruef(!z.ov,'Langes Drücken löst den Knopf nicht aus (kein Fenster offen)');
     const r=await pg.evaluate(()=>appZurueck());pruef(r===1&&await pg.evaluate(()=>document.getElementById('tip-lang').hidden),'Zurück schließt zuerst den Hinweis');
+    // Wie auf dem Gerät: langes Drücken ohne Klick danach, später kurz tippen. Das Tippen muss auslösen (eine alte Sperre schluckte es, Gerätetest 24.12.)
+    const nachLang=await pg.evaluate(async()=>{const b=document.querySelector('[data-test-lang]'),r=b.getBoundingClientRect(),o={bubbles:true,cancelable:true,composed:true,pointerType:'touch',isPrimary:true,pointerId:7,clientX:r.left+5,clientY:r.top+5};
+      const w=ms=>new Promise(x=>setTimeout(x,ms));b.dispatchEvent(new PointerEvent('pointerdown',o));await w(650);b.dispatchEvent(new PointerEvent('pointerup',o));await w(900);
+      b.dispatchEvent(new PointerEvent('pointerdown',o));b.dispatchEvent(new PointerEvent('pointerup',o));b.click();await w(250);const auf=!!document.querySelector('#ov .ovb')||TAB!=='buero';closeOv();TAB='buero';render();return auf;});
+    pruef(nachLang,'Nach einem langen Drücken ohne Klick löst das nächste Tippen aus');
+    await pg.evaluate(()=>{const b=[...document.querySelectorAll('header button[title]')].find(b=>b.offsetParent&&b.title.trim()&&b.title.trim()!==b.textContent.trim());if(b)b.setAttribute('data-test-lang','1');});
     // Kurzes Tippen löst aus
     await pg.tap('[data-test-lang]');await pg.waitForTimeout(250);const auf=await pg.evaluate(()=>!!document.querySelector('#ov .ovb')||TAB!=='buero');
     pruef(auf,'Kurzes Tippen löst den Knopf aus');
