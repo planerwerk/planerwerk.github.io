@@ -52,6 +52,20 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 71, 24.12.2026 (Claude): Android-App
+
+**Gegenstand:** Neuer Ordner `android/` (WebView mit dem Spiel, Brücke `window.flutlichtApp` wie in der Windows-App) und Workflow `.github/workflows/android-apk.yml`. Im Spiel: `saveDatei` nutzt in der App `datei()` (die WebView lädt keine Blob-Adressen herunter), `appArt()` und „auf diesem Gerät“.
+
+**Ergebnisse**
+- GitHub Actions, Lauf 51671964897 auf c1b7718: Bau und Veröffentlichung grün. APK 130 MB, mit Signaturblock v2/v3, enthält `assets/www/` mit dem ganzen Spiel. Veröffentlichung `android` mit festem Link, `releases/latest` zeigt weiter auf den Windows-Installer.
+- `tests/ui-app-bruecke.js` (neu): 6 Prüfungen grün (Speichern in die Brücke, Neuladen und „Weiterspielen“, Export nach Downloads, Texte, keine Seitenfehler).
+- `tests/ui-sicherung.js` (Export im Browser unverändert), `tests/code.js`, `tests/ansichten-rauch.js` (228): grün.
+- Bildschirmfoto Büro auf 412 × 915: kein seitliches Scrollen, Kacheln erreichbar.
+
+**Nicht geprüft:** die APK auf einem echten Gerät oder Emulator (kein Android-SDK im Container). Zurück-Taste, Dateiauswahl beim Laden und Ton prüft erst der Nutzer.
+
+---
+
 ## Lauf 70, 24.12.2026 (Claude): K45 Lebensgeschichte und Haustier
 
 - **Gebaut:** Lebenslauf aus dem Seed, Haustier (Tierheim, Ruhepol beim Protest, Abschied, Trauer, Tierheim fragt wieder), 10 Lebenskarten im Bereich K45 (selten, je Karriere einmal, 300 Tage Abstand). Konzept in konzepte/K45-lebensgeschichte.md.
