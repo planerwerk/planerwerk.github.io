@@ -52,6 +52,17 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 73, 27.12.2026 (Claude): Sortieren über Spaltenköpfe, Trainerkarte ohne Lernstufen
+
+**Gegenstand:** Wunsch des Nutzers. Kader, Transfermarkt (Liste) und „Neueste Wechsel“ sortieren per Klick auf den Spaltenkopf, ein zweiter Klick dreht die Richtung (`sortTh`, `kaderSort`, `trSort`, `wlSort` in js/ansichten.js). Kein Sortierknopf mehr, nur die Kartenansicht des Transfermarkts behält ihre Knöpfe (dort gibt es keine Spaltenköpfe). Kader: neue Spalte „Wert“ statt der wechselnden Spalte Marktwert/Stimmung, sortierbar auch nach Name, Frische, Stimmung und Vertragsende. Trainerkarte: ohne Lernstufen keine Zeile „ohne Lernstufen“.
+
+**Ergebnisse**
+- `tests/ansichten-rauch.js` (234, neu: Sortieren über Spaltenköpfe, Trainerkarte), `code`, `lizenz`: grün.
+- Browser: `ui-bedienung`, `ui-layout`, `ui-texte`, `ui-post`, `ui-handy`, `ui-lernstufen`, `ui-zwei-saisons`, `ui-axe`: grün.
+- Bildschirmfotos Kader am Computer und auf dem Handy: Pfeil an der sortierten Spalte; zweiter Klick auf Stärke sortiert aufsteigend. Im Wechselfenster bleibt der Fokus auf dem Spaltenkopf.
+
+---
+
 ## Lauf 72, 24.12.2026 (Claude): K46 Handy, Gesten und Gerätetest
 
 **Gegenstand:** `js/handy.js` (langes Drücken zeigt `title`/`data-tip`, `appZurueck`, `appSichtbar`, `appWach`, `appFarbe`), Android-Hülle (OnBackPressedCallback, Ränder ab Android 11, Hintergrund, Bildschirm wach, Neuaufbau nach Absturz), Gerätetest im Emulator (`tests/android-geraet.js`, Job `geraetetest`). Konzept `konzepte/K46-handy.md`.
