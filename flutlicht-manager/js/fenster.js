@@ -318,7 +318,7 @@ function menu(teil){if(teil==='einst'){einstellungen();return;}if(!S){spLadenFen
   size=Math.round(j.length/1024)+' KB'+(APP_SPEICHER()?'':(pk?', im Browser gepackt':'')+', mit Wappen und Einstellungen etwa '+Math.round(100*(g+speicherUebrig())/REGELN.spielstand.browserGrenze)+' % des Browser-Speichers');}catch(e){}
   const p=S.platz&&plaetze().find(x=>x.n===S.platz);
   ov(`<div id="sp-fenster"><div class="phead"><h2>Spielstand</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-  <p class="sp-auto">Automatisch gespeichert nach jedem Spieltag, ${APP_SPEICHER()?'als Datei auf diesem Rechner':'in diesem Browser'}${SPEICHER_ZEIT?`, zuletzt ${gespeichertAm(SPEICHER_ZEIT)}`:''}.</p>
+  <p class="sp-auto">Automatisch gespeichert nach jeder Aktion, ${APP_SPEICHER()?'als Datei auf diesem Rechner':'in diesem Browser'}${SPEICHER_ZEIT?`, zuletzt ${gespeichertAm(SPEICHER_ZEIT)}`:''}.</p>
   <p class="sp-platz">${p?`Eigener Platz: <b>${esc(p.name)}</b>, gespeichert ${esc(gespeichertAm(p.zeit))}.`:'Noch auf keinem eigenen Platz gespeichert.'} <span class="dim">Strg+S speichert.</span></p>
   <div class="row zg-knoepfe"><button type="button" onclick="spLadenFenster()">Laden …</button><button type="button" onclick="spSpeichernUnter(true)">Speichern unter …</button><button type="button" class="go" id="sp-speichern" onclick="spSpeichern(true)">Speichern</button></div>
   <div class="card"><h3>Datei</h3><p class="dim">${APP_SPEICHER()?'Für einen anderen Rechner oder als Sicherung.':'Als Sicherung: Der Browser kann gespeicherte Stände verlieren, wenn sein Speicher voll ist oder Seitendaten gelöscht werden. Mit der Datei spielst du auch auf einem anderen Gerät weiter.'}</p>

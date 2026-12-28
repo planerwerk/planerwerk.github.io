@@ -8,7 +8,7 @@ const REGELN={
 
   // Version der Spielfassung (29.11., popolupo, für die Alpha): steht im Menü, gleich wie version in desktop/package.json (Name des Installers, geprüft in tests/code.js)
   spielversion:'0.2.0 (Alpha)',
-  spielstand:{
+  spielstand:{autoNachMs:1000, // Sicherheitsnetz (28.12.2026): so lange nach dem letzten Klick oder der letzten Eingabe speichert das Spiel von selbst (js/hilfen.js)
     version:4,                       // Version des Spielstands (4 = Spielermodell K03: Frische, Kondition, Form 0–20, Entwicklung je Spieltag)
     schluessel:'flutlicht-manager-v4', // Speicherplatz im Browser
     alteSchluessel:['flutlicht-manager-v1','flutlicht-manager-v2','flutlicht-manager-v3'], // Spielstände älterer Testversionen, werden beim Start gelöscht

@@ -1,6 +1,6 @@
 // Spielstände nach Konvention (K35l W5l5, Test 8 N201; popolupo, 14.12.2026, vorläufig). Die Diskette oben rechts öffnet „Spielstand“ mit „Laden …“,
 // „Speichern unter …“ und „Speichern“ (Hauptknopf rechts). Strg+S speichert, Strg+Umschalt+S fragt nach dem Platz.
-// Plätze: Oben steht „Automatisch“, der Stand nach jedem Spieltag (REGELN.spielstand.schluessel). Er lässt sich laden, aber nicht überschreiben.
+// Plätze: Oben steht „Automatisch“, der Stand nach jeder Aktion (REGELN.spielstand.schluessel, seit 28.12.2026 mit Sicherheitsnetz in hilfen.js). Er lässt sich laden, aber nicht überschreiben.
 // Darunter eigene Plätze mit Namen, je unter <schluessel>-platz-<n>. Das Verzeichnis <schluessel>-plaetze hält Name, Verein, Saison, Spieltag, Datum im Spiel
 // und die Uhrzeit, damit die Liste ohne die großen Stände auskommt. Löschen schreibt in der Windows-App "null" (die App kennt nur Lesen und Schreiben).
 // Überschreiben und Löschen fragen nach. Laden fragt, wenn der laufende Stand seit dem letzten Speichern auf einem Platz verändert ist (sonst ginge er verloren,
@@ -58,7 +58,7 @@ function autoZeile(laden){let d=S;if(!d){try{const t=speicherLesen(REGELN.spiels
 let SP_AUS_MENUE=true; /* Prüfung JH2: „Speichern unter …“ über Strg+S schließt mit ✕ zurück ins Spiel, aus dem Spielstand-Fenster dorthin */
 function spSpeichernUnter(ausMenue){if(!S)return;if(ausMenue!=null)SP_AUS_MENUE=!!ausMenue;const l=plaetze(),max=REGELN.spielstand.plaetzeMax||20,vor=`${myT().name} ${saisonText(S.season)}`;
   ov(`<div id="sp-unter"><div class="phead"><h2>Speichern unter …</h2>${SP_AUS_MENUE?'<button class="x" onclick="menu()" aria-label="Zurück zum Spielstand">✕</button>':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>
-  ${l.length?platzTabelle(l.map(p=>platzZeile(p,`<button type="button" onclick="spUeberschreibenFragen(${p.n})">Überschreiben …</button>`)).join('')):'<p class="dim">Noch keine eigenen Plätze. „Automatisch“ speichert nach jedem Spieltag von selbst und lässt sich nicht überschreiben.</p>'}
+  ${l.length?platzTabelle(l.map(p=>platzZeile(p,`<button type="button" onclick="spUeberschreibenFragen(${p.n})">Überschreiben …</button>`)).join('')):'<p class="dim">Noch keine eigenen Plätze. „Automatisch“ speichert nach jeder Aktion von selbst und lässt sich nicht überschreiben.</p>'}
   ${l.length<max?`<div class="card sp-neu"><label for="sp-name"><b>Neuer Platz</b></label><div class="row"><input id="sp-name" maxlength="40" value="${esc(vor)}" onkeydown="if(event.key==='Enter'){event.preventDefault();spNeu();}"><button type="button" class="go" onclick="spNeu()">Speichern</button></div></div>`:`<p class="dim">Alle ${max} Plätze sind belegt. Überschreibe einen oder lösche einen unter „Laden …“.</p>`}</div>`);
   const f=document.getElementById('sp-name');if(f){f.focus();f.select();}}
 function spNeu(){const l=plaetze(),f=document.getElementById('sp-name'),n=l.reduce((m,p)=>Math.max(m,p.n),0)+1;

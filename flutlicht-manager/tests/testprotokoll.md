@@ -52,6 +52,18 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 74, 28.12.2026 (Claude): Autosave nach jeder Aktion
+
+**Gegenstand:** Wunsch des Nutzers („Autosave nach jeder Aktion, oder zu viel Overhead?“). Befund vorher: `save()` steht an 176 Stellen, fast jede Aktion speichert schon; das Menü sagte aber „nach jedem Spieltag“. Neu in js/hilfen.js: `autoSpeichern()` speichert 1 s nach dem letzten Klick oder der letzten Eingabe (`REGELN.spielstand.autoNachMs`), nicht während ein Live-Spiel läuft (sichert sich selbst); `autoJetzt()` schreibt beim Wechsel in den Hintergrund und beim Schließen sofort. Texte im Spielstand-Fenster und bei den Plätzen: „nach jeder Aktion“.
+
+**Messung (Chromium, PC):** Stand zu Saisonbeginn 1,9 MB: Umwandeln 13 ms, Schreiben 12 ms. Nach 400 Tagen 3,0 MB: 34 ms und 26 ms. Darum mit 1 s Verzögerung statt bei jedem Klick; auf dem Handy dürfte es ein Mehrfaches dauern (nicht gemessen).
+
+**Ergebnisse**
+- `ui-sicherung` (neu: Autosave nach Klick, Menütext; Test hält das Netz an, bevor er den Speicher von außen löscht), `ui-bedienung`, `ui-app-bruecke`, `ui-handy`, `ui-post`, `ui-live-reiter`, `ui-testspiel-live`, `ui-texte`, `ui-zwei-saisons`: grün.
+- Node: `code`, `ansichten-rauch`, `kalibrierung`, `live`: grün.
+
+---
+
 ## Lauf 73, 27.12.2026 (Claude): Sortieren über Spaltenköpfe, Trainerkarte ohne Lernstufen
 
 **Gegenstand:** Wunsch des Nutzers. Kader, Transfermarkt (Liste) und „Neueste Wechsel“ sortieren per Klick auf den Spaltenkopf, ein zweiter Klick dreht die Richtung (`sortTh`, `kaderSort`, `trSort`, `wlSort` in js/ansichten.js). Kein Sortierknopf mehr, nur die Kartenansicht des Transfermarkts behält ihre Knöpfe (dort gibt es keine Spaltenköpfe). Kader: neue Spalte „Wert“ statt der wechselnden Spalte Marktwert/Stimmung, sortierbar auch nach Name, Frische, Stimmung und Vertragsende. Trainerkarte: ohne Lernstufen keine Zeile „ohne Lernstufen“.
