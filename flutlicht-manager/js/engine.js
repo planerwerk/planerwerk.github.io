@@ -138,7 +138,7 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
   const schuetzeFuer=(s,art)=>{const sd=Ss[s];if(sd.am)return null;const t=S.teams[sd.id],l=t.schuetzen&&!(t.id===S.my&&autoB('schuetzen'))&&t.schuetzen[art];if(!l)return null;for(const id of [].concat(l)){const x=imSpiel(s).find(y=>y.p.id===id);if(x)return x.p;}return null;};
   // Abschluss: Tor, Parade, vorbei oder geblockt. Ergebnis 'tor', 'parade', 'vorbei'
   const abschluss=(m,s,typ,schuetze,basisArt,extra=1)=>{if(!schuetze)return'vorbei';const Mk=RE.mk,kp=torwart(s),opW=W[1-s];st.schuesse[s]++;if(typ==='gross')st.gross[s]++;
-    let p=RE.tor[typ]*extra*schuetzenFaktor(schuetze.str*zustandMit(schuetze,fr[schuetze.id]==null?schuetze.fit:fr[schuetze.id])*(1+LS.wirkung*tagesform(schuetze)))*torwartFaktor(opW.TW)*(basisArt==='patzer'?1:abwehrFaktor(opW,typ,W[s]))*(1+0.01*(schuetze.sv||0));
+    let p=RE.tor[typ]*(typ==='elfmeter'?1:1+LS.torAusgleich*LS.wirkung)*extra*schuetzenFaktor(schuetze.str*zustandMit(schuetze,fr[schuetze.id]==null?schuetze.fit:fr[schuetze.id])*(1+LS.wirkung*tagesform(schuetze)))*torwartFaktor(opW.TW)*(basisArt==='patzer'?1:abwehrFaktor(opW,typ,W[s]))*(1+0.01*(schuetze.sv||0));
     if(typ==='gross'||typ==='halb'){if(hatMk(schuetze,'torjaeger'))p*=Mk.torjaeger.tor;if(hatMk(schuetze,'abschlussschwach'))p*=Mk.abschlussschwach;if(kp&&hatMk(kp,'reflexe'))p*=Mk.reflexe;
       if(typ==='gross'){const n=mkZahl(imSpiel(1-s),'stellungssicher');if(n)p*=Math.pow(Mk.stellungssicher.gross,abnehmend(n));}}
     if(typ==='kopf'||typ==='ecke'||typ==='freistossFlanke'){if(hatMk(schuetze,'kopfballstark'))p*=Mk.kopfballstark.tor;if(hatMk(schuetze,'kopfballschwach'))p*=Mk.kopfballschwach;

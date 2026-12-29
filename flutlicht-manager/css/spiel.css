@@ -1683,3 +1683,11 @@ b.st.st-tief{background:#d5dbe3;color:#23314a}
   .pk-schmal .pk-zeile{font-size:13px;margin:2px 0 4px}.pk-schmal .pk-chip{font-size:11px;padding:1px 6px}.pk-schmal .pk-mw{font-size:21px}
   .pk-schmal .pk-teile{gap:4px}.pk-schmal .pk-teile button{padding:4px 8px;font-size:13px}
 }
+/* Kaderliste bei 1280 px (29.12.2026): die Spalte „bis“ lag 57 px außerhalb, die Liste rollte quer. Engere Zellen, lange Namen und Status mit „…“ (ganz in der Karte) */
+@media (min-width:1001px) and (max-width:1439px){.kd-liste th,.kd-liste td{padding:3px 4px}.kd-liste td:nth-child(2){max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kd-liste td .tag{max-width:88px}}
+/* Nachwuchs › Jugend auf dem Handy (29.12.2026): die Regel für zwei Spalten (.nw-teil-jugend) war spezieller als die einspaltige bis 1000 px, die Jugendarbeit stand 110 px schmal neben der Liste */
+@media (max-width:1000px){.nw-schirm.nw-teil-jugend{grid-template-columns:minmax(0,1fr)}}
+/* Handy: Spalten als Reiter (29.12.2026) */
+.hs-reiter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hs-reiter button{padding:5px 11px;font-size:14px}
+@media (max-width:600px){main .hs-weg{display:none!important}main [class*="-schirm"]:has(> .hs-weg){height:auto;min-height:0}}
+.tm-falt{margin:0 0 10px;border:2px solid var(--kante);border-radius:12px;background:#fff}.tm-falt>summary{cursor:pointer;padding:8px 12px;font-weight:800;min-height:24px}.tm-falt>.tm-filter{border:0;box-shadow:none;margin:0}

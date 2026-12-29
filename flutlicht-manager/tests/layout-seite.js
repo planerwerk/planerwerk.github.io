@@ -19,8 +19,18 @@ module.exports=async(o={})=>{
       if(!e.getClientRects().length||e.closest('[aria-hidden="true"]'))return false;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return false;
       if(e.tagName==='A'&&cs.display==='inline'&&e.closest('p, li'))return false;const lab=(e.type==='checkbox'||e.type==='radio')&&e.closest('label');
       const r=(lab||e).getBoundingClientRect();return r.width<24||r.height<24;}).map(e=>name(e)||e.tagName);
+  // Handy (bis 600 px, seit der APK 29.12.2026): die Seite darf als Ganzes rollen, dafür keine gequetschten Spalten. Ein Bildschirm (…-schirm) hat eine Spalte,
+  // eine Karte oder Spalte darin ist nicht schmaler als 45 % der Arbeitsfläche, es sei denn, sie steht in einem Raster mit Absicht (Kacheln, Bank, Deine Elf).
+  const handy=innerWidth<=600,mainEl=document.querySelector('main');
+  const gequetscht=()=>{if(!handy||!mainEl)return[];const mw=mainEl.clientWidth,f=[];
+    mainEl.querySelectorAll('[class*="-schirm"]').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);if(cs.display!=='grid')return;const sp=cs.gridTemplateColumns.split(' ').filter(x=>x&&x!=='0px').length;
+      if(sp>1)f.push(`${[...e.classList].find(c=>c.endsWith('-schirm'))} mit ${sp} Spalten`);});
+    mainEl.querySelectorAll('.card, .as-spalte').forEach(e=>{if(!e.getClientRects().length||e.closest('.kacheln, .bks, .lv-elf, .lv-kurz-raster, .ausblick, .grid.kl'))return;const w=e.getBoundingClientRect().width;
+      if(w>0&&w<mw*0.45&&(e.textContent||'').trim().length>40)f.push(`„${(e.querySelector('h2, h3')||e).textContent.trim().replace(/\s+/g,' ').slice(0,24)}“ nur ${Math.round(w)} px breit`);});
+    return f;};
   const pruefe=ort=>{const seite=document.scrollingElement.scrollHeight-innerHeight,quer=document.documentElement.scrollWidth-innerWidth;
-    if(seite>8)note(`${gr} ${ort}: die Seite rollt als Ganzes (+${seite} px)`);if(quer>1)note(`${gr} ${ort}: läuft quer über (+${quer} px)`);
+    if(seite>8&&!handy)note(`${gr} ${ort}: die Seite rollt als Ganzes (+${seite} px)`);if(quer>1)note(`${gr} ${ort}: läuft quer über (+${quer} px)`);
+    {const g=gequetscht();if(g.length)note(`${gr} ${ort}: gequetscht auf dem Handy: ${[...new Set(g)].slice(0,3).join(', ')}${g.length>3?` (${g.length})`:''}`);}
     const funde=[];document.querySelectorAll('body *').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
       const ell=cs.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1,clamp=cs.webkitLineClamp&&cs.webkitLineClamp!=='none'&&e.scrollHeight>e.clientHeight+2,
         weg=!ell&&!clamp&&cs.overflowX==='hidden'&&cs.whiteSpace==='nowrap'&&e.scrollWidth>e.clientWidth+2&&e.children.length===0;

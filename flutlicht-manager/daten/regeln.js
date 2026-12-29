@@ -919,8 +919,8 @@ const REGELN={
     // Leistung im Spiel (K47, 29.12.2026, popolupo, vorläufig): verdeckte Tagesform z je Spieler und Spieltag (Mittel 0, Streuung nach Druckresistenz dru 1 → streuung[0], dru 20 → streuung[1], höchstens ±grenze),
     // wirkt mit wirkung je Einheit auf seinen Beitrag und seine Torquote. Sichtbar wird sie über Aktionen: je Minute auf dem Platz Chance rate[Gruppe] auf eine auffällige Aktion,
     // gut mit 0,5 + gut × z, unter plattAb Kraft je Punkt plattJePunkt weniger (zwischen gutMin und gutMax). gewicht: Notenpunkte je Aktion (minus = besser), Szenen aus der Engine nach ihrem Namen (…_ok gelungen, …_nein misslungen).
-    // Die Note ist die Summe der Aktionen statt des Würfels note.zufall (der nur noch ohne Aktionen gilt). Kraft: Stufen der Frische im Spiel. Co-Trainer: Fehler seiner Einschätzung bei Qualität 0 und 20.
-    leistung:{wirkung:0.04,streuung:[1.25,0.75],grenze:2.5,rate:{TW:0.03,AB:0.075,MF:0.09,ST:0.085},gut:0.12,gutMin:0.15,gutMax:0.85,plattAb:60,plattJePunkt:0.005,
+    // Die Note ist die Summe der Aktionen statt des Würfels note.zufall (der nur noch ohne Aktionen gilt). Kraft: Stufen der Frische im Spiel. Co-Trainer: Fehler seiner Einschätzung bei Qualität 0 und 20. torAusgleich: Torchancen (ohne Elfmeter) × (1 + torAusgleich × wirkung); die Tagesform senkt über das schwächste Glied und das Dämpfen von Ausreißern (teamWerte) die Teamwerte im Schnitt, ohne Ausgleich fielen 2 bis 4 % weniger Tore (kalibrierung.js, 8 Saisons).
+    leistung:{wirkung:0.04,torAusgleich:0.75,streuung:[1.25,0.75],grenze:2.5,rate:{TW:0.03,AB:0.075,MF:0.09,ST:0.085},gut:0.12,gutMin:0.15,gutMax:0.85,plattAb:60,plattJePunkt:0.005,
       gewicht:{fluss:0.12,gross_nein:0.15,elfmeter_nein:0.5,freistoss_nein:0,schuss_nein:0,parade_ok:-0.1,parade_nah_ok:-0.15,flanke_tw_ok:-0.05,flanke_tw_nein:0.15,elfmeter_gehalten_ok:-0.6,patzer_ok:0.6,kopfballduell_nein:0.25,dribbling_ok:-0.15,ecke_tor_ok:-0.3,gelb_nein:0.1},
       kraft:{frisch:80,platt:60},co:{fehler:[1.1,0.35],tagSchlecht:-0.8,tagGut:0.8,abAktionen:3}}
   },

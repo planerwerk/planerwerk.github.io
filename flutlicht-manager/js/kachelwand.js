@@ -147,7 +147,7 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
 // nicht die Kacheln der Übersicht (Prüfung HJ2: „Saisonziel“ traf die Kachel statt der Karte). Die Karte bekommt den Fokus, damit es mit der Tastatur dort weitergeht. Auf Bildschirmen ohne Karten (K35c W5c13) zählen die Spalten mit ihren Überschriften (Prüfung HO3).
 function ankerZeigen(a){if(typeof document==='undefined')return;const hs=[...document.querySelectorAll('main .card h2, main .card h3, main .as-spalte > h3')];let h=null;
   for(const p of [].concat(a)){h=hs.find(x=>{const t=x.textContent.trim();return t.startsWith(p)&&!/^[\p{L}\p{N}]/u.test(t.slice(p.length));});if(h)break;}
-  if(!h)return;const c=h.closest('.card')||h.closest('.as-spalte'),sp=!h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});(sp?h:c).scrollIntoView({block:'start'});}catch(e){}}
+  if(!h)return;if(h.closest('.hs-weg')){const t=h.textContent;if(handySpalteMit(h)){const n=[...document.querySelectorAll('main .card h2, main .card h3, main .as-spalte > h3')].find(x=>x.textContent===t);if(n)h=n;}} /* Handy: erst den Reiter mit der Karte zeigen */const c=h.closest('.card')||h.closest('.as-spalte'),sp=!h.closest('.card');try{c.setAttribute('tabindex','-1');c.focus({preventScroll:true});(sp?h:c).scrollIntoView({block:'start'});}catch(e){}}
 // Fokus nach dem Wechsel der Ansicht (13.12.2026): vorher lag er danach auf der Seite, Tab begann wieder oben im Kopf. Jetzt auf der Überschrift der neuen Ansicht,
 // zurück im Büro auf der Kachel, von der man kam. Nur wenn niemand sonst den Fokus gesetzt hat (Anker, Fenster, Tour).
 function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySelector||vor===TAB)return;const a=document.activeElement;if(a&&a!==document.body)return;
@@ -155,3 +155,24 @@ function ansichtFokus(vor){if(typeof document==='undefined'||!document.querySele
     if(z){z.focus({preventScroll:true});const r=z.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)z.scrollIntoView({block:'nearest'});} /* schmales Fenster: Kachel ins Bild (Prüfung JG4) */else ansichtKopfFokus();}catch(e){}}
 // Fokus auf die Überschrift der Ansicht; im Büro ist sie unsichtbar (h1.sr), dort die erste Kachel. Letzter Rückfall, wenn sonst nichts den Fokus hat.
 function ansichtKopfFokus(){if(typeof document==='undefined'||!document.querySelector)return;const tz=S&&S.tour&&document.querySelector('.tour-ziel');if(tz&&typeof fokusbar==='function'&&fokusbar(tz)){try{tz.focus({preventScroll:true});}catch(e){}return;} /* bei laufender Tour ihr Ziel (Prüfung JG5) */const h=document.querySelector('.akopf h1'),z=h||(TAB==='buero'&&document.querySelector('main .bk:not(.zu)'))||document.querySelector('main h1');if(!z)return;if(/^H\d$/.test(z.tagName))z.setAttribute('tabindex','-1');try{z.focus({preventScroll:true});}catch(e){}}
+// Handy: Spalten als Reiter statt untereinander (29.12.2026, Wunsch des Nutzers „Untermenüs wären schöner als endloses Scrollen“, popolupo, vorläufig).
+// Bis 600 px stehen die Spalten eines Bildschirms (…-schirm: Aufstellung, Training, Finanzen, Sponsoren, Mannschaft, Nachwuchs, Spielplan) sonst untereinander,
+// bis zu 2700 px tief. Jetzt zeigt eine Leiste mit dem Anfang ihrer Überschriften je eine Spalte; die Wahl bleibt je Ansicht. Spalten ohne Überschrift
+// (Auswahllisten wie in Statistik, Stadion, Zuhause) lassen den Bildschirm, wie er ist. Ein Anker aus dem Büro oder der Spieler im Transfermarkt wählt den Reiter selbst.
+const HANDY_SP={};let HANDY_ZIEL=null;
+const handySchirm=()=>typeof matchMedia==='function'&&matchMedia('(max-width:600px)').matches;
+function handyTeilName(c){const k0=c.getAttribute&&c.getAttribute('data-kurz');if(k0)return k0;const h=c.querySelector('h2, h3');if(!h)return'';const k=h.getAttribute('data-kurz');if(k)return k;
+  const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim()||h.textContent.replace(/\s+/g,' ').trim();
+  if(t.length<=16)return t;const w=t.split(' ');let s=w[0];for(const x of w.slice(1)){if((s+' '+x).length>16)break;s+=' '+x;}return s.replace(/\s+(mit|und|der|die|das|dem|den|des|im|in|von|für|zum|zur)$/i,'');}
+function handySpalten(m){if(!m||!handySchirm()||!m.querySelectorAll)return;
+  const s=[...m.querySelectorAll('[class*="-schirm"]')].find(e=>!e.parentElement.closest('[class*="-schirm"]'));if(!s)return;
+  const teile=[...s.children].filter(c=>!/^(SCRIPT|TEMPLATE|STYLE)$/.test(c.tagName)&&(c.textContent||'').trim());if(teile.length<2)return;
+  const namen=teile.map(handyTeilName);if(namen.some(n=>!n))return;
+  let an=HANDY_SP[TAB]||0;if(HANDY_ZIEL){const i=teile.findIndex(c=>c.matches(HANDY_ZIEL)||c.querySelector(HANDY_ZIEL));if(i>=0)an=HANDY_SP[TAB]=i;HANDY_ZIEL=null;}if(an>=teile.length)an=0;
+  teile.forEach((c,i)=>c.classList.toggle('hs-weg',i!==an));
+  const bar=document.createElement('div');bar.className='hs-reiter wahlreihe';bar.setAttribute('role','group');bar.setAttribute('aria-label','Teil der Ansicht');
+  bar.innerHTML=namen.map((n,i)=>`<button type="button" data-f="hs-${i}" aria-pressed="${i===an}" onclick="handySpalte(${i})">${esc(n)}</button>`).join('');s.parentNode.insertBefore(bar,s);}
+function handySpalte(i){HANDY_SP[TAB]=i;render();if(typeof window!=='undefined'&&window.scrollTo){const b=document.querySelector('.hs-reiter');if(b&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:'start'});}const k=document.querySelector(`[data-f="hs-${i}"]`);if(k)try{k.focus({preventScroll:true});}catch(e){}}
+// Teil mit diesem Element zeigen (Anker): 1 = umgeschaltet
+function handySpalteMit(el){const s=el.closest('[class*="-schirm"]');if(!s)return 0;const teile=[...s.children].filter(c=>!c.classList.contains('hs-reiter')),i=teile.findIndex(c=>c.contains(el));
+  const sicht=[...s.children].filter(c=>!/^(SCRIPT|TEMPLATE|STYLE)$/.test(c.tagName)&&(c.textContent||'').trim()),j=sicht.indexOf(teile[i]);if(j<0)return 0;HANDY_SP[TAB]=j;render();return 1;}

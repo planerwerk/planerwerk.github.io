@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const path=require('path');const PRUEFUNG
 const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],log=[];
 const note=t=>{if(!probleme.includes(t)){probleme.push(t);console.log('PROBLEM',t);}};
 // Knöpfe, die das Spiel beenden, die Lernstufen abschalten oder Daten löschen, drückt der Test nicht
-const TABU=/Neues Spiel|Spiel beenden|Karriere beenden|Rücktritt|zurücktreten|abschalten|Spielstand (laden|löschen)|Laden|Löschen|löschen|Entlassen|Kündigen|Datei/i;
+const TABU=/^Weiter:|^Zum Anpfiff:|^Saisonbilanz:|^Jobangebote:|^Karriere-Abschluss:|Neues Spiel|Spiel beenden|Karriere beenden|Rücktritt|zurücktreten|abschalten|Spielstand (laden|löschen)|Laden|Löschen|löschen|Entlassen|Kündigen|Datei/i;
 const AUSWEG='#ov .x, #ov #ev-spaeter, #ov #ev-ok, #ov button:text-is("Abbrechen"), #ov button:text-is("Schließen"), #ov button:text-is("Später"), #ov button:text-is("Zurück"), #ov button:text-is("Alles klar"), #ov button:text-is("Nein"), #ov button:text-is("OK"), #ov button:text-is("Fertig")';
 (async()=>{
 const b=await chromium.launch();const pg=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();let ort='Start';

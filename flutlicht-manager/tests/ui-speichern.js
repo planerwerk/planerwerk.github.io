@@ -7,6 +7,7 @@
 (async()=>{
 const T=await require('./ui-start')({name:'Speichertest',verein:'SCF'}),pg=T.pg,log=[];
 T.ort('Speichern in der Seite');log.push(...await T.seite(require('./speichern-seite')));
+T.ort('Autosave nach jeder Aktion');log.push(...await T.seite(require('./autosave-seite'))); // 29.12.2026: Klick, viele Klicks, Hintergrund, Live-Spiel, Formularfeld
 // 3. Echtes Neuladen
 T.ort('Seite neu laden');await T.ruhe();
 const vorher=await pg.evaluate(()=>{speicherJetzt();const x=JSON.parse(JSON.stringify(S));delete x.evGes;return JSON.stringify(x);});
