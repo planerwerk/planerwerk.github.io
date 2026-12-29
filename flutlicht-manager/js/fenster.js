@@ -164,7 +164,7 @@ function spielerKopf(p,mine,aus,t,v,jung,inline){const pos=RP.positionsNamen[p.f
       <div class="pk-chips">${zustandChips(p,mine)}</div></div>
     <div class="pk-verein">${t&&!aus?wappen(p.team,40):''}<div><b>${t?esc(t.name)+(aus?` (${esc(gruppenName(avGruppe(t)))})`:''):'vereinslos'}</b>${p.team>=0?`<small>Vertrag bis Juni ${S.season+p.ct}${seit}</small>`:''}
       <span class="pk-mw" title="${mine?'Marktwert: so viel ist er heute auf dem Markt wert.':'Marktwert, geschätzt von deinem Trainerstab.'}">${fmt(v)}</span><small>${mine?'Marktwert':'Marktwert (geschätzt)'} · Gehalt ${fmt(p.sal)}</small></div></div>
-    ${inline?'':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
+    ${inline&&inline!=='fenster'?'':'<button class="x" onclick="closeOv()" aria-label="Schließen">✕</button>'}</div>`;}
 // Leistungsdaten dieser Saison je Wettbewerb (N15, N17): Spiele, Tore, Vorlagen, Gelb, Rot, Minuten; nur was das Spiel zählt, sonst „–“
 function leistungKarte(p,aus){if(aus)return'';const x=p.sst||{},kt=p.kt||{},z=(n,w)=>`<tr><th scope="row">${n}</th>${w.map(v=>`<td class="num">${v==null?'–':v}</td>`).join('')}</tr>`;
   const liga=[x.sp||0,x.t||0,x.v||0,x.ge!=null?x.ge:(kt.liga||0),x.ro||0,x.min||0],pok=[x.ps||0,x.pt||0,x.pv||0,kt.pokal||0,null,null],sum=[liga[0]+pok[0],liga[1]+pok[1],liga[2]+pok[2],liga[3]+pok[3],liga[4],null];
@@ -220,7 +220,8 @@ function spielerHtml(id,inline){const p=PIX.get(id);if(!p)return'';const mine=p.
         const lk=mine&&typeof leiheKarte==='function'?leiheKarte(p):'',vt=act.slice(i),mit=i>0&&lk&&vt.includes(lk); /* Verleihen ist ein Wechsel, kein Vertrag (Test 8: eine Seite, eine Sache) */
         return i>0?[['wechsel','Wechsel',`<div class="grid">${act.slice(0,i)}${mit?lk:''}</div>`],['vertrag','Vertrag',`<div class="grid">${mit?vt.replace(lk,''):vt}</div>`]]:[['vertrag',mine?'Vertrag':'Wechsel',act?`<div class="grid">${act}</div>`:'']];})(),['stat','Statistik',`<div class="grid">${leistungKarte(p,aus)}${statKarte(p)}</div>`]].filter(x=>x[2]);
     const an=teile.find(x=>x[0]===PK_TEIL.t)||teile[0];
-    return`${spielerKopf(p,mine,aus,t,v,jung,inline)}<div class="pk-teile wahlreihe" role="group" aria-label="Teil der Spielerkarte">${teile.map(([k,n])=>`<button type="button" aria-pressed="${k===an[0]}" data-f="pk-${k}" onclick="pkTeil('${k}')">${n}</button>`).join('')}</div>${an[2]}`;}
+    const h=`${spielerKopf(p,mine,aus,t,v,jung,inline)}<div class="pk-teile wahlreihe" role="group" aria-label="Teil der Spielerkarte">${teile.map(([k,n])=>`<button type="button" aria-pressed="${k===an[0]}" data-f="pk-${k}" onclick="pkTeil('${k}')">${n}</button>`).join('')}</div>${an[2]}`;
+    return inline==='fenster'?`<div class="pk-schmal" data-pid="${id}">${h}</div>`:h;} /* 'fenster': dieselben Reiter als Fenster auf schmalen Bildschirmen (29.12.2026) */
   /* Als Fenster (Test 6 N179, W5k7 Rest): links die Akte mit Untermenü, rechts immer die Handlung (Angebot, Transferliste, Vertrag). Vorher stand alles untereinander,
      beim fremden Spieler 1294 px hoch (davon 1120 px Angebot), beim eigenen 1054 px. Alle Teile der Akte bleiben im Fenster, nur verborgen: Tests und Suche finden sie. */
   const akte=[['ueber','Überblick',`${leistungKarte(p,aus)}${werte}`],['profil','Profil',profil],['stimmung','Stimmung',mine?stimmungKarte(p):''],['scout','Scouting',scout],['verein','Verein',verein],['stat','Statistik',statKarte(p)]].filter(x=>x[2]);
@@ -235,7 +236,7 @@ const PK_OV={t:'ueber',next:null}; // gewählter Teil der Akte im Spielerfenster
 // Teil der Akte im Fenster wechseln, ohne neu zu zeichnen: Eingaben im Angebot bleiben stehen
 function pkOvTeil(k){PK_OV.t=k;if(typeof document==='undefined'||!document.querySelectorAll)return;document.querySelectorAll('#ov [data-pkov]').forEach(x=>{x.hidden=x.dataset.pkov!==k;});
   document.querySelectorAll('#ov [data-f^="pkov-"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='pkov-'+k)));}
-function pkTeil(k){PK_TEIL.t=k;render();const b=typeof document!=='undefined'&&document.querySelector&&document.querySelector(`[data-f="pk-${k}"]`);if(b)b.focus();} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
+function pkTeil(k){PK_TEIL.t=k;const o=typeof document!=='undefined'&&document.querySelector&&document.querySelector('#ov .pk-schmal');if(o)ov(spielerHtml(+o.dataset.pid,'fenster'));else render();const b=typeof document!=='undefined'&&document.querySelector&&document.querySelector(`[data-f="pk-${k}"]`);if(b)b.focus();} // Kopf, Leistung, Fähigkeiten (K35c W5c6); Statistik und Vergleichen (K34 §5.9, U13)
 // „Tag beenden“ (K01): erst Erinnerungen, dann dein Spiel (Vorbericht, Anpfiff, Konferenz), dann weiter bis zum nächsten Halt.
 function tagBeenden(ohneErinnerung){if(LIVE){liveFrame();liveRender();return;}if(S.live){liveFortsetzen();if(LIVE)return;}if(CONF){confFrame();renderConf();return;}if(BUSY)return;
   if(S.karriereEnde){karriereAbschluss(true);return;} /* Karriere beendet: „Weiter“ zeigt den Abschluss, nicht wieder Saisonbilanz und Jobangebote (Lauf 40, T40.1, W5g1) */

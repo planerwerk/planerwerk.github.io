@@ -915,7 +915,14 @@ const REGELN={
     verlaengerung:0.8,               // Chancen in der Verlängerung relativ
     elfmeter:0.76,
     fitnessMin:20,
-    note:{mindestMinuten:20,basis:3.6,ergebnis:0.55,tor:0.9,staerkeMitte:72,staerkeTeiler:25,zufall:1.6,platzverweis:1.5,min:1,max:6}
+    note:{mindestMinuten:20,basis:3.6,ergebnis:0.55,tor:0.9,staerkeMitte:72,staerkeTeiler:25,zufall:1.6,platzverweis:1.5,min:1,max:6},
+    // Leistung im Spiel (K47, 29.12.2026, popolupo, vorläufig): verdeckte Tagesform z je Spieler und Spieltag (Mittel 0, Streuung nach Druckresistenz dru 1 → streuung[0], dru 20 → streuung[1], höchstens ±grenze),
+    // wirkt mit wirkung je Einheit auf seinen Beitrag und seine Torquote. Sichtbar wird sie über Aktionen: je Minute auf dem Platz Chance rate[Gruppe] auf eine auffällige Aktion,
+    // gut mit 0,5 + gut × z, unter plattAb Kraft je Punkt plattJePunkt weniger (zwischen gutMin und gutMax). gewicht: Notenpunkte je Aktion (minus = besser), Szenen aus der Engine nach ihrem Namen (…_ok gelungen, …_nein misslungen).
+    // Die Note ist die Summe der Aktionen statt des Würfels note.zufall (der nur noch ohne Aktionen gilt). Kraft: Stufen der Frische im Spiel. Co-Trainer: Fehler seiner Einschätzung bei Qualität 0 und 20.
+    leistung:{wirkung:0.04,streuung:[1.25,0.75],grenze:2.5,rate:{TW:0.03,AB:0.075,MF:0.09,ST:0.085},gut:0.12,gutMin:0.15,gutMax:0.85,plattAb:60,plattJePunkt:0.005,
+      gewicht:{fluss:0.12,gross_nein:0.15,elfmeter_nein:0.5,freistoss_nein:0,schuss_nein:0,parade_ok:-0.1,parade_nah_ok:-0.15,flanke_tw_ok:-0.05,flanke_tw_nein:0.15,elfmeter_gehalten_ok:-0.6,patzer_ok:0.6,kopfballduell_nein:0.25,dribbling_ok:-0.15,ecke_tor_ok:-0.3,gelb_nein:0.1},
+      kraft:{frisch:80,platt:60},co:{fehler:[1.1,0.35],tagSchlecht:-0.8,tagGut:0.8,abAktionen:3}}
   },
 
   // Taktik (K06 §11): Spielstile mit Kreislauf, Umsetzung, Vertrautheit, Einstellung zum Spiel, Rollen, Computer-Trainer
@@ -1213,7 +1220,7 @@ const REGELN={
     zurufe:{dauer:10,abnutzungMinuten:15,druck:{angriff:1.08,abwehr:0.97,frische:1.2},ruhe:{abwehr:1.03,angriff:0.95,fouls:0.85},konzentration:{patzer:0.7},
       zeit:{angriffe:0.8,gelb:3,gelbJeMinute:0.002},spieler:{sv:0.3,wirkung:0.02,hitzkopfFouls:1.5}},
     ansprache:{loben:{sv:0.3},motivieren:{wirkung:0.02},fordern:{kaempfer:0.03,empfindlich:-0.02},beruhigen:{fouls:0.8,patzer:0.8},augenzwinkernd:{wirkung:0.01},unpassend:-0.5,abnutzungSpiele:3,wirkt:{ab:2,glaub:1}}, // wirkt (K05 §8, K05g, 25.11., popolupo, vorläufig): nach „Fordern“ die zweite Halbzeit um ab Tore besser als die erste: Glaubwürdigkeit + glaub
-    ki:{muedeUnter:65,wechselVon:55,wechselBis:86,chanceJeMinute:0.13,frischAb:58,frischUnter:93,toleranz:6,gelbAb:60,jeGelegenheit:2,rueckstandAb:60,alleNachVorn:80,fuehrungAb:75},
+    ki:{muedeUnter:65,wechselVon:55,wechselBis:86,chanceJeMinute:0.13,frischAb:58,frischUnter:93,toleranz:6,gelbAb:60,jeGelegenheit:2,rueckstandAb:60,alleNachVorn:80,fuehrungAb:75,schwachAb:60,schwachNote:5}, // schwach: ab dieser Minute nimmt der Computer-Trainer einen Feldspieler mit dieser Note oder schlechter, wenn der Ersatz sich lohnt (K47)
     druckleiste:{minuten:5,gross:3,halb:1,ecke:0.5}},
   // Schwierigkeit (K02 §5.4, K43): ändert Bedingungen, Information, Hilfen und Geld. Spielerwerte sind auf allen Stufen gleich, gewürfelt wird gleich oft,
   // nur einige Grenzen verschieben sich (Glück bei Karten, böse Karten).

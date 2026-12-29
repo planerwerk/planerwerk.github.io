@@ -1638,3 +1638,48 @@ b.st.st-tief{background:#d5dbe3;color:#23314a}
 @keyframes zh-rauch{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:no-preference){.zh-wolke{animation:zh-ziehen 9s ease-in-out infinite alternate}.zh-wolke2{animation-duration:13s}.zh-tuch{transform-origin:372px 107px;animation:zh-wehen 2.4s ease-in-out infinite}.zh-rauch{animation:zh-rauch 2s ease-out infinite}}
 .zh-buch{margin-top:12px}.zh-buch h4{margin:0 0 4px}.zh-buch td.good{color:var(--good)}.zh-buch td.bad{color:var(--bad)}
+/* K47 Leistung im Spiel (29.12.2026): Live-Note, letzte Aktionen (▲ gut, ▼ schlecht), Kraft mit Zahl; Spielakte über der Bank; „Deine Elf“ im Reiter Spiel. Farbe nie allein: Zahl, Wort oder Zeichen stehen dabei */
+.lv-sp3{grid-template-columns:24px 34px minmax(0,1fr) 32px 40px 84px}
+.lv-note{display:inline-block;min-width:30px;text-align:center;font-weight:800;border-radius:6px;padding:0 3px;border:1.5px solid var(--kante);background:var(--papier);color:var(--chalk);line-height:1.35}
+.lv-note.gut{background:var(--good);border-color:var(--good);color:#fff}.lv-note.warn{background:var(--notiz);color:var(--chalk)}.lv-note.bad{background:var(--bad);border-color:var(--bad);color:#fff}.lv-note.leer{background:none;border-color:transparent;color:var(--mist)}
+.lv-trend{font-size:11px;letter-spacing:1px;white-space:nowrap;text-align:center}.lv-trend i{font-style:normal}.lv-trend .auf{color:var(--good)}.lv-trend .ab{color:var(--bad)}
+.lv-kraft{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:4px;align-items:center}.lv-kraft .meter{width:auto;margin:0}.lv-kraft small{text-align:right;font-weight:700}.lv-kraft.warn small{color:var(--warn)}.lv-kraft.bad small{color:var(--bad)}
+.lv-spalten{float:right;display:inline-grid;grid-template-columns:32px 40px 84px;gap:6px;font-size:11px;font-weight:600;margin-right:7px;text-align:center}
+.lv-akte{border:2px solid var(--kante);border-radius:10px;background:var(--papier);color:var(--chalk);padding:5px 8px;margin:2px 0 4px;font-size:13px}
+.lv-akte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.lv-akte-kopf .gs{width:22px;height:27px}.lv-kraft-t.warn{color:var(--warn);font-weight:700}.lv-kraft-t.bad{color:var(--bad);font-weight:700}
+.lv-co{margin:3px 0}
+.lv-akt-liste{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1px 12px;max-height:3.1em;overflow:auto;font-size:12px}
+.lv-akt-liste li span{color:var(--mist);margin-right:3px}.lv-akt-liste li.auf b{color:var(--good)}.lv-akt-liste li.ab b{color:var(--bad)}.lv-akt-leer{margin:0}
+.lv-bank-kraft{font-weight:700}.lv-bank-kraft.warn{color:var(--warn)}.lv-bank-kraft.bad{color:var(--bad)}
+.lv-kurz{margin-top:8px}.lv-kurz h4{margin:4px 0}.lv-kurz-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
+.lv-kurz-sp{display:grid;grid-template-columns:34px minmax(0,1fr) 32px 30px 40px;gap:4px;align-items:center;padding:2px 6px;min-height:28px;font-size:13px;text-align:left;box-shadow:none}
+.lv-kraft-z{text-align:right;font-weight:700}.lv-kraft-z.warn{color:var(--warn)}.lv-kraft-z.bad{color:var(--bad)}
+@media (max-width:560px){.lv-sp3{grid-template-columns:24px 34px minmax(0,1fr) 30px 34px 38px}.lv-sp3 .lv-kraft{grid-template-columns:1fr}.lv-sp3 .lv-kraft .meter{display:none}.lv-spalten{display:none}.lv-kurz-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-kurz-sp{grid-template-columns:30px minmax(0,1fr) 30px 34px}.lv-kurz-sp .lv-trend{display:none}}
+.lv-bank2{grid-template-columns:repeat(2,minmax(0,1fr))} /* Spielakte offen: Bank in zwei Spalten, damit nichts rollt (K47) */
+@media (max-width:560px){.lv-bank2{grid-template-columns:1fr}.lv-kurz-sp{grid-template-columns:26px minmax(0,1fr) 28px 34px;gap:3px;padding:2px 4px}.lv-kurz-sp .pos{min-width:0;padding:0 2px;font-size:11px}}
+/* Weiter als Pfeil im Kopf jeder Ansicht (29.12.2026): gelb wie „Weiter“ im Büro, rechts außen */
+.akopf .weiter-pfeil{order:9;margin-left:auto;flex:0 0 auto;min-width:52px;height:42px;padding:0 12px;background:var(--signal);font-size:22px;font-weight:800;line-height:1;border:3px solid var(--kante);border-radius:12px;box-shadow:0 3px 0 var(--kante)}
+.akopf .weiter-pfeil:hover{background:var(--signal-dunkel)}
+@media (min-width:901px){.akopf .schnell{margin-right:4px}}
+/* Handy (29.12.2026, APK): Kopf flach statt eines Drittels des Bildschirms. Zeile 1: Wappen, Verein, Datum; Zeile 2: Kasse, Vorstand, Knöpfe; im Büro darunter „Weiter“ über die ganze Breite */
+@media (max-width:600px){
+  .top{padding:6px 10px;gap:4px 10px;border-radius:14px;box-shadow:0 3px 0 var(--kante)}
+  .top>.club{flex:1 1 0;min-width:0;gap:6px}.top>.club>div{min-width:0}.club .wp,.club svg.wp{width:30px;height:30px}
+  .cn{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kal{display:flex;align-items:baseline;gap:4px;min-width:0;padding:3px 7px;box-shadow:0 2px 0 var(--kante)}.kal span:first-child{display:inline;width:auto;background:none;color:#c22a2f;padding:0;font-size:11px}.kal span:last-child{display:none}.kal b{font-size:15px;padding:0}
+  .stats{gap:2px 12px;flex:1 1 auto}.stats b{font-size:17px}.stats .lbl{font-size:10px}.stats .tbud{font-size:10px}
+  .ecke{gap:0;margin-left:auto}.ecke .rund{width:32px;height:32px}
+  .top>.go{order:9;flex:1 1 100%;padding:4px 10px;font-size:19px}.top>.go small{display:inline;margin-left:6px}
+  .akopf{gap:6px 10px}.akopf .zurueck{font-size:15px;padding:4px 10px}.akopf h1{font-size:21px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.akopf .weiter-pfeil{height:38px;min-width:46px}
+}
+@media (max-width:600px){
+  .top .stats>div:not(.kasse){display:none}.stats .tbud{display:none}.stats .kasse .lbl{display:none} /* Vorstand steht im Büro als Kachel, Transferbudget in den Finanzen: Kasse und Knöpfe passen so in eine Zeile */
+  .top>.club{flex:1 1 210px}.top>.stats{flex:0 1 auto}
+  /* Kadertabelle: Alter, Stimmung, Wert und Vertrag weg, Status kurz; ganz in der Spielerkarte (Reiter) */
+  .kd-schmal .kd-liste th:nth-child(3),.kd-schmal .kd-liste td:nth-child(3),.kd-schmal .kd-liste th:nth-child(6),.kd-schmal .kd-liste td:nth-child(6),.kd-schmal .kd-liste th:nth-child(7),.kd-schmal .kd-liste td:nth-child(7),.kd-schmal .kd-liste th:nth-child(9),.kd-schmal .kd-liste td:nth-child(9){display:none}
+  .kd-schmal .kd-liste>.tw{width:auto}.kd-schmal .kd-liste td .tag{max-width:62px;font-size:11px}.kd-schmal .kd-liste td{padding:4px 3px}.kd-schmal .kd-liste th{font-size:10px;padding:3px 2px}.kd-schmal .kd-liste td:nth-child(2){max-width:136px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* Spielerkarte als Fenster: kleines Bild, Name bricht um */
+  .pk-schmal .pkopf{grid-template-columns:64px minmax(0,1fr) auto;gap:10px}.pk-schmal .pk-bild .gs{width:64px;height:77px}.pk-schmal .pk-name h2{white-space:normal;font-size:21px}
+  .pk-schmal .pk-zeile{font-size:13px;margin:2px 0 4px}.pk-schmal .pk-chip{font-size:11px;padding:1px 6px}.pk-schmal .pk-mw{font-size:21px}
+  .pk-schmal .pk-teile{gap:4px}.pk-schmal .pk-teile button{padding:4px 8px;font-size:13px}
+}

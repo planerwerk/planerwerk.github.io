@@ -125,7 +125,7 @@ Daraus sieht man, ob die Unterreiter aus UX2 gefunden werden.
   - K35b vermerkt, dass gesperrte Kacheln seit N7 nicht mehr öffnen.
 
 **Bewusst nicht geändert:**
-- Weiter nur im Büro (N39).
+- Weiter nur im Büro (N39). Seit 29.12.2026 (Frage des Nutzers „muss auf jedem Kopf Weiter stehen oder reicht ein Pfeil?“, vorläufig): das große „Weiter“ mit Ziel bleibt im Büro, jede andere Ansicht hat rechts im Kopf einen gelben Pfeil ▶, der dasselbe tut (Ziel im Hinweis).
 - „Mitwachsend“ als voreingestellte Schwierigkeit.
 - Der Büro-Kachelname „Mannschaft“: Die Kachel zeigt Ausfälle und Stimmung.
 - Positionskürzel in zwei Stufen (Gruppe TW/AB/MF/ST, Platz IV/ZM/MS).

@@ -120,9 +120,11 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
   const ev=[],sc=[0,0],yel={},off=new Set(),inj=[],st={besitz:[0,0],schuesse:[0,0],aufsTor:[0,0],ecken:[0,0],fouls:[0,0],gross:[0,0],wege:[[0,0,0],[0,0,0]]},sz=[];
   const fr={};Ss.forEach(sd=>sd.xp.forEach(x=>fr[x.p.id]=x.p.fit));
   const E=RE.ermuedung,ermueden=min=>Ss.forEach((sd,s)=>{const zf=G.zf(s,'frische');sd.xp.forEach(x=>{const p=x.p;fr[p.id]=Math.max(RE.fitnessMin,fr[p.id]-(o.test?RTS.frische:1)*E.proMinute*min*(E.ko[0]+E.ko[1]*p.ko)*(hatMk(p,'ausdauernd')?0.75:1)*(sd.ein==='H'?E.hart:1)*zf*(sd.stilF?sd.stilF.frische:1)*(sd.frischeF||1));});});
+  // Leistung im Spiel (K47): verdeckte Tagesform je Spieler und Spieltag, aus eigenem Zufall (mix32), damit sie keinen Wurf des Spiels verschiebt
+  const LS=RE.leistung,hTf=hash32(['tagesform',saison,tag].join('|')),hAkt=(S.seed^hash32(['aktion',saison,tag,hid,aid].join('|')))>>>0,tfC={},tagesform=p=>{let z=tfC[p.id];if(z==null)z=tfC[p.id]=tagesformZ(hTf,p);return z;};G.tagesform=tagesform;
   // Lage: Kämpfer und Führungsspieler bei Rückstand, Nervenschwache und Trainingsweltmeister in wichtigen Spielen und knapper Schlussphase
   const EG=RE.eigenschaften,lageFn=(s,m)=>{const hinten=sc[s]<sc[1-s],eng=m>=EG.engAb&&Math.abs(sc[0]-sc[1])<=1,wichtig=o.wichtig||eng,fue=hinten&&Ss[s].xp.some(x=>hatEig(x.p,'fuehrungsspieler'))?EG.fuehrungsspieler:1;
-    return p=>(hinten&&hatEig(p,'kaempfer')?EG.kaempfer:1)*(wichtig&&hatEig(p,'nervenschwach')?1-(1-EG.nervenschwach)*Math.max(0,1+RST.wirkung.psycho.nervenschwach*stabFaktor(Ss[s].id,'psycho')):1)*(wichtig&&hatEig(p,'trainingsweltmeister')?EG.trainingsweltmeister:1)*fue*G.bonus(s,p,m);};
+    return p=>(hinten&&hatEig(p,'kaempfer')?EG.kaempfer:1)*(wichtig&&hatEig(p,'nervenschwach')?1-(1-EG.nervenschwach)*Math.max(0,1+RST.wirkung.psycho.nervenschwach*stabFaktor(Ss[s].id,'psycho')):1)*(wichtig&&hatEig(p,'trainingsweltmeister')?EG.trainingsweltmeister:1)*fue*G.bonus(s,p,m)*(1+LS.wirkung*tagesform(p));}; /* Tagesform (K47) */
   const werte=m=>Ss.map((sd,s)=>sd.am?sd.w:teamWerte(sd,fr,off,lageFn(s,m)));
   let W=werte(0);
   const torEv=(m,s,p,art)=>{sc[s]++;ev.push({m,s,t:'G',p:p?p.id:null,n:p?p.n:'Eigentor',sc:[...sc],art});W=werte(m);};
@@ -136,7 +138,7 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
   const schuetzeFuer=(s,art)=>{const sd=Ss[s];if(sd.am)return null;const t=S.teams[sd.id],l=t.schuetzen&&!(t.id===S.my&&autoB('schuetzen'))&&t.schuetzen[art];if(!l)return null;for(const id of [].concat(l)){const x=imSpiel(s).find(y=>y.p.id===id);if(x)return x.p;}return null;};
   // Abschluss: Tor, Parade, vorbei oder geblockt. Ergebnis 'tor', 'parade', 'vorbei'
   const abschluss=(m,s,typ,schuetze,basisArt,extra=1)=>{if(!schuetze)return'vorbei';const Mk=RE.mk,kp=torwart(s),opW=W[1-s];st.schuesse[s]++;if(typ==='gross')st.gross[s]++;
-    let p=RE.tor[typ]*extra*schuetzenFaktor(schuetze.str*zustandMit(schuetze,fr[schuetze.id]==null?schuetze.fit:fr[schuetze.id]))*torwartFaktor(opW.TW)*(basisArt==='patzer'?1:abwehrFaktor(opW,typ,W[s]))*(1+0.01*(schuetze.sv||0));
+    let p=RE.tor[typ]*extra*schuetzenFaktor(schuetze.str*zustandMit(schuetze,fr[schuetze.id]==null?schuetze.fit:fr[schuetze.id])*(1+LS.wirkung*tagesform(schuetze)))*torwartFaktor(opW.TW)*(basisArt==='patzer'?1:abwehrFaktor(opW,typ,W[s]))*(1+0.01*(schuetze.sv||0));
     if(typ==='gross'||typ==='halb'){if(hatMk(schuetze,'torjaeger'))p*=Mk.torjaeger.tor;if(hatMk(schuetze,'abschlussschwach'))p*=Mk.abschlussschwach;if(kp&&hatMk(kp,'reflexe'))p*=Mk.reflexe;
       if(typ==='gross'){const n=mkZahl(imSpiel(1-s),'stellungssicher');if(n)p*=Math.pow(Mk.stellungssicher.gross,abnehmend(n));}}
     if(typ==='kopf'||typ==='ecke'||typ==='freistossFlanke'){if(hatMk(schuetze,'kopfballstark'))p*=Mk.kopfballstark.tor;if(hatMk(schuetze,'kopfballschwach'))p*=Mk.kopfballschwach;
@@ -233,12 +235,25 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
   G.Ss=Ss;G.H=H;G.A=A;G.xg0=xg0;G.ev=ev;G.sc=sc;G.st=st;G.fr=fr;G.yel=yel;G.off=off;G.inj=inj;G.sz=sz;G.pen=null;
   G.bank=mitWettbewerb(wb,()=>[bankWaehlen(H),bankWaehlen(A)]);
   G.werte=()=>W;
+  // Aktionen je Spieler (K47): Szenen der Engine mit Minute (G.sz, gewichtet nach RE.leistung.gewicht) und auffällige Aktionen aus dem Spielfluss (Tagesform und Kraft),
+  // beides aus eigenem Zufall. akt[id]: [[Minute, Notenpunkte, Schlüssel], …]; seite[id]: 0 Heim, 1 Gast. Die Summe ersetzt den Würfel der Note (applyMatchLauf).
+  const akt={},seite={};let szI=0;G.akt=akt;G.seite=seite;[H,A].forEach((sd,s)=>sd.xp.forEach(x=>seite[x.p.id]=s));
+  const aktion=(id,m,w,k)=>{(akt[id]||(akt[id]=[])).push([m,w,k]);};
+  const aktionenMinute=m=>{const GW=LS.gewicht;
+    for(;szI<sz.length;szI++){const [id,typ,ok]=sz[szI],k=szAktion(typ,ok),w=k&&GW[k];if(w)aktion(id,m,w,k);}
+    Ss.forEach(sd=>{if(sd.am)return;sd.xp.forEach(x=>{const p=x.p;if(off.has(p.id))return;const u=k=>mix32(mix32(hAkt,m),p.id*4+k)/4294967296;if(u(0)>=(LS.rate[posGruppe(x.pos)]||LS.rate.MF))return;
+      const f=fr[p.id],q=clamp(0.5+LS.gut*tagesform(p)-(f<LS.plattAb?(LS.plattAb-f)*LS.plattJePunkt:0),LS.gutMin,LS.gutMax),gut=u(1)<q;aktion(p.id,m,gut?-GW.fluss:GW.fluss,(gut?'+':'-')+Math.floor(u(2)*4));});});};
+  G.aktionen=id=>akt[id]||[];
+  G.leistung=id=>Math.round((akt[id]||[]).reduce((a,x)=>a+x[1],0)*100)/100;
+  // Live-Note (K47 §3.3): wie nach dem Spiel, mit dem Spielstand von jetzt; ab RE.note.mindestMinuten Spielzeit, vorher null
+  G.note=id=>{const s=seite[id],mi=G.minuten[id],p=PIX.get(id);if(s==null||!mi||!p)return null;if((mi[1]==null?G.m:mi[1])-mi[0]<RE.note.mindestMinuten)return null;
+    return noteRechnen(p,Math.sign(sc[s]-sc[1-s]),ev.filter(e=>e.t==='G'&&e.p===id).length,off.has(id),G.leistung(id));};
   // Eine Minute spielen. Nach der 90. Minute ist Schluss, im K.-o.-Spiel bei Gleichstand Verlängerung und Elfmeterschießen.
   G.minute=()=>{if(G.ende)return;if(G.elf){G.elfmeterSchuss();return;}const m=G.m+1;G.verl=m>90;G.mNow=m;
     G.plan.forEach((pl,s)=>{const f=pl.filter(x=>x.ab<=m);if(f.length){f.forEach(x=>umstellen(s,x));G.plan[s]=pl.filter(x=>x.ab>m);W=werte(m);}});
     [0,1].forEach(s=>{if(G.auto[s]&&!Ss[s].am)kiTrainer(s,m);});
     if(m<=G.effektBis+1||m===46)W=werte(m);
-    mitStrom(stromNr(hs,m),()=>minute(m,G.verl));G.m=m;
+    mitStrom(stromNr(hs,m),()=>minute(m,G.verl));G.m=m;aktionenMinute(m);
     // Gleichstand: im K.-o.-Spiel, mit Hinspiel nach beiden Spielen (Relegation). Supercup ohne Verlängerung direkt ins Elfmeterschießen (K13).
     const gleich=o.agg?sc[0]+o.agg[0]===sc[1]+o.agg[1]:sc[0]===sc[1];
     if(m===90&&o.ko&&o.elfDirekt&&gleich)G.elf=elfmeterAnlegen();
@@ -259,7 +274,7 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
   G.wechseln=(s,ausId,einId)=>{if(G.ende)return{ok:false,grund:'Das Spiel ist vorbei.'};const fw=G.wechselFrei(s);if(!fw.ok)return fw;
     const x=Ss[s].xp.find(y=>y.p.id===ausId),p=PIX.get(einId);if(!x||off.has(ausId)||G.raus.has(ausId))return{ok:false,grund:'Dieser Spieler ist nicht auf dem Platz.'};
     if(!p||!G.bank[s].includes(einId))return{ok:false,grund:'Dieser Spieler sitzt nicht auf der Bank.'};
-    const aus=x.p;x.p=p;fr[p.id]=p.fit;G.minuten[aus.id][1]=G.m;G.minuten[p.id]=[G.m,null];G.bank[s]=G.bank[s].filter(i=>i!==einId);G.raus.add(aus.id);G.ein[s].push(p.id);
+    const aus=x.p;x.p=p;fr[p.id]=p.fit;seite[p.id]=s;G.minuten[aus.id][1]=G.m;G.minuten[p.id]=[G.m,null];G.bank[s]=G.bank[s].filter(i=>i!==einId);G.raus.add(aus.id);G.ein[s].push(p.id);
     G.wz[s]++;if(!G.pause()&&!G.gel[s].includes(G.m))G.gel[s].push(G.m);G.wechsel.push({s,m:G.m,aus:aus.id,ein:p.id});
     ev.push({m:G.m,s,t:'S',p:p.id,n:p.n,aus:aus.n,ausId:aus.id});W=werte(G.m);return{ok:true};};
   // Taktik im Spiel (K05 §5.1): Grundordnung nach 5 Minuten, Ausrichtung und Einsatz nach 2. In der Halbzeit wirken Ausrichtung und Einsatz sofort, mit „Taktik betonen“ auch die Grundordnung.
@@ -297,9 +312,10 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
     const lohnt=x=>{const e=ersatz(x);return e&&e.v>=eff(x.p,x.pos,fr[x.p.id])-K.toleranz;};
     const auf=sd.xp.filter(x=>!off.has(x.p.id));
     auf.filter(x=>inj.some(i=>i.id===x.p.id)).forEach(tausch);
-    if(m>=K.wechselVon&&m<=K.wechselBis&&mitStrom(stromNr(hk,m*2+s),()=>R())<K.chanceJeMinute){const muede=auf.filter(x=>x.pos!=='TW'&&!inj.some(i=>i.id===x.p.id)&&fr[x.p.id]<K.muedeUnter).sort((a,b)=>fr[a.p.id]-fr[b.p.id]);
+    if(m>=K.wechselVon&&m<=K.wechselBis&&mitStrom(stromNr(hk,m*2+s),()=>R())<K.chanceJeMinute){const nt=x=>G.note(x.p.id)||0,muede=auf.filter(x=>x.pos!=='TW'&&!inj.some(i=>i.id===x.p.id)&&fr[x.p.id]<K.muedeUnter).sort((a,b)=>nt(b)-nt(a)||fr[a.p.id]-fr[b.p.id]); /* bei den Müden zuerst die schwächere Note (K47) */
       const gelb=m>=K.gelbAb?auf.filter(x=>yel[x.p.id]&&posGruppe(x.pos)!=='ST'):[],wahl=[...new Set([...muede,...gelb])].slice(0,K.jeGelegenheit);
       // frische Beine: die Müdesten zuerst, aber nur, wenn sich der Wechsel lohnt (erst prüfen, wenn noch Platz ist)
+      if(wahl.length<K.jeGelegenheit&&m>=K.schwachAb)for(const x of auf.filter(x=>x.pos!=='TW'&&!wahl.includes(x)&&!inj.some(i=>i.id===x.p.id)&&nt(x)>=K.schwachNote).sort((a,b)=>nt(b)-nt(a))){if(wahl.length>=K.jeGelegenheit)break;if(lohnt(x))wahl.push(x);} /* gebrauchter Tag (K47) */
       if(wahl.length<K.jeGelegenheit&&m>=K.frischAb)for(const x of auf.filter(x=>x.pos!=='TW'&&fr[x.p.id]<K.frischUnter&&!wahl.includes(x)).sort((a,b)=>fr[a.p.id]-fr[b.p.id])){if(wahl.length>=K.jeGelegenheit)break;if(lohnt(x))wahl.push(x);}
       wahl.forEach(tausch);}
     const ziel=d<0&&m>=K.alleNachVorn?'SO':d<0&&m>=K.rueckstandAb?'O':d>0&&m>=K.fuehrungAb?'D':null;
@@ -311,7 +327,7 @@ const wb=o.wb||'liga',kH=mitWettbewerb(wb,()=>rotationKader(hid,aid,o,tag)),kA=m
       const l=ids.map(([id,[a,b]])=>{const p=PIX.get(+id),ps=pos[id]||(p?STD_POS[p.pos]:'ZM'),min=Math.max(1,(b==null?ende:b)-a);
         const g=ps==='TW'?0.01:(RE.schuetzen.halb[linksForm(ps)]||0.3)*Math.pow((p?p.str:60)/RE.schuetzen.mitte,RE.schuetzen.exponent)*Math.min(90,min)/90;return[+id,ps,g,min];});
       const tot=l.reduce((a,x)=>a+x[2],0);return l.map(x=>[x[0],x[1],tot?x[2]/tot:0,x[3]]);};
-    return{h:hid,a:aid,hg:sc[0],ag:sc[1],ev,pen:G.pen,sr:G.schiri.n,yel:Object.keys(yel).map(Number),off:[...off],inj,xi:[H.xi,A.xi],ein:G.ein,bk:[0,1].map(s=>[...G.ein[s],...(G.bank[s]||[])]),ws:G.wechsel.map(w=>[w.s,w.m,w.aus,w.ein]),xg0,xpo:[H.am?[]:teil(H,0),A.am?[]:teil(A,1)],st,sz,sv:G.sv,taktik:[H,A].map(sd=>sd.am?null:{stil:sd.stil,form:sd.form,einst:sd.einst,u:Math.round(sd.u*100)/100,konter:sd.konter?1:0,um:sd.umgestellt?1:0}),gs:G.geschont&&(G.geschont[0].length||G.geschont[1].length)?G.geschont:undefined};};
+    return{h:hid,a:aid,hg:sc[0],ag:sc[1],ev,pen:G.pen,sr:G.schiri.n,yel:Object.keys(yel).map(Number),off:[...off],inj,xi:[H.xi,A.xi],ein:G.ein,bk:[0,1].map(s=>[...G.ein[s],...(G.bank[s]||[])]),ws:G.wechsel.map(w=>[w.s,w.m,w.aus,w.ein]),xg0,xpo:[H.am?[]:teil(H,0),A.am?[]:teil(A,1)],st,sz,lw:Object.fromEntries(Object.keys(akt).map(id=>[id,G.leistung(+id)])),sv:G.sv,taktik:[H,A].map(sd=>sd.am?null:{stil:sd.stil,form:sd.form,einst:sd.einst,u:Math.round(sd.u*100)/100,konter:sd.konter?1:0,um:sd.umgestellt?1:0}),gs:G.geschont&&(G.geschont[0].length||G.geschont[1].length)?G.geschont:undefined};};
   return G;}
 // Bank (K05 §3.2): 9 Spieler, darunter ein Torwart, sonst die stärksten verfügbaren aus jeder Gruppe. Wen du auf die Tribüne gesetzt hast (p.trib, K14 §12), bleibt draußen.
 const ZURUFE=['druck','ruhe','konzentration','zeit'],ANSPRACHEN=['loben','motivieren','fordern','beruhigen','taktik','schweigen','augenzwinkernd'];
@@ -333,6 +349,14 @@ function shootout(){const q0=RE.elfmeter;let a=0,b=0;for(let i=0;i<5;i++){if(R()
 function elfmeterReihe(sd){const rang={ST:3,MF:2,AB:1,TW:0};return sd.xp.map(x=>x.p).sort((x,y)=>(hatMk(y,'elfmeter')-hatMk(x,'elfmeter'))||(rang[y.pos]-rang[x.pos])||(y.str-x.str));}
 function elfmeterQuote(s,k){const q0=RE.elfmeter;if(!s)return q0;return clamp(q0+(hatMk(s,'elfmeter')?0.08:0)-(hatEig(s,'nervenschwach')?0.06:0)-(k&&hatMk(k,'elfmetertoeter')?0.06:0),0.5,0.95);}
 const winner=r=>r.hg>r.ag?r.h:r.hg<r.ag?r.a:(r.pen&&r.pen[0]>r.pen[1]?r.h:r.a);
+// Leistung im Spiel (K47): Tagesform z aus drei gleichverteilten Würfen (ungefähr normal, Streuung 1), gestreckt nach Druckresistenz, fest je Seed, Spieltag und Spieler
+function tagesformZ(h,p){const L=RE.leistung,u=k=>mix32(mix32((S.seed^h)>>>0,p.id),k)/4294967296,dru=p.ch&&p.ch.dru!=null?p.ch.dru:10.5,f=L.streuung[0]+(L.streuung[1]-L.streuung[0])*clamp((dru-1)/19,0,1);
+  return clamp((u(1)+u(2)+u(3)-1.5)*2*f,-L.grenze,L.grenze);}
+// Szene der Engine → Schlüssel der Aktion: Abschlüsse ohne Tor nach Art (Tore zählen über die Formel), sonst Name mit _ok oder _nein
+const SZ_AKTION=new Set(['parade','parade_nah','flanke_tw','elfmeter_gehalten','patzer','kopfballduell','dribbling','ecke_tor','gelb','rot']);
+const szAktion=(typ,ok)=>SZ_AKTION.has(typ)?typ+(ok?'_ok':'_nein'):ok?null:typ==='gross'||typ==='elfmeter'||typ==='freistoss'?typ+'_nein':'schuss_nein';
+// Note (K04 §5.9, K47): Grundnote nach Stärke, Ergebnis, Tore, Platzverweis und die Leistung lw (Summe der Aktionen), auf halbe Noten gerundet
+function noteRechnen(p,res,goals,rot,lw){const N=RE.note;let gr=N.basis-(p.str-N.staerkeMitte)/N.staerkeTeiler-res*N.ergebnis-goals*N.tor+lw;if(rot)gr+=N.platzverweis;return clamp(Math.round(gr*2)/2,N.min,N.max);}
 function applyMatch(r,cup){return mitStrom(strom('nachspiel',S.season,S.tag,r.h,r.a),()=>applyMatchLauf(r,cup));}
 // Nach dem Spiel (K03, K04 §5.9): Frische, Spielpraxis, Note, Form gegenüber der erwarteten Note, Selbstvertrauen, Serie gegenüber der Erwartung
 function applyMatchLauf(r,cup){const N=RE.note,V=RP.selbstvertrauen;
@@ -341,7 +365,7 @@ function applyMatchLauf(r,cup){const N=RE.note,V=RP.selbstvertrauen;
     r.xpo[s].forEach(([id,pos,anteil,min=90])=>{const p=PIX.get(id);if(!p)return;p.apps++;nachSpiel(p,min);if(p.um&&p.team===S.my)umschulungEinsatz(p,pos,min); /* K07g, nur bei dir (Prüfung FC2) */
       const goals=r.ev.filter(e=>e.t==='G'&&e.p===id).length;if(cup)p.pg=(p.pg||0)+goals;else if(r.eu)p.eg=(p.eg||0)+goals;else if(!r.rel&&!r.supercup)p.g+=goals;if(min<N.mindestMinuten){p.played=1;return;} // Kurzeinsatz: keine Note
       const fest=N.basis-(p.str-N.staerkeMitte)/N.staerkeTeiler;
-      let gr=fest-res*N.ergebnis-goals*N.tor+(R()-0.5)*N.zufall;if(r.off.includes(id))gr+=N.platzverweis;gr=clamp(Math.round(gr*2)/2,N.min,N.max);
+      const wurf=R(),gr=noteRechnen(p,res,goals,r.off.includes(id),r.lw?(r.lw[id]||0):(wurf-0.5)*N.zufall); /* K47: die Aktionen im Spiel statt des Würfels (gleich der Live-Note beim Abpfiff); der Wurf bleibt, damit der Strom danach gleich läuft */
       const erw=clamp(fest-eres*N.ergebnis-xgF*anteil*N.tor,N.min,N.max);
       p.lastG=gr;(r.ne=r.ne||{})[id]=erw;formNachNote(p,gr,erw,weckFaktor(tid));if(goals)svAendern(p,goals*V.tor);if(gr<=2)svAendern(p,V.guteNote);else if(gr>=5)svAendern(p,V.schlechteNote);
       p.played=1;(r.nt=r.nt||{})[id]=gr;if(tid===S.my)(r.grades=r.grades||{})[id]=gr;});

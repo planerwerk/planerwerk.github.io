@@ -68,7 +68,7 @@ if(!(await pg.$('#kick')))note('Kein Spiel erreicht (80 Tage)');else{
     if(!(await pg.$('.lv-hz .lv-sicher #lv-ja')))note('Live: Wechsel in der Kabine ohne „Sicher?“');else{await pg.click('#lv-ja');if(await pg.evaluate(()=>LIVE.G.wz[LIVE.s])!==k0+1)note('Live: Wechsel in der Kabine wirkt nicht');}}
   // Wechsel nur nach Rückfrage
   await pg.click('#lv-tab-elf');const w0=await pg.evaluate(()=>LIVE.G.wz[LIVE.s]);
-  await (await pg.$$('.lv-wechsel2 > div:first-child button.lv-sp2:not([disabled])'))[5].click();await (await pg.$$('.lv-wechsel2 > div:last-child button.lv-sp2:not([disabled])'))[0].click();
+  await (await pg.$$('.lv-wechsel2 > div:first-child button.lv-sp2:not([disabled]):not([data-nur-akte])'))[5].click();await (await pg.$$('.lv-wechsel2 > div:last-child button.lv-sp2:not([disabled])'))[0].click();
   if(await pg.evaluate(()=>LIVE.G.wz[LIVE.s])!==w0)note('Live: Wechsel ohne Rückfrage ausgeführt');
   if(!(await pg.$('.lv-sicher #lv-ja')))note('Live: keine Rückfrage „Sicher?“ beim Wechsel');else{await pg.click('#lv-ja');if(await pg.evaluate(()=>LIVE.G.wz[LIVE.s])!==w0+1)note('Live: „Wechseln“ wechselt nicht');}
   // bis zum Abpfiff

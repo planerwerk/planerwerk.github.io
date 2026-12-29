@@ -37,7 +37,7 @@ module.exports=async(o={})=>{
     bis(89);G.sc[1]=G.sc[0];tick(()=>Lv.verl);
     if(!Lv.verl)note(`${gr} aus „${t}“: keine Verlängerung trotz Gleichstand im K.-o.-Spiel`);
     else{await pruefe('Verlängerung',t,()=>{const m=document.querySelector('#lv-meldung, .lv-meldung');return!!(m&&/Verlängerung/.test(m.textContent)&&ganz(m));});
-      liveTab('elf');await warte(5);if(!document.querySelector('#lv-inhalt button.lv-sp2:not([disabled])'))note(`${gr} Verlängerung aus „${t}“: kein Wechsel möglich`);}
+      liveTab('elf');await warte(5);if(!document.querySelector('#lv-inhalt button.lv-sp2:not([disabled]):not([data-nur-akte])'))note(`${gr} Verlängerung aus „${t}“: kein Wechsel möglich`);}
     // Elfmeterschießen
     bis(119);G.sc[1]=G.sc[0];tick(()=>G.pause&&G.pause()==='elfmeter');
     if(!(G.pause&&G.pause()==='elfmeter'))note(`${gr} aus „${t}“: kein Elfmeterschießen trotz Gleichstand nach 120 Minuten`);
