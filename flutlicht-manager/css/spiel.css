@@ -26,7 +26,7 @@ html,body{background:var(--night);color:var(--chalk)}
 body{margin:0;font-family:var(--f-body);font-size:15px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 48px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:#fff;border:2px solid var(--kante);border-radius:10px;padding:6px 12px;font-weight:700;box-shadow:0 2px 0 var(--kante)}
-button:hover{background:var(--turf2)} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+@media (hover:hover){button:hover{background:var(--turf2)}} button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible,h3[tabindex="-1"]:focus-visible,h4[tabindex="-1"]:focus-visible,.card[tabindex="-1"]:focus-visible,.as-spalte[tabindex="-1"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px} /* Ziel des Fokus nach Ansichtswechsel oder gesperrtem Knopf (13.12.2026) */
@@ -34,7 +34,7 @@ tr.click:focus-visible{outline:3px solid var(--amber);outline-offset:-3px} /* Ze
 select,input,textarea{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6px 8px;max-width:100%}
 textarea{width:100%;min-height:90px;font-size:12px}
 .go{background:var(--signal);color:var(--kante);border:3px solid var(--kante);border-radius:16px;box-shadow:0 4px 0 var(--kante);font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.01em;padding:8px 18px 7px;line-height:1.1}
-.go:hover{background:var(--signal);filter:brightness(1.05)}
+@media (hover:hover){.go:hover{background:var(--signal);filter:brightness(1.05)}}
 .wrap{max-width:1600px;margin:0 auto;display:grid;gap:14px} /* große Fenster füllen (K35d N63) */
 .wrap>*,.ovb>*{min-width:0}
 .top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:linear-gradient(#fff,#f3fafc);border:3px solid var(--kante);border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 var(--kante)}
@@ -64,7 +64,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);text-align:left;font-weight:600;padding:6px;border-bottom:1px solid var(--rule)}
 td{padding:6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);white-space:nowrap}
 .num{text-align:right}
-tr.click{cursor:pointer} tr.click:hover td{background:var(--turf2)}
+tr.click{cursor:pointer} @media (hover:hover){tr.click:hover td{background:var(--turf2)}}
 tr.me td{background:color-mix(in srgb,var(--amber) 13%,transparent)}
 td.z1{box-shadow:inset 3px 0 var(--good)} td.z2{box-shadow:inset 3px 0 var(--blue)} td.z3{box-shadow:inset 3px 0 var(--warn)} td.z4{box-shadow:inset 3px 0 var(--bad)} td.z1::before{content:"▲ "}td.z2::before{content:"△ "}td.z3::before{content:"◆ "}td.z4::before{content:"▼ "} /* Zonen nie nur als Farbe (K35b §14, 18.12.2026); Legende unter der Tabelle mit denselben Zeichen */
 .pos{display:inline-block;min-width:28px;text-align:center;font-family:var(--f-disp);font-weight:700;font-size:12px;padding:1px 5px;border-radius:4px;color:#fff}
@@ -257,7 +257,7 @@ button.wahl.on{border-color:var(--amber);color:var(--amber);font-weight:700}
 .k-trend{font-size:13px;font-weight:700}
 .k-trend.good{color:var(--good)} .k-trend.warn{color:var(--warn)} .k-trend.bad{color:var(--bad)}
 .k-link{margin-top:auto;align-self:flex-start;background:transparent;border:0;box-shadow:none;padding:6px 0;color:var(--amber);font-weight:800;font-size:13px}
-.k-link:hover{text-decoration:underline;background:transparent}
+@media (hover:hover){.k-link:hover{text-decoration:underline;background:transparent}}
 .k-tab{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .k-tab th{color:var(--mist);font-weight:600;font-size:12px;text-align:left;padding:2px 6px}
 .k-tab td{padding:4px 6px}
@@ -341,7 +341,7 @@ td .gs{vertical-align:middle;margin-right:6px;border-radius:6px}
 .rund{width:46px;height:46px;padding:4px;display:grid;place-items:center;border:3px solid var(--kante);border-radius:12px;box-shadow:0 3px 0 var(--kante);background:#fff}
 .rund svg{width:100%;height:100%;display:block}
 button.kal{cursor:pointer;font:inherit;color:inherit}
-button.kal:hover{background:var(--papier);filter:brightness(.98)}
+@media (hover:hover){button.kal:hover{background:var(--papier);filter:brightness(.98)}}
 /* Büro oben: Trainerkarte und nächstes Spiel */
 .oben{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
 .trainer{display:grid;justify-items:center;align-content:center;gap:2px;min-width:130px;text-align:center;background:#fff;border:3px solid var(--kante);border-radius:14px;box-shadow:0 4px 0 var(--kante);padding:10px 14px}
@@ -355,7 +355,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .wand{display:grid;gap:10px}
 .bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
 .bk{position:relative;display:grid;gap:5px;justify-items:center;align-content:start;padding:8px 7px 7px;color:#fff;background:linear-gradient(var(--g2),var(--g));border:3px solid var(--kante);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 var(--kante)}
-.bk:hover{background:linear-gradient(var(--g2),var(--g));filter:brightness(1.06);transform:translateY(-2px)}
+@media (hover:hover){.bk:hover{background:linear-gradient(var(--g2),var(--g));filter:brightness(1.06);transform:translateY(-2px)}}
 .bk:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 1px 0 var(--kante)}
 .bk .bild{width:100%;background:#fff;border:2px solid var(--kante);border-radius:8px;display:grid;place-items:center}
 .bk .bild svg{width:100%;max-width:112px;height:auto;display:block}
@@ -423,8 +423,8 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .tw th{background:#f3ecd9;border-bottom:2px solid #d9cba6;font-weight:800}
 .tw td{border-bottom:1px solid #e9dfc6}
 .tw tr:last-child td{border-bottom:0}
-.tw tr.click:hover td{background:#e3f0fa} /* hellblau, nicht wie dein Verein (Prüfung HL2) */
-.tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}
+@media (hover:hover){.tw tr.click:hover td{background:#e3f0fa}} /* hellblau, nicht wie dein Verein (Prüfung HL2) */
+@media (hover:hover){.tw tr.me.click:hover td{background:color-mix(in srgb,var(--signal) 45%,var(--papier))}}
 .tw tr.me td{background:color-mix(in srgb,var(--signal) 32%,var(--papier))}
 .kachel .tw{box-shadow:none;border-width:1px}
 /* Spielerprofil neu (K35c W5c6): Kopf in einer Zeile, Marken für den Zustand, Leistung mit Symbolen, schmale Balken, Karten mit farbigem Kopf */
@@ -519,7 +519,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .as-fremd{color:var(--amber);font-weight:800}
 .as-slot .rollesel{font-size:12px;padding:2px}
 .as-p{display:grid;grid-template-columns:34px minmax(0,1fr) 26px 32px auto;gap:6px;align-items:center;font-size:13px;padding:3px 4px;border-radius:6px}
-.as-p:hover{background:var(--turf2)}
+@media (hover:hover){.as-p:hover{background:var(--turf2)}}
 .as-p.zieh{cursor:grab}
 .as-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .as-fit{display:block;height:6px;border-radius:3px;background:var(--good)}
@@ -597,7 +597,7 @@ button.kal:hover{background:var(--papier);filter:brightness(.98)}
 .ps-tab td.r,.ps-tab th.r{text-align:right}
 .ps-tab tr.ps-du td{background:color-mix(in srgb,var(--signal) 18%,transparent)}
 .ps-n{background:none;border:0;box-shadow:none;padding:0;min-height:0;font-weight:800;color:var(--chalk);text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}
+@media (hover:hover){.ecke .rund:hover{background:#fff;box-shadow:0 0 0 2px var(--kante)}}
 @media (min-width:1001px) and (max-width:1199px){.top{column-gap:12px}.ecke{display:grid;grid-template-columns:repeat(3,36px);gap:4px;align-self:center}.ecke .hinweise{grid-row:2}.top>.go{white-space:nowrap}.top>.go small{display:block;max-width:166px;margin-left:auto;margin-right:auto}.top>.go small{white-space:normal;line-height:1.15}.top>.go{font-size:18px;padding-left:12px;padding-right:12px}.stats{gap:12px}.stats b{font-size:21px}.top .cn{font-size:23px}} /* 1001–1199 px (125 % Zoom): die runden Knöpfe in zwei kurzen Reihen statt einer eigenen Zeile, der Kopf bleibt 101 px hoch (10.12.2026) */
 header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;border-width:1px}
 .ecke .postk .neu{position:absolute;top:-8px;right:-8px;background:var(--bad);color:#fff;font-size:12px;border:2px solid var(--kante);border-radius:999px;min-width:22px;padding:0 5px;text-align:center}
@@ -689,7 +689,7 @@ header .ecke .postk .neu{top:-6px;right:-8px;font-size:11px;min-width:18px;borde
 #tip-lang{position:fixed;z-index:10000;max-width:min(320px,calc(100vw - 16px));background:#23314a;color:#fff;font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none}
 /* Spaltenköpfe sortieren (27.12.): ganzer Kopf ist der Knopf, mindestens 24 px hoch; der Pfeil zeigt die Richtung der sortierten Spalte */
 .th-sort{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin:0;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;text-align:inherit;font-weight:inherit;text-transform:inherit;letter-spacing:inherit;box-shadow:none}
-.th-sort:hover{text-decoration:underline}
+@media (hover:hover){.th-sort:hover{text-decoration:underline}}
 .th-sort.an{font-weight:800}
 th.num .th-sort{justify-content:flex-end;width:100%}
 .th-pfeil{font-size:.75em;min-width:.9em}
@@ -770,7 +770,7 @@ html[data-app] input,html[data-app] textarea,html[data-app] select,html[data-app
 .ag-antw button{text-align:left}
 .ag-werte{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 /* Kopf (K35c N35): Transferbudget klein unter dem Kontostand */
-.stats .kasse{display:block;background:none;border:none;box-shadow:none;padding:2px 6px;margin:-2px -6px;border-radius:8px;text-align:left;font-weight:inherit;min-height:24px}.stats button.kasse:hover{background:var(--turf2)}.stats .kasse .lbl{display:block} /* Kontostand führt zu den Finanzen (UX5, 18.12.2026) */
+.stats .kasse{display:block;background:none;border:none;box-shadow:none;padding:2px 6px;margin:-2px -6px;border-radius:8px;text-align:left;font-weight:inherit;min-height:24px}@media (hover:hover){.stats button.kasse:hover{background:var(--turf2)}}.stats .kasse .lbl{display:block} /* Kontostand führt zu den Finanzen (UX5, 18.12.2026) */
 .stats .tbud{display:block;font-size:12px;color:var(--mist);font-weight:600}
 /* Zwei Karten als Spalten auf einem Bildschirm (K35c W5c13 Teil 12, Spielplan) */
 .zwei-schirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100vh - 99px - var(--kopf-h,101px));min-height:340px}
@@ -916,7 +916,7 @@ html[data-app] input,html[data-app] textarea,html[data-app] select,html[data-app
 .tm-liste{overflow:auto;padding:6px 10px;min-height:0}
 .tm-k{position:relative;display:grid;justify-items:center;gap:3px;text-align:center;border:3px solid var(--kante);border-radius:12px;background:var(--papier);box-shadow:0 3px 0 var(--kante);padding:0 0 7px;overflow:hidden;font:inherit;color:var(--chalk);cursor:pointer;min-width:0}
 .tm-k[aria-pressed="true"]{box-shadow:0 0 0 4px var(--signal),0 3px 0 var(--kante)}
-.tm-k:hover{background:#fff}
+@media (hover:hover){.tm-k:hover{background:#fff}}
 .tm-band{width:100%;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#fff;font-weight:900;font-size:11px;border-bottom:2px solid var(--kante)}
 .tm-band.TW{background:#6a5417}.tm-band.AB{background:#1f4a6b}.tm-band.MF{background:#2d5d3c}.tm-band.ST{background:#7a2c2c}
 .tm-wp{position:absolute;top:28px;right:6px;line-height:0}
@@ -1659,7 +1659,7 @@ b.st.st-tief{background:#d5dbe3;color:#23314a}
 @media (max-width:560px){.lv-bank2{grid-template-columns:1fr}.lv-kurz-sp{grid-template-columns:26px minmax(0,1fr) 28px 34px;gap:3px;padding:2px 4px}.lv-kurz-sp .pos{min-width:0;padding:0 2px;font-size:11px}}
 /* Weiter als Pfeil im Kopf jeder Ansicht (29.12.2026): gelb wie „Weiter“ im Büro, rechts außen */
 .akopf .weiter-pfeil{order:9;margin-left:auto;flex:0 0 auto;min-width:52px;height:42px;padding:0 12px;background:var(--signal);font-size:22px;font-weight:800;line-height:1;border:3px solid var(--kante);border-radius:12px;box-shadow:0 3px 0 var(--kante)}
-.akopf .weiter-pfeil:hover{background:var(--signal-dunkel)}
+@media (hover:hover){.akopf .weiter-pfeil:hover{background:var(--signal-dunkel)}}
 @media (min-width:901px){.akopf .schnell{margin-right:4px}}
 /* Handy (29.12.2026, APK): Kopf flach statt eines Drittels des Bildschirms. Zeile 1: Wappen, Verein, Datum; Zeile 2: Kasse, Vorstand, Knöpfe; im Büro darunter „Weiter“ über die ganze Breite */
 @media (max-width:600px){

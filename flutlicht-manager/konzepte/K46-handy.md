@@ -38,7 +38,7 @@ Stand 24.12.2026, Claude. Anlass: Der Nutzer will die Android-App (Ordner `andro
 
 ## 4. Noch offen (nicht gebaut)
 
-- **Hover-Stile bleiben nach dem Tippen hängen** (17 Regeln `:hover` in css/spiel.css). Nur Optik. Lösung wäre `@media (hover:hover)` um diese Regeln.
+- ~~**Hover-Stile bleiben nach dem Tippen hängen**~~ Erledigt 29.12.2026 (popolupo): die 14 Regeln, die nur aus `:hover` bestehen, stehen in `@media (hover:hover)`; gemischte mit `:focus-visible` oder `:active` bleiben.
 - **Klickflächen:** Das Spiel prüft 24 px (WCAG-Mindestmaß). Android empfiehlt 48 dp. Kleine Symbole im Kopf liegen dazwischen. Erst nach dem Test des Nutzers entscheiden.
 - **Ziehen in der Aufstellung mit dem Finger:** nicht nötig, solange Antippen und Wählen geht.
 - **Größe der APK** (130 MB, vor allem Videos und Szenen): Für den Play Store wären App Bundles mit nachgeladenen Teilen nötig. Für Testfassungen egal.
