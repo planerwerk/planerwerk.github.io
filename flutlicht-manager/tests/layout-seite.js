@@ -18,7 +18,9 @@ module.exports=async(o={})=>{
   const klein=()=>[...document.querySelectorAll('header button, header a[href], main button, main a[href], main [role="button"], main select, main input:not([type="hidden"])')].filter(e=>{
       if(!e.getClientRects().length||e.closest('[aria-hidden="true"]'))return false;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return false;
       if(e.tagName==='A'&&cs.display==='inline'&&e.closest('p, li'))return false;const lab=(e.type==='checkbox'||e.type==='radio')&&e.closest('label');
-      const r=(lab||e).getBoundingClientRect();return r.width<24||r.height<24;}).map(e=>name(e)||e.tagName);
+      const r=(lab||e).getBoundingClientRect();if(!(r.width<24||r.height<24))return false;
+      const oc=e.closest('svg')&&e.getAttribute('onclick'); /* Teil eines Bildes mit gleichem Knopf daneben (Stadion: Bildteil und Bauplan-Karte, WCAG 2.5.8 Ausnahme „gleichwertig“; Handy 29.12.2026) */
+      return!(oc&&[...document.querySelectorAll('main [onclick]')].some(x=>x!==e&&!x.closest('svg')&&x.getAttribute('onclick')===oc&&x.getBoundingClientRect().width>=24));}).map(e=>name(e)||e.tagName);
   // Handy (bis 600 px, seit der APK 29.12.2026): die Seite darf als Ganzes rollen, dafür keine gequetschten Spalten. Ein Bildschirm (…-schirm) hat eine Spalte,
   // eine Karte oder Spalte darin ist nicht schmaler als 45 % der Arbeitsfläche, es sei denn, sie steht in einem Raster mit Absicht (Kacheln, Bank, Deine Elf).
   const handy=innerWidth<=600,mainEl=document.querySelector('main');
