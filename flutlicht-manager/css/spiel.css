@@ -1691,3 +1691,4 @@ b.st.st-tief{background:#d5dbe3;color:#23314a}
 .hs-reiter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hs-reiter button{padding:5px 11px;font-size:14px}
 @media (max-width:600px){main .hs-weg{display:none!important}main [class*="-schirm"]:has(> .hs-weg){height:auto;min-height:0}}
 .tm-falt{margin:0 0 10px;border:2px solid var(--kante);border-radius:12px;background:#fff}.tm-falt>summary{cursor:pointer;padding:8px 12px;font-weight:800;min-height:24px}.tm-falt>.tm-filter{border:0;box-shadow:none;margin:0}
+@media (max-width:560px){.lv-akt-liste{max-height:none;overflow:visible;display:block}} /* Spielakte auf dem Handy: alle Aktionen untereinander, die Seite rollt ohnehin (29.12.2026) */
