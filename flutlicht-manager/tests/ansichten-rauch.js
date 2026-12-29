@@ -23,6 +23,9 @@ function welt(lernstufen){const {W,F}=neueWelt();let ovHtml='';F.ov=h=>{ovHtml=h
 function rundgang(name,{W,F,ov}){
   pruefe(`${name}: Vereinsschild`,()=>F.hdr());
   for(const k of Object.keys(W.ev('V')))pruefe(`${name}: Ansicht ${k}`,()=>{W.ev(`TAB='${k}'`);return W.ev(`V['${k}']()`)+(k==='buero'?'':F.ansichtKopf());});
+  // Weiter als Pfeil im Kopf jeder Ansicht (29.12.2026): er ruft tagBeenden wie „Weiter“ im Büro, sein Hinweis nennt dasselbe Ziel
+  pruefe(`${name}: Weiter-Pfeil`,()=>{W.ev(`TAB='kader'`);const h=F.ansichtKopf(),[,k2]=F.knopf(),b=(/<button[^>]*id="weiter-pfeil"[^>]*>/.exec(h)||[''])[0];
+    if(!b)melde(`${name}: Weiter-Pfeil`,'fehlt im Kopf der Ansicht');else{if(!/onclick="tagBeenden\(\)"/.test(b))melde(`${name}: Weiter-Pfeil`,'ruft nicht tagBeenden()');if(!b.includes(W.ev('esc')(k2)))melde(`${name}: Weiter-Pfeil`,`Hinweis ohne das Ziel „${k2}“`);}return h;});
   // Unterreiter (18.12.2026): jeder Teil von Post, Nachwuchs und Pokal einmal, dazu: ein Thema je Teil, die Leiste nennt alle Teile
   for(const [k,teile] of [['post',['nachrichten','offen']],['nachwuchs',['jugend','zweite','talente']],['pokal',['pokal','europa']]]){const ST=W.ev('SEITE_TEIL'),alt=ST[k];
     for(const t of teile)pruefe(`${name}: Ansicht ${k}, Teil ${t}`,()=>{ST[k]=t;W.ev(`TAB='${k}'`);const h=W.ev(`V['${k}']()`);const leiste=(h.match(new RegExp(`data-f="st-${k}-`,'g'))||[]).length;
