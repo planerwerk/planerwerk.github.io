@@ -52,6 +52,69 @@ Node.js 22, Playwright mit Chromium, für `tests/ui-zugang.js` axe-core 4.10.2 (
 - Das berührt euren Bereich K35b nur an dieser einen Zeile in `index.html`. Die Schriftnamen in `css/spiel.css` sind unverändert.
 ---
 
+## Lauf 74, 28.12.2026 (Claude): Autosave nach jeder Aktion
+
+**Gegenstand:** Wunsch des Nutzers („Autosave nach jeder Aktion, oder zu viel Overhead?“). Befund vorher: `save()` steht an 176 Stellen, fast jede Aktion speichert schon; das Menü sagte aber „nach jedem Spieltag“. Neu in js/hilfen.js: `autoSpeichern()` speichert 1 s nach dem letzten Klick oder der letzten Eingabe (`REGELN.spielstand.autoNachMs`), nicht während ein Live-Spiel läuft (sichert sich selbst); `autoJetzt()` schreibt beim Wechsel in den Hintergrund und beim Schließen sofort. Texte im Spielstand-Fenster und bei den Plätzen: „nach jeder Aktion“.
+
+**Messung (Chromium, PC):** Stand zu Saisonbeginn 1,9 MB: Umwandeln 13 ms, Schreiben 12 ms. Nach 400 Tagen 3,0 MB: 34 ms und 26 ms. Darum mit 1 s Verzögerung statt bei jedem Klick; auf dem Handy dürfte es ein Mehrfaches dauern (nicht gemessen).
+
+**Ergebnisse**
+- `ui-sicherung` (neu: Autosave nach Klick, Menütext; Test hält das Netz an, bevor er den Speicher von außen löscht), `ui-bedienung`, `ui-app-bruecke`, `ui-handy`, `ui-post`, `ui-live-reiter`, `ui-testspiel-live`, `ui-texte`, `ui-zwei-saisons`: grün.
+- Node: `code`, `ansichten-rauch`, `kalibrierung`, `live`: grün.
+
+---
+
+## Lauf 73, 27.12.2026 (Claude): Sortieren über Spaltenköpfe, Trainerkarte ohne Lernstufen
+
+**Gegenstand:** Wunsch des Nutzers. Kader, Transfermarkt (Liste) und „Neueste Wechsel“ sortieren per Klick auf den Spaltenkopf, ein zweiter Klick dreht die Richtung (`sortTh`, `kaderSort`, `trSort`, `wlSort` in js/ansichten.js). Kein Sortierknopf mehr, nur die Kartenansicht des Transfermarkts behält ihre Knöpfe (dort gibt es keine Spaltenköpfe). Kader: neue Spalte „Wert“ statt der wechselnden Spalte Marktwert/Stimmung, sortierbar auch nach Name, Frische, Stimmung und Vertragsende. Trainerkarte: ohne Lernstufen keine Zeile „ohne Lernstufen“.
+
+**Ergebnisse**
+- `tests/ansichten-rauch.js` (234, neu: Sortieren über Spaltenköpfe, Trainerkarte), `code`, `lizenz`: grün.
+- Browser: `ui-bedienung`, `ui-layout`, `ui-texte`, `ui-post`, `ui-handy`, `ui-lernstufen`, `ui-zwei-saisons`, `ui-axe`: grün.
+- Bildschirmfotos Kader am Computer und auf dem Handy: Pfeil an der sortierten Spalte; zweiter Klick auf Stärke sortiert aufsteigend. Im Wechselfenster bleibt der Fokus auf dem Spaltenkopf.
+
+---
+
+## Lauf 72, 24.12.2026 (Claude): K46 Handy, Gesten und Gerätetest
+
+**Gegenstand:** `js/handy.js` (langes Drücken zeigt `title`/`data-tip`, `appZurueck`, `appSichtbar`, `appWach`, `appFarbe`), Android-Hülle (OnBackPressedCallback, Ränder ab Android 11, Hintergrund, Bildschirm wach, Neuaufbau nach Absturz), Gerätetest im Emulator (`tests/android-geraet.js`, Job `geraetetest`). Konzept `konzepte/K46-handy.md`.
+
+**Ergebnisse**
+- Gerätetest Android 15 (API 35, WebView Chrome 124), Lauf 51680424103 auf 8d115fa: 19 von 19 grün. APK 0.2.8 veröffentlicht.
+- Vier Funde nur auf dem Gerät, alle behoben (Einzelheiten in K46 §3): kein `visibilitychange` in der WebView, Klicksperre nach langem Drücken schluckte das nächste Tippen, `contextmenu` als Signal für langes Drücken, Intro über dem Spiel.
+- Fünf Läufe davor scheiterten an: doppelten Kotlin-Klassen (BOM), Fehlerdialog des Emulator-Startbildschirms (Test klickt „Warten“), falscher Annahme im Test zum Speichern, Intro unter dem Finger, einmal „429 Too Many Requests“ bei Maven Central (jetzt Gradle-Zwischenspeicher).
+- `tests/ui-handy.js` (neu, 18 Prüfungen, darunter der Fund mit der Klicksperre; scheitert mit dem alten Code), `ui-app-bruecke`, `ui-bedienung`, `ui-layout`, `ui-texte`, `ui-live-reiter`, `ui-sicherung`, `ui-zwei-saisons`: grün. Node: `code`, `ansichten-rauch`, `live`, `karten`, `leben`: grün.
+
+**Nicht geprüft:** echte Geräte anderer Hersteller und ältere Android-Fassungen (7 bis 10), Tastatur über Eingabefeldern, Ton auf dem Gerät (Emulator ohne Ton).
+
+---
+
+## Lauf 71, 24.12.2026 (Claude): Android-App
+
+**Gegenstand:** Neuer Ordner `android/` (WebView mit dem Spiel, Brücke `window.flutlichtApp` wie in der Windows-App) und Workflow `.github/workflows/android-apk.yml`. Im Spiel: `saveDatei` nutzt in der App `datei()` (die WebView lädt keine Blob-Adressen herunter), `appArt()` und „auf diesem Gerät“.
+
+**Ergebnisse**
+- GitHub Actions, Lauf 51671964897 auf c1b7718: Bau und Veröffentlichung grün. APK 130 MB, mit Signaturblock v2/v3, enthält `assets/www/` mit dem ganzen Spiel. Veröffentlichung `android` mit festem Link, `releases/latest` zeigt weiter auf den Windows-Installer.
+- `tests/ui-app-bruecke.js` (neu): 6 Prüfungen grün (Speichern in die Brücke, Neuladen und „Weiterspielen“, Export nach Downloads, Texte, keine Seitenfehler).
+- `tests/ui-sicherung.js` (Export im Browser unverändert), `tests/code.js`, `tests/ansichten-rauch.js` (228): grün.
+- Bildschirmfoto Büro auf 412 × 915: kein seitliches Scrollen, Kacheln erreichbar.
+
+**Nicht geprüft:** die APK auf einem echten Gerät oder Emulator (kein Android-SDK im Container). Zurück-Taste, Dateiauswahl beim Laden und Ton prüft erst der Nutzer.
+
+---
+
+## Lauf 70, 24.12.2026 (Claude): K45 Lebensgeschichte und Haustier
+
+- **Gebaut:** Lebenslauf aus dem Seed, Haustier (Tierheim, Ruhepol beim Protest, Abschied, Trauer, Tierheim fragt wieder), 10 Lebenskarten im Bereich K45 (selten, je Karriere einmal, 300 Tage Abstand). Konzept in konzepte/K45-lebensgeschichte.md.
+- **Gefunden und behoben:**
+  - „1 Jahre“ im Text (Abschied und Alter), jetzt `lbJahre`.
+  - Der Beginn der Lebensgeschichte wurde erst beim Öffnen von Zuhause gesetzt, ohne Zuhause wären nie Lebenskarten gekommen. Jetzt beim neuen Spiel und in jeder Kartenwoche.
+  - Kalibrierung zuerst gelb (Meisterpunkte 67, 66, 69, 65), weil die neuen Karten Würfel und Reihenfolge der übrigen Karten verschoben. Lebenskarten würfeln jetzt im eigenen Strom `leben`, danach bitgleich wie vorher (68, 70, 66, 72), grün.
+  - ui-layout: „Über dich“ unter der Szene machte die Szene bei 1280×720 so klein, dass Auto, Urlaub und Hobby unter 24 px fielen. Die Karte steht jetzt rechts.
+- **Tests:** leben (neu, 21 Prüfungen), karten (104 Karten), code, ansichten-rauch, karriere, schwierigkeit, presse, kalibrierung grün. Browser: ui-bedienung, ui-texte, ui-live-reiter, ui-zwei-saisons (554 s), ui-axe grün; ui-layout nach der Korrektur grün.
+
+---
+
 ## Lauf 69, 18.12.2026 (Claude): popolupo-alpha gemergt (UX2 bis UX5, Prüfung KU/KU8)
 
 - **Neu von popolupo (6 Commits, 7a7397d):** Unterreiter für Post (Nachrichten | Zu erledigen), Nachwuchs (Jugend | Zweite | Talente) und Pokal; Status nie nur als Farbe (S/U/N, Zonen, ✕/! statt ⚠); Klickflächen ab 24 px, geprüft in layout-seite; Post-Zähler stimmt beim Öffnen, „Gelesene löschen“ lässt sich zurückholen; Spielplan und Statistik rollen nicht mehr als ganze Seite.

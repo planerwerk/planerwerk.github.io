@@ -318,7 +318,7 @@ function menu(teil){if(teil==='einst'){einstellungen();return;}if(!S){spLadenFen
   size=Math.round(j.length/1024)+' KB'+(APP_SPEICHER()?'':(pk?', im Browser gepackt':'')+', mit Wappen und Einstellungen etwa '+Math.round(100*(g+speicherUebrig())/REGELN.spielstand.browserGrenze)+' % des Browser-Speichers');}catch(e){}
   const p=S.platz&&plaetze().find(x=>x.n===S.platz);
   ov(`<div id="sp-fenster"><div class="phead"><h2>Spielstand</h2><button class="x" onclick="closeOv()" aria-label="Schließen">✕</button></div>
-  <p class="sp-auto">Automatisch gespeichert nach jedem Spieltag, ${APP_SPEICHER()?'als Datei auf diesem Rechner':'in diesem Browser'}${SPEICHER_ZEIT?`, zuletzt ${gespeichertAm(SPEICHER_ZEIT)}`:''}.</p>
+  <p class="sp-auto">Automatisch gespeichert nach jeder Aktion, ${APP_SPEICHER()?'als Datei auf diesem Rechner':'in diesem Browser'}${SPEICHER_ZEIT?`, zuletzt ${gespeichertAm(SPEICHER_ZEIT)}`:''}.</p>
   <p class="sp-platz">${p?`Eigener Platz: <b>${esc(p.name)}</b>, gespeichert ${esc(gespeichertAm(p.zeit))}.`:'Noch auf keinem eigenen Platz gespeichert.'} <span class="dim">Strg+S speichert.</span></p>
   <div class="row zg-knoepfe"><button type="button" onclick="spLadenFenster()">Laden …</button><button type="button" onclick="spSpeichernUnter(true)">Speichern unter …</button><button type="button" class="go" id="sp-speichern" onclick="spSpeichern(true)">Speichern</button></div>
   <div class="card"><h3>Datei</h3><p class="dim">${APP_SPEICHER()?'Für einen anderen Rechner oder als Sicherung.':'Als Sicherung: Der Browser kann gespeicherte Stände verlieren, wenn sein Speicher voll ist oder Seitendaten gelöscht werden. Mit der Datei spielst du auch auf einem anderen Gerät weiter.'}</p>
@@ -353,7 +353,7 @@ function einstellungen(fokus){const D=REGELN.darstellung;
 // Fehlermeldung für die Alpha (29.11., popolupo): kurze Angaben zum Kopieren, damit sich ein Fehler nachstellen lässt. Der Spielstand selbst kommt über „Exportieren …“.
 function fehlerberichtText(){const t=S&&S.teams?S.teams[S.my]:null,lz=S&&S.lizenz&&S.lizenz.an?`, Lizenz ${lizenzName(S.lizenz.stufe)}`:'';
   return[`Flutlicht Manager ${REGELN.spielversion||''}`,`Seed ${S.seed}, Spielstand-Version ${S.v}`,`Saison ${S.season}/${(S.season+1)%100}, ${datumLang(S.tag)}, Phase ${S.phase}${S.fired?', entlassen':''}`,
-    t?`Verein ${t.name} (${t.lg}. Liga)`:'ohne Verein',`Ansicht ${TAB}, Schwierigkeit ${stufe().name}${lz}`,`${APP_SPEICHER()?'Windows-App':'Browser'}`,'Was ist passiert? (bitte ergänzen)'].join('\n');}
+    t?`Verein ${t.name} (${t.lg}. Liga)`:'ohne Verein',`Ansicht ${TAB}, Schwierigkeit ${stufe().name}${lz}`,`${APP_SPEICHER()?(appArt()==='android'?'Android-App':'Windows-App'):'Browser'}`,'Was ist passiert? (bitte ergänzen)'].join('\n');}
 function fehlerberichtKopieren(){const ta=document.getElementById('fehlerbericht'),text=ta?ta.value:fehlerberichtText(),fertig=()=>toast('Angaben kopiert. Bitte mit einer kurzen Beschreibung weitergeben, dazu wenn möglich den Spielstand als Datei.');
   const markieren=()=>{if(ta){ta.hidden=false;ta.select();}toast('Text ist markiert – bitte manuell kopieren.');};
   try{navigator.clipboard.writeText(text).then(fertig,markieren);}catch(e){markieren();}}
@@ -378,7 +378,7 @@ function ladenFragen(d){const t=d.teams[d.my],jetzt=S?myT():null,ab=()=>`LADE_KA
   <div class="row zg-knoepfe"><button id="laden-nein" onclick="${ab()}">Doch nicht</button>${S?'<button onclick="saveDatei()">Erst den aktuellen Stand exportieren</button>':''}<button class="go" id="laden-ja" onclick="ladenBestaetigt()">Laden und ersetzen</button></div>`);} /* R1 (K35e): Nebenknöpfe links, Hauptknopf rechts und gelb */
 function ladenBestaetigt(){const d=LADE_KANDIDAT;LADE_KANDIDAT=null;if(d)spielstandUebernehmen(d);}
 function spielstandUebernehmen(d){const alt=S;let resteZurueck=null;
-  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;atmoStop(true);fansStop();}if(CONF){clearInterval(CONF.timer);CONF=null;}BUSY=false;if(typeof TG!=='undefined')TG=null;S=d;resteZurueck=standGewechselt(); /* Prüfung JH2: keine Konferenz und kein Gespräch des alten Stands */delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
+  try{if(LIVE){clearInterval(LIVE.timer);LIVE=null;appWach(false);atmoStop(true);fansStop();}if(CONF){clearInterval(CONF.timer);CONF=null;}BUSY=false;if(typeof TG!=='undefined')TG=null;S=d;resteZurueck=standGewechselt(); /* Prüfung JH2: keine Konferenz und kein Gespräch des alten Stands */delete S.stabT;STAB_IX=null; /* GK10: Stab-Index des alten Stands verwerfen */
     reindex();verhUmstellen();k23cUmstellen();mitgliederUmstellen();vertragUmstellen();erinnerungenUmstellen();auftaktUmstellen();experimenteAnwenden();closeOv();TAB='buero';render();window.scrollTo(0,0);if(typeof TOUR_GUT!=='undefined')TOUR_GUT=null;if(S.tour&&typeof tourNachLaden==='function')tourNachLaden();} /* oben anfangen (AC4); eine laufende Tour beginnt ihren Schritt neu (Prüfung IH3) */
   catch(e){S=alt;if(resteZurueck)resteZurueck();else STAND_NR++;STAB_IX=null;try{if(S){reindex();try{LETZT_GESCHRIEBEN=null;save();}catch(e3){} /* Prüfung JO2, JP8 */render();if(S.live)liveFortsetzen();}else{PIX=new Map();renderStart();}}catch(e2){}toast('Die Datei ließ sich nicht laden. Der bisherige Spielstand bleibt.');return;}
   PLATZ_J=null;save();toast('Spielstand geladen.');if(S.live)liveFortsetzen();}
@@ -389,6 +389,7 @@ function dateiWaehlen(){const f=document.getElementById('datei-laden');if(f)f.cl
 function saveDatei(){if(!S)return;let j;try{j=JSON.stringify(S);}catch(e){toast('Der Spielstand ließ sich nicht schreiben.');return;}
   let tag='';try{tag=datumVon(S.tag).toISOString().slice(0,10);}catch(e){tag=S.season+'-'+S.tag;}
   const name=`${REGELN.spielstand.dateiName}-${String((myT()||{}).sh||'spiel').toLowerCase()}-${tag}.json`;
+  const A=APP_SPEICHER();if(A&&typeof A.datei==='function'){let wo='';try{wo=A.datei(name,j);}catch(e){}if(wo){sicherungMerken();toast('Spielstand gesichert: '+wo);}else toast('Das Sichern als Datei hat nicht geklappt. Nimm den Text-Code.');return;} /* Android-App: Downloads statt Blob-Adresse (die WebView lädt keine Blob-Adressen herunter) */
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();
     /* Adresse erst nach einer Minute freigeben: Mobile Browser holen die Datei teils später ab (Prüfung GK3). Ob die Datei ankam, sieht das Spiel nicht, deshalb der Hinweis im Text. */
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);sicherungMerken();toast('Spielstand als Datei bereitgestellt: '+name+'. Prüfe, ob sie bei deinen Downloads liegt.');}catch(e){toast('Der Browser hat das Sichern als Datei abgelehnt. Nimm den Text-Code.');}}
@@ -416,7 +417,7 @@ function zoomEcht(){let f=groesseLesen()/100;const A=typeof window!=='undefined'
 function groesseLesen(){const D=REGELN.darstellung.groesse;return +einstLesen(D.schluessel,v=>D.stufen.includes(+v),D.standard);}
 function themaAnwenden(){if(typeof document==='undefined')return;const r=document.documentElement,g=groesseLesen();r.removeAttribute('data-thema');
   if(schriftLesen()==='kraeftig')r.setAttribute('data-schrift','kraeftig');else r.removeAttribute('data-schrift');const A=typeof window!=='undefined'&&window.flutlichtApp; /* in der Windows-App echter Seitenzoom, dann gelten auch die Umbrüche für schmale Fenster (Prüfung HJ10) */
-  if(A&&typeof A.zoom==='function'){r.style.zoom='';try{A.zoom(g/100);}catch(e){}}else r.style.zoom=g===100?'':String(g/100);}
+  if(A&&typeof A.zoom==='function'){r.style.zoom='';try{A.zoom(g/100);}catch(e){}}else r.style.zoom=g===100?'':String(g/100);if(typeof appFarbe==='function')appFarbe();} /* Android: Farbe der Status- und Navigationsleiste (K46) */
 function themaSetzen(t){if(!REGELN.darstellung.themen[t])return;try{localStorage.setItem(REGELN.darstellung.schluessel,t);}catch(e){}themaAnwenden();}
 function schriftSetzen(v){if(!REGELN.darstellung.schrift.stufen[v])return;try{localStorage.setItem(REGELN.darstellung.schrift.schluessel,v);}catch(e){}themaAnwenden();}
 function ansichtLesen(){const D=REGELN.darstellung.ansicht;return einstLesen(D.schluessel,v=>!!D.stufen[v],D.standard);} // Büro als Kachelwand oder als Szene (30.11.)

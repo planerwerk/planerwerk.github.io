@@ -16,6 +16,12 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   if(/% des Browser-Speichers/.test(kopf||''))ok('Menü zeigt die Größe mit Anteil am Browser-Speicher: '+kopf.trim());else fehl('Menü zeigt keinen Anteil am Browser-Speicher: '+kopf);
   if(await pg.$('#exp'))ok('Text-Code bleibt daneben bestehen');else fehl('Text-Code fehlt im Menü');
 
+  // 1b. Autosave nach jeder Aktion (28.12.2026): eine Änderung ohne save(), dann ein Klick: nach gut einer Sekunde liegt sie im Speicher; Menütext sagt es
+  {await pg.evaluate(()=>{S.mgr='Netz';});await pg.click('body',{position:{x:5,y:5}});const sofort=await pg.evaluate(()=>(localStorage.getItem(REGELN.spielstand.schluessel)||'').includes('"mgr":"Netz"'));
+    await pg.waitForTimeout(1400);const spaeter=await pg.evaluate(()=>(spielstandEntpacken(localStorage.getItem(REGELN.spielstand.schluessel))||'').includes('"mgr":"Netz"'));
+    if(!sofort&&spaeter)ok('Autosave: eine Sekunde nach dem Klick gespeichert, nicht schon beim Klick');else fehl(`Autosave nach Klick: sofort ${sofort}, nach 1,4 s ${spaeter}`);
+    const txt=await pg.textContent('.sp-auto');if(/nach jeder Aktion/.test(txt||''))ok('Menü: „Automatisch gespeichert nach jeder Aktion“');else fehl('Menütext Autosave: '+txt);
+    await pg.evaluate(()=>{S.mgr='Sicherung';save();});}
   // 2. Als Datei sichern: Datei mit genau dem Spielstand und sprechendem Namen
   const [dl]=await Promise.all([pg.waitForEvent('download'),pg.click('button:text-is("Exportieren …")')]);
   const datei=path.join(tmp,dl.suggestedFilename());await dl.saveAs(datei);const inhalt=fs.readFileSync(datei,'utf8');
@@ -49,7 +55,7 @@ const FILE='file://'+path.resolve(__dirname,'..','index.html'),probleme=[],ok=t=
   if(nachLeer[0]===perCode&&nachLeer[1]===perCode&&!nachLeer[2])ok('Stand mit leeren Listen: abgelehnt, ohne Rückfrage, Fenster und Browser-Speicher unverändert');else fehl('Stand mit leeren Listen wurde angenommen oder hat etwas verändert');
 
   // 5. Startbildschirm: Datei laden ohne Spielstand im Browser, ohne Rückfrage
-  await pg.evaluate(()=>localStorage.clear());await pg.reload();await pg.waitForTimeout(200);
+  await pg.evaluate(()=>{if(typeof AUTO_T!=='undefined'&&AUTO_T){clearTimeout(AUTO_T);AUTO_T=null;}localStorage.clear();});await pg.reload();await pg.waitForTimeout(200); /* Speicher von außen gelöscht: das Autosave-Netz (28.12.) darf beim Neuladen nicht zurückschreiben, darum vorher anhalten */
   if(await pg.$('button:text("Weiterspielen")'))fehl('Startbildschirm bietet „Weiterspielen“ ohne Spielstand an');
   await pg.click('summary:has-text("Spielstand laden")');
   await pg.setInputFiles('#datei-laden',datei);await pg.waitForTimeout(500);

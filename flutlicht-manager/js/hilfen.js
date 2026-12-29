@@ -86,7 +86,8 @@ let SPEICHER_FEHLER=false;
 // Speicherort (Desktop-App, 26.11.): In der Windows-App (Ordner desktop/) liegt der Spielstand als Datei im Benutzerordner, ohne die Größengrenze des Browsers
 // und ohne das Löschen nach sieben Tagen (konzepte/_luecken.md L1). Die App stellt dafür window.flutlichtApp bereit (desktop/preload.js). Im Browser wie bisher localStorage.
 const APP_SPEICHER=()=>(typeof window!=='undefined'&&window.flutlichtApp)||null;
-const speicherOrt=()=>APP_SPEICHER()?'auf diesem Rechner':'in diesem Browser'; // in der Windows-App nicht „Browser“ (Textprüfung 10.12.2026)
+const appArt=()=>{const A=APP_SPEICHER();try{return A&&typeof A.art==='function'?String(A.art()):A?'windows':'';}catch(e){return A?'windows':'';}}; // Android-App (android/) meldet sich mit art()
+const speicherOrt=()=>APP_SPEICHER()?(appArt()==='android'?'auf diesem Gerät':'auf diesem Rechner'):'in diesem Browser'; // in der Windows-App nicht „Browser“ (Textprüfung 10.12.2026)
 // Gepackt im Browser-Speicher (Lücke L1, Prüfung GK6, 26.11., vorläufig): Safari nimmt je Seite nach bekannten Messungen nur etwa 2,5 Mio. Zeichen, der Spielstand hat
 // nach einer Saison rund 2,85 Mio. Lehnt der Browser das Speichern ab, legt das Spiel den Spielstand gepackt ab, ab dann bis zum Neuladen immer. Verfahren: LZW über die
 // UTF-8-Bytes, jeder Code 16 Bit, verteilt auf Zeichen mit 15 Bit ab 32 (keine Steuer- und keine Ersatzzeichen). Wörterbuch bis 65.536 Einträge; ist es voll, beginnt es
@@ -142,6 +143,15 @@ function standGewechselt(){const alt={LAST,TDAY,TLG,SPEICHER_FEHLER,PACK_FEHL_TA
 function speicherJetzt(){if(SPEICHER_TIMER){clearTimeout(SPEICHER_TIMER);SPEICHER_TIMER=null;}if(!S)return; /* Prüfung JK2 */const j=JSON.stringify(S),app=!!APP_SPEICHER(),gepackt=SPEICHER_GEPACKT&&!app;
   if((gepackt||app)&&j===LETZT_GESCHRIEBEN)return;if(gepackt&&SPEICHER_FEHLER&&S&&PACK_FEHL_TAG===S.tag)return;
   try{speicherSchreiben(REGELN.spielstand.schluessel,j);SPEICHER_FEHLER=false;SPEICHER_ZEIT=Date.now();LETZT_GESCHRIEBEN=app||SPEICHER_GEPACKT?j:null;}catch(e){if(SPEICHER_GEPACKT&&S)PACK_FEHL_TAG=S.tag;if(!SPEICHER_FEHLER&&S){SPEICHER_FEHLER=true;news(APP_SPEICHER()?'Der Spielstand ließ sich nicht als Datei speichern, vermutlich ist die Festplatte voll oder der Ordner gesperrt. Was seit dem letzten Speichern passiert ist, geht beim Schließen verloren. Sichere ihn über die Diskette oben rechts („Exportieren …“) an einem anderen Ort.':'Der Browser hat den Spielstand nicht gespeichert, vermutlich ist sein Speicher voll. Was seit dem letzten Speichern passiert ist, geht beim Schließen verloren. Sichere ihn jetzt als Datei (Diskette oben rechts, „Exportieren …“) und gib in den Browser-Einstellungen Speicher frei.','bad');}}} /* Hinweis auf die Datei: Prüfung GK7 */
+// Autosave nach jeder Aktion (28.12.2026, Wunsch des Nutzers): Fast jede Aktion ruft save() schon selbst. Damit keine durchrutscht, speichert das Spiel zusätzlich
+// eine Sekunde nach dem letzten Klick oder der letzten Eingabe, wenn nichts mehr läuft; beim Wechsel in den Hintergrund oder beim Schließen sofort.
+// Nicht während ein Live-Spiel läuft (es sichert sich selbst, liveSichern). Nicht bei jedem Klick sofort: Ein Stand von 3 MB kostet am PC etwa 60 ms (Umwandeln und Schreiben), auf dem Handy ein Mehrfaches. Unverändertes schreibt die App nicht neu.
+let AUTO_T=null;
+function autoSpeichern(){if(typeof setTimeout!=='function')return;clearTimeout(AUTO_T);AUTO_T=setTimeout(()=>{AUTO_T=null;if(S&&!BUSY&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.lauf))try{save();}catch(e){}},(REGELN.spielstand&&REGELN.spielstand.autoNachMs)||1000);}
+function autoJetzt(){if(!AUTO_T)return;clearTimeout(AUTO_T);AUTO_T=null;if(S)try{speicherJetzt();}catch(e){}}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'&&typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+  document.addEventListener('click',autoSpeichern,true);document.addEventListener('change',autoSpeichern,true);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autoJetzt();});window.addEventListener('pagehide',autoJetzt);}
 function hasSave(){try{const a=APP_SPEICHER(),k=REGELN.spielstand.schluessel;return !!(a?a.lesen(k):localStorage.getItem(k));}catch(e){return false;}} // ohne Entpacken, nur ob etwas da ist
 // Bildknopf (K35h N124): großes Bild, kurzes Wort darunter, Zahl als Marke; der lange Name steht in aria-label und title
 function bildKnopf(b,wort,klick,n,lang){return`<button type="button" class="bkn" onclick="${klick}" title="${esc(lang||wort)}" aria-label="${esc((lang||wort)+(n?` (${n})`:''))}"><span class="bkn-bild" aria-hidden="true">${b}</span><span>${esc(wort)}</span>${n?`<i class="bkn-zahl" aria-hidden="true">${n}</i>`:''}</button>`;}

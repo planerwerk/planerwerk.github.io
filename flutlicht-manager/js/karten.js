@@ -258,14 +258,16 @@ function entscheidungImBudget(c,W,d){const E=RKT.entscheidung,D=kartenDichte();i
 // Gemischte Reihenfolge, erst der Würfel (gleich viele Würfe jede Woche), dann Auslöser, Sperre und Budget.
 // Karten mit nurMit kommen nur mit diesem Schalter ins Mischen (Prüfung FQ5: sonst würfelten sie auch ohne Länderspiele mit und verschoben den Kartenstrom).
 const kartenSchalterAn=c=>!c.nurMit||(c.nurMit==='laenderspiele'&&lsAn())||(c.nurMit==='investor'&&!!(RF.investor&&RF.investor.an)); // Investor seit L4
-function kartenWoche(d){if(S.phase!=='play'||S.fired)return;const K=karten(),W=kartenBudget(d),heute=absTag(d);
-  for(const c of shuffle(KARTEN.filter(c=>!c.nurKette&&kartenSchalterAn(c)))){const hit=R()<kartenChance(c);if(!hit)continue; /* Folgekarten kommen nur über kartenKette (K30c) */
-    if(c.stufe==='sehrSelten'&&K.einmal[c.id])continue;const f=AUSLOESER[c.ausloeser];if(!f)continue;const b=f();if(!b)continue;
-    if(!((stufe().kartenNegativ??1)>0)&&karteNurSchlecht(c))continue; /* Schwierigkeit (K43): auf Leicht fallen Infokarten, die nur schlecht ausgehen, nach dem Wurf weg */
-    const key=kartenSchluessel(c,b); /* Mitarbeiter als Beteiligter (Prüfung ED3), je Mitarbeiter ohne den Verein (EE3) */if(K.sp[key]!=null&&heute-K.sp[key]<(c.sperrTage||RKT.sperrTage))continue;
+function kartenWoche(d){if(S.phase!=='play'||S.fired)return;const K=karten(),W=kartenBudget(d),heute=absTag(d);if(typeof lebenJahre==='function')lebenJahre(); /* Beginn der Lebensgeschichte merken (K45) */
+  const eine=c=>{const hit=R()<kartenChance(c);if(!hit)return; /* Folgekarten kommen nur über kartenKette (K30c) */
+    if((c.stufe==='sehrSelten'||c.einmal)&&K.einmal[c.id])return; /* einmal: Lebenskarten (K45) je Karriere höchstens einmal */const f=AUSLOESER[c.ausloeser];if(!f)return;const b=f();if(!b)return;
+    if(!((stufe().kartenNegativ??1)>0)&&karteNurSchlecht(c))return; /* Schwierigkeit (K43): auf Leicht fallen Infokarten, die nur schlecht ausgehen, nach dem Wurf weg */
+    const key=kartenSchluessel(c,b); /* Mitarbeiter als Beteiligter (Prüfung ED3), je Mitarbeiter ohne den Verein (EE3) */if(K.sp[key]!=null&&heute-K.sp[key]<(c.sperrTage||RKT.sperrTage))return;
     let halt=false;if(c.art==='entscheidung')halt=entscheidungImBudget(c,W,d);
-    let stumm=false;if(halt)kartenHaltZaehlen(c,W);else if(c.art==='info'){if(W.info>=kartenDichte().info&&!c.immer){if(!c.wirkung)continue;stumm=true;}else W.info++;} /* immer: Meldung auch über der Grenze (Prüfung ER3, Punktabzug) */ /* Entscheidungen ohne Halt entscheidet der Co-Trainer, sie fallen nicht weg (Prüfung DY8) */
-    K.sp[key]=heute;if(c.stufe==='sehrSelten')K.einmal[c.id]=1;kartenZeigen(c,b,d,halt,stumm);}} /* Info mit Wirkung über der Grenze: Wirkung ja, Meldung nein (Prüfung EH3) */
+    let stumm=false;if(halt)kartenHaltZaehlen(c,W);else if(c.art==='info'){if(W.info>=kartenDichte().info&&!c.immer){if(!c.wirkung)return;stumm=true;}else W.info++;} /* immer: Meldung auch über der Grenze (Prüfung ER3, Punktabzug) */ /* Entscheidungen ohne Halt entscheidet der Co-Trainer, sie fallen nicht weg (Prüfung DY8) */
+    K.sp[key]=heute;if(c.stufe==='sehrSelten'||c.einmal)K.einmal[c.id]=1;if(c.bereich==='K45'&&typeof lebenS==='function')lebenS().zuletzt=heute;kartenZeigen(c,b,d,halt,stumm);};
+  for(const c of shuffle(KARTEN.filter(c=>!c.nurKette&&kartenSchalterAn(c)&&c.bereich!=='K45')))eine(c);
+  mitStrom(strom('leben',S.season,d),()=>{for(const c of shuffle(KARTEN.filter(c=>c.bereich==='K45')))eine(c);});} /* Lebenskarten (K45) in einem eigenen Strom: Würfel und Reihenfolge der übrigen Karten bleiben wie vor K45 */ /* Info mit Wirkung über der Grenze: Wirkung ja, Meldung nein (Prüfung EH3) */
 // Chance je Woche (K30 §5.4, K30d): Anlasskarten mit eigener chance (im Katalog, 0 < chance ≤ 1), sonst nach der Seltenheitsstufe. Ein Würfel je Karte und Woche wie bisher.
 // Karten mit fanarbeit:true (Zuschauer-Vergehen, K09h, K25 §5) werden bei laufender Fanarbeit seltener (fanarbeitVergehen, marketing.js). Der Würfel bleibt derselbe.
 const kartenChance=c=>Math.min(1,(c.chance!=null?c.chance:1/(RKT.seltenheit[c.stufe]*RKT.wochenJeSaison))*(c.fanarbeit?fanarbeitVergehen():1)*((stufe().kartenNegativ??1)>0&&karteNurSchlecht(c)?(stufe().kartenNegativ??1):1)); // ohne Angabe wie Normal (Hinweis aus Prüfung GD)
@@ -320,7 +322,7 @@ function kartenKette(d){const K=S.karten;if(!K||!K.kette||!K.kette.length)return
 function verfahrenTag(d){const l=S.verfK;if(!l||!l.length)return;const h=absTag(d),f=l.filter(v=>v.tag<=h||v.s!==S.season||v.t!==S.my);if(!f.length)return;S.verfK=l.filter(v=>!f.includes(v));
   mitStrom(strom('verfahren',S.season,d),()=>f.forEach(v=>{if(v.s!==S.season||v.t!==S.my||S.fired||v.tag>h)return;const c={titel:v.titel};v.folge.forEach(w=>kartenWirkung(w,v.b,c));news(kartenText(v.text,v.b),'bad');}));} /* eigener Strom, falls eine Folgewirkung würfelt (Hinweis aus Prüfung FS) */
 // Text mit Platzhaltern, Varianten reihum
-function kartenText(t,b){const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
+function kartenText(t,b){t=String(t).replace(/\{b:(\w+)\}/g,(m,k)=>b&&b[k]!=null?String(b[k]):''); /* Beteiligte als Text (Lebenskarten K45) */const p=b.spieler!=null?PIX.get(b.spieler):null,v=b.verein!=null?(b.verein>=AV0?avVon(b.verein):b.verein>=1000?(S.am||[])[b.verein-1000]:S.teams[b.verein]):null; // Auslandsverein und Name eines Ehemaligen seit U18b, Amateurverein seit K30e
   return platzhalter(t,{verein:v?v.name:null}).replace(/\{spieler\}/g,p?p.n:(b.name||'ein Spieler')).replace(/(^|[^\wäöüßÄÖÜ])(bei|von|zu|mit|Bei|Von|Zu|Mit) \{verein\}/g,'$1$2 einem Verein').replace(/\{verein(?::(\w+))?\}/g,(m,f)=>({Nom:'Ein Verein',akk:'einen Verein',dat:'einem Verein',am:'an einem Verein',an:'an einen Verein'})[f]||'ein Verein').replace(/\{praesident\}/g,'der Präsident')
     .replace(/\{mitarbeiter\}/g,()=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x?`${x.n} (${stabRolle(x)})`:'ein Mitarbeiter';}) /* K16c */
      .replace(/\{mw:([^|{}]*)\|([^{}]*)\}/g,(m,a,w)=>{const x=b.stab!=null?(S.stab||[]).find(y=>y.id===b.stab):null;return x&&x.w?w:a;}) /* Mitarbeiterin (Prüfung KL7) */
@@ -369,6 +371,9 @@ function kartenWirkung(w,b,c){let wert=w.wert,txt='',erfolg=true;if(w.chance!=nu
   else if(w.art==='geld'){if(wert)money('Ereignisse',kartenGeld(wert));} // nach Liga (K23f)
   else if(w.art==='zuschauer')zuschauerVorfall(w.wert); // Zuschauer-Vergehen (K09h): Vorfall zählen, Zuschlag für Wiederholungstäter, Teilausschluss
   else if(w.art==='fans')fanAnlass(myT(),'fanU',wert); // seit U18b: Fanstimmung (K27), Umfeld
+  else if(w.art==='trauer'){if(typeof lebenAbschied==='function')lebenAbschied();} // K45: Abschied vom Haustier, Trauerzeit
+  else if(w.art==='tierNeu'){const k=b.k||'hund',A=RKR.leben.tier.arten[k];if(A&&typeof lebenTierEinzug==='function')lebenTierEinzug(k,wert?A.preis:0,wert?null:b.name);} // K45: wert 1 aus dem Tierheim (mit Gebühr), 0 zugelaufen
+  else if(w.art==='privatGeld'){if(wert)privatBuchen(wert,c.titel);} // K45: aufs Privatkonto, nicht in die Vereinskasse
   else if(w.art==='verpflichten'){const ok=p&&rahmenErlaubt(myT(),Math.round(marktGehalt(p)*wert));if(p&&p.team===-1&&frei('transfers')&&!transferSperre()&&ok)karteVerpflichten(p,wert);else if(p)news(`${p.n} unterschreibt nicht: ${ok?'Die Transfers führt noch der Verein.':'Der Vorstand gibt das Gehalt nicht frei (Gehaltsrahmen).'}`,'');}
   else if(w.art==='interesse'){if(p)p.rkI={s:S.season,v:wert};}
   else if(w.art==='maezen')S.maezen=S.season; // K23e: Präsident mischt sich bis Saisonende ein
@@ -423,7 +428,7 @@ function kartenWirkung(w,b,c){let wert=w.wert,txt='',erfolg=true;if(w.chance!=nu
   if(w.dann&&erfolg&&KARTEN_MIT_ERFOLG.includes(w.art)){const t=w.dann.map(x=>kartenWirkung(x,b,c)).filter(Boolean);txt=[w.gut||'',...t].filter(Boolean).join(' ');}
   return txt;}
 const KARTEN_MIT_ERFOLG=['leihe','gehaltAnpassen','provisionZahlen','spezialist','transferliste','zurueckrudern','stabHolen','versprechenZurueck']; // Wirkungen, die melden, ob sie geklappt haben (für dann)
-const KARTEN_WIRKUNGEN=['stimmung','stimmungAlle','zusammenhalt','glaub','vertrauen','ruf','bezDu','geld','fans','verpflichten','interesse','angebot','maezen','investor','merch','jobwechsel','pause','talent','jugendHoch','jugendWeg','stabWeg','stabHalten','preisRichtwert','gehaltAnpassen','beraterBez','zuschuss','sonderschicht','leihe','selbstvertrauen','provisionZahlen','dritter','nachlass','hygiene','spezialist','gruppeStimmung','transferliste','zurueckrudern','vertrauenHalt','svAlle','wettsperre','standardGegner','bauVerzug','stabHolen','bauAuflage','punktabzug','lagerEnde','stabStreit','chefWeg','chefHalten','fanGespraech','zuschauer','integration','deutsch','uebertrieben','konditionAlle','urlaubVerlaengern','verfahren','versprechenZurueck'];
+const KARTEN_WIRKUNGEN=['trauer','tierNeu','privatGeld','stimmung','stimmungAlle','zusammenhalt','glaub','vertrauen','ruf','bezDu','geld','fans','verpflichten','interesse','angebot','maezen','investor','merch','jobwechsel','pause','talent','jugendHoch','jugendWeg','stabWeg','stabHalten','preisRichtwert','gehaltAnpassen','beraterBez','zuschuss','sonderschicht','leihe','selbstvertrauen','provisionZahlen','dritter','nachlass','hygiene','spezialist','gruppeStimmung','transferliste','zurueckrudern','vertrauenHalt','svAlle','wettsperre','standardGegner','bauVerzug','stabHolen','bauAuflage','punktabzug','lagerEnde','stabStreit','chefWeg','chefHalten','fanGespraech','zuschauer','integration','deutsch','uebertrieben','konditionAlle','urlaubVerlaengern','verfahren','versprechenZurueck'];
 // Standard-Spezialisten (K06e, taktik.js taktikWirkung): Faktor auf Tore nach Ecken und Freistoßflanken deines Vereins, solange sich die Gegner darauf eingestellt haben
 const standardGegnerFaktor=t=>t&&t.id===S.my&&S.stdGegen&&S.stdGegen.tid===S.my&&S.stdGegen.bis>=absTag(S.tag)?RKT.standard.faktor:1;
 // Ausgang des lachenden Dritten (K30 §8.3, K17 §5.4, K30c): Unterschreibt der Spieler bei dir (aktionen.js offer, vor dem Abschluss), sinkt die Beziehung zwischen den beiden
