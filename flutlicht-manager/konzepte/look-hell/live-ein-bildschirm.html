@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>K47 Entwurf: Live-Spiel auf einem Bildschirm</title><meta name="viewport" content="width=device-width"><!-- Entwurf zu konzepte/K47-live-ein-bildschirm.md (27.12.2026, Claude). Nur Skizze: Namen, Spieler und Werte sind Platzhalter. --><style>
+*{box-sizing:border-box}body{margin:0;background:#e8eff6;font-family:Nunito,system-ui,sans-serif;color:#1e2a3d}
+.s{width:412px;height:915px;display:flex;flex-direction:column;padding:10px;gap:8px}
+.tafel{background:#07101f;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 0 3px #f3d77a}
+.tafel b{font-size:30px;color:#ffd23f;letter-spacing:2px}.tafel span{font-weight:800;font-size:15px}.min{font-size:13px;color:#9fb0c8;text-align:center}
+.druck{height:8px;border-radius:4px;background:linear-gradient(90deg,#2f6fa8 38%,#2b8a7a 38%)}.dl{display:flex;justify-content:space-between;font-size:11px;color:#56657a}
+.feld{flex:1;background:#fff;border-radius:14px;border:2px solid #1e2a3d;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.t{font-size:14px;line-height:1.35}.t i{font-style:normal;color:#8593a6;font-weight:700;margin-right:6px}.t.gr{font-weight:800}
+.moment{background:#fff6d6;border:2px solid #e2b63c;border-radius:12px;padding:10px 12px}.moment h4{margin:0 0 4px;font-size:15px}.moment p{margin:0 0 8px;font-size:13px}
+.zeile{display:flex;gap:8px}.btn{flex:1;border:2px solid #1e2a3d;border-radius:10px;padding:10px 6px;font:800 14px Nunito,sans-serif;background:#fff;text-align:center}.gelb{background:#ffcf3d}
+.leiste{background:#fff;border-radius:16px;border:2px solid #1e2a3d;padding:10px;display:flex;flex-direction:column;gap:10px}
+.lab{font-size:11px;font-weight:800;color:#56657a;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.regler{display:flex;border:2px solid #1e2a3d;border-radius:12px;overflow:hidden}.regler div{flex:1;text-align:center;padding:12px 0;font:800 12px Nunito,sans-serif;border-right:1px solid #c9d3df}.regler div:last-child{border:0}.regler .an{background:#ffcf3d}
+.gross{display:flex;gap:8px}.gross .btn{padding:12px 4px;font-size:13px}.gross small{display:block;font-weight:700;font-size:11px;color:#56657a}
+.unten{display:flex;justify-content:space-between;align-items:center}.rund{width:44px;height:44px;border-radius:50%;border:2px solid #1e2a3d;display:grid;place-items:center;font-size:18px;background:#fff}
+.mehr{font:800 13px Nunito,sans-serif;color:#1d5fa3}
+</style></head><body><div class="s">
+<div class="tafel"><span>SC Freiburg</span><div><b>1:1</b><div class="min">67′</div></div><span>Union</span></div>
+<div><div class="druck"></div><div class="dl"><span>Freiburg 38 %</span><span>Druck, letzte 5 Min.</span><span>62 % Union</span></div></div>
+<div class="feld">
+ <div class="t"><i>67′</i>Union drückt, Ecke um Ecke.</div>
+ <div class="t"><i>64′</i>🟨 Gelb für Höler (Foul an der Mittellinie).</div>
+ <div class="t gr"><i>58′</i>⚽ 1:1 Ausgleich durch Union.</div>
+ <div class="moment"><h4>🧢 Co-Trainer: „Höler hat Gelb und wird müde.“</h4><p>Vorschlag: Höler raus, Gregoritsch rein.</p>
+  <div class="zeile"><div class="btn gelb">Wechseln</div><div class="btn">Lassen</div></div></div>
+</div>
+<div class="leiste">
+ <div class="lab"><span>Ausrichtung</span><span>wirkt sofort</span></div>
+ <div class="regler"><div>Sehr<br>defensiv</div><div>Defensiv</div><div class="an">Ausge-<br>wogen</div><div>Offensiv</div><div>Sehr<br>offensiv</div></div>
+ <div class="lab"><span>Zuruf</span><span>passend zur Lage</span></div>
+ <div class="gross"><div class="btn">„Druck<br>machen!“</div><div class="btn">„Ruhe<br>bewahren!“</div><div class="btn">„Konzen-<br>tration!“</div></div>
+ <div class="gross"><div class="btn gelb">🔁 Wechsel<small>2 von 5 übrig</small></div><div class="btn">⚙ Mehr<small>Ordnung, Stil, Statistik</small></div></div>
+ <div class="unten"><div class="rund">⏸</div><span class="mehr">Tempo ▾ · Zum Abpfiff</span><div class="rund">⏩</div></div>
+</div>
+</div></body></html>
